@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { JlptKanjiList } from "@/components/kanji/jlpt-kanji-list";
+import { KanjiViewTabs } from "@/components/kanji/kanji-view-tabs";
 import { SubjectStudyNav } from "@/components/self-study/subject-study-nav";
 import { buttonVariants } from "@/components/ui/button";
 import { isKanjiLevel, KANJI_LEVEL_LABELS, KANJI_LEVELS } from "@/lib/jlpt-kanji";
@@ -64,6 +65,7 @@ export default async function JlptKanjiPage({ params }: JlptKanjiPageProps) {
           </Link>
         ))}
       </nav>
+      <KanjiViewTabs level={level} current="topic" />
       <p className="kanji-note">
         Thẻ <span className="kanji-paper-badge">Đã ra đề</span>: {asked} chữ hai đề mẫu chính thức
         (2012, 2018) đã hỏi.

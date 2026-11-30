@@ -17,6 +17,7 @@ const LEVELS: KanjiLevel[] = ["n5", "n4"];
 
 const item = (kanji: string, words: string[]) => ({
   kanji,
+  radical: 1,
   group: "g",
   hanViet: "Thử",
   meaning: "thử",

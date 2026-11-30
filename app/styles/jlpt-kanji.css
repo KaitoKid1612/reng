@@ -331,3 +331,109 @@
 .kanji-about p {
   margin: 8px 0 0;
 }
+
+/* Topic or radical view of a level's kanji (kanji-view-tabs.tsx): a segmented control under the
+   level switch. */
+.kanji-view-tabs {
+  display: inline-flex;
+  margin: 0 0 16px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+}
+.kanji-view-tabs a {
+  padding: 6px 16px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-weight: 600;
+  text-decoration: none;
+}
+.kanji-view-tabs a[aria-current="page"] {
+  background: var(--primary);
+  color: var(--surface);
+}
+/* A radical group's head: the radical large, its name and meaning, then count and practice. */
+.kanji-radical-head {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 8px 16px;
+  margin: 0 0 16px;
+}
+.kanji-radical-head h2 {
+  margin: 0;
+}
+.kanji-radical-big {
+  min-width: 72px;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-size: 40px;
+  line-height: 1.2;
+  text-align: center;
+}
+.kanji-radical-meaning,
+.kanji-radical-learnt {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+.kanji-radical-learnt a {
+  font-size: 1.15em;
+}
+.kanji-radical-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+/* The radical and sound-family lines of a kanji card. */
+.kanji-radical-line {
+  margin: 0 0 6px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.kanji-radical-label {
+  display: inline-block;
+  min-width: 4.5em;
+  color: var(--foreground);
+  font-weight: 600;
+}
+.kanji-radical-glyph {
+  color: var(--foreground);
+  font-size: 1.15em;
+}
+@media (max-width: 600px) {
+  .kanji-radical-head {
+    grid-template-columns: auto 1fr;
+  }
+  .kanji-radical-actions {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+/* Sound families on the Han-Viet page. */
+.phonetic-families {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.phonetic-families > li {
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.phonetic-families p {
+  margin: 0 0 6px;
+}
+.phonetic-family-component {
+  font-size: 28px;
+  line-height: 1;
+}

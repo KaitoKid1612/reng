@@ -4,6 +4,8 @@ Những thay đổi chính theo ngày, mới nhất ở trên. Báo cáo kiểm 
 
 ### 30/11/2026
 
+- **Kanji theo bộ thủ:** trang Kanji N5/N4 có thêm tab **Theo bộ** cạnh Theo chủ đề: mỗi bộ có tên Hán Việt, nghĩa, các chữ cùng bộ, ở N4 kèm chữ N5 đã học, và nút Luyện bộ này. Thẻ chữ ghi bộ và chữ cùng phần âm. Trang Đoán âm On có mục **Chữ cùng phần âm** (門問聞 モン, 持時 ジ, 代貸 タイ…). Bộ của 292 chữ tra theo Unicode Unihan ([BD](basic-design/kanji-practice.md#học-theo-bộ-thủ-và-chữ-cùng-phần-âm--30112026)).
+
 - **Rà giao diện đề thi thử:** trang bắt đầu liệt kê từng phần (số câu, số phút) và quy tắc thành gạch đầu dòng; lúc thi có dải các phần (✓ phần đã khoá, phần đang làm, phần sau kèm số phút) và tiến độ tính theo phần; kết quả mở đầu bằng tổng /180 cạnh ba thanh điểm có vạch mức cần đạt, bỏ ô phần trăm trùng lặp; đáp án sai tô đỏ; đề đã nộp ghi "Bạn đã nộp đề này" và chủ lớp tự học có nút Làm lại đề này; nút Mở lại ở trang Luyện đề chỉ hiện khi đã làm xong đề ([BD](basic-design/exam-center.md#giờ-từng-phần-làm-lại-và-phiếu-điểm--30112026)).
 
 - **Đề thi thử chạy như kỳ thi thật:** mỗi phần một giờ riêng (N4 25/55/35, N5 20/40/30 phút), trang chỉ hiện câu của phần đang làm; hết giờ phần nào thì phần đó khoá và tự sang phần sau, nộp sớm bằng **Nộp phần này** thì sang phần sau ngay với đủ giờ; không quay lại phần đã qua, server cũng không nhận đáp án cho phần đã khoá. Chủ lớp có nút **Mở lại** cạnh mọi đề đã mở để làm lại cùng đề ("… — lần 2"), kết quả lần trước giữ nguyên. Kết quả trình bày như phiếu điểm JLPT (ngôn ngữ – đọc hiểu /120 sàn 38, nghe /60 sàn 19, tổng /180, mỗi dòng Đạt/Chưa đạt). Đề đã hết giờ mà chưa nộp ở trang Luyện đề hiện "Hết giờ, xem kết quả" ([BD](basic-design/exam-center.md#giờ-từng-phần-làm-lại-và-phiếu-điểm--30112026)).

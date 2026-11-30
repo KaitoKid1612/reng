@@ -57,7 +57,7 @@ Tên file và thư mục dùng tiếng Anh; ngôn ngữ nội dung tài liệu v
 | Luyện đề JLPT: đề chính thức, đề Reng đúng cấu trúc đề thật, thư viện đề của lớp (19/11/2026) | [BD](basic-design/exam-center.md) | [DD](detail-design/phase-3.md#thi-thử-jlpt--09112026) | [kiểm chứng](testing/exam-center-2026-11-19.md) |
 | Lộ trình khóa học trên trang lớp, bảng xếp hạng tuần giữa các lớp của một giáo viên (20/11/2026) | [BD](basic-design/learner-motivation.md) | — | [kiểm chứng](testing/learner-motivation-2026-11-20.md) |
 | Từ vựng N4 theo chủ đề, luyện theo dạng đề (19/11/2026) | [BD](basic-design/jlpt-vocab.md) | — | [kiểm chứng](testing/jlpt-vocab-2026-11-19.md) |
-| Luyện kanji theo bài; Kanji N5/N4 theo cấp có âm Hán Việt và mẹo nhớ (18/11/2026) | [BD](basic-design/kanji-practice.md), [Kanji N5/N4](basic-design/kanji-practice.md#kanji-n5n4-theo-cấp--18112026) | — | [kiểm chứng](testing/jlpt-kanji-2026-11-18.md) |
+| Luyện kanji theo bài; Kanji N5/N4 theo cấp có âm Hán Việt và mẹo nhớ (18/11/2026); theo bộ thủ, chữ cùng phần âm (30/11/2026) | [BD](basic-design/kanji-practice.md), [Kanji N5/N4](basic-design/kanji-practice.md#kanji-n5n4-theo-cấp--18112026), [theo bộ](basic-design/kanji-practice.md#học-theo-bộ-thủ-và-chữ-cùng-phần-âm--30112026) | — | [kiểm chứng](testing/jlpt-kanji-2026-11-18.md), [theo bộ](testing/kanji-radicals-2026-11-30.md) |
 | Tự nộp lượt bỏ dở khi hết hạn (05/11/2026) | [BD](basic-design/phase-3.md#tự-nộp-lượt-còn-mở-khi-hết-hạn--05112026) | [DD](detail-design/phase-3.md#tự-nộp-lượt-còn-mở-khi-hết-hạn--05112026) | [rà soát](testing/system-review-2026-11-05.md) |
 | Furigana trong bài tập (05/11/2026) | [BD](basic-design/phase-3.md#furigana-trong-bài-tập--05112026) | [DD](detail-design/phase-3.md#furigana-trong-bài-tập--05112026) | [rà soát](testing/system-review-2026-11-05.md) |
 | Sửa lỗi hiển thị bài đã giao (05/11/2026) | [BD](basic-design/phase-3.md#sửa-lỗi-hiển-thị-bài-đã-giao--05112026) | [DD](detail-design/phase-3.md#sửa-lỗi-hiển-thị-bài-đã-giao--05112026) | [rà soát](testing/system-review-2026-11-05.md) |
@@ -112,6 +112,7 @@ Mới nhất ở trên. Mỗi báo cáo ghi trạng thái lúc viết; phần "c
 - Độ khó, độ lặp và phạm vi N4 27/11/2026: [chấm độ khó so với đề thật, lịch sử bài hằng ngày, câu bổ sung](testing/n4-difficulty-coverage-2026-11-27.md).
 - Giao diện toàn site 18/11/2026: [bố cục mọi trang với khách, học viên, giáo viên và toàn bộ E2E](testing/site-ui-audit-2026-11-18.md).
 - Kanji N5/N4 theo cấp: [dữ liệu, soát độc lập và kiểm chứng trang](testing/jlpt-kanji-2026-11-18.md).
+- Kanji theo bộ thủ và chữ cùng phần âm: [dữ liệu bộ theo Unihan, kiểm chứng trang](testing/kanji-radicals-2026-11-30.md).
 - Bài hằng ngày theo cấu trúc đề JLPT: [phân tích độ lặp, nguồn số câu từng もんだい, kiểm chứng bộ chọn câu và ngân hàng N4 theo dạng đề](testing/jlpt-daily-format-2026-11-13.md).
 
 ### 11/11/2026

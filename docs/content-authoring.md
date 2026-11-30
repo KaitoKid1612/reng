@@ -202,7 +202,7 @@ Ngày 16/11/2026 có thêm mục **Mẹo học và thi JLPT N4** (khóa `n4-tips
 
 ## Kanji N5/N4 (trang Tự học)
 
-Dữ liệu trang `/jlpt-kanji/n5` và `/jlpt-kanji/n4` nằm trong `content/kanji/n5.json` và `content/kanji/n4.json`. Sửa file rồi deploy; không cần database. Luật đầy đủ ở [BD luyện kanji](basic-design/kanji-practice.md#kanji-n5n4-theo-cấp--18112026).
+Dữ liệu trang `/jlpt-kanji/n5` và `/jlpt-kanji/n4` nằm trong `content/kanji/n5.json` và `content/kanji/n4.json`. Sửa file rồi deploy; không cần database. Thêm chữ mới thì ghi `radical` là số bộ Khang Hy của chữ (tra `kRSUnicode` trong Unihan); bộ chưa có trong `content/kanji/radicals.json` thì thêm vào đó (tên Hán Việt, nghĩa, dạng biến thể), build báo lỗi nếu thiếu. Nhóm chữ cùng phần âm ở `content/kanji/phonetic-families.json` chỉ nhận chữ có cùng âm On trong thẻ. Luật đầy đủ ở [BD luyện kanji](basic-design/kanji-practice.md#kanji-n5n4-theo-cấp--18112026).
 
 - Viết mẹo nhớ của riêng Reng, tối đa 220 ký tự. Gọi đúng tên bộ có thật trong chữ (bộ nhân đứng 亻, bộ thủy 氵, bộ ngôn 言…) và nối với âm Hán Việt, nghĩa. Không chép mẹo từ sách hoặc trang khác.
 - Từ ví dụ chỉ dùng kanji cùng cấp hoặc cấp dưới; phần còn lại viết kana. Thêm chữ mới phải đặt đúng nhóm, theo thứ tự nhóm.

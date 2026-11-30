@@ -110,3 +110,21 @@ Luật:
 - Dạng Chọn cách đọc cũng có ở trang luyện kanji theo bài (K1), nhưng ở đó không được chọn sẵn.
 
 Kiểm chứng: `tests/kanji-practice.test.ts`, `e2e/kanji.spec.ts`; kết quả ở [rà soát 30/10](../testing/code-review-2026-10-30.md).
+
+## Học theo bộ thủ và chữ cùng phần âm — 30/11/2026
+
+Người dùng thấy học từng chữ theo chủ đề chưa đủ, muốn học theo bộ. Lựa chọn của người dùng: **thêm tab Theo bộ**, giữ tab Theo chủ đề (nhóm chủ đề gắn với từ vựng và cách đề hỏi, và còn 6 ngày tới kỳ thi 06/12/2026 nên không đổi cách ôn đang dùng).
+
+| URL | Hành vi |
+|---|---|
+| `/jlpt-kanji/n5/radicals`, `/jlpt-kanji/n4/radicals` | Cùng chuyển cấp như trang chủ đề, thêm nút **Theo chủ đề / Theo bộ** ở cả hai trang. Hàng nút bộ ("人・亻 Nhân (11)"), mỗi lần hiện một bộ: chữ bộ to, tên Hán Việt, nghĩa, câu "chữ có bộ này thường liên quan tới …", số chữ, **Luyện bộ này**. Ở N4 có thêm "Đã học ở N5" (chữ N5 cùng bộ, link tới thẻ). Bộ chỉ có một chữ ở cấp đó gom vào nhóm **Bộ khác**; thẻ chữ ghi bộ của nó |
+| Thẻ chữ (cả hai tab) | Thêm dòng **Bộ** (dạng bộ, tên, nghĩa) và, nếu có, **Cùng âm** (chữ cùng phần âm và âm On chung) |
+| `/jlpt-kanji/[level]/practice?radical=<số bộ>` | Luyện các từ của các chữ thuộc bộ đó; tiêu đề "Luyện kanji N4: bộ Nhân 人・亻", nút Xem mẹo nhớ quay về đúng bộ |
+| `/jlpt-kanji/han-viet#cung-phan-am` | Mục 4 **Chữ cùng phần âm**: 10 nhóm (門問聞 モン, 持時 ジ, 池地 チ, 経軽 ケイ, 先洗 セン, 代貸 タイ, 市姉 シ, 記起 キ, 動働 ドウ, 反飯 ハン), mỗi nhóm kèm âm Hán Việt, âm On từng chữ và một câu giải thích |
+
+Dữ liệu và luật:
+
+- Mỗi chữ trong `content/kanji/n5.json`, `n4.json` có `radical`: số bộ Khang Hy theo trường `kRSUnicode` của Unicode Unihan 16.0 (tra một lần lúc soạn, không đưa Unihan vào repo). 292 chữ thuộc 120 bộ; 60 bộ có từ hai chữ trở lên, gom 232 chữ.
+- `content/kanji/radicals.json`: 120 bộ, mỗi bộ có dạng Khang Hy, dạng biến thể trong chữ (人 → 亻, 水 → 氵, 辵 → 辶, 艸 → 艹…), tên Hán Việt và nghĩa do Reng viết. Bộ chỉ để tra từ điển (一 丨 丶 丿 乙 亅 二 亠 八 冂 十) có `structural`: trang nói rõ các chữ trong nhóm không cùng nghĩa và xếp các bộ này sau các bộ có nghĩa.
+- `content/kanji/phonetic-families.json`: chỉ nhận nhóm mà **mọi** chữ đều là chữ N5/N4 có âm On chung ghi trong thẻ; kiểm tra lúc build. Nhóm chỉ gần âm (主 住 注: シュ, ジュウ, チュウ) không đưa vào.
+- Bộ khác trong từ điển Nhật đôi khi xếp khác Khang Hy (ví dụ 聞 thuộc bộ Nhĩ 耳, không phải Môn 門); trang theo Khang Hy vì đó là cách tra từ điển chữ Hán.

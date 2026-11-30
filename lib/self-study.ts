@@ -93,6 +93,8 @@ export const SELF_STUDY_PATHS: readonly string[] = [
   ...SELF_STUDY_SUBJECTS.flatMap((subject) => subject.tools.map((tool) => tool.href)),
   // The other pages of the kanji tool, whose card links to the N5 list.
   "/jlpt-kanji/n4",
+  "/jlpt-kanji/n5/radicals",
+  "/jlpt-kanji/n4/radicals",
   "/jlpt-kanji/n5/practice",
   "/jlpt-kanji/n4/practice",
   "/jlpt-kanji/han-viet",

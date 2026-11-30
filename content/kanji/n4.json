@@ -69,6 +69,7 @@
   "items": [
     {
       "kanji": "朝",
+      "radical": 74,
       "group": "time-seasons",
       "hanViet": "Triều",
       "meaning": "buổi sáng",
@@ -95,6 +96,7 @@
     },
     {
       "kanji": "昼",
+      "radical": 72,
       "group": "time-seasons",
       "hanViet": "Trú",
       "meaning": "ban ngày, buổi trưa",
@@ -122,6 +124,7 @@
     },
     {
       "kanji": "夕",
+      "radical": 36,
       "group": "time-seasons",
       "hanViet": "Tịch",
       "meaning": "buổi chiều tối",
@@ -149,6 +152,7 @@
     },
     {
       "kanji": "夜",
+      "radical": 36,
       "group": "time-seasons",
       "hanViet": "Dạ",
       "meaning": "ban đêm, buổi tối",
@@ -181,6 +185,7 @@
     },
     {
       "kanji": "春",
+      "radical": 72,
       "group": "time-seasons",
       "hanViet": "Xuân",
       "meaning": "mùa xuân",
@@ -207,6 +212,7 @@
     },
     {
       "kanji": "夏",
+      "radical": 35,
       "group": "time-seasons",
       "hanViet": "Hạ",
       "meaning": "mùa hè",
@@ -228,6 +234,7 @@
     },
     {
       "kanji": "秋",
+      "radical": 115,
       "group": "time-seasons",
       "hanViet": "Thu",
       "meaning": "mùa thu",
@@ -265,6 +272,7 @@
     },
     {
       "kanji": "冬",
+      "radical": 15,
       "group": "time-seasons",
       "hanViet": "Đông",
       "meaning": "mùa đông",
@@ -292,6 +300,7 @@
     },
     {
       "kanji": "早",
+      "radical": 72,
       "group": "time-seasons",
       "hanViet": "Tảo",
       "meaning": "sớm",
@@ -319,6 +328,7 @@
     },
     {
       "kanji": "去",
+      "radical": 28,
       "group": "time-seasons",
       "hanViet": "Khứ",
       "meaning": "đi qua, đã qua",
@@ -335,6 +345,7 @@
     },
     {
       "kanji": "度",
+      "radical": 53,
       "group": "time-seasons",
       "hanViet": "Độ",
       "meaning": "lần, độ",
@@ -367,6 +378,7 @@
     },
     {
       "kanji": "回",
+      "radical": 31,
       "group": "time-seasons",
       "hanViet": "Hồi",
       "meaning": "lần, vòng; quay",
@@ -393,6 +405,7 @@
     },
     {
       "kanji": "代",
+      "radical": 9,
       "group": "time-seasons",
       "hanViet": "Đại",
       "meaning": "thay thế; thời đại; tiền phí",
@@ -429,6 +442,7 @@
     },
     {
       "kanji": "家",
+      "radical": 40,
       "group": "family",
       "hanViet": "Gia",
       "meaning": "nhà, gia đình",
@@ -455,6 +469,7 @@
     },
     {
       "kanji": "族",
+      "radical": 70,
       "group": "family",
       "hanViet": "Tộc",
       "meaning": "dòng họ, nhóm người",
@@ -482,6 +497,7 @@
     },
     {
       "kanji": "兄",
+      "radical": 10,
       "group": "family",
       "hanViet": "Huynh",
       "meaning": "anh trai",
@@ -514,6 +530,7 @@
     },
     {
       "kanji": "弟",
+      "radical": 57,
       "group": "family",
       "hanViet": "Đệ",
       "meaning": "em trai",
@@ -541,6 +558,7 @@
     },
     {
       "kanji": "姉",
+      "radical": 38,
       "group": "family",
       "hanViet": "Tỷ",
       "meaning": "chị gái",
@@ -568,6 +586,7 @@
     },
     {
       "kanji": "妹",
+      "radical": 38,
       "group": "family",
       "hanViet": "Muội",
       "meaning": "em gái",
@@ -599,6 +618,7 @@
     },
     {
       "kanji": "親",
+      "radical": 147,
       "group": "family",
       "hanViet": "Thân",
       "meaning": "cha mẹ; thân thiết",
@@ -631,6 +651,7 @@
     },
     {
       "kanji": "私",
+      "radical": 115,
       "group": "family",
       "hanViet": "Tư",
       "meaning": "tôi; riêng tư",
@@ -662,6 +683,7 @@
     },
     {
       "kanji": "主",
+      "radical": 3,
       "group": "family",
       "hanViet": "Chủ",
       "meaning": "chủ; chính",
@@ -697,6 +719,7 @@
     },
     {
       "kanji": "自",
+      "radical": 132,
       "group": "family",
       "hanViet": "Tự",
       "meaning": "tự mình",
@@ -728,6 +751,7 @@
     },
     {
       "kanji": "者",
+      "radical": 125,
       "group": "family",
       "hanViet": "Giả",
       "meaning": "người (làm việc gì)",
@@ -765,6 +789,7 @@
     },
     {
       "kanji": "体",
+      "radical": 9,
       "group": "body-health",
       "hanViet": "Thể",
       "meaning": "cơ thể",
@@ -792,6 +817,7 @@
     },
     {
       "kanji": "頭",
+      "radical": 181,
       "group": "body-health",
       "hanViet": "Đầu",
       "meaning": "cái đầu",
@@ -823,6 +849,7 @@
     },
     {
       "kanji": "顔",
+      "radical": 181,
       "group": "body-health",
       "hanViet": "Nhan",
       "meaning": "khuôn mặt",
@@ -854,6 +881,7 @@
     },
     {
       "kanji": "首",
+      "radical": 185,
       "group": "body-health",
       "hanViet": "Thủ",
       "meaning": "cổ; đầu",
@@ -885,6 +913,7 @@
     },
     {
       "kanji": "心",
+      "radical": 61,
       "group": "body-health",
       "hanViet": "Tâm",
       "meaning": "trái tim, tấm lòng",
@@ -912,6 +941,7 @@
     },
     {
       "kanji": "力",
+      "radical": 19,
       "group": "body-health",
       "hanViet": "Lực",
       "meaning": "sức mạnh",
@@ -943,6 +973,7 @@
     },
     {
       "kanji": "声",
+      "radical": 33,
       "group": "body-health",
       "hanViet": "Thanh",
       "meaning": "tiếng, giọng nói",
@@ -970,6 +1001,7 @@
     },
     {
       "kanji": "病",
+      "radical": 104,
       "group": "body-health",
       "hanViet": "Bệnh",
       "meaning": "bệnh",
@@ -1001,6 +1033,7 @@
     },
     {
       "kanji": "医",
+      "radical": 23,
       "group": "body-health",
       "hanViet": "Y",
       "meaning": "y, chữa bệnh",
@@ -1038,6 +1071,7 @@
     },
     {
       "kanji": "薬",
+      "radical": 140,
       "group": "body-health",
       "hanViet": "Dược",
       "meaning": "thuốc",
@@ -1065,6 +1099,7 @@
     },
     {
       "kanji": "死",
+      "radical": 78,
       "group": "body-health",
       "hanViet": "Tử",
       "meaning": "chết",
@@ -1081,6 +1116,7 @@
     },
     {
       "kanji": "院",
+      "radical": 170,
       "group": "body-health",
       "hanViet": "Viện",
       "meaning": "viện, tòa nhà lớn",
@@ -1107,6 +1143,7 @@
     },
     {
       "kanji": "料",
+      "radical": 68,
       "group": "food",
       "hanViet": "Liệu",
       "meaning": "nguyên liệu; tiền phí",
@@ -1134,6 +1171,7 @@
     },
     {
       "kanji": "理",
+      "radical": 96,
       "group": "food",
       "hanViet": "Lý",
       "meaning": "lý lẽ, sắp xếp",
@@ -1161,6 +1199,7 @@
     },
     {
       "kanji": "茶",
+      "radical": 140,
       "group": "food",
       "hanViet": "Trà",
       "meaning": "trà",
@@ -1188,6 +1227,7 @@
     },
     {
       "kanji": "飯",
+      "radical": 184,
       "group": "food",
       "hanViet": "Phạn",
       "meaning": "cơm, bữa ăn",
@@ -1219,6 +1259,7 @@
     },
     {
       "kanji": "肉",
+      "radical": 130,
       "group": "food",
       "hanViet": "Nhục",
       "meaning": "thịt",
@@ -1246,6 +1287,7 @@
     },
     {
       "kanji": "菜",
+      "radical": 140,
       "group": "food",
       "hanViet": "Thái",
       "meaning": "rau",
@@ -1272,6 +1314,7 @@
     },
     {
       "kanji": "味",
+      "radical": 30,
       "group": "food",
       "hanViet": "Vị",
       "meaning": "vị; ý nghĩa",
@@ -1305,6 +1348,7 @@
     },
     {
       "kanji": "牛",
+      "radical": 93,
       "group": "food",
       "hanViet": "Ngưu",
       "meaning": "con bò",
@@ -1336,6 +1380,7 @@
     },
     {
       "kanji": "洋",
+      "radical": 85,
       "group": "food",
       "hanViet": "Dương",
       "meaning": "đại dương; phương Tây",
@@ -1368,6 +1413,7 @@
     },
     {
       "kanji": "店",
+      "radical": 53,
       "group": "shopping-colors",
       "hanViet": "Điếm",
       "meaning": "cửa hàng",
@@ -1410,6 +1456,7 @@
     },
     {
       "kanji": "売",
+      "radical": 33,
       "group": "shopping-colors",
       "hanViet": "Mại",
       "meaning": "bán",
@@ -1442,6 +1489,7 @@
     },
     {
       "kanji": "品",
+      "radical": 30,
       "group": "shopping-colors",
       "hanViet": "Phẩm",
       "meaning": "hàng hóa, đồ vật",
@@ -1468,6 +1516,7 @@
     },
     {
       "kanji": "物",
+      "radical": 93,
       "group": "shopping-colors",
       "hanViet": "Vật",
       "meaning": "vật, đồ",
@@ -1494,6 +1543,7 @@
     },
     {
       "kanji": "服",
+      "radical": 74,
       "group": "shopping-colors",
       "hanViet": "Phục",
       "meaning": "quần áo",
@@ -1515,6 +1565,7 @@
     },
     {
       "kanji": "着",
+      "radical": 109,
       "group": "shopping-colors",
       "hanViet": "Trước",
       "meaning": "mặc; đến nơi",
@@ -1547,6 +1598,7 @@
     },
     {
       "kanji": "紙",
+      "radical": 120,
       "group": "shopping-colors",
       "hanViet": "Chỉ",
       "meaning": "giấy",
@@ -1574,6 +1626,7 @@
     },
     {
       "kanji": "色",
+      "radical": 139,
       "group": "shopping-colors",
       "hanViet": "Sắc",
       "meaning": "màu sắc",
@@ -1600,6 +1653,7 @@
     },
     {
       "kanji": "赤",
+      "radical": 155,
       "group": "shopping-colors",
       "hanViet": "Xích",
       "meaning": "màu đỏ",
@@ -1621,6 +1675,7 @@
     },
     {
       "kanji": "青",
+      "radical": 174,
       "group": "shopping-colors",
       "hanViet": "Thanh",
       "meaning": "màu xanh",
@@ -1659,6 +1714,7 @@
     },
     {
       "kanji": "黒",
+      "radical": 203,
       "group": "shopping-colors",
       "hanViet": "Hắc",
       "meaning": "màu đen",
@@ -1692,6 +1748,7 @@
     },
     {
       "kanji": "屋",
+      "radical": 44,
       "group": "places",
       "hanViet": "Ốc",
       "meaning": "nhà; cửa hiệu",
@@ -1724,6 +1781,7 @@
     },
     {
       "kanji": "室",
+      "radical": 40,
       "group": "places",
       "hanViet": "Thất",
       "meaning": "căn phòng",
@@ -1751,6 +1809,7 @@
     },
     {
       "kanji": "堂",
+      "radical": 32,
       "group": "places",
       "hanViet": "Đường",
       "meaning": "gian nhà lớn",
@@ -1779,6 +1838,7 @@
     },
     {
       "kanji": "館",
+      "radical": 184,
       "group": "places",
       "hanViet": "Quán",
       "meaning": "tòa nhà",
@@ -1815,6 +1875,7 @@
     },
     {
       "kanji": "門",
+      "radical": 169,
       "group": "places",
       "hanViet": "Môn",
       "meaning": "cổng",
@@ -1842,6 +1903,7 @@
     },
     {
       "kanji": "所",
+      "radical": 63,
       "group": "places",
       "hanViet": "Sở",
       "meaning": "nơi chốn",
@@ -1868,6 +1930,7 @@
     },
     {
       "kanji": "場",
+      "radical": 32,
       "group": "places",
       "hanViet": "Trường",
       "meaning": "nơi, bãi",
@@ -1904,6 +1967,7 @@
     },
     {
       "kanji": "台",
+      "radical": 30,
       "group": "places",
       "hanViet": "Đài",
       "meaning": "bệ, bục; cái (đếm máy, xe)",
@@ -1930,6 +1994,7 @@
     },
     {
       "kanji": "図",
+      "radical": 31,
       "group": "places",
       "hanViet": "Đồ",
       "meaning": "hình vẽ, bản đồ",
@@ -1957,6 +2022,7 @@
     },
     {
       "kanji": "銀",
+      "radical": 167,
       "group": "places",
       "hanViet": "Ngân",
       "meaning": "bạc",
@@ -1988,6 +2054,7 @@
     },
     {
       "kanji": "港",
+      "radical": 85,
       "group": "places",
       "hanViet": "Cảng",
       "meaning": "bến cảng",
@@ -2015,6 +2082,7 @@
     },
     {
       "kanji": "市",
+      "radical": 50,
       "group": "towns",
       "hanViet": "Thị",
       "meaning": "thành phố; chợ",
@@ -2042,6 +2110,7 @@
     },
     {
       "kanji": "区",
+      "radical": 23,
       "group": "towns",
       "hanViet": "Khu",
       "meaning": "quận, khu vực",
@@ -2069,6 +2138,7 @@
     },
     {
       "kanji": "町",
+      "radical": 102,
       "group": "towns",
       "hanViet": "Đinh",
       "meaning": "thị trấn, khu phố",
@@ -2090,6 +2160,7 @@
     },
     {
       "kanji": "村",
+      "radical": 75,
       "group": "towns",
       "hanViet": "Thôn",
       "meaning": "làng",
@@ -2121,6 +2192,7 @@
     },
     {
       "kanji": "県",
+      "radical": 109,
       "group": "towns",
       "hanViet": "Huyện",
       "meaning": "tỉnh (ở Nhật)",
@@ -2152,6 +2224,7 @@
     },
     {
       "kanji": "都",
+      "radical": 163,
       "group": "towns",
       "hanViet": "Đô",
       "meaning": "thủ đô, đô thị",
@@ -2184,6 +2257,7 @@
     },
     {
       "kanji": "京",
+      "radical": 8,
       "group": "towns",
       "hanViet": "Kinh",
       "meaning": "kinh đô",
@@ -2211,6 +2285,7 @@
     },
     {
       "kanji": "住",
+      "radical": 9,
       "group": "towns",
       "hanViet": "Trú",
       "meaning": "ở, cư trú",
@@ -2242,6 +2317,7 @@
     },
     {
       "kanji": "地",
+      "radical": 32,
       "group": "towns",
       "hanViet": "Địa",
       "meaning": "đất, vùng",
@@ -2278,6 +2354,7 @@
     },
     {
       "kanji": "世",
+      "radical": 1,
       "group": "towns",
       "hanViet": "Thế",
       "meaning": "đời, thế gian",
@@ -2299,6 +2376,7 @@
     },
     {
       "kanji": "界",
+      "radical": 102,
       "group": "towns",
       "hanViet": "Giới",
       "meaning": "ranh giới",
@@ -2325,6 +2403,7 @@
     },
     {
       "kanji": "民",
+      "radical": 83,
       "group": "towns",
       "hanViet": "Dân",
       "meaning": "người dân",
@@ -2352,6 +2431,7 @@
     },
     {
       "kanji": "風",
+      "radical": 182,
       "group": "nature",
       "hanViet": "Phong",
       "meaning": "gió",
@@ -2373,6 +2453,7 @@
     },
     {
       "kanji": "雪",
+      "radical": 173,
       "group": "nature",
       "hanViet": "Tuyết",
       "meaning": "tuyết",
@@ -2414,6 +2495,7 @@
     },
     {
       "kanji": "雲",
+      "radical": 173,
       "group": "nature",
       "hanViet": "Vân",
       "meaning": "mây",
@@ -2450,6 +2532,7 @@
     },
     {
       "kanji": "光",
+      "radical": 10,
       "group": "nature",
       "hanViet": "Quang",
       "meaning": "ánh sáng",
@@ -2482,6 +2565,7 @@
     },
     {
       "kanji": "海",
+      "radical": 85,
       "group": "nature",
       "hanViet": "Hải",
       "meaning": "biển",
@@ -2513,6 +2597,7 @@
     },
     {
       "kanji": "池",
+      "radical": 85,
       "group": "nature",
       "hanViet": "Trì",
       "meaning": "ao",
@@ -2544,6 +2629,7 @@
     },
     {
       "kanji": "森",
+      "radical": 75,
       "group": "nature",
       "hanViet": "Sâm",
       "meaning": "rừng rậm",
@@ -2566,6 +2652,7 @@
     },
     {
       "kanji": "林",
+      "radical": 75,
       "group": "nature",
       "hanViet": "Lâm",
       "meaning": "rừng thưa",
@@ -2588,6 +2675,7 @@
     },
     {
       "kanji": "石",
+      "radical": 112,
       "group": "nature",
       "hanViet": "Thạch",
       "meaning": "đá",
@@ -2616,6 +2704,7 @@
     },
     {
       "kanji": "野",
+      "radical": 166,
       "group": "nature",
       "hanViet": "Dã",
       "meaning": "cánh đồng",
@@ -2638,6 +2727,7 @@
     },
     {
       "kanji": "犬",
+      "radical": 94,
       "group": "nature",
       "hanViet": "Khuyển",
       "meaning": "con chó",
@@ -2669,6 +2759,7 @@
     },
     {
       "kanji": "鳥",
+      "radical": 196,
       "group": "nature",
       "hanViet": "Điểu",
       "meaning": "con chim",
@@ -2704,6 +2795,7 @@
     },
     {
       "kanji": "運",
+      "radical": 162,
       "group": "movement",
       "hanViet": "Vận",
       "meaning": "vận chuyển; vận may",
@@ -2736,6 +2828,7 @@
     },
     {
       "kanji": "転",
+      "radical": 159,
       "group": "movement",
       "hanViet": "Chuyển",
       "meaning": "lăn, quay; chuyển",
@@ -2772,6 +2865,7 @@
     },
     {
       "kanji": "乗",
+      "radical": 4,
       "group": "movement",
       "hanViet": "Thừa",
       "meaning": "lên (xe), cưỡi",
@@ -2793,6 +2887,7 @@
     },
     {
       "kanji": "走",
+      "radical": 156,
       "group": "movement",
       "hanViet": "Tẩu",
       "meaning": "chạy",
@@ -2815,6 +2910,7 @@
     },
     {
       "kanji": "歩",
+      "radical": 77,
       "group": "movement",
       "hanViet": "Bộ",
       "meaning": "đi bộ",
@@ -2836,6 +2932,7 @@
     },
     {
       "kanji": "止",
+      "radical": 77,
       "group": "movement",
       "hanViet": "Chỉ",
       "meaning": "dừng lại",
@@ -2872,6 +2969,7 @@
     },
     {
       "kanji": "急",
+      "radical": 61,
       "group": "movement",
       "hanViet": "Cấp",
       "meaning": "gấp, vội",
@@ -2914,6 +3012,7 @@
     },
     {
       "kanji": "通",
+      "radical": 162,
       "group": "movement",
       "hanViet": "Thông",
       "meaning": "đi qua, thông suốt",
@@ -2945,6 +3044,7 @@
     },
     {
       "kanji": "進",
+      "radical": 162,
       "group": "movement",
       "hanViet": "Tiến",
       "meaning": "tiến lên",
@@ -2961,6 +3061,7 @@
     },
     {
       "kanji": "送",
+      "radical": 162,
       "group": "movement",
       "hanViet": "Tống",
       "meaning": "gửi, tiễn",
@@ -2983,6 +3084,7 @@
     },
     {
       "kanji": "帰",
+      "radical": 50,
       "group": "movement",
       "hanViet": "Quy",
       "meaning": "trở về",
@@ -3010,6 +3112,7 @@
     },
     {
       "kanji": "旅",
+      "radical": 70,
       "group": "movement",
       "hanViet": "Lữ",
       "meaning": "chuyến đi xa",
@@ -3042,6 +3145,7 @@
     },
     {
       "kanji": "動",
+      "radical": 19,
       "group": "movement",
       "hanViet": "Động",
       "meaning": "chuyển động",
@@ -3074,6 +3178,7 @@
     },
     {
       "kanji": "起",
+      "radical": 156,
       "group": "daily-actions",
       "hanViet": "Khởi",
       "meaning": "dậy; xảy ra",
@@ -3101,6 +3206,7 @@
     },
     {
       "kanji": "洗",
+      "radical": 85,
       "group": "daily-actions",
       "hanViet": "Tẩy",
       "meaning": "rửa, giặt",
@@ -3128,6 +3234,7 @@
     },
     {
       "kanji": "持",
+      "radical": 64,
       "group": "daily-actions",
       "hanViet": "Trì",
       "meaning": "cầm, có",
@@ -3168,6 +3275,7 @@
     },
     {
       "kanji": "待",
+      "radical": 60,
       "group": "daily-actions",
       "hanViet": "Đãi",
       "meaning": "chờ đợi",
@@ -3198,6 +3306,7 @@
     },
     {
       "kanji": "使",
+      "radical": 9,
       "group": "daily-actions",
       "hanViet": "Sử",
       "meaning": "dùng; sai khiến",
@@ -3225,6 +3334,7 @@
     },
     {
       "kanji": "作",
+      "radical": 9,
       "group": "daily-actions",
       "hanViet": "Tác",
       "meaning": "làm, tạo ra",
@@ -3252,6 +3362,7 @@
     },
     {
       "kanji": "始",
+      "radical": 38,
       "group": "daily-actions",
       "hanViet": "Thủy",
       "meaning": "bắt đầu",
@@ -3279,6 +3390,7 @@
     },
     {
       "kanji": "終",
+      "radical": 120,
       "group": "daily-actions",
       "hanViet": "Chung",
       "meaning": "kết thúc",
@@ -3310,6 +3422,7 @@
     },
     {
       "kanji": "開",
+      "radical": 169,
       "group": "daily-actions",
       "hanViet": "Khai",
       "meaning": "mở",
@@ -3345,6 +3458,7 @@
     },
     {
       "kanji": "集",
+      "radical": 172,
       "group": "daily-actions",
       "hanViet": "Tập",
       "meaning": "tập hợp",
@@ -3372,6 +3486,7 @@
     },
     {
       "kanji": "借",
+      "radical": 9,
       "group": "daily-actions",
       "hanViet": "Tá",
       "meaning": "mượn",
@@ -3388,6 +3503,7 @@
     },
     {
       "kanji": "貸",
+      "radical": 154,
       "group": "daily-actions",
       "hanViet": "Thải",
       "meaning": "cho mượn",
@@ -3424,6 +3540,7 @@
     },
     {
       "kanji": "切",
+      "radical": 18,
       "group": "daily-actions",
       "hanViet": "Thiết",
       "meaning": "cắt",
@@ -3462,6 +3579,7 @@
     },
     {
       "kanji": "引",
+      "radical": 57,
       "group": "daily-actions",
       "hanViet": "Dẫn",
       "meaning": "kéo",
@@ -3483,6 +3601,7 @@
     },
     {
       "kanji": "遠",
+      "radical": 162,
       "group": "qualities",
       "hanViet": "Viễn",
       "meaning": "xa",
@@ -3505,6 +3624,7 @@
     },
     {
       "kanji": "近",
+      "radical": 162,
       "group": "qualities",
       "hanViet": "Cận",
       "meaning": "gần",
@@ -3536,6 +3656,7 @@
     },
     {
       "kanji": "広",
+      "radical": 53,
       "group": "qualities",
       "hanViet": "Quảng",
       "meaning": "rộng",
@@ -3558,6 +3679,7 @@
     },
     {
       "kanji": "短",
+      "radical": 111,
       "group": "qualities",
       "hanViet": "Đoản",
       "meaning": "ngắn",
@@ -3580,6 +3702,7 @@
     },
     {
       "kanji": "低",
+      "radical": 9,
       "group": "qualities",
       "hanViet": "Đê",
       "meaning": "thấp",
@@ -3606,6 +3729,7 @@
     },
     {
       "kanji": "太",
+      "radical": 37,
       "group": "qualities",
       "hanViet": "Thái",
       "meaning": "béo, to",
@@ -3637,6 +3761,7 @@
     },
     {
       "kanji": "重",
+      "radical": 166,
       "group": "qualities",
       "hanViet": "Trọng",
       "meaning": "nặng; quan trọng",
@@ -3664,6 +3789,7 @@
     },
     {
       "kanji": "軽",
+      "radical": 159,
       "group": "qualities",
       "hanViet": "Khinh",
       "meaning": "nhẹ",
@@ -3690,6 +3816,7 @@
     },
     {
       "kanji": "強",
+      "radical": 57,
       "group": "qualities",
       "hanViet": "Cường",
       "meaning": "mạnh",
@@ -3711,6 +3838,7 @@
     },
     {
       "kanji": "弱",
+      "radical": 57,
       "group": "qualities",
       "hanViet": "Nhược",
       "meaning": "yếu",
@@ -3727,6 +3855,7 @@
     },
     {
       "kanji": "悪",
+      "radical": 61,
       "group": "feelings",
       "hanViet": "Ác",
       "meaning": "xấu (không tốt), tồi",
@@ -3743,6 +3872,7 @@
     },
     {
       "kanji": "暗",
+      "radical": 72,
       "group": "feelings",
       "hanViet": "Ám",
       "meaning": "tối",
@@ -3765,6 +3895,7 @@
     },
     {
       "kanji": "明",
+      "radical": 72,
       "group": "feelings",
       "hanViet": "Minh",
       "meaning": "sáng",
@@ -3791,6 +3922,7 @@
     },
     {
       "kanji": "寒",
+      "radical": 40,
       "group": "feelings",
       "hanViet": "Hàn",
       "meaning": "lạnh",
@@ -3807,6 +3939,7 @@
     },
     {
       "kanji": "暑",
+      "radical": 72,
       "group": "feelings",
       "hanViet": "Thử",
       "meaning": "nóng (thời tiết)",
@@ -3833,6 +3966,7 @@
     },
     {
       "kanji": "好",
+      "radical": 38,
       "group": "feelings",
       "hanViet": "Hảo",
       "meaning": "thích, tốt",
@@ -3854,6 +3988,7 @@
     },
     {
       "kanji": "正",
+      "radical": 77,
       "group": "feelings",
       "hanViet": "Chính",
       "meaning": "đúng, chính",
@@ -3881,6 +4016,7 @@
     },
     {
       "kanji": "不",
+      "radical": 1,
       "group": "feelings",
       "hanViet": "Bất",
       "meaning": "không",
@@ -3914,6 +4050,7 @@
     },
     {
       "kanji": "便",
+      "radical": 9,
       "group": "feelings",
       "hanViet": "Tiện",
       "meaning": "tiện lợi; thư từ",
@@ -3947,6 +4084,7 @@
     },
     {
       "kanji": "教",
+      "radical": 66,
       "group": "study",
       "hanViet": "Giáo",
       "meaning": "dạy",
@@ -3979,6 +4117,7 @@
     },
     {
       "kanji": "習",
+      "radical": 124,
       "group": "study",
       "hanViet": "Tập",
       "meaning": "học, luyện",
@@ -4010,6 +4149,7 @@
     },
     {
       "kanji": "勉",
+      "radical": 19,
       "group": "study",
       "hanViet": "Miễn",
       "meaning": "cố gắng",
@@ -4032,6 +4172,7 @@
     },
     {
       "kanji": "研",
+      "radical": 112,
       "group": "study",
       "hanViet": "Nghiên",
       "meaning": "mài; nghiên cứu",
@@ -4048,6 +4189,7 @@
     },
     {
       "kanji": "究",
+      "radical": 116,
       "group": "study",
       "hanViet": "Cứu",
       "meaning": "tìm đến cùng",
@@ -4075,6 +4217,7 @@
     },
     {
       "kanji": "試",
+      "radical": 149,
       "group": "study",
       "hanViet": "Thí",
       "meaning": "thử, thi",
@@ -4117,6 +4260,7 @@
     },
     {
       "kanji": "験",
+      "radical": 187,
       "group": "study",
       "hanViet": "Nghiệm",
       "meaning": "kiểm nghiệm",
@@ -4158,6 +4302,7 @@
     },
     {
       "kanji": "質",
+      "radical": 154,
       "group": "study",
       "hanViet": "Chất",
       "meaning": "chất; hỏi",
@@ -4184,6 +4329,7 @@
     },
     {
       "kanji": "問",
+      "radical": 30,
       "group": "study",
       "hanViet": "Vấn",
       "meaning": "hỏi",
@@ -4219,6 +4365,7 @@
     },
     {
       "kanji": "題",
+      "radical": 181,
       "group": "study",
       "hanViet": "Đề",
       "meaning": "đề bài, chủ đề",
@@ -4250,6 +4397,7 @@
     },
     {
       "kanji": "答",
+      "radical": 118,
       "group": "study",
       "hanViet": "Đáp",
       "meaning": "trả lời",
@@ -4277,6 +4425,7 @@
     },
     {
       "kanji": "文",
+      "radical": 67,
       "group": "language-arts",
       "hanViet": "Văn",
       "meaning": "câu, văn, chữ",
@@ -4317,6 +4466,7 @@
     },
     {
       "kanji": "字",
+      "radical": 39,
       "group": "language-arts",
       "hanViet": "Tự",
       "meaning": "chữ",
@@ -4357,6 +4507,7 @@
     },
     {
       "kanji": "漢",
+      "radical": 85,
       "group": "language-arts",
       "hanViet": "Hán",
       "meaning": "Hán (Trung Hoa)",
@@ -4379,6 +4530,7 @@
     },
     {
       "kanji": "英",
+      "radical": 140,
       "group": "language-arts",
       "hanViet": "Anh",
       "meaning": "tinh hoa; nước Anh",
@@ -4406,6 +4558,7 @@
     },
     {
       "kanji": "記",
+      "radical": 149,
       "group": "language-arts",
       "hanViet": "Ký",
       "meaning": "ghi chép",
@@ -4443,6 +4596,7 @@
     },
     {
       "kanji": "説",
+      "radical": 149,
       "group": "language-arts",
       "hanViet": "Thuyết",
       "meaning": "giải thích, nói",
@@ -4480,6 +4634,7 @@
     },
     {
       "kanji": "歌",
+      "radical": 76,
       "group": "language-arts",
       "hanViet": "Ca",
       "meaning": "bài hát; hát",
@@ -4506,6 +4661,7 @@
     },
     {
       "kanji": "音",
+      "radical": 180,
       "group": "language-arts",
       "hanViet": "Âm",
       "meaning": "âm thanh",
@@ -4542,6 +4698,7 @@
     },
     {
       "kanji": "楽",
+      "radical": 75,
       "group": "language-arts",
       "hanViet": "Lạc, Nhạc",
       "meaning": "vui; âm nhạc; nhàn",
@@ -4580,6 +4737,7 @@
     },
     {
       "kanji": "映",
+      "radical": 72,
       "group": "language-arts",
       "hanViet": "Ánh",
       "meaning": "chiếu, phản chiếu",
@@ -4607,6 +4765,7 @@
     },
     {
       "kanji": "画",
+      "radical": 102,
       "group": "language-arts",
       "hanViet": "Họa",
       "meaning": "bức tranh; nét vẽ",
@@ -4645,6 +4804,7 @@
     },
     {
       "kanji": "写",
+      "radical": 14,
       "group": "language-arts",
       "hanViet": "Tả",
       "meaning": "chép, chụp",
@@ -4672,6 +4832,7 @@
     },
     {
       "kanji": "真",
+      "radical": 109,
       "group": "language-arts",
       "hanViet": "Chân",
       "meaning": "thật",
@@ -4708,6 +4869,7 @@
     },
     {
       "kanji": "意",
+      "radical": 61,
       "group": "thinking",
       "hanViet": "Ý",
       "meaning": "ý nghĩ, ý định",
@@ -4740,6 +4902,7 @@
     },
     {
       "kanji": "思",
+      "radical": 61,
       "group": "thinking",
       "hanViet": "Tư",
       "meaning": "nghĩ",
@@ -4771,6 +4934,7 @@
     },
     {
       "kanji": "考",
+      "radical": 125,
       "group": "thinking",
       "hanViet": "Khảo",
       "meaning": "suy nghĩ, cân nhắc",
@@ -4806,6 +4970,7 @@
     },
     {
       "kanji": "知",
+      "radical": 111,
       "group": "thinking",
       "hanViet": "Tri",
       "meaning": "biết",
@@ -4837,6 +5002,7 @@
     },
     {
       "kanji": "注",
+      "radical": 85,
       "group": "thinking",
       "hanViet": "Chú",
       "meaning": "rót; chú ý",
@@ -4863,6 +5029,7 @@
     },
     {
       "kanji": "計",
+      "radical": 149,
       "group": "thinking",
       "hanViet": "Kế",
       "meaning": "đo, tính toán",
@@ -4905,6 +5072,7 @@
     },
     {
       "kanji": "合",
+      "radical": 30,
       "group": "thinking",
       "hanViet": "Hợp",
       "meaning": "hợp, khớp",
@@ -4947,6 +5115,7 @@
     },
     {
       "kanji": "反",
+      "radical": 29,
       "group": "thinking",
       "hanViet": "Phản",
       "meaning": "ngược lại",
@@ -4975,6 +5144,7 @@
     },
     {
       "kanji": "対",
+      "radical": 41,
       "group": "thinking",
       "hanViet": "Đối",
       "meaning": "đối diện, đối với",
@@ -5003,6 +5173,7 @@
     },
     {
       "kanji": "同",
+      "radical": 30,
       "group": "thinking",
       "hanViet": "Đồng",
       "meaning": "giống nhau",
@@ -5030,6 +5201,7 @@
     },
     {
       "kanji": "別",
+      "radical": 18,
       "group": "thinking",
       "hanViet": "Biệt",
       "meaning": "khác; chia tay",
@@ -5051,6 +5223,7 @@
     },
     {
       "kanji": "特",
+      "radical": 93,
       "group": "thinking",
       "hanViet": "Đặc",
       "meaning": "đặc biệt",
@@ -5086,6 +5259,7 @@
     },
     {
       "kanji": "以",
+      "radical": 9,
       "group": "thinking",
       "hanViet": "Dĩ",
       "meaning": "lấy làm mốc",
@@ -5118,6 +5292,7 @@
     },
     {
       "kanji": "方",
+      "radical": 70,
       "group": "thinking",
       "hanViet": "Phương",
       "meaning": "hướng; cách; vị (người)",
@@ -5156,6 +5331,7 @@
     },
     {
       "kanji": "仕",
+      "radical": 9,
       "group": "work-society",
       "hanViet": "Sĩ",
       "meaning": "làm việc, phục vụ",
@@ -5191,6 +5367,7 @@
     },
     {
       "kanji": "事",
+      "radical": 6,
       "group": "work-society",
       "hanViet": "Sự",
       "meaning": "việc",
@@ -5223,6 +5400,7 @@
     },
     {
       "kanji": "働",
+      "radical": 9,
       "group": "work-society",
       "hanViet": "Động",
       "meaning": "lao động",
@@ -5245,6 +5423,7 @@
     },
     {
       "kanji": "員",
+      "radical": 30,
       "group": "work-society",
       "hanViet": "Viên",
       "meaning": "thành viên, nhân viên",
@@ -5282,6 +5461,7 @@
     },
     {
       "kanji": "工",
+      "radical": 48,
       "group": "work-society",
       "hanViet": "Công",
       "meaning": "thợ, công nghiệp",
@@ -5313,6 +5493,7 @@
     },
     {
       "kanji": "業",
+      "radical": 75,
       "group": "work-society",
       "hanViet": "Nghiệp",
       "meaning": "nghề, ngành",
@@ -5339,6 +5520,7 @@
     },
     {
       "kanji": "産",
+      "radical": 100,
       "group": "work-society",
       "hanViet": "Sản",
       "meaning": "sinh ra, sản xuất",
@@ -5365,6 +5547,7 @@
     },
     {
       "kanji": "経",
+      "radical": 120,
       "group": "work-society",
       "hanViet": "Kinh",
       "meaning": "trải qua",
@@ -5393,6 +5576,7 @@
     },
     {
       "kanji": "発",
+      "radical": 105,
       "group": "work-society",
       "hanViet": "Phát",
       "meaning": "phát ra, xuất phát",
@@ -5420,6 +5604,7 @@
     },
     {
       "kanji": "建",
+      "radical": 54,
       "group": "work-society",
       "hanViet": "Kiến",
       "meaning": "xây dựng",
@@ -5447,6 +5632,7 @@
     },
     {
       "kanji": "用",
+      "radical": 101,
       "group": "work-society",
       "hanViet": "Dụng",
       "meaning": "dùng, việc cần",
@@ -5478,6 +5664,7 @@
     },
     {
       "kanji": "有",
+      "radical": 74,
       "group": "work-society",
       "hanViet": "Hữu",
       "meaning": "có",

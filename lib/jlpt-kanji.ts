@@ -53,6 +53,8 @@ const lookalikeSchema = z
 const itemSchema = z
   .object({
     kanji: z.string().regex(/^\p{Script=Han}$/u),
+    // The character's radical (bộ thủ) by its Kangxi number, as Unicode's Unihan lists it.
+    radical: z.number().int().min(1).max(214),
     group: z.string().regex(/^[a-z][a-z0-9-]*$/),
     hanViet: z.string().min(1).max(30),
     meaning: z.string().min(1).max(80),
@@ -241,11 +243,13 @@ export function practiceWordsOf(
   data: JlptKanjiLevelData,
   groupId?: string,
   lookalikes: ReadonlyMap<string, readonly string[]> = new Map(),
+  // Only the kanji of this radical (the "Theo bộ" view), instead of a topic group.
+  radical?: number,
 ) {
   const seen = new Set<string>();
   const words: KanjiWord[] = [];
   for (const item of data.items) {
-    if (groupId && item.group !== groupId) {
+    if ((groupId && item.group !== groupId) || (radical && item.radical !== radical)) {
       continue;
     }
     item.words.forEach((word, index) => {
@@ -263,4 +267,133 @@ export function practiceWordsOf(
     });
   }
   return words;
+}
+
+// The radicals (bộ thủ) of the N5 and N4 kanji: the Kangxi form, the forms it takes inside a
+// character (人 → 亻), its Sino-Vietnamese name and meaning. A structural radical (一, 十…) only
+// files the character in a dictionary; its characters share no meaning.
+const radicalSchema = z
+  .object({
+    number: z.number().int().min(1).max(214),
+    char: z.string().regex(/^\p{Script=Han}$|^[\u2E80-\u2FDF]$/u),
+    variants: z
+      .array(z.string().regex(/^\p{Script=Han}$|^[\u2E80-\u2FDF]$/u))
+      .min(1)
+      .max(3)
+      .optional(),
+    name: z.string().min(1).max(20),
+    meaning: z.string().min(1).max(60),
+    structural: z.literal(true).optional(),
+  })
+  .strict();
+
+export type KanjiRadical = z.infer<typeof radicalSchema>;
+
+export function parseRadicals(input: unknown) {
+  return z
+    .object({ radicals: z.array(radicalSchema).min(1) })
+    .strict()
+    .superRefine((data, ctx) => {
+      const numbers = data.radicals.map((radical) => radical.number);
+      if (new Set(numbers).size !== numbers.length) {
+        ctx.addIssue({ code: "custom", path: ["radicals"], message: "Duplicate radical" });
+      }
+    })
+    .parse(input).radicals;
+}
+
+// Characters that share a sound component and the on reading it gives (青 晴 清 → セイ): with
+// the Sino-Vietnamese reading, one known character tells how to read the others.
+const familySchema = z
+  .object({
+    component: z.string().regex(/^\p{Script=Han}$/u),
+    reading: z.string().regex(KATAKANA),
+    members: z
+      .array(z.string().regex(/^\p{Script=Han}$/u))
+      .min(2)
+      .max(8),
+    note: z.string().min(10).max(200),
+  })
+  .strict();
+
+export type PhoneticFamily = z.infer<typeof familySchema>;
+
+/**
+ * Parses the sound families against the kanji of every level: each member must be a listed kanji
+ * that has the family's on reading, so a family never teaches a reading the card does not show.
+ */
+export function parsePhoneticFamilies(input: unknown, levels: readonly JlptKanjiLevelData[]) {
+  const byKanji = new Map(levels.flatMap((data) => data.items.map((item) => [item.kanji, item])));
+  return z
+    .object({ families: z.array(familySchema).min(1) })
+    .strict()
+    .superRefine((data, ctx) => {
+      for (const [index, family] of data.families.entries()) {
+        for (const member of family.members) {
+          const item = byKanji.get(member);
+          if (!item) {
+            ctx.addIssue({
+              code: "custom",
+              path: ["families", index],
+              message: `${member} is not an N5 or N4 kanji`,
+            });
+          } else if (!item.on.includes(family.reading)) {
+            ctx.addIssue({
+              code: "custom",
+              path: ["families", index],
+              message: `${member} is not read ${family.reading}`,
+            });
+          }
+        }
+        if (new Set(family.members).size !== family.members.length) {
+          ctx.addIssue({ code: "custom", path: ["families", index], message: "Duplicate member" });
+        }
+      }
+    })
+    .parse(input).families;
+}
+
+export interface RadicalGroup {
+  radical: KanjiRadical;
+  items: JlptKanji[];
+}
+
+/**
+ * A level's kanji by radical: radicals with a meaning before structural ones, then those with
+ * most characters, then by Kangxi number.
+ * Radicals with a single character at this level go together in `single`, so the radical view
+ * does not open one group per lone character.
+ */
+export function groupByRadical(
+  data: JlptKanjiLevelData,
+  radicals: ReadonlyMap<number, KanjiRadical>,
+) {
+  const byNumber = new Map<number, JlptKanji[]>();
+  for (const item of data.items) {
+    byNumber.set(item.radical, [...(byNumber.get(item.radical) ?? []), item]);
+  }
+  const groups: RadicalGroup[] = [...byNumber.entries()]
+    .map(([number, items]) => {
+      const radical = radicals.get(number);
+      if (!radical) {
+        throw new Error(`Radical ${number} is missing from the catalog`);
+      }
+      return { radical, items };
+    })
+    // Radicals that carry a meaning come first; 一 or 十 only file characters in a dictionary.
+    .sort(
+      (first, second) =>
+        Number(Boolean(first.radical.structural)) - Number(Boolean(second.radical.structural)) ||
+        second.items.length - first.items.length ||
+        first.radical.number - second.radical.number,
+    );
+  return {
+    shared: groups.filter((group) => group.items.length > 1),
+    single: groups.filter((group) => group.items.length === 1),
+  };
+}
+
+/** The radical's forms as a learner meets them: 人・亻. */
+export function radicalForms(radical: KanjiRadical) {
+  return [radical.char, ...(radical.variants ?? [])].join("・");
 }

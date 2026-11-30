@@ -2,6 +2,8 @@ import Link from "next/link";
 
 import { GroupSwitcher } from "@/components/self-study/group-switcher";
 import { JapaneseText } from "@/components/lessons/japanese-text";
+import { radicalForms } from "@/lib/jlpt-kanji";
+import { KANJI_RADICALS, phoneticFamilyOf } from "@/lib/kanji-data";
 
 import type { JlptKanji, JlptKanjiLevelData } from "@/lib/jlpt-kanji";
 
@@ -15,7 +17,11 @@ function withoutLeadingKanji(note: string, kanji: string) {
   return note.startsWith(kanji) ? note.slice(kanji.length).trimStart() : note;
 }
 
-function KanjiCard({ item }: { item: JlptKanji }) {
+/** One kanji: readings, words, memory tip, its radical and the characters that share its sound. */
+export function KanjiCard({ item }: { item: JlptKanji }) {
+  const radical = KANJI_RADICALS.get(item.radical);
+  const family = phoneticFamilyOf(item.kanji);
+  const others = family?.members.filter((member) => member !== item.kanji) ?? [];
   return (
     <li className="kanji-card" id={`kanji-${item.kanji}`}>
       <div className="kanji-card-head">
@@ -38,6 +44,24 @@ function KanjiCard({ item }: { item: JlptKanji }) {
           <dd lang="ja">{item.kun.join("、") || "—"}</dd>
         </div>
       </dl>
+      {radical && (
+        <p className="kanji-radical-line">
+          <span className="kanji-radical-label">Bộ</span>{" "}
+          <span lang="ja" className="kanji-radical-glyph">
+            {radicalForms(radical)}
+          </span>{" "}
+          {radical.name} ({radical.meaning})
+        </p>
+      )}
+      {family && (
+        <p className="kanji-radical-line">
+          <span className="kanji-radical-label">Cùng âm</span>{" "}
+          <span lang="ja" className="kanji-radical-glyph">
+            {others.join(" ")}
+          </span>{" "}
+          cùng đọc <span lang="ja">{family.reading}</span>
+        </p>
+      )}
       <ul className="kanji-words" aria-label={`Từ có chữ ${item.kanji}`}>
         {item.words.map((word) => (
           <li key={word.written}>

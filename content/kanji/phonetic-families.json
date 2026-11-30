@@ -1,0 +1,64 @@
+{
+  "families": [
+    {
+      "component": "門",
+      "reading": "モン",
+      "members": ["門", "問", "聞"],
+      "note": "Cổng 門 nằm ngoài, bên trong là miệng 口 (hỏi) hay tai 耳 (nghe); cả ba đọc モン, Hán Việt có vần -ôn/-ấn/-ăn."
+    },
+    {
+      "component": "寺",
+      "reading": "ジ",
+      "members": ["持", "時"],
+      "note": "Phần 寺 (tự, chùa) bên phải cho âm ジ: tay 扌 + 寺 là cầm, ngày 日 + 寺 là thời gian."
+    },
+    {
+      "component": "也",
+      "reading": "チ",
+      "members": ["池", "地"],
+      "note": "Phần 也 cho âm チ: nước 氵 + 也 là cái ao, đất 土 + 也 là mặt đất; Hán Việt Trì, Địa."
+    },
+    {
+      "component": "巠",
+      "reading": "ケイ",
+      "members": ["経", "軽"],
+      "note": "Phần bên phải giống nhau cho âm ケイ: sợi tơ 糸 thì kinh (đi qua), xe 車 thì khinh (nhẹ)."
+    },
+    {
+      "component": "先",
+      "reading": "セン",
+      "members": ["先", "洗"],
+      "note": "Thêm nước 氵 vào 先 (tiên) thành 洗 (tẩy, rửa), vẫn đọc セン."
+    },
+    {
+      "component": "代",
+      "reading": "タイ",
+      "members": ["代", "貸"],
+      "note": "Thêm tiền 貝 dưới 代 (đại, thay) thành 貸 (thải, cho mượn), cùng âm タイ."
+    },
+    {
+      "component": "市",
+      "reading": "シ",
+      "members": ["市", "姉"],
+      "note": "Phụ nữ 女 + 市 là chị gái 姉; cả hai đọc シ."
+    },
+    {
+      "component": "己",
+      "reading": "キ",
+      "members": ["記", "起"],
+      "note": "Phần 己 (kỷ) cho âm キ: lời 言 + 己 là ghi chép (ký), chạy 走 + 己 là thức dậy (khởi)."
+    },
+    {
+      "component": "動",
+      "reading": "ドウ",
+      "members": ["動", "働"],
+      "note": "Người 亻 + 動 (động) là làm việc 働, chữ do Nhật đặt ra, mượn luôn âm ドウ."
+    },
+    {
+      "component": "反",
+      "reading": "ハン",
+      "members": ["反", "飯"],
+      "note": "Ăn 飠 + 反 (phản) là cơm 飯 (phạn), cùng âm ハン."
+    }
+  ]
+}

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { SubjectStudyNav } from "@/components/self-study/subject-study-nav";
 import { buttonVariants } from "@/components/ui/button";
 import { summarizeHanVietRules } from "@/lib/han-viet-rules";
-import { KANJI_LEVEL_DATA } from "@/lib/kanji-data";
+import { KANJI_LEVEL_DATA, PHONETIC_FAMILIES } from "@/lib/kanji-data";
 
 import type { HanVietRuleSummary } from "@/lib/han-viet-rules";
 import type { JlptKanji } from "@/lib/jlpt-kanji";
@@ -17,6 +17,10 @@ export const metadata: Metadata = {
 };
 
 const EXAMPLE_COUNT = 4;
+
+const byKanji = new Map(
+  [...KANJI_LEVEL_DATA.n5.items, ...KANJI_LEVEL_DATA.n4.items].map((item) => [item.kanji, item]),
+);
 
 function KanjiReading({ item }: { item: JlptKanji }) {
   return (
@@ -155,6 +159,42 @@ export default function HanVietRulesPage() {
           Đây là quy luật thường gặp, không phải luật tuyệt đối. Khi học từ mới, đoán trước bằng quy
           luật rồi đối chiếu với cách đọc thật: chữ nào lệch thì đó là chữ cần nhớ kỹ.
         </p>
+      </section>
+
+      <section className="han-viet-section" aria-labelledby="cung-phan-am">
+        <h2 id="cung-phan-am">4. Chữ cùng phần âm</h2>
+        <p>
+          Nhiều chữ gồm một bộ chỉ nghĩa và một phần chỉ âm. Chữ có chung phần chỉ âm thường đọc
+          giống nhau, nên thuộc một chữ là đoán được chữ kia. Dưới đây là các nhóm trong kanji N5,
+          N4 mà mọi chữ đều có chung âm On; bộ chỉ nghĩa xem ở trang{" "}
+          <Link href="/jlpt-kanji/n5/radicals">Kanji theo bộ</Link>.
+        </p>
+        <ul className="phonetic-families">
+          {PHONETIC_FAMILIES.map((family) => (
+            <li key={family.component}>
+              <p className="phonetic-family-head">
+                <span lang="ja" className="phonetic-family-component">
+                  {family.component}
+                </span>{" "}
+                cùng đọc <strong lang="ja">{family.reading}</strong>
+              </p>
+              <p className="phonetic-family-members">
+                {family.members.map((member, index) => {
+                  const item = byKanji.get(member);
+                  return (
+                    <span key={member}>
+                      {index > 0 && " · "}
+                      {item ? <KanjiReading item={item} /> : member}
+                    </span>
+                  );
+                })}
+              </p>
+              <p className="small muted">
+                <span lang="ja">{family.note}</span>
+              </p>
+            </li>
+          ))}
+        </ul>
       </section>
     </>
   );
