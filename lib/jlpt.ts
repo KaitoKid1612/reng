@@ -474,14 +474,47 @@ export const JLPT_SECTION_MINUTES: Record<JlptLevel, Record<JlptSection, number>
   N4: { vocabulary: 25, grammarReading: 55, listening: 35 },
 };
 
+// Before the test of December 2020 (jlpt.jp, "Changes in test time and approximate number of test
+// items for N4 and N5"): more questions and more time, N5 105 and N4 125 minutes in all. The
+// official workbooks of 2012 and 2018 and older practice books are written this way.
+const JLPT_SECTION_MINUTES_BEFORE_2020: Record<JlptLevel, Record<JlptSection, number>> = {
+  N5: { vocabulary: 25, grammarReading: 50, listening: 30 },
+  N4: { vocabulary: 30, grammarReading: 60, listening: 35 },
+};
+
+// A section of the older test: N4 had 35 vocabulary and 35 grammar and reading questions against
+// 28 and 29 now, N5 about 35 and 32 against 21 and 22. Past the midpoint a test is the older one;
+// an exam composed from a bank (25 vocabulary at most) stays below it.
+const QUESTIONS_BEFORE_2020: Record<JlptLevel, Record<"vocabulary" | "grammarReading", number>> = {
+  N5: { vocabulary: 35, grammarReading: 32 },
+  N4: { vocabulary: 35, grammarReading: 35 },
+};
+
+/** Whether a test's section sizes are those of the JLPT before December 2020. */
+export function isJlptTestBefore2020(level: JlptLevel, sections: Record<JlptSection, number>) {
+  return (["vocabulary", "grammarReading"] as const).some(
+    (section) =>
+      sections[section] * 2 >
+      QUESTIONS_BEFORE_2020[level][section] + jlptSectionQuestionCount(level, section),
+  );
+}
+
+/** The official minutes per section for a test of these section sizes. */
+export function jlptSectionMinutes(level: JlptLevel, sections: Record<JlptSection, number>) {
+  return isJlptTestBefore2020(level, sections)
+    ? JLPT_SECTION_MINUTES_BEFORE_2020[level]
+    : JLPT_SECTION_MINUTES[level];
+}
+
 /**
  * The official minutes of the sections a test has: a whole test without listening (a book's
- * written part) takes 80 minutes at N4, not the 115 of the full test. A test with no section at
- * all keeps the level's full time.
+ * written part) takes only its sections' minutes (90 at N4 for a book written like the test before
+ * 2020), not the full test's. A test with no section at all keeps the level's full time.
  */
 export function jlptExamMinutes(level: JlptLevel, sections: Record<JlptSection, number>) {
+  const official = jlptSectionMinutes(level, sections);
   const minutes = JLPT_SECTIONS.filter((section) => sections[section] > 0).reduce(
-    (total, section) => total + JLPT_SECTION_MINUTES[level][section],
+    (total, section) => total + official[section],
     0,
   );
   return minutes || JLPT_PRESETS[level].minutes;
@@ -527,6 +560,16 @@ function sectionRuns(sections: readonly (JlptSection | null)[]) {
   return runs;
 }
 
+function countSectionRuns(
+  runs: readonly { section: JlptSection; firstPosition: number; lastPosition: number }[],
+) {
+  const counts = emptySectionCounts();
+  for (const run of runs) {
+    counts[run.section] += run.lastPosition - run.firstPosition + 1;
+  }
+  return counts;
+}
+
 export function planExamPacing(
   level: JlptLevel,
   timeLimitMinutes: number,
@@ -537,7 +580,7 @@ export function planExamPacing(
   if (!runs) {
     return [];
   }
-  const official = JLPT_SECTION_MINUTES[level];
+  const official = jlptSectionMinutes(level, countSectionRuns(runs));
   const total = runs.reduce((sum, run) => sum + official[run.section], 0);
   let used = 0;
   return runs.map((run, index) => {

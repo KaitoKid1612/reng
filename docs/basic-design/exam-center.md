@@ -103,6 +103,23 @@ Người dùng muốn đề thi thử đúng như kỳ thi thật: có giờ và
 
 Chi tiết ở [DD](../detail-design/phase-3.md#giờ-từng-phần-mở-lại-đề-phiếu-điểm--30112026); kiểm chứng ở [báo cáo](../testing/exam-sections-2026-11-30.md).
 
+## Đối chiếu với đề thật — 30/11/2026
+
+Người dùng hỏi cách chấm, điểm liệt, phần nghe và cấu trúc đã giống đề thi thật chưa. Đối chiếu với trang chính thức của jlpt.jp ([kiểm chứng](../testing/jlpt-realism-2026-11-30.md)):
+
+- **Giống đề thật:**
+  - Điểm: hai phần tính điểm, ngôn ngữ – đọc hiểu /120 sàn 38, nghe /60 sàn 19, tổng /180 đỗ từ 80 (N5) hoặc 90 (N4). Phải đạt cả ba; đề thiếu phần thì không ước tính điểm.
+  - Giờ từng phần theo lịch rút gọn từ kỳ thi 12/2020 cho đề theo cấu trúc hiện nay.
+  - Số câu và thứ tự dạng câu của đề chính thức, đề N4 thật và đề Reng.
+  - Phần nghe phát một lần. Câu 発話表現 và 即時応答 chỉ có tiếng, màn hình chỉ ghi 1, 2, 3; 発話表現 có tranh.
+- **Đã sửa:**
+  - Đề viết theo cấu trúc trước 12/2020 (đề chính thức 2012, 2018 và hai đề sách N4, 33–35 câu mỗi phần chữ/đọc) lấy giờ của đề cũ: N4 30/60/35 = 125 phút, N5 25/50/30 = 105 phút. Trước đây các đề này chỉ được 115 hoặc 90 phút. Việc nhận ra đề cũ dựa trên số câu (`isJlptTestBefore2020`, `jlptSectionMinutes`).
+  - 10 câu nghe 発話表現/即時応答 trong ngân hàng N4 hằng ngày in sẵn câu trả lời mà bản ghi chỉ đọc câu hỏi. Câu loại này dễ hơn đề thật, nên từ nay không được chọn vào đề thi thử (`asksLikeJlptTest`, `listExamQuestions`). Bài luyện hằng ngày vẫn dùng chúng. Ngân hàng vẫn đủ câu cho đề 85 câu.
+- **Còn khác đề thật:**
+  - Điểm là tỉ lệ câu đúng quy đổi. JLPT dùng điểm quy đổi theo độ khó từng câu (scaled score), nên đây chỉ là ước tính.
+  - Ngân hàng thiếu dạng câu thì đề ghép theo `JLPT_PRESETS` (N5 25/20/20 = 65 câu, N4 25/25/20 = 70 câu) nhưng vẫn cho đủ giờ đề thật và ước tính /180.
+  - Mỗi câu nghe học viên tự bấm phát. Đề thật phát liền một mạch, chỉ chừa vài giây trả lời giữa các câu.
+
 ## Không làm
 
 - Học viên tự mở đề ở lớp mình không làm chủ: cần thêm migration. Người dùng chọn để giáo viên mở.

@@ -31,7 +31,7 @@ import {
   planExamPacing,
   planStudyPacing,
 } from "@/lib/jlpt";
-import { dailyFormatLevel } from "@/lib/jlpt-parts";
+import { asksLikeJlptTest, dailyFormatLevel } from "@/lib/jlpt-parts";
 import { questionSchema } from "@/lib/lesson-schema";
 import { listAssignmentExams } from "@/lib/server/assignment-exams";
 import { getTeacherClass, requireMembership } from "@/lib/server/classes";
@@ -348,6 +348,12 @@ export async function listAssignablePracticeQuestions(classId: string, lessonId:
   const pinned = await loadPinnedVersionId(classId, lessonId);
   const questions = await loadVersionQuestions(pinned.lesson_version_id);
   return questions.filter(isAssignableQuestion);
+}
+
+// The questions a mock exam may take from a bank: every one asked as the real JLPT asks it. The
+// exam library, its prints and the published exam all read this, so a print matches the exam.
+export async function listExamQuestions(classId: string, lessonId: string) {
+  return (await listAssignablePracticeQuestions(classId, lessonId)).filter(asksLikeJlptTest);
 }
 
 export interface PublishAssignmentInput {

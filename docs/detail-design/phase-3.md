@@ -342,3 +342,11 @@ Người dùng muốn đề thi thử chạy như kỳ thi thật: mỗi phần 
 - **Phiếu điểm** (`JlptResult`): tổng /180 và kết luận, cạnh ba thanh `ScoreMeter` như phiếu điểm JLPT N4/N5: ngôn ngữ – đọc hiểu /120 (sàn 38), nghe hiểu /60 (sàn 19), tổng /180 (đỗ từ 80 hoặc 90); mỗi thanh có vạch mức cần đạt và Đạt/Chưa đạt. Trang kết quả của đề không còn ô `ScoreRing` phần trăm; giờ nộp, thời gian làm và số câu đúng đi qua prop `meta`. Câu đúng theo phần là danh sách. Cách tính không đổi (`estimateJlptScore`, quy đổi theo tỉ lệ điểm).
 - **Rà giao diện cùng ngày:** trang bắt đầu có `exam-part-plan` (từng phần, số câu, số phút) và `exam-rules`; đề đã nộp ghi "Bạn đã nộp đề này." và chủ lớp (`isClassOwner` trong `StudentAssignmentView`) có `ReopenExamForm` nhãn "Làm lại đề này"; lúc thi có `exam-steps`, tiến độ theo phần và chỉ giữ ô loại đề; `ResultRow` tô đỏ đáp án sai (`answer-wrong`); trang Luyện đề hiện Mở lại theo `canReopen`.
 - Kiểm thử: `tests/exam-sections.test.ts`; [báo cáo](../testing/exam-sections-2026-11-30.md).
+
+## Đối chiếu với đề thật — 30/11/2026
+
+Không đổi database. Kiểm chứng ở [báo cáo](../testing/jlpt-realism-2026-11-30.md).
+
+- `lib/jlpt.ts`: `isJlptTestBefore2020(level, sectionCounts)` nhận ra đề viết theo cấu trúc trước 12/2020, khi phần từ vựng hoặc phần ngữ pháp – đọc hiểu có nhiều câu hơn mức giữa của đề cũ (N4 35/35, N5 35/32) và đề hiện nay. `jlptSectionMinutes` trả bảng giờ tương ứng (cũ N4 30/60/35, N5 25/50/30). `jlptExamMinutes`, `planExamPacing` và bản in (`lib/exam-print.ts`) đều dùng bảng này. `planExamPacing` đếm câu từng phần từ chính đề nên không cần lưu thêm gì. Đề cũ đã mở với 115 phút được chia theo tỉ lệ 30:60:35.
+- `lib/jlpt-parts.ts`: `asksLikeJlptTest(question)` trả false cho câu 発話表現/即時応答 có lựa chọn không phải số 1–4.
+- `lib/server/assignments.ts`: `listExamQuestions(classId, lessonId)` là `listAssignablePracticeQuestions` đã lọc qua `asksLikeJlptTest`. Thư viện đề, bản in đề kế tiếp, đề mở ra (`publishJlptExam`) và các con số trên form Thi thử JLPT ở trang Giao bài cùng đọc qua đây, nên bản in khớp đề mở ra. Bài luyện hằng ngày vẫn dùng danh sách đầy đủ.

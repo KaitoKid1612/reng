@@ -24,7 +24,7 @@ import {
   wholeTestSets,
 } from "@/lib/jlpt-exam-sets";
 import {
-  listAssignablePracticeQuestions,
+  listExamQuestions,
   listClassAssignments,
   listUserAttempts,
   loadAssignment,
@@ -121,7 +121,7 @@ async function loadLibrary(classId: string, exams: readonly Assignment[], now: D
   );
   const sources = await Promise.all(
     candidates.map(async (lesson) => {
-      const questions = await listAssignablePracticeQuestions(classId, lesson.lessonId);
+      const questions = await listExamQuestions(classId, lesson.lessonId);
       const bank = describeExamSource(
         lesson.lessonId,
         lesson.title,
@@ -298,7 +298,7 @@ export async function openExamFromLibrary(
     entry.source.kind === "official"
       ? jlptExamMinutes(
           entry.source.level,
-          countJlptSections(await listAssignablePracticeQuestions(classId, lessonId)),
+          countJlptSections(await listExamQuestions(classId, lessonId)),
         )
       : JLPT_PRESETS[entry.source.level].minutes;
   const days = classRow.self_study ? OPEN_DAYS.selfStudy : OPEN_DAYS.teaching;
@@ -373,7 +373,7 @@ export async function loadNextLibraryExam(
     return null;
   }
   const [questions, recentUses] = await Promise.all([
-    listAssignablePracticeQuestions(classId, lessonId),
+    listExamQuestions(classId, lessonId),
     listRecentExamUses(classId),
   ]);
   const composition = composeJlptExam(

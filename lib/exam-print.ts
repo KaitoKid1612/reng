@@ -1,5 +1,5 @@
 import { toPlainJapanese } from "@/lib/japanese-text";
-import { JLPT_SECTION_MINUTES, JLPT_SECTIONS, jlptSectionOf } from "@/lib/jlpt";
+import { countJlptSections, JLPT_SECTIONS, jlptSectionMinutes, jlptSectionOf } from "@/lib/jlpt";
 import { jlptPartOf } from "@/lib/jlpt-parts";
 
 import type { JlptSection } from "@/lib/jlpt";
@@ -209,7 +209,7 @@ function groupSections<Item>(
       {
         section,
         title: PRINT_SECTION_TITLES[section],
-        minutes: JLPT_SECTION_MINUTES[set.level][section],
+        minutes: jlptSectionMinutes(set.level, countJlptSections(set.questions))[section],
         mondai,
       },
     ];
@@ -327,7 +327,7 @@ export function buildListeningScript(set: JlptExamSet): PrintSection<ScriptRow>[
 
 /** The time printed on the cover: the sections the exam has and their minutes. */
 export function describeExamTime(set: JlptExamSet) {
-  const minutes = JLPT_SECTION_MINUTES[set.level];
+  const minutes = jlptSectionMinutes(set.level, countJlptSections(set.questions));
   const present = new Set(set.questions.map((question) => jlptSectionOf(question)));
   const sections = JLPT_SECTIONS.filter((section) => present.has(section));
   const total = sections.reduce((sum, section) => sum + minutes[section], 0);

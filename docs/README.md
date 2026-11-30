@@ -91,6 +91,7 @@ Mới nhất ở trên. Mỗi báo cáo ghi trạng thái lúc viết; phần "c
 
 ### 30/11/2026
 
+- Đối chiếu đề thi thử với đề JLPT thật: [điểm, sàn, giờ đề cũ và mới, phần nghe, việc cần người dùng quyết](testing/jlpt-realism-2026-11-30.md).
 - Động lực khi làm bài và tự nộp khi hết giờ: [chuỗi câu đúng, kết quả so với lượt trước, trang kết quả sau khi Reng tự nộp](testing/learner-motivation-2026-11-30.md).
 - Đề thi thử theo từng phần: [giờ và khoá từng phần, mở lại đề, phiếu điểm](testing/exam-sections-2026-11-30.md).
 - Kanji theo bộ thủ và chữ cùng phần âm: [dữ liệu bộ theo Unihan, kiểm chứng trang](testing/kanji-radicals-2026-11-30.md).

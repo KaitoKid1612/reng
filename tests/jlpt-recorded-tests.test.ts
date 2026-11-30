@@ -240,14 +240,14 @@ for (const entry of TESTS) {
     const questions = lesson.content.questions;
     questions.forEach((question) => parseAssignableQuestion(question));
     assert.deepEqual(countJlptSections(questions), counts);
-    // The exam's time is the official minutes of the sections the test has.
-    assert.equal(jlptExamMinutes("N4", counts), counts.listening ? 115 : 80);
+    // The exam's time is the official minutes of the sections the test has. A book written like
+    // the test before December 2020 (35 vocabulary questions) keeps that test's 30 + 60 + 35.
+    const isOlder = counts.vocabulary === 35;
+    const minutes = (isOlder ? 90 : 80) + (counts.listening ? 35 : 0);
+    assert.equal(jlptExamMinutes("N4", counts), minutes);
     const printed = findJlptExamSet(id);
     assert.ok(printed, `${id} is printable`);
-    assert.equal(
-      describeExamTime(printed).startsWith(counts.listening ? "115 phút" : "80 phút"),
-      true,
-    );
+    assert.equal(describeExamTime(printed).startsWith(`${minutes} phút`), true);
     assert.equal(describeExamTime(printed).includes("聴解"), counts.listening > 0);
     assert.ok(isOfficialTest(questions));
     assert.equal(officialTestLevel(questions), "N4");

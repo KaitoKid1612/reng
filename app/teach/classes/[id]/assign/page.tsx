@@ -13,6 +13,7 @@ import {
   officialTestLevel,
 } from "@/lib/jlpt";
 import { requireTeacher } from "@/lib/server/account";
+import { asksLikeJlptTest } from "@/lib/jlpt-parts";
 import { listAssignablePracticeQuestions } from "@/lib/server/assignments";
 import { getTeacherClass, listClassLessons, listOwnedLessons } from "@/lib/server/classes";
 import { loadOrNotFound } from "@/lib/server/pages";
@@ -73,9 +74,12 @@ export default async function AssignPage({ params }: AssignPageProps) {
           points: question.points,
           tags: question.tags,
         })),
-        jlptSections: countJlptSections(questions),
+        // A mock exam takes only the questions asked as the real test asks them.
+        jlptSections: countJlptSections(questions.filter(asksLikeJlptTest)),
         // A bank written in the test's parts gives exams of the real test's size at these levels.
-        fullTestLevels: JLPT_LEVELS.filter((level) => fillsJlptTest(questions, level)),
+        fullTestLevels: JLPT_LEVELS.filter((level) =>
+          fillsJlptTest(questions.filter(asksLikeJlptTest), level),
+        ),
         officialLevel: isOfficialTest(questions) ? (officialTestLevel(questions) ?? "N5") : null,
       };
     }),

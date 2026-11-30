@@ -630,7 +630,7 @@ Nguồn: PDF "Bộ đề tham khảo JLPT N4 T7 2026" (Đề 1, phần 言語知
 - **File:** `content/jlpt/tests/n4-2026-07.json` (bài `jlpt-n4-2026-07`, "Đề luyện N4 (sách tham khảo) – Đề 1"; trước đó tên "Đề tham khảo JLPT N4 tháng 07/2026"), hình bảng khóa học và bản đồ của もんだい６ ở `public/images/jlpt/2026-07/n4/g-34.png`. Tag `official:n4-2026-07`, mọi câu có `jlpt:n4`.
 - **Chép đề:** chép tay từ ảnh từng trang, bỏ qua trang đáp án và giải thích. Đáp án tự giải rồi so với 正解 trong sách: khớp cả 70 câu; script dựng file dừng lại nếu lệch. Lời giải thích tiếng Việt viết lại ngắn gọn.
 - **Sửa so với bản in:** câu 文字・語彙 13 in hai cặp lựa chọn trùng nhau (専問, 専門 mỗi chữ hai lần), nên lựa chọn 2 và 3 dùng chữ 「專」 để bốn lựa chọn khác nhau; đáp án vẫn là 4 「専門」. Câu ngữ pháp 3 in số "A" thay cho "3". Các đoạn của もんだい４ đánh số ⑴–⑷.
-- **Thời gian:** đề trọn bộ lấy tổng số phút chính thức của các phần có trong đề (`jlptExamMinutes`): đề này 80 phút (25 + 55), đề đủ ba phần 115 phút. Bìa bản in chỉ ghi các phần có trong đề. Không có phần nghe nên trang kết quả không ước tính điểm trên 180.
+- **Thời gian:** đề trọn bộ lấy tổng số phút chính thức của các phần có trong đề (`jlptExamMinutes`): đề này 90 phút (30 + 60) vì sách viết theo cấu trúc đề trước 12/2020 (35 câu mỗi phần), đề loại này đủ ba phần 125 phút; đề theo cấu trúc hiện nay 80 và 115 phút (giờ cũ dùng từ 30/11/2026, trước đó đề này 80 phút). Bìa bản in chỉ ghi các phần có trong đề. Không có phần nghe nên trang kết quả không ước tính điểm trên 180.
 
 ## Đề luyện N4 sách tham khảo – Đề 2 (27/11/2026)
 

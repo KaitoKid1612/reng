@@ -1,0 +1,87 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { test } from "node:test";
+
+import {
+  composeJlptExam,
+  fillsJlptTest,
+  isJlptTestBefore2020,
+  jlptExamMinutes,
+  planExamPacing,
+} from "../lib/jlpt";
+import { asksLikeJlptTest } from "../lib/jlpt-parts";
+
+import type { JlptSection } from "../lib/jlpt";
+
+interface BankQuestion {
+  id: string;
+  type: string;
+  tags: string[];
+  options?: string[];
+  passage?: string | null;
+}
+
+async function readBank(file: string): Promise<BankQuestion[]> {
+  const bank = JSON.parse(await readFile(file, "utf8"));
+  return bank.questions ?? bank.content.questions;
+}
+
+test("発話表現 and 即時応答 questions that print their replies stay out of mock exams", () => {
+  const spoken = { type: "listen", tags: ["listening", "section:4"], options: ["1", "2", "3"] };
+  const printed = { ...spoken, options: ["はい、昨日 出しました。", "いいえ。", "どうぞ。"] };
+  assert.equal(asksLikeJlptTest(spoken), true);
+  assert.equal(asksLikeJlptTest(printed), false);
+  // Other listening parts print their choices in the real test booklet too.
+  assert.equal(asksLikeJlptTest({ ...printed, tags: ["listening", "section:1"] }), true);
+  assert.equal(asksLikeJlptTest({ type: "choice", tags: ["kanji-reading"], options: ["a"] }), true);
+});
+
+test("the N4 daily bank still fills a real-size exam without its printed-reply questions", async () => {
+  const bank = await readBank("content/review-banks/n4-daily-with-listening.json");
+  const printed = bank.filter((question) => !asksLikeJlptTest(question));
+  assert.equal(printed.length, 10);
+  const candidates = bank.filter(asksLikeJlptTest).map((question) => ({
+    id: question.id,
+    type: question.type,
+    tags: question.tags,
+    passage: question.passage ?? null,
+  }));
+  assert.ok(fillsJlptTest(candidates, "N4"));
+  const exam = composeJlptExam(candidates, [], "N4", "realism");
+  assert.deepEqual(exam.counts, { vocabulary: 28, grammarReading: 29, listening: 28 });
+  const printedIds = new Set(printed.map((question) => question.id));
+  assert.ok(exam.questionIds.every((id) => !printedIds.has(id)));
+});
+
+const sizes = (vocabulary: number, grammarReading: number, listening: number) => ({
+  vocabulary,
+  grammarReading,
+  listening,
+});
+
+test("a test written before December 2020 keeps that test's minutes", () => {
+  // The official workbooks: N4 2018 35/35/28 and N5 2012 33/32/24.
+  assert.ok(isJlptTestBefore2020("N4", sizes(35, 35, 28)));
+  assert.equal(jlptExamMinutes("N4", sizes(35, 35, 28)), 125);
+  assert.equal(jlptExamMinutes("N5", sizes(33, 32, 24)), 105);
+  // A book's written part alone: 30 + 60 minutes.
+  assert.equal(jlptExamMinutes("N4", sizes(35, 35, 0)), 90);
+  // Tests since 2020 and exams composed from a bank keep the current minutes.
+  assert.equal(jlptExamMinutes("N4", sizes(28, 29, 28)), 115);
+  assert.equal(jlptExamMinutes("N5", sizes(21, 22, 24)), 90);
+  assert.equal(isJlptTestBefore2020("N5", sizes(25, 20, 20)), false);
+  assert.equal(isJlptTestBefore2020("N4", sizes(25, 25, 20)), false);
+});
+
+test("an older test's sections run 30, 60 and 35 minutes at N4", () => {
+  const sections: JlptSection[] = [
+    ...Array<JlptSection>(35).fill("vocabulary"),
+    ...Array<JlptSection>(35).fill("grammarReading"),
+    ...Array<JlptSection>(28).fill("listening"),
+  ];
+  const pacing = planExamPacing("N4", 125, sections, "2026-12-01T01:00:00.000Z");
+  assert.deepEqual(
+    pacing.map((step) => step.minutes),
+    [30, 60, 35],
+  );
+});

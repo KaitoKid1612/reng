@@ -96,6 +96,24 @@ export function jlptPartOf(question: JlptPartQuestion): JlptPart | null {
   );
 }
 
+// In the real test the choices of 発話表現 and 即時応答 are only spoken: the booklet prints
+// "1 2 3" at most, never the replies.
+const SPOKEN_CHOICE_PARTS = new Set(["listening-utterance", "listening-response"]);
+const CHOICE_NUMBER = /^[1-4]$/u;
+
+/**
+ * Whether a bank question can sit in a mock exam as the real test asks it. A 発話表現 or 即時応答
+ * question that prints its replies (written for daily practice, 30/11/2026: ten N4 questions
+ * whose audio speaks only the prompt) is easier than the test and stays out of exams.
+ */
+export function asksLikeJlptTest(question: JlptPartQuestion & { options?: readonly string[] }) {
+  const part = jlptPartOf(question);
+  if (!part || !SPOKEN_CHOICE_PARTS.has(part.tag) || !question.options) {
+    return true;
+  }
+  return question.options.every((option) => CHOICE_NUMBER.test(option.trim()));
+}
+
 function sum(values: readonly number[]) {
   return values.reduce((total, value) => total + value, 0);
 }

@@ -4,6 +4,10 @@ Những thay đổi chính theo ngày, mới nhất ở trên. Báo cáo kiểm 
 
 ### 30/11/2026
 
+- **Đề thi thử sát đề thật hơn:** đối chiếu cách chấm, điểm liệt, phần nghe và cấu trúc với jlpt.jp ([kiểm chứng](testing/jlpt-realism-2026-11-30.md)). Điểm, sàn và mức đỗ đã đúng từ trước. Hai chỗ đã sửa:
+  - Đề chính thức 2012/2018 và hai đề sách N4 viết theo cấu trúc trước 12/2020 (nhiều câu hơn), nay được giờ của đề cũ: N4 125 phút (30/60/35), N5 105 phút (25/50/30), thay vì 115 và 90.
+  - 10 câu nghe N4 in sẵn câu trả lời không còn vào đề thi thử.
+
 - **Làm bài hứng thú hơn:** bài luyện của lớp khen khi đúng từ 3 câu liên tiếp và đếm "Đúng x/y câu đã kiểm tra" ở thanh dưới. Trang kết quả nói thẳng "Đạt rồi!" hoặc "Còn N điểm nữa là đạt" thay cho số phần trăm lặp lại, kèm "Tăng/Giảm N điểm so với lượt trước". Kết quả đề thi thử so tổng /180 với lần thi thử trước ([kiểm chứng](testing/learner-motivation-2026-11-30.md)).
 
 - **Sửa lỗi:** đề hết giờ mà chưa bấm Nộp bài thì lần đầu mở trang kết quả báo "Bạn chưa nộp lượt nào", tải lại mới thấy điểm. Reng đã nộp hộ nhưng trang đọc lại danh sách lượt cũ do Next.js ghi nhớ lần đọc trước; bài quá hạn không nhận nộp muộn cũng bị ([chi tiết](testing/learner-motivation-2026-11-30.md#hiện-trạng-trước-khi-sửa)).

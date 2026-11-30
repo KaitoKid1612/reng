@@ -1,0 +1,56 @@
+# Đối chiếu đề thi thử với đề JLPT thật (30/11/2026)
+
+Người dùng hỏi: cách chấm điểm, điểm liệt, phần nghe và cấu trúc đề đã giống đề thi thật chưa.
+
+## Nguồn
+
+Hôm nay jlpt.jp không truy cập được từ máy làm việc (kết nối quá giờ, cả HTTPS lẫn HTTP), nên con số được kiểm qua kết quả tìm kiếm trên chính jlpt.jp:
+
+- [Scoring Sections, Pass or Fail, Score Report](https://www.jlpt.jp/e/guideline/results.html) và [Overall pass marks and sectional pass marks (N4-N5)](https://www.jlpt.jp/e/topics/201101311296451824.html): điểm đỗ N4 90/180, N5 80/180; sàn 38/120 và 19/60.
+- [Composition of Test Sections and Items](https://www.jlpt.jp/e/guideline/testsections.html) và [Changes in test time and approximate number of test items for N4 and N5](https://www.jlpt.jp/e/topics/202009091599642827.html): giờ hiện nay N4 25/55/35, N5 20/40/30, từ kỳ thi 12/2020. Trước đó N4 30/60/35, N5 25/50/30.
+- Số câu từng dạng: theo đề N4 thật trong repo (07/2024, 12/2024, 07/2025: 28/29/28) và `lib/jlpt-parts.ts`.
+
+## Kết quả
+
+| Mục | Reng | Đề thật | Kết luận |
+| --- | --- | --- | --- |
+| Phần tính điểm | Ngôn ngữ – đọc hiểu /120, nghe /60, tổng /180 | Như vậy | Đúng |
+| Điểm liệt (sàn) | 38 và 19 | 38 và 19 | Đúng |
+| Điểm đỗ | N5 80, N4 90, phải đạt cả ba | Như vậy | Đúng |
+| Thiếu phần | Không ước tính điểm | Vắng một phần thì không đỗ | Đúng |
+| Cách tính điểm | Tỉ lệ điểm đúng quy đổi | Điểm quy đổi theo độ khó từng câu (scaled score) | Chỉ là ước tính, trang kết quả ghi rõ |
+| Giờ từng phần | 25/55/35 và 20/40/30 cho mọi đề | Như vậy cho đề từ 12/2020 | **Sai cho đề cũ, đã sửa** (xem dưới) |
+| Số câu đề N4 thật, đề Reng | 85 (28/29/28), N5 67 (21/22/24), đúng thứ tự dạng | Như vậy | Đúng |
+| Đề ghép từ ngân hàng thiếu dạng câu | 65 câu (N5) hoặc 70 câu (N4), vẫn đủ giờ và ước tính /180 | 67 hoặc 85 | Khác, chưa sửa (cần người dùng quyết) |
+| Nghe: phát một lần | Có, không tạm dừng, không tua | Như vậy | Đúng |
+| 発話表現, 即時応答 | Đề chính thức, đề thật, đề Reng: chỉ ghi 1, 2, 3, câu trả lời chỉ có tiếng; 発話表現 có tranh | Như vậy | Đúng |
+| 10 câu 発話表現/即時応答 của ngân hàng N4 hằng ngày | In sẵn câu trả lời, bản ghi chỉ đọc câu hỏi | Không in | **Sai, đã sửa** |
+| Nhịp nghe | Học viên tự bấm phát từng câu, nghĩ bao lâu cũng được trong 35 phút | Phát liền một mạch, vài giây trả lời giữa các câu | Khác, chưa sửa (cần người dùng quyết) |
+
+## Đã sửa
+
+1. **Giờ của đề viết theo cấu trúc trước 12/2020.** Các đề này có nhiều câu hơn:
+   - đề chính thức 2012, 2018: N4 97–98 câu (34–35/35/28), N5 89–91 câu (33–35/32/24);
+   - hai đề sách tham khảo N4: 35/35.
+
+   Nhưng Reng vẫn cho giờ mới, ít hơn: N4 115 phút cho 98 câu, đáng ra 125. Nay đề như vậy lấy giờ cũ:
+   - N4 30/60/35 = 125 phút (chỉ phần chữ và đọc: 90);
+   - N5 25/50/30 = 105 phút.
+
+   Cách nhận ra (`isJlptTestBefore2020`): phần từ vựng hoặc phần ngữ pháp – đọc hiểu có nhiều câu hơn mức giữa của đề cũ và đề mới. Đề ghép từ ngân hàng (nhiều nhất 25 câu một phần) giữ giờ mới. Giờ cũ dùng cho đề mở mới, bản in và cách chia giờ từng phần. Đề cũ đã mở trước với 115 phút thì chia lại theo tỉ lệ 30:60:35 (28/55/32 phút).
+2. **Câu nghe in sẵn câu trả lời không vào đề thi thử.** 10 câu `n4-mock-11` đến `n4-mock-20` (5 câu 発話表現, 5 câu 即時応答) trong `n4-daily-with-listening` in ba câu trả lời ra màn hình và không có tranh, nên dễ hơn đề thật. `listExamQuestions` lọc bỏ chúng (`asksLikeJlptTest`) ở mọi nơi ghép, đếm và in đề thi thử. Bài luyện hằng ngày vẫn dùng. Ngân hàng vẫn đủ câu cho đề 85 câu.
+
+## Còn khác, cần người dùng quyết
+
+- **Đề ghép từ ngân hàng thiếu dạng câu** (`n5-daily-with-listening` hiện cho đề 25/20/20) vẫn tên "Thi thử JLPT", đủ 90/115 phút và ước tính /180. Có thể chỉ cho ra đề thi thử từ ngân hàng đủ dạng, hoặc giữ nhưng ghi rõ "không theo cấu trúc đề thật".
+- **Phát nghe liền mạch như phòng thi:** cả phần nghe chạy một mạch, tự sang câu sau sau vài giây. Việc này cần bản ghi có khoảng trả lời và đổi cách phát.
+
+## Kiểm thử
+
+- `tests/jlpt-exam-realism.test.ts` (4 test):
+  - câu in sẵn câu trả lời bị loại, các dạng nghe khác giữ nguyên;
+  - ngân hàng N4 hằng ngày vẫn cho đề 28/29/28 không chứa 10 câu đó;
+  - giờ đề cũ 125/105/90 và đề mới 115/90;
+  - chia giờ đề cũ 30/60/35.
+- `tests/jlpt-recorded-tests.test.ts`: hai đề sách N4 (35 câu từ vựng) nay 90 và 125 phút, các đề N4 thật giữ 115 phút.
+- `npm run check` đạt. E2E chưa chạy (đang trong đợt làm tính năng).
