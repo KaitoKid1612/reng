@@ -107,20 +107,25 @@ test("learners switch to the radical view, open one radical, see N5 kanji it sha
   await expect(person.getByRole("heading", { level: 2 })).toHaveText("Bộ Nhân 人・亻");
   await expect(person.locator(".kanji-card")).toHaveCount(11);
   await expect(person.locator(".kanji-radical-learnt")).toContainText("休");
-  // Each card names its radical, and a kanji of a sound family names the others.
+  // Under its radical's heading a card does not repeat the radical; a kanji of a sound family
+  // names the others. Cards of "Bộ khác" each name their own radical.
   const lend = page.locator("#kanji-代");
-  await expect(lend).toContainText("人・亻 Nhân (người)");
+  await expect(lend).not.toContainText("Nhân (người)");
   await expect(lend).toContainText("貸 cùng đọc タイ");
+  await expect(
+    page.locator("#bo-khac .kanji-card").first().locator(".kanji-radical-label", { hasText: "Bộ" }),
+  ).toHaveCount(1);
+
+  await expect(person.getByRole("link", { name: "Luyện bộ này" })).toHaveAttribute(
+    "href",
+    "/jlpt-kanji/n4/practice?radical=9",
+  );
 
   await page.getByRole("link", { name: /^雨 Vũ/ }).click();
   await expect(page).toHaveURL(/#bo-173$/);
   await expect(page.locator("#bo-173")).toBeVisible();
   await expect(person).toBeHidden();
 
-  await expect(person.getByRole("link", { name: "Luyện bộ này" })).toHaveAttribute(
-    "href",
-    "/jlpt-kanji/n4/practice?radical=9",
-  );
   await page.goto("/jlpt-kanji/n4/practice?radical=9");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "Luyện kanji N4: bộ Nhân 人・亻",

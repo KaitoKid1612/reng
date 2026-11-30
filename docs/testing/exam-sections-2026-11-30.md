@@ -15,7 +15,7 @@ Thiết kế: [BD](../basic-design/exam-center.md#giờ-từng-phần-làm-lại
 
 - `tests/exam-sections.test.ts` (11 test): lịch N4 25/55/35 nối tiếp; nộp sớm thì phần sau bắt đầu ngay với đủ giờ; mốc nộp sau giờ kết thúc không đổi gì; điền mốc cho phần hết giờ; server bỏ đáp án của phần chưa mở, giữ đáp án phần quá giờ sau 1 phút ân hạn (trong ân hạn vẫn nhận); phần đã nộp sớm không sửa được; mốc nộp không sửa lại được và mốc ở tương lai tính là lúc server nhận; đề không chia phần lưu nguyên; bản nháp chỉ ghi mốc khi có, mốc sai định dạng bị từ chối; tên đề làm lại "— lần k".
 - `npm run check`: format, lint, typecheck, 555/555 unit test đạt.
-- E2E chưa chạy (đang trong đợt làm tính năng).
+- E2E chạy cuối đợt (30/11/2026 chiều): bộ Supabase 51/51 đạt; bộ thường 42/42 đạt sau khi sửa `e2e/jlpt-kanji.spec.ts` (thẻ trong nhóm một bộ không còn dòng "Bộ"; nút Luyện bộ này được kiểm tra trước khi đổi sang nhóm khác, vì nhóm bị ẩn thì không tìm thấy nút).
 
 ## Kiểm tra trên trình duyệt (Supabase local, dev server, Playwright)
 

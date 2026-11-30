@@ -35,7 +35,7 @@ Rà bằng tài khoản học viên trên Supabase local, desktop 1440 trước 
   - tiêu đề theo bốn mức: đúng hết, đạt, gần đạt, còn xa;
   - so với lượt trước, kể cả khi bỏ so vì khác tổng điểm, và câu chữ Tăng/Giảm/Bằng.
 - `npm run check`: định dạng, lint, kiểm tra kiểu, 566/566 test đạt.
-- E2E chưa chạy (đang trong đợt làm tính năng).
+- E2E chạy cuối đợt (30/11/2026 chiều): bộ Supabase 51/51 đạt; bộ thường 42/42 đạt sau khi sửa `e2e/jlpt-kanji.spec.ts` (thẻ trong nhóm một bộ không còn dòng "Bộ"; nút Luyện bộ này được kiểm tra trước khi đổi sang nhóm khác, vì nhóm bị ẩn thì không tìm thấy nút).
 
 ## Kiểm tra trên trình duyệt (Supabase local, dev server, Playwright)
 

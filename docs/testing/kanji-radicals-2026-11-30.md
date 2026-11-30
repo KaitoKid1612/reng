@@ -12,7 +12,7 @@ Thiết kế: [BD](../basic-design/kanji-practice.md#học-theo-bộ-thủ-và-c
 
 - `tests/kanji-radicals.test.ts`: mọi chữ có bộ trong danh mục và danh mục không thừa bộ; 18 chữ mẫu giữ đúng số bộ đã tra (休 会 亻, 話 言, 飲 食, 間 門, 聞 耳, 社 示, 海 氵, 近 辶, 花 艹, 思 心, 持 扌, 朝 月, 学 子, 来 木, 医 匸, 都 邑, 院 阜); danh mục từ chối bộ trùng; nhóm theo bộ đặt bộ có nghĩa trước bộ tra từ điển và đếm đủ chữ; luyện theo bộ chỉ lấy chữ của bộ đó; nhóm cùng âm từ chối chữ không có âm chung hoặc không thuộc N5/N4.
 - `npm run check`: format, lint, typecheck, toàn bộ unit test đạt.
-- E2E chưa chạy (đang trong đợt làm tính năng).
+- E2E chạy cuối đợt (30/11/2026 chiều): bộ Supabase 51/51 đạt; bộ thường 42/42 đạt sau khi sửa `e2e/jlpt-kanji.spec.ts` (thẻ trong nhóm một bộ không còn dòng "Bộ"; nút Luyện bộ này được kiểm tra trước khi đổi sang nhóm khác, vì nhóm bị ẩn thì không tìm thấy nút).
 
 ## Kiểm tra trên trình duyệt
 
