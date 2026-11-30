@@ -260,16 +260,25 @@ export async function loadAssignmentItems(assignmentId: string): Promise<Assigna
 }
 
 // A class with daily practice gains an assignment a day, so the IDs are read in chunks and the
-// attempts sorted again afterwards.
-export async function listUserAttempts(userId: string, assignmentIds: readonly string[]) {
+// attempts sorted again afterwards. `fresh` reads again after a write in the same render: Next.js
+// hands an identical GET the response of the first one, so without a signal of its own the read
+// after a hand-in returned the attempt still open (30/11/2026: "Hết giờ, xem kết quả" opened a
+// result page saying nothing was handed in).
+export async function listUserAttempts(
+  userId: string,
+  assignmentIds: readonly string[],
+  { fresh = false }: { fresh?: boolean } = {},
+) {
   const rows = await selectRowsIn(
     assignmentIds,
-    (chunk) =>
-      createServiceClient()
+    (chunk) => {
+      const query = createServiceClient()
         .from("submissions")
         .select(SUBMISSION_COLUMNS)
         .eq("user_id", userId)
-        .in("assignment_id", chunk),
+        .in("assignment_id", chunk);
+      return fresh ? query.abortSignal(new AbortController().signal) : query;
+    },
     submissionRowSchema,
   );
   return rows
@@ -475,7 +484,7 @@ async function handInEndedAttempt(
   } catch (error) {
     console.error("Ended attempt was not handed in", open.id, describeServiceFailure(error));
   }
-  return listUserAttempts(userId, [assignment.id]);
+  return listUserAttempts(userId, [assignment.id], { fresh: true });
 }
 
 export async function getStudentAssignment(
