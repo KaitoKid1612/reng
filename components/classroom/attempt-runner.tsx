@@ -29,12 +29,14 @@ import { signInPath } from "@/lib/auth-paths";
 import { findGrammarLinks, grammarRefs } from "@/lib/grammar-links";
 import { finishSection, openSectionIndex, scheduleExamSections } from "@/lib/exam-sections";
 import { describeParticleSlip, gradeQuestion } from "@/lib/grading/grade";
+import { correctStreakAt, tallyChecked } from "@/lib/practice-progress";
 import { isBlankAnswer } from "@/lib/grading/raw-answer";
 import { JLPT_SECTION_SHORT_LABELS } from "@/lib/jlpt";
 import { formatStudyDateTime } from "@/lib/study-days";
 
 import type { GrammarLinks } from "@/lib/grammar-links";
 import type { ExamPacingStep } from "@/lib/jlpt";
+import type { CheckedAnswer } from "@/lib/practice-progress";
 import type { AttemptView } from "@/components/classroom/attempt-view";
 import type { QuestionMapItem } from "@/components/classroom/question-map";
 import type { SyncStatus } from "@/components/classroom/use-draft-sync";
@@ -184,6 +186,16 @@ export function AttemptRunner({
       gradeQuestion(item.answerKey, sync.draft.answers[item.view.id]).isCorrect
     );
   }
+
+  // Practice with answers checked as it goes: the running count and runs of right answers.
+  const checkedAnswers: CheckedAnswer[] =
+    mode === "practice"
+      ? items.map((item) => ({
+          isChecked: item.answerKey !== null && sync.draft.checked.includes(item.view.id),
+          isCorrect: isAnswerCorrect(item),
+        }))
+      : [];
+  const tally = tallyChecked(checkedAnswers);
 
   function describeMapItem(item: AttemptItem): QuestionMapItem {
     const isChecked = sync.draft.checked.includes(item.view.id);
@@ -538,6 +550,7 @@ export function AttemptRunner({
                   transcriptLang={item.view.lang}
                   grammarLinks={findGrammarLinks(grammarRefs(answerKey.tags), grammarLinks)}
                   hint={describeParticleSlip(answerKey, raw)}
+                  streak={correctStreakAt(checkedAnswers, index)}
                 />
               )}
               {mode === "practice" && answerKey && !isChecked && (
@@ -669,6 +682,11 @@ export function AttemptRunner({
           </span>
           <progress value={progressDone} max={progressTotal} aria-label="Số câu đã trả lời" />
         </div>
+        {tally.checked > 0 && (
+          <p className="attempt-tally small">
+            Đúng <strong>{tally.correct}</strong>/{tally.checked} câu đã kiểm tra
+          </p>
+        )}
         <p className="save-status" data-state={sync.status} role="status" aria-live="polite">
           {exam && sync.status === "past_due" ? "Đã hết giờ làm bài." : STATUS_TEXT[sync.status]}
           {sync.status === "saved" && ` lúc ${formatStudyDateTime(sync.savedAt)}`}

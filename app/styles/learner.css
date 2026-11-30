@@ -642,16 +642,18 @@
     grid-column: 1 / -1;
   }
   .attempt-toolbar > .attempt-progress,
+  .attempt-toolbar > .attempt-tally,
   .attempt-toolbar > .save-status {
     grid-column: 1;
     max-width: none;
   }
+  .attempt-toolbar > .attempt-tally,
   .attempt-toolbar > .save-status {
     font-size: 13px;
   }
   .attempt-toolbar > .button-row {
     grid-column: 2;
-    grid-row: span 2;
+    grid-row: span 3;
     align-self: center;
   }
   /* The closed question list shares its row with the sound switch; open, it takes the row. */

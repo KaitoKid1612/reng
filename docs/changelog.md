@@ -4,6 +4,10 @@ Những thay đổi chính theo ngày, mới nhất ở trên. Báo cáo kiểm 
 
 ### 30/11/2026
 
+- **Làm bài hứng thú hơn:** bài luyện của lớp khen khi đúng từ 3 câu liên tiếp và đếm "Đúng x/y câu đã kiểm tra" ở thanh dưới. Trang kết quả nói thẳng "Đạt rồi!" hoặc "Còn N điểm nữa là đạt" thay cho số phần trăm lặp lại, kèm "Tăng/Giảm N điểm so với lượt trước". Kết quả đề thi thử so tổng /180 với lần thi thử trước ([kiểm chứng](testing/learner-motivation-2026-11-30.md)).
+
+- **Sửa lỗi:** đề hết giờ mà chưa bấm Nộp bài thì lần đầu mở trang kết quả báo "Bạn chưa nộp lượt nào", tải lại mới thấy điểm. Reng đã nộp hộ nhưng trang đọc lại danh sách lượt cũ do Next.js ghi nhớ lần đọc trước; bài quá hạn không nhận nộp muộn cũng bị ([chi tiết](testing/learner-motivation-2026-11-30.md#hiện-trạng-trước-khi-sửa)).
+
 - **Thêm đề có sẵn ngay trên web:** Thư viện đề của lớp có mục **Thêm đề có sẵn của Reng**, liệt kê đề jlpt.jp và đề N4 thật mà lớp chưa có, kèm Bản in và nút **Thêm vào thư viện**. Đề mới đẩy lên là chủ lớp tự thêm được, không phải chạy lệnh SQL theo email và tên lớp nữa ([BD](basic-design/exam-center.md), [DD](detail-design/phase-3.md#thêm-đề-có-sẵn-từ-thư-viện-đề--30112026)).
 
 - **Kanji theo bộ thủ:** trang Kanji N5/N4 có thêm tab **Theo bộ** cạnh Theo chủ đề: mỗi bộ có tên Hán Việt, nghĩa, các chữ cùng bộ, ở N4 kèm chữ N5 đã học, và nút Luyện bộ này. Thẻ chữ ghi bộ và chữ cùng phần âm. Trang Đoán âm On có mục **Chữ cùng phần âm** (門問聞 モン, 持時 ジ, 代貸 タイ…). Bộ của 292 chữ tra theo Unicode Unihan ([BD](basic-design/kanji-practice.md#học-theo-bộ-thủ-và-chữ-cùng-phần-âm--30112026)).

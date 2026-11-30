@@ -1,8 +1,9 @@
-import { Check, X } from "lucide-react";
+import { Check, Flame, X } from "lucide-react";
 
 import { GrammarLinkList } from "@/components/classroom/grammar-link-list";
 import { TranscriptText } from "@/components/classroom/transcript-text";
 import { FuriganaText } from "@/components/lessons/japanese-text";
+import { PRAISED_STREAK } from "@/lib/practice-progress";
 
 import type { GrammarLink } from "@/lib/grammar-links";
 
@@ -19,6 +20,8 @@ interface AnswerFeedbackProps {
   grammarLinks?: readonly GrammarLink[];
   // Why a near miss is wrong, such as a particle typed as it sounds.
   hint?: string | null;
+  // Right answers in a row ending at this one; praised from three.
+  streak?: number;
 }
 
 export function AnswerFeedback({
@@ -30,6 +33,7 @@ export function AnswerFeedback({
   transcriptLang = lang,
   grammarLinks = [],
   hint = null,
+  streak = 0,
 }: AnswerFeedbackProps) {
   return (
     <div
@@ -44,6 +48,11 @@ export function AnswerFeedback({
             <FuriganaText text={correctText} />
           </strong>
         </p>
+        {isCorrect && streak >= PRAISED_STREAK && (
+          <p className="answer-streak">
+            <Flame size={16} aria-hidden="true" /> {streak} câu đúng liên tiếp!
+          </p>
+        )}
         {hint && (
           <p className="answer-hint">
             <strong>{hint}</strong>

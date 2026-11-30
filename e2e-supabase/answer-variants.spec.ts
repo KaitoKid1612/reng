@@ -38,7 +38,7 @@ async function answerPractice(page: Page, code: string, classId: string, answer:
   await page.getByRole("button", { name: "Nộp bài", exact: true }).click();
   await page.getByRole("button", { name: "Xác nhận nộp", exact: true }).click();
   await page.waitForURL(/\/results\?outcome=wrong$/);
-  await expect(page.locator(".result-score")).toContainText("0%");
+  await expect(page.locator(".score-ring")).toContainText("0%");
   return page.url().replace(/\?outcome=wrong$/, "");
 }
 
@@ -130,7 +130,7 @@ test("a teacher accepts an equivalent answer and every matching learner gets the
 
     // Bình wrote it with a final period; the same grading rules count it too.
     await binh.page.goto(binhResults);
-    await expect(binh.page.locator(".result-score")).toContainText("100%");
+    await expect(binh.page.locator(".score-ring")).toContainText("100%");
 
     // Practice given later from the lesson already accepts the answer.
     const next = await publishPractice(`Luyện lại ${RUN_ID}`);

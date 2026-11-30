@@ -57,6 +57,7 @@ import type {
   TestQuestionInput,
 } from "@/lib/assignment";
 import type { JlptLevel, JlptSection } from "@/lib/jlpt";
+import type { ScoredAttempt } from "@/lib/practice-progress";
 import type { AssignmentExam } from "@/lib/server/assignment-exams";
 
 const timestamp = z.iso.datetime({ offset: true });
@@ -916,6 +917,8 @@ export interface StudentResultsView {
   items: ResultItem[];
   // Practice in a JLPT-format class: the real test's minutes for the same questions.
   studyMinutes: number | null;
+  // The submitted attempt before the latest, so the result can say whether the score moved.
+  previousAttempt: ScoredAttempt | null;
 }
 
 export async function getStudentResults(
@@ -967,5 +970,13 @@ export async function getStudentResults(
     // Nothing graded leaves the server before the feedback time.
     items,
     studyMinutes: studyMinutes || null,
+    previousAttempt: canShow ? toScoredAttempt(submitted[1]) : null,
   };
+}
+
+function toScoredAttempt(attempt: Attempt | undefined): ScoredAttempt | null {
+  if (!attempt || attempt.score === null || !attempt.maxScore) {
+    return null;
+  }
+  return { attemptNo: attempt.attemptNo, score: attempt.score, maxScore: attempt.maxScore };
 }

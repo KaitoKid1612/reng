@@ -452,6 +452,11 @@
   border-radius: 999px;
   background: var(--primary);
 }
+.attempt-tally {
+  margin: 0;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
 /* After an answer: links to the class lesson that explains the grammar point tested. */
 .grammar-links {
   display: grid;

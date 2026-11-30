@@ -238,8 +238,8 @@ test("a learner signs up, confirms the email, joins and completes the lesson 11 
   await page.getByRole("button", { name: "Nộp bài", exact: true }).click();
   await page.getByRole("button", { name: "Xác nhận nộp", exact: true }).click();
   await page.waitForURL(/\/assignments\/[0-9a-f-]{36}\/results$/);
-  await expect(page.locator(".result-score")).toContainText("100%");
-  await expect(page.getByText("Đạt", { exact: true })).toBeVisible();
+  await expect(page.locator(".score-ring")).toContainText("100%");
+  await expect(page.locator(".result-headline")).toHaveText("Đúng hết, xuất sắc!");
   // The outcome filter narrows the review to wrong or right answers.
   const filter = page.getByRole("navigation", { name: "Lọc câu theo kết quả" });
   await expect(filter.getByRole("link", { name: "Sai 0" })).toBeVisible();

@@ -163,7 +163,7 @@ test("a teacher writes matching questions and a learner pairs them on a phone", 
     await student.getByRole("button", { name: "Nộp bài", exact: true }).last().click();
     await student.getByRole("button", { name: "Xác nhận nộp", exact: true }).click();
     await student.waitForURL(/\/results$/);
-    await expect(student.locator(".result-score")).toContainText("100%");
+    await expect(student.locator(".score-ring")).toContainText("100%");
     await expect(student.getByText("いぬ → chó · ねこ → mèo · とり → chim").first()).toBeVisible();
 
     // One pair wrong in the test: the stored answer is graded wrong.

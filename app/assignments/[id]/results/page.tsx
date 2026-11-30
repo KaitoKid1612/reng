@@ -15,10 +15,12 @@ import {
   parseAnswerOutcome,
 } from "@/lib/answer-outcome";
 import { getDeadlineState, isHandedInAtDeadline } from "@/lib/assignment";
-import { formatPercent, toPercent } from "@/lib/grading/grade";
+import { toPercent } from "@/lib/grading/grade";
 import { describeAttemptTime, isHandedInAtTimeLimit } from "@/lib/jlpt";
+import { describeScoreChange, summarizePracticeResult } from "@/lib/practice-progress";
 import { getCurrentAccount, requireStudent } from "@/lib/server/account";
 import { getStudentResults } from "@/lib/server/assignments";
+import { listLearnerJlptHistory } from "@/lib/server/jlpt-history";
 import { findClassGrammarLinks } from "@/lib/server/class-grammar";
 import { findDailyRunDate } from "@/lib/server/daily-history";
 import { loadOrNotFound } from "@/lib/server/pages";
@@ -85,6 +87,26 @@ export default async function ResultsPage({ params, searchParams }: ResultsPageP
       ? describeAttemptTime(attempt.startedAt, attempt.submittedAt)
       : null;
   const handInEnd = exam ? "hết giờ" : "hết hạn";
+  const summary =
+    attempt && attempt.score !== null && attempt.maxScore
+      ? summarizePracticeResult(
+          {
+            attemptNo: attempt.attemptNo,
+            score: attempt.score,
+            maxScore: attempt.maxScore,
+            passed: attempt.passed === true,
+          },
+          assignment.passScore,
+          view.previousAttempt,
+        )
+      : null;
+  // A mock exam is compared with the learner's previous mock exam of the same level.
+  const examChange =
+    exam && view.isFeedbackAvailable
+      ? ((await listLearnerJlptHistory(account.id, now)).find(
+          (entry) => entry.assignmentId === assignment.id,
+        )?.change ?? null)
+      : null;
   const actions = (
     <div className="button-row">
       {isAccepting && view.hasOpenAttempt && (
@@ -152,6 +174,7 @@ export default async function ResultsPage({ params, searchParams }: ResultsPageP
             <JlptResult
               level={exam.level}
               items={view.items}
+              change={examChange}
               meta={
                 <p className="small muted">
                   {handedInAtDeadline ? `Reng tự nộp lúc ${handInEnd}` : "Nộp lúc"}{" "}
@@ -163,35 +186,51 @@ export default async function ResultsPage({ params, searchParams }: ResultsPageP
               }
             />
           ) : (
-            <div className="form-card result-summary">
+            <div className="form-card result-summary" data-tone={summary?.tone}>
               <ScoreRing
                 percent={toPercent(attempt.score, attempt.maxScore)}
                 label={`${attempt.score} trên ${attempt.maxScore} điểm`}
               />
               <div>
-                <p className="result-score">
-                  {formatPercent(toPercent(attempt.score, attempt.maxScore))}
-                  <span>
-                    {" "}
-                    ({attempt.score}/{attempt.maxScore} điểm)
-                  </span>
+                {/* The headline says what the score means for this learner: praise, or how far
+                    the pass mark still is; the percentage is already in the ring. */}
+                <p className="result-headline">{summary?.headline}</p>
+                <p className="result-points">
+                  <strong>
+                    {attempt.score}/{attempt.maxScore}
+                  </strong>{" "}
+                  điểm
+                  {assignment.passScore > 0 && summary
+                    ? ` · ${attempt.passed ? "đạt" : "cần"} từ ${summary.passPoints} điểm (${assignment.passScore}%)`
+                    : ""}
                 </p>
-                <p>
-                  {attempt.passed ? (
-                    <span className="status-badge status-correct">Đạt</span>
-                  ) : (
-                    <span className="status-badge status-wrong">Chưa đạt</span>
-                  )}{" "}
+                {summary?.change !== null &&
+                  summary?.change !== undefined &&
+                  view.previousAttempt && (
+                    <p>
+                      <span className="result-change" data-direction={Math.sign(summary.change)}>
+                        {describeScoreChange(
+                          summary.change,
+                          `lượt ${view.previousAttempt.attemptNo}`,
+                        )}
+                      </span>
+                    </p>
+                  )}
+                <p className="small muted">
                   Lượt {attempt.attemptNo},{" "}
                   {handedInAtDeadline ? `Reng tự nộp lúc ${handInEnd}` : "nộp lúc"}{" "}
                   {formatStudyDateTime(attempt.submittedAt ?? attempt.savedAt)}
                   {attempt.isLate ? " (nộp muộn)" : ""}
-                  {handedInAtDeadline ? " với các câu đã lưu, vì bạn chưa bấm Nộp bài" : ""}.
+                  {handedInAtDeadline ? " với các câu đã lưu, vì bạn chưa bấm Nộp bài" : ""}
+                  {took
+                    ? `. Làm trong ${took}${view.studyMinutes ? ` (đề thật khoảng ${view.studyMinutes} phút)` : ""}`
+                    : ""}
+                  .
                 </p>
-                {took && (
-                  <p className="small muted">
-                    Làm trong {took}
-                    {view.studyMinutes ? ` (đề thật khoảng ${view.studyMinutes} phút)` : ""}.
+                {!attempt.passed && canRetry && (
+                  <p className="small">
+                    Xem lại các câu sai bên dưới rồi bấm <strong>Làm lại</strong>: lượt mới tính
+                    điểm mới.
                   </p>
                 )}
               </div>

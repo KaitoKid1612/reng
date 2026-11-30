@@ -151,8 +151,8 @@ test("practice feedback, mistake book, two-tab conflict and offline saving", asy
   await page.getByRole("button", { name: "Xác nhận nộp", exact: true }).click();
   // With a wrong practice answer the review opens on the mistakes.
   await page.waitForURL(`**/assignments/${state.practiceId}/results?outcome=wrong`);
-  await expect(page.locator(".result-score")).toContainText("0%");
-  await expect(page.getByText("Chưa đạt", { exact: true })).toBeVisible();
+  await expect(page.locator(".score-ring")).toContainText("0%");
+  await expect(page.locator(".result-headline")).toHaveText(/^Còn \d+ điểm nữa là đạt$/);
   await expect(
     page.getByRole("navigation", { name: "Lọc câu theo kết quả" }).locator('[aria-current="true"]'),
   ).toContainText("Sai");
@@ -219,8 +219,10 @@ test("practice feedback, mistake book, two-tab conflict and offline saving", asy
   });
   await page.getByRole("button", { name: "Xác nhận nộp", exact: true }).click();
   await page.waitForURL(`**/assignments/${state.practiceId}/results`);
-  await expect(page.locator(".result-score")).toContainText("100%");
-  await expect(page.getByText("Đạt", { exact: true })).toBeVisible();
+  await expect(page.locator(".score-ring")).toContainText("100%");
+  await expect(page.locator(".result-headline")).toHaveText("Đúng hết, xuất sắc!");
+  // The retry is compared with the attempt handed in before it, which scored nothing.
+  await expect(page.locator(".result-change")).toHaveText(/^Tăng \d+ điểm so với lượt \d+$/);
 });
 
 test("test answers and results stay private until the feedback time", async ({ page }) => {
@@ -236,7 +238,7 @@ test("test answers and results stay private until the feedback time", async ({ p
   await page.getByRole("button", { name: "Xác nhận nộp", exact: true }).click();
   await page.waitForURL(`**/assignments/${state.testId}/results`);
   await expect(page.getByRole("heading", { name: "Đã nộp bài" })).toBeVisible();
-  await expect(page.locator(".result-score")).toHaveCount(0);
+  await expect(page.locator(".score-ring")).toHaveCount(0);
   const resultHtml = await (await page.request.get(`/assignments/${state.testId}/results`)).text();
   expect(resultHtml).not.toContain(PRIVATE_EXPLANATION);
   expect(resultHtml).not.toContain("Đáp án:");

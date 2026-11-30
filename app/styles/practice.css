@@ -233,6 +233,21 @@ progress::-webkit-progress-value {
 .feedback-correct {
   color: var(--correct);
 }
+/* A run of right answers in a class practice set (answer-feedback.tsx). */
+.answer-streak {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0 2px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-weight: 600;
+  background: color-mix(in srgb, var(--brand-bell) 22%, transparent);
+  color: var(--attention);
+}
+.answer-streak svg {
+  margin-top: 0;
+}
 .feedback-wrong,
 .error-text {
   color: var(--wrong);
@@ -310,6 +325,40 @@ progress::-webkit-progress-value {
   line-height: 1.6;
   color: var(--muted);
   white-space: nowrap;
+}
+/* Class result (results/page.tsx): a headline saying what the score means, the points against the
+   pass mark, and a chip comparing it with the attempt or mock exam before. A rise is green; a fall
+   stays neutral, since a red mark on a lower retry only discourages the next one. */
+.result-headline {
+  margin: 0 0 4px;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--foreground);
+}
+.result-summary[data-tone="perfect"] .result-headline,
+.result-summary[data-tone="passed"] .result-headline {
+  color: var(--correct);
+}
+.result-points {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+.result-points strong {
+  font-size: 22px;
+}
+.result-change {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--primary-soft);
+  color: var(--foreground);
+}
+.result-change[data-direction="1"] {
+  background: color-mix(in srgb, var(--correct) 14%, transparent);
+  color: var(--correct);
 }
 /* JLPT mock exam result (jlpt-result.tsx): the total and verdict beside three bars, each with a
    mark where passing starts. Desktop puts the total left and the bars in a row; a phone stacks. */

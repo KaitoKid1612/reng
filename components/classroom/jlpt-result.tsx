@@ -8,6 +8,7 @@ import {
   scoreJlptSections,
 } from "@/lib/jlpt";
 import { formatPercent, toPercent } from "@/lib/grading/grade";
+import { describeScoreChange } from "@/lib/practice-progress";
 
 import type { JlptLevel, JlptScoredItem } from "@/lib/jlpt";
 import type { ReactNode } from "react";
@@ -17,12 +18,14 @@ interface JlptResultProps {
   items: readonly JlptScoredItem[];
   /** One line under the verdict: when the attempt was handed in and how long it took. */
   meta?: ReactNode;
+  // The total against the learner's previous mock exam of the same level; null for the first.
+  change?: number | null;
 }
 
 // Shown once the results may be seen. It leads like the JLPT score report: the 180-point total
 // and the verdict, then the two scored sections and the total, each against what passing needs;
 // the correct answers per section follow.
-export function JlptResult({ level, items, meta }: JlptResultProps) {
+export function JlptResult({ level, items, meta, change = null }: JlptResultProps) {
   const scores = scoreJlptSections(items);
   const estimate = estimateJlptScore(level, scores);
   return (
@@ -44,6 +47,13 @@ export function JlptResult({ level, items, meta }: JlptResultProps) {
                 {estimate.isPassing ? `Ước tính: đỗ ${level}` : `Ước tính: chưa đỗ ${level}`}
               </span>
             </p>
+            {change !== null && (
+              <p>
+                <span className="result-change" data-direction={Math.sign(change)}>
+                  {describeScoreChange(change, "lần thi thử trước")}
+                </span>
+              </p>
+            )}
             {meta}
           </div>
           <ul className="jlpt-meters" aria-label={`Điểm theo cách chấm JLPT ${level}`}>

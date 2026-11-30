@@ -67,6 +67,18 @@ Transcript khóa trong bài luyện là quy tắc trải nghiệm, không bảo 
 
 `feedback_policy`: practice chỉ dùng after_submit cho kết quả tổng kết. Test mặc định after_due; bắt buộc due_at và max_attempts = 1. Nếu giáo viên chọn after_submit thì vẫn chỉ một lượt, đáp án xuất hiện sau khi nộp. Khi chưa tới thời điểm phản hồi, API chỉ trả xác nhận đã nộp và thời gian; không trả điểm, passed, đúng/sai từng câu hoặc giải thích. Giáo viên vẫn xem được kết quả lớp mình. Không hứa ngăn học viên chia sẻ câu hỏi ngoài hệ thống.
 
+## Phản hồi cho học viên — 30/11/2026
+
+Phần này chỉ thay cách trình bày; không đổi cách chấm hay dữ liệu lưu. Hàm thuần ở `lib/practice-progress.ts` ([kiểm chứng](testing/learner-motivation-2026-11-30.md)).
+
+- Khi làm bài luyện: từ câu đúng thứ 3 liên tiếp, phản hồi ghi "N câu đúng liên tiếp!". Chuỗi tính theo thứ tự câu trong bài, chỉ gồm các câu đã kiểm tra. Thanh dưới cùng có thêm "Đúng x/y câu đã kiểm tra".
+- Trang kết quả bài luyện mở đầu bằng một dòng tiêu đề:
+  - "Đúng hết, xuất sắc!" khi đúng hết, "Đạt rồi!" khi đạt;
+  - "Còn N điểm nữa là đạt" khi chưa đạt. Điểm đạt là `ceil(pass_score × max_score / 100)`, cùng phép so `score × 100 ≥ pass_score × max_score` của `submit_attempt`.
+
+  Kèm theo là nhãn so với lượt nộp trước. Lượt trước có `max_score` khác (bài đã sửa) thì không so. Điểm giảm hiện màu trung tính, không tô đỏ.
+- Trang kết quả đề thi thử ghi tổng /180 tăng hay giảm so với lần thi thử cùng cấp nộp ngay trước đó (`listLearnerJlptHistory`). Đây cũng là số trong ngoặc ở bảng Thi thử JLPT.
+
 ## Bắt đầu, lưu và nộp bài
 
 1. API xác thực user, thành viên lớp, bài đã xuất bản và còn mở; kiểm tra available_at của bài trong lớp. Quá due_at chỉ cho bắt đầu/nộp nếu allow_late = true. So sánh theo thời gian server; đúng bằng hạn vẫn được nộp, sau hạn là muộn.
@@ -74,7 +86,7 @@ Transcript khóa trong bài luyện là quy tắc trải nghiệm, không bảo 
 3. API trả snapshot đã lọc theo mode, không đọc câu hỏi từ bản nháp hiện tại.
 4. Lưu draft lên server sau khi câu trả lời thay đổi, debounce và khi chuyển câu. Dùng draft_revision để phát hiện ghi đè giữa hai tab; báo xung đột và yêu cầu tải bản mới. Chỉ hiện “Đã lưu” khi server xác nhận.
 5. Mất mạng: giữ bản chưa đồng bộ cục bộ theo user/submission, báo rõ chưa lưu; khi có mạng so revision trước khi gửi tiếp. Bản cục bộ là dự phòng, server là nguồn chính. Xóa bản cục bộ khi đăng xuất hoặc nộp thành công; không cache đáp án test. Không tự ghi đè draft mới hơn.
-6. Cho nộp khi có câu trống nhưng phải xác nhận số câu; câu trống tính 0. Bài quá hạn không được nộp tay nếu allow_late false. Từ 05/11/2026, việc chạy khoảng 6:00 sáng nộp giúp lượt bỏ dở của những bài này bằng các câu đã lưu, ghi `submitted_at` bằng hạn và không tính muộn, trừ khi học viên đã có một lượt nộp trước ([DD](detail-design/phase-3.md#tự-nộp-lượt-còn-mở-khi-hết-hạn--05112026)). Đề thi thử JLPT còn có giới hạn thời gian theo lượt: server nhận lưu và nộp tới hết giờ cộng 1 phút, sau đó lượt được nộp như trên.
+6. Cho nộp khi có câu trống nhưng phải xác nhận số câu; câu trống tính 0. Bài quá hạn không được nộp tay nếu allow_late false. Từ 05/11/2026, việc chạy khoảng 6:00 sáng nộp giúp lượt bỏ dở của những bài này bằng các câu đã lưu, ghi `submitted_at` bằng hạn và không tính muộn, trừ khi học viên đã có một lượt nộp trước ([DD](detail-design/phase-3.md#tự-nộp-lượt-còn-mở-khi-hết-hạn--05112026)). Đề thi thử JLPT còn có giới hạn thời gian theo lượt: server nhận lưu và nộp tới hết giờ cộng 1 phút, sau đó lượt được nộp như trên. Trang bài và trang kết quả cũng nộp hộ khi được mở. Sau khi nộp hộ, danh sách lượt phải đọc lại bằng `listUserAttempts(…, { fresh: true })`: Next.js trả lại kết quả của lần đọc GET giống hệt trước đó trong cùng một lần dựng trang, nên trước 30/11/2026 lần đầu mở trang kết quả vẫn báo chưa nộp.
 7. Khi nộp, server khóa submission, kiểm tra lại quyền, trạng thái và hạn, chấm từ snapshot, ghi answers/score/max_score/passed/is_late, cập nhật submitted_at và thẻ lỗi trong cùng transaction. Không nhận điểm từ client. Đã nộp thì không sửa raw hoặc chấm lại tự động.
 8. Bấm nộp hai lần hoặc gửi lại vì timeout: submission ID xác định một lần chấm. Nếu đã submitted, trả kết quả cũ theo quyền phản hồi, không cộng lượt hay tạo thêm answers/thẻ lỗi. Lỗi trước commit thì rollback toàn bộ và cho thử lại.
 

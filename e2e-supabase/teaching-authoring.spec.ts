@@ -202,7 +202,7 @@ test("a learner reads the Chinese lesson, sees the slides and is graded with exa
   await page.getByRole("button", { name: "Xác nhận nộp", exact: true }).click();
   // A wrong practice answer opens the review on the mistakes.
   await page.waitForURL(/\/results\?outcome=wrong$/);
-  await expect(page.locator(".result-score")).toContainText("50%");
+  await expect(page.locator(".score-ring")).toContainText("50%");
   // Chinese answers keep a Chinese language tag, not the Japanese font's.
   const wrongRow = page.locator(".result-row").filter({ hasText: HANZI_PROMPT });
   await expect(wrongRow.locator(".question-prompt")).toHaveAttribute("lang", "vi");
@@ -216,7 +216,7 @@ test("a learner reads the Chinese lesson, sees the slides and is graded with exa
   await page.getByRole("button", { name: "Nộp bài", exact: true }).click();
   await page.getByRole("button", { name: "Xác nhận nộp", exact: true }).click();
   await page.waitForURL(/\/results$/);
-  await expect(page.locator(".result-score")).toContainText("100%");
+  await expect(page.locator(".score-ring")).toContainText("100%");
   await page.context().close();
 });
 
@@ -322,7 +322,7 @@ test("a Chinese teacher writes a matching question, shows it on a slide and a le
     await learner.getByRole("button", { name: "Nộp bài", exact: true }).last().click();
     await learner.getByRole("button", { name: "Xác nhận nộp", exact: true }).click();
     await learner.waitForURL(/\/results$/);
-    await expect(learner.locator(".result-score")).toContainText("100%");
+    await expect(learner.locator(".score-ring")).toContainText("100%");
     await expect(learner.getByText(MATCH_ANSWER).first()).toBeVisible();
 
     // On the class slideshow the matching slide reveals the pairs.

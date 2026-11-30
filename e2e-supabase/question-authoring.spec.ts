@@ -190,7 +190,7 @@ test("a Japanese teacher writes sentence-order and reading questions and a learn
     await student.getByRole("button", { name: "Nộp bài", exact: true }).click();
     await student.getByRole("button", { name: "Xác nhận nộp", exact: true }).click();
     await student.waitForURL(/\/results$/);
-    await expect(student.locator(".result-score")).toContainText("100%");
+    await expect(student.locator(".score-ring")).toContainText("100%");
 
     await student.goto(`/classes/${state.classId}`);
     await student.getByRole("link", { name: state.testTitle, exact: true }).click();
