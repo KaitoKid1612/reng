@@ -279,7 +279,7 @@ Người dùng chọn: giọng máy đọc nguyên văn script chính thức kè
   - `examTitleFor` đặt tên đề theo tên bài khi `year` null ("Đề JLPT N4 tháng 07/2025").
   - Thư viện đề không còn dòng mô tả; danh sách đề không còn cột Loại (bỏ 27/11/2026).
 - **`official:sql`:** sách đề jlpt.jp vẫn bắt buộc dòng 出典 ở mọi câu. Đề khác dùng chung một nguồn cho mọi câu hoặc không có nguồn; khi không có, `copy_attribution` để null.
-- **Audio thu sẵn** (`lib/recorded-audio.ts`): mỗi câu nghe trỏ tới một đoạn MP3 cắt từ bản ghi, đặt tên theo 32 ký tự đầu SHA-256 của file. `recordedAudioRows` tạo dòng `audio_assets` (`voice: "recording"`, `config.format: "recorded-mp3"`, text là lời thoại). `lib/bundled-listening.ts` thêm các dòng của `RECORDED_TESTS` (các đề N4 thật: 12/2024, 07/2025, 12/2025, 07/2026) vào `BUNDLED_LISTENING_AUDIO`, nên script nạp đề và trang xuất bản đăng ký chúng như audio của bộ nghe có sẵn. Không đổi database.
+- **Audio thu sẵn** (`lib/recorded-audio.ts`): mỗi câu nghe trỏ tới một đoạn MP3 cắt từ bản ghi, đặt tên theo 32 ký tự đầu SHA-256 của file. `recordedAudioRows` tạo dòng `audio_assets` (`voice: "recording"`, `config.format: "recorded-mp3"`, text là lời thoại). `lib/bundled-listening.ts` thêm các dòng của `RECORDED_TESTS` (các đề N4 thật từ 07/2024 tới 07/2026) vào `BUNDLED_LISTENING_AUDIO`, nên script nạp đề và trang xuất bản đăng ký chúng như audio của bộ nghe có sẵn. Không đổi database.
 - **Kiểm chứng:** `tests/jlpt-recorded-tests.test.ts` (một test cho mỗi đề trong `content/jlpt/tests/`).
 
 ### Bản in cho mọi đề — 27/11/2026

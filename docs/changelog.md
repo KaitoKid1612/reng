@@ -4,6 +4,8 @@ Những thay đổi chính theo ngày, mới nhất ở trên. Báo cáo kiểm 
 
 ### 30/11/2026
 
+- **Đề JLPT N4 tháng 07/2024:** đề thi thật trọn bộ 85 câu từ bản đánh máy lại và bản ghi nghe người dùng gửi; nghe phát bản ghi gốc cắt theo câu, tắt mọi tiếng bíp (bản ghi không đọc đáp án). Đáp án do Reng tự giải; một số lỗi gõ của bản đánh máy đã sửa ([soạn nội dung](content-authoring.md#đề-jlpt-n4-tháng-072024-30112026)).
+
 - **Đề JLPT N4 tháng 12/2024:** đề thi thật trọn bộ 85 câu (文字・語彙 28, 文法・読解 29, 聴解 28) từ PDF và bản ghi nghe người dùng gửi; nghe phát bản ghi gốc cắt theo câu, bỏ các tiếng bíp chen giữa (bản ghi không đọc đáp án). Đáp án do Reng tự giải vì đề không kèm đáp án ([soạn nội dung](content-authoring.md#đề-jlpt-n4-tháng-122024-30112026)).
 
 ### 27/11/2026

@@ -570,6 +570,15 @@ Quy ước khi chép (bốn agent chép từ PDF, đối chiếu ảnh từng tr
 
 **Bộ 2012** (cùng ngày, người dùng chọn làm gọn để tiết kiệm token): PDF đề là ảnh scan, còn 正答表 và script nghe có lớp chữ. Ba agent đọc ảnh mỗi trang một lần; đáp án được đối chiếu tự động với 正答表; lời nghe khớp script. Số điện thoại trong lời nghe có cách đọc từng chữ số (`{512-7734|ごーいちにーのななななさんよん}`) để giọng máy đọc như đề thật. Mã câu `n5-2012-…`, tag `official:jlpt-2012`.
 
+## Đề JLPT N4 tháng 07/2024 (30/11/2026)
+
+Nguồn: PDF "20240814_Đề N4 T7-2024 Ver 02 [Mark]" (27 trang, bản đánh máy lại kèm tranh scan, watermark nhẹ, không có bảng đáp án) và MP3 "Đề nghe chính thức JLPT N4 7 2024 … with answers" (29 phút). Làm như đề tháng 12/2024 ở dưới.
+
+- **File:** `content/jlpt/tests/n4-2024-07.json` (bài `jlpt-n4-2024-07`, order 140), tag `official:n4-2024-07`; hình ở `public/images/jlpt/2024-07/n4/` (thông báo lớp làm pizza câu 28–29, tranh nghe もんだい１ 2・5・6・7・8 và もんだい３ 1–5). Đủ 85 câu: 28, 29, 28 (8/7/5/8).
+- **Bản đánh máy lại:** もんだい４ chỉ có đoạn ⑴ (câu 22) và ⑵ (câu 23–24), nên hướng dẫn không ghi "⑴から⑶". Sửa lỗi gõ rõ ràng: lựa chọn trùng 公通 → 公道 (câu 12), なかの木 → なかの水 (câu 27), thêm trợ từ thiếu (câu 25, 28 từ vựng; ngữ pháp câu 6 パーティーにこなかった), 遅れなって → 遅くなって, 渡しわなくても → 払わなくても, 質がありますか → 質問がありますか, 降りたくなって所 → 降りたくなった所, lựa chọn nghe 今日のゆがた → 今日のゆうがた. Ngoài ra giữ đúng bản in.
+- **Bản ghi:** không đọc đáp án. Ngoài tiếng bíp 660 Hz trước mỗi câu còn có tiếng 550 Hz trước câu hỏi đọc lại và ở cuối thời gian đọc lựa chọn của もんだい２; mọi tiếng bíp trong đoạn cắt được tắt tiếng, tiếng chuông điện thoại của もんだい２ 1ばん giữ nguyên. もんだい２ 6ばん trong bản ghi chỉ có khoảng 5 giây đọc lựa chọn.
+- **Cắt MP3, lời thoại, đưa lên production:** như đề 12/2024 (28 file MP3 mới, `npm run audio:upload` trước khi đẩy code).
+
 ## Đề JLPT N4 tháng 12/2024 (30/11/2026)
 
 Nguồn: PDF "Đề thi N4 T12-2024 Bản hoàn chỉnh" (45 trang scan, có watermark JLPT MOGI, mã trang "24-2-N", không có bảng đáp án) và MP3 "Đề nghe chính thức JLPT N4 12 2024 … có đáp án" (30 phút). Làm như đề tháng 07/2025 ở dưới.
