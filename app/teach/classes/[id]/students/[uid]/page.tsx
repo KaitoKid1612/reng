@@ -219,7 +219,11 @@ export default async function StudentDetailPage({ params, searchParams }: Studen
                       </p>
                       <p>
                         Trả lời:{" "}
-                        <strong lang={answerLang(item.view)}>
+                        {/* Red like the learner's own results page, apart from the key below. */}
+                        <strong
+                          lang={answerLang(item.view)}
+                          className={item.isCorrect ? undefined : "answer-wrong"}
+                        >
                           {item.answerText ? <FuriganaText text={item.answerText} /> : "(bỏ trống)"}
                         </strong>
                       </p>

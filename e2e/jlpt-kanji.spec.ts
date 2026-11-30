@@ -65,8 +65,8 @@ test("learners find the N5 kanji from self-study, read a card and practise one g
 
 test("the kanji lists fit a phone and unknown levels are not found", async ({ page, request }) => {
   await page.setViewportSize({ width: 360, height: 800 });
-  for (const level of ["n5", "n4"]) {
-    await page.goto(`/jlpt-kanji/${level}`);
+  for (const path of ["n5", "n4", "n5/radicals", "n4/radicals"]) {
+    await page.goto(`/jlpt-kanji/${path}`);
     await expect(page.locator(".kanji-card").first()).toBeVisible();
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
@@ -93,4 +93,42 @@ test("the exam kinds offer near-miss readings, and the Hán Việt rules are cou
   const ending = page.getByRole("row", { name: /^-c, -ch/ });
   await expect(ending).toContainText("く hoặc き");
   await expect(ending.locator(".han-viet-rate")).toHaveText(/^\d+\/\d+$/);
+});
+
+test("learners switch to the radical view, open one radical, see N5 kanji it shares and practise it", async ({
+  page,
+}) => {
+  await page.goto("/jlpt-kanji/n4");
+  await page.getByRole("link", { name: "Theo bộ", exact: true }).click();
+  await page.waitForURL("**/jlpt-kanji/n4/radicals");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Kanji N4 theo bộ thủ");
+  // The person radical leads at N4, with the N5 kanji that share it already learnt.
+  const person = page.locator("#bo-9");
+  await expect(person.getByRole("heading", { level: 2 })).toHaveText("Bộ Nhân 人・亻");
+  await expect(person.locator(".kanji-card")).toHaveCount(11);
+  await expect(person.locator(".kanji-radical-learnt")).toContainText("休");
+  // Each card names its radical, and a kanji of a sound family names the others.
+  const lend = page.locator("#kanji-代");
+  await expect(lend).toContainText("人・亻 Nhân (người)");
+  await expect(lend).toContainText("貸 cùng đọc タイ");
+
+  await page.getByRole("link", { name: /^雨 Vũ/ }).click();
+  await expect(page).toHaveURL(/#bo-173$/);
+  await expect(page.locator("#bo-173")).toBeVisible();
+  await expect(person).toBeHidden();
+
+  await expect(person.getByRole("link", { name: "Luyện bộ này" })).toHaveAttribute(
+    "href",
+    "/jlpt-kanji/n4/practice?radical=9",
+  );
+  await page.goto("/jlpt-kanji/n4/practice?radical=9");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Luyện kanji N4: bộ Nhân 人・亻",
+  );
+
+  // A structural radical says its kanji share no meaning; the sound families have their section.
+  await page.goto("/jlpt-kanji/n5/radicals#bo-1");
+  await expect(page.locator("#bo-1")).toContainText("không cùng nghĩa");
+  await page.goto("/jlpt-kanji/han-viet#cung-phan-am");
+  await expect(page.locator(".phonetic-families > li")).toHaveCount(10);
 });

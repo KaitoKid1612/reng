@@ -48,3 +48,13 @@ Desktop 1280, 1440, 1920 (có nền tối ở 1280) và điện thoại 390, b�
 Không có cuộn ngang và không có lỗi console ở mọi khổ đã thử.
 
 Còn để lại, chưa sửa: ở trang Luyện đề, lý do chưa đỗ dài ("ngôn ngữ và đọc hiểu dưới điểm sàn, nghe hiểu dưới điểm sàn, tổng dưới 80") xuống ba dòng ở cột kết quả; cùng câu chữ đó dùng ở bảng lịch sử thi thử nên giữ nguyên.
+
+## Rà soát lại cả đợt (cùng ngày)
+
+- **E2E đã lỗi thời và đã sửa (chưa chạy, theo quy định đợt làm tính năng):** `e2e-supabase/jlpt-mock-exam.spec.ts` còn kiểm tra chữ cũ ("tính từ lúc bấm Bắt đầu thi", "Giờ đề thật: phần 1/3…", 20 trình phát nghe ngay từ đầu, bảng "Kết quả theo phần thi", "Bạn đã dùng hết số lượt làm bài"). Spec mới đi theo luồng mới: bảng 3 phần ở trang bắt đầu, đồng hồ "Phần 1/3: còn 20:00", 25 câu và không có trình phát nghe ở phần 1, tiến độ "Phần này: đã trả lời 1/25", Nộp phần 1 → phần 2 (40 phút) → phần 3 (30 phút, 20 trình phát nghe phát một lần), phiếu điểm 3 thanh, "Bạn đã nộp đề này.", học viên lớp dạy không có nút Làm lại đề này.
+- **E2E mới:** `e2e-supabase/exam-center.spec.ts` có thêm luồng học viên lớp tự học làm đề Reng N5 từng phần (21 rồi 24 câu), nộp, bấm **Làm lại đề này**: dòng mới "Đề Reng N5 số 1 — lần 2", dòng cũ giữ kết quả và có nút Mở lại, ngân hàng vẫn mời "Đề Reng N5 số 2".
+- **Trang giáo viên xem bài học viên** (`/teach/classes/[id]/students/[uid]`): câu trả lời sai tô đỏ như trang kết quả của học viên.
+- **axe (WCAG 2.1 AA), nền sáng và tối:** trang bắt đầu, đang làm phần 1, hộp xác nhận nộp phần, phần 2 có dòng báo, kết quả, đề đã nộp, Luyện đề: không có lỗi. Quét ngay lúc chuyển phần thì axe báo độ tương phản ở câu đầu phần mới vì hiệu ứng mờ dần 220 ms; quét lại sau 1 giây thì sạch.
+- **Đã xem xét, giữ nguyên:**
+  - Nếu người học bấm Nộp phần rồi đóng tab ngay, trước khi bản lưu tới máy chủ: mở lại trên cùng máy thì bản lưu tạm trong trình duyệt gửi lại mốc nộp phần; mở trên máy khác thì phần đó còn mở tới hết giờ của nó.
+  - Người học nộp sớm hết các phần nhưng không bấm Nộp bài rồi rời đi: trang Luyện đề vẫn ghi "Làm tiếp" tới hết 90/115 phút (trang chỉ biết giới hạn cả lượt); bấm vào thì trang tự nộp ngay các câu đã lưu.

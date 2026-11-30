@@ -25,3 +25,9 @@ Desktop 1280, 1440, 1920 và điện thoại 390, không đăng nhập (trang c�
 5. `/jlpt-kanji/n4/practice?radical=9`: "Luyện kanji N4: bộ Nhân 人・亻", 21 từ.
 6. `/jlpt-kanji/han-viet#cung-phan-am`: 10 thẻ nhóm, mỗi chữ kèm âm Hán Việt và âm On.
 7. Không có cuộn ngang, không có lỗi console.
+
+## Rà soát lại (cùng ngày)
+
+- E2E mới (chưa chạy, theo quy định đợt làm tính năng): `e2e/jlpt-kanji.spec.ts` chuyển sang tab Theo bộ, kiểm tra bộ Nhân N4 (11 chữ, "Đã học ở N5" có 休), dòng Bộ và Cùng âm trên thẻ 代, nút 雨 Vũ đổi địa chỉ thành `#bo-173`, link Luyện bộ này, trang luyện `?radical=9`, bộ Nhất ghi "không cùng nghĩa", 10 nhóm cùng phần âm. Kiểm tra vừa màn hình 360 px có thêm hai trang `/radicals`.
+- Thẻ Kanji N5–N4 ở trang Tự học ghi thêm "xếp theo chủ đề hoặc theo bộ thủ".
+- axe (WCAG 2.1 AA), nền sáng và tối: `/jlpt-kanji/n4/radicals`, `/jlpt-kanji/n5/radicals#bo-khac`, `/jlpt-kanji/han-viet`, `/jlpt-kanji/n4/practice?radical=9`: không có lỗi.

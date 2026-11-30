@@ -168,3 +168,61 @@ test("a class owner opens the fixed Reng exam once and prints its booklets; a le
   await expect(learner.getByRole("heading", { name: "Bản in đề JLPT" })).toHaveCount(0);
   await learner.close();
 });
+
+test("a self-study learner takes an exam part by part, then takes it again as a new exam", async ({
+  page,
+}) => {
+  const bankId = `${BANK_ID}-retake`;
+  await publishBank(bankId);
+  await signIn(page, TEACHER.email, TEACHER.password, "/teach/classes");
+  const className = `Làm lại N5 ${RUN_ID}`;
+  await page.getByLabel("Tên lớp", { exact: true }).fill(className);
+  await page.getByLabel(/Lớp tự học của tôi/).check();
+  await page.getByRole("button", { name: "Tạo lớp", exact: true }).click();
+  await page.waitForURL(/\/teach\/classes\/[0-9a-f-]{36}$/);
+  const classId = page.url().split("/").at(-1) ?? "";
+  await page.goto(`/teach/classes/${classId}/assign`);
+  await page.locator("#class-lesson").selectOption(bankId);
+  await page.getByRole("button", { name: "Lưu vào lớp", exact: true }).click();
+  await expect(page.getByText("Đã cập nhật nội dung lớp.")).toBeVisible();
+
+  await page.goto("/exams", { timeout: 60_000 });
+  const section = page.locator("section", { has: page.getByRole("heading", { name: className }) });
+  const bank = section.locator(".exam-library-row", { hasText: /Đề Reng N5 số \d/ });
+  await bank.getByRole("button", { name: "Mở đề này" }).click();
+  await page.waitForURL(/\/exams\?(opened|error)=/, { timeout: 60_000 });
+  expect(new URL(page.url()).searchParams.get("error")).toBeNull();
+  const first = section.getByRole("row", { name: /Đề Reng N5 số 1/ });
+  // Not taken yet: no second copy on offer.
+  await expect(first.getByRole("button", { name: "Mở lại" })).toHaveCount(0);
+
+  await first.getByRole("link", { name: "Làm đề" }).click();
+  await page.getByRole("button", { name: "Bắt đầu thi", exact: true }).click();
+  await expect(page.locator(".exam-section-head")).toContainText("Phần 1/3");
+  await expect(page.locator(".question-card")).toHaveCount(21);
+  for (const part of [1, 2]) {
+    await page.getByRole("button", { name: "Nộp phần này", exact: true }).click();
+    await page.getByRole("button", { name: `Nộp phần ${part}`, exact: true }).click();
+    await expect(page.locator(".exam-section-head")).toContainText(`Phần ${part + 1}/3`);
+  }
+  await expect(page.locator(".question-card")).toHaveCount(24);
+  await page.getByRole("button", { name: "Nộp bài", exact: true }).click();
+  await page.getByRole("button", { name: "Xác nhận nộp", exact: true }).click();
+  await page.waitForURL(/\/results/);
+  await expect(page.locator(".jlpt-total")).toContainText("/180 điểm");
+
+  // The owner takes the same exam again: a new exam with a new number, the first result kept.
+  const examPath = new URL(page.url()).pathname.replace(/\/results$/, "");
+  await page.goto(examPath);
+  await expect(page.getByText("Bạn đã nộp đề này.")).toBeVisible();
+  await page.getByRole("button", { name: "Làm lại đề này", exact: true }).click();
+  await page.waitForURL(/\/exams\?(opened|error)=/, { timeout: 60_000 });
+  expect(new URL(page.url()).searchParams.get("error")).toBeNull();
+  const retake = section.getByRole("row", { name: /Đề Reng N5 số 1 — lần 2/ });
+  await expect(retake.getByRole("link", { name: "Làm đề" })).toBeVisible();
+  const original = section.locator("tbody tr").filter({ hasNotText: "lần 2" });
+  await expect(original).toContainText("/180");
+  await expect(original.getByRole("button", { name: "Mở lại" })).toBeVisible();
+  // A retake is not a new exam from the bank: the bank still offers its second exam next.
+  await expect(bank).toContainText("Đề Reng N5 số 2");
+});

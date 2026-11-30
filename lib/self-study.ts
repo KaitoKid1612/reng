@@ -40,7 +40,8 @@ export const SELF_STUDY_SUBJECTS: readonly SelfStudySubject[] = [
       {
         href: "/jlpt-kanji/n5",
         label: "Kanji N5–N4",
-        description: "Kanji thi JLPT kèm âm Hán Việt, mẹo nhớ, chữ đã ra đề mẫu; luyện theo nhóm.",
+        description:
+          "Kanji thi JLPT kèm âm Hán Việt, mẹo nhớ, chữ đã ra đề mẫu; xếp theo chủ đề hoặc theo bộ thủ, luyện từng nhóm.",
         glyph: { text: "漢", lang: "ja" },
       },
       {

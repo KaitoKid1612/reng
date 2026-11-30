@@ -88,21 +88,24 @@ test("a teacher gives a timed N5 mock exam and a learner sees section results", 
   await learnerPage.waitForURL(`**/classes/${classId}`);
 
   await learnerPage.goto(`/assignments/${examId}`);
-  await expect(learnerPage.getByText(/90 phút, tính từ lúc bấm Bắt đầu thi/)).toBeVisible();
+  // The start page lists the three timed parts of the real N5 test.
+  await expect(learnerPage.getByText(/90 phút, 3 phần/)).toBeVisible();
+  const plan = learnerPage.locator(".exam-part-plan li");
+  await expect(plan).toHaveCount(3);
+  await expect(plan.nth(0)).toContainText("Chữ Hán – từ vựng");
+  await expect(plan.nth(0)).toContainText("25 câu · 20 phút");
+  await expect(plan.nth(1)).toContainText("20 câu · 40 phút");
+  await expect(plan.nth(2)).toContainText("20 câu · 30 phút");
   await expect(learnerPage.getByText(/Mỗi câu nghe chỉ phát một lần/)).toBeVisible();
   await learnerPage.getByRole("button", { name: "Bắt đầu thi", exact: true }).click();
-  await expect(learnerPage.getByRole("timer")).toContainText(/Thời gian còn lại 1:(30|29):\d\d/);
-  // The real test's split of 90 minutes for N5: 20, 40 and 30.
-  await expect(learnerPage.locator(".exam-pacing")).toContainText(
-    /Giờ đề thật: phần 1\/3, Chữ Hán – từ vựng \(câu 1–25\), còn (20:00|19:\d\d)/,
+  // Each part has its own clock and shows only its own questions.
+  await expect(learnerPage.locator(".exam-section-head")).toContainText(
+    "Phần 1/3: Chữ Hán – từ vựng",
   );
-  // Like the real test, each clip plays once straight through: no pause, rewind or slow speed.
-  const players = learnerPage.locator(".listening-player");
-  await expect(players).toHaveCount(20);
-  await expect(players.first().getByTestId("listen-count")).toHaveText("Đã nghe 0 lần / tối đa 1");
-  await expect(
-    learnerPage.locator(".listening-player button", { hasText: /Lùi 5 giây|Chậm 0,75x/ }),
-  ).toHaveCount(0);
+  await expect(learnerPage.getByRole("timer")).toContainText(/Phần 1\/3: còn (20:00|19:\d\d)/);
+  await expect(learnerPage.locator(".exam-pacing")).toHaveText("Hết giờ tự sang phần 2");
+  await expect(learnerPage.locator(".question-card")).toHaveCount(25);
+  await expect(learnerPage.locator(".listening-player")).toHaveCount(0);
   const choice = learnerPage.locator("label.choice-option:visible");
   if (await choice.count()) {
     await choice.first().click();
@@ -110,26 +113,52 @@ test("a teacher gives a timed N5 mock exam and a learner sees section results", 
     await learnerPage.locator('input[type="text"]:visible').first().fill("がっこう");
   }
   await expect(learnerPage.locator(".save-status")).toContainText("Đã lưu", { timeout: 10_000 });
+  await expect(learnerPage.locator(".attempt-progress")).toContainText("Phần này: đã trả lời 1/25");
+  // Handing a part in early opens the next one at once, with its full minutes.
+  for (const [part, name, minutes] of [
+    [1, "Ngữ pháp – đọc hiểu", "40"],
+    [2, "Nghe hiểu", "30"],
+  ] as const) {
+    await learnerPage.getByRole("button", { name: "Nộp phần này", exact: true }).click();
+    await learnerPage.getByRole("button", { name: `Nộp phần ${part}`, exact: true }).click();
+    await expect(learnerPage.locator(".exam-section-head")).toContainText(
+      `Phần ${part + 1}/3: ${name}`,
+    );
+    await expect(learnerPage.getByRole("timer")).toContainText(
+      new RegExp(`Phần ${part + 1}/3: còn (${minutes}:00|${Number(minutes) - 1}:\\d\\d)`),
+    );
+  }
+  await expect(learnerPage.locator(".exam-steps li[data-state='done']")).toHaveCount(2);
+  // Like the real test, each clip plays once straight through: no pause, rewind or slow speed.
+  const players = learnerPage.locator(".listening-player");
+  await expect(players).toHaveCount(20);
+  await expect(players.first().getByTestId("listen-count")).toHaveText("Đã nghe 0 lần / tối đa 1");
+  await expect(
+    learnerPage.locator(".listening-player button", { hasText: /Lùi 5 giây|Chậm 0,75x/ }),
+  ).toHaveCount(0);
   await learnerPage.getByRole("button", { name: "Nộp bài", exact: true }).click();
   await learnerPage.getByRole("button", { name: "Xác nhận nộp", exact: true }).click();
   await learnerPage.waitForURL(/\/results/);
-  const results = learnerPage.locator("section", {
-    has: learnerPage.getByRole("heading", { name: "Kết quả theo phần thi JLPT N5" }),
-  });
+  // The result reads like a JLPT score report: the total, then each scored part against its line.
+  const results = learnerPage.locator(".jlpt-result");
+  await expect(results.locator(".jlpt-meter")).toHaveCount(3);
   for (const section of [
     "Chữ Hán – từ vựng (文字・語彙)",
     "Ngữ pháp – đọc hiểu (文法・読解)",
     "Nghe hiểu (聴解)",
   ]) {
-    await expect(results.getByRole("rowheader", { name: section })).toBeVisible();
+    await expect(results.locator(".jlpt-section-list")).toContainText(section);
   }
-  await expect(results).toContainText("/ 180 điểm (ước tính)");
-  await expect(results).toContainText("Đỗ N5 cần tổng từ 80/180");
-  const total = ((await results.locator(".result-score").textContent()) ?? "").split("/")[0];
+  await expect(results).toContainText("/180 điểm (ước tính)");
+  await expect(results).toContainText("Đỗ N5 cần cả ba: tổng từ 80/180");
+  await expect(learnerPage.locator(".result-summary")).toHaveCount(0);
+  const total = (await results.locator(".jlpt-total strong").textContent()) ?? "";
   // The single attempt is used: the exam page offers the results, not a new attempt.
   await learnerPage.goto(`/assignments/${examId}`);
   await expect(learnerPage.getByRole("button", { name: "Bắt đầu thi" })).toHaveCount(0);
-  await expect(learnerPage.getByText("Bạn đã dùng hết số lượt làm bài.")).toBeVisible();
+  await expect(learnerPage.getByText("Bạn đã nộp đề này.")).toBeVisible();
+  // Only the class owner may give the exam again; a learner of a taught class may not.
+  await expect(learnerPage.getByRole("button", { name: "Làm lại đề này" })).toHaveCount(0);
 
   // Progress and the teacher's learner page list the exam with the result page's estimate.
   const historyOf = (target: typeof page) =>
