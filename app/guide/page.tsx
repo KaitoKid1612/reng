@@ -148,7 +148,7 @@ const TEACHER_SECTIONS: GuideSection[] = [
       "Mở Giao bài, bấm Tạo đề thi thử JLPT ở đầu trang (hoặc cuộn tới mục Thi thử JLPT).",
       "Chọn cấp N5 hoặc N4 và bài ở ô Lấy câu từ. Reng ghi trước đề sẽ có bao nhiêu câu mỗi phần (chữ Hán – từ vựng, ngữ pháp – đọc hiểu, nghe hiểu) và báo khi bài có ít câu hơn đề thật; đề sau ưu tiên câu chưa ra ở các đề trước của lớp.",
       "Thời gian làm bài mặc định như đề thật (N5 90 phút, N4 115 phút) và tính riêng cho từng học viên từ lúc bấm Bắt đầu thi. Ô Mở đến là giờ đóng đề: lượt đang làm tự nộp lúc đó, nên học viên cần bắt đầu sớm để đủ giờ; Công bố điểm chọn ngay sau khi nộp hoặc sau hạn để cả lớp xem cùng lúc. Bấm Giao đề thi thử.",
-      "Đề là bài kiểm tra một lượt, không nộp muộn. Như đề thật, mỗi câu nghe chỉ phát một lần, không dừng, tua hay nghe chậm. Kết quả của học viên có điểm từng phần và điểm ước tính trên thang 180.",
+      "Đề là bài kiểm tra một lượt, không nộp muộn. Như đề thật, phần nghe phát liền một mạch: mỗi câu một lần, không dừng, tua hay nghe chậm, sau mỗi câu vài giây để chọn đáp án. Kết quả của học viên có điểm từng phần và điểm ước tính trên thang 180.",
       "Bấm tên học viên trong trang lớp: bảng Thi thử JLPT liệt kê mọi đề người đó đã nộp, mới nhất ở trên, với điểm ngôn ngữ và đọc hiểu, nghe hiểu, tổng (kèm tăng giảm so với lần trước cùng cấp) và ước tính đỗ hoặc phần còn thiếu.",
     ],
     note: "Điểm thang 180 là ước tính từ tỉ lệ đúng; điểm JLPT thật tính theo độ khó từng câu nên có thể khác.",
@@ -248,7 +248,7 @@ const LEARNER_SECTIONS: GuideSection[] = [
     title: "Làm đề thi thử JLPT",
     steps: [
       "Khi bạn có lớp tiếng Nhật (đang học, đang dạy hoặc lớp tự học), ngay dưới thanh đầu trang có dòng đếm ngược tới kỳ thi JLPT tiếp theo (Chủ nhật đầu tháng 7 và tháng 12); bấm Ẩn để ẩn tới hết kỳ đó. Đề thi thử ghi Thi thử JLPT N5 (hoặc N4) và số phút làm bài, trang đề cũng cho biết còn bao nhiêu ngày tới kỳ thi.",
-      "Đồng hồ bắt đầu khi bạn bấm Bắt đầu thi và vẫn chạy khi đóng trang hay mất mạng; nếu bắt đầu sát hạn thì lượt kết thúc ở hạn. Mỗi đề có một lượt, nên làm ở nơi yên tĩnh và có tai nghe cho phần nghe. Mỗi câu nghe chỉ phát một lần, không dừng, tua hay nghe chậm, nên đọc câu hỏi và các lựa chọn trước khi bấm Nghe.",
+      "Đồng hồ bắt đầu khi bạn bấm Bắt đầu thi và vẫn chạy khi đóng trang hay mất mạng; nếu bắt đầu sát hạn thì lượt kết thúc ở hạn. Mỗi đề có một lượt, nên làm ở nơi yên tĩnh và có tai nghe cho phần nghe. Phần nghe phát liền một mạch như phòng thi: mỗi câu một lần, không dừng, tua hay nghe chậm; hết mỗi câu có vài giây chọn đáp án rồi câu sau tự phát, nên đọc trước các lựa chọn của câu sắp tới.",
       "Đề làm theo từng phần như đề thật, mỗi phần một giờ riêng (N4: chữ Hán – từ vựng 25 phút, ngữ pháp – đọc hiểu 55 phút, nghe hiểu 35 phút; N5: 20, 40, 30 phút). Trang chỉ hiện câu của phần đang làm. Hết giờ phần nào thì phần đó khoá và tự sang phần sau; làm xong sớm thì bấm Nộp phần này để sang phần sau ngay với đủ giờ của nó. Không quay lại phần đã qua.",
       "Hết giờ phần cuối, trang tự nộp. Nếu bạn đã đóng trang, Reng nộp các câu đã lưu khi bạn mở lại đề hoặc vào khoảng 6 giờ sáng hôm sau.",
       "Trang kết quả có số câu đúng từng phần và phiếu điểm ước tính như JLPT: ngôn ngữ và đọc hiểu /120 (cần từ 38), nghe hiểu /60 (cần từ 19), tổng /180 (đỗ từ 80 ở N5, 90 ở N4); phải đạt cả ba.",

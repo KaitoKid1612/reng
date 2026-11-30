@@ -11,6 +11,8 @@ import { LinkPending } from "@/components/ui/link-pending";
 import { getDeadlineState } from "@/lib/assignment";
 import { grammarRefs } from "@/lib/grammar-links";
 import {
+  countSectionsOf,
+  describeJlptStructureGap,
   examHandInAt,
   JLPT_SECTION_SHORT_LABELS,
   planExamPacing,
@@ -109,6 +111,11 @@ export default async function AssignmentPage({ params }: AssignmentPageProps) {
     exam && view.examSections
       ? planExamPacing(exam.level, exam.timeLimitMinutes, view.examSections, now.toISOString())
       : [];
+  // An exam that is not one whole real test says so before it starts.
+  const structureGap =
+    exam && view.examSections
+      ? describeJlptStructureGap(exam.level, countSectionsOf(view.examSections))
+      : null;
   let startLabel = hasSubmitted ? "Làm lại" : "Bắt đầu làm bài";
   if (exam) {
     startLabel = "Bắt đầu thi";
@@ -207,6 +214,7 @@ export default async function AssignmentPage({ params }: AssignmentPageProps) {
                     openAttempt.sections ?? [],
                     openAttempt.startedAt,
                   ),
+                  answerSeconds: openAttempt.answerSeconds ?? {},
                 }
               : null
           }
@@ -239,13 +247,23 @@ export default async function AssignmentPage({ params }: AssignmentPageProps) {
                   <ul className="exam-rules">
                     <li>Hết giờ phần nào, phần đó khoá và tự sang phần sau.</li>
                     <li>Làm xong sớm: bấm Nộp phần này để sang phần sau ngay.</li>
-                    <li>Không quay lại phần đã qua. Mỗi câu nghe chỉ phát một lần.</li>
+                    <li>Không quay lại phần đã qua.</li>
+                    <li>
+                      Phần nghe phát liền một mạch như phòng thi: mỗi câu một lần, sau đó vài giây
+                      chọn đáp án rồi tự sang câu sau.
+                    </li>
                   </ul>
                 </>
               ) : (
                 <p>
                   {exam.timeLimitMinutes} phút, tính từ lúc bấm Bắt đầu thi; hết giờ tự nộp. Mỗi câu
                   nghe chỉ phát một lần.
+                </p>
+              )}
+              {structureGap && (
+                <p className="small">
+                  Đề này không theo đúng cấu trúc đề thật ({structureGap}), nên điểm /180 chỉ để
+                  tham khảo.
                 </p>
               )}
               {isShortened && minutesToDue !== null && (

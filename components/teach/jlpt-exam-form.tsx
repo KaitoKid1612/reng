@@ -7,6 +7,7 @@ import { ActionFeedback } from "@/components/teach/action-feedback";
 import { DateTimeField } from "@/components/teach/date-time-field";
 import { Button } from "@/components/ui/button";
 import {
+  describeJlptStructureGap,
   JLPT_LEVELS,
   JLPT_PRESETS,
   JLPT_SECTION_LABELS,
@@ -96,6 +97,11 @@ export function JlptExamForm({ classId, lessons, defaultDueAt, defaultTitles }: 
   const plannedTotal = planned
     ? JLPT_SECTIONS.reduce((total, section) => total + planned[section], 0)
     : 0;
+  // A bank short of a part, or a test missing questions, gives an exam unlike the real one.
+  const structureGap =
+    planned && plannedTotal > 0 && planned.listening > 0
+      ? describeJlptStructureGap(level, planned)
+      : null;
 
   function handleLevelChange(next: JlptLevel) {
     // The preset time and the default title follow the level unless the teacher typed their own.
@@ -244,6 +250,13 @@ export function JlptExamForm({ classId, lessons, defaultDueAt, defaultTitles }: 
                 }`
               : "Bài này chưa có câu nào xếp được vào phần thi JLPT. Chọn ngân hàng ôn N5 hoặc N4."}
           </p>
+          {structureGap && (
+            <p className="small">
+              <strong>Không theo cấu trúc đề thật</strong> ({structureGap}): ngân hàng chưa đủ mọi
+              dạng câu của đề {level}. Học viên vẫn làm được và thấy ghi chú này; điểm /180 chỉ để
+              tham khảo.
+            </p>
+          )}
           {JLPT_SECTIONS.filter(
             (section) => !isOfficial && planned[section] < JLPT_PRESETS[level].quotas[section],
           ).map((section) => (

@@ -115,10 +115,17 @@ Người dùng hỏi cách chấm, điểm liệt, phần nghe và cấu trúc �
 - **Đã sửa:**
   - Đề viết theo cấu trúc trước 12/2020 (đề chính thức 2012, 2018 và hai đề sách N4, 33–35 câu mỗi phần chữ/đọc) lấy giờ của đề cũ: N4 30/60/35 = 125 phút, N5 25/50/30 = 105 phút. Trước đây các đề này chỉ được 115 hoặc 90 phút. Việc nhận ra đề cũ dựa trên số câu (`isJlptTestBefore2020`, `jlptSectionMinutes`).
   - 10 câu nghe 発話表現/即時応答 trong ngân hàng N4 hằng ngày in sẵn câu trả lời mà bản ghi chỉ đọc câu hỏi. Câu loại này dễ hơn đề thật, nên từ nay không được chọn vào đề thi thử (`asksLikeJlptTest`, `listExamQuestions`). Bài luyện hằng ngày vẫn dùng chúng. Ngân hàng vẫn đủ câu cho đề 85 câu.
-- **Còn khác đề thật:**
-  - Điểm là tỉ lệ câu đúng quy đổi. JLPT dùng điểm quy đổi theo độ khó từng câu (scaled score), nên đây chỉ là ước tính.
-  - Ngân hàng thiếu dạng câu thì đề ghép theo `JLPT_PRESETS` (N5 25/20/20 = 65 câu, N4 25/25/20 = 70 câu) nhưng vẫn cho đủ giờ đề thật và ước tính /180.
-  - Mỗi câu nghe học viên tự bấm phát. Đề thật phát liền một mạch, chỉ chừa vài giây trả lời giữa các câu.
+- **Làm thêm theo lựa chọn của người dùng (cùng ngày):**
+  - **Phần nghe liền một mạch như phòng thi.** Trong phần Nghe hiểu của đề chia phần, câu không còn nút Nghe; thẻ câu chỉ ghi "Audio tự phát khi tới lượt câu này" hoặc "Đã phát".
+    - Thanh dưới cùng có dòng trạng thái: "Đang phát câu 71 (1/28)", rồi "Câu 71: còn 12 giây chọn đáp án, rồi sang câu 72", rồi câu sau tự phát và trang chuyển tới câu đó.
+    - Thời gian chọn đáp án sau mỗi câu: 課題理解, ポイント理解 12 giây; 発話表現, 即時応答 8 giây (`lib/exam-listening.ts`). Đây là con số gần đúng; jlpt.jp không công bố số giây.
+    - Vào phần nghe là tự phát nếu trình duyệt cho phát tiếng. Nếu bị chặn (thường gặp trên điện thoại sau khi tải lại trang) thì có nút **Bắt đầu phần nghe** hoặc **Phát tiếp từ câu k**.
+    - Tải lại trang thì phát tiếp từ câu chưa nghe; câu đã nghe (đã lưu `listens`) không phát lại.
+    - Audio lỗi trước khi phát thì có nút Thử lại, không tính lượt nghe. Audio bị ngắt giữa chừng thì tính là đã nghe và sang thời gian chọn đáp án.
+    - Nộp phần hoặc nộp bài thì dừng ngay.
+    - Đề không chia phần (ví dụ đề chỉ có phần nghe) giữ nút Nghe một lần ở từng câu.
+  - **Đề không theo cấu trúc đề thật vẫn ra được nhưng ghi rõ.** Ví dụ đề ghép từ ngân hàng thiếu dạng câu (N5 25/20/20) hoặc đề còn thiếu câu (N4 07/2026: 70 câu). Form Thi thử JLPT, trang bắt đầu thi và phiếu điểm đều ghi "Đề này không theo đúng cấu trúc đề thật (65 câu, đề N5 thật có 67 câu), nên điểm /180 chỉ để tham khảo" (`describeJlptStructureGap`). Đề đúng cấu trúc hiện nay, hoặc đề cũ đủ phần nghe, không có dòng này.
+- **Còn khác đề thật:** điểm là tỉ lệ câu đúng quy đổi. JLPT dùng điểm quy đổi theo độ khó từng câu (scaled score), nên đây chỉ là ước tính.
 
 ## Không làm
 

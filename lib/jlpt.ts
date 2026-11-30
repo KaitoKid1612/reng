@@ -499,6 +499,34 @@ export function isJlptTestBefore2020(level: JlptLevel, sections: Record<JlptSect
   );
 }
 
+/**
+ * How a mock exam falls short of one real test, or null when it is one: the sizes of the test
+ * since 2020, or of the older test with its full listening. An exam composed from a bank short of
+ * a part (25/20/20 at N5) or a test missing questions gets a note that its /180 is only a guide.
+ */
+export function describeJlptStructureGap(level: JlptLevel, sections: Record<JlptSection, number>) {
+  const real = jlptTestSectionCounts(level);
+  const isCurrent = JLPT_SECTIONS.every((section) => sections[section] === real[section]);
+  const isOlder = isJlptTestBefore2020(level, sections) && sections.listening === real.listening;
+  if (isCurrent || isOlder) {
+    return null;
+  }
+  const count = (counts: Record<JlptSection, number>) =>
+    JLPT_SECTIONS.reduce((total, section) => total + counts[section], 0);
+  return `${count(sections)} câu, đề ${level} thật có ${count(real)} câu`;
+}
+
+/** Questions per section of an exam, from each question's section in order. */
+export function countSectionsOf(sections: readonly (JlptSection | null)[]) {
+  const counts = emptySectionCounts();
+  for (const section of sections) {
+    if (section) {
+      counts[section] += 1;
+    }
+  }
+  return counts;
+}
+
 /** The official minutes per section for a test of these section sizes. */
 export function jlptSectionMinutes(level: JlptLevel, sections: Record<JlptSection, number>) {
   return isJlptTestBefore2020(level, sections)

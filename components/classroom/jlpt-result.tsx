@@ -1,4 +1,5 @@
 import {
+  describeJlptStructureGap,
   estimateJlptScore,
   JLPT_LANGUAGE_MAX,
   JLPT_LANGUAGE_MIN,
@@ -28,6 +29,12 @@ interface JlptResultProps {
 export function JlptResult({ level, items, meta, change = null }: JlptResultProps) {
   const scores = scoreJlptSections(items);
   const estimate = estimateJlptScore(level, scores);
+  const structureGap = describeJlptStructureGap(level, {
+    vocabulary: 0,
+    grammarReading: 0,
+    listening: 0,
+    ...Object.fromEntries(scores.map((score) => [score.section, score.total])),
+  });
   return (
     <section className="section-block jlpt-result" aria-labelledby="jlpt-result-title">
       <h2 id="jlpt-result-title" className="visually-hidden">
@@ -82,6 +89,12 @@ export function JlptResult({ level, items, meta, change = null }: JlptResultProp
           <p className="small muted">
             Đỗ {level} cần cả ba: tổng từ {estimate.passMark}/180 và mỗi phần không dưới điểm sàn.
           </p>
+          {structureGap && (
+            <p className="small">
+              Đề này không theo đúng cấu trúc đề thật ({structureGap}), nên điểm /180 chỉ để tham
+              khảo.
+            </p>
+          )}
         </div>
       ) : (
         <>

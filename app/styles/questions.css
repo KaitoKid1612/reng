@@ -452,6 +452,29 @@
   border-radius: 999px;
   background: var(--primary);
 }
+/* The listening section of a mock exam as one run (exam-listening-run.tsx): a full row on top of
+   the bar, so the clip playing and the seconds left stay in sight while the learner answers. */
+.exam-listening-run {
+  display: flex;
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.exam-listening-run p {
+  margin: 0;
+}
+.exam-listening-run[data-phase="playing"] p,
+.exam-listening-run[data-phase="answering"] p {
+  font-weight: 600;
+  color: var(--primary);
+}
+.listening-run-note {
+  margin: 4px 0 8px;
+}
 .attempt-tally {
   margin: 0;
   white-space: nowrap;

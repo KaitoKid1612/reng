@@ -22,6 +22,7 @@ import {
 } from "@/lib/assignment";
 import { describeParticleSlip, gradeAttempt } from "@/lib/grading/grade";
 import { grammarRefs } from "@/lib/grammar-links";
+import { answerSecondsFor } from "@/lib/exam-listening";
 import { lockExamSections } from "@/lib/exam-sections";
 import {
   EXAM_CLOSE_GRACE_MS,
@@ -425,6 +426,8 @@ export interface OpenAttemptView {
   sections: (JlptSection | null)[] | null;
   // Practice in a JLPT-format class: the level whose real test times the study clock.
   studyLevel: JlptLevel | null;
+  // A mock exam: the seconds to mark each listening answer before the next clip starts.
+  answerSeconds: Record<string, number> | null;
 }
 
 export interface StudentAssignmentView {
@@ -535,6 +538,13 @@ export async function getStudentAssignment(
           ),
           sections: assignment.exam || studyLevel ? items.map((item) => jlptSectionOf(item)) : null,
           studyLevel,
+          answerSeconds: assignment.exam
+            ? Object.fromEntries(
+                items
+                  .filter((item) => item.type === "listen")
+                  .map((item) => [item.id, answerSecondsFor(item)]),
+              )
+            : null,
         }
       : null,
     questionCount: items.length,

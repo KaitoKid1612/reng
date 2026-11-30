@@ -69,6 +69,10 @@ test("a teacher gives a timed N5 mock exam and a learner sees section results", 
   await expect(exam.getByRole("status")).toContainText(
     "Đề gồm 25 câu chữ Hán – từ vựng, 20 câu ngữ pháp – đọc hiểu, 20 câu nghe hiểu: 65 câu",
   );
+  // The daily bank lacks the test's parts: the teacher sees the exam is not a real test's shape.
+  await expect(exam.getByRole("status")).toContainText(
+    "Không theo cấu trúc đề thật (65 câu, đề N5 thật có 67 câu)",
+  );
   await expect(exam.getByLabel("Thời gian làm bài (phút)")).toHaveValue("90");
   await exam.getByLabel("N4", { exact: true }).check();
   await expect(exam.getByLabel("Thời gian làm bài (phút)")).toHaveValue("115");
@@ -96,7 +100,8 @@ test("a teacher gives a timed N5 mock exam and a learner sees section results", 
   await expect(plan.nth(0)).toContainText("25 câu · 20 phút");
   await expect(plan.nth(1)).toContainText("20 câu · 40 phút");
   await expect(plan.nth(2)).toContainText("20 câu · 30 phút");
-  await expect(learnerPage.getByText(/Mỗi câu nghe chỉ phát một lần/)).toBeVisible();
+  await expect(learnerPage.getByText(/Phần nghe phát liền một mạch/)).toBeVisible();
+  await expect(learnerPage.getByText(/không theo đúng cấu trúc đề thật/)).toBeVisible();
   await learnerPage.getByRole("button", { name: "Bắt đầu thi", exact: true }).click();
   // Each part has its own clock and shows only its own questions.
   await expect(learnerPage.locator(".exam-section-head")).toContainText(
@@ -129,13 +134,11 @@ test("a teacher gives a timed N5 mock exam and a learner sees section results", 
     );
   }
   await expect(learnerPage.locator(".exam-steps li[data-state='done']")).toHaveCount(2);
-  // Like the real test, each clip plays once straight through: no pause, rewind or slow speed.
-  const players = learnerPage.locator(".listening-player");
-  await expect(players).toHaveCount(20);
-  await expect(players.first().getByTestId("listen-count")).toHaveText("Đã nghe 0 lần / tối đa 1");
-  await expect(
-    learnerPage.locator(".listening-player button", { hasText: /Lùi 5 giây|Chậm 0,75x/ }),
-  ).toHaveCount(0);
+  // Like the exam room, the listening part plays as one run: no player on the questions, each
+  // clip once, a few seconds to answer, then the next by itself.
+  await expect(learnerPage.locator(".listening-player")).toHaveCount(0);
+  await expect(learnerPage.locator(".listening-run-note")).toHaveCount(20);
+  await expect(learnerPage.locator(".exam-listening-run")).toContainText(/phần nghe|câu 46/i);
   await learnerPage.getByRole("button", { name: "Nộp bài", exact: true }).click();
   await learnerPage.getByRole("button", { name: "Xác nhận nộp", exact: true }).click();
   await learnerPage.waitForURL(/\/results/);
@@ -151,6 +154,7 @@ test("a teacher gives a timed N5 mock exam and a learner sees section results", 
   }
   await expect(results).toContainText("/180 điểm (ước tính)");
   await expect(results).toContainText("Đỗ N5 cần cả ba: tổng từ 80/180");
+  await expect(results).toContainText("không theo đúng cấu trúc đề thật");
   await expect(learnerPage.locator(".result-summary")).toHaveCount(0);
   const total = (await results.locator(".jlpt-total strong").textContent()) ?? "";
   // The single attempt is used: the exam page offers the results, not a new attempt.

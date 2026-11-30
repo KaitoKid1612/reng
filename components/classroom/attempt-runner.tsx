@@ -13,6 +13,7 @@ import { QuestionField } from "@/components/classroom/question-field";
 import { QuestionMap } from "@/components/classroom/question-map";
 import { useDraftSync } from "@/components/classroom/use-draft-sync";
 import { DeadlineCountdown } from "@/components/classroom/deadline-countdown";
+import { ExamListeningRun } from "@/components/classroom/exam-listening-run";
 import { ExamTimer } from "@/components/classroom/exam-timer";
 import { StudyClock } from "@/components/classroom/study-clock";
 import { QuestionCredits } from "@/components/classroom/question-credits";
@@ -29,6 +30,7 @@ import { signInPath } from "@/lib/auth-paths";
 import { findGrammarLinks, grammarRefs } from "@/lib/grammar-links";
 import { finishSection, openSectionIndex, scheduleExamSections } from "@/lib/exam-sections";
 import { describeParticleSlip, gradeQuestion } from "@/lib/grading/grade";
+import { DEFAULT_ANSWER_SECONDS } from "@/lib/exam-listening";
 import { correctStreakAt, tallyChecked } from "@/lib/practice-progress";
 import { isBlankAnswer } from "@/lib/grading/raw-answer";
 import { JLPT_SECTION_SHORT_LABELS } from "@/lib/jlpt";
@@ -37,6 +39,7 @@ import { formatStudyDateTime } from "@/lib/study-days";
 import type { GrammarLinks } from "@/lib/grammar-links";
 import type { ExamPacingStep } from "@/lib/jlpt";
 import type { CheckedAnswer } from "@/lib/practice-progress";
+import type { ListeningClip } from "@/components/classroom/exam-listening-run";
 import type { AttemptView } from "@/components/classroom/attempt-view";
 import type { QuestionMapItem } from "@/components/classroom/question-map";
 import type { SyncStatus } from "@/components/classroom/use-draft-sync";
@@ -66,6 +69,8 @@ export interface AttemptRunnerProps {
     serverNow: string;
     startedAt: string;
     pacing?: ExamPacingStep[];
+    // Seconds to mark each listening answer before the next clip of the run starts.
+    answerSeconds?: Readonly<Record<string, number>>;
   } | null;
   // Class lessons by grammar id: a checked practice answer links the point it tests.
   grammarLinks?: GrammarLinks;
@@ -187,6 +192,24 @@ export function AttemptRunner({
     );
   }
 
+  // The listening section of a mock exam runs as one recording, as in the exam room.
+  const listeningClips: ListeningClip[] =
+    exam && openWindow?.section === "listening"
+      ? items.slice(firstShown, lastShown + 1).flatMap((item, offset) =>
+          item.view.type === "listen"
+            ? [
+                {
+                  id: item.view.id,
+                  audio: item.view.audio,
+                  position: firstShown + offset + 1,
+                  answerSeconds: exam.answerSeconds?.[item.view.id] ?? DEFAULT_ANSWER_SECONDS,
+                },
+              ]
+            : [],
+        )
+      : [];
+  const isListeningRun = listeningClips.length > 0;
+
   // Practice with answers checked as it goes: the running count and runs of right answers.
   const checkedAnswers: CheckedAnswer[] =
     mode === "practice"
@@ -239,6 +262,22 @@ export function AttemptRunner({
   // Only the open section's cards are rendered, so a card is found by its question index.
   function cardAt(index: number) {
     return listRef.current?.querySelector<HTMLElement>(`[data-index="${index}"]`) ?? null;
+  }
+
+  // The listening run shows the question whose clip starts, as the booklet page in the room.
+  // It can fire while the section mounts, so it moves without flushSync and scrolls next frame.
+  function handleClipStart(questionId: string) {
+    const index = items.findIndex((item) => item.view.id === questionId);
+    if (index === -1) {
+      return;
+    }
+    setCurrentIndex(index);
+    window.requestAnimationFrame(() => {
+      const card = cardAt(index);
+      if (card instanceof HTMLElement) {
+        card.scrollIntoView({ block: "nearest" });
+      }
+    });
   }
 
   function handleMove(nextIndex: number, focus?: FocusTarget) {
@@ -533,6 +572,7 @@ export function AttemptRunner({
                 listenCount={sync.draft.listens[item.view.id] ?? 0}
                 onListen={() => handleListen(item.view.id)}
                 isSinglePassListening={exam !== null}
+                isInListeningRun={isListeningRun}
                 onEnter={() => handleEnter(index)}
                 revealedChoices={
                   mode === "practice" && answerKey && isChecked
@@ -636,6 +676,16 @@ export function AttemptRunner({
               </Button>
             </div>
           </section>
+        )}
+        {isListeningRun && (
+          <ExamListeningRun
+            key={sectionIndex}
+            clips={listeningClips}
+            initialListens={sync.draft.listens}
+            isLocked={isReadOnly}
+            onListen={handleListen}
+            onClipStart={handleClipStart}
+          />
         )}
         {exam ? (
           <ExamTimer

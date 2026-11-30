@@ -12,6 +12,7 @@ import { ListeningPlayer } from "@/components/listening/listening-player";
 
 import type { InputMode, QuestionView } from "@/lib/assignment";
 import type { RawAnswer } from "@/lib/grading/raw-answer";
+import type { ReactNode } from "react";
 
 interface QuestionFieldProps {
   view: QuestionView;
@@ -24,6 +25,9 @@ interface QuestionFieldProps {
   onListen?: () => void;
   // A JLPT mock exam: each clip plays once, with no pause, rewind or slow speed.
   isSinglePassListening?: boolean;
+  // The listening section of a mock exam plays as one run (exam-listening-run.tsx); the card only
+  // says whether its clip has played.
+  isInListeningRun?: boolean;
   // Typed answers move on with Enter; choices keep the browser's arrow-key behaviour.
   onEnter?: () => void;
   // The right options, once a practice answer has been checked; the list then marks them and a
@@ -71,6 +75,7 @@ export function QuestionField({
   listenCount,
   onListen,
   isSinglePassListening = false,
+  isInListeningRun = false,
   onEnter,
   revealedChoices,
   showMeta = true,
@@ -102,8 +107,17 @@ export function QuestionField({
     </>
   );
   const image = view.image ? <QuestionImage src={view.image} position={position} /> : null;
-  const player =
-    view.type === "listen" || view.type === "dictation" ? (
+  let player: ReactNode = null;
+  if (isInListeningRun && view.type === "listen") {
+    player = (
+      <p className="small muted listening-run-note">
+        {(listenCount ?? 0) > 0
+          ? "Đã phát (mỗi câu một lần)."
+          : "Audio tự phát khi tới lượt câu này trong phần nghe."}
+      </p>
+    );
+  } else if (view.type === "listen" || view.type === "dictation") {
+    player = (
       <ListeningPlayer
         audio={view.audio}
         maxListens={view.maxListens}
@@ -111,7 +125,8 @@ export function QuestionField({
         onListen={onListen ?? (() => setLocalListens((count) => count + 1))}
         isSinglePass={isSinglePassListening}
       />
-    ) : null;
+    );
+  }
   const choices = describeChoices(view);
 
   if (view.type === "order") {

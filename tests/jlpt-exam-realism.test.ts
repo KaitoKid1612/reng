@@ -2,8 +2,10 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 
+import { answerSecondsFor, firstUnheardClip } from "../lib/exam-listening";
 import {
   composeJlptExam,
+  describeJlptStructureGap,
   fillsJlptTest,
   isJlptTestBefore2020,
   jlptExamMinutes,
@@ -84,4 +86,23 @@ test("an older test's sections run 30, 60 and 35 minutes at N4", () => {
     pacing.map((step) => step.minutes),
     [30, 60, 35],
   );
+});
+
+test("the listening run pauses longer after a conversation than after a short reply", () => {
+  assert.equal(answerSecondsFor({ type: "listen", tags: ["section:1"] }), 12);
+  assert.equal(answerSecondsFor({ type: "listen", tags: ["section:4"] }), 8);
+  assert.equal(answerSecondsFor({ type: "listen", tags: [] }), 10);
+});
+
+test("after a reload the listening run goes on from the first clip not heard", () => {
+  assert.equal(firstUnheardClip(["a", "b", "c"], {}), 0);
+  assert.equal(firstUnheardClip(["a", "b", "c"], { a: 1, b: 1 }), 2);
+  assert.equal(firstUnheardClip(["a", "b"], { a: 1, b: 1 }), 2);
+});
+
+test("exams unlike a real test say how far they are from it", () => {
+  assert.equal(describeJlptStructureGap("N5", sizes(21, 22, 24)), null);
+  assert.equal(describeJlptStructureGap("N4", sizes(35, 35, 28)), null);
+  assert.equal(describeJlptStructureGap("N5", sizes(25, 20, 20)), "65 câu, đề N5 thật có 67 câu");
+  assert.equal(describeJlptStructureGap("N4", sizes(23, 29, 28)), "80 câu, đề N4 thật có 85 câu");
 });
