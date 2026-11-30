@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import { ExamPrintList } from "@/components/exams/exam-print-list";
-import { OpenExamForm, ReopenExamForm } from "@/components/exams/open-exam-form";
+import { AddWholeTestForm, OpenExamForm, ReopenExamForm } from "@/components/exams/open-exam-form";
 import { buttonVariants } from "@/components/ui/button";
 import { examTitleFor, nextExamPrintId } from "@/lib/exam-library";
 import { canPrintJlptExams } from "@/lib/exam-print";
@@ -13,14 +13,14 @@ import { loadExamCenter } from "@/lib/server/exam-center";
 import { formatStudyDateTime } from "@/lib/study-days";
 
 import type { ExamSource } from "@/lib/exam-library";
-import type { ExamRow, LibraryEntry } from "@/lib/server/exam-center";
+import type { AddableTest, ExamRow, LibraryEntry } from "@/lib/server/exam-center";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = { title: "Luyện đề JLPT" };
 export const dynamic = "force-dynamic";
 
 interface ExamsPageProps {
-  searchParams: Promise<{ opened?: string; error?: string }>;
+  searchParams: Promise<{ opened?: string; added?: string; error?: string }>;
 }
 
 const ERRORS: Record<string, string> = {
@@ -30,6 +30,9 @@ const ERRORS: Record<string, string> = {
   not_japanese: "Chỉ lớp tiếng Nhật có thi thử JLPT.",
   invalid_items: "Bài nguồn vừa thay đổi. Tải lại trang rồi mở đề lại.",
   official_level: "Bài nguồn vừa thay đổi. Tải lại trang rồi mở đề lại.",
+  already_added: "Đề này đã có trong thư viện của lớp.",
+  test_archived: "Bạn đã lưu trữ bài của đề này. Khôi phục bài ở Bài học của tôi rồi thêm lại.",
+  quota_exceeded: "Bạn đã có quá nhiều bài học. Lưu trữ bớt bài cũ rồi thêm lại.",
   failed: "Chưa mở được đề. Thử lại sau ít phút.",
 };
 
@@ -130,13 +133,32 @@ function LibraryRow({ entry, classId, isSelfStudy, canPrint }: LibraryRowProps) 
   );
 }
 
+interface AddableRowProps {
+  test: AddableTest;
+  classId: string;
+  canPrint: boolean;
+}
+
+// A whole test that ships with Reng: the owner reads it in print first, then adds it.
+function AddableRow({ test, classId, canPrint }: AddableRowProps) {
+  return (
+    <li className="exam-library-row">
+      <p className="exam-title">{test.title}</p>
+      <div className="exam-library-actions">
+        {canPrint && <Link href={`/exams/print/${encodeURIComponent(test.setId)}`}>Bản in</Link>}
+        <AddWholeTestForm classId={classId} setId={test.setId} />
+      </div>
+    </li>
+  );
+}
+
 function libraryKey({ source }: LibraryEntry) {
   return source.kind === "fixed" ? `${source.lessonId}:${source.setId}` : source.lessonId;
 }
 
 export default async function ExamsPage({ searchParams }: ExamsPageProps) {
   const account = await requireAccount("/exams");
-  const { opened, error } = await searchParams;
+  const { opened, added, error } = await searchParams;
   const isTeacher = account.role === "teacher";
   const [classes, ownedClasses] = await Promise.all([
     loadExamCenter(account.id, isTeacher, new Date()),
@@ -147,6 +169,11 @@ export default async function ExamsPage({ searchParams }: ExamsPageProps) {
   // at the top of a long page it would be out of sight.
   const openedClassId = opened
     ? classes.find((item) => item.exams.some((exam) => exam.assignmentId === opened))?.classId
+    : undefined;
+  const addedClassId = added
+    ? classes.find((item) =>
+        item.library.some(({ source }) => source.kind === "official" && source.setId === added),
+      )?.classId
     : undefined;
   const openedNotice = (forLearner: boolean) => (
     <p className="notice-panel" role="status">
@@ -189,6 +216,11 @@ export default async function ExamsPage({ searchParams }: ExamsPageProps) {
             )}
           </h2>
           {item.classId === openedClassId && openedNotice(item.isLearner)}
+          {item.classId === addedClassId && (
+            <p className="notice-panel" role="status">
+              Đã thêm đề vào thư viện của lớp. Bấm Mở đề này khi lớp sẵn sàng thi.
+            </p>
+          )}
           {item.exams.length > 0 ? (
             <table className="exam-table">
               <caption className="visually-hidden">Đề đã mở của lớp {item.className}</caption>
@@ -249,9 +281,12 @@ export default async function ExamsPage({ searchParams }: ExamsPageProps) {
           ) : (
             <p className="muted">Lớp chưa mở đề nào.</p>
           )}
-          {item.isOwner && item.library.length > 0 && (
+          {item.isOwner && (item.library.length > 0 || item.addable.length > 0) && (
             <>
               <h3>Thư viện đề của lớp</h3>
+              {item.library.length === 0 && (
+                <p className="muted">Thư viện chưa có đề. Thêm một đề có sẵn bên dưới.</p>
+              )}
               <ul className="exam-library">
                 {item.library.map((entry) => (
                   <LibraryRow
@@ -263,6 +298,21 @@ export default async function ExamsPage({ searchParams }: ExamsPageProps) {
                   />
                 ))}
               </ul>
+              {item.addable.length > 0 && (
+                <details className="exam-library-add" open={item.library.length === 0}>
+                  <summary>Thêm đề có sẵn của Reng ({item.addable.length} đề)</summary>
+                  <ul className="exam-library">
+                    {item.addable.map((test) => (
+                      <AddableRow
+                        key={test.setId}
+                        test={test}
+                        classId={item.classId}
+                        canPrint={canPrint}
+                      />
+                    ))}
+                  </ul>
+                </details>
+              )}
             </>
           )}
         </section>

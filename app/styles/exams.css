@@ -103,6 +103,15 @@
 .exam-library-row p {
   margin: 0;
 }
+/* Whole tests that ship with Reng and the class has not added: folded below its library. */
+.exam-library-add {
+  margin-top: 16px;
+}
+.exam-library-add > summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 8px 0;
+}
 .exam-library-actions,
 .exam-print-links {
   display: flex;

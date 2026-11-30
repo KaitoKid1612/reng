@@ -17,7 +17,12 @@ import {
   JLPT_PRESETS,
   jlptExamMinutes,
 } from "@/lib/jlpt";
-import { examSetKindOf, findJlptExamSet, fixedRengExamSets } from "@/lib/jlpt-exam-sets";
+import {
+  examSetKindOf,
+  findJlptExamSet,
+  fixedRengExamSets,
+  wholeTestSets,
+} from "@/lib/jlpt-exam-sets";
 import {
   listAssignablePracticeQuestions,
   listClassAssignments,
@@ -78,6 +83,26 @@ export interface ClassExams {
   isOwner: boolean;
   exams: ExamRow[];
   library: LibraryEntry[];
+  // For the owner: the whole tests that ship with Reng and the class has not added yet.
+  addable: AddableTest[];
+}
+
+export interface AddableTest {
+  setId: string;
+  title: string;
+  level: JlptLevel;
+}
+
+/** The whole tests a class can still add: those no pinned lesson of the class holds. */
+function addableTests(library: readonly LibraryEntry[]): AddableTest[] {
+  const added = new Set(
+    library.flatMap(({ source }) =>
+      source.kind === "official" && source.setId ? [source.setId] : [],
+    ),
+  );
+  return wholeTestSets()
+    .filter((set) => !added.has(set.id))
+    .map((set) => ({ setId: set.id, title: set.title, level: set.level }));
 }
 
 /** The pinned lessons of a class that make whole mock exams, with what earlier exams used. */
@@ -230,9 +255,10 @@ export async function loadExamCenter(userId: string, isTeacher: boolean, now: Da
             status: isLearner ? statusOf(exam, attempts, results, now) : null,
           })),
         library: libraries.get(item.id) ?? [],
+        addable: owned.has(item.id) ? addableTests(libraries.get(item.id) ?? []) : [],
       };
     })
-    .filter((item) => item.exams.length || item.library.length);
+    .filter((item) => item.exams.length || item.library.length || item.addable.length);
 }
 
 // A self-study learner has a month to start an exam they open; a class gets a week.

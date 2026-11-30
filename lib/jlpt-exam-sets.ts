@@ -10,10 +10,10 @@ import n5MockBank from "@/content/review-banks/n5-jlpt-mock.json";
 import { isOfficialTest, JLPT_LEVELS } from "@/lib/jlpt";
 import { JLPT_OFFICIAL_CREDIT } from "@/lib/jlpt-official";
 import { JLPT_TEST_FILES } from "@/lib/jlpt-tests";
-import { questionSchema } from "@/lib/lesson-schema";
+import { lessonDraftSchema, questionSchema } from "@/lib/lesson-schema";
 
 import type { JlptLevel } from "@/lib/jlpt";
-import type { LessonQuestion } from "@/lib/lesson-schema";
+import type { LessonDraft, LessonQuestion } from "@/lib/lesson-schema";
 
 // The whole JLPT exams Reng can print, per level in the order a class meets them: the two
 // official workbook tests (2018, 2012), the whole tests the owner supplied (content/jlpt/tests/,
@@ -157,4 +157,24 @@ export function findJlptExamSet(id: string) {
 /** Reng's fixed mock exams, for the exam library of a class that pins their bank. */
 export function fixedRengExamSets() {
   return JLPT_EXAM_SETS.filter((set) => set.kind === "reng");
+}
+
+// The whole tests a teacher adds to a class's exam library (lib/server/whole-tests.ts), by set id:
+// the official workbook tests and the supplied tests, each a lesson file as written.
+const WHOLE_TEST_FILES = new Map<string, unknown>([
+  ...OFFICIAL_TESTS.map(
+    ({ level, year, file }) => [`${level.toLowerCase()}-${year}`, file] as const,
+  ),
+  ...JLPT_TEST_FILES.map((file) => [file.id.slice("jlpt-".length), file] as const),
+]);
+
+/** The printable sets that are whole tests a class can add to its library, in print order. */
+export function wholeTestSets() {
+  return JLPT_EXAM_SETS.filter((set) => WHOLE_TEST_FILES.has(set.id));
+}
+
+/** The lesson file of a whole test (its id, title, order, course and questions), or null. */
+export function findWholeTestDraft(setId: string): LessonDraft | null {
+  const file = WHOLE_TEST_FILES.get(setId);
+  return file ? lessonDraftSchema.parse(file) : null;
 }

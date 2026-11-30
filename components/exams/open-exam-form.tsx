@@ -3,18 +3,19 @@
 import { useCallback, useEffect, useRef } from "react";
 import { useFormStatus } from "react-dom";
 
-import { openLibraryExamAction, reopenExamAction } from "@/app/actions/exams";
+import { addWholeTestAction, openLibraryExamAction, reopenExamAction } from "@/app/actions/exams";
 import { Button } from "@/components/ui/button";
 
 import type { ReactNode } from "react";
 
 interface SubmitButtonProps {
   label: string;
+  pendingLabel: string;
   variant: "outline" | "ghost";
   onIdle: () => void;
 }
 
-function SubmitButton({ label, variant, onIdle }: SubmitButtonProps) {
+function SubmitButton({ label, pendingLabel, variant, onIdle }: SubmitButtonProps) {
   const { pending } = useFormStatus();
   useEffect(() => {
     if (!pending) {
@@ -23,7 +24,7 @@ function SubmitButton({ label, variant, onIdle }: SubmitButtonProps) {
   }, [pending, onIdle]);
   return (
     <Button type="submit" variant={variant} disabled={pending}>
-      {pending ? "Đang mở…" : label}
+      {pending ? pendingLabel : label}
     </Button>
   );
 }
@@ -31,6 +32,7 @@ function SubmitButton({ label, variant, onIdle }: SubmitButtonProps) {
 interface OnceFormProps {
   action: (formData: FormData) => Promise<void>;
   label: string;
+  pendingLabel?: string;
   variant?: "outline" | "ghost";
   className?: string;
   children: ReactNode;
@@ -40,7 +42,14 @@ interface OnceFormProps {
  * Each submit opens one more exam, so a double click must not send twice: the second submit
  * arrives before the disabled button renders, hence the ref.
  */
-function OnceForm({ action, label, variant = "outline", className, children }: OnceFormProps) {
+function OnceForm({
+  action,
+  label,
+  pendingLabel = "Đang mở…",
+  variant = "outline",
+  className,
+  children,
+}: OnceFormProps) {
   const submitting = useRef(false);
   const release = useCallback(() => {
     submitting.current = false;
@@ -58,7 +67,7 @@ function OnceForm({ action, label, variant = "outline", className, children }: O
       }}
     >
       {children}
-      <SubmitButton label={label} variant={variant} onIdle={release} />
+      <SubmitButton label={label} pendingLabel={pendingLabel} variant={variant} onIdle={release} />
     </form>
   );
 }
@@ -99,6 +108,16 @@ export function ReopenExamForm({
       className={isInline ? "exam-row-reopen" : undefined}
     >
       <input type="hidden" name="assignmentId" value={assignmentId} />
+    </OnceForm>
+  );
+}
+
+/** "Thêm vào thư viện" beside a whole test that ships with Reng and the class has not added. */
+export function AddWholeTestForm({ classId, setId }: { classId: string; setId: string }) {
+  return (
+    <OnceForm action={addWholeTestAction} label="Thêm vào thư viện" pendingLabel="Đang thêm…">
+      <input type="hidden" name="classId" value={classId} />
+      <input type="hidden" name="setId" value={setId} />
     </OnceForm>
   );
 }

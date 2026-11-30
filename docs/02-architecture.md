@@ -86,10 +86,10 @@ Quy tắc: dữ liệu người dùng tạo hoặc sửa (lớp, bài giảng vi
 | Web đọc trực tiếp (đóng gói vào bản build) | `kana.json`, `audio-manifest.json` (`lib/data.ts`); `kanji/n4.json`, `kanji/n5.json` (`lib/kanji-data.ts`); `vocab/n4.json` (`lib/vocab-data.ts`) | Trang kana, kanji, từ vựng JLPT; không có bảng database tương ứng |
 | | `starters/*.json` (Minna 1–50, ôn ngữ pháp N4, mẹo N4) qua `lib/starter-lessons.ts` | Mẫu để giảng viên bấm "Tạo bài … từ mẫu" ở /teach/lessons/new: bài được **chép** vào database thành bài riêng của giảng viên; trang sửa bài so sánh bản nháp với mẫu mới nhất (`compareWithStarter`) |
 | | `listening/*.json` (13 bộ) qua `lib/bundled-listening.ts`, `lib/minna-listening.ts` | Đăng ký audio của câu nghe lấy từ bộ đóng gói; bộ Minna 1–15 cho ô chọn câu nghe trong trình soạn |
-| | `jlpt/official/*.json`, `jlpt/reng-exam-sets.json`, `review-banks/n5-jlpt-mock.json`, `review-banks/n4-jlpt-mock-standard.json` qua `lib/jlpt-exam-sets.ts` | Thư viện đề /exams và bản in /exams/print |
+| | `jlpt/official/*.json`, `jlpt/tests/*.json`, `jlpt/reng-exam-sets.json`, `review-banks/n5-jlpt-mock.json`, `review-banks/n4-jlpt-mock-standard.json` qua `lib/jlpt-exam-sets.ts` | Thư viện đề /exams và bản in /exams/print; đề trọn bộ (`jlpt/official`, `jlpt/tests`) được chủ lớp bấm **Thêm vào thư viện** để **chép** thành bài riêng và ghim vào lớp (`lib/server/whole-tests.ts`) |
 | | `lesson-catalog.json`, `lessons/lesson-01..05.json` | Chỉ khi `LESSON_SOURCE=local` (dev không cloud, E2E không Supabase) và `npm run seed:local` |
 | Nguồn nạp vào database | các file `review-banks/*.json` còn lại | `npm run bank:sql` tạo SQL xuất bản phiên bản mới của bài ngân hàng; lớp dùng bản trong database |
-| | `jlpt/official/*.json`, `listening/*.json` | `npm run official:sql`, `npm run listening:sql` |
+| | `jlpt/official/*.json`, `jlpt/tests/*.json`, `listening/*.json` | `npm run official:sql` (làm hộ; thường chủ lớp tự thêm trên web), `npm run listening:sql` |
 | Hồ sơ nguồn và bản nháp | `jlpt/source-registry.json`, `jlpt/external-source-catalog.json`, `jlpt/source-audit-*.json`, `jlpt/*-original-question-draft.json`, `jlpt/generated/`, `lesson-audio-manifest.json`, `jlpt/official-audio-manifest.json` | Bằng chứng nguồn và quyền dùng, đầu vào của script audit/audio; web không đọc |
 
 Hệ quả cần nhớ: bản in /exams/print lấy câu từ file JSON trong repo, còn đề làm trên web lấy phiên bản ngân hàng đã nạp vào database. Sửa câu trong file ngân hàng thì phải nạp lại bằng `bank:sql`, nếu không hai bên sẽ khác nhau.

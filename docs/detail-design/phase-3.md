@@ -265,7 +265,7 @@ Người dùng chọn: giọng máy đọc nguyên văn script chính thức kè
   - `start_attempt` bỏ điều kiện bài nguồn đã mở khi bài giao là đề thi thử (có dòng `assignment_exams`). `describeLearnerAssignment` và trang đề (`describeBlocker`) cũng bỏ qua lịch mở với đề thi thử.
   - Nhờ vậy bài nguồn đặt `available_at` sau kỳ thi: học viên không đọc trước câu hỏi ở trang bài, mục Luyện nghe hay bài hằng ngày. Các bài giao khác của bài đó vẫn chờ bài mở.
   - Trước migration, đề quá 70 câu báo lỗi `invalid_items` có lời nhắn riêng.
-- **Nạp production:** `npm run official:sql` (`scripts/official-test-sql.ts`) kiểm tra schema, tag chính thức, nguồn, furigana, hình và audio, rồi viết một transaction:
+- **Nạp production:** từ 30/11/2026 chủ lớp bấm **Thêm vào thư viện** ở trang Luyện đề (xem [Thêm đề có sẵn](#thêm-đề-có-sẵn-từ-thư-viện-đề--30112026)). Cách cũ, vẫn còn: `npm run official:sql` (`scripts/official-test-sql.ts`) kiểm tra schema, tag chính thức, nguồn, furigana, hình và audio, rồi viết một transaction:
   - đăng ký audio;
   - `insert_lesson_copy` theo fingerprint cho giáo viên, với `copy_attribution` là dòng nguồn;
   - `publish_lesson` khi nội dung đổi;
@@ -281,6 +281,18 @@ Người dùng chọn: giọng máy đọc nguyên văn script chính thức kè
 - **`official:sql`:** sách đề jlpt.jp vẫn bắt buộc dòng 出典 ở mọi câu. Đề khác dùng chung một nguồn cho mọi câu hoặc không có nguồn; khi không có, `copy_attribution` để null.
 - **Audio thu sẵn** (`lib/recorded-audio.ts`): mỗi câu nghe trỏ tới một đoạn MP3 cắt từ bản ghi, đặt tên theo 32 ký tự đầu SHA-256 của file. `recordedAudioRows` tạo dòng `audio_assets` (`voice: "recording"`, `config.format: "recorded-mp3"`, text là lời thoại). `lib/bundled-listening.ts` thêm các dòng của `RECORDED_TESTS` (các đề N4 thật từ 07/2024 tới 07/2026) vào `BUNDLED_LISTENING_AUDIO`, nên script nạp đề và trang xuất bản đăng ký chúng như audio của bộ nghe có sẵn. Không đổi database.
 - **Kiểm chứng:** `tests/jlpt-recorded-tests.test.ts` (một test cho mỗi đề trong `content/jlpt/tests/`).
+
+### Thêm đề có sẵn từ Thư viện đề — 30/11/2026
+
+- **Vì sao:** đưa một đề trọn bộ vào lớp từng phải chạy `official:sql` với email giáo viên và tên lớp, rồi ai đó có quyền ghi production chạy file SQL. Code đẩy lên rồi mà lớp vẫn chưa thấy đề.
+- **Danh mục:** `wholeTestSets()` / `findWholeTestDraft(setId)` trong `lib/jlpt-exam-sets.ts`, theo id bản in (`n5-2018`, `n4-2024-07`…): bốn sách jlpt.jp và `JLPT_TEST_FILES`. Thêm đề mới vào `content/jlpt/tests/` + `lib/jlpt-tests.ts` là đề tự có nút thêm, không cần bước nào trên production ngoài `audio:upload`.
+- **Hiển thị:** `loadExamCenter` trả `addable` cho lớp mình làm chủ: các đề trọn bộ mà không bài ghim nào của lớp mang cùng `setId` (`describeExamSource`). Lớp có `addable` vẫn hiện dù chưa có đề hay thư viện.
+- **Thêm (`addWholeTestToClass`, `lib/server/whole-tests.ts`, action `addWholeTestAction`):** chỉ chủ lớp, lớp đang hoạt động, tiếng Nhật (`not_japanese`).
+  - `insert_lesson_copy` với fingerprint `jlpt-official:<id file>` và request id `md5(fingerprint:teacher)` như script, nên idempotent và tìm lại được bài script đã tạo; nguồn ghi vào `copy_attribution` như script.
+  - Bài chưa xuất bản thì xuất bản qua `publishLessonDraft` (kiểm lỗi xuất bản, đăng ký audio đi kèm web vào `audio_assets`). Bài đã xuất bản giữ phiên bản đang có.
+  - `upsert_class_lesson` ở cuối danh sách, `available_at` = `OFFICIAL_TEST_OPENS_AT` (hoặc lúc thêm, khi đã qua mốc đó). Đã có trong lớp: `already_added`. Bài đã lưu trữ: `test_archived`. Quá 2000 bài: `quota_exceeded`.
+  - Không cần migration.
+- **Kiểm chứng:** `tests/whole-tests.test.ts` (11 đề xuất bản không lỗi và được `describeExamSource` nhận lại đúng `setId`), `e2e-supabase/exam-center.spec.ts` (lớp mới thấy 11 đề, bấm đúp thêm đề 07/2024 một lần, lớp ghim bài với đúng fingerprint, Mở đề này ra đề 115 phút).
 
 ### Bản in cho mọi đề — 27/11/2026
 

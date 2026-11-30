@@ -156,7 +156,7 @@ test("a class owner opens the fixed Reng exam once and prints its booklets; a le
   const prints = page.locator("section", {
     has: page.getByRole("heading", { name: "Bản in đề JLPT" }),
   });
-  await expect(prints.locator(".exam-library-row")).toHaveCount(11);
+  await expect(prints.locator(".exam-library-row")).toHaveCount(13);
 
   const email = `print-learner-${RUN_ID}-${Date.now()}@reng.local`;
   await createConfirmedStudent(email, "learner-password-1", "Học viên in");
@@ -225,4 +225,52 @@ test("a self-study learner takes an exam part by part, then takes it again as a 
   await expect(original.getByRole("button", { name: "Mở lại" })).toBeVisible();
   // A retake is not a new exam from the bank: the bank still offers its second exam next.
   await expect(bank).toContainText("Đề Reng N5 số 2");
+});
+
+test("a class owner adds a whole JLPT test that ships with Reng and opens it, without a script", async ({
+  page,
+}) => {
+  await signIn(page, TEACHER.email, TEACHER.password, "/teach/classes");
+  const className = `Đề có sẵn N4 ${RUN_ID}`;
+  await page.getByLabel("Tên lớp", { exact: true }).fill(className);
+  await page.getByRole("button", { name: "Tạo lớp", exact: true }).click();
+  await page.waitForURL(/\/teach\/classes\/[0-9a-f-]{36}$/);
+  const classId = page.url().split("/").at(-1) ?? "";
+
+  await page.goto("/exams", { timeout: 60_000 });
+  const section = page.locator("section", { has: page.getByRole("heading", { name: className }) });
+  // An empty library shows the tests it can add, unfolded.
+  await expect(section).toContainText("Thư viện chưa có đề.");
+  const addable = section.locator(".exam-library-add");
+  await expect(addable.locator("summary")).toHaveText("Thêm đề có sẵn của Reng (11 đề)");
+  const test202407 = addable.locator(".exam-library-row", {
+    hasText: "Đề JLPT N4 tháng 07/2024",
+  });
+  // A double click adds the test once.
+  await test202407.getByRole("button", { name: "Thêm vào thư viện" }).dblclick();
+  await page.waitForURL(/\/exams\?(added|error)=/, { timeout: 60_000 });
+  expect(new URL(page.url()).searchParams.get("error")).toBeNull();
+  await expect(section.getByText("Đã thêm đề vào thư viện của lớp.")).toBeVisible();
+  await expect(addable.locator("summary")).toHaveText("Thêm đề có sẵn của Reng (10 đề)");
+
+  // The class pins the teacher's own published copy, closed to learners until the real test.
+  const pinned = await adminClient()
+    .from("class_lessons")
+    .select("available_at, lessons!inner(creation_fingerprint)")
+    .eq("class_id", classId);
+  expect(pinned.error).toBeNull();
+  expect(pinned.data).toHaveLength(1);
+  expect(pinned.data?.[0].lessons).toMatchObject({
+    creation_fingerprint: "jlpt-official:jlpt-n4-2024-07",
+  });
+
+  const row = section
+    .locator("ul.exam-library > .exam-library-row", { hasText: "Đề JLPT N4 tháng 07/2024" })
+    .first();
+  await row.getByRole("button", { name: "Mở đề này" }).click();
+  await page.waitForURL(/\/exams\?(opened|error)=/, { timeout: 60_000 });
+  expect(new URL(page.url()).searchParams.get("error")).toBeNull();
+  await expect(section.getByRole("row", { name: /Đề JLPT N4 tháng 07\/2024/ })).toContainText(
+    "115 phút",
+  );
 });

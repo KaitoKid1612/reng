@@ -565,7 +565,7 @@ Quy ước khi chép (bốn agent chép từ PDF, đối chiếu ảnh từng tr
 Đưa lên production:
 
 1. Áp migration `20261111042428_jlpt_official_exams` (`npx supabase db push --linked`). Đề thi thử nhận tới 100 câu, và mở ngay khi giao dù bài nguồn chưa mở.
-2. Chạy thử bằng `npm run official:sql -- --file content/jlpt/official/n5-2018.json --owner <email giáo viên> --class "<tên lớp>" --out /tmp/n5-official.sql`, thêm `--commit` để ghi thật. Lệnh tạo bài cho giáo viên (một lần, có ghi nguồn), xuất bản rồi gắn vào lớp. Bài mở cho học viên từ 07/12/2026 (`--opens-at` để đổi), nên học viên chỉ gặp câu hỏi trong đề thi thử.
+2. Từ 30/11/2026: chủ lớp vào **Luyện đề**, mở **Thêm đề có sẵn của Reng** dưới lớp đó và bấm **Thêm vào thư viện**. (Trước đó: `npm run official:sql -- --file content/jlpt/official/n5-2018.json --owner <email giáo viên> --class "<tên lớp>" --out /tmp/n5-official.sql`, thêm `--commit` để ghi thật.) Việc này tạo bài cho giáo viên (một lần, có ghi nguồn), xuất bản rồi gắn vào lớp. Bài mở cho học viên từ 07/12/2026 (`--opens-at` để đổi), nên học viên chỉ gặp câu hỏi trong đề thi thử.
 3. Giáo viên vào **Giao bài → Thi thử JLPT** và chọn bài đề chính thức. Đề lấy đủ mọi câu theo đúng thứ tự trong sách; cấp, số phút và tên đề tự theo bài. Chọn sai cấp thì bị từ chối.
 
 **Bộ 2012** (cùng ngày, người dùng chọn làm gọn để tiết kiệm token): PDF đề là ảnh scan, còn 正答表 và script nghe có lớp chữ. Ba agent đọc ảnh mỗi trang một lần; đáp án được đối chiếu tự động với 正答表; lời nghe khớp script. Số điện thoại trong lời nghe có cách đọc từng chữ số (`{512-7734|ごーいちにーのななななさんよん}`) để giọng máy đọc như đề thật. Mã câu `n5-2012-…`, tag `official:jlpt-2012`.
@@ -587,7 +587,7 @@ Nguồn: PDF "Đề thi N4 T12-2024 Bản hoàn chỉnh" (45 trang scan, có wat
 - **Chép đề:** ba agent chép ba phần song song từ ảnh 150 dpi, giữ furigana in trên đề (`{漢字|かな}`). Đáp án do Reng tự giải và soát lại từng câu (đề không có đáp án). Hình được làm trắng phần watermark (điểm ảnh sáng hơn ngưỡng thành trắng) rồi cắt sát khung.
 - **Đáp án trong bản ghi:** file MP3 không đọc đáp án nào; sau "これで聴解試験を終わります" chỉ có 17 giây im lặng. Bản ghi có tiếng bíp 660 Hz: một tiếng ~2 giây trước mỗi câu, một tiếng 0,5 giây cuối 20 giây đọc lựa chọn của もんだい２. Đoạn cắt bắt đầu ngay sau tiếng bíp trước "Nばん" và tắt tiếng bíp ngắn, nên học viên không nghe tiếng bíp nào.
 - **Cắt MP3:** mỗi câu tới 1 giây sau khi khoảng làm bài bắt đầu (khoảng làm bài của bản ghi đã rút ngắn: 8,8/8,8/6,9/4,9 giây). Lời thoại nhận dạng bằng Whisper (large-v3-turbo) rồi sửa tay; もんだい４ ghi người nói Ａ/Ｂ. Lựa chọn 2 của もんだい４ 5ばん nghe là 「でも、歩きたいよ。」 (đáp án sai).
-- **Đưa lên production:** chạy `npm run audio:upload` cho 28 file MP3 mới trước khi đẩy code, rồi `npm run official:sql -- --file content/jlpt/tests/n4-2024-12.json …` như đề tháng 07/2025.
+- **Đưa lên production:** chạy `npm run audio:upload` cho 28 file MP3 mới trước khi đẩy code. Sau khi đẩy, chủ lớp bấm **Thêm vào thư viện** ở trang Luyện đề (không cần chạy `official:sql`).
 
 ## Đề JLPT N4 tháng 07/2025 (27/11/2026)
 
@@ -599,7 +599,7 @@ Nguồn: PDF "Đề thi N4 T12-2024 Bản hoàn chỉnh" (45 trang scan, có wat
 - **Phần nghe:** bản ghi âm gốc, cắt mỗi câu một đoạn (từ "Nばん" tới hết câu hỏi đọc lại, bỏ khoảng lặng làm bài). Lời thoại chép từ bản ghi bằng Whisper (large-v3-turbo) rồi sửa tay, có nhãn người nói; đáp án chấm từ lời thoại và tranh.
   - File cắt nằm ở `public/audio/lessons/<mã>.mp3`, mã là 32 ký tự đầu SHA-256 của chính file (`recordedAudioHash`, `lib/recorded-audio.ts`). Cắt lại thì mã đổi, không đè file bài đã xuất bản đang dùng.
   - `lib/bundled-listening.ts` đăng ký các đoạn này với `voice: "recording"`, nên `official:sql` và trang xuất bản nhận audio như bộ nghe có sẵn.
-- **Đưa lên production:** sau khi đẩy code (file MP3 và hình đi cùng web), chạy `npm run official:sql -- --file content/jlpt/tests/n4-2025-07.json --owner <email giáo viên> --class "<tên lớp>" --out n4-2025-07.sql`, kiểm tra bản chạy thử (ROLLBACK), rồi thêm `--commit`. Bài mở cho học viên từ 07/12/2026; chủ lớp mở đề ở **Luyện đề → Thư viện đề** hoặc **Giao bài → Thi thử JLPT**.
+- **Đưa lên production:** từ 30/11/2026 chỉ cần đẩy code (sau `audio:upload`), rồi chủ lớp bấm **Thêm vào thư viện** ở trang Luyện đề. Cách cũ: chạy `npm run official:sql -- --file content/jlpt/tests/n4-2025-07.json --owner <email giáo viên> --class "<tên lớp>" --out n4-2025-07.sql`, kiểm tra bản chạy thử (ROLLBACK), rồi thêm `--commit`. Bài mở cho học viên từ 07/12/2026; chủ lớp mở đề ở **Luyện đề → Thư viện đề** hoặc **Giao bài → Thi thử JLPT**.
 - **Kiểm chứng:** `tests/jlpt-recorded-tests.test.ts` (cả hai đề: số câu từng phần, đáp án kể cả phần nghe, thứ tự, hình, file MP3 khớp mã, audio đăng ký dạng bản ghi, tên đề trong Thư viện đề).
 
 ## Đề JLPT N4 tháng 12/2025 (27/11/2026)
@@ -640,7 +640,7 @@ Cùng cuốn sách với Đề 1 ở trên: file "BỘ ĐỀ 2" (đề 40 trang:
 - **File:** `content/jlpt/tests/n4-2026-07-2.json` (bài `jlpt-n4-2026-07-2`, 98 câu: 35 + 35 + 28), tag `official:n4-2026-07-2`; bộ nghe `content/listening/jlpt-n4-2026-07-2.json` (có trong `lib/bundled-listening.ts`); hình `public/images/jlpt/2026-07/n4/de2-*.png`.
 - **Chép đề:** bốn agent chép bốn phần song song (chữ, đọc, lời thoại, tờ đề nghe). Đáp án tự giải khớp 正解 của sách cả 98 câu; script dựng file dừng nếu lệch.
 - **Phần nghe:** lời thoại của sách, mọi chữ Hán có cách đọc, đọc bằng Unreal Speech như đề chính thức 2012/2018 (người dẫn Yuki, nữ Sakura, nam Haruto). Lựa chọn của もんだい３ do người được mũi tên chỉ đọc, của もんだい４ do người đáp đọc. もんだい１ 5ばん in tờ tiền quá mờ nên dùng lựa chọn bằng chữ (一万円札 ３枚…); tranh 8ばん được làm đậm.
-- **Đưa lên production:** `npm run audio:upload` (28 file mới) trước khi đẩy code, rồi `official:sql` như các đề trên.
+- **Đưa lên production:** `npm run audio:upload` (28 file mới) trước khi đẩy code; sau đó chủ lớp bấm **Thêm vào thư viện** ở trang Luyện đề.
 
 ## Đề thi thử Reng cố định và bản in (23/11/2026)
 

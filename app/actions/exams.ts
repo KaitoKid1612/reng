@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { getCurrentAccount } from "@/lib/server/account";
 import { openExamFromLibrary, reopenExam } from "@/lib/server/exam-center";
 import { ServiceError } from "@/lib/server/supabase";
+import { addWholeTestToClass } from "@/lib/server/whole-tests";
 
 const KNOWN_ERRORS = new Set([
   "already_open",
@@ -13,6 +14,9 @@ const KNOWN_ERRORS = new Set([
   "not_japanese",
   "invalid_items",
   "official_level",
+  "already_added",
+  "test_archived",
+  "quota_exceeded",
 ]);
 
 /**
@@ -64,4 +68,25 @@ export async function reopenExamAction(formData: FormData) {
     redirect(`/exams?error=${code}`);
   }
   redirect(`/exams?opened=${reopened.assignmentId}#exams-${reopened.classId}`);
+}
+
+/**
+ * "Thêm vào thư viện": the class owner adds a whole JLPT test that ships with Reng to the class's
+ * exam library, where "Mở đề này" then opens it.
+ */
+export async function addWholeTestAction(formData: FormData) {
+  const account = await getCurrentAccount();
+  const classId = String(formData.get("classId") ?? "");
+  const setId = String(formData.get("setId") ?? "");
+  if (account?.role !== "teacher") {
+    redirect("/exams?error=not_found");
+  }
+  try {
+    await addWholeTestToClass(account.id, classId, setId, new Date());
+  } catch (error) {
+    const code =
+      error instanceof ServiceError && KNOWN_ERRORS.has(error.code) ? error.code : "failed";
+    redirect(`/exams?error=${code}#exams-${classId}`);
+  }
+  redirect(`/exams?added=${encodeURIComponent(setId)}#exams-${classId}`);
 }
