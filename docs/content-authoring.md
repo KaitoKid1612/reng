@@ -570,6 +570,16 @@ Quy ước khi chép (bốn agent chép từ PDF, đối chiếu ảnh từng tr
 
 **Bộ 2012** (cùng ngày, người dùng chọn làm gọn để tiết kiệm token): PDF đề là ảnh scan, còn 正答表 và script nghe có lớp chữ. Ba agent đọc ảnh mỗi trang một lần; đáp án được đối chiếu tự động với 正答表; lời nghe khớp script. Số điện thoại trong lời nghe có cách đọc từng chữ số (`{512-7734|ごーいちにーのななななさんよん}`) để giọng máy đọc như đề thật. Mã câu `n5-2012-…`, tag `official:jlpt-2012`.
 
+## Đề JLPT N4 tháng 12/2024 (30/11/2026)
+
+Nguồn: PDF "Đề thi N4 T12-2024 Bản hoàn chỉnh" (45 trang scan, có watermark JLPT MOGI, mã trang "24-2-N", không có bảng đáp án) và MP3 "Đề nghe chính thức JLPT N4 12 2024 … có đáp án" (30 phút). Làm như đề tháng 07/2025 ở dưới.
+
+- **File:** `content/jlpt/tests/n4-2024-12.json` (bài `jlpt-n4-2024-12`, "Đề JLPT N4 tháng 12/2024", order 139), tag `official:n4-2024-12`, mọi câu có `jlpt:n4`; hình ở `public/images/jlpt/2024-12/n4/` (tờ quảng cáo câu 28–29, tranh nghe もんだい１ 2–5 và もんだい３ 1–5). Đề đủ 85 câu: 文字・語彙 28, 文法・読解 29, 聴解 28 (8/7/5/8).
+- **Chép đề:** ba agent chép ba phần song song từ ảnh 150 dpi, giữ furigana in trên đề (`{漢字|かな}`). Đáp án do Reng tự giải và soát lại từng câu (đề không có đáp án). Hình được làm trắng phần watermark (điểm ảnh sáng hơn ngưỡng thành trắng) rồi cắt sát khung.
+- **Đáp án trong bản ghi:** file MP3 không đọc đáp án nào; sau "これで聴解試験を終わります" chỉ có 17 giây im lặng. Bản ghi có tiếng bíp 660 Hz: một tiếng ~2 giây trước mỗi câu, một tiếng 0,5 giây cuối 20 giây đọc lựa chọn của もんだい２. Đoạn cắt bắt đầu ngay sau tiếng bíp trước "Nばん" và tắt tiếng bíp ngắn, nên học viên không nghe tiếng bíp nào.
+- **Cắt MP3:** mỗi câu tới 1 giây sau khi khoảng làm bài bắt đầu (khoảng làm bài của bản ghi đã rút ngắn: 8,8/8,8/6,9/4,9 giây). Lời thoại nhận dạng bằng Whisper (large-v3-turbo) rồi sửa tay; もんだい４ ghi người nói Ａ/Ｂ. Lựa chọn 2 của もんだい４ 5ばん nghe là 「でも、歩きたいよ。」 (đáp án sai).
+- **Đưa lên production:** chạy `npm run audio:upload` cho 28 file MP3 mới trước khi đẩy code, rồi `npm run official:sql -- --file content/jlpt/tests/n4-2024-12.json …` như đề tháng 07/2025.
+
 ## Đề JLPT N4 tháng 07/2025 (27/11/2026)
 
 Đề do người dùng cung cấp: `exam.json` (câu, đáp án, giải thích), ảnh trang đề và một file MP3 dài 33 phút cho cả phần nghe. Reng nhận nguyên đề, đúng thứ tự, làm một lượt như đề chính thức.

@@ -23,6 +23,36 @@ import { RECORDED_AUDIO_VOICE, recordedAudioHash } from "../lib/recorded-audio";
 // with listening clips cut from each test's own recording.
 const TESTS = [
   {
+    // Supplied as a whole PDF and its recording; answers are Reng's own (no answer key came with
+    // it). The recording reads no answers; its beep before each question is cut, the others muted.
+    id: "n4-2024-12",
+    title: "Đề JLPT N4 tháng 12/2024",
+    counts: { vocabulary: 28, grammarReading: 29, listening: 28 },
+    answers: {
+      v: [
+        [1, 3, 1, 4, 3, 2, 2],
+        [4, 2, 4, 1, 3],
+        [4, 2, 3, 1, 1, 3, 2, 4],
+        [4, 2, 1, 3],
+        [1, 3, 4, 2],
+      ],
+      g: [
+        [1, 3, 1, 2, 3, 1, 4, 3, 2, 4, 2, 1, 4],
+        [2, 3, 1, 4],
+        [4, 2, 1, 3],
+        [4, 3, 2],
+        [1, 3, 1],
+        [2, 4],
+      ],
+      l: [
+        [2, 1, 3, 3, 4, 2, 1, 3],
+        [2, 1, 2, 4, 1, 4, 1],
+        [2, 2, 3, 2, 1],
+        [3, 1, 1, 2, 3, 1, 2, 3],
+      ],
+    },
+  },
+  {
     id: "n4-2025-07",
     title: "Đề JLPT N4 tháng 07/2025",
     counts: { vocabulary: 28, grammarReading: 29, listening: 28 },

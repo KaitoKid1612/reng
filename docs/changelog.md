@@ -2,6 +2,10 @@
 
 Những thay đổi chính theo ngày, mới nhất ở trên. Báo cáo kiểm thử và rà soát đầy đủ ở [mục lục tài liệu](README.md#báo-cáo-kiểm-thử-và-rà-soát).
 
+### 30/11/2026
+
+- **Đề JLPT N4 tháng 12/2024:** đề thi thật trọn bộ 85 câu (文字・語彙 28, 文法・読解 29, 聴解 28) từ PDF và bản ghi nghe người dùng gửi; nghe phát bản ghi gốc cắt theo câu, bỏ các tiếng bíp chen giữa (bản ghi không đọc đáp án). Đáp án do Reng tự giải vì đề không kèm đáp án ([soạn nội dung](content-authoring.md#đề-jlpt-n4-tháng-122024-30112026)).
+
 ### 27/11/2026
 
 - **Rà giao diện làm đề (desktop 1280/1440/1920, điện thoại 390):** câu có tranh xếp tranh bên trái, lựa chọn bên phải trên desktop, tranh không cao quá màn hình; chạm vào tranh để mở cỡ lớn (điện thoại có dòng nhắc); đồng hồ thi trên điện thoại gộp "Phần 1/3, còn …" cùng dòng với thời gian; trình phát một lần không lặp chữ "Đang phát"; Thư viện đề ghi "Đã mở cho lớp"; đề không có phần nghe không còn tập "Lời thoại nghe"; tranh trong bản in nhỏ lại (tối đa 80 mm); sổ lỗi giữ xuống dòng hội thoại và ghi "Bỏ trống" cho câu bỏ trống.
