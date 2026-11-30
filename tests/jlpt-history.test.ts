@@ -64,6 +64,11 @@ test("mock exams read newest first, each compared with the earlier exam of its l
     "a total over the pass mark still fails on a section minimum",
   );
   assert.match(describeJlptOutcome(null), /Chưa ước tính được/);
+  // A book's written part alone names the missing listening.
+  assert.equal(
+    describeJlptOutcome(null, [{ section: "vocabulary" }, { section: "grammarReading" }]),
+    "Chưa ước tính /180: đề không có phần nghe",
+  );
 });
 
 test("a short total and a short section are both named", () => {
@@ -80,5 +85,22 @@ test("a short total and a short section are both named", () => {
   assert.equal(
     describeJlptOutcome(entry?.estimate ?? null),
     "Chưa đỗ: ngôn ngữ và đọc hiểu dưới điểm sàn, tổng dưới 90",
+  );
+});
+
+test("both sections under their minimum read as one reason", () => {
+  const [entry] = summarizeJlptHistory([
+    {
+      ...FIRST_N4,
+      items: [
+        ...answers("vocabulary", 25, 5),
+        ...answers("grammarReading", 25, 5),
+        ...answers("listening", 20, 2),
+      ],
+    },
+  ]);
+  assert.equal(
+    describeJlptOutcome(entry?.estimate ?? null),
+    "Chưa đỗ: hai phần dưới điểm sàn, tổng dưới 90",
   );
 });

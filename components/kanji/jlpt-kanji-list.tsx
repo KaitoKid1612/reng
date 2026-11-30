@@ -18,7 +18,15 @@ function withoutLeadingKanji(note: string, kanji: string) {
 }
 
 /** One kanji: readings, words, memory tip, its radical and the characters that share its sound. */
-export function KanjiCard({ item }: { item: JlptKanji }) {
+// A card under its radical's own heading leaves the radical line out (`showRadical`): every card
+// of the group would repeat the heading above it.
+export function KanjiCard({
+  item,
+  showRadical = true,
+}: {
+  item: JlptKanji;
+  showRadical?: boolean;
+}) {
   const radical = KANJI_RADICALS.get(item.radical);
   const family = phoneticFamilyOf(item.kanji);
   const others = family?.members.filter((member) => member !== item.kanji) ?? [];
@@ -44,7 +52,7 @@ export function KanjiCard({ item }: { item: JlptKanji }) {
           <dd lang="ja">{item.kun.join("、") || "—"}</dd>
         </div>
       </dl>
-      {radical && (
+      {radical && showRadical && (
         <p className="kanji-radical-line">
           <span className="kanji-radical-label">Bộ</span>{" "}
           <span lang="ja" className="kanji-radical-glyph">

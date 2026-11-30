@@ -54,8 +54,17 @@ function ExamStatusCell({ exam, classId }: { exam: ExamRow; classId: string }) {
     return (
       <div className="exam-outcome">
         <p>
-          {estimate && <strong className="exam-score">{estimate.total}/180</strong>}
-          <span className="exam-status">{describeJlptOutcome(estimate)}</span>
+          {estimate ? (
+            <strong className="exam-score">{estimate.total}/180</strong>
+          ) : (
+            <strong className="exam-score">
+              Đúng {status.result.sections.reduce((sum, score) => sum + score.correct, 0)}/
+              {status.result.sections.reduce((sum, score) => sum + score.total, 0)} câu
+            </strong>
+          )}
+          <span className="exam-status">
+            {describeJlptOutcome(estimate, status.result.sections)}
+          </span>
         </p>
         <Link href={`/assignments/${exam.assignmentId}/results`} className="exam-action">
           Xem kết quả

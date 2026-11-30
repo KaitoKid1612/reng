@@ -4,6 +4,11 @@ Những thay đổi chính theo ngày, mới nhất ở trên. Báo cáo kiểm 
 
 ### 30/11/2026
 
+- **Rà giao diện học viên:**
+  - Kết quả thi thử viết gọn ("Chưa đỗ: hai phần dưới điểm sàn, tổng dưới 90"). Đề không ước tính được /180 thì nói rõ thiếu phần nào và ghi số câu đúng.
+  - Trang Tiến độ ghi đề thi thử theo /180 thay vì phần trăm.
+  - Kanji theo bộ bỏ dòng "Bộ" lặp lại trên mỗi thẻ của nhóm ([kiểm chứng](testing/ui-check-2026-11-30.md)).
+
 - **Đề thi thử sát đề thật hơn:** đối chiếu cách chấm, điểm liệt, phần nghe và cấu trúc với jlpt.jp ([kiểm chứng](testing/jlpt-realism-2026-11-30.md)). Điểm, sàn và mức đỗ đã đúng từ trước. Hai chỗ đã sửa:
   - Đề chính thức 2012/2018 và hai đề sách N4 viết theo cấu trúc trước 12/2020 (nhiều câu hơn), nay được giờ của đề cũ: N4 125 phút (30/60/35), N5 105 phút (25/50/30), thay vì 115 và 90.
   - 10 câu nghe N4 in sẵn câu trả lời không còn vào đề thi thử.

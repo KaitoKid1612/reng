@@ -51,17 +51,36 @@ export function summarizeJlptHistory(results: readonly JlptExamResult[]): JlptHi
   return entries.reverse();
 }
 
-// The reason a mock exam falls short, in the order the JLPT applies its rules.
-export function describeJlptOutcome(estimate: JlptEstimate | null) {
+// The reason a mock exam falls short, in the order the JLPT applies its rules, short enough for a
+// table cell. Without an estimate, the sections the exam has say which part is missing.
+export function describeJlptOutcome(
+  estimate: JlptEstimate | null,
+  sections: readonly Pick<JlptSectionScore, "section">[] = [],
+) {
   if (!estimate) {
-    return "Chưa ước tính được (đề thiếu phần nghe hiểu hoặc phần ngôn ngữ)";
+    const has = (section: JlptSectionScore["section"]) =>
+      sections.some((score) => score.section === section);
+    if (sections.length && !has("listening")) {
+      return "Chưa ước tính /180: đề không có phần nghe";
+    }
+    if (sections.length && !has("vocabulary") && !has("grammarReading")) {
+      return "Chưa ước tính /180: đề không có phần chữ và đọc";
+    }
+    return "Chưa ước tính được /180: đề thiếu phần";
   }
   if (estimate.isPassing) {
     return "Ước tính đỗ";
   }
+  let minimums: string | null = null;
+  if (estimate.missesLanguageMinimum && estimate.missesListeningMinimum) {
+    minimums = "hai phần dưới điểm sàn";
+  } else if (estimate.missesLanguageMinimum) {
+    minimums = "ngôn ngữ và đọc hiểu dưới điểm sàn";
+  } else if (estimate.missesListeningMinimum) {
+    minimums = "nghe hiểu dưới điểm sàn";
+  }
   const reasons = [
-    estimate.missesLanguageMinimum && "ngôn ngữ và đọc hiểu dưới điểm sàn",
-    estimate.missesListeningMinimum && "nghe hiểu dưới điểm sàn",
+    minimums,
     estimate.total < estimate.passMark && `tổng dưới ${estimate.passMark}`,
   ].filter(Boolean);
   return `Chưa đỗ: ${reasons.join(", ")}`;

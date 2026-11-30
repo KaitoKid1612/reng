@@ -13,6 +13,7 @@ import { WeeklyBoardCard } from "@/components/progress/weekly-board";
 import { requireStudent } from "@/lib/server/account";
 import { loadWeeklyBoardsSafely } from "@/lib/server/weekly-board";
 import { listLearnerJlptHistory } from "@/lib/server/jlpt-history";
+import { describeJlptOutcome } from "@/lib/jlpt-history";
 import { getProgressSummary, getQuestionKindStats } from "@/lib/server/learner";
 import { weakestKind } from "@/lib/question-kinds";
 import { buildStudyCalendar } from "@/lib/study-calendar";
@@ -20,6 +21,7 @@ import { formatStudyDateTime } from "@/lib/study-days";
 import { describeStreak, STREAK_MILESTONES } from "@/lib/study-streak";
 import { weeklyScores } from "@/lib/weekly-scores";
 
+import type { JlptHistoryEntry } from "@/lib/jlpt-history";
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 
@@ -37,9 +39,22 @@ type ProgressAssignment = Awaited<ReturnType<typeof getProgressSummary>>["assign
 
 interface ProgressAssignmentItemProps {
   item: ProgressAssignment;
+  // A mock exam reads as its JLPT result, as on its result page, not as a percentage.
+  exam?: JlptHistoryEntry;
 }
 
-function ProgressAssignmentItem({ item }: ProgressAssignmentItemProps) {
+function describeScore(item: ProgressAssignment, exam: JlptHistoryEntry | undefined) {
+  if (exam) {
+    return exam.estimate
+      ? `${exam.estimate.total}/180 (ước tính) · ${describeJlptOutcome(exam.estimate)}`
+      : describeJlptOutcome(null, exam.sections);
+  }
+  return item.latestPercent === null
+    ? "Chưa có điểm hiển thị"
+    : `Lượt mới nhất ${formatPercent(item.latestPercent)}`;
+}
+
+function ProgressAssignmentItem({ item, exam }: ProgressAssignmentItemProps) {
   const isSubmitted = item.status === "submitted";
   return (
     <li>
@@ -53,9 +68,7 @@ function ProgressAssignmentItem({ item }: ProgressAssignmentItemProps) {
           </Link>
         )}
         <p className="item-meta">
-          {item.latestPercent === null
-            ? "Chưa có điểm hiển thị"
-            : `Lượt mới nhất ${formatPercent(item.latestPercent)}`}
+          {describeScore(item, exam)}
           {item.classEnded && " · Lớp đã kết thúc"}
         </p>
       </div>
@@ -74,6 +87,7 @@ export default async function ProgressPage() {
     listLearnerJlptHistory(account.id, now),
     loadWeeklyBoardsSafely(account.id, now),
   ]);
+  const examResults = new Map(jlptHistory.map((entry) => [entry.assignmentId, entry]));
   const weakest = weakestKind(kindStats);
   const weeks = weeklyScores(
     summary.assignments.map((item) => ({
@@ -185,7 +199,11 @@ export default async function ProgressPage() {
           <>
             <ul className="item-list">
               {summary.assignments.slice(0, RECENT_ASSIGNMENTS).map((item) => (
-                <ProgressAssignmentItem key={item.assignment.id} item={item} />
+                <ProgressAssignmentItem
+                  key={item.assignment.id}
+                  item={item}
+                  exam={examResults.get(item.assignment.id)}
+                />
               ))}
             </ul>
             {summary.assignments.length > RECENT_ASSIGNMENTS && (
@@ -193,7 +211,11 @@ export default async function ProgressPage() {
                 <summary>Bài cũ hơn ({summary.assignments.length - RECENT_ASSIGNMENTS})</summary>
                 <ul className="item-list">
                   {summary.assignments.slice(RECENT_ASSIGNMENTS).map((item) => (
-                    <ProgressAssignmentItem key={item.assignment.id} item={item} />
+                    <ProgressAssignmentItem
+                      key={item.assignment.id}
+                      item={item}
+                      exam={examResults.get(item.assignment.id)}
+                    />
                   ))}
                 </ul>
               </details>

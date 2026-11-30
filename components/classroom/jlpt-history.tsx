@@ -71,7 +71,7 @@ export function JlptHistory({ entries, hrefFor, now }: JlptHistoryProps) {
                     ? `${entry.estimate.total}/180${formatChange(entry.change)}`
                     : "—"}
                 </td>
-                <td data-label="Kết quả">{describeJlptOutcome(entry.estimate)}</td>
+                <td data-label="Kết quả">{describeJlptOutcome(entry.estimate, entry.sections)}</td>
               </tr>
             ))}
           </tbody>

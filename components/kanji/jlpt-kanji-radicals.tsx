@@ -93,7 +93,7 @@ export function JlptKanjiRadicals({ level, practiceHref }: JlptKanjiRadicalsProp
             </div>
             <ul className="kanji-cards">
               {items.map((item) => (
-                <KanjiCard item={item} key={item.kanji} />
+                <KanjiCard item={item} key={item.kanji} showRadical={false} />
               ))}
             </ul>
           </section>
