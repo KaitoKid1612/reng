@@ -200,7 +200,11 @@ export default async function ResultsPage({ params, searchParams }: ResultsPageP
                     {attempt.score}/{attempt.maxScore}
                   </strong>{" "}
                   điểm
-                  {assignment.passScore > 0 && summary
+                  {/* Named only while the stored verdict agrees with today's pass score: a teacher
+                      may have changed it after this attempt was graded. */}
+                  {assignment.passScore > 0 &&
+                  summary &&
+                  attempt.passed === attempt.score >= summary.passPoints
                     ? ` · ${attempt.passed ? "đạt" : "cần"} từ ${summary.passPoints} điểm (${assignment.passScore}%)`
                     : ""}
                 </p>

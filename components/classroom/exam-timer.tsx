@@ -64,7 +64,8 @@ export function ExamTimer({
       endedSectionRef.current !== section.index
     ) {
       endedSectionRef.current = section.index;
-      onSectionEnd?.(now);
+      // Outside the effect, so the page's flushSync can render the next section at once.
+      window.setTimeout(() => onSectionEnd?.(now), 0);
     }
   }, [isLastSection, left, now, onSectionEnd, section, sectionLeft]);
 

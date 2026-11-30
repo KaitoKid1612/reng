@@ -111,6 +111,19 @@ export default async function AssignmentPage({ params }: AssignmentPageProps) {
     exam && view.examSections
       ? planExamPacing(exam.level, exam.timeLimitMinutes, view.examSections, now.toISOString())
       : [];
+  // Parts a start this close to the deadline would cut: each runs after the ones before it.
+  const missedParts: string[] = [];
+  if (isShortened && minutesToDue !== null) {
+    let startsAt = 0;
+    for (const part of examParts) {
+      if (startsAt + part.minutes > minutesToDue) {
+        missedParts.push(
+          `phần ${JLPT_SECTION_SHORT_LABELS[part.section]} (từ phút ${startsAt} tới ${startsAt + part.minutes})`,
+        );
+      }
+      startsAt += part.minutes;
+    }
+  }
   // An exam that is not one whole real test says so before it starts.
   const structureGap =
     exam && view.examSections
@@ -268,7 +281,11 @@ export default async function AssignmentPage({ params }: AssignmentPageProps) {
               )}
               {isShortened && minutesToDue !== null && (
                 <p>
-                  <strong>Chỉ còn {Math.max(minutesToDue, 0)} phút tới hạn.</strong>
+                  <strong>Chỉ còn {Math.max(minutesToDue, 0)} phút tới hạn.</strong> Bài tự nộp lúc
+                  hạn
+                  {missedParts.length
+                    ? `, nên ${missedParts.join(" và ")} sẽ không kịp làm hết. Nên bắt đầu khi còn đủ ${exam.timeLimitMinutes} phút.`
+                    : "."}
                 </p>
               )}
             </div>

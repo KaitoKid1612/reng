@@ -40,6 +40,8 @@ test("a result reads as praise or as the points still missing", () => {
   const close = summarizePracticeResult(attempt(4, false), 70, null);
   assert.deepEqual([close.tone, close.headline], ["close", "Còn 1 điểm nữa là đạt"]);
   assert.equal(summarizePracticeResult(attempt(1, false), 70, null).tone, "far");
+  // Graded under a higher pass score that the teacher lowered since: no negative gap.
+  assert.equal(summarizePracticeResult(attempt(5, false), 70, null).headline, "Chưa đạt");
 });
 
 test("a result is compared with the attempt before it on the same set", () => {

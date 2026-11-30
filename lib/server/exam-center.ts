@@ -41,7 +41,7 @@ import { listRecentExamUses, publishJlptExam } from "@/lib/server/jlpt-exams";
 import { ServiceError } from "@/lib/server/supabase";
 
 import type { ExamSource } from "@/lib/exam-library";
-import type { JlptLevel } from "@/lib/jlpt";
+import type { JlptLevel, JlptSection } from "@/lib/jlpt";
 import type { JlptExamSet } from "@/lib/jlpt-exam-sets";
 import type { JlptHistoryEntry } from "@/lib/jlpt-history";
 import type { Assignment } from "@/lib/server/assignments";
@@ -324,6 +324,18 @@ export async function openExamFromLibrary(
  * questions in the same order, its time and results policy, and a fresh closing time. The earlier
  * exam and its results stay as they are.
  */
+// A limit that was the level's default when the exam opened takes today's official minutes for the
+// test's own sections (an older workbook test: 125 at N4, not 115); a teacher's own limit stays.
+function reopenedMinutes(
+  level: JlptLevel,
+  timeLimitMinutes: number,
+  sections: Record<JlptSection, number>,
+) {
+  return timeLimitMinutes === JLPT_PRESETS[level].minutes
+    ? jlptExamMinutes(level, sections)
+    : timeLimitMinutes;
+}
+
 export async function reopenExam(teacherId: string, assignmentId: string, now: Date) {
   const assignment = await loadAssignment(assignmentId);
   if (!assignment.exam) {
@@ -347,7 +359,11 @@ export async function reopenExam(teacherId: string, assignmentId: string, now: D
         classExams.filter((exam) => exam.exam !== null).map((exam) => exam.title),
       ),
       dueAt: endOfVietnamDay(dueDay),
-      timeLimitMinutes: assignment.exam.timeLimitMinutes,
+      timeLimitMinutes: reopenedMinutes(
+        assignment.exam.level,
+        assignment.exam.timeLimitMinutes,
+        countJlptSections(items),
+      ),
       feedbackPolicy: assignment.feedbackPolicy,
     },
     items.map((item) => item.id),

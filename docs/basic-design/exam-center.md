@@ -123,7 +123,10 @@ Người dùng hỏi cách chấm, điểm liệt, phần nghe và cấu trúc �
     - Khác phòng thi: đoạn hướng dẫn và câu ví dụ (れい) đầu mỗi もんだい không phát. Lời hướng dẫn hiện bằng chữ ở câu đầu của もんだい.
     - Vào phần nghe là tự phát nếu trình duyệt cho phát tiếng. Nếu bị chặn (thường gặp trên điện thoại sau khi tải lại trang) thì có nút **Bắt đầu phần nghe** hoặc **Phát tiếp từ câu k**.
     - Tải lại trang thì phát tiếp từ câu chưa nghe; câu đã nghe (đã lưu `listens`) không phát lại.
-    - Audio lỗi trước khi phát thì có nút Thử lại, không tính lượt nghe. Audio bị ngắt giữa chừng thì tính là đã nghe và sang thời gian chọn đáp án.
+    - Audio lỗi trước khi phát (hoặc quá 20 giây chưa tải xong) thì có nút **Thử lại** và **Bỏ qua câu này**. Thử lại không tính lượt nghe; bỏ qua thì câu đó tính là đã nghe để các câu sau phát tiếp. Audio bị ngắt giữa chừng thì tính là đã nghe và sang thời gian chọn đáp án.
+    - Nộp phần hoặc nộp bài thất bại (mất mạng) thì phần nghe chờ ở nút "Phát tiếp từ câu k".
+    - Thời gian ngắn hơn giờ chính thức (đề mở với giờ cũ, giáo viên tự rút ngắn) vẫn để phần nghe đủ số phút; các phần khác chia phần còn lại.
+    - Bắt đầu thi sát hạn chót: trang ghi rõ phần nào sẽ không kịp làm.
     - Nộp phần hoặc nộp bài thì dừng ngay.
     - Đề không chia phần (ví dụ đề chỉ có phần nghe) giữ nút Nghe một lần ở từng câu.
   - **Đề không theo cấu trúc đề thật vẫn ra được nhưng ghi rõ.** Ví dụ đề ghép từ ngân hàng thiếu dạng câu (N5 25/20/20) hoặc đề còn thiếu câu (N4 07/2026: 70 câu). Form Thi thử JLPT, trang bắt đầu thi và phiếu điểm đều ghi "Đề này không theo đúng cấu trúc đề thật (65 câu, đề N5 thật có 67 câu), nên điểm /180 chỉ để tham khảo" (`describeJlptStructureGap`). Đề đúng cấu trúc hiện nay, hoặc đề cũ đủ phần nghe, không có dòng này.

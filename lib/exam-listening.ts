@@ -22,9 +22,10 @@ export function answerSecondsFor(question: { type: string; tags: readonly string
  * section goes on from the next unheard question; heard ones are not played again.
  */
 export function firstUnheardClip(
-  clipIds: readonly string[],
+  // null for a clip without audio, which is never heard and never holds the run back.
+  clipIds: readonly (string | null)[],
   listens: Readonly<Record<string, number>>,
 ) {
-  const index = clipIds.findIndex((id) => (listens[id] ?? 0) === 0);
+  const index = clipIds.findIndex((id) => id !== null && (listens[id] ?? 0) === 0);
   return index === -1 ? clipIds.length : index;
 }

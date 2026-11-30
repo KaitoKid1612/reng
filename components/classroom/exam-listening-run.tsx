@@ -27,7 +27,8 @@ interface ExamListeningRunProps {
 
 type Phase = "ready" | "loading" | "playing" | "paused" | "answering" | "error" | "done";
 
-const LOAD_TIMEOUT_MS = 10_000;
+// A slow phone network gets time for a long clip before the run offers to retry or pass it.
+const LOAD_TIMEOUT_MS = 20_000;
 
 /**
  * The listening section of a mock exam as the exam room runs it: every clip once, one after
@@ -42,9 +43,10 @@ export function ExamListeningRun({
   onListen,
   onClipStart,
 }: ExamListeningRunProps) {
+  // A clip without audio is never heard, so it does not hold the run back after a reload.
   const [startIndex] = useState(() =>
     firstUnheardClip(
-      clips.map((clip) => clip.id),
+      clips.map((clip) => (clip.audio ? clip.id : null)),
       initialListens,
     ),
   );
@@ -61,6 +63,9 @@ export function ExamListeningRun({
   // Clips fetched ahead while the one before plays, so the next starts without a loading gap.
   const fetchedRef = useRef(new Map<string, string>());
   const timerRef = useRef<number | null>(null);
+  const isMountedRef = useRef(true);
+  // Set while a hand-in stops the run; a hand-in that fails lets the run go on from there.
+  const wasLockedRef = useRef(false);
   const callbacks = useRef({ onListen, onClipStart });
   const clip = clips[index] ?? null;
 
@@ -85,7 +90,9 @@ export function ExamListeningRun({
 
   useEffect(() => {
     const fetched = fetchedRef.current;
+    isMountedRef.current = true;
     return () => {
+      isMountedRef.current = false;
       clearTimer();
       const element = elementRef.current;
       if (element) {
@@ -99,13 +106,27 @@ export function ExamListeningRun({
     };
   }, []);
 
-  // Submitting the section or the exam stops the run where it is.
+  // Submitting the section or the exam stops the run where it is. If the hand-in fails the page
+  // unlocks, and the run waits for a tap at the first clip not heard yet.
   useEffect(() => {
     if (isLocked) {
+      wasLockedRef.current = true;
       clearTimer();
       stopAudio();
+      return;
     }
-  }, [isLocked]);
+    if (!wasLockedRef.current) {
+      return;
+    }
+    wasLockedRef.current = false;
+    const current = currentRef.current;
+    if (!current) {
+      return;
+    }
+    const resumeAt = current.hasStarted ? current.at + 1 : current.at;
+    setIndex(resumeAt);
+    setPhase(resumeAt >= clips.length ? "done" : "ready");
+  }, [isLocked, clips.length]);
 
   function fetchAhead(at: number) {
     const target = clips[at];
@@ -117,7 +138,7 @@ export function ExamListeningRun({
     void fetch(url)
       .then((response) => (response.ok ? response.blob() : null))
       .then((blob) => {
-        if (blob && !fetchedRef.current.has(target.id)) {
+        if (blob && isMountedRef.current && !fetchedRef.current.has(target.id)) {
           fetchedRef.current.set(target.id, URL.createObjectURL(blob));
         }
       })
@@ -209,6 +230,7 @@ export function ExamListeningRun({
     callbacks.current.onClipStart(target.id);
     if (!source) {
       // A question without audio keeps its answer time, so the run does not stop on it.
+      currentRef.current = { at, id: target.id, hasStarted: true, isActive: false };
       answerThen(at);
       return;
     }
@@ -235,6 +257,19 @@ export function ExamListeningRun({
         error instanceof DOMException && error.name === "NotAllowedError" ? "ready" : "error",
       );
     });
+  }
+
+  // A clip that will not load (missing file, very slow network) must not hold back the rest of
+  // the section: the learner may pass it, which counts it as heard so a reload goes on after it.
+  function handleSkip() {
+    const target = clips[index];
+    if (!target) {
+      return;
+    }
+    clearTimer();
+    callbacks.current.onListen(target.id);
+    currentRef.current = { at: index, id: target.id, hasStarted: true, isActive: false };
+    answerThen(index);
   }
 
   function handleStart() {
@@ -287,7 +322,7 @@ export function ExamListeningRun({
           : `Câu ${clip?.position}: còn ${secondsLeft} giây chọn đáp án.`;
       break;
     case "error":
-      message = `Chưa tải được audio câu ${clip?.position}. Kiểm tra mạng rồi thử lại; lần lỗi không tính lượt nghe.`;
+      message = `Chưa tải được audio câu ${clip?.position}. Kiểm tra mạng rồi thử lại; lần lỗi không tính lượt nghe. Vẫn lỗi thì bỏ qua câu này để nghe tiếp các câu sau.`;
       action = "Thử lại";
       break;
     default:
@@ -302,10 +337,17 @@ export function ExamListeningRun({
         {spoken ?? message}
       </p>
       {action && !isLocked && (
-        <Button variant={phase === "error" ? "outline" : "default"} onClick={handleStart}>
-          <Play size={18} aria-hidden="true" />
-          {action}
-        </Button>
+        <div className="button-row">
+          <Button variant={phase === "error" ? "outline" : "default"} onClick={handleStart}>
+            <Play size={18} aria-hidden="true" />
+            {action}
+          </Button>
+          {phase === "error" && (
+            <Button variant="ghost" onClick={handleSkip}>
+              Bỏ qua câu này
+            </Button>
+          )}
+        </div>
       )}
     </div>
   );

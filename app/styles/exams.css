@@ -136,14 +136,21 @@
   font-weight: 400;
   white-space: nowrap;
 }
-/* "Mở lại" sits inline after the title and Bản in, as small as the print link. */
+/* The owner's Bản in and Mở lại: one small line under the exam's title. */
+.exam-row-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 16px;
+  margin-top: 2px;
+}
 .exam-row-reopen {
   display: inline;
-  margin-left: 4px;
+  margin: 0;
 }
 .exam-row-reopen .button {
   min-height: 32px;
-  padding: 2px 8px;
+  padding: 2px 0;
   font-size: 0.875rem;
   font-weight: 400;
 }

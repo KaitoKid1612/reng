@@ -4,6 +4,13 @@ Những thay đổi chính theo ngày, mới nhất ở trên. Báo cáo kiểm 
 
 ### 30/11/2026
 
+- **Soát kỹ cuối ngày** ([kiểm chứng](testing/ui-check-2026-11-30.md#soát-kỹ-thêm-tối-30112026)):
+  - Phần nghe có nút Bỏ qua câu này khi một file audio không tải được, và phát tiếp được khi nộp bài thất bại.
+  - Đề mở với thời gian ngắn hơn giờ chính thức vẫn để phần nghe đủ phút.
+  - Mở lại đề cũ ra đúng 125 phút, và không còn báo lỗi với đề có câu nghe vừa bị loại.
+  - Bắt đầu thi sát hạn thì trang nói rõ phần nào không kịp làm.
+  - Focus đi theo câu đang phát.
+
 - **Rà giao diện học viên:**
   - Kết quả thi thử viết gọn ("Chưa đỗ: hai phần dưới điểm sàn, tổng dưới 90"). Đề không ước tính được /180 thì nói rõ thiếu phần nào và ghi số câu đúng.
   - Trang Tiến độ ghi đề thi thử theo /180 thay vì phần trăm.

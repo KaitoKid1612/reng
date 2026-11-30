@@ -70,6 +70,10 @@ export function summarizePracticeResult(
     return { tone: "passed", headline: "Đạt rồi!", passPoints, change };
   }
   const missing = passPoints - attempt.score;
+  // `passed` was decided at grading; a pass score the teacher lowered since leaves no gap to name.
+  if (missing <= 0) {
+    return { tone: "close", headline: "Chưa đạt", passPoints, change };
+  }
   // Within a fifth of the set of passing, one more go is likely to make it.
   const tone = missing <= Math.max(1, Math.ceil(attempt.maxScore / 5)) ? "close" : "far";
   return { tone, headline: `Còn ${missing} điểm nữa là đạt`, passPoints, change };

@@ -373,10 +373,11 @@ test("pacing splits the exam's time like the real test and follows the clock", (
   assert.equal(currentPacingStep(steps, at(80))?.section, "listening");
   assert.equal(currentPacingStep(steps, at(200))?.section, "listening", "the last share holds");
 
-  // A shorter exam keeps the proportions; the last section takes what is left.
+  // A shorter exam keeps listening's full minutes, since its recording runs at a fixed length; the
+  // other sections share what is left in proportion (30/11/2026).
   assert.deepEqual(
     planExamPacing("N5", 60, n4, start).map((step) => step.minutes),
-    [13, 27, 20],
+    [10, 20, 30],
   );
   // A bank without listening splits the time over the two sections it has.
   assert.deepEqual(

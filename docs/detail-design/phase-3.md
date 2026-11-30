@@ -355,3 +355,12 @@ Không đổi database. Kiểm chứng ở [báo cáo](../testing/jlpt-realism-2
   - Thành phần này dùng một `Audio` cho cả phần nghe và chỉ đổi `src`: điện thoại đã cho phát tiếng sau lần bấm đầu thì phát tiếp được, còn tạo phần tử mới thì có thể bị chặn. Khi một clip bắt đầu phát, clip sau được `fetch` về thành blob URL (bucket `lesson-audio` cho CORS `*`); unmount thì thu hồi các URL này. Sự kiện `playing` đầu tiên gọi `handleListen`, tức một lượt nghe lưu vào draft. `ended` bắt đầu đếm ngược chọn đáp án rồi phát clip sau. Clip bắt đầu thì gọi `handleClipStart`, chuyển câu bằng `setCurrentIndex` và cuộn ở frame sau, vì có thể chạy ngay lúc mount.
   - `play()` bị từ chối thì về trạng thái chờ bấm. Lỗi trước khi phát cho thử lại; lỗi giữa chừng tính đã nghe. `isLocked` (đang nộp hoặc đã khoá) dừng audio.
   - Khi phần mở ra, clip bắt đầu là `firstUnheardClip(listens)`. Không đổi database.
+- Soát lại cùng tối (`docs/testing/ui-check-2026-11-30.md`):
+  - `planExamPacing`: khi thời gian ngắn hơn tổng giờ chính thức và còn ít nhất 5 phút cho mỗi phần khác, phần nghe giữ đủ số phút chính thức; các phần khác chia phần còn lại theo tỉ lệ (`splitMinutes`).
+  - `reopenExam`: thời gian bằng mặc định của cấp (`JLPT_PRESETS`) thì tính lại bằng `jlptExamMinutes` theo các phần của đề.
+  - `publishJlptExam` với danh sách câu cố định đọc `listAssignablePracticeQuestions` (không lọc `asksLikeJlptTest`).
+  - `ExamListeningRun`:
+    - `handleSkip` gọi `onListen` rồi sang thời gian chọn đáp án;
+    - khi `isLocked` tắt sau khi đã bật, phần nghe về trạng thái chờ ở câu chưa nghe;
+    - `firstUnheardClip` nhận `null` cho câu không có audio.
+  - `ExamTimer` gọi `onSectionEnd` qua `setTimeout(…, 0)`.

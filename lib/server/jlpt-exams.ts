@@ -14,7 +14,7 @@ import {
   officialTestLevel,
 } from "@/lib/jlpt";
 import { listAssignmentExams } from "@/lib/server/assignment-exams";
-import { listExamQuestions } from "@/lib/server/assignments";
+import { listAssignablePracticeQuestions, listExamQuestions } from "@/lib/server/assignments";
 import { getTeacherClass } from "@/lib/server/classes";
 import {
   callRpc,
@@ -96,7 +96,11 @@ export async function publishJlptExam(
     throw new ServiceError("not_japanese");
   }
   const [questions, recentUses] = await Promise.all([
-    listExamQuestions(input.classId, input.lessonId),
+    // A fixed exam (a Reng set, or the same questions given again) keeps the questions it names;
+    // only a composed exam leaves out the questions a mock exam no longer takes.
+    fixedQuestionIds
+      ? listAssignablePracticeQuestions(input.classId, input.lessonId)
+      : listExamQuestions(input.classId, input.lessonId),
     listRecentExamUses(input.classId),
   ]);
   // An official workbook test keeps the level it was written for: its time and pass mark.

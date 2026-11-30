@@ -99,6 +99,8 @@ test("after a reload the listening run goes on from the first clip not heard", (
   assert.equal(firstUnheardClip(["a", "b", "c"], {}), 0);
   assert.equal(firstUnheardClip(["a", "b", "c"], { a: 1, b: 1 }), 2);
   assert.equal(firstUnheardClip(["a", "b"], { a: 1, b: 1 }), 2);
+  // A clip without audio is passed over, not replayed from.
+  assert.equal(firstUnheardClip(["a", null, "c"], { a: 1 }), 2);
 });
 
 test("exams unlike a real test say how far they are from it", () => {
@@ -106,4 +108,33 @@ test("exams unlike a real test say how far they are from it", () => {
   assert.equal(describeJlptStructureGap("N4", sizes(35, 35, 28)), null);
   assert.equal(describeJlptStructureGap("N5", sizes(25, 20, 20)), "65 câu, đề N5 thật có 67 câu");
   assert.equal(describeJlptStructureGap("N4", sizes(23, 29, 28)), "80 câu, đề N4 thật có 85 câu");
+  // An older test missing most of a section is not whole either.
+  assert.equal(describeJlptStructureGap("N4", sizes(35, 10, 28)), "73 câu, đề N4 thật có 85 câu");
+});
+
+test("a limit shorter than the official time keeps listening's full minutes", () => {
+  const older: JlptSection[] = [
+    ...Array<JlptSection>(35).fill("vocabulary"),
+    ...Array<JlptSection>(35).fill("grammarReading"),
+    ...Array<JlptSection>(28).fill("listening"),
+  ];
+  // An older workbook test opened at 115 minutes, before it got its own 125.
+  assert.deepEqual(
+    planExamPacing("N4", 115, older, "2026-12-01T01:00:00.000Z").map((step) => step.minutes),
+    [27, 53, 35],
+  );
+  const current: JlptSection[] = [
+    ...Array<JlptSection>(28).fill("vocabulary"),
+    ...Array<JlptSection>(29).fill("grammarReading"),
+    ...Array<JlptSection>(28).fill("listening"),
+  ];
+  // The official limit splits as before; one too short for listening shrinks every section.
+  assert.deepEqual(
+    planExamPacing("N4", 115, current, "2026-12-01T01:00:00.000Z").map((step) => step.minutes),
+    [25, 55, 35],
+  );
+  assert.deepEqual(
+    planExamPacing("N4", 40, current, "2026-12-01T01:00:00.000Z").map((step) => step.minutes),
+    [9, 19, 12],
+  );
 });

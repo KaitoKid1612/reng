@@ -274,8 +274,14 @@ export function AttemptRunner({
     setCurrentIndex(index);
     window.requestAnimationFrame(() => {
       const card = cardAt(index);
-      if (card instanceof HTMLElement) {
-        card.scrollIntoView({ block: "nearest" });
+      if (!(card instanceof HTMLElement)) {
+        return;
+      }
+      card.scrollIntoView({ block: "nearest" });
+      // One question at a time hides the card that held focus: focus follows to the new one.
+      const focused = document.activeElement;
+      if (!(focused instanceof HTMLElement) || focused === document.body || !focused.offsetParent) {
+        card.focus({ preventScroll: true });
       }
     });
   }

@@ -250,22 +250,23 @@ export default async function ExamsPage({ searchParams }: ExamsPageProps) {
                   >
                     <th scope="row" className="exam-title">
                       {exam.title}
-                      {/* The owner prints the very questions this exam gave the class. */}
-                      {canPrint && item.isOwner && (
-                        <>
-                          {" "}
-                          <Link
-                            href={`/exams/print/${exam.assignmentId}`}
-                            className="exam-row-print"
-                          >
-                            Bản in
-                          </Link>
-                        </>
-                      )}
-                      {/* The owner gives the same exam again; its earlier results stay. A learner
-                          who still can take this one has no use for a second copy yet. */}
-                      {item.isOwner && canReopen(exam) && (
-                        <ReopenExamForm assignmentId={exam.assignmentId} />
+                      {/* The owner's tools sit on their own line under the title, so a long
+                          title never leaves "Mở lại" alone on a phone line. */}
+                      {item.isOwner && (canPrint || canReopen(exam)) && (
+                        <span className="exam-row-tools">
+                          {/* The owner prints the very questions this exam gave the class. */}
+                          {canPrint && (
+                            <Link
+                              href={`/exams/print/${exam.assignmentId}`}
+                              className="exam-row-print"
+                            >
+                              Bản in
+                            </Link>
+                          )}
+                          {/* The owner gives the same exam again; its earlier results stay. A
+                              learner who still can take this one has no use for a second copy. */}
+                          {canReopen(exam) && <ReopenExamForm assignmentId={exam.assignmentId} />}
+                        </span>
                       )}
                     </th>
                     <td className="exam-meta">{exam.minutes} phút</td>

@@ -58,6 +58,13 @@ export async function generateMetadata({ params }: StudentDetailPageProps): Prom
 
 // An attempt the morning job handed in at the deadline says so, so the teacher does not read
 // a half-finished attempt as the learner's own submission.
+function describeRowScore(percent: number | null, examTotal: number | null | undefined) {
+  if (examTotal !== undefined && examTotal !== null) {
+    return `, ${examTotal}/180 (ước tính)`;
+  }
+  return percent !== null ? `, ${formatPercent(percent)}` : "";
+}
+
 function describeSubmittedAt(submittedAt: string, isLate: boolean | null, dueAt: string | null) {
   if (isHandedInAtDeadline(submittedAt, dueAt)) {
     return `, Reng tự nộp lúc hết hạn ${formatStudyDateTime(submittedAt)} (học viên chưa bấm Nộp)`;
@@ -101,6 +108,10 @@ export default async function StudentDetailPage({ params, searchParams }: Studen
           ]
         : [],
     ),
+  );
+  // A mock exam's row reads as its /180 estimate, as in the table above, not as a percentage.
+  const examTotals = new Map(
+    jlptHistory.map((entry) => [entry.assignmentId, entry.estimate?.total ?? null]),
   );
   return (
     <>
@@ -190,7 +201,7 @@ export default async function StudentDetailPage({ params, searchParams }: Studen
                           row.assignment.dueAt,
                         )
                       : ", chưa nộp"}
-                    {row.percent !== null ? `, ${formatPercent(row.percent)}` : ""}
+                    {describeRowScore(row.percent, examTotals.get(row.assignment.id))}
                   </p>
                   <p className="small">
                     <Link href={`/teach/assignments/${row.assignment.id}`}>

@@ -507,7 +507,13 @@ export function isJlptTestBefore2020(level: JlptLevel, sections: Record<JlptSect
 export function describeJlptStructureGap(level: JlptLevel, sections: Record<JlptSection, number>) {
   const real = jlptTestSectionCounts(level);
   const isCurrent = JLPT_SECTIONS.every((section) => sections[section] === real[section]);
-  const isOlder = isJlptTestBefore2020(level, sections) && sections.listening === real.listening;
+  // An older test is whole only with both written sections at their older size and full listening.
+  const isOlder =
+    (["vocabulary", "grammarReading"] as const).every(
+      (section) =>
+        sections[section] * 2 >
+        QUESTIONS_BEFORE_2020[level][section] + jlptSectionQuestionCount(level, section),
+    ) && sections.listening === real.listening;
   if (isCurrent || isOlder) {
     return null;
   }
@@ -610,15 +616,50 @@ export function planExamPacing(
   }
   const official = jlptSectionMinutes(level, countSectionRuns(runs));
   const total = runs.reduce((sum, run) => sum + official[run.section], 0);
+  // A limit shorter than the official time still leaves listening its full minutes: its recording
+  // runs at a fixed length (the run plays every clip), while reading can be hurried. An older
+  // workbook test opened at 115 minutes runs 27/53/35, not 28/55/32. Only a limit too short for
+  // that shrinks every section alike.
+  const listening = runs.find((run) => run.section === "listening");
+  const others = runs.filter((run) => run !== listening);
+  const keepsListening =
+    listening !== undefined &&
+    timeLimitMinutes < total &&
+    timeLimitMinutes - official.listening >= others.length * MIN_EXAM_MINUTES;
+  const minutesOf = new Map<ExamSectionRun, number>();
+  if (keepsListening) {
+    minutesOf.set(listening, official.listening);
+    splitMinutes(others, official, timeLimitMinutes - official.listening, minutesOf);
+  } else {
+    splitMinutes(runs, official, timeLimitMinutes, minutesOf);
+  }
   let used = 0;
-  return runs.map((run, index) => {
-    const minutes =
-      index === runs.length - 1
-        ? timeLimitMinutes - used
-        : Math.round((timeLimitMinutes * official[run.section]) / total);
+  return runs.map((run) => {
+    const minutes = minutesOf.get(run) ?? 0;
     used += minutes;
     const endsAt = new Date(Date.parse(startedAt) + used * 60 * 1000).toISOString();
     return { ...run, minutes, endsAt };
+  });
+}
+
+type ExamSectionRun = NonNullable<ReturnType<typeof sectionRuns>>[number];
+
+// The minutes in proportion to the official ones; the last run takes what rounding left.
+function splitMinutes(
+  runs: readonly ExamSectionRun[],
+  official: Record<JlptSection, number>,
+  minutes: number,
+  into: Map<ExamSectionRun, number>,
+) {
+  const total = runs.reduce((sum, run) => sum + official[run.section], 0);
+  let used = 0;
+  runs.forEach((run, index) => {
+    const share =
+      index === runs.length - 1
+        ? minutes - used
+        : Math.round((minutes * official[run.section]) / total);
+    used += share;
+    into.set(run, share);
   });
 }
 
