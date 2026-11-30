@@ -129,6 +129,8 @@ Câu sai tạo hoặc mở lại thẻ mistake. Ba lần đúng liên tiếp tro
 
 Đã làm ngày 09/11/2026 cho N5 và N4 ([BD](basic-design/phase-3.md#thi-thử-jlpt--09112026), [DD](detail-design/phase-3.md#thi-thử-jlpt--09112026)). Đề là bài kiểm tra một lượt, câu lấy từ ngân hàng ôn theo ba phần như đề thật (N5 25/20/20 câu, N4 25/25/20), thời gian mặc định 90 và 115 phút. Mỗi câu chấm như bài thường; điểm quy đổi chỉ là ước lượng theo tỉ lệ điểm: kiến thức ngôn ngữ và đọc hiểu về 120, nghe hiểu về 60, đỗ khi tổng đạt 80 (N5) hoặc 90 (N4) và hai phần đạt sàn 38 và 19 (`estimateJlptScore` trong `lib/jlpt.ts`). Không tuyên bố tái tạo điểm chuẩn hóa của kỳ thi JLPT, vốn tính theo độ khó từng câu; trang kết quả ghi rõ điều này.
 
+Từ 30/11/2026 đề làm theo từng phần, mỗi phần một giờ riêng như đề thật và khoá khi hết giờ hoặc khi học viên bấm Nộp phần này; server giữ đáp án đã lưu của phần đã qua và phần chưa tới (`lockExamSections` trong `lib/exam-sections.ts`). Trang kết quả trình bày điểm như phiếu điểm JLPT (hai phần tính điểm với điểm sàn, rồi tổng với mức đỗ). Chủ lớp mở lại được một đề đã ra thành đề mới cùng câu ([BD](basic-design/exam-center.md#giờ-từng-phần-làm-lại-và-phiếu-điểm--30112026)).
+
 ## Xuất CSV
 
 Chỉ giáo viên lớp đó được xuất: họ tên, email, số bài nộp/tổng bài giao, điểm phần trăm trung bình, điểm từng bài, nhãn và ngày học gần nhất. Điểm chưa có để trống, không thay bằng 0. Escape trường CSV, vô hiệu hóa ô có thể bị phần mềm bảng tính hiểu là công thức, giữ đúng dấu tiếng Việt. Bản đầu xuất từng lớp, không xuất dữ liệu ngoài phạm vi lớp.

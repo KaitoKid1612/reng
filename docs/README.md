@@ -98,6 +98,7 @@ Mới nhất ở trên. Mỗi báo cáo ghi trạng thái lúc viết; phần "c
 ### 23/11/2026
 
 - Bộ đề JLPT N5, N4 có bản in: [đề chính thức, đề Reng cố định, bản in A4](testing/jlpt-exam-sets-2026-11-23.md).
+- Đề thi thử theo từng phần: [giờ và khoá từng phần, mở lại đề, phiếu điểm](testing/exam-sections-2026-11-30.md).
 - Bài mẫu Minna 26–50: đối chiếu từng bài với sách bản 2 ([bài 26](testing/minna-lesson-26-coverage.md), [27](testing/minna-lesson-27-coverage.md), [28](testing/minna-lesson-28-coverage.md), [29](testing/minna-lesson-29-coverage.md), [30](testing/minna-lesson-30-coverage.md), [31](testing/minna-lesson-31-coverage.md), [32](testing/minna-lesson-32-coverage.md), [33](testing/minna-lesson-33-coverage.md), [34](testing/minna-lesson-34-coverage.md), [35](testing/minna-lesson-35-coverage.md), [36](testing/minna-lesson-36-coverage.md), [37](testing/minna-lesson-37-coverage.md), [38](testing/minna-lesson-38-coverage.md), [39](testing/minna-lesson-39-coverage.md), [40](testing/minna-lesson-40-coverage.md), [41](testing/minna-lesson-41-coverage.md), [42](testing/minna-lesson-42-coverage.md), [43](testing/minna-lesson-43-coverage.md), [44](testing/minna-lesson-44-coverage.md), [45](testing/minna-lesson-45-coverage.md), [46](testing/minna-lesson-46-coverage.md), [47](testing/minna-lesson-47-coverage.md), [48](testing/minna-lesson-48-coverage.md), [49](testing/minna-lesson-49-coverage.md), [50](testing/minna-lesson-50-coverage.md)).
 - Tra ngữ pháp cho người đã đăng nhập: [kiểm chứng](testing/teaching-service.md#tra-ngữ-pháp-cho-người-đã-đăng-nhập-23112026).
 

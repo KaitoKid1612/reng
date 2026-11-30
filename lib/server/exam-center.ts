@@ -5,15 +5,25 @@ import {
   describeExamSource,
   describeFixedExamSources,
   examTitleFor,
+  isRetakeTitle,
   libraryExamSeed,
   nextExamPrintId,
+  retakeTitle,
 } from "@/lib/exam-library";
-import { composeJlptExam, countJlptSections, JLPT_PRESETS, jlptExamMinutes } from "@/lib/jlpt";
+import {
+  composeJlptExam,
+  countJlptSections,
+  isExamTimeUp,
+  JLPT_PRESETS,
+  jlptExamMinutes,
+} from "@/lib/jlpt";
 import { examSetKindOf, findJlptExamSet, fixedRengExamSets } from "@/lib/jlpt-exam-sets";
 import {
   listAssignablePracticeQuestions,
   listClassAssignments,
   listUserAttempts,
+  loadAssignment,
+  loadAssignmentItems,
 } from "@/lib/server/assignments";
 import {
   getTeacherClass,
@@ -36,6 +46,8 @@ import type { Assignment } from "@/lib/server/assignments";
 export type ExamStatus =
   | { kind: "not-started" }
   | { kind: "in-progress" }
+  // Started, and its time ran out before it was handed in: opening it hands in what was saved.
+  | { kind: "time-up" }
   | { kind: "closed" }
   | { kind: "submitted"; result: JlptHistoryEntry | null };
 
@@ -117,7 +129,10 @@ async function loadLibrary(classId: string, exams: readonly Assignment[], now: D
     opened: exams.filter(
       (exam) =>
         exam.lessonId === source.lessonId &&
-        (source.kind === "fixed" ? exam.title === source.title : !fixedTitles.has(exam.title)),
+        (source.kind === "fixed"
+          ? exam.title === source.title
+          : // A retake reuses an exam's questions, so a bank's numbering skips it.
+            !fixedTitles.has(exam.title) && !isRetakeTitle(exam.title)),
     ).length,
   }));
 }
@@ -138,6 +153,14 @@ function statusOf(
     (assignment.dueAt !== null && Date.parse(assignment.dueAt) < now.getTime());
   if (isClosed) {
     return { kind: "closed" };
+  }
+  const open = mine.find((attempt) => attempt.status === "in_progress");
+  if (
+    open &&
+    assignment.exam &&
+    isExamTimeUp(open.startedAt, assignment.exam.timeLimitMinutes, now)
+  ) {
+    return { kind: "time-up" };
   }
   return mine.length ? { kind: "in-progress" } : { kind: "not-started" };
 }
@@ -268,6 +291,42 @@ export async function openExamFromLibrary(
     fixedSet?.questions.map((question) => question.id),
     libraryExamSeed(classId, lessonId, entry.opened),
   );
+}
+
+/**
+ * "Mở lại": the class owner opens an exam the class already had once more, with the same
+ * questions in the same order, its time and results policy, and a fresh closing time. The earlier
+ * exam and its results stay as they are.
+ */
+export async function reopenExam(teacherId: string, assignmentId: string, now: Date) {
+  const assignment = await loadAssignment(assignmentId);
+  if (!assignment.exam) {
+    throw new ServiceError("not_found");
+  }
+  const classRow = await getTeacherClass(teacherId, assignment.classId);
+  const [items, classExams] = await Promise.all([
+    loadAssignmentItems(assignmentId),
+    listClassAssignments([assignment.classId]),
+  ]);
+  const days = classRow.self_study ? OPEN_DAYS.selfStudy : OPEN_DAYS.teaching;
+  const dueDay = toVietnamDate(new Date(now.getTime() + days * 24 * 60 * 60 * 1000));
+  const { assignmentId: reopenedId } = await publishJlptExam(
+    teacherId,
+    {
+      classId: assignment.classId,
+      lessonId: assignment.lessonId,
+      level: assignment.exam.level,
+      title: retakeTitle(
+        assignment.title,
+        classExams.filter((exam) => exam.exam !== null).map((exam) => exam.title),
+      ),
+      dueAt: endOfVietnamDay(dueDay),
+      timeLimitMinutes: assignment.exam.timeLimitMinutes,
+      feedbackPolicy: assignment.feedbackPolicy,
+    },
+    items.map((item) => item.id),
+  );
+  return { assignmentId: reopenedId, classId: assignment.classId };
 }
 
 /**

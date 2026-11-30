@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 
 import { AnswerFeedback } from "@/components/classroom/answer-feedback";
@@ -27,8 +27,10 @@ import {
 } from "@/lib/assignment";
 import { signInPath } from "@/lib/auth-paths";
 import { findGrammarLinks, grammarRefs } from "@/lib/grammar-links";
+import { finishSection, openSectionIndex, scheduleExamSections } from "@/lib/exam-sections";
 import { describeParticleSlip, gradeQuestion } from "@/lib/grading/grade";
 import { isBlankAnswer } from "@/lib/grading/raw-answer";
+import { JLPT_SECTION_SHORT_LABELS } from "@/lib/jlpt";
 import { formatStudyDateTime } from "@/lib/study-days";
 
 import type { GrammarLinks } from "@/lib/grammar-links";
@@ -55,8 +57,14 @@ export interface AttemptRunnerProps {
   dueAt?: string | null;
   allowLate?: boolean;
   // A timed mock exam: when the page hands the attempt in, and the server's clock at render.
-  // pacing: the real test's time split over the exam's sections, a guide shown under the clock.
-  exam?: { handInAt: string; serverNow: string; pacing?: ExamPacingStep[] } | null;
+  // pacing: the exam's sections in order with their minutes; with two or more, the exam is taken
+  // section by section, each closing when its time runs out (lib/exam-sections.ts).
+  exam?: {
+    handInAt: string;
+    serverNow: string;
+    startedAt: string;
+    pacing?: ExamPacingStep[];
+  } | null;
   // Class lessons by grammar id: a checked practice answer links the point it tests.
   grammarLinks?: GrammarLinks;
   // Practice in test order: the real test's time for the same questions, shown counting up.
@@ -93,6 +101,11 @@ type FocusTarget = "card" | "field";
 // A card counts as the one being read once its bottom is this far below the top of the window.
 const READING_TOP = 120;
 
+// The server's time now, from this device's clock and its measured offset.
+function serverTimeNow(clockOffset: number) {
+  return new Date(Date.now() + clockOffset).toISOString();
+}
+
 const VIEW_OPTIONS: readonly { value: AttemptView; label: string }[] = [
   { value: "single", label: "Từng câu" },
   { value: "all", label: "Cả bài" },
@@ -124,16 +137,42 @@ export function AttemptRunner({
     initialRevision,
     initialSavedAt,
   });
-  const [currentIndex, setCurrentIndex] = useState(0);
+  // The server's clock minus this device's, so a clock that runs fast or slow moves nothing.
+  const [clockOffset] = useState(() => (exam ? Date.parse(exam.serverNow) - Date.now() : 0));
+  const sectionPacing = exam?.pacing && exam.pacing.length > 1 ? exam.pacing : null;
+  const finishedSections = sync.draft.finishedSections;
+  const windows = useMemo(
+    () =>
+      sectionPacing && exam
+        ? scheduleExamSections(sectionPacing, exam.startedAt, finishedSections)
+        : [],
+    [exam, finishedSections, sectionPacing],
+  );
+  // The open section; past the last one the clock hands the attempt in, so the last stays shown.
+  const [sectionIndex, setSectionIndex] = useState(() =>
+    Math.min(openSectionIndex(windows, Date.now() + clockOffset), Math.max(windows.length - 1, 0)),
+  );
+  const [sectionNotice, setSectionNotice] = useState("");
+  const openWindow = windows[sectionIndex] ?? null;
+  // The questions on screen: the open section's, or the whole set.
+  const firstShown = openWindow ? openWindow.firstPosition - 1 : 0;
+  const lastShown = openWindow ? openWindow.lastPosition - 1 : items.length - 1;
+  const isLastSection = !openWindow || sectionIndex === windows.length - 1;
+  const [currentIndex, setCurrentIndex] = useState(firstShown);
   // Rendered only in the browser (attempt-runner-loader.tsx), so storage can be read here.
   const [view, setView] = useState<AttemptView>(readAttemptView);
   const [isConfirming, setIsConfirming] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitMessage, setSubmitMessage] = useState("");
   const listRef = useRef<HTMLOListElement>(null);
+  const sectionTopRef = useRef<HTMLDivElement>(null);
   const isReadOnly = READ_ONLY_STATUSES.includes(sync.status) || isSubmitting;
   const blankCount = countBlankAnswers(views, sync.draft);
   const answeredCount = items.length - blankCount;
+  const shownViews = views.slice(firstShown, lastShown + 1);
+  // The submit dialog counts what can still be answered: the open section's blanks.
+  const confirmLabel = isLastSection ? "Xác nhận nộp" : `Nộp phần ${sectionIndex + 1}`;
+  const blankToAnswer = openWindow ? countBlankAnswers(shownViews, sync.draft) : blankCount;
   const assignmentPath = `/assignments/${assignmentId}`;
 
   function isAnswerCorrect(item: AttemptItem) {
@@ -182,10 +221,15 @@ export function AttemptRunner({
   // goes to the card for jumps (no keyboard pops up) and to the answer field for Enter. Without a
   // focus target (the Câu trước/Câu sau buttons) focus stays on the button, but a new card whose
   // top is above the screen is brought into view so the learner does not scroll back up.
+  // Only the open section's cards are rendered, so a card is found by its question index.
+  function cardAt(index: number) {
+    return listRef.current?.querySelector<HTMLElement>(`[data-index="${index}"]`) ?? null;
+  }
+
   function handleMove(nextIndex: number, focus?: FocusTarget) {
     flushSync(() => setCurrentIndex(nextIndex));
     void sync.flush();
-    const card = listRef.current?.children[nextIndex];
+    const card = cardAt(nextIndex);
     if (!(card instanceof HTMLElement)) {
       return;
     }
@@ -204,7 +248,7 @@ export function AttemptRunner({
   // to the card instead, as after Enter, without scrolling away from the feedback just shown.
   function handleCheckButton(index: number) {
     flushSync(() => handleCheck(items[index].view.id));
-    const card = listRef.current?.children[index];
+    const card = cardAt(index);
     if (card instanceof HTMLElement) {
       card.focus({ preventScroll: true });
     }
@@ -226,7 +270,7 @@ export function AttemptRunner({
       handleMove(index, "card");
       return;
     }
-    if (index < items.length - 1) {
+    if (index < lastShown) {
       handleMove(index + 1, "field");
     }
   }
@@ -239,7 +283,12 @@ export function AttemptRunner({
   }
 
   function handleFirstBlank() {
-    const firstBlank = items.findIndex((item) => isBlankAnswer(sync.draft.answers[item.view.id]));
+    const firstBlank = items.findIndex(
+      (item, index) =>
+        index >= firstShown &&
+        index <= lastShown &&
+        isBlankAnswer(sync.draft.answers[item.view.id]),
+    );
     setIsConfirming(false);
     if (firstBlank >= 0) {
       handleMove(firstBlank, "card");
@@ -254,15 +303,16 @@ export function AttemptRunner({
     }
     if (next === "single") {
       const cards = Array.from(listRef.current?.children ?? []);
-      const reading = cards.findIndex((card) => card.getBoundingClientRect().bottom > READING_TOP);
-      if (reading >= 0) {
-        flushSync(() => setCurrentIndex(reading));
+      const reading = cards.find((card) => card.getBoundingClientRect().bottom > READING_TOP);
+      const readingIndex = reading instanceof HTMLElement ? Number(reading.dataset.index) : NaN;
+      if (Number.isInteger(readingIndex)) {
+        flushSync(() => setCurrentIndex(readingIndex));
       }
     }
     flushSync(() => setView(next));
     saveAttemptView(next);
-    const card = listRef.current?.children[currentIndex];
-    if (next === "all" && card instanceof HTMLElement) {
+    const card = cardAt(currentIndex);
+    if (next === "all" && card) {
       card.scrollIntoView({ block: "start" });
     }
   }
@@ -279,6 +329,50 @@ export function AttemptRunner({
     }
     setIsConfirming(false);
     void handleSubmit();
+  }
+
+  // Opens a later section on its first question; the closed one is gone from the screen.
+  function openSection(index: number, notice: string) {
+    const next = windows[index];
+    if (!next) {
+      return;
+    }
+    flushSync(() => {
+      setSectionIndex(index);
+      setCurrentIndex(next.firstPosition - 1);
+      setIsConfirming(false);
+      setSectionNotice(notice);
+    });
+    void sync.flush();
+    // The notice and the new section's name come first, above its first question.
+    sectionTopRef.current?.scrollIntoView({ block: "start" });
+  }
+
+  // The open section's time ran out: the answers given so far stay, the next section opens.
+  function handleSectionEnd(now: number) {
+    const next = Math.min(openSectionIndex(windows, now), windows.length - 1);
+    if (next > sectionIndex) {
+      openSection(
+        next,
+        `Hết giờ phần ${sectionIndex + 1}. Đã chuyển sang phần ${next + 1}: ${JLPT_SECTION_SHORT_LABELS[windows[next].section]}.`,
+      );
+    }
+  }
+
+  // "Nộp phần này": the section closes now and the next opens with its full minutes.
+  function handleFinishSection() {
+    if (!openWindow || isLastSection) {
+      return;
+    }
+    const at = serverTimeNow(clockOffset);
+    sync.updateDraft((current) => ({
+      ...current,
+      finishedSections: finishSection(windows, current.finishedSections, sectionIndex, at),
+    }));
+    openSection(
+      sectionIndex + 1,
+      `Đã nộp phần ${sectionIndex + 1}. Bắt đầu phần ${sectionIndex + 2}: ${JLPT_SECTION_SHORT_LABELS[windows[sectionIndex + 1].section]}.`,
+    );
   }
 
   async function handleSubmit() {
@@ -321,12 +415,30 @@ export function AttemptRunner({
           lưu tiếp; câu trả lời vẫn ở trên máy này.
         </p>
       )}
+      <div ref={sectionTopRef} className="exam-section-top">
+        {sectionNotice && (
+          <p className="notice-panel" role="status">
+            {sectionNotice}
+          </p>
+        )}
+        {openWindow && (
+          <h2 className="exam-section-head">
+            Phần {sectionIndex + 1}/{windows.length}:{" "}
+            {JLPT_SECTION_SHORT_LABELS[openWindow.section]}
+            <span className="small muted">
+              {" "}
+              · câu {openWindow.firstPosition}–{openWindow.lastPosition}
+            </span>
+          </h2>
+        )}
+      </div>
       <div className="attempt-head">
-        {items.length >= QUESTION_MAP_MIN && (
+        {lastShown - firstShown + 1 >= QUESTION_MAP_MIN && (
           <QuestionMap
-            items={items.map(describeMapItem)}
-            currentIndex={currentIndex}
-            onSelect={(index) => handleMove(index, "card")}
+            items={items.slice(firstShown, lastShown + 1).map(describeMapItem)}
+            firstNumber={firstShown + 1}
+            currentIndex={currentIndex - firstShown}
+            onSelect={(index) => handleMove(firstShown + index, "card")}
           />
         )}
         <div className="attempt-head-tools">
@@ -347,8 +459,12 @@ export function AttemptRunner({
           )}
         </div>
       </div>
-      <ol ref={listRef} className="attempt-questions" aria-label="Câu hỏi">
+      <ol ref={listRef} className="attempt-questions" aria-label="Câu hỏi" start={firstShown + 1}>
         {items.map((item, index) => {
+          // A section taken alone shows only its own questions; closed ones never come back.
+          if (index < firstShown || index > lastShown) {
+            return null;
+          }
           const raw = sync.draft.answers[item.view.id];
           const isChecked = sync.draft.checked.includes(item.view.id);
           const answerKey = item.answerKey;
@@ -356,6 +472,7 @@ export function AttemptRunner({
             <li
               key={item.view.id}
               className="question-card"
+              data-index={index}
               data-current={index === currentIndex}
               tabIndex={-1}
               onKeyDown={(event) => handleCardKeyDown(event, index)}
@@ -418,7 +535,7 @@ export function AttemptRunner({
       <div className="question-nav">
         <Button
           variant="outline"
-          disabled={currentIndex === 0}
+          disabled={currentIndex <= firstShown}
           onClick={() => handleMove(currentIndex - 1)}
         >
           Câu trước
@@ -428,7 +545,7 @@ export function AttemptRunner({
         </span>
         <Button
           variant="outline"
-          disabled={currentIndex === items.length - 1}
+          disabled={currentIndex >= lastShown}
           onClick={() => handleMove(currentIndex + 1)}
         >
           Câu sau
@@ -438,20 +555,29 @@ export function AttemptRunner({
       <div className="attempt-toolbar">
         {isConfirming && (
           <section className="submit-confirm" aria-labelledby="confirm-title">
-            <h2 id="confirm-title">Nộp bài?</h2>
+            <h2 id="confirm-title">
+              {isLastSection ? "Nộp bài?" : `Nộp phần ${sectionIndex + 1}?`}
+            </h2>
             <p>
-              {blankCount > 0
-                ? `Còn ${blankCount} câu chưa trả lời; câu trống tính 0 điểm.`
-                : "Bạn đã trả lời tất cả câu hỏi."}{" "}
-              {mode === "test"
-                ? "Sau khi nộp không sửa được câu trả lời."
-                : "Sau khi nộp sẽ xem được điểm và giải thích."}
+              {blankToAnswer > 0
+                ? `Còn ${blankToAnswer} câu${openWindow ? " của phần này" : ""} chưa trả lời; câu trống tính 0 điểm.`
+                : `Bạn đã trả lời tất cả câu hỏi${openWindow ? " của phần này" : ""}.`}{" "}
+              {!isLastSection &&
+                "Phần sau bắt đầu ngay với đủ giờ của nó; không quay lại phần này được."}
+              {isLastSection &&
+                (mode === "test"
+                  ? "Sau khi nộp không sửa được câu trả lời."
+                  : "Sau khi nộp sẽ xem được điểm và giải thích.")}
             </p>
             <div className="button-row">
-              <Button autoFocus disabled={isSubmitting} onClick={handleSubmit}>
-                {isSubmitting ? "Đang nộp…" : "Xác nhận nộp"}
+              <Button
+                autoFocus
+                disabled={isSubmitting}
+                onClick={isLastSection ? handleSubmit : handleFinishSection}
+              >
+                {isSubmitting ? "Đang nộp…" : confirmLabel}
               </Button>
-              {blankCount > 0 && (
+              {blankToAnswer > 0 && (
                 <Button variant="outline" disabled={isSubmitting} onClick={handleFirstBlank}>
                   Đến câu chưa làm
                 </Button>
@@ -468,10 +594,21 @@ export function AttemptRunner({
         )}
         {exam ? (
           <ExamTimer
-            handInAt={exam.handInAt}
-            serverNow={exam.serverNow}
-            pacing={exam.pacing}
-            onJump={(position) => handleMove(position - 1, "card")}
+            handInAt={
+              windows.length
+                ? new Date(
+                    Math.min(
+                      Date.parse(exam.handInAt),
+                      Date.parse(windows[windows.length - 1].endsAt),
+                    ),
+                  ).toISOString()
+                : exam.handInAt
+            }
+            clockOffset={clockOffset}
+            section={
+              openWindow ? { window: openWindow, index: sectionIndex, count: windows.length } : null
+            }
+            onSectionEnd={handleSectionEnd}
             onAutoSubmit={handleAutoSubmit}
           />
         ) : (
@@ -511,7 +648,7 @@ export function AttemptRunner({
           )}
           {!isConfirming && (
             <Button disabled={isReadOnly} onClick={() => setIsConfirming(true)}>
-              Nộp bài
+              {isLastSection ? "Nộp bài" : "Nộp phần này"}
             </Button>
           )}
         </div>

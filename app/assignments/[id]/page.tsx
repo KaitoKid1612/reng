@@ -9,7 +9,12 @@ import { buttonVariants } from "@/components/ui/button";
 import { LinkPending } from "@/components/ui/link-pending";
 import { getDeadlineState } from "@/lib/assignment";
 import { grammarRefs } from "@/lib/grammar-links";
-import { examHandInAt, planExamPacing, planStudyPacing } from "@/lib/jlpt";
+import {
+  examHandInAt,
+  JLPT_SECTION_SHORT_LABELS,
+  planExamPacing,
+  planStudyPacing,
+} from "@/lib/jlpt";
 import { getCurrentAccount, requireStudent } from "@/lib/server/account";
 import { getStudentAssignment } from "@/lib/server/assignments";
 import { findClassGrammarLinks, hasClassGrammar } from "@/lib/server/class-grammar";
@@ -97,6 +102,11 @@ export default async function AssignmentPage({ params }: AssignmentPageProps) {
     openAttempt?.studyLevel && openAttempt.sections
       ? planStudyPacing(openAttempt.studyLevel, openAttempt.sections, openAttempt.startedAt)
       : [];
+  // The timed parts of a mock exam, as the attempt will run them, for the notice before it starts.
+  const examParts =
+    exam && view.examSections
+      ? planExamPacing(exam.level, exam.timeLimitMinutes, view.examSections, now.toISOString())
+      : [];
   let startLabel = hasSubmitted ? "Làm lại" : "Bắt đầu làm bài";
   if (exam) {
     startLabel = "Bắt đầu thi";
@@ -182,6 +192,7 @@ export default async function AssignmentPage({ params }: AssignmentPageProps) {
                     assignment.allowLate,
                   ),
                   serverNow: now.toISOString(),
+                  startedAt: openAttempt.startedAt,
                   pacing: planExamPacing(
                     exam.level,
                     exam.timeLimitMinutes,
@@ -197,10 +208,23 @@ export default async function AssignmentPage({ params }: AssignmentPageProps) {
           {blocker && <p>{blocker}</p>}
           {exam && !blocker && (
             <div className="notice-panel">
-              <p>
-                {exam.timeLimitMinutes} phút, tính từ lúc bấm Bắt đầu thi; hết giờ tự nộp. Mỗi câu
-                nghe chỉ phát một lần.
-              </p>
+              {examParts.length > 1 ? (
+                <p>
+                  {exam.timeLimitMinutes} phút, chia {examParts.length} phần:{" "}
+                  {examParts
+                    .map(
+                      (part) => `${JLPT_SECTION_SHORT_LABELS[part.section]} ${part.minutes} phút`,
+                    )
+                    .join(", ")}
+                  . Hết giờ phần nào thì phần đó khoá và tự sang phần sau; nộp phần sớm thì sang
+                  phần sau ngay. Không quay lại phần đã qua. Mỗi câu nghe chỉ phát một lần.
+                </p>
+              ) : (
+                <p>
+                  {exam.timeLimitMinutes} phút, tính từ lúc bấm Bắt đầu thi; hết giờ tự nộp. Mỗi câu
+                  nghe chỉ phát một lần.
+                </p>
+              )}
               {isShortened && minutesToDue !== null && (
                 <p>
                   <strong>Chỉ còn {Math.max(minutesToDue, 0)} phút tới hạn.</strong>

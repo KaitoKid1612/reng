@@ -63,20 +63,81 @@ export function JlptResult({ level, items }: JlptResultProps) {
               <span className="status-badge status-correct">Ước tính: đỗ</span>
             ) : (
               <span className="status-badge status-wrong">Ước tính: chưa đỗ</span>
-            )}{" "}
-            Kiến thức ngôn ngữ và đọc hiểu {estimate.language}/{JLPT_LANGUAGE_MAX}, nghe hiểu{" "}
-            {estimate.listening}/{JLPT_LISTENING_MAX}.
+            )}
           </p>
+          {/* Laid out like the JLPT score report: two scored sections, each with its minimum,
+              then the total against the level's pass mark. All three must be met. */}
+          <div className="table-scroll">
+            <table className="data-table jlpt-score-report">
+              <caption className="visually-hidden">Điểm theo cách chấm JLPT {level}</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Phần tính điểm</th>
+                  <th scope="col" className="numeric">
+                    Điểm
+                  </th>
+                  <th scope="col" className="numeric">
+                    Cần đạt
+                  </th>
+                  <th scope="col">Kết quả</th>
+                </tr>
+              </thead>
+              <tbody>
+                <ScoreRow
+                  label="Kiến thức ngôn ngữ (chữ, từ vựng, ngữ pháp) – đọc hiểu"
+                  score={estimate.language}
+                  max={JLPT_LANGUAGE_MAX}
+                  needed={JLPT_LANGUAGE_MIN}
+                />
+                <ScoreRow
+                  label="Nghe hiểu"
+                  score={estimate.listening}
+                  max={JLPT_LISTENING_MAX}
+                  needed={JLPT_LISTENING_MIN}
+                />
+                <ScoreRow
+                  label="Tổng điểm"
+                  score={estimate.total}
+                  max={180}
+                  needed={estimate.passMark}
+                />
+              </tbody>
+            </table>
+          </div>
           <p className="small muted">
-            Đỗ {level} cần tổng từ {estimate.passMark}/180, ngôn ngữ và đọc hiểu từ{" "}
-            {JLPT_LANGUAGE_MIN}, nghe hiểu từ {JLPT_LISTENING_MIN}.
-            {estimate.missesLanguageMinimum ? " Ngôn ngữ và đọc hiểu chưa qua điểm sàn." : ""}
-            {estimate.missesListeningMinimum ? " Nghe hiểu chưa qua điểm sàn." : ""}
+            Đỗ {level} cần cả ba: tổng từ {estimate.passMark}/180 và mỗi phần không dưới điểm sàn.
           </p>
         </div>
       ) : (
         <p className="notice-panel">Đề thiếu phần nên chưa ước tính được điểm /180.</p>
       )}
     </section>
+  );
+}
+
+interface ScoreRowProps {
+  label: string;
+  score: number;
+  max: number;
+  needed: number;
+}
+
+function ScoreRow({ label, score, max, needed }: ScoreRowProps) {
+  const isMet = score >= needed;
+  return (
+    <tr>
+      <th scope="row">{label}</th>
+      <td className="numeric" data-label="Điểm">
+        {score}/{max}
+      </td>
+      <td className="numeric" data-label="Cần đạt">
+        {needed}
+      </td>
+      <td data-label="Kết quả">
+        <span className={`status-badge ${isMet ? "status-correct" : "status-wrong"}`}>
+          {isMet ? "✓ Đạt" : "✗ Chưa đạt"}
+        </span>
+      </td>
+    </tr>
   );
 }

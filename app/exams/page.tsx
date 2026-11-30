@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import { ExamPrintList } from "@/components/exams/exam-print-list";
-import { OpenExamForm } from "@/components/exams/open-exam-form";
+import { OpenExamForm, ReopenExamForm } from "@/components/exams/open-exam-form";
 import { buttonVariants } from "@/components/ui/button";
 import { examTitleFor, nextExamPrintId } from "@/lib/exam-library";
 import { canPrintJlptExams } from "@/lib/exam-print";
@@ -29,6 +29,7 @@ const ERRORS: Record<string, string> = {
   not_found: "Chỉ giáo viên của lớp mở được đề.",
   not_japanese: "Chỉ lớp tiếng Nhật có thi thử JLPT.",
   invalid_items: "Bài nguồn vừa thay đổi. Tải lại trang rồi mở đề lại.",
+  official_level: "Bài nguồn vừa thay đổi. Tải lại trang rồi mở đề lại.",
   failed: "Chưa mở được đề. Thử lại sau ít phút.",
 };
 
@@ -61,6 +62,13 @@ function ExamStatusCell({ exam, classId }: { exam: ExamRow; classId: string }) {
   }
   if (status.kind === "closed") {
     return <span className="exam-status muted">Đề đã đóng</span>;
+  }
+  if (status.kind === "time-up") {
+    return (
+      <Link href={`/assignments/${exam.assignmentId}`} className="exam-action">
+        Hết giờ, xem kết quả
+      </Link>
+    );
   }
   return (
     <Link
@@ -208,6 +216,8 @@ export default async function ExamsPage({ searchParams }: ExamsPageProps) {
                           </Link>
                         </>
                       )}
+                      {/* The owner gives the same exam again; its earlier results stay. */}
+                      {item.isOwner && <ReopenExamForm assignmentId={exam.assignmentId} />}
                     </th>
                     <td className="exam-meta">{exam.minutes} phút</td>
                     <td className="exam-meta">

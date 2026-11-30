@@ -4,6 +4,8 @@ Những thay đổi chính theo ngày, mới nhất ở trên. Báo cáo kiểm 
 
 ### 30/11/2026
 
+- **Đề thi thử chạy như kỳ thi thật:** mỗi phần một giờ riêng (N4 25/55/35, N5 20/40/30 phút), trang chỉ hiện câu của phần đang làm; hết giờ phần nào thì phần đó khoá và tự sang phần sau, nộp sớm bằng **Nộp phần này** thì sang phần sau ngay với đủ giờ; không quay lại phần đã qua, server cũng không nhận đáp án cho phần đã khoá. Chủ lớp có nút **Mở lại** cạnh mọi đề đã mở để làm lại cùng đề ("… — lần 2"), kết quả lần trước giữ nguyên. Kết quả trình bày như phiếu điểm JLPT (ngôn ngữ – đọc hiểu /120 sàn 38, nghe /60 sàn 19, tổng /180, mỗi dòng Đạt/Chưa đạt). Đề đã hết giờ mà chưa nộp ở trang Luyện đề hiện "Hết giờ, xem kết quả" ([BD](basic-design/exam-center.md#giờ-từng-phần-làm-lại-và-phiếu-điểm--30112026)).
+
 - **Đề JLPT N4 tháng 07/2024:** đề thi thật trọn bộ 85 câu từ bản đánh máy lại và bản ghi nghe người dùng gửi; nghe phát bản ghi gốc cắt theo câu, tắt mọi tiếng bíp (bản ghi không đọc đáp án). Đáp án do Reng tự giải; một số lỗi gõ của bản đánh máy đã sửa ([soạn nội dung](content-authoring.md#đề-jlpt-n4-tháng-072024-30112026)).
 
 - **Đề JLPT N4 tháng 12/2024:** đề thi thật trọn bộ 85 câu (文字・語彙 28, 文法・読解 29, 聴解 28) từ PDF và bản ghi nghe người dùng gửi; nghe phát bản ghi gốc cắt theo câu, bỏ các tiếng bíp chen giữa (bản ghi không đọc đáp án). Đáp án do Reng tự giải vì đề không kèm đáp án ([soạn nội dung](content-authoring.md#đề-jlpt-n4-tháng-122024-30112026)).

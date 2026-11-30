@@ -22,7 +22,15 @@ import {
 } from "@/lib/assignment";
 import { describeParticleSlip, gradeAttempt } from "@/lib/grading/grade";
 import { grammarRefs } from "@/lib/grammar-links";
-import { isExamTimeUp, JLPT_EXAM_MAX_LISTENS, jlptSectionOf, planStudyPacing } from "@/lib/jlpt";
+import { lockExamSections } from "@/lib/exam-sections";
+import {
+  EXAM_CLOSE_GRACE_MS,
+  isExamTimeUp,
+  JLPT_EXAM_MAX_LISTENS,
+  jlptSectionOf,
+  planExamPacing,
+  planStudyPacing,
+} from "@/lib/jlpt";
 import { dailyFormatLevel } from "@/lib/jlpt-parts";
 import { questionSchema } from "@/lib/lesson-schema";
 import { listAssignmentExams } from "@/lib/server/assignment-exams";
@@ -413,6 +421,8 @@ export interface StudentAssignmentView {
   openAttempt: OpenAttemptView | null;
   questionCount: number;
   totalPoints: number;
+  // A mock exam: the JLPT section of each question, so the start page can list its timed parts.
+  examSections: (JlptSection | null)[] | null;
 }
 
 function parseStoredDraft(items: readonly AssignableQuestion[], value: unknown) {
@@ -511,6 +521,7 @@ export async function getStudentAssignment(
       : null,
     questionCount: items.length,
     totalPoints: items.reduce((total, item) => total + item.points, 0),
+    examSections: assignment.exam ? items.map((item) => jlptSectionOf(item)) : null,
   };
 }
 
@@ -570,6 +581,40 @@ function parseIncomingDraft(items: readonly AssignableQuestion[], value: unknown
   }
 }
 
+type SubmissionRow = Awaited<ReturnType<typeof loadOwnedSubmission>>;
+
+/**
+ * A mock exam taken section by section keeps the saved answers of every section that has closed
+ * or not opened yet, whatever the page sends (lib/exam-sections.ts).
+ */
+async function keepClosedSections(
+  submission: SubmissionRow,
+  items: readonly AssignableQuestion[],
+  draft: AttemptDraft,
+  now: Date,
+) {
+  const exam = (await listAssignmentExams([submission.assignment_id])).get(
+    submission.assignment_id,
+  );
+  if (!exam) {
+    return draft;
+  }
+  return lockExamSections({
+    pacing: planExamPacing(
+      exam.level,
+      exam.timeLimitMinutes,
+      items.map((item) => jlptSectionOf(item)),
+      submission.started_at,
+    ),
+    startedAt: submission.started_at,
+    questionIds: items.map((item) => item.id),
+    stored: parseStoredDraft(items, submission.draft_answers),
+    incoming: draft,
+    now,
+    graceMs: EXAM_CLOSE_GRACE_MS,
+  });
+}
+
 const saveResultSchema = z
   .array(
     z.object({
@@ -589,7 +634,12 @@ export async function saveAttemptDraft(
 ) {
   const submission = await loadOwnedSubmission(userId, submissionId);
   const items = await loadAssignmentItems(submission.assignment_id);
-  const draft = parseIncomingDraft(items, rawDraft);
+  const draft = await keepClosedSections(
+    submission,
+    items,
+    parseIncomingDraft(items, rawDraft),
+    new Date(),
+  );
   const result = await callRpc(
     "save_attempt_draft",
     {
@@ -635,7 +685,12 @@ export async function submitAttempt(
     return { status: "already_submitted" as const, assignmentId: submission.assignment_id };
   }
   const items = await loadAssignmentItems(submission.assignment_id);
-  const draft = parseIncomingDraft(items, rawDraft);
+  const draft = await keepClosedSections(
+    submission,
+    items,
+    parseIncomingDraft(items, rawDraft),
+    new Date(),
+  );
   // Scores are always recomputed on the server from raw answers and the immutable snapshot.
   const grade = gradeAttempt(items, draft.answers);
   const result = await callRpc(

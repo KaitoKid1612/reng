@@ -354,7 +354,20 @@
 .deadline-countdown[data-urgent] {
   color: var(--wrong);
 }
-/* Mock exam clock: the time left, then the real test's section for now (exam-timer.tsx). */
+/* A mock exam taken section by section names the open section above its questions; moving to a
+   section scrolls here, clear of the sticky site header. */
+.exam-section-top {
+  scroll-margin-top: 96px;
+}
+.exam-section-top:empty {
+  display: none;
+}
+/* A mock exam taken section by section names the open section above its questions. */
+.exam-section-head {
+  margin: 0 0 12px;
+  font-size: 18px;
+}
+/* Mock exam clock: the open section's time left, then its name (exam-timer.tsx). */
 .exam-clock {
   display: grid;
   gap: 2px;
@@ -373,12 +386,9 @@
   min-height: 32px;
   padding: 4px 8px;
 }
-.exam-pacing-short {
-  display: none;
-}
 /* The study clock on a phone keeps one line (time and the hide button) so the submit bar does
-   not cover the question; the section guide shows on wider screens. The exam clock puts the time
-   and a short "Phần 1/3, còn 24:59" on one line. */
+   not cover the question; the section guide shows on wider screens. The exam clock keeps only
+   "Phần 1/3: còn 24:59", since the section's name heads the questions. */
 @media (max-width: 600px) {
   .study-clock .exam-pacing + .exam-pacing {
     display: none;
@@ -389,11 +399,8 @@
     align-items: baseline;
     gap: 0 10px;
   }
-  .exam-clock .exam-pacing-long {
+  .exam-clock .exam-pacing {
     display: none;
-  }
-  .exam-clock .exam-pacing-short {
-    display: inline;
   }
 }
 

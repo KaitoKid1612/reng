@@ -614,15 +614,25 @@ export interface AttemptDraft {
   checked: string[];
   // Client-observed plays per listening question; never used to decide pass or fail.
   listens: Record<string, number>;
+  // A mock exam taken section by section: when the learner handed in each section early, by
+  // section index (a section whose time ran out carries its end). Absent outside such exams.
+  finishedSections?: string[];
 }
 
 export const EMPTY_DRAFT: AttemptDraft = { answers: {}, checked: [], listens: {} };
+
+// A JLPT test has three timed sections; a little room for other subjects' tests.
+const MAX_EXAM_SECTIONS = 10;
 
 const draftEnvelopeSchema = z
   .object({
     answers: z.record(z.string(), z.unknown()),
     checked: z.array(z.string()).default([]),
     listens: z.record(z.string(), z.number().int().min(0).max(MAX_RECORDED_LISTENS)).default({}),
+    finishedSections: z
+      .array(z.iso.datetime({ offset: true }))
+      .max(MAX_EXAM_SECTIONS)
+      .optional(),
   })
   .strict();
 
@@ -671,7 +681,13 @@ export function parseAttemptDraft(views: readonly QuestionView[], value: unknown
   if (Object.keys(envelope.listens).some((questionId) => !listeningIds.includes(questionId))) {
     throw new Error("Draft counts plays for a question without audio.");
   }
-  return { answers, checked, listens: envelope.listens };
+  const finishedSections = envelope.finishedSections ?? [];
+  return {
+    answers,
+    checked,
+    listens: envelope.listens,
+    ...(finishedSections.length ? { finishedSections } : {}),
+  };
 }
 
 function canonicalJson(value: unknown): string {

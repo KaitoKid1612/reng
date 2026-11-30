@@ -13,6 +13,8 @@ interface QuestionMapProps {
   items: QuestionMapItem[];
   currentIndex: number;
   onSelect: (index: number) => void;
+  /** The number of the first item: a section of an exam keeps the exam's numbering. */
+  firstNumber?: number;
 }
 
 // Correct and wrong share a lightness, so each gets a mark as well as a colour (WCAG 1.4.1).
@@ -27,7 +29,7 @@ const STATE_LABELS: Record<QuestionMapState, string> = {
 
 // Daily sets run to 60 questions; the map shows which are still blank and jumps to any of them.
 // It stays folded so it never pushes the current question below the fold on a phone.
-export function QuestionMap({ items, currentIndex, onSelect }: QuestionMapProps) {
+export function QuestionMap({ items, currentIndex, onSelect, firstNumber = 1 }: QuestionMapProps) {
   const detailsRef = useRef<HTMLDetailsElement>(null);
   const answeredCount = items.filter((item) => item.state !== "blank").length;
 
@@ -51,10 +53,10 @@ export function QuestionMap({ items, currentIndex, onSelect }: QuestionMapProps)
             type="button"
             data-state={item.state}
             aria-current={index === currentIndex ? "step" : undefined}
-            aria-label={`Câu ${index + 1}, ${STATE_LABELS[item.state]}`}
+            aria-label={`Câu ${index + firstNumber}, ${STATE_LABELS[item.state]}`}
             onClick={() => handleSelect(index)}
           >
-            {index + 1}
+            {index + firstNumber}
             {STATE_MARKS[item.state] && (
               <span className="question-map-mark" aria-hidden="true">
                 {STATE_MARKS[item.state]}

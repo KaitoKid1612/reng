@@ -127,6 +127,17 @@
   font-weight: 400;
   white-space: nowrap;
 }
+/* "Mở lại" sits inline after the title and Bản in, as small as the print link. */
+.exam-row-reopen {
+  display: inline;
+  margin-left: 4px;
+}
+.exam-row-reopen .button {
+  min-height: 32px;
+  padding: 2px 8px;
+  font-size: 0.875rem;
+  font-weight: 400;
+}
 /* On a desktop every class's table shares the same columns, so a long page scans straight down. */
 @media (min-width: 1100px) {
   .exam-table {

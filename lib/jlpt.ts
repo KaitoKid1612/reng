@@ -50,7 +50,7 @@ export const MIN_EXAM_MINUTES = 5;
 export const MAX_EXAM_MINUTES = 240;
 // The server accepts saves and the hand-in for one more minute after the time limit (migration
 // 20261109032029); the page hands in at the limit itself.
-const EXAM_CLOSE_GRACE_MS = 60 * 1000;
+export const EXAM_CLOSE_GRACE_MS = 60 * 1000;
 
 const VOCABULARY_TAGS = new Set([
   "文字・語彙",
@@ -504,9 +504,10 @@ export interface ExamPacingStep {
 }
 
 /**
- * Pacing like the real test: the exam's sections in order, each with the official share of the
- * attempt's time limit. It only guides; the attempt keeps its single limit, and an exam whose
- * questions do not come one section after another gets no pacing.
+ * The real test's sections in order, each with the official share of the attempt's time limit.
+ * A mock exam with two or more such sections is taken section by section, each closing when its
+ * minutes run out (lib/exam-sections.ts); an exam whose questions do not come one section after
+ * another gets none and keeps its single limit.
  */
 // The sections of a set in order, each as one run of questions; null when they interleave or a
 // set has a single section, since then there is no test order to pace.

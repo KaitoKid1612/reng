@@ -2,44 +2,43 @@
 
 import { useEffect, useRef, useState } from "react";
 
-import { Button } from "@/components/ui/button";
-import { currentPacingStep, formatExamClock, JLPT_SECTION_SHORT_LABELS } from "@/lib/jlpt";
+import { formatExamClock, JLPT_SECTION_SHORT_LABELS } from "@/lib/jlpt";
 
-import type { ExamPacingStep } from "@/lib/jlpt";
+import type { ExamSectionWindow } from "@/lib/exam-sections";
 
 interface ExamTimerProps {
   /** When the page hands the attempt in, on the server's clock. */
   handInAt: string;
-  /** The server's clock when the page was made, to correct a device clock that is off. */
-  serverNow: string;
-  /** The real test's time split over the exam's sections; empty when the exam has none. */
-  pacing?: readonly ExamPacingStep[];
-  /** Moves to a question by its number, from 1. */
-  onJump?: (position: number) => void;
+  /** The server's clock minus the device's, so a device clock that is off moves nothing. */
+  clockOffset: number;
+  /** The open section of an exam taken section by section; null for a single clock. */
+  section?: { window: ExamSectionWindow; index: number; count: number } | null;
+  /** The open section's time ran out (not called for the last one: the attempt is handed in). */
+  onSectionEnd?: (now: number) => void;
   onAutoSubmit: () => void;
 }
 
 const URGENT_MS = 5 * 60 * 1000;
 
 // Always shown during a timed mock exam. The server accepts the hand-in for one more minute, so a
-// page that was loading or in a background tab still gets the saved and unsaved answers in.
-// Under the clock, the section the real test would be in now and its time left: a guide only.
+// page that was loading or in a background tab still gets the saved and unsaved answers in. An
+// exam taken section by section counts down the open section; its end moves the exam on.
 export function ExamTimer({
   handInAt,
-  serverNow,
-  pacing = [],
-  onJump,
+  clockOffset,
+  section = null,
+  onSectionEnd,
   onAutoSubmit,
 }: ExamTimerProps) {
-  const [offset] = useState(() => Date.parse(serverNow) - Date.now());
-  const [now, setNow] = useState(() => Date.now() + offset);
+  const [now, setNow] = useState(() => Date.now() + clockOffset);
   const hasSubmittedRef = useRef(false);
+  const endedSectionRef = useRef(-1);
   const left = Date.parse(handInAt) - now;
-  const step = currentPacingStep(pacing, now);
-  const stepIndex = step ? pacing.indexOf(step) : -1;
+  const sectionLeft = section ? Math.min(Date.parse(section.window.endsAt) - now, left) : left;
+  const isLastSection = !section || section.index === section.count - 1;
 
   useEffect(() => {
-    const tick = () => setNow(Date.now() + offset);
+    const tick = () => setNow(Date.now() + clockOffset);
     const timer = window.setInterval(tick, 1000);
     // Background tabs slow timers down; catch up as soon as the learner comes back.
     document.addEventListener("visibilitychange", tick);
@@ -47,7 +46,7 @@ export function ExamTimer({
       window.clearInterval(timer);
       document.removeEventListener("visibilitychange", tick);
     };
-  }, [offset]);
+  }, [clockOffset]);
 
   useEffect(() => {
     if (left <= 0 && !hasSubmittedRef.current) {
@@ -56,36 +55,40 @@ export function ExamTimer({
     }
   }, [left, onAutoSubmit]);
 
+  useEffect(() => {
+    if (
+      section &&
+      !isLastSection &&
+      left > 0 &&
+      sectionLeft <= 0 &&
+      endedSectionRef.current !== section.index
+    ) {
+      endedSectionRef.current = section.index;
+      onSectionEnd?.(now);
+    }
+  }, [isLastSection, left, now, onSectionEnd, section, sectionLeft]);
+
+  let text = `Thời gian còn lại ${formatExamClock(left)}`;
+  if (left <= 0) {
+    text = "Hết giờ: Reng đang nộp bài…";
+  } else if (section) {
+    text = `Phần ${section.index + 1}/${section.count}: còn ${formatExamClock(sectionLeft)}`;
+  }
   return (
     <div className="exam-clock">
-      <p className="deadline-countdown" role="timer" data-urgent={left <= URGENT_MS || undefined}>
-        {left > 0 ? `Thời gian còn lại ${formatExamClock(left)}` : "Hết giờ: Reng đang nộp bài…"}
+      <p
+        className="deadline-countdown"
+        role="timer"
+        data-urgent={sectionLeft <= URGENT_MS || undefined}
+      >
+        {text}
       </p>
-      {step && left > 0 && (
+      {section && left > 0 && (
         <p className="exam-pacing">
-          {/* A phone shows the short form beside the time, so the bar keeps to fewer lines. */}
-          <span className="exam-pacing-long">
-            Giờ đề thật: phần {stepIndex + 1}/{pacing.length},{" "}
-            {JLPT_SECTION_SHORT_LABELS[step.section]} (câu {step.firstPosition}–{step.lastPosition}
-            ), còn {formatExamClock(Math.min(Date.parse(step.endsAt) - now, left))}
-          </span>
-          <span className="exam-pacing-short">
-            Phần {stepIndex + 1}/{pacing.length}, còn{" "}
-            {formatExamClock(Math.min(Date.parse(step.endsAt) - now, left))}
-          </span>
-          {stepIndex > 0 && onJump && (
-            <Button variant="ghost" onClick={() => onJump(step.firstPosition)}>
-              Đến câu {step.firstPosition}
-            </Button>
-          )}
+          {JLPT_SECTION_SHORT_LABELS[section.window.section]} (câu {section.window.firstPosition}–
+          {section.window.lastPosition}){isLastSection ? "" : ", hết giờ tự sang phần sau"}
         </p>
       )}
-      {/* Changes only when the guide moves on, so a screen reader hears it once per section. */}
-      <p className="visually-hidden" aria-live="polite">
-        {step && stepIndex > 0
-          ? `Theo giờ đề thật, chuyển sang phần ${JLPT_SECTION_SHORT_LABELS[step.section]}, từ câu ${step.firstPosition}.`
-          : ""}
-      </p>
     </div>
   );
 }

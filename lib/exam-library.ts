@@ -144,6 +144,25 @@ export function describeExamSource(
   return null;
 }
 
+// A retake of an exam is a new exam with the same questions, named "<title> — lần 2".
+const RETAKE_SUFFIX = / — lần \d+$/;
+
+/** An exam's title without its retake number. */
+export function baseExamTitle(title: string) {
+  return title.replace(RETAKE_SUFFIX, "");
+}
+
+export function isRetakeTitle(title: string) {
+  return RETAKE_SUFFIX.test(title);
+}
+
+/** The title of the next retake of an exam, counting the class's exams of the same title. */
+export function retakeTitle(title: string, classExamTitles: readonly string[]) {
+  const base = baseExamTitle(title);
+  const taken = classExamTitles.filter((other) => baseExamTitle(other) === base).length;
+  return `${base} — lần ${Math.max(taken, 1) + 1}`;
+}
+
 /** The title an exam opened from the library gets, numbering Reng's exams per level. */
 export function examTitleFor(source: ExamSource, earlierFromSource: number) {
   if (source.kind === "fixed") {
