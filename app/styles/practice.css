@@ -311,6 +311,129 @@ progress::-webkit-progress-value {
   color: var(--muted);
   white-space: nowrap;
 }
+/* JLPT mock exam result (jlpt-result.tsx): the total and verdict beside three bars, each with a
+   mark where passing starts. Desktop puts the total left and the bars in a row; a phone stacks. */
+.jlpt-report {
+  display: grid;
+  gap: 16px 32px;
+}
+.jlpt-report-total p {
+  margin: 0 0 8px;
+}
+.jlpt-total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 8px;
+  color: var(--primary);
+}
+.jlpt-total strong {
+  font-size: 64px;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.jlpt-total span {
+  font-size: 18px;
+  color: var(--muted);
+}
+.jlpt-meters {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.jlpt-meter p {
+  margin: 0;
+}
+.jlpt-meter-label {
+  font-weight: 600;
+}
+.jlpt-meter-score {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 8px;
+  margin: 4px 0 6px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.jlpt-meter-score strong {
+  font-size: 24px;
+  color: var(--foreground);
+}
+.jlpt-meter-track {
+  position: relative;
+  height: 10px;
+  margin-bottom: 6px;
+  border-radius: 999px;
+  background: var(--border);
+}
+.jlpt-meter-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: inherit;
+  background: var(--wrong);
+}
+.jlpt-meter[data-met="true"] .jlpt-meter-fill {
+  background: var(--correct);
+}
+/* The pass line: a tick taller than the bar, so it reads even when the bar is empty or full. */
+.jlpt-meter-mark {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--foreground);
+}
+.jlpt-result h3 {
+  margin-top: 24px;
+}
+.jlpt-section-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.jlpt-section-list li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 16px;
+  padding: 10px 14px;
+}
+.jlpt-section-list li + li {
+  border-top: 1px solid var(--border);
+}
+.jlpt-section-count {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.jlpt-section-count strong {
+  color: var(--foreground);
+}
+@media (min-width: 900px) {
+  .jlpt-report {
+    grid-template-columns: minmax(200px, 1fr) 3fr;
+    align-items: start;
+  }
+  .jlpt-report > .small {
+    grid-column: 1 / -1;
+  }
+  .jlpt-meters {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+}
+/* A wrong answer on the results page is red like in the mistake book. */
+.answer-wrong {
+  color: var(--wrong);
+}
 .mistake-list {
   padding: 0;
   list-style: none;

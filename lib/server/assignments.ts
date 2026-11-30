@@ -423,6 +423,8 @@ export interface StudentAssignmentView {
   totalPoints: number;
   // A mock exam: the JLPT section of each question, so the start page can list its timed parts.
   examSections: (JlptSection | null)[] | null;
+  // The learner owns the class (a self-study class), so they may reopen a finished exam.
+  isClassOwner: boolean;
 }
 
 function parseStoredDraft(items: readonly AssignableQuestion[], value: unknown) {
@@ -522,6 +524,7 @@ export async function getStudentAssignment(
     questionCount: items.length,
     totalPoints: items.reduce((total, item) => total + item.points, 0),
     examSections: assignment.exam ? items.map((item) => jlptSectionOf(item)) : null,
+    isClassOwner: classRow.teacher_id === userId,
   };
 }
 

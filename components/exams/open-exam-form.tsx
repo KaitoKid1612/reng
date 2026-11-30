@@ -82,9 +82,22 @@ export function OpenExamForm({ classId, lessonId, examSetId }: OpenExamFormProps
 }
 
 /** "Mở lại" beside an exam the class already had: the same questions once more. */
-export function ReopenExamForm({ assignmentId }: { assignmentId: string }) {
+export function ReopenExamForm({
+  assignmentId,
+  label = "Mở lại",
+}: {
+  assignmentId: string;
+  // On the exam's own page the owner reads it as taking the exam again: a full-size button.
+  label?: string;
+}) {
+  const isInline = label === "Mở lại";
   return (
-    <OnceForm action={reopenExamAction} label="Mở lại" variant="ghost" className="exam-row-reopen">
+    <OnceForm
+      action={reopenExamAction}
+      label={label}
+      variant={isInline ? "ghost" : "outline"}
+      className={isInline ? "exam-row-reopen" : undefined}
+    >
       <input type="hidden" name="assignmentId" value={assignmentId} />
     </OnceForm>
   );

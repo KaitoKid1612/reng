@@ -91,6 +91,12 @@ Người dùng muốn đề thi thử đúng như kỳ thi thật: có giờ và
 - **Làm lại:** mỗi đề vẫn một lượt. Chủ lớp có nút **Mở lại** cạnh tên đề trong bảng đề đã mở (mọi loại đề): mở một đề mới cùng câu, cùng thứ tự, tên "… — lần 2", hạn đóng mới. Kết quả lần trước giữ nguyên để so sánh. Lớp tự học tự mở lại được; lớp dạy thì giáo viên quyết khi nào cho làm lại.
 - **Chấm điểm theo mức đỗ JLPT:** cách chấm đã đúng quy tắc đỗ của JLPT N4/N5 từ trước (ngôn ngữ – đọc hiểu /120 sàn 38, nghe hiểu /60 sàn 19, tổng /180 đỗ từ 80 ở N5, 90 ở N4; phải đạt cả ba). Trang kết quả nay trình bày như phiếu điểm: ba dòng, mỗi dòng điểm, mức cần đạt và Đạt/Chưa đạt. Điểm vẫn là ước tính quy đổi theo tỉ lệ câu đúng, vì JLPT chấm theo độ khó từng câu mà Reng không có.
 
+- **Rà giao diện cùng ngày (desktop 1280/1440/1920, điện thoại 390, nền tối):**
+  - Trang bắt đầu thi liệt kê ba phần thành từng dòng (tên phần, số câu, số phút) và ba gạch đầu dòng quy tắc, thay đoạn văn dài. Đề đã nộp ghi "Bạn đã nộp đề này." (trước là "đã dùng hết số lượt"); chủ lớp tự học có thêm nút **Làm lại đề này**.
+  - Đang thi: dưới tên phần có dải các phần (phần đã khoá có dấu ✓, phần đang làm tô màu, phần sau ghi số phút; điện thoại chỉ ghi tên phần đang làm). Thanh dưới đếm câu đã trả lời của phần đang làm ("Phần này: đã trả lời 3/21"), dòng dưới đồng hồ chỉ còn "Hết giờ tự sang phần 2". Các ô Hạn, Lượt làm, Xem điểm ẩn trong lúc thi để câu đầu lên cao hơn.
+  - Kết quả: tổng /180 và kết luận đứng đầu, cạnh ba thanh điểm (ngôn ngữ – đọc hiểu, nghe hiểu, tổng), mỗi thanh có vạch mức cần đạt và nhãn Đạt/Chưa đạt; giờ nộp, thời gian làm và số câu đúng ghi một dòng dưới kết luận. Bỏ ô phần trăm (1,5%) vì là điểm thứ hai dễ nhầm. Câu đúng theo phần thành danh sách một dòng mỗi phần. Đáp án sai của học viên tô đỏ như ở sổ lỗi.
+  - Trang Luyện đề: nút Mở lại chỉ hiện khi học viên chủ lớp đã nộp, đề đã đóng hoặc đã hết giờ (lớp mình dạy thì luôn hiện), để không mở thừa đề khi chưa làm.
+
 Chi tiết ở [DD](../detail-design/phase-3.md#giờ-từng-phần-mở-lại-đề-phiếu-điểm--30112026); kiểm chứng ở [báo cáo](../testing/exam-sections-2026-11-30.md).
 
 ## Không làm

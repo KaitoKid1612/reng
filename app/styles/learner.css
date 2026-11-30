@@ -354,6 +354,48 @@
 .deadline-countdown[data-urgent] {
   color: var(--wrong);
 }
+/* The start page of a sectioned mock exam: its parts in order, each with questions and minutes,
+   then the rules in short lines. */
+.exam-part-plan {
+  display: grid;
+  gap: 6px;
+  margin: 8px 0 12px;
+  padding: 0;
+  list-style: none;
+  counter-reset: exam-part;
+}
+.exam-part-plan li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 16px;
+  max-width: 560px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  counter-increment: exam-part;
+}
+.exam-part-name::before {
+  content: counter(exam-part) ". ";
+  color: var(--muted);
+}
+.exam-part-name {
+  font-weight: 600;
+}
+.exam-part-meta {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.exam-rules {
+  margin: 0;
+  padding-left: 20px;
+  list-style: disc;
+}
+.exam-rules li + li {
+  margin-top: 2px;
+}
 /* A mock exam taken section by section names the open section above its questions; moving to a
    section scrolls here, clear of the sticky site header. */
 .exam-section-top {
@@ -364,8 +406,71 @@
 }
 /* A mock exam taken section by section names the open section above its questions. */
 .exam-section-head {
-  margin: 0 0 12px;
+  margin: 0 0 8px;
   font-size: 18px;
+}
+.exam-section-head .small {
+  white-space: nowrap;
+}
+/* The parts of the exam in a row: done ones ticked and locked, the open one filled, the ones
+   ahead with their minutes. A phone names only the open part. */
+.exam-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+.exam-steps li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 4px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 14px;
+}
+.exam-step-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--border);
+  color: var(--foreground);
+  font-size: 12px;
+  font-weight: 700;
+}
+.exam-steps li[data-state="current"] {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--foreground);
+  font-weight: 600;
+}
+.exam-steps li[data-state="current"] .exam-step-mark {
+  background: var(--primary);
+  color: var(--surface);
+}
+.exam-steps li[data-state="done"] .exam-step-mark {
+  background: color-mix(in srgb, var(--correct) 18%, var(--surface));
+  color: var(--correct);
+}
+@media (max-width: 600px) {
+  .exam-steps li:not([data-state="current"]) {
+    padding-right: 4px;
+  }
+  /* Hidden from sight only: a screen reader still hears every part's name. */
+  .exam-steps li:not([data-state="current"]) .exam-step-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }
 /* Mock exam clock: the open section's time left, then its name (exam-timer.tsx). */
 .exam-clock {

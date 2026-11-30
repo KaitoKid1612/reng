@@ -10,134 +10,126 @@ import {
 import { formatPercent, toPercent } from "@/lib/grading/grade";
 
 import type { JlptLevel, JlptScoredItem } from "@/lib/jlpt";
+import type { ReactNode } from "react";
 
 interface JlptResultProps {
   level: JlptLevel;
   items: readonly JlptScoredItem[];
+  /** One line under the verdict: when the attempt was handed in and how long it took. */
+  meta?: ReactNode;
 }
 
-// Shown once the results may be seen: each section, then the exam's two scored parts on the
-// 180-point scale as an estimate.
-export function JlptResult({ level, items }: JlptResultProps) {
+// Shown once the results may be seen. It leads like the JLPT score report: the 180-point total
+// and the verdict, then the two scored sections and the total, each against what passing needs;
+// the correct answers per section follow.
+export function JlptResult({ level, items, meta }: JlptResultProps) {
   const scores = scoreJlptSections(items);
   const estimate = estimateJlptScore(level, scores);
   return (
-    <section className="section-block" aria-labelledby="jlpt-result-title">
-      <h2 id="jlpt-result-title">Kết quả theo phần thi JLPT {level}</h2>
-      <div className="table-scroll">
-        <table className="data-table">
-          <thead>
-            <tr>
-              <th scope="col">Phần</th>
-              <th scope="col" className="numeric">
-                Câu đúng
-              </th>
-              <th scope="col" className="numeric">
-                Tỉ lệ
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {scores.map((score) => (
-              <tr key={score.section}>
-                <th scope="row">{JLPT_SECTION_LABELS[score.section]}</th>
-                <td className="numeric" data-label="Câu đúng">
-                  {score.correct}/{score.total}
-                </td>
-                <td className="numeric" data-label="Tỉ lệ">
-                  {score.max ? formatPercent(toPercent(score.earned, score.max)) : "–"}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+    <section className="section-block jlpt-result" aria-labelledby="jlpt-result-title">
+      <h2 id="jlpt-result-title" className="visually-hidden">
+        Kết quả JLPT {level}
+      </h2>
       {estimate ? (
-        <div className="form-card">
-          <p className="result-score">
-            {estimate.total}
-            <span> / 180 điểm (ước tính)</span>
-          </p>
-          <p>
-            {estimate.isPassing ? (
-              <span className="status-badge status-correct">Ước tính: đỗ</span>
-            ) : (
-              <span className="status-badge status-wrong">Ước tính: chưa đỗ</span>
-            )}
-          </p>
-          {/* Laid out like the JLPT score report: two scored sections, each with its minimum,
-              then the total against the level's pass mark. All three must be met. */}
-          <div className="table-scroll">
-            <table className="data-table jlpt-score-report">
-              <caption className="visually-hidden">Điểm theo cách chấm JLPT {level}</caption>
-              <thead>
-                <tr>
-                  <th scope="col">Phần tính điểm</th>
-                  <th scope="col" className="numeric">
-                    Điểm
-                  </th>
-                  <th scope="col" className="numeric">
-                    Cần đạt
-                  </th>
-                  <th scope="col">Kết quả</th>
-                </tr>
-              </thead>
-              <tbody>
-                <ScoreRow
-                  label="Kiến thức ngôn ngữ (chữ, từ vựng, ngữ pháp) – đọc hiểu"
-                  score={estimate.language}
-                  max={JLPT_LANGUAGE_MAX}
-                  needed={JLPT_LANGUAGE_MIN}
-                />
-                <ScoreRow
-                  label="Nghe hiểu"
-                  score={estimate.listening}
-                  max={JLPT_LISTENING_MAX}
-                  needed={JLPT_LISTENING_MIN}
-                />
-                <ScoreRow
-                  label="Tổng điểm"
-                  score={estimate.total}
-                  max={180}
-                  needed={estimate.passMark}
-                />
-              </tbody>
-            </table>
+        <div className="form-card jlpt-report">
+          <div className="jlpt-report-total">
+            <p className="jlpt-total">
+              <strong>{estimate.total}</strong>
+              <span>/180 điểm (ước tính)</span>
+            </p>
+            <p>
+              <span
+                className={`status-badge ${estimate.isPassing ? "status-correct" : "status-wrong"}`}
+              >
+                {estimate.isPassing ? `Ước tính: đỗ ${level}` : `Ước tính: chưa đỗ ${level}`}
+              </span>
+            </p>
+            {meta}
           </div>
+          <ul className="jlpt-meters" aria-label={`Điểm theo cách chấm JLPT ${level}`}>
+            <ScoreMeter
+              label="Ngôn ngữ – đọc hiểu"
+              score={estimate.language}
+              max={JLPT_LANGUAGE_MAX}
+              needed={JLPT_LANGUAGE_MIN}
+              neededLabel="điểm sàn"
+            />
+            <ScoreMeter
+              label="Nghe hiểu"
+              score={estimate.listening}
+              max={JLPT_LISTENING_MAX}
+              needed={JLPT_LISTENING_MIN}
+              neededLabel="điểm sàn"
+            />
+            <ScoreMeter
+              label="Tổng điểm"
+              score={estimate.total}
+              max={180}
+              needed={estimate.passMark}
+              neededLabel="điểm đỗ"
+            />
+          </ul>
           <p className="small muted">
             Đỗ {level} cần cả ba: tổng từ {estimate.passMark}/180 và mỗi phần không dưới điểm sàn.
           </p>
         </div>
       ) : (
-        <p className="notice-panel">Đề thiếu phần nên chưa ước tính được điểm /180.</p>
+        <>
+          <p className="notice-panel">Đề thiếu phần nên chưa ước tính được điểm /180.</p>
+          {meta}
+        </>
       )}
+      <h3>Câu đúng theo phần</h3>
+      {/* One line per section: it stays one line on a phone, where a table would stack. */}
+      <ul className="jlpt-section-list">
+        {scores.map((score) => (
+          <li key={score.section}>
+            <span>{JLPT_SECTION_LABELS[score.section]}</span>
+            <span className="jlpt-section-count">
+              <strong>
+                {score.correct}/{score.total}
+              </strong>{" "}
+              câu · {score.max ? formatPercent(toPercent(score.earned, score.max)) : "–"}
+            </span>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
 
-interface ScoreRowProps {
+interface ScoreMeterProps {
   label: string;
   score: number;
   max: number;
   needed: number;
+  neededLabel: string;
 }
 
-function ScoreRow({ label, score, max, needed }: ScoreRowProps) {
+// A bar of the score out of its maximum with a mark where passing starts, so how far a learner is
+// from the line shows at a glance; the numbers say the same for screen readers.
+function ScoreMeter({ label, score, max, needed, neededLabel }: ScoreMeterProps) {
   const isMet = score >= needed;
+  const toWidth = (value: number) => `${Math.min(100, Math.max(0, (value / max) * 100))}%`;
   return (
-    <tr>
-      <th scope="row">{label}</th>
-      <td className="numeric" data-label="Điểm">
-        {score}/{max}
-      </td>
-      <td className="numeric" data-label="Cần đạt">
-        {needed}
-      </td>
-      <td data-label="Kết quả">
+    <li className="jlpt-meter" data-met={isMet}>
+      <p className="jlpt-meter-label">{label}</p>
+      {/* The verdict sits beside the score, so a long section name never pushes it down. */}
+      <p className="jlpt-meter-score">
+        <span>
+          <strong>{score}</strong>/{max}
+        </span>
         <span className={`status-badge ${isMet ? "status-correct" : "status-wrong"}`}>
           {isMet ? "✓ Đạt" : "✗ Chưa đạt"}
         </span>
-      </td>
-    </tr>
+      </p>
+      <div className="jlpt-meter-track" aria-hidden="true">
+        <span className="jlpt-meter-fill" style={{ width: toWidth(score) }} />
+        <span className="jlpt-meter-mark" style={{ left: toWidth(needed) }} />
+      </div>
+      <p className="small muted">
+        Cần từ {needed} ({neededLabel})
+      </p>
+    </li>
   );
 }

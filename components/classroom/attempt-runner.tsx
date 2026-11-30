@@ -171,8 +171,11 @@ export function AttemptRunner({
   const answeredCount = items.length - blankCount;
   const shownViews = views.slice(firstShown, lastShown + 1);
   // The submit dialog counts what can still be answered: the open section's blanks.
-  const confirmLabel = isLastSection ? "Xác nhận nộp" : `Nộp phần ${sectionIndex + 1}`;
   const blankToAnswer = openWindow ? countBlankAnswers(shownViews, sync.draft) : blankCount;
+  // A section taken alone counts its own questions, like the question map above it.
+  const progressTotal = openWindow ? shownViews.length : items.length;
+  const progressDone = openWindow ? shownViews.length - blankToAnswer : answeredCount;
+  const confirmLabel = isLastSection ? "Xác nhận nộp" : `Nộp phần ${sectionIndex + 1}`;
   const assignmentPath = `/assignments/${assignmentId}`;
 
   function isAnswerCorrect(item: AttemptItem) {
@@ -422,14 +425,43 @@ export function AttemptRunner({
           </p>
         )}
         {openWindow && (
-          <h2 className="exam-section-head">
-            Phần {sectionIndex + 1}/{windows.length}:{" "}
-            {JLPT_SECTION_SHORT_LABELS[openWindow.section]}
-            <span className="small muted">
-              {" "}
-              · câu {openWindow.firstPosition}–{openWindow.lastPosition}
-            </span>
-          </h2>
+          <>
+            <h2 className="exam-section-head">
+              Phần {sectionIndex + 1}/{windows.length}:{" "}
+              {JLPT_SECTION_SHORT_LABELS[openWindow.section]}
+              <span className="small muted">
+                {" "}
+                · câu {openWindow.firstPosition}–{openWindow.lastPosition}
+              </span>
+            </h2>
+            {/* Where the exam stands: parts done, the open one, and the minutes of those ahead. */}
+            <ol className="exam-steps" aria-label="Các phần của đề">
+              {windows.map((window, index) => {
+                let state = "next";
+                if (index < sectionIndex) {
+                  state = "done";
+                } else if (index === sectionIndex) {
+                  state = "current";
+                }
+                return (
+                  <li
+                    key={window.section}
+                    data-state={state}
+                    aria-current={state === "current" ? "step" : undefined}
+                  >
+                    <span className="exam-step-mark" aria-hidden="true">
+                      {state === "done" ? "✓" : index + 1}
+                    </span>
+                    <span className="exam-step-label">
+                      {JLPT_SECTION_SHORT_LABELS[window.section]}
+                      {state === "next" ? ` · ${window.minutes} phút` : ""}
+                      {state === "done" ? " (đã khoá)" : ""}
+                    </span>
+                  </li>
+                );
+              })}
+            </ol>
+          </>
         )}
       </div>
       <div className="attempt-head">
@@ -632,9 +664,10 @@ export function AttemptRunner({
         {/* A long set scrolls far from the question map; the bar keeps the count in sight. */}
         <div className="attempt-progress">
           <span className="small">
-            Đã trả lời <strong>{answeredCount}</strong>/{items.length}
+            {openWindow ? "Phần này: đã trả lời " : "Đã trả lời "}
+            <strong>{progressDone}</strong>/{progressTotal}
           </span>
-          <progress value={answeredCount} max={items.length} aria-label="Số câu đã trả lời" />
+          <progress value={progressDone} max={progressTotal} aria-label="Số câu đã trả lời" />
         </div>
         <p className="save-status" data-state={sync.status} role="status" aria-live="polite">
           {exam && sync.status === "past_due" ? "Đã hết giờ làm bài." : STATUS_TEXT[sync.status]}

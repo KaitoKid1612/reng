@@ -5,6 +5,7 @@ import { BookOpen, CalendarClock, Eye, ListChecks, Repeat } from "lucide-react";
 import { describeAssignmentKind, describeDue } from "@/components/classroom/assignment-labels";
 import { AttemptRunnerLoader } from "@/components/classroom/attempt-runner-loader";
 import { StartAttemptButton } from "@/components/classroom/start-attempt-button";
+import { ReopenExamForm } from "@/components/exams/open-exam-form";
 import { buttonVariants } from "@/components/ui/button";
 import { LinkPending } from "@/components/ui/link-pending";
 import { getDeadlineState } from "@/lib/assignment";
@@ -58,7 +59,8 @@ function describeBlocker(view: StudentAssignmentView, now: Date) {
     return "Đã quá hạn và bài không cho nộp muộn.";
   }
   if (view.attempts.length >= assignment.maxAttempts) {
-    return "Bạn đã dùng hết số lượt làm bài.";
+    // A mock exam has one attempt; a retake is a new exam the class owner opens.
+    return assignment.exam ? "Bạn đã nộp đề này." : "Bạn đã dùng hết số lượt làm bài.";
   }
   return null;
 }
@@ -130,20 +132,26 @@ export default async function AssignmentPage({ params }: AssignmentPageProps) {
             {exam ? "" : `, đạt từ ${assignment.passScore}%`}
           </span>
         </li>
-        <li>
-          <CalendarClock size={18} aria-hidden="true" />
-          <span>{describeDue(assignment.dueAt)}</span>
-        </li>
-        <li>
-          <Repeat size={18} aria-hidden="true" />
-          <span>
-            Lượt làm: {view.attempts.length} / {assignment.maxAttempts}
-          </span>
-        </li>
-        <li>
-          <Eye size={18} aria-hidden="true" />
-          <span>{describeFeedback(view)}</span>
-        </li>
+        {/* During a timed exam its clock says all that matters; the rest only pushes the
+            first question down, most of all on a phone. */}
+        {!(exam && openAttempt) && (
+          <>
+            <li>
+              <CalendarClock size={18} aria-hidden="true" />
+              <span>{describeDue(assignment.dueAt)}</span>
+            </li>
+            <li>
+              <Repeat size={18} aria-hidden="true" />
+              <span>
+                Lượt làm: {view.attempts.length} / {assignment.maxAttempts}
+              </span>
+            </li>
+            <li>
+              <Eye size={18} aria-hidden="true" />
+              <span>{describeFeedback(view)}</span>
+            </li>
+          </>
+        )}
       </ul>
       {isLate && (
         <p className="notice-panel">Đã quá hạn. Bài vẫn nhận nộp nhưng sẽ ghi là nộp muộn.</p>
@@ -209,16 +217,31 @@ export default async function AssignmentPage({ params }: AssignmentPageProps) {
           {exam && !blocker && (
             <div className="notice-panel">
               {examParts.length > 1 ? (
-                <p>
-                  {exam.timeLimitMinutes} phút, chia {examParts.length} phần:{" "}
-                  {examParts
-                    .map(
-                      (part) => `${JLPT_SECTION_SHORT_LABELS[part.section]} ${part.minutes} phút`,
-                    )
-                    .join(", ")}
-                  . Hết giờ phần nào thì phần đó khoá và tự sang phần sau; nộp phần sớm thì sang
-                  phần sau ngay. Không quay lại phần đã qua. Mỗi câu nghe chỉ phát một lần.
-                </p>
+                <>
+                  <p>
+                    <strong>
+                      {exam.timeLimitMinutes} phút, {examParts.length} phần
+                    </strong>
+                    , mỗi phần một giờ riêng như đề thật:
+                  </p>
+                  <ol className="exam-part-plan">
+                    {examParts.map((part) => (
+                      <li key={part.section}>
+                        <span className="exam-part-name">
+                          {JLPT_SECTION_SHORT_LABELS[part.section]}
+                        </span>
+                        <span className="exam-part-meta">
+                          {part.lastPosition - part.firstPosition + 1} câu · {part.minutes} phút
+                        </span>
+                      </li>
+                    ))}
+                  </ol>
+                  <ul className="exam-rules">
+                    <li>Hết giờ phần nào, phần đó khoá và tự sang phần sau.</li>
+                    <li>Làm xong sớm: bấm Nộp phần này để sang phần sau ngay.</li>
+                    <li>Không quay lại phần đã qua. Mỗi câu nghe chỉ phát một lần.</li>
+                  </ul>
+                </>
               ) : (
                 <p>
                   {exam.timeLimitMinutes} phút, tính từ lúc bấm Bắt đầu thi; hết giờ tự nộp. Mỗi câu
@@ -240,6 +263,10 @@ export default async function AssignmentPage({ params }: AssignmentPageProps) {
                 Xem kết quả
                 <LinkPending />
               </Link>
+            )}
+            {/* The owner of a self-study class takes a finished exam again as a new exam. */}
+            {exam && hasSubmitted && view.isClassOwner && (
+              <ReopenExamForm assignmentId={assignment.id} label="Làm lại đề này" />
             )}
             {!blocker && (
               <StartAttemptButton

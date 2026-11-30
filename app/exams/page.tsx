@@ -80,6 +80,11 @@ function ExamStatusCell({ exam, classId }: { exam: ExamRow; classId: string }) {
   );
 }
 
+// A class the user only teaches has no status: the teacher may reopen any exam for the class.
+function canReopen(exam: ExamRow) {
+  return !exam.status || ["submitted", "closed", "time-up"].includes(exam.status.kind);
+}
+
 interface LibraryRowProps {
   entry: LibraryEntry;
   classId: string;
@@ -216,8 +221,11 @@ export default async function ExamsPage({ searchParams }: ExamsPageProps) {
                           </Link>
                         </>
                       )}
-                      {/* The owner gives the same exam again; its earlier results stay. */}
-                      {item.isOwner && <ReopenExamForm assignmentId={exam.assignmentId} />}
+                      {/* The owner gives the same exam again; its earlier results stay. A learner
+                          who still can take this one has no use for a second copy yet. */}
+                      {item.isOwner && canReopen(exam) && (
+                        <ReopenExamForm assignmentId={exam.assignmentId} />
+                      )}
                     </th>
                     <td className="exam-meta">{exam.minutes} phút</td>
                     <td className="exam-meta">

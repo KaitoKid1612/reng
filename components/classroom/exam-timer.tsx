@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-import { formatExamClock, JLPT_SECTION_SHORT_LABELS } from "@/lib/jlpt";
+import { formatExamClock } from "@/lib/jlpt";
 
 import type { ExamSectionWindow } from "@/lib/exam-sections";
 
@@ -85,8 +85,9 @@ export function ExamTimer({
       </p>
       {section && left > 0 && (
         <p className="exam-pacing">
-          {JLPT_SECTION_SHORT_LABELS[section.window.section]} (câu {section.window.firstPosition}–
-          {section.window.lastPosition}){isLastSection ? "" : ", hết giờ tự sang phần sau"}
+          {isLastSection
+            ? "Hết giờ phần cuối thì tự nộp bài"
+            : `Hết giờ tự sang phần ${section.index + 2}`}
         </p>
       )}
     </div>

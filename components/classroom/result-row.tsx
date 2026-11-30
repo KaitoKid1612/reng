@@ -36,7 +36,11 @@ export function ResultRow({ item, number, grammarLinks }: ResultRowProps) {
       {item.view.image && <QuestionImage src={item.view.image} position={number} />}
       <p>
         Bạn trả lời:{" "}
-        <strong lang={answerLang(item.view)}>
+        {/* A wrong answer is red, as in the mistake book, so it stands apart from the key. */}
+        <strong
+          lang={answerLang(item.view)}
+          className={item.isCorrect ? undefined : "answer-wrong"}
+        >
           {item.answerText ? <FuriganaText text={item.answerText} /> : "(bỏ trống)"}
         </strong>
       </p>

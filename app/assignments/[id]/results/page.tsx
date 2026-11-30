@@ -145,44 +145,58 @@ export default async function ResultsPage({ params, searchParams }: ResultsPageP
       )}
       {attempt && view.isFeedbackAvailable && attempt.score !== null && attempt.maxScore && (
         <>
-          {/* A mock exam leads with what the real test reports: the 180-point estimate and the
-              section minimums; the plain percentage follows. */}
-          {exam && <JlptResult level={exam.level} items={view.items} />}
-          <div className="form-card result-summary">
-            <ScoreRing
-              percent={toPercent(attempt.score, attempt.maxScore)}
-              label={`${attempt.score} trên ${attempt.maxScore} điểm`}
+          {/* A mock exam leads with what the real test reports: the 180-point estimate against
+              the pass mark and section minimums. Its plain percentage would be a second score
+              saying less, so the hand-in line goes under the verdict instead. */}
+          {exam ? (
+            <JlptResult
+              level={exam.level}
+              items={view.items}
+              meta={
+                <p className="small muted">
+                  {handedInAtDeadline ? `Reng tự nộp lúc ${handInEnd}` : "Nộp lúc"}{" "}
+                  {formatStudyDateTime(attempt.submittedAt ?? attempt.savedAt)}
+                  {handedInAtDeadline ? " với các câu đã lưu" : ""}
+                  {took ? ` · làm trong ${took}` : ""} · đúng{" "}
+                  {view.items.filter((item) => item.isCorrect).length}/{view.items.length} câu.
+                </p>
+              }
             />
-            <div>
-              <p className="result-score">
-                {formatPercent(toPercent(attempt.score, attempt.maxScore))}
-                <span>
-                  {" "}
-                  ({attempt.score}/{attempt.maxScore} điểm)
-                </span>
-              </p>
-              <p>
-                {/* A mock exam is judged by its JLPT estimate below, with the section minimums. */}
-                {!exam &&
-                  (attempt.passed ? (
+          ) : (
+            <div className="form-card result-summary">
+              <ScoreRing
+                percent={toPercent(attempt.score, attempt.maxScore)}
+                label={`${attempt.score} trên ${attempt.maxScore} điểm`}
+              />
+              <div>
+                <p className="result-score">
+                  {formatPercent(toPercent(attempt.score, attempt.maxScore))}
+                  <span>
+                    {" "}
+                    ({attempt.score}/{attempt.maxScore} điểm)
+                  </span>
+                </p>
+                <p>
+                  {attempt.passed ? (
                     <span className="status-badge status-correct">Đạt</span>
                   ) : (
                     <span className="status-badge status-wrong">Chưa đạt</span>
-                  ))}{" "}
-                Lượt {attempt.attemptNo},{" "}
-                {handedInAtDeadline ? `Reng tự nộp lúc ${handInEnd}` : "nộp lúc"}{" "}
-                {formatStudyDateTime(attempt.submittedAt ?? attempt.savedAt)}
-                {attempt.isLate ? " (nộp muộn)" : ""}
-                {handedInAtDeadline ? " với các câu đã lưu, vì bạn chưa bấm Nộp bài" : ""}.
-              </p>
-              {took && (
-                <p className="small muted">
-                  Làm trong {took}
-                  {view.studyMinutes ? ` (đề thật khoảng ${view.studyMinutes} phút)` : ""}.
+                  )}{" "}
+                  Lượt {attempt.attemptNo},{" "}
+                  {handedInAtDeadline ? `Reng tự nộp lúc ${handInEnd}` : "nộp lúc"}{" "}
+                  {formatStudyDateTime(attempt.submittedAt ?? attempt.savedAt)}
+                  {attempt.isLate ? " (nộp muộn)" : ""}
+                  {handedInAtDeadline ? " với các câu đã lưu, vì bạn chưa bấm Nộp bài" : ""}.
                 </p>
-              )}
+                {took && (
+                  <p className="small muted">
+                    Làm trong {took}
+                    {view.studyMinutes ? ` (đề thật khoảng ${view.studyMinutes} phút)` : ""}.
+                  </p>
+                )}
+              </div>
             </div>
-          </div>
+          )}
           {/* The next step sits above a long answer list, not after it. */}
           {actions}
           <section className="section-block" aria-labelledby="answer-review">

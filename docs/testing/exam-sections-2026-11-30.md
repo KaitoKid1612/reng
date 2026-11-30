@@ -30,3 +30,21 @@ Lớp tự học "Đề cố định N5", đề "Đề thi thử Reng N5 số 1"
 7. Trang Luyện đề: Mở lại → "Đã mở đề mới.", dòng mới "Đề thi thử Reng N5 số 1 — lần 2" (Làm đề, hạn mới), dòng cũ giữ kết quả 3/180.
 8. Điện thoại 390 với đề lần 2: không cuộn ngang; sang phần mới thì trang cuộn tới dòng báo và tên phần (lần đầu cuộn thẳng tới câu hỏi, dòng báo bị khuất, đã sửa).
 9. Không có lỗi console trên các trang đã thử.
+
+## Rà giao diện (cùng ngày)
+
+Desktop 1280, 1440, 1920 (có nền tối ở 1280) và điện thoại 390, bấm thật: bắt đầu thi, trả lời, Nộp phần này, xem kết quả, trang Luyện đề.
+
+| Chỗ | Trước | Sau |
+| --- | --- | --- |
+| Trang bắt đầu thi | Một đoạn văn ba dòng | Ba dòng phần thi (tên, số câu, số phút) và ba gạch đầu dòng quy tắc |
+| Đề đã nộp | "Bạn đã dùng hết số lượt làm bài." | "Bạn đã nộp đề này.", chủ lớp tự học có nút Làm lại đề này |
+| Lúc thi | Chỉ có tên phần; tiến độ "0/67" lệch với danh sách câu "0/21"; dòng dưới đồng hồ lặp tên phần; bốn ô thông tin đẩy câu đầu xuống (nhất là điện thoại) | Dải các phần (✓ đã khoá, đang làm, phần sau kèm số phút); "Phần này: đã trả lời 0/21"; "Hết giờ tự sang phần 3"; chỉ còn ô loại đề; "câu 22–43" không bị ngắt dòng |
+| Kết quả | Bảng câu đúng đứng trước, tổng /180 trong thẻ có khoảng trống lớn, rồi thêm ô 1,5% như một điểm thứ hai | Tổng /180 và kết luận đầu tiên, ba thanh điểm có vạch mức cần đạt và Đạt/Chưa đạt thẳng hàng; một dòng giờ nộp, thời gian làm, số câu đúng; bỏ ô phần trăm |
+| Câu đúng theo phần trên điện thoại | Bảng giãn thành 9 dòng | Danh sách 3 dòng |
+| Xem lại từng câu | "Bạn trả lời" và "Đáp án" cùng chữ đậm đen, khó thấy khác nhau (ぜんしゅう / せんしゅう) | Đáp án sai tô đỏ như sổ lỗi |
+| Trang Luyện đề | Mở lại hiện cả ở đề chưa làm | Chỉ hiện khi đã nộp, đã đóng hoặc hết giờ (lớp mình dạy: luôn hiện) |
+
+Không có cuộn ngang và không có lỗi console ở mọi khổ đã thử.
+
+Còn để lại, chưa sửa: ở trang Luyện đề, lý do chưa đỗ dài ("ngôn ngữ và đọc hiểu dưới điểm sàn, nghe hiểu dưới điểm sàn, tổng dưới 80") xuống ba dòng ở cột kết quả; cùng câu chữ đó dùng ở bảng lịch sử thi thử nên giữ nguyên.
