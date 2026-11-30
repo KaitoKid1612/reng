@@ -7,7 +7,7 @@ Những thay đổi chính theo ngày, mới nhất ở trên. Báo cáo kiểm 
 - **Đề thi thử sát đề thật hơn:** đối chiếu cách chấm, điểm liệt, phần nghe và cấu trúc với jlpt.jp ([kiểm chứng](testing/jlpt-realism-2026-11-30.md)). Điểm, sàn và mức đỗ đã đúng từ trước. Hai chỗ đã sửa:
   - Đề chính thức 2012/2018 và hai đề sách N4 viết theo cấu trúc trước 12/2020 (nhiều câu hơn), nay được giờ của đề cũ: N4 125 phút (30/60/35), N5 105 phút (25/50/30), thay vì 115 và 90.
   - 10 câu nghe N4 in sẵn câu trả lời không còn vào đề thi thử.
-  - Theo lựa chọn của người dùng: phần nghe phát liền một mạch như phòng thi. Mỗi câu một lần, sau đó 8–12 giây chọn đáp án rồi tự sang câu sau; tải lại trang thì phát tiếp từ câu chưa nghe.
+  - Theo lựa chọn của người dùng: phần nghe phát liền một mạch như phòng thi. Mỗi câu một lần, sau đó 8–12 giây chọn đáp án như bản ghi đề thật rồi tự sang câu sau; tải lại trang thì phát tiếp từ câu chưa nghe.
   - Đề không theo cấu trúc đề thật (ngân hàng thiếu dạng câu, đề còn thiếu câu) vẫn ra được nhưng ghi rõ, điểm /180 chỉ để tham khảo.
 
 - **Làm bài hứng thú hơn:** bài luyện của lớp khen khi đúng từ 3 câu liên tiếp và đếm "Đúng x/y câu đã kiểm tra" ở thanh dưới. Trang kết quả nói thẳng "Đạt rồi!" hoặc "Còn N điểm nữa là đạt" thay cho số phần trăm lặp lại, kèm "Tăng/Giảm N điểm so với lượt trước". Kết quả đề thi thử so tổng /180 với lần thi thử trước ([kiểm chứng](testing/learner-motivation-2026-11-30.md)).

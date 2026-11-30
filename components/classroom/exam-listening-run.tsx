@@ -51,7 +51,15 @@ export function ExamListeningRun({
   const [index, setIndex] = useState(startIndex);
   const [phase, setPhase] = useState<Phase>(startIndex >= clips.length ? "done" : "ready");
   const [secondsLeft, setSecondsLeft] = useState(0);
-  const audioRef = useRef<HTMLAudioElement | null>(null);
+  // One element plays the whole run: a phone that unlocked sound on the first tap lets the same
+  // element go on to the next clip without another tap, where a new element would be refused.
+  const elementRef = useRef<HTMLAudioElement | null>(null);
+  // The clip the element is playing; events of an earlier clip are ignored.
+  const currentRef = useRef<{ at: number; id: string; hasStarted: boolean; isActive: boolean }>(
+    null,
+  );
+  // Clips fetched ahead while the one before plays, so the next starts without a loading gap.
+  const fetchedRef = useRef(new Map<string, string>());
   const timerRef = useRef<number | null>(null);
   const callbacks = useRef({ onListen, onClipStart });
   const clip = clips[index] ?? null;
@@ -69,22 +77,27 @@ export function ExamListeningRun({
   }
 
   function stopAudio() {
-    const element = audioRef.current;
-    audioRef.current = null;
-    if (element) {
-      element.pause();
-      element.removeAttribute("src");
-      element.load();
+    if (currentRef.current) {
+      currentRef.current.isActive = false;
     }
+    elementRef.current?.pause();
   }
 
-  useEffect(
-    () => () => {
+  useEffect(() => {
+    const fetched = fetchedRef.current;
+    return () => {
       clearTimer();
-      stopAudio();
-    },
-    [],
-  );
+      const element = elementRef.current;
+      if (element) {
+        element.pause();
+        element.removeAttribute("src");
+        element.load();
+      }
+      for (const url of fetched.values()) {
+        URL.revokeObjectURL(url);
+      }
+    };
+  }, []);
 
   // Submitting the section or the exam stops the run where it is.
   useEffect(() => {
@@ -93,6 +106,23 @@ export function ExamListeningRun({
       stopAudio();
     }
   }, [isLocked]);
+
+  function fetchAhead(at: number) {
+    const target = clips[at];
+    const url = target && lessonAudioUrl(target.audio);
+    if (!url || fetchedRef.current.has(target.id)) {
+      return;
+    }
+    // A failed fetch only means the clip loads when its turn comes.
+    void fetch(url)
+      .then((response) => (response.ok ? response.blob() : null))
+      .then((blob) => {
+        if (blob && !fetchedRef.current.has(target.id)) {
+          fetchedRef.current.set(target.id, URL.createObjectURL(blob));
+        }
+      })
+      .catch(() => undefined);
+  }
 
   function moveOn(from: number) {
     const next = from + 1;
@@ -121,71 +151,96 @@ export function ExamListeningRun({
     }, 250);
   }
 
-  function play(at: number) {
-    const target = clips[at];
-    const url = lessonAudioUrl(target.audio);
-    clearTimer();
-    stopAudio();
-    callbacks.current.onClipStart(target.id);
-    if (!url) {
-      // A question without audio keeps its answer time, so the run does not stop on it.
-      answerThen(at);
-      return;
+  function ensureElement() {
+    if (elementRef.current) {
+      return elementRef.current;
     }
-    const element = new Audio(url);
+    const element = new Audio();
     element.preload = "auto";
-    let hasStarted = false;
     element.addEventListener("playing", () => {
+      const current = currentRef.current;
+      if (!current?.isActive) {
+        return;
+      }
       clearTimer();
       setPhase("playing");
-      if (!hasStarted) {
-        hasStarted = true;
-        callbacks.current.onListen(target.id);
+      if (!current.hasStarted) {
+        current.hasStarted = true;
+        callbacks.current.onListen(current.id);
+        fetchAhead(current.at + 1);
       }
     });
     element.addEventListener("pause", () => {
-      if (!element.ended && audioRef.current === element) {
+      if (currentRef.current?.isActive && !element.ended) {
         setPhase("paused");
       }
     });
     element.addEventListener("ended", () => {
-      if (audioRef.current === element) {
-        answerThen(at);
+      const current = currentRef.current;
+      if (current?.isActive) {
+        current.isActive = false;
+        answerThen(current.at);
       }
     });
     element.addEventListener("error", () => {
-      if (audioRef.current !== element) {
+      const current = currentRef.current;
+      if (!current?.isActive) {
         return;
       }
+      current.isActive = false;
       // A clip cut off after it started has been heard once: its answer time follows. One that
       // never started can be tried again.
-      if (hasStarted) {
-        answerThen(at);
+      if (current.hasStarted) {
+        answerThen(current.at);
       } else {
         clearTimer();
         setPhase("error");
       }
     });
-    audioRef.current = element;
+    elementRef.current = element;
+    return element;
+  }
+
+  function play(at: number) {
+    const target = clips[at];
+    const source = fetchedRef.current.get(target.id) ?? lessonAudioUrl(target.audio);
+    clearTimer();
+    stopAudio();
+    callbacks.current.onClipStart(target.id);
+    if (!source) {
+      // A question without audio keeps its answer time, so the run does not stop on it.
+      answerThen(at);
+      return;
+    }
+    const element = ensureElement();
+    const current = { at, id: target.id, hasStarted: false, isActive: true };
+    currentRef.current = current;
+    element.src = source;
     setPhase("loading");
     timerRef.current = window.setTimeout(() => {
-      if (!hasStarted) {
-        stopAudio();
+      if (current.isActive && !current.hasStarted) {
+        current.isActive = false;
+        element.pause();
         setPhase("error");
       }
     }, LOAD_TIMEOUT_MS);
-    element.play().catch(() => {
-      if (audioRef.current === element && !hasStarted) {
-        clearTimer();
-        // The browser refused sound before a tap: the learner starts the run.
-        setPhase("ready");
+    element.play().catch((error: unknown) => {
+      if (currentRef.current !== current || current.hasStarted) {
+        return;
       }
+      clearTimer();
+      current.isActive = false;
+      // The browser refused sound before a tap: the learner starts the run.
+      setPhase(
+        error instanceof DOMException && error.name === "NotAllowedError" ? "ready" : "error",
+      );
     });
   }
 
   function handleStart() {
-    if (phase === "paused" && audioRef.current) {
-      void audioRef.current.play().catch(() => setPhase("paused"));
+    const element = elementRef.current;
+    if (phase === "paused" && element) {
+      void element.play().catch(() => setPhase("paused"));
       return;
     }
     play(index);

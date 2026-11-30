@@ -118,7 +118,9 @@ Người dùng hỏi cách chấm, điểm liệt, phần nghe và cấu trúc �
 - **Làm thêm theo lựa chọn của người dùng (cùng ngày):**
   - **Phần nghe liền một mạch như phòng thi.** Trong phần Nghe hiểu của đề chia phần, câu không còn nút Nghe; thẻ câu chỉ ghi "Audio tự phát khi tới lượt câu này" hoặc "Đã phát".
     - Thanh dưới cùng có dòng trạng thái: "Đang phát câu 71 (1/28)", rồi "Câu 71: còn 12 giây chọn đáp án, rồi sang câu 72", rồi câu sau tự phát và trang chuyển tới câu đó.
-    - Thời gian chọn đáp án sau mỗi câu: 課題理解, ポイント理解 12 giây; 発話表現, 即時応答 8 giây (`lib/exam-listening.ts`). Đây là con số gần đúng; jlpt.jp không công bố số giây.
+    - Thời gian chọn đáp án sau mỗi câu lấy theo khoảng làm bài đo được trong bản ghi đề N4 thật 12/2025: 課題理解, ポイント理解 12 giây; 発話表現 10 giây; 即時応答 8 giây (`lib/exam-listening.ts`). jlpt.jp không công bố số giây.
+    - Audio: mỗi câu vẫn là một file MP3 riêng. Đề thật dùng đoạn cắt từ bản ghi gốc (gồm cả 20 giây đọc lựa chọn của もんだい２); đề Reng dùng giọng máy. Cả phần nghe phát bằng một trình phát duy nhất, để điện thoại (nhất là iPhone) chỉ cần bấm một lần ở đầu. Trong lúc một câu đang phát, file của câu sau được tải trước, nên câu sau bắt đầu ngay, không phải chờ tải.
+    - Khác phòng thi: đoạn hướng dẫn và câu ví dụ (れい) đầu mỗi もんだい không phát. Lời hướng dẫn hiện bằng chữ ở câu đầu của もんだい.
     - Vào phần nghe là tự phát nếu trình duyệt cho phát tiếng. Nếu bị chặn (thường gặp trên điện thoại sau khi tải lại trang) thì có nút **Bắt đầu phần nghe** hoặc **Phát tiếp từ câu k**.
     - Tải lại trang thì phát tiếp từ câu chưa nghe; câu đã nghe (đã lưu `listens`) không phát lại.
     - Audio lỗi trước khi phát thì có nút Thử lại, không tính lượt nghe. Audio bị ngắt giữa chừng thì tính là đã nghe và sang thời gian chọn đáp án.

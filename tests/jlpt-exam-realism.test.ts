@@ -90,6 +90,7 @@ test("an older test's sections run 30, 60 and 35 minutes at N4", () => {
 
 test("the listening run pauses longer after a conversation than after a short reply", () => {
   assert.equal(answerSecondsFor({ type: "listen", tags: ["section:1"] }), 12);
+  assert.equal(answerSecondsFor({ type: "listen", tags: ["section:3"] }), 10);
   assert.equal(answerSecondsFor({ type: "listen", tags: ["section:4"] }), 8);
   assert.equal(answerSecondsFor({ type: "listen", tags: [] }), 10);
 });

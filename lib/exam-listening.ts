@@ -1,13 +1,13 @@
 import { jlptPartOf } from "@/lib/jlpt-parts";
 
 // The listening section of a mock exam runs like the exam room: the clips play one after another
-// with a pause to mark the answer, and nobody chooses when a question starts. The pauses follow
-// the recordings of the official tests, where a short reply (発話表現, 即時応答) gets less time
-// than a conversation question; Reng's clips are cut per question, so the pause is added here.
+// with a pause to mark the answer, and nobody chooses when a question starts. The pauses are those
+// of a real N4 recording (12/2025, measured when it was cut: 12/12/10/8 seconds by もんだい);
+// Reng's clips are cut per question without that pause, so it is added here.
 const ANSWER_SECONDS: Record<string, number> = {
   "listening-task": 12,
   "listening-point": 12,
-  "listening-utterance": 8,
+  "listening-utterance": 10,
   "listening-response": 8,
 };
 export const DEFAULT_ANSWER_SECONDS = 10;

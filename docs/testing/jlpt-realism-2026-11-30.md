@@ -51,7 +51,7 @@ Hôm nay jlpt.jp không truy cập được từ máy làm việc (kết nối q
   - câu in sẵn câu trả lời bị loại, các dạng nghe khác giữ nguyên;
   - ngân hàng N4 hằng ngày vẫn cho đề 28/29/28 không chứa 10 câu đó;
   - giờ đề cũ 125/105/90 và đề mới 115/90; chia giờ đề cũ 30/60/35;
-  - thời gian chọn đáp án 12/8/10 giây;
+  - thời gian chọn đáp án 12/10/8 giây theo もんだい (mặc định 10);
   - phát tiếp từ câu chưa nghe;
   - dòng "không theo cấu trúc": 65/67, 80/85; không hiện với đề đúng cấu trúc và đề cũ.
 - `tests/jlpt-recorded-tests.test.ts`: hai đề sách N4 (35 câu từ vựng) nay 90 và 125 phút, các đề N4 thật giữ 115 phút.
@@ -60,6 +60,7 @@ Hôm nay jlpt.jp không truy cập được từ máy làm việc (kết nối q
   - Tải lại trang (điện thoại 390): phát tiếp từ câu 73; database có `listens` của câu 71–73.
   - Giả lập trình duyệt chặn tự phát tiếng: hiện "Phần nghe dừng ở câu 75…" và nút "Phát tiếp từ câu 75"; bấm thì phát.
   - Thẻ câu không còn trình phát (0 nút Nghe, 28 dòng "Audio tự phát…/Đã phát").
+  - Sau khi đổi sang một trình phát và tải trước (cùng ngày): phát nhanh 4 lần để xem nhiều câu, chỉ câu 71 có "Đang tải audio"; câu 72, 73 phát ngay sau thời gian chọn đáp án. Cả phần chỉ tạo 1 phần tử Audio. Giả lập bị chặn tự phát rồi tải lại: "Phát tiếp từ câu 74", bấm thì phát.
   - axe sạch (1280 tối, 1920 sáng), không cuộn ngang, không lỗi console. Lần chạy đầu có cảnh báo React "flushSync was called from inside a lifecycle method" khi phần nghe tự chuyển câu lúc vừa mở; đã sửa.
   - Phiếu điểm đề N4 07/2026 (70 câu) có dòng "không theo đúng cấu trúc đề thật (70 câu, đề N4 thật có 85 câu)". Đề sách Đề 1 (không có phần nghe) vẫn ghi "chưa ước tính được".
 - `npm run check` đạt. E2E chưa chạy (đang trong đợt làm tính năng); `e2e-supabase/jlpt-mock-exam.spec.ts` đã sửa theo luồng mới.
