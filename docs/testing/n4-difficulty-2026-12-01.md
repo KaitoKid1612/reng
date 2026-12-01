@@ -82,3 +82,56 @@ Viết lại 13 câu dễ của đề chuẩn:
 - 3 câu từ vựng và ngữ pháp đổi phương án nhiễu cho cùng loại từ.
 
 Có thể thêm hội thoại A/B vào 文法形式 của đề chuẩn. Muốn đưa lên production thì cần nạp lại ngân hàng (`npm run bank:sql`), người dùng chạy.
+
+## Bài đọc và ngân hàng của Việt (cùng ngày)
+
+Người dùng thấy ngân hàng của Việt có vẻ ít, nhất là bài đọc. Bài luyện hằng ngày của Việt (`n4-daily-with-listening.json`, production `n4-viet-review-bank`) là đề 67 câu mỗi ngày.
+
+**Trước khi thêm** (479 câu):
+
+| Dạng | Trong ngân hàng | Mỗi ngày | Lặp sau |
+| --- | --- | --- | --- |
+| Từ vựng (5 dạng) | 203 câu | 28 | 7–8 ngày |
+| 文法形式 / ★ | 104 / 28 câu | 13 / 4 | 7–8 ngày |
+| 文章の文法 | 7 bài (28 câu) | 1 bài | 7 ngày |
+| Đọc ngắn | 21 bài | 3 | 7 ngày |
+| Đọc trung bình | 7 bài (21 câu) | 1 bài | 7 ngày |
+| Tìm thông tin | 7 bài (14 câu) | 1 bài | 7 ngày |
+| Nghe | 60 câu | 10 | 6 ngày |
+
+- Bài luyện kiểu đề chạy từ 13/11, nên tới ngày thi mỗi bài đọc đã gặp khoảng 3 lần.
+- Ngân hàng bổ sung (283 câu) và ngân hàng tổng ôn cũ không có bài đọc nào. Ngoài bài hằng ngày, Việt chỉ còn bài đọc trong 4 đề Reng và các đề thật.
+- **Chất lượng bài đọc cũ ổn.** Đọc ngắn có đủ thư, ghi nhớ, thông báo, nhật ký, bài viết, dài 118–160 chữ (đề thật trung vị 136). Đọc trung bình là 7 bài viết của du học sinh, 572–601 chữ. Tìm thông tin là 7 bảng giá và lịch. Vấn đề chỉ là số lượng.
+
+**Đã thêm 60 câu đọc mới** (ngân hàng thành 539 câu):
+
+| Dạng | Thêm |
+| --- | --- |
+| Đọc ngắn | 15 bài (n4-jlpt-short-reading-22…36) |
+| Đọc trung bình | 5 bài × 3 câu (mid-reading-22…36) |
+| Tìm thông tin | 5 trang × 2 câu (info-search-15…24) |
+| 文章の文法 | 5 bài × 4 chỗ trống (text-grammar-29…48) |
+
+- **Soạn:** ba agent soạn theo những điểm dễ vừa tìm thấy trong đợt chấm đề:
+  - đáp án phải kết hợp hai chi tiết hoặc theo một thay đổi, không chép một câu trong bài;
+  - phương án nhiễu lấy từ chi tiết trong bài;
+  - kiểu văn bản đa dạng;
+  - 文章の文法 dùng từ nối và cách nói, không chọn trợ từ.
+- **Rà:** hai agent khác tự giải lại toàn bộ 60 câu và tính lại các phép tính. Không đáp án nào sai; mỗi câu chỉ một đáp án đúng.
+- **Sửa sau khi rà:**
+  - đọc ngắn 26: 学生 thành 生徒 (trường cấp hai);
+  - đọc ngắn 33: thay phương án nhiễu nói về việc đổi ngày mà bài không nhắc;
+  - đọc trung bình 22: viết lại phương án đúng để không hiểu nhầm;
+  - đọc trung bình 35: phương án đúng chép gần nguyên văn, đã viết gọn;
+  - thay từ vượt N4 やりとり, はだか, thêm furigana cho 一言;
+  - つれて くる thành つれて 行く;
+  - thêm 2 nhãn ngữ pháp;
+  - sửa vài lời giải thích.
+- **Để lại:** 文章の文法 31 có bộ phương án giống câu 15 (貸して くれました…). Một số chữ cách đánh furigana theo từng chữ ({本|ほん}{当|とう}), khác các câu cũ.
+- **Mô phỏng bài hằng ngày** 01–06/12 (coi mọi câu cũ đã dùng trong 23–30/11): từ 01/12 tới 05/12, mỗi ngày đủ 12 câu đọc đều là câu mới (文章の文法 4, đọc ngắn 3, đọc trung bình 3, tìm thông tin 2).
+- **Trần ngân hàng:** 539 câu và 611 KB vượt trần 500 câu, 512 KB của bài (`lib/lesson-draft.ts`). Người dùng chọn nâng lên 600 câu, 768 KB, vẫn dưới 1 MB của server action lưu nháp. Database không giới hạn.
+- **Kiểm thử:** `npm run check` 579/579. `tests/n4-jlpt-bank.test.ts` kiểm tra mọi câu: định dạng, một đáp án, furigana, một lời hướng dẫn mỗi dạng, vị trí đáp án, bài đọc đủ câu. `tests/daily-listening-review-banks.test.ts` nay 539 câu.
+- **Đưa lên production:**
+  1. `npm run bank:sql -- --file content/review-banks/n4-daily-with-listening.json --language ja-JP --lesson n4-viet-review-bank --out <file>.sql` (chạy thử, kết thúc bằng ROLLBACK).
+  2. Thêm `--commit` rồi chạy bản thật.
+  3. Đẩy code trước (trần mới), rồi mới nạp ngân hàng.

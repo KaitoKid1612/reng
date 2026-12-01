@@ -96,6 +96,7 @@ Mới nhất ở trên. Mỗi báo cáo ghi trạng thái lúc viết; phần "c
 
 ### 01/12/2026
 
+- Bài đọc và ngân hàng của Việt: [đếm theo dạng, thêm 60 câu đọc, trần 600 câu](testing/n4-difficulty-2026-12-01.md#bài-đọc-và-ngân-hàng-của-việt-cùng-ngày).
 - Đề N4 của Reng so với 7 đề thật và chính thức: [chấm 340 câu, phần nghe in sẵn câu hỏi đã sửa, đề xuất viết lại 13 câu](testing/n4-difficulty-2026-12-01.md).
 
 ### 30/11/2026

@@ -31,10 +31,13 @@ import {
 
 import type { LessonContent } from "@/lib/lesson-schema";
 
-const MAX_DRAFT_BYTES = 512 * 1024;
+// Raised on 01/12/2026 (user's choice) from 500 questions and 512 KB, when 60 reading questions
+// took Việt's N4 daily bank to 539 questions and 611 KB: reading passages repeat on every question
+// of their group. The editor saves through a server action capped at 1 MB, so this stays below it.
+const MAX_DRAFT_BYTES = 768 * 1024;
 const MAX_VOCAB_ITEMS = 300;
 // Review banks hold several hundred questions; MAX_DRAFT_BYTES still bounds their size.
-export const MAX_QUESTIONS = 500;
+export const MAX_QUESTIONS = 600;
 
 const identifier = z
   .string()

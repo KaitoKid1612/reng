@@ -5,7 +5,7 @@ import { test } from "node:test";
 import { parseAssignableQuestion } from "../lib/assignment";
 import { daysBefore, selectJlptDailyQuestions } from "../lib/daily-practice";
 import { gradeQuestion } from "../lib/grading/grade";
-import { findFuriganaProblems } from "../lib/lesson-draft";
+import { findFuriganaProblems, MAX_QUESTIONS } from "../lib/lesson-draft";
 import { lessonDraftSchema } from "../lib/lesson-schema";
 import { JLPT_PARTS, jlptFullDailySize, jlptPartOf, planJlptDailyParts } from "../lib/jlpt-parts";
 
@@ -28,7 +28,7 @@ const GROUP_SIZES: Record<string, number> = {
 test("the N4 bank holds only exam-format questions, each in one part of the test", async () => {
   const bank = await loadBank();
   const questions = bank.content.questions;
-  assert.ok(questions.length <= 500);
+  assert.ok(questions.length <= MAX_QUESTIONS);
   assert.equal(new Set(questions.map((question) => question.id)).size, questions.length);
   assert.deepEqual(findFuriganaProblems(questions), []);
   const instructions = new Map<string, Set<string>>();
