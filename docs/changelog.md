@@ -2,6 +2,10 @@
 
 Những thay đổi chính theo ngày, mới nhất ở trên. Báo cáo kiểm thử và rà soát đầy đủ ở [mục lục tài liệu](README.md#báo-cáo-kiểm-thử-và-rà-soát).
 
+### 01/12/2026
+
+- **Rà giao diện giáo viên** ([kiểm chứng](testing/ui-check-2026-12-01.md)): dòng hướng dẫn もんだい có furigana không còn bị furigana dòng dưới chạm vào chữ dòng trên (thấy ở trang Ôn tập hôm nay); các trang giáo viên và học viên khác ở 390, 1280, 1920 không có lỗi cuộn ngang, console hay axe.
+
 ### 30/11/2026
 
 - **Soát kỹ cuối ngày** ([kiểm chứng](testing/ui-check-2026-11-30.md#soát-kỹ-thêm-tối-30112026)):

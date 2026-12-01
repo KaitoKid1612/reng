@@ -368,6 +368,7 @@
 /* Furigana sits above its line, so text with readings needs taller lines or the readings touch
    the line above (店の 人 under （ケーキ屋で）). Two classes outrank .result-row p. */
 .question-card legend:has(ruby),
+.question-instruction:has(ruby),
 .question-prompt:has(ruby),
 .question-passage:has(ruby),
 .result-row p:has(ruby) {

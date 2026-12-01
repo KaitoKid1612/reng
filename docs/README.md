@@ -89,6 +89,10 @@ Luồng soạn bài được chốt: giáo viên tự soạn theo mẫu, bắt �
 
 Mới nhất ở trên. Mỗi báo cáo ghi trạng thái lúc viết; phần "còn lại" của báo cáo cũ có thể đã được làm ở báo cáo sau.
 
+### 01/12/2026
+
+- Rà giao diện giáo viên: [dòng hướng dẫn もんだい có furigana, các trang giáo viên ở 390/1280/1920](testing/ui-check-2026-12-01.md).
+
 ### 30/11/2026
 
 - Rà giao diện học viên buổi chiều: [kết quả thi thử gọn hơn, Tiến độ ghi /180, Kanji theo bộ bỏ dòng lặp](testing/ui-check-2026-11-30.md).
