@@ -4,6 +4,7 @@ Những thay đổi chính theo ngày, mới nhất ở trên. Báo cáo kiểm 
 
 ### 01/12/2026
 
+- **Bổ sung phạm vi N5** ([kiểm chứng](testing/n5-coverage-2026-12-01.md)): 148 câu N5 theo dạng đề (chữ Hán, từ vựng, ngữ pháp Minna 1–25) trong `content/review-banks/n5-coverage.json`, để giao thêm cho lớp N5; các ngân hàng N5 nay cùng hỏi đủ 105 chữ Hán N5. Chưa nạp lên production. N4 không thêm vì kho đã dư.
 - **Rà giao diện giáo viên** ([kiểm chứng](testing/ui-check-2026-12-01.md)): dòng hướng dẫn もんだい có furigana không còn bị furigana dòng dưới chạm vào chữ dòng trên (thấy ở trang Ôn tập hôm nay); các trang giáo viên và học viên khác ở 390, 1280, 1920 không có lỗi cuộn ngang, console hay axe.
 
 ### 30/11/2026

@@ -91,6 +91,7 @@ Mới nhất ở trên. Mỗi báo cáo ghi trạng thái lúc viết; phần "c
 
 ### 01/12/2026
 
+- Bổ sung phạm vi N5: [đo độ phủ N5/N4, 148 câu mới, kết quả rà soát](testing/n5-coverage-2026-12-01.md).
 - Rà giao diện giáo viên: [dòng hướng dẫn もんだい có furigana, các trang giáo viên ở 390/1280/1920](testing/ui-check-2026-12-01.md).
 
 ### 30/11/2026

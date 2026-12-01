@@ -250,6 +250,24 @@ Kiểm tra: `npm run audit:jlpt-bank -- <file>`, `tests/n4-jlpt-mock-banks.test.
 - `tests/n4-coverage-bank.test.ts` kiểm tra rằng bốn ngân hàng N4 không trùng mã câu và cùng nhau hỏi đủ mọi từ, kanji và mẫu ngữ pháp N4. Thêm từ, kanji hay mẫu mới vào danh sách thì phải thêm câu hỏi cho nó.
 - Cách soạn: người soạn và người rà là hai agent khác nhau, mỗi câu được rà theo cùng tiêu chí với đợt soát 27/11. Kết quả ở [báo cáo](testing/n4-difficulty-coverage-2026-11-27.md).
 
+
+## Bổ sung phạm vi N5 — 01/12/2026
+
+`content/review-banks/n5-coverage.json` (bài `n5-coverage`, 148 câu) có câu theo dạng đề N5 cho phần mà các ngân hàng N5 khác chưa hỏi. Chỉ có câu chữ, mỗi câu 4 phương án, một đáp án.
+
+| Dạng | Số câu | Phạm vi |
+| --- | --- | --- |
+| 漢字読み / 表記 | 25 / 25 | 50 chữ Hán N5 chưa có câu nào hỏi cách đọc hay cách viết (mỗi chữ một câu) |
+| 文脈規定 / 言い換え | 36 / 10 | từ Minna 1–25, mỗi từ một câu, trải trên 19 bài |
+| 文法形式 / ★ | 36 / 16 | điểm ngữ pháp Minna 3–25; câu ★ có ô ★ ở vị trí 1, 2, 3, 4 mỗi vị trí 4 câu |
+
+- Câu có nhãn `n5`, nhãn dạng và nhãn `minna-N` (bài có từ hay mẫu đó). Phương án đúng nằm đều ở bốn vị trí, cả trong từng dạng.
+- Chữ Hán trong đề và phương án chỉ lấy từ 105 chữ N5 (`content/kanji/n5.json`); riêng phương án nhiễu của câu 表記 được dùng chữ giống hình ngoài danh sách, như đề thật.
+- Đây là bài để giáo viên giao thêm, không phải nguồn bài hằng ngày.
+- Nạp vào lớp: `npm run bank:sql -- --file content/review-banks/n5-coverage.json --language ja-JP --class <mã lớp> --out n5-coverage.sql`. Đọc lại, thêm `--commit` rồi chạy.
+- `tests/n5-coverage-bank.test.ts` kiểm tra câu giao được và chấm đúng, chỉ dùng chữ Hán N5, không trùng mã câu với ngân hàng N5 khác, và các ngân hàng N5 cùng hỏi đủ 105 chữ Hán N5 (đọc hoặc viết). Thêm chữ Hán vào danh sách thì phải thêm câu hỏi cho nó.
+- Cách soạn: ba agent soạn theo ba phần, ba agent khác rà từng câu (đáp án, đáp án thứ hai, chữ Hán và ngữ pháp vượt N5/Minna 1–25, trùng đề chính thức), rồi áp các sửa. Kết quả ở [báo cáo](testing/n5-coverage-2026-12-01.md).
+
 ## Kiểm tra và xuất bản local
 
 ```bash
