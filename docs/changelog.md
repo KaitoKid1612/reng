@@ -4,7 +4,10 @@ Những thay đổi chính theo ngày, mới nhất ở trên. Báo cáo kiểm 
 
 ### 01/12/2026
 
-- **Đề JLPT N5 tháng 07/2024:** đề thật phần chữ và đọc (43 câu: 文字・語彙 21, 文法・読解 22) từ file người dùng gửi; chưa có phần nghe. Đáp án Reng giải lại, khớp cả 43 câu; lời giải thích tiếng Việt. Chủ lớp N5 thêm đề ở trang Luyện đề → Thêm đề có sẵn của Reng ([soạn nội dung](content-authoring.md#đề-jlpt-n5-tháng-072024-01122026)).
+- **Đề JLPT N5 tháng 07/2024:** đề thật trọn bộ 67 câu.
+  - Phần chữ và đọc (文字・語彙 21, 文法・読解 22) từ file người dùng gửi; đáp án Reng giải lại, khớp cả 43 câu.
+  - Phần nghe 24 câu theo script người dùng gửi, đọc bằng giọng máy; 15 hình phương án do Reng vẽ theo lời thoại.
+  - Lời giải thích tiếng Việt. Chủ lớp N5 thêm đề ở trang Luyện đề → Thêm đề có sẵn của Reng ([soạn nội dung](content-authoring.md#đề-jlpt-n5-tháng-072024-01122026)).
 
 - **Thêm từ vựng còn thiếu so với đề thật:** 6 từ N4 (空, 折る, 種類, メニュー, 進む, 地理) vào danh sách Từ vựng N4 và 9 câu vào bài hằng ngày của Việt; 5 từ N5 (後, 空, 質問, 拭く, 同じ) thành 10 câu trong ngân hàng của Nguyên. Đối chiếu với các đề thật, Reng có 160/166 từ N4 và 53/58 từ N5 đã được hỏi; phần thiếu đã bù ([kiểm chứng](testing/n4-difficulty-2026-12-01.md#từ-vựng-n5-và-n4-cùng-ngày)).
 

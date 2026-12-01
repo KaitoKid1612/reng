@@ -590,7 +590,7 @@ Quy ước khi chép (bốn agent chép từ PDF, đối chiếu ảnh từng tr
 
 ## Đề JLPT N5 tháng 07/2024 (01/12/2026)
 
-Nguồn: file JSON người dùng gửi, chép từ bản scan 13 trang (trang đề 4–16), gồm phần 言語知識（文字・語彙） và 言語知識（文法）・読解; chưa có phần nghe. File gốc ghi đáp án do AI giải; Reng giải lại cả 43 câu, khớp hết.
+Nguồn: file JSON người dùng gửi, chép từ bản scan 13 trang (trang đề 4–16), gồm phần 言語知識（文字・語彙） và 言語知識（文法）・読解. File gốc ghi đáp án do AI giải; Reng giải lại cả 43 câu, khớp hết. Phần nghe theo file "Script Nghe đề N5 T7-2024" (bản script của Yuuki Bùi, có 正解) người dùng gửi.
 
 - **File:** `content/jlpt/tests/n5-2024-07.json`.
   - Bài `jlpt-n5-2024-07`, "Đề JLPT N5 tháng 07/2024".
@@ -601,13 +601,16 @@ Nguồn: file JSON người dùng gửi, chép từ bản scan 13 trang (trang �
   - Phần từ vựng viết kana như đề; phần ngữ pháp và đọc hiểu ghi furigana cho mọi chữ Hán như đề N5 thật.
   - Hai bài 作文 của もんだい３ gộp thành một đoạn văn có ［ 14 ］–［ 17 ］.
   - Trang quảng cáo của もんだい６ chuyển thành chữ (file gốc không có ảnh). Ngày tháng không ghi furigana để chữ số không bị giãn.
-- **Thời gian:** 60 phút (文字・語彙 20 + 文法・読解 40). Không có phần nghe nên trang kết quả không ước tính điểm trên 180.
-- **Đưa vào lớp:** sau khi đẩy code, chủ lớp N5 mở trang Luyện đề → **Thêm đề có sẵn của Reng** → Thêm vào thư viện, rồi Mở đề này. Không cần chạy SQL.
+- **Phần nghe (24 câu, 7/6/5/6):** `content/listening/jlpt-n5-2024-07.json` (có trong `lib/bundled-listening.ts`). Lời thoại theo script, mọi chữ Hán có cách đọc, đọc bằng Unreal Speech như đề chính thức N5 (người dẫn Yuki, nữ Sakura, nam Haruto); lời hướng dẫn chép từ đề N5 2018. Lựa chọn của もんだい３ do người được mũi tên chỉ đọc, của もんだい４ do người đáp đọc.
+- **Hình** (`public/images/jlpt/2024-07/n5/`, 856×668 như hình đề N5 2018): script không có tờ đề nên Reng tự dựng 15 hình bằng HTML (chụp bằng Playwright, script ở scratchpad của phiên làm việc). もんだい１, ２ là 4 ô đánh số, vẽ bằng emoji và hình đơn giản theo đúng lời thoại và 正解. もんだい３ là tranh có mũi tên chỉ người nói. Câu chỉ khác nhau bằng chữ (thứ, giá vé, 課) dùng phương án bằng chữ.
+- **Thời gian:** 90 phút (文字・語彙 20 + 文法・読解 40 + 聴解 30).
+- **Đưa vào lớp:** chạy `npm run audio:upload` (24 file MP3 mới) trước khi đẩy code; sau đó chủ lớp N5 mở trang Luyện đề → **Thêm đề có sẵn của Reng** → Thêm vào thư viện, rồi Mở đề này. Không cần chạy SQL.
 - **Kiểm thử:** `tests/jlpt-n5-tests.test.ts` kiểm tra:
-  - số câu theo phần (21/22/0);
-  - đáp án từng câu;
+  - số câu theo phần (21/22/24);
+  - đáp án từng câu (nghe theo 正解 của script);
   - furigana;
-  - 60 phút trên bìa bản in.
+  - 90 phút trên bìa bản in;
+  - đủ file MP3 và hình.
 
 ## Đề JLPT N4 tháng 07/2024 (30/11/2026)
 
