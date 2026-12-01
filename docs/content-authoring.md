@@ -588,6 +588,27 @@ Quy ước khi chép (bốn agent chép từ PDF, đối chiếu ảnh từng tr
 
 **Bộ 2012** (cùng ngày, người dùng chọn làm gọn để tiết kiệm token): PDF đề là ảnh scan, còn 正答表 và script nghe có lớp chữ. Ba agent đọc ảnh mỗi trang một lần; đáp án được đối chiếu tự động với 正答表; lời nghe khớp script. Số điện thoại trong lời nghe có cách đọc từng chữ số (`{512-7734|ごーいちにーのななななさんよん}`) để giọng máy đọc như đề thật. Mã câu `n5-2012-…`, tag `official:jlpt-2012`.
 
+## Đề JLPT N5 tháng 07/2024 (01/12/2026)
+
+Nguồn: file JSON người dùng gửi, chép từ bản scan 13 trang (trang đề 4–16), gồm phần 言語知識（文字・語彙） và 言語知識（文法）・読解; chưa có phần nghe. File gốc ghi đáp án do AI giải; Reng giải lại cả 43 câu, khớp hết.
+
+- **File:** `content/jlpt/tests/n5-2024-07.json`.
+  - Bài `jlpt-n5-2024-07`, "Đề JLPT N5 tháng 07/2024".
+  - Mã câu `n5-2024-07-v-01…21`, `n5-2024-07-g-01…22`; tag `official:n5-2024-07`, `jlpt:n5`.
+  - Đăng ký ở `lib/jlpt-tests.ts`; thư viện đề xếp sau hai đề chính thức N5 và trước đề Reng N5.
+- **Cách chép:**
+  - Giữ thứ tự và lời hướng dẫn như đề N5 chính thức 2018.
+  - Phần từ vựng viết kana như đề; phần ngữ pháp và đọc hiểu ghi furigana cho mọi chữ Hán như đề N5 thật.
+  - Hai bài 作文 của もんだい３ gộp thành một đoạn văn có ［ 14 ］–［ 17 ］.
+  - Trang quảng cáo của もんだい６ chuyển thành chữ (file gốc không có ảnh). Ngày tháng không ghi furigana để chữ số không bị giãn.
+- **Thời gian:** 60 phút (文字・語彙 20 + 文法・読解 40). Không có phần nghe nên trang kết quả không ước tính điểm trên 180.
+- **Đưa vào lớp:** sau khi đẩy code, chủ lớp N5 mở trang Luyện đề → **Thêm đề có sẵn của Reng** → Thêm vào thư viện, rồi Mở đề này. Không cần chạy SQL.
+- **Kiểm thử:** `tests/jlpt-n5-tests.test.ts` kiểm tra:
+  - số câu theo phần (21/22/0);
+  - đáp án từng câu;
+  - furigana;
+  - 60 phút trên bìa bản in.
+
 ## Đề JLPT N4 tháng 07/2024 (30/11/2026)
 
 Nguồn: PDF "20240814_Đề N4 T7-2024 Ver 02 [Mark]" (27 trang, bản đánh máy lại kèm tranh scan, watermark nhẹ, không có bảng đáp án) và MP3 "Đề nghe chính thức JLPT N4 7 2024 … with answers" (29 phút). Làm như đề tháng 12/2024 ở dưới.

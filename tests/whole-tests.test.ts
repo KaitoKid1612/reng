@@ -9,7 +9,7 @@ import { findPublishProblems, parseLessonDraftState } from "../lib/lesson-draft"
 // and the exam library then knows the added lesson by the same set id it was added with.
 test("every whole test that ships with Reng publishes as written and is found again in a library", () => {
   const sets = wholeTestSets();
-  assert.equal(sets.length, 11);
+  assert.equal(sets.length, 12);
   for (const set of sets) {
     const draft = findWholeTestDraft(set.id);
     assert.ok(draft, set.id);

@@ -37,6 +37,7 @@ test("each level prints the official tests, then the supplied tests, then Reng's
     [
       "n5-2018",
       "n5-2012",
+      "n5-2024-07",
       "reng-n5-1",
       "n4-2018",
       "n4-2012",
@@ -52,7 +53,7 @@ test("each level prints the official tests, then the supplied tests, then Reng's
   );
   assert.deepEqual(
     JLPT_EXAM_SETS.map((set) => set.questions.length),
-    [91, 89, 67, 98, 97, 85, 85, 85, 80, 70, 70, 98, 85],
+    [91, 89, 43, 67, 98, 97, 85, 85, 85, 80, 70, 70, 98, 85],
   );
   for (const set of fixedRengExamSets()) {
     assert.match(set.title, /^Đề thi thử Reng N[45] số \d+$/);
