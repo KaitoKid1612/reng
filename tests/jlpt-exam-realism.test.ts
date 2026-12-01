@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 
-import { answerSecondsFor, firstUnheardClip } from "../lib/exam-listening";
+import { answerSecondsFor, examBookletPrompts, firstUnheardClip } from "../lib/exam-listening";
 import {
   composeJlptExam,
   describeJlptStructureGap,
@@ -11,7 +11,7 @@ import {
   jlptExamMinutes,
   planExamPacing,
 } from "../lib/jlpt";
-import { asksLikeJlptTest } from "../lib/jlpt-parts";
+import { asksLikeJlptTest, isListeningPromptSpoken } from "../lib/jlpt-parts";
 
 import type { JlptSection } from "../lib/jlpt";
 
@@ -21,6 +21,8 @@ interface BankQuestion {
   tags: string[];
   options?: string[];
   passage?: string | null;
+  prompt?: string;
+  transcript?: string | null;
 }
 
 async function readBank(file: string): Promise<BankQuestion[]> {
@@ -40,8 +42,11 @@ test("発話表現 and 即時応答 questions that print their replies stay out 
 
 test("the N4 daily bank still fills a real-size exam without its printed-reply questions", async () => {
   const bank = await readBank("content/review-banks/n4-daily-with-listening.json");
+  // Ten 発話表現/即時応答 questions print their replies, and the ten older clips n4-mock-01…10
+  // never say the question their prompt prints, so an exam cannot leave it to the audio.
   const printed = bank.filter((question) => !asksLikeJlptTest(question));
-  assert.equal(printed.length, 10);
+  assert.equal(printed.length, 20);
+  assert.ok(printed.every((question) => /^n4-mock-(0[1-9]|1[0-9]|20)$/u.test(question.id)));
   const candidates = bank.filter(asksLikeJlptTest).map((question) => ({
     id: question.id,
     type: question.type,
@@ -137,4 +142,48 @@ test("a limit shorter than the official time keeps listening's full minutes", ()
     planExamPacing("N4", 40, current, "2026-12-01T01:00:00.000Z").map((step) => step.minutes),
     [9, 19, 12],
   );
+});
+
+test("a mock exam prints its listening like the real booklet, leaving the question to the clip", () => {
+  const questions = [
+    {
+      type: "listen",
+      tags: ["listening", "section:1"],
+      prompt: "課題理解｜女の人はいくら{払|はら}いますか。",
+      transcript: "ナレーター：花屋で話しています。女の人はいくら{払|はら}いますか。女：…",
+    },
+    {
+      type: "listen",
+      tags: ["listening", "section:1"],
+      prompt: "課題理解｜男の人は何を買いますか。",
+      transcript: "女：きょうは寒いね。",
+    },
+    { type: "choice", tags: ["grammar-form"], prompt: "（　）に何を入れますか。" },
+    {
+      type: "listen",
+      tags: ["listening", "section:4"],
+      prompt: "即時応答｜話しかけられた言葉に合う返事を、1〜3から選んでください。",
+      transcript: "男：この席、空いていますか。",
+    },
+    {
+      type: "listen",
+      tags: ["listening", "section:4"],
+      prompt: "もんだい４　２ばん",
+      transcript: "Ａ：…",
+    },
+  ];
+  const booklet = examBookletPrompts(questions);
+  assert.equal(booklet[0]?.prompt, "もんだい１　１ばん");
+  assert.match(booklet[0]?.instruction ?? "", /^もんだい１では/u);
+  // A clip that never says the question keeps it printed (and stays out of composed exams).
+  assert.equal(booklet[1], null);
+  assert.equal(booklet[2], null);
+  assert.deepEqual(
+    [booklet[3]?.prompt, Boolean(booklet[3]?.instruction)],
+    ["もんだい４　１ばん", true],
+  );
+  // An official prompt already reads like the booklet.
+  assert.equal(booklet[4], null);
+  assert.equal(isListeningPromptSpoken(questions[0]), true);
+  assert.equal(isListeningPromptSpoken(questions[1]), false);
 });

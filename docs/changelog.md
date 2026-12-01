@@ -7,7 +7,11 @@ Những thay đổi chính theo ngày, mới nhất ở trên. Báo cáo kiểm 
 - **Bổ sung phạm vi N5** ([kiểm chứng](testing/n5-coverage-2026-12-01.md)): 148 câu N5 theo dạng đề (chữ Hán, từ vựng, ngữ pháp Minna 1–25) trong `content/review-banks/n5-coverage.json`, để giao thêm cho lớp N5; các ngân hàng N5 nay cùng hỏi đủ 105 chữ Hán N5. Chưa nạp lên production. N4 không thêm vì kho đã dư.
 - **Rà giao diện giáo viên** ([kiểm chứng](testing/ui-check-2026-12-01.md)): dòng hướng dẫn もんだい có furigana không còn bị furigana dòng dưới chạm vào chữ dòng trên (thấy ở trang Ôn tập hôm nay); các trang giáo viên và học viên khác ở 390, 1280, 1920 không có lỗi cuộn ngang, console hay axe.
 
-### 30/11/2026
+### 01/12/2026
+
+- **Đề N4 của Reng so với đề thật:** chấm 340 câu của bốn đề Reng N4 (hai ngân hàng chuẩn và nâng cao) so với 7 đề thật và chính thức. Đề chuẩn có 8% câu dễ hơn, đề nâng cao 1% dễ hơn và 9% khó hơn; không câu nào sai đáp án ([kiểm chứng](testing/n4-difficulty-2026-12-01.md)).
+  - **Chênh lệch lớn nhất đã sửa:** phần nghe của đề thi thử in sẵn câu hỏi. Giờ phần nghe in như tờ đề thật ("もんだい１　１ばん" và lời hướng dẫn), câu hỏi chỉ có trong bản ghi; bản in cũng vậy.
+  - 10 câu nghe cũ mà bản ghi không đọc câu hỏi không còn vào đề thi thử.
 
 - **Soát kỹ cuối ngày** ([kiểm chứng](testing/ui-check-2026-11-30.md#soát-kỹ-thêm-tối-30112026)):
   - Phần nghe có nút Bỏ qua câu này khi một file audio không tải được, và phát tiếp được khi nộp bài thất bại.

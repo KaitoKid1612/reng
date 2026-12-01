@@ -106,12 +106,60 @@ const CHOICE_NUMBER = /^[1-4]$/u;
  * question that prints its replies (written for daily practice, 30/11/2026: ten N4 questions
  * whose audio speaks only the prompt) is easier than the test and stays out of exams.
  */
-export function asksLikeJlptTest(question: JlptPartQuestion & { options?: readonly string[] }) {
+export function asksLikeJlptTest(
+  question: JlptPartQuestion & {
+    options?: readonly string[];
+    prompt?: string;
+    transcript?: string | null;
+  },
+) {
+  // A mock exam leaves a listening question to its clip, as the real booklet does (01/12/2026);
+  // one whose clip never says what the prompt asks cannot sit in an exam.
+  if (
+    question.type === "listen" &&
+    question.prompt !== undefined &&
+    printedListeningQuestion(question.prompt) &&
+    !isListeningPromptSpoken(question)
+  ) {
+    return false;
+  }
   const part = jlptPartOf(question);
   if (!part || !SPOKEN_CHOICE_PARTS.has(part.tag) || !question.options) {
     return true;
   }
   return question.options.every((option) => CHOICE_NUMBER.test(option.trim()));
+}
+
+// A Reng listening prompt prints its part and the question ("課題理解｜女の人はいくら払いますか。");
+// the real booklet prints neither: the clip says the question.
+const LISTENING_PART_LABEL = /^(課題理解|ポイント理解|発話表現|即時応答)｜/u;
+const RUBY = /\{([^|}]+)\|[^}]+\}/gu;
+
+function spokenText(text: string) {
+  return text.replace(RUBY, "$1").replace(/[\s　]+/gu, "");
+}
+
+/** The part label and the question a Reng listening prompt prints, or null for any other. */
+export function printedListeningQuestion(prompt: string) {
+  const trimmed = prompt.trim();
+  const match = LISTENING_PART_LABEL.exec(trimmed);
+  return match ? { part: match[1], text: trimmed.slice(match[0].length).trim() } : null;
+}
+
+/**
+ * Whether the clip says what the prompt prints, so an exam can leave the question to the audio.
+ * 即時応答 prints only a general instruction, which the exam's own instruction replaces.
+ */
+export function isListeningPromptSpoken(question: { prompt?: string; transcript?: string | null }) {
+  const printed = question.prompt ? printedListeningQuestion(question.prompt) : null;
+  if (!printed) {
+    return false;
+  }
+  if (printed.part === "即時応答") {
+    return true;
+  }
+  const asked = spokenText(printed.text).replace(/[。？?]$/u, "");
+  return asked.length > 0 && spokenText(question.transcript ?? "").includes(asked.slice(0, 12));
 }
 
 function sum(values: readonly number[]) {

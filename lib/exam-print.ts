@@ -1,6 +1,6 @@
 import { toPlainJapanese } from "@/lib/japanese-text";
 import { countJlptSections, JLPT_SECTIONS, jlptSectionMinutes, jlptSectionOf } from "@/lib/jlpt";
-import { jlptPartOf } from "@/lib/jlpt-parts";
+import { isListeningPromptSpoken, jlptPartOf } from "@/lib/jlpt-parts";
 
 import type { JlptSection } from "@/lib/jlpt";
 import type { JlptExamSet } from "@/lib/jlpt-exam-sets";
@@ -133,7 +133,8 @@ function printedPrompt(question: LessonQuestion) {
   if (question.type !== "listen") {
     return prompt;
   }
-  if (LISTENING_PROMPT_LABEL.test(prompt)) {
+  // The booklet leaves a question its clip says to the audio, as the real test does.
+  if (LISTENING_PROMPT_LABEL.test(prompt) || isListeningPromptSpoken(question)) {
     return null;
   }
   const bar = prompt.indexOf("｜");

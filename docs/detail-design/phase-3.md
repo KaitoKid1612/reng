@@ -364,3 +364,7 @@ Không đổi database. Kiểm chứng ở [báo cáo](../testing/jlpt-realism-2
     - khi `isLocked` tắt sau khi đã bật, phần nghe về trạng thái chờ ở câu chưa nghe;
     - `firstUnheardClip` nhận `null` cho câu không có audio.
   - `ExamTimer` gọi `onSectionEnd` qua `setTimeout(…, 0)`.
+- Tờ đề nghe (01/12/2026):
+  - `examBookletPrompts` (`lib/exam-listening.ts`) đổi prompt "課題理解｜…" của câu nghe Reng thành "もんだいN　kばん". Số k đếm theo もんだい trong đề. Câu đầu mỗi もんだい có lời hướng dẫn. Chỉ đổi khi `isListeningPromptSpoken` (`lib/jlpt-parts.ts`): 12 chữ đầu của câu hỏi (bỏ furigana, khoảng trắng) có trong lời thoại, hoặc là 即時応答.
+  - `getStudentAssignment` áp dụng cho đề thi thử (`withExamBooklet`), `printedPrompt` của bản in cũng dùng quy tắc này.
+  - `asksLikeJlptTest` loại câu nghe có prompt kiểu Reng mà lời thoại không đọc câu hỏi.

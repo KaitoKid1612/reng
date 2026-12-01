@@ -94,6 +94,10 @@ Mới nhất ở trên. Mỗi báo cáo ghi trạng thái lúc viết; phần "c
 - Bổ sung phạm vi N5: [đo độ phủ N5/N4, 148 câu mới, kết quả rà soát](testing/n5-coverage-2026-12-01.md).
 - Rà giao diện giáo viên: [dòng hướng dẫn もんだい có furigana, các trang giáo viên ở 390/1280/1920](testing/ui-check-2026-12-01.md).
 
+### 01/12/2026
+
+- Đề N4 của Reng so với 7 đề thật và chính thức: [chấm 340 câu, phần nghe in sẵn câu hỏi đã sửa, đề xuất viết lại 13 câu](testing/n4-difficulty-2026-12-01.md).
+
 ### 30/11/2026
 
 - Rà giao diện học viên buổi chiều: [kết quả thi thử gọn hơn, Tiến độ ghi /180, Kanji theo bộ bỏ dòng lặp](testing/ui-check-2026-11-30.md).

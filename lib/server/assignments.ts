@@ -22,7 +22,7 @@ import {
 } from "@/lib/assignment";
 import { describeParticleSlip, gradeAttempt } from "@/lib/grading/grade";
 import { grammarRefs } from "@/lib/grammar-links";
-import { answerSecondsFor } from "@/lib/exam-listening";
+import { answerSecondsFor, examBookletPrompts } from "@/lib/exam-listening";
 import { lockExamSections } from "@/lib/exam-sections";
 import {
   EXAM_CLOSE_GRACE_MS,
@@ -462,6 +462,36 @@ type UserAttempt = Awaited<ReturnType<typeof listUserAttempts>>[number];
  * waiting for the morning job: until then the learner would only meet a locked attempt and "Quá
  * hạn". submit_expired_attempt re-checks every condition and leaves anything else alone.
  */
+// A mock exam prints its listening questions as the real booklet does: the number and the
+// もんだい's instruction, the question itself left to the clip (lib/exam-listening.ts).
+function withExamBooklet(
+  questions: readonly AssignableQuestion[],
+  items: AttemptItem[],
+): AttemptItem[] {
+  const booklet = examBookletPrompts(
+    questions.map((question) => ({
+      type: question.type,
+      tags: question.tags,
+      prompt: question.prompt,
+      transcript: question.type === "listen" ? question.transcript : null,
+    })),
+  );
+  return items.map((item, index) => {
+    const page = booklet[index];
+    if (!page) {
+      return item;
+    }
+    return {
+      ...item,
+      view: {
+        ...item.view,
+        prompt: page.prompt,
+        ...(page.instruction ? { instruction: page.instruction } : {}),
+      },
+    };
+  });
+}
+
 async function handInEndedAttempt(
   userId: string,
   assignment: Assignment,
@@ -531,11 +561,9 @@ export async function getStudentAssignment(
           startedAt: open.startedAt,
           savedAt: open.savedAt,
           draft: parseStoredDraft(items, open.rawDraft),
-          items: toAttemptItems(
-            items,
-            assignment.mode,
-            assignment.exam ? JLPT_EXAM_MAX_LISTENS : null,
-          ),
+          items: assignment.exam
+            ? withExamBooklet(items, toAttemptItems(items, assignment.mode, JLPT_EXAM_MAX_LISTENS))
+            : toAttemptItems(items, assignment.mode, null),
           sections: assignment.exam || studyLevel ? items.map((item) => jlptSectionOf(item)) : null,
           studyLevel,
           answerSeconds: assignment.exam
