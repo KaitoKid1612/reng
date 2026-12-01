@@ -5471,6 +5471,90 @@
         "vi": "Cuối tuần trước ga có sự kiện vui.",
         "choices": ["ガラス", "センチ", "アルコール"]
       }
+    },
+    {
+      "word": "空",
+      "reading": "そら",
+      "group": "weather",
+      "pos": "noun",
+      "hanViet": "không",
+      "meaning": "bầu trời",
+      "example": {
+        "ja": "きょうは くもが なくて、[[そら]]が とても あおいです。",
+        "vi": "Hôm nay không có mây, bầu trời rất xanh.",
+        "choices": ["かぜ", "あめ", "こえ"]
+      },
+      "tip": "空 đứng một mình đọc そら (bầu trời); trong từ ghép đọc くう: 空港 くうこう, 空気 くうき."
+    },
+    {
+      "word": "折る",
+      "reading": "おる",
+      "group": "verbs",
+      "pos": "verb",
+      "hanViet": "chiết",
+      "meaning": "gấp, gập; bẻ gãy",
+      "example": {
+        "ja": "かみを 半分に [[おって]]、ひこうきを 作りました。",
+        "vi": "Tôi gấp đôi tờ giấy rồi làm máy bay giấy.",
+        "choices": ["すてて", "はって", "ひろって"]
+      },
+      "tip": "折る là tha động từ (gấp, bẻ), 折れる là tự động từ (bị gãy). ほねを おる = gãy xương."
+    },
+    {
+      "word": "種類",
+      "reading": "しゅるい",
+      "group": "shopping",
+      "pos": "noun",
+      "hanViet": "chủng loại",
+      "meaning": "loại, chủng loại",
+      "example": {
+        "ja": "この 店では 30[[しゅるい]]の パンを 売って います。",
+        "vi": "Tiệm này bán 30 loại bánh mì.",
+        "choices": ["ばんごう", "ほうほう", "ぶぶん"]
+      },
+      "tip": "Đếm số loại: 3しゅるい, いろいろな しゅるい. しゅるい không có trường âm (không phải しゅうるい)."
+    },
+    {
+      "word": "メニュー",
+      "reading": "メニュー",
+      "group": "katakana",
+      "pos": "katakana",
+      "meaning": "thực đơn",
+      "example": {
+        "ja": "レストランで [[メニュー]]を 見て、ラーメンを たのみました。",
+        "vi": "Ở nhà hàng tôi xem thực đơn rồi gọi mì ramen.",
+        "choices": ["レシート", "チケット", "カレンダー"]
+      },
+      "tip": "Xin thực đơn: メニューを 見せて ください. Hóa đơn sau khi trả tiền là レシート."
+    },
+    {
+      "word": "進む",
+      "reading": "すすむ",
+      "group": "verbs",
+      "pos": "verb",
+      "hanViet": "tiến",
+      "meaning": "tiến lên, đi tới; (đồng hồ) chạy nhanh",
+      "example": {
+        "ja": "この みちを まっすぐ [[すすんで]]、二つめの かどを 右へ まがって ください。",
+        "vi": "Đi thẳng đường này, đến góc thứ hai thì rẽ phải.",
+        "choices": ["すわって", "ならべて", "はこんで"]
+      },
+      "similar": "まえへ いく",
+      "tip": "進む (tiến) ngược với 戻る (quay lại). 時計が 5分 進んで いる = đồng hồ chạy nhanh 5 phút."
+    },
+    {
+      "word": "地理",
+      "reading": "ちり",
+      "group": "school",
+      "pos": "noun",
+      "hanViet": "địa lý",
+      "meaning": "địa lý (môn học)",
+      "example": {
+        "ja": "[[ちり]]の じゅぎょうで、日本の 地図を 見ました。",
+        "vi": "Trong giờ địa lý, chúng tôi xem bản đồ Nhật Bản.",
+        "choices": ["おんがく", "たいいく", "びじゅつ"]
+      },
+      "tip": "地 địa (đất), 理 lý. 地 đọc ち như trong 地図 ちず, 地下鉄 ちかてつ."
     }
   ]
 }

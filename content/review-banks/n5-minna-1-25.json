@@ -2,7 +2,7 @@
   "id": "n5-minna-review-bank",
   "title": "Ôn Minna 1–25 – Nguyên",
   "titleJa": "みんなの日本語 第1〜25課 復習",
-  "summary": "500 câu ôn Minna bài 1–25 (toàn bộ phạm vi N5) cho lớp đang học theo bài: câu luyện của 25 bài mẫu (bài 17–25 nhiều câu hơn), ghép từ với nghĩa, sắp xếp câu và đọc đoạn ngắn. Không có câu nghe.",
+  "summary": "510 câu ôn Minna bài 1–25 (toàn bộ phạm vi N5) cho lớp đang học theo bài: câu luyện của 25 bài mẫu (bài 17–25 nhiều câu hơn), ghép từ với nghĩa, sắp xếp câu và đọc đoạn ngắn. Không có câu nghe.",
   "order": 1,
   "courseId": "n5",
   "isSample": false,
@@ -7502,6 +7502,116 @@
         "points": 1,
         "tags": ["minna-25", "reading"],
         "explain": "Văn bản: {駅|えき}に {着|つ}いたら、わたしに {電話|でんわ}して ください → đến ga thì gọi điện cho Lin (người viết thư)."
+      },
+      {
+        "id": "nx-ato-1",
+        "prompt": "ごはんを たべた（　　）で、しゅくだいを します。(sau khi)",
+        "points": 1,
+        "tags": ["minna-16"],
+        "explain": "V-た あとで: sau khi làm V. たべた あとで = sau khi ăn. まえ đi với thể từ điển (たべる まえに).",
+        "type": "choice",
+        "options": ["まえ", "あと", "とき", "から"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "nx-ato-2",
+        "prompt": "いま いそがしいです。（　　）で でんわします。(lát nữa)",
+        "points": 1,
+        "tags": ["minna-14"],
+        "explain": "あとで: lát nữa, để sau. Bây giờ bận, lát nữa tôi gọi.",
+        "type": "choice",
+        "options": ["あと", "まえ", "もう", "いつ"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "nx-sora-1",
+        "prompt": "Chọn cách đọc: 空が あおいです。",
+        "points": 1,
+        "tags": ["minna-12"],
+        "explain": "空 đứng một mình đọc そら: bầu trời. くも là mây (雲), うみ là biển (海); から (空 = rỗng) không hợp câu.",
+        "type": "choice",
+        "options": ["くも", "から", "そら", "うみ"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "nx-sora-2",
+        "prompt": "よるの（　　）に ほし（ngôi sao）が たくさん あります。(bầu trời)",
+        "points": 1,
+        "tags": ["minna-12"],
+        "explain": "ほし (sao) ở trên そら (bầu trời): よるの そらに ほしが あります.",
+        "type": "choice",
+        "options": ["みち", "へや", "にわ", "そら"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "nx-shitsumon-1",
+        "prompt": "わからない ことが あったら、せんせいに（　　）して ください。",
+        "points": 1,
+        "tags": ["minna-25"],
+        "explain": "しつもんする: hỏi, đặt câu hỏi. Nếu có chỗ không hiểu thì hãy hỏi thầy cô.",
+        "type": "choice",
+        "options": ["しごと", "しつもん", "さんぽ", "しゅくだい"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "nx-shitsumon-2",
+        "prompt": "「しつもん」は tiếng Việt là gì?",
+        "points": 1,
+        "tags": ["minna-14"],
+        "explain": "しつもん (質問) = câu hỏi. Câu trả lời là こたえ, bài tập là しゅくだい, bài kiểm tra là テスト.",
+        "type": "choice",
+        "options": ["câu trả lời", "bài tập", "câu hỏi", "bài kiểm tra"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "nx-fuku-1",
+        "prompt": "テーブルが きたない（bẩn）です。タオル（khăn）で（　　）ください。",
+        "points": 1,
+        "tags": ["minna-14"],
+        "explain": "ふく (拭く): lau. タオルで ふいて ください = hãy lau bằng khăn. きる là cắt, はく là mặc/đi (giày), おく là đặt.",
+        "type": "choice",
+        "options": ["きって", "はいて", "おいて", "ふいて"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "nx-fuku-2",
+        "prompt": "「テーブルを ふきます」の「ふきます」は tiếng Việt là gì?",
+        "points": 1,
+        "tags": ["minna-14"],
+        "explain": "ふきます (拭きます) = lau. Rửa là あらいます.",
+        "type": "choice",
+        "options": ["rửa", "lau", "cắt", "đặt"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "nx-onaji-1",
+        "prompt": "わたしと リーさんは（　　）クラスです。(cùng)",
+        "points": 1,
+        "tags": ["minna-12"],
+        "explain": "おなじ + danh từ: cùng, giống nhau. おなじ クラス = cùng lớp (おなじ đi thẳng với danh từ, không cần の).",
+        "type": "choice",
+        "options": ["たくさん", "おなじ", "いろいろ", "ほんとう"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "nx-onaji-2",
+        "prompt": "この かばんと その かばんは（　　）いろです。(cùng màu)",
+        "points": 1,
+        "tags": ["minna-12"],
+        "explain": "おなじ いろ = cùng màu. おなじ đứng trước danh từ không thêm な hay の.",
+        "type": "choice",
+        "options": ["おなじ", "おおきい", "あたらしい", "ちいさい"],
+        "multiple": false,
+        "answer": [0]
       }
     ]
   }

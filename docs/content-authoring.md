@@ -466,7 +466,7 @@ Ngân hàng ôn là một bài chỉ có câu hỏi (vài slide giới thiệu),
 
 ## Ngân hàng N4 theo cấu trúc đề — 13/11/2026
 
-`review-banks/n4-daily-with-listening.json` (bài `n4-comprehensive-review-bank`, lớp Ôn JLPT N4 – Việt) được viết lại theo đề thật cho lớp chọn **Cách chia câu: Theo cấu trúc đề JLPT N4**, 67 câu mỗi ngày với 10 câu nghe. Ngân hàng có 479 câu, đều là câu trắc nghiệm như đề. Ngày 01/12/2026 thêm 60 câu đọc (15 đọc ngắn, 5 bài đọc trung bình, 5 trang tìm thông tin, 5 bài 文章の文法), thành 539 câu; trần mỗi bài nâng lên 600 câu, 768 KB ([kiểm chứng](testing/n4-difficulty-2026-12-01.md#bài-đọc-và-ngân-hàng-của-việt-cùng-ngày)).
+`review-banks/n4-daily-with-listening.json` (bài `n4-comprehensive-review-bank`, lớp Ôn JLPT N4 – Việt) được viết lại theo đề thật cho lớp chọn **Cách chia câu: Theo cấu trúc đề JLPT N4**, 67 câu mỗi ngày với 10 câu nghe. Ngân hàng có 479 câu, đều là câu trắc nghiệm như đề. Ngày 01/12/2026 thêm 60 câu đọc (15 đọc ngắn, 5 bài đọc trung bình, 5 trang tìm thông tin, 5 bài 文章の文法), thành 539 câu, rồi thêm 9 câu từ vựng còn thiếu so với đề thật, thành 548 câu; trần mỗi bài nâng lên 600 câu, 768 KB ([kiểm chứng](testing/n4-difficulty-2026-12-01.md#bài-đọc-và-ngân-hàng-của-việt-cùng-ngày)).
 
 | もんだい | Tag | Câu | Mỗi ngày | Nguồn |
 |---|---|---|---|---|
@@ -500,7 +500,7 @@ Kiểm tra ngân hàng theo cấu trúc đề (19/11/2026): `npm run audit:jlpt-
 
 `review-banks/n5-minna-1-25.json` (bài `n5-minna-review-bank`) là nguồn bài hằng ngày của lớp Tiếng Nhật Minna – Lớp 1 (Nguyên). Trước đó lớp lấy 60 câu mỗi ngày từ "Ngân hàng ôn Minna N5 – Nguyên", nhưng ngân hàng này chỉ có 84 câu thường (118 câu nghe đang tắt), nên ngày nào Nguyên cũng gặp lại phần lớn câu của hôm trước. Ngân hàng cũ giữ nguyên trong lớp cho câu nghe và đề thi thử.
 
-Bản đầu (13/11/2026, file `n5-minna-1-16.json`) phủ bài 1–16. Ngày 18/11/2026 người dùng xác nhận Nguyên thi JLPT N5 ngày 06/12/2026, nên ngân hàng mở rộng ra toàn bộ Sơ cấp I (bài 1–25, phạm vi N5) và vẫn giữ trần 500 câu: bài cũ giữ ít câu hơn, bài 17–25 nhiều câu hơn vì Nguyên chưa ôn các bài này hằng ngày.
+Bản đầu (13/11/2026, file `n5-minna-1-16.json`) phủ bài 1–16. Ngày 18/11/2026 người dùng xác nhận Nguyên thi JLPT N5 ngày 06/12/2026, nên ngân hàng mở rộng ra toàn bộ Sơ cấp I (bài 1–25, phạm vi N5) và vẫn giữ trần 500 câu: bài cũ giữ ít câu hơn, bài 17–25 nhiều câu hơn vì Nguyên chưa ôn các bài này hằng ngày. Ngày 01/12/2026 thêm 10 câu cho 5 từ N5 đề thật hay hỏi mà Minna dạy sau bài 25 (後, 空, 質問, 拭く, 同じ), thành 510 câu.
 
 | Phần | Số câu | Nguồn |
 |---|---|---|

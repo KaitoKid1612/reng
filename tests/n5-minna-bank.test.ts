@@ -25,7 +25,7 @@ function lessonOf(tags: readonly string[]) {
 test("the Minna 1–25 bank covers every lesson, lessons 17–25 more, in four kinds of question", async () => {
   const bank = await loadBank();
   const questions = bank.content.questions;
-  assert.equal(questions.length, 500);
+  assert.equal(questions.length, 510);
   assert.equal(new Set(questions.map((question) => question.id)).size, questions.length);
   assert.deepEqual(findFuriganaProblems(questions), []);
   assert.deepEqual(findBankLanguageProblems(bank.content, "ja-JP"), []);

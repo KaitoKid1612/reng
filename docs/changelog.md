@@ -4,6 +4,8 @@ Những thay đổi chính theo ngày, mới nhất ở trên. Báo cáo kiểm 
 
 ### 01/12/2026
 
+- **Thêm từ vựng còn thiếu so với đề thật:** 6 từ N4 (空, 折る, 種類, メニュー, 進む, 地理) vào danh sách Từ vựng N4 và 9 câu vào bài hằng ngày của Việt; 5 từ N5 (後, 空, 質問, 拭く, 同じ) thành 10 câu trong ngân hàng của Nguyên. Đối chiếu với các đề thật, Reng có 160/166 từ N4 và 53/58 từ N5 đã được hỏi; phần thiếu đã bù ([kiểm chứng](testing/n4-difficulty-2026-12-01.md#từ-vựng-n5-và-n4-cùng-ngày)).
+
 - **Thêm 60 câu đọc cho bài luyện hằng ngày của Việt:** 15 bài đọc ngắn, 5 bài đọc trung bình (15 câu), 5 trang tìm thông tin (10 câu), 5 bài 文章の文法 (20 câu). Ngân hàng lên 539 câu; trần ngân hàng nâng từ 500 lên 600 câu, 768 KB theo lựa chọn của người dùng. Từ 01/12 tới 05/12 mỗi ngày đều gặp bài đọc mới ([kiểm chứng](testing/n4-difficulty-2026-12-01.md#bài-đọc-và-ngân-hàng-của-việt-cùng-ngày)).
 
 - **Bổ sung phạm vi N5** ([kiểm chứng](testing/n5-coverage-2026-12-01.md)): 148 câu N5 theo dạng đề (chữ Hán, từ vựng, ngữ pháp Minna 1–25) trong `content/review-banks/n5-coverage.json`, để giao thêm cho lớp N5; các ngân hàng N5 nay cùng hỏi đủ 105 chữ Hán N5. Chưa nạp lên production. N4 không thêm vì kho đã dư.

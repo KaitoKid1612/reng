@@ -2,7 +2,7 @@
   "id": "n4-comprehensive-review-bank",
   "title": "Tổng ôn N4 — theo cấu trúc đề",
   "titleJa": "日本語 N4 総復習 第1〜50課",
-  "summary": "479 câu tự biên soạn theo cấu trúc đề JLPT N4, có đáp án và giải thích: 419 câu trắc nghiệm chữ, từ vựng, ngữ pháp và đọc theo 11 もんだい cùng 60 câu nghe có MP3 theo bốn phần của đề thật. Có 80 từ để luyện thẻ.",
+  "summary": "548 câu tự biên soạn theo cấu trúc đề JLPT N4, có đáp án và giải thích: 488 câu trắc nghiệm chữ, từ vựng, ngữ pháp và đọc theo 11 もんだい cùng 60 câu nghe có MP3 theo bốn phần của đề thật. Có 80 từ để luyện thẻ.",
   "order": 50,
   "courseId": "n4",
   "isSample": false,
@@ -1345,6 +1345,66 @@
         "explain": "理由（りゆう）: lý do. 理 đọc り, 由 đọc ゆう (trường âm). りよう là 利用 (sử dụng), từ khác."
       },
       {
+        "id": "n4-jlpt-kanji-reading-57",
+        "type": "choice",
+        "instruction": "もんだい１　＿＿＿の ことばは ひらがなで どう かきますか。１・２・３・４から いちばん いい ものを 一つ えらんで ください。",
+        "prompt": "今日は くもが なくて、[[空]]が とても あおいです。",
+        "options": ["くう", "そら", "から", "あき"],
+        "answer": [1],
+        "multiple": false,
+        "points": 1,
+        "tags": ["n4", "kanji", "kanji-reading"],
+        "explain": "空 đứng một mình đọc そら: bầu trời. Câu: Hôm nay không có mây, trời rất xanh. くう là âm On trong từ ghép (空港), から là 'rỗng' (空の 箱)."
+      },
+      {
+        "id": "n4-jlpt-kanji-reading-58",
+        "type": "choice",
+        "instruction": "もんだい１　＿＿＿の ことばは ひらがなで どう かきますか。１・２・３・４から いちばん いい ものを 一つ えらんで ください。",
+        "prompt": "本の ページを [[折らないで]] ください。",
+        "options": ["おらないで", "きらないで", "とらないで", "まがらないで"],
+        "answer": [0],
+        "multiple": false,
+        "points": 1,
+        "tags": ["n4", "kanji", "kanji-reading"],
+        "explain": "折る đọc おる: gấp, gập. 折らないで ください: đừng gấp trang sách. きる là cắt, とる là lấy, まがる là rẽ/cong (かどを まがる), không phải gấp."
+      },
+      {
+        "id": "n4-jlpt-kanji-reading-59",
+        "type": "choice",
+        "instruction": "もんだい１　＿＿＿の ことばは ひらがなで どう かきますか。１・２・３・４から いちばん いい ものを 一つ えらんで ください。",
+        "prompt": "この 店には いろいろな [[種類]]の パンが あります。",
+        "options": ["しゅうるい", "じゅるい", "しゅるい", "じゅうるい"],
+        "answer": [2],
+        "multiple": false,
+        "points": 1,
+        "tags": ["n4", "kanji", "kanji-reading"],
+        "explain": "種類 đọc しゅるい (không có trường âm, không đục): loại. Câu: Tiệm này có nhiều loại bánh mì."
+      },
+      {
+        "id": "n4-jlpt-kanji-reading-60",
+        "type": "choice",
+        "instruction": "もんだい１　＿＿＿の ことばは ひらがなで どう かきますか。１・２・３・４から いちばん いい ものを 一つ えらんで ください。",
+        "prompt": "この 道を まっすぐ [[進んで]] ください。",
+        "options": ["はこんで", "ならんで", "すんで", "すすんで"],
+        "answer": [3],
+        "multiple": false,
+        "points": 1,
+        "tags": ["n4", "kanji", "kanji-reading"],
+        "explain": "進む đọc すすむ: tiến lên. Câu: Hãy đi thẳng đường này. はこぶ là chở, ならぶ là xếp hàng, すむ là sống."
+      },
+      {
+        "id": "n4-jlpt-kanji-reading-61",
+        "type": "choice",
+        "instruction": "もんだい１　＿＿＿の ことばは ひらがなで どう かきますか。１・２・３・４から いちばん いい ものを 一つ えらんで ください。",
+        "prompt": "わたしは 日本の [[地理]]に きょうみが あります。",
+        "options": ["じり", "ちり", "ちいり", "じいり"],
+        "answer": [1],
+        "multiple": false,
+        "points": 1,
+        "tags": ["n4", "kanji", "kanji-reading"],
+        "explain": "地理 đọc ちり: địa lý. 地 đọc ち như trong 地図 (ちず). Không có trường âm, không đục."
+      },
+      {
         "id": "n4-jlpt-orthography-01",
         "type": "choice",
         "instruction": "もんだい２　＿＿＿の ことばは どう かきますか。１・２・３・４から いちばん いい ものを 一つ えらんで ください。",
@@ -2447,6 +2507,30 @@
         "explain": "〜ばんめ (番目): thứ… (thứ tự). 前から3番目: thứ ba tính từ phía trước. かい (lần, tầng), ど (lần, độ), ばい (gấp… lần) không chỉ vị trí."
       },
       {
+        "id": "n4-jlpt-contextual-57",
+        "type": "choice",
+        "instruction": "もんだい３　（　　）に なにを 入れますか。１・２・３・４から いちばん いい ものを 一つ えらんで ください。",
+        "prompt": "この 花屋には 100（　　）いじょうの 花が あります。",
+        "options": ["ばんごう", "しゅるい", "ほうほう", "ぶぶん"],
+        "answer": [1],
+        "multiple": false,
+        "points": 1,
+        "tags": ["n4", "vocabulary", "contextual"],
+        "explain": "しゅるい (種類): loại. 100しゅるい いじょうの 花 = hơn 100 loại hoa. ばんごう là số hiệu, ほうほう là phương pháp, ぶぶん là bộ phận – không hợp nghĩa."
+      },
+      {
+        "id": "n4-jlpt-contextual-58",
+        "type": "choice",
+        "instruction": "もんだい３　（　　）に なにを 入れますか。１・２・３・４から いちばん いい ものを 一つ えらんで ください。",
+        "prompt": "レストランで（　　）を 見て、ラーメンを たのみました。",
+        "options": ["レシート", "チケット", "カレンダー", "メニュー"],
+        "answer": [3],
+        "multiple": false,
+        "points": 1,
+        "tags": ["n4", "vocabulary", "contextual"],
+        "explain": "メニュー: thực đơn. Xem thực đơn rồi gọi ramen. レシート là hóa đơn (nhận sau khi trả tiền), チケット là vé, カレンダー là lịch."
+      },
+      {
         "id": "n4-jlpt-paraphrase-01",
         "type": "choice",
         "instruction": "もんだい４　＿＿＿の ぶんと だいたい おなじ いみの ぶんが あります。１・２・３・４から いちばん いい ものを 一つ えらんで ください。",
@@ -3397,6 +3481,40 @@
         "points": 1,
         "tags": ["n4", "usage", "usage"],
         "explain": "しゅっせき (出席): có mặt, tham dự (họp, lớp, tiệc). Ra khỏi nhà là 出る, tốt nghiệp là そつぎょう, tàu xuất phát là しゅっぱつ."
+      },
+      {
+        "id": "n4-jlpt-usage-29",
+        "type": "choice",
+        "instruction": "もんだい５　つぎの ことばの つかいかたで いちばん いい ものを １・２・３・４から 一つ えらんで ください。",
+        "prompt": "おる",
+        "options": [
+          "テレビを [[おって]]、ねました。",
+          "かみを 半分に [[おって]]、ふうとうに 入れました。",
+          "ドアを [[おって]]、へやに 入りました。",
+          "でんきを [[おって]]、へやを くらく しました。"
+        ],
+        "answer": [1],
+        "multiple": false,
+        "points": 1,
+        "tags": ["n4", "usage", "usage"],
+        "explain": "おる (折る): gấp, bẻ. Gấp đôi tờ giấy rồi bỏ vào phong bì là đúng. Tắt tivi/đèn là けす, mở cửa là あける."
+      },
+      {
+        "id": "n4-jlpt-usage-30",
+        "type": "choice",
+        "instruction": "もんだい５　つぎの ことばの つかいかたで いちばん いい ものを １・２・３・４から 一つ えらんで ください。",
+        "prompt": "すすむ",
+        "options": [
+          "毎朝 7時に [[すすんで]]、かおを あらいます。",
+          "友だちに てがみを [[すすみました]]。",
+          "じゅんばんに 前へ [[すすんで]] ください。",
+          "雨が [[すすんで]] きたので、かさを さしました。"
+        ],
+        "answer": [2],
+        "multiple": false,
+        "points": 1,
+        "tags": ["n4", "usage", "usage"],
+        "explain": "すすむ (進む): tiến lên phía trước. 前へ すすんで ください = xin tiến lên phía trước. Thức dậy là おきる, gửi thư là おくる, mưa bắt đầu rơi là ふって きた."
       },
       {
         "id": "n4-jlpt-grammar-form-001",

@@ -135,3 +135,35 @@ Người dùng thấy ngân hàng của Việt có vẻ ít, nhất là bài đ�
   1. `npm run bank:sql -- --file content/review-banks/n4-daily-with-listening.json --language ja-JP --lesson n4-viet-review-bank --out <file>.sql` (chạy thử, kết thúc bằng ROLLBACK).
   2. Thêm `--commit` rồi chạy bản thật.
   3. Đẩy code trước (trần mới), rồi mới nạp ngân hàng.
+
+## Từ vựng N5 và N4 (cùng ngày)
+
+Người dùng hỏi từ vựng đã đủ cho cả hai cấp chưa.
+
+**Đếm.** Minna bài 1–25 có 1.068 từ khác nhau, bài 26–50 có 923 từ (có lẫn tên riêng). Con số thường nêu là khoảng 800 từ cho N5 và 1.500 từ cho N4 tính dồn; JLPT không còn danh sách chính thức. Danh sách "Từ vựng N4" (`content/vocab/n4.json`) có 388 từ, từ nào cũng đã có câu hỏi. Reng không có danh sách từ N5 riêng.
+
+**Đối chiếu với đề thật.** Lấy các từ được hỏi trong phần từ vựng (không tính 言い換え vì dạng này hỏi cả câu), so với từ vựng Minna và danh sách N4. Script ở scratchpad, so theo cả dạng ます.
+- **N4:** 7 đề hỏi 166 từ, Reng có 160. Thiếu thật 6 từ: そら (空, chỉ có 空気, 空港), おる (折る, chỉ có 折れる), しゅるい (種類), メニュー, すすむ (進む), ちり (地理).
+- **N5:** 2 đề chính thức hỏi 58 từ, Minna 1–25 có 53. Thiếu 5 từ, Minna dạy ở bài 29–42: あと (後), そら (空), しつもん (質問), ふく (拭く), おなじ (同じ). Nguyên đang học Minna 1–25 nên chưa gặp.
+
+**Đã thêm:**
+- **Danh sách Từ vựng N4:** 6 từ, mỗi từ có câu ví dụ, phương án sai và mẹo nhớ.
+- **Bài luyện hằng ngày của Việt:** 9 câu theo dạng đề, ngân hàng thành 548 câu:
+  - đọc chữ Hán: 空, 折る, 種類, 進む, 地理;
+  - điền từ: 種類, メニュー;
+  - cách dùng: おる, すすむ.
+- **Ngân hàng của Nguyên** (`n5-minna-1-25.json`): 10 câu, mỗi từ 2 câu, ngân hàng thành 510 câu. Từ ngoài Minna 1–25 có nghĩa tiếng Việt trong ngoặc như các câu khác.
+
+**Rà:** một agent khác tự giải lại 28 mục. Không đáp án nào sai. Đã sửa:
+- 1 câu cách dùng có phương án sai mà vẫn dùng được (本が すすむ);
+- 1 lời giải thích sai (まがる có đi với を);
+- 1 bộ phương án đọc không giống đề thật;
+- câu ví dụ của 空 có phương án sai vẫn điền được;
+- bỏ "từ gần nghĩa" まげる của 折る;
+- thêm nghĩa cho きたない, タオル, ほし trong câu N5.
+
+**Lỗi lộ đáp án:** bài hằng ngày chọn câu chưa dùng trước, nên các câu mới ra cùng một ngày. Câu đọc chữ 空/地理 làm lộ câu viết chữ của cùng từ, hai câu điền từ lại cùng đáp án メニュー. Đã bỏ 3 câu gây lộ.
+
+**Kiểm thử:** `npm run check` 579/579. Ngân hàng N5 giữ đáp án rải đều 4 vị trí trong mỗi bài; hai câu mới đã đổi vị trí đáp án cho đạt.
+
+**Đưa lên production:** sau khi đẩy code, chạy `npm run bank:sql -- --file content/review-banks/n5-minna-1-25.json --language ja-JP --lesson n5-minna-review-bank --out n5.sql` (chạy thử, rồi thêm `--commit`), cùng với ngân hàng N4 ở mục trên.
