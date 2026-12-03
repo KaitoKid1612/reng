@@ -21,12 +21,14 @@ interface JlptResultProps {
   meta?: ReactNode;
   // The total against the learner's previous mock exam of the same level; null for the first.
   change?: number | null;
+  // Where the review below begins its listening questions, each of which plays again.
+  listeningHref?: string;
 }
 
 // Shown once the results may be seen. It leads like the JLPT score report: the 180-point total
 // and the verdict, then the two scored sections and the total, each against what passing needs;
 // the correct answers per section follow.
-export function JlptResult({ level, items, meta, change = null }: JlptResultProps) {
+export function JlptResult({ level, items, meta, change = null, listeningHref }: JlptResultProps) {
   const scores = scoreJlptSections(items);
   const estimate = estimateJlptScore(level, scores);
   const structureGap = describeJlptStructureGap(level, {
@@ -107,7 +109,15 @@ export function JlptResult({ level, items, meta, change = null }: JlptResultProp
       <ul className="jlpt-section-list">
         {scores.map((score) => (
           <li key={score.section}>
-            <span>{JLPT_SECTION_LABELS[score.section]}</span>
+            <span>
+              {JLPT_SECTION_LABELS[score.section]}
+              {score.section === "listening" && listeningHref && (
+                <>
+                  {" · "}
+                  <a href={listeningHref}>Nghe lại từng câu</a>
+                </>
+              )}
+            </span>
             <span className="jlpt-section-count">
               <strong>
                 {score.correct}/{score.total}

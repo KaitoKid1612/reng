@@ -3,6 +3,7 @@ import { ExternalLink } from "lucide-react";
 import { PassageDetails } from "@/components/classroom/passage-details";
 import { GrammarLinkList } from "@/components/classroom/grammar-link-list";
 import { QuestionImage } from "@/components/classroom/question-image";
+import { ReviewAudio } from "@/components/classroom/review-audio";
 import { TranscriptText } from "@/components/classroom/transcript-text";
 import { FuriganaText } from "@/components/lessons/japanese-text";
 import { answerLang } from "@/lib/assignment";
@@ -19,10 +20,22 @@ interface ResultRowProps {
   grammarLinks?: GrammarLinks;
 }
 
+/** The id a row carries, so a link can jump to a question when a long list is filtered. */
+export function resultRowId(number: number) {
+  return `result-q${number}`;
+}
+
+/** The clip of a listening question, which the review plays again; null for other questions. */
+export function replayAudioOf(item: ResultItem) {
+  const { view } = item;
+  return view.type === "listen" || view.type === "dictation" ? view.audio : null;
+}
+
 /** One graded answer as the learner reviews it: on the results page and in the daily history. */
 export function ResultRow({ item, number, grammarLinks }: ResultRowProps) {
+  const replayAudio = replayAudioOf(item);
   return (
-    <div className="result-row" data-correct={item.isCorrect}>
+    <div className="result-row" id={resultRowId(number)} data-correct={item.isCorrect}>
       <p className="result-row-meta">
         <span className={`status-badge ${item.isCorrect ? "status-correct" : "status-wrong"}`}>
           {item.isCorrect ? "Đúng" : "Sai"}
@@ -34,6 +47,8 @@ export function ResultRow({ item, number, grammarLinks }: ResultRowProps) {
         <FuriganaText text={item.view.prompt} />
       </p>
       {item.view.image && <QuestionImage src={item.view.image} position={number} />}
+      {/* The clip itself, to hear again beside the answer and the transcript below. */}
+      {replayAudio && <ReviewAudio audio={replayAudio} />}
       <p>
         Bạn trả lời:{" "}
         {/* A wrong answer is red, as in the mistake book, so it stands apart from the key. */}

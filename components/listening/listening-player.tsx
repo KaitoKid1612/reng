@@ -13,6 +13,9 @@ interface ListeningPlayerProps {
   onListen: () => void;
   // A JLPT mock exam plays each clip once straight through, as the real test does.
   isSinglePass?: boolean;
+  // The results page: the learner replays a clip as often as they like to check it against the
+  // answer and the transcript. Nothing is counted and no limit applies.
+  isReview?: boolean;
 }
 
 type PlayerState = "idle" | "loading" | "playing" | "paused" | "error";
@@ -43,6 +46,7 @@ export function ListeningPlayer({
   listenCount,
   onListen,
   isSinglePass = false,
+  isReview = false,
 }: ListeningPlayerProps) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const fromStartRef = useRef(true);
@@ -171,7 +175,7 @@ export function ListeningPlayer({
   } else if (isSinglePass && state === "playing") {
     statusClass = "visually-hidden";
   }
-  let playLabel = "Nghe";
+  let playLabel = isReview ? "Nghe lại" : "Nghe";
   if (state === "playing") {
     playLabel = isSinglePass ? "Đang phát" : "Tạm dừng";
   } else if (state === "paused" && isSinglePass) {
@@ -212,9 +216,11 @@ export function ListeningPlayer({
         )}
       </div>
       {isSinglePass && <p className="small muted">Chỉ phát một lần, như đề thật.</p>}
-      <p className="listen-count small muted" data-testid="listen-count">
-        Đã nghe {listenCount} lần{maxListens !== null ? ` / tối đa ${maxListens}` : ""}
-      </p>
+      {!isReview && (
+        <p className="listen-count small muted" data-testid="listen-count">
+          Đã nghe {listenCount} lần{maxListens !== null ? ` / tối đa ${maxListens}` : ""}
+        </p>
+      )}
       {/* While a single-pass clip plays, its button already reads "Đang phát": the status line
           says it to screen readers only. */}
       <p className={statusClass} role="status">

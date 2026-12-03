@@ -355,6 +355,10 @@
   background: var(--surface);
   overflow-wrap: anywhere;
 }
+/* A link that jumps to a question lands it clear of the sticky site header. */
+.result-row {
+  scroll-margin-top: 96px;
+}
 .result-row[data-correct="true"] {
   border-left-color: var(--correct);
 }

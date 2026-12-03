@@ -4,7 +4,7 @@ import Link from "next/link";
 import { describeAssignmentKind } from "@/components/classroom/assignment-labels";
 import { JlptResult } from "@/components/classroom/jlpt-result";
 import { QuestionCredits } from "@/components/classroom/question-credits";
-import { ResultRow } from "@/components/classroom/result-row";
+import { replayAudioOf, resultRowId, ResultRow } from "@/components/classroom/result-row";
 import { buttonVariants } from "@/components/ui/button";
 import { OutcomeFilter } from "@/components/ui/outcome-filter";
 import { ScoreRing } from "@/components/ui/score-ring";
@@ -63,6 +63,7 @@ export default async function ResultsPage({ params, searchParams }: ResultsPageP
   const visibleItems = numberAnswers(view.items).filter(({ item }) =>
     matchesOutcome(item.isCorrect, outcome),
   );
+  const firstListening = visibleItems.find(({ item }) => replayAudioOf(item));
   const now = new Date();
   // Questions tagged with a grammar point link to the class lesson that explains it.
   const grammarLinks = view.items.some((item) => item.grammarRefs.length)
@@ -175,6 +176,7 @@ export default async function ResultsPage({ params, searchParams }: ResultsPageP
               level={exam.level}
               items={view.items}
               change={examChange}
+              listeningHref={firstListening ? `#${resultRowId(firstListening.number)}` : undefined}
               meta={
                 <p className="small muted">
                   {handedInAtDeadline ? `Reng tự nộp lúc ${handInEnd}` : "Nộp lúc"}{" "}
@@ -252,6 +254,7 @@ export default async function ResultsPage({ params, searchParams }: ResultsPageP
             <p role="status" className="small muted">
               Hiển thị {visibleItems.length} / {view.items.length} câu.
             </p>
+
             {visibleItems.map(({ item, number }) => (
               <ResultRow
                 key={item.view.id}
