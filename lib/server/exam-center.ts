@@ -13,6 +13,7 @@ import {
 import {
   composeJlptExam,
   countJlptSections,
+  examClockNow,
   isExamTimeUp,
   JLPT_PRESETS,
   jlptExamMinutes,
@@ -51,6 +52,8 @@ import type { Assignment } from "@/lib/server/assignments";
 export type ExamStatus =
   | { kind: "not-started" }
   | { kind: "in-progress" }
+  // Started and stopped by the learner: the clock waits for Làm tiếp.
+  | { kind: "paused" }
   // Started, and its time ran out before it was handed in: opening it hands in what was saved.
   | { kind: "time-up" }
   | { kind: "closed" }
@@ -183,9 +186,12 @@ function statusOf(
   if (
     open &&
     assignment.exam &&
-    isExamTimeUp(open.startedAt, assignment.exam.timeLimitMinutes, now)
+    isExamTimeUp(open.startedAt, assignment.exam.timeLimitMinutes, examClockNow(open.pausedAt, now))
   ) {
     return { kind: "time-up" };
+  }
+  if (open?.pausedAt) {
+    return { kind: "paused" };
   }
   return mine.length ? { kind: "in-progress" } : { kind: "not-started" };
 }

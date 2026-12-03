@@ -4,11 +4,13 @@ import { BookOpen, CalendarClock, Eye, ListChecks, Repeat } from "lucide-react";
 
 import { describeAssignmentKind, describeDue } from "@/components/classroom/assignment-labels";
 import { AttemptRunnerLoader } from "@/components/classroom/attempt-runner-loader";
+import { ExamPausedPanel } from "@/components/classroom/exam-paused-panel";
 import { StartAttemptButton } from "@/components/classroom/start-attempt-button";
 import { ReopenExamForm } from "@/components/exams/open-exam-form";
 import { buttonVariants } from "@/components/ui/button";
 import { LinkPending } from "@/components/ui/link-pending";
-import { getDeadlineState } from "@/lib/assignment";
+import { countBlankAnswers, getDeadlineState } from "@/lib/assignment";
+import { summarizePausedExam } from "@/lib/exam-pause";
 import { grammarRefs } from "@/lib/grammar-links";
 import {
   countSectionsOf,
@@ -129,6 +131,36 @@ export default async function AssignmentPage({ params }: AssignmentPageProps) {
     exam && view.examSections
       ? describeJlptStructureGap(exam.level, countSectionsOf(view.examSections))
       : null;
+  // An exam whose clock the learner stopped shows where it stands, with no questions.
+  const pausedExam =
+    exam && openAttempt?.pausedAt
+      ? {
+          pausedAt: openAttempt.pausedAt,
+          summary: summarizePausedExam({
+            pacing: planExamPacing(
+              exam.level,
+              exam.timeLimitMinutes,
+              openAttempt.sections ?? [],
+              openAttempt.startedAt,
+            ),
+            startedAt: openAttempt.startedAt,
+            pausedAt: openAttempt.pausedAt,
+            limitMinutes: exam.timeLimitMinutes,
+            draft: openAttempt.draft,
+            items: openAttempt.items.map((item) => ({
+              id: item.view.id,
+              type: item.view.type,
+              audio: item.view.type === "listen" ? item.view.audio : null,
+            })),
+            answeredCount:
+              openAttempt.items.length -
+              countBlankAnswers(
+                openAttempt.items.map((item) => item.view),
+                openAttempt.draft,
+              ),
+          }),
+        }
+      : null;
   let startLabel = hasSubmitted ? "Làm lại" : "Bắt đầu làm bài";
   if (exam) {
     startLabel = "Bắt đầu thi";
@@ -186,7 +218,15 @@ export default async function AssignmentPage({ params }: AssignmentPageProps) {
           (mở tab mới, bài đang làm vẫn được lưu).
         </p>
       )}
-      {openAttempt ? (
+      {pausedExam && openAttempt && (
+        <ExamPausedPanel
+          submissionId={openAttempt.submissionId}
+          pausedAt={pausedExam.pausedAt}
+          summary={pausedExam.summary}
+          closesAt={assignment.dueAt && !assignment.allowLate ? assignment.dueAt : null}
+        />
+      )}
+      {!pausedExam && openAttempt ? (
         <AttemptRunnerLoader
           key={`${openAttempt.submissionId}:${openAttempt.revision}`}
           userId={account.id}
@@ -232,7 +272,8 @@ export default async function AssignmentPage({ params }: AssignmentPageProps) {
               : null
           }
         />
-      ) : (
+      ) : null}
+      {!openAttempt && (
         <div className="form-card">
           {blocker && <p>{blocker}</p>}
           {exam && !blocker && (
@@ -262,6 +303,10 @@ export default async function AssignmentPage({ params }: AssignmentPageProps) {
                     <li>Làm xong sớm: bấm Nộp phần này để sang phần sau ngay.</li>
                     <li>Không quay lại phần đã qua.</li>
                     <li>
+                      Cần nghỉ giữa chừng: bấm Tạm dừng, đồng hồ dừng tại chỗ và câu hỏi được ẩn;
+                      Làm tiếp thì đồng hồ chạy tiếp. Giờ đóng đề của lớp không dừng theo.
+                    </li>
+                    <li>
                       Phần nghe phát liền một mạch như phòng thi: mỗi câu một lần, sau đó vài giây
                       chọn đáp án rồi tự sang câu sau.
                     </li>
@@ -270,7 +315,8 @@ export default async function AssignmentPage({ params }: AssignmentPageProps) {
               ) : (
                 <p>
                   {exam.timeLimitMinutes} phút, tính từ lúc bấm Bắt đầu thi; hết giờ tự nộp. Mỗi câu
-                  nghe chỉ phát một lần.
+                  nghe chỉ phát một lần. Cần nghỉ giữa chừng thì bấm Tạm dừng: đồng hồ dừng tại chỗ,
+                  Làm tiếp thì chạy tiếp.
                 </p>
               )}
               {structureGap && (

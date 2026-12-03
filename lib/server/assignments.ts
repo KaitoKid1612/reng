@@ -26,6 +26,7 @@ import { answerSecondsFor, examBookletPrompts } from "@/lib/exam-listening";
 import { lockExamSections } from "@/lib/exam-sections";
 import {
   EXAM_CLOSE_GRACE_MS,
+  examClockNow,
   isExamTimeUp,
   JLPT_EXAM_MAX_LISTENS,
   jlptSectionOf,
@@ -95,12 +96,14 @@ const submissionRowSchema = z.object({
   passed: z.boolean().nullable(),
   is_late: z.boolean().nullable(),
   started_at: timestamp,
+  // A timed exam whose clock is stopped (supabase/migrations/20261203090000_exam_pause.sql).
+  paused_at: timestamp.nullable(),
   last_saved_at: timestamp,
   submitted_at: timestamp.nullable(),
 });
 
 const SUBMISSION_COLUMNS =
-  "id, assignment_id, user_id, attempt_no, status, draft_answers, draft_revision, score, max_score, passed, is_late, started_at, last_saved_at, submitted_at";
+  "id, assignment_id, user_id, attempt_no, status, draft_answers, draft_revision, score, max_score, passed, is_late, started_at, paused_at, last_saved_at, submitted_at";
 
 export interface Assignment {
   id: string;
@@ -131,6 +134,8 @@ export interface Attempt {
   passed: boolean | null;
   isLate: boolean | null;
   startedAt: string;
+  // Set while the learner has stopped the exam's clock; startedAt is moved on when they resume.
+  pausedAt: string | null;
   savedAt: string;
   submittedAt: string | null;
 }
@@ -177,6 +182,7 @@ function toAttempt(row: z.infer<typeof submissionRowSchema>): Attempt {
     passed: row.passed,
     isLate: row.is_late,
     startedAt: row.started_at,
+    pausedAt: row.paused_at,
     savedAt: row.last_saved_at,
     submittedAt: row.submitted_at,
   };
@@ -418,6 +424,8 @@ export interface OpenAttemptView {
   attemptNo: number;
   revision: number;
   startedAt: string;
+  // The clock is stopped: the page shows no questions until the learner resumes.
+  pausedAt: string | null;
   savedAt: string;
   draft: AttemptDraft;
   items: AttemptItem[];
@@ -503,8 +511,14 @@ async function handInEndedAttempt(
   if (!open) {
     return attempts;
   }
+  // A paused exam's clock stands still, so its own time never runs out; its deadline still does.
   const isTimeUp = Boolean(
-    assignment.exam && isExamTimeUp(open.startedAt, assignment.exam.timeLimitMinutes, now),
+    assignment.exam &&
+    isExamTimeUp(
+      open.startedAt,
+      assignment.exam.timeLimitMinutes,
+      examClockNow(open.pausedAt, now),
+    ),
   );
   const isPastDue = getDeadlineState(assignment.dueAt, assignment.allowLate, now) === "past_due";
   if (!isTimeUp && !isPastDue) {
@@ -559,6 +573,7 @@ export async function getStudentAssignment(
           attemptNo: open.attemptNo,
           revision: open.revision,
           startedAt: open.startedAt,
+          pausedAt: open.pausedAt,
           savedAt: open.savedAt,
           draft: parseStoredDraft(items, open.rawDraft),
           items: assignment.exam
@@ -608,6 +623,51 @@ export async function startAttempt(userId: string, assignmentId: string) {
     "start_attempt",
     { p_user_id: userId, p_assignment_id: assignmentId },
     startResultSchema,
+  );
+}
+
+const pauseResultSchema = z
+  .array(
+    z.object({
+      status: z.enum([
+        "paused",
+        "resumed",
+        "not_paused",
+        "not_exam",
+        "submitted",
+        "closed",
+        "past_due",
+        "not_found",
+      ]),
+    }),
+  )
+  .length(1)
+  .transform((rows) => rows[0]);
+
+/**
+ * Stops the clock of the learner's open exam attempt (pause_attempt). The page saves the draft
+ * first: while paused the server refuses saves, and the page shows no questions.
+ */
+export async function pauseAttempt(userId: string, submissionId: string) {
+  if (!z.uuid().safeParse(submissionId).success) {
+    return { status: "not_found" as const };
+  }
+  return callRpc(
+    "pause_attempt",
+    { p_user_id: userId, p_submission_id: submissionId },
+    pauseResultSchema,
+  );
+}
+
+/** Starts the paused clock again where it stopped (resume_attempt moves the attempt's start on). */
+export async function resumeAttempt(userId: string, submissionId: string) {
+  if (!z.uuid().safeParse(submissionId).success) {
+    return { status: "not_found" as const };
+  }
+  return callRpc(
+    "resume_attempt",
+    { p_user_id: userId, p_submission_id: submissionId },
+    pauseResultSchema,
   );
 }
 
@@ -675,7 +735,15 @@ async function keepClosedSections(
 const saveResultSchema = z
   .array(
     z.object({
-      status: z.enum(["saved", "conflict", "submitted", "closed", "past_due", "not_found"]),
+      status: z.enum([
+        "saved",
+        "conflict",
+        "submitted",
+        "closed",
+        "past_due",
+        "paused",
+        "not_found",
+      ]),
       revision: z.number().int().nullable(),
       saved_at: timestamp.nullable(),
     }),
@@ -723,6 +791,7 @@ const submitResultSchema = z
         "conflict",
         "closed",
         "past_due",
+        "paused",
         "not_found",
         "invalid_results",
       ]),

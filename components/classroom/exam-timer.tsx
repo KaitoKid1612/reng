@@ -1,7 +1,9 @@
 "use client";
 
+import { Pause } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
+import { Button } from "@/components/ui/button";
 import { formatExamClock } from "@/lib/jlpt";
 
 import type { ExamSectionWindow } from "@/lib/exam-sections";
@@ -16,6 +18,12 @@ interface ExamTimerProps {
   /** The open section's time ran out (not called for the last one: the attempt is handed in). */
   onSectionEnd?: (now: number) => void;
   onAutoSubmit: () => void;
+  /** "Tạm dừng": stops the exam's clock where it is; the button sits with the clock it stops. */
+  onPause?: () => void;
+  /** The pause is being saved: the button waits. */
+  isPausing?: boolean;
+  /** A hand-in is under way or the page is locked: pausing is not offered. */
+  isPauseDisabled?: boolean;
 }
 
 const URGENT_MS = 5 * 60 * 1000;
@@ -29,6 +37,9 @@ export function ExamTimer({
   section = null,
   onSectionEnd,
   onAutoSubmit,
+  onPause,
+  isPausing = false,
+  isPauseDisabled = false,
 }: ExamTimerProps) {
   const [now, setNow] = useState(() => Date.now() + clockOffset);
   const hasSubmittedRef = useRef(false);
@@ -77,13 +88,27 @@ export function ExamTimer({
   }
   return (
     <div className="exam-clock">
-      <p
-        className="deadline-countdown"
-        role="timer"
-        data-urgent={sectionLeft <= URGENT_MS || undefined}
-      >
-        {text}
-      </p>
+      <div className="exam-clock-row">
+        <p
+          className="deadline-countdown"
+          role="timer"
+          data-urgent={sectionLeft <= URGENT_MS || undefined}
+        >
+          {text}
+        </p>
+        {onPause && left > 0 && (
+          <Button
+            variant="outline"
+            className="exam-pause"
+            disabled={isPausing || isPauseDisabled}
+            title="Dừng đồng hồ tại đây, làm tiếp sau"
+            onClick={onPause}
+          >
+            <Pause size={16} aria-hidden="true" />
+            {isPausing ? "Đang tạm dừng…" : "Tạm dừng"}
+          </Button>
+        )}
+      </div>
       {section && left > 0 && (
         <p className="exam-pacing">
           {isLastSection

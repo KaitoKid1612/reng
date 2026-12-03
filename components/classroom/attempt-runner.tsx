@@ -39,7 +39,10 @@ import { formatStudyDateTime } from "@/lib/study-days";
 import type { GrammarLinks } from "@/lib/grammar-links";
 import type { ExamPacingStep } from "@/lib/jlpt";
 import type { CheckedAnswer } from "@/lib/practice-progress";
-import type { ListeningClip } from "@/components/classroom/exam-listening-run";
+import type {
+  ExamListeningRunHandle,
+  ListeningClip,
+} from "@/components/classroom/exam-listening-run";
 import type { AttemptView } from "@/components/classroom/attempt-view";
 import type { QuestionMapItem } from "@/components/classroom/question-map";
 import type { SyncStatus } from "@/components/classroom/use-draft-sync";
@@ -89,6 +92,7 @@ const STATUS_TEXT: Record<SyncStatus, string> = {
   submitted: "Lượt này đã được nộp.",
   closed: "Giáo viên đã đóng bài này.",
   past_due: "Đã quá hạn nộp.",
+  paused: "Đề đang tạm dừng ở tab hoặc thiết bị khác.",
   stale: "Đang tải câu trả lời mới nhất…",
 };
 
@@ -97,6 +101,7 @@ const READ_ONLY_STATUSES: readonly SyncStatus[] = [
   "submitted",
   "closed",
   "past_due",
+  "paused",
   "stale",
 ];
 
@@ -171,6 +176,11 @@ export function AttemptRunner({
   const [isConfirming, setIsConfirming] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitMessage, setSubmitMessage] = useState("");
+  // Pausing an exam saves the draft, then stops its clock on the server; the page then shows the
+  // paused exam instead of this runner.
+  const [isPausing, setIsPausing] = useState(false);
+  const [pauseMessage, setPauseMessage] = useState("");
+  const listeningRunRef = useRef<ExamListeningRunHandle>(null);
   const listRef = useRef<HTMLOListElement>(null);
   const sectionTopRef = useRef<HTMLDivElement>(null);
   const isReadOnly = READ_ONLY_STATUSES.includes(sync.status) || isSubmitting;
@@ -435,6 +445,52 @@ export function AttemptRunner({
     );
   }
 
+  // "Tạm dừng": stop the listening run, save everything, then stop the clock on the server. The
+  // page is refreshed into the paused view; if any step fails the exam goes on here, its clock
+  // never having stopped.
+  async function handlePause() {
+    if (!exam || isPausing || isReadOnly) {
+      return;
+    }
+    setIsPausing(true);
+    setPauseMessage("");
+    // A clip cut off by the pause is not counted as heard: it plays again when the exam goes on.
+    const cutOff = listeningRunRef.current?.interrupt() ?? null;
+    if (cutOff) {
+      sync.updateDraft((current) => ({
+        ...current,
+        listens: { ...current.listens, [cutOff]: Math.max(0, (current.listens[cutOff] ?? 0) - 1) },
+      }));
+    }
+    const saving = await sync.flush();
+    if (saving !== "saved") {
+      setIsPausing(false);
+      setPauseMessage(
+        saving === "paused"
+          ? STATUS_TEXT.paused
+          : "Chưa lưu được bài lên máy chủ nên chưa tạm dừng được. Kiểm tra mạng rồi thử lại.",
+      );
+      return;
+    }
+    try {
+      const response = await fetch(`/api/submissions/${submissionId}/pause`, { method: "POST" });
+      // An exam that ended meanwhile (time up, closed, handed in) is shown as it now is.
+      const data: unknown = response.ok ? null : await response.json().catch(() => null);
+      const code =
+        data && typeof data === "object" && "code" in data && typeof data.code === "string"
+          ? data.code
+          : "";
+      if (response.ok || ["past_due", "closed", "submitted"].includes(code)) {
+        router.refresh();
+        return;
+      }
+      setPauseMessage("Chưa tạm dừng được. Bạn thử lại nhé.");
+    } catch {
+      setPauseMessage("Mất kết nối nên chưa tạm dừng được. Kiểm tra mạng rồi thử lại.");
+    }
+    setIsPausing(false);
+  }
+
   async function handleSubmit() {
     setIsSubmitting(true);
     setSubmitMessage("");
@@ -462,6 +518,15 @@ export function AttemptRunner({
             đè câu trả lời mới hơn.
           </p>
           <Button onClick={handleReload}>Tải bản mới nhất</Button>
+        </div>
+      )}
+      {sync.status === "paused" && (
+        <div className="notice-panel" role="alert">
+          <p>
+            Đề đang tạm dừng ở tab hoặc thiết bị khác, nên bài này không lưu thêm được. Tải lại để
+            xem đề đã dừng và làm tiếp.
+          </p>
+          <Button onClick={handleReload}>Tải lại</Button>
         </div>
       )}
       {sync.status === "submitted" && (
@@ -573,7 +638,7 @@ export function AttemptRunner({
                 position={index + 1}
                 total={items.length}
                 value={raw}
-                isLocked={isReadOnly || isChecked}
+                isLocked={isReadOnly || isPausing || isChecked}
                 onAnswerChange={(value) => handleAnswerChange(item.view.id, value)}
                 listenCount={sync.draft.listens[item.view.id] ?? 0}
                 onListen={() => handleListen(item.view.id)}
@@ -685,6 +750,7 @@ export function AttemptRunner({
         )}
         {isListeningRun && (
           <ExamListeningRun
+            ref={listeningRunRef}
             key={sectionIndex}
             clips={listeningClips}
             initialListens={sync.draft.listens}
@@ -711,6 +777,9 @@ export function AttemptRunner({
             }
             onSectionEnd={handleSectionEnd}
             onAutoSubmit={handleAutoSubmit}
+            onPause={handlePause}
+            isPausing={isPausing}
+            isPauseDisabled={isReadOnly || isConfirming}
           />
         ) : (
           <>
@@ -729,6 +798,11 @@ export function AttemptRunner({
               onAutoSubmit={handleAutoSubmit}
             />
           </>
+        )}
+        {pauseMessage && (
+          <p className="error-text" role="alert">
+            {pauseMessage}
+          </p>
         )}
         {/* A long set scrolls far from the question map; the bar keeps the count in sight. */}
         <div className="attempt-progress">

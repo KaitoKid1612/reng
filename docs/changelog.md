@@ -2,6 +2,11 @@
 
 Những thay đổi chính theo ngày, mới nhất ở trên. Báo cáo kiểm thử và rà soát đầy đủ ở [mục lục tài liệu](README.md#báo-cáo-kiểm-thử-và-rà-soát).
 
+### 03/12/2026
+
+- **Tạm dừng đề thi thử:** nút Tạm dừng cạnh đồng hồ; đồng hồ dừng tại chỗ, câu hỏi được ẩn, Làm tiếp thì chạy tiếp đúng số giây còn lại. Giờ đóng đề của lớp không dừng. Đang ở phần nghe thì câu nghe dở được phát lại từ đầu khi làm tiếp. Cần migration `20261203090000_exam_pause` ([BD](basic-design/exam-center.md#tạm-dừng-đề-và-nghe-lại-ở-kết-quả--03122026)).
+- **Nghe lại ở trang kết quả:** mỗi câu nghe có nút Nghe lại (Lùi 5 giây, Chậm 0,75x) ngay dưới câu hỏi; dòng Nghe hiểu trong bảng điểm có link Nghe lại từng câu.
+
 ### 01/12/2026
 
 - **Đề JLPT N5 tháng 07/2024:** đề thật trọn bộ 67 câu.

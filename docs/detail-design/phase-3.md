@@ -368,3 +368,36 @@ Không đổi database. Kiểm chứng ở [báo cáo](../testing/jlpt-realism-2
   - `examBookletPrompts` (`lib/exam-listening.ts`) đổi prompt "課題理解｜…" của câu nghe Reng thành "もんだいN　kばん". Số k đếm theo もんだい trong đề. Câu đầu mỗi もんだい có lời hướng dẫn. Chỉ đổi khi `isListeningPromptSpoken` (`lib/jlpt-parts.ts`): 12 chữ đầu của câu hỏi (bỏ furigana, khoảng trắng) có trong lời thoại, hoặc là 即時応答.
   - `getStudentAssignment` áp dụng cho đề thi thử (`withExamBooklet`), `printedPrompt` của bản in cũng dùng quy tắc này.
   - `asksLikeJlptTest` loại câu nghe có prompt kiểu Reng mà lời thoại không đọc câu hỏi.
+
+## Tạm dừng đề và nghe lại ở kết quả — 03/12/2026
+
+Thiết kế ở [BD](../basic-design/exam-center.md#tạm-dừng-đề-và-nghe-lại-ở-kết-quả--03122026). Có migration `20261203090000_exam_pause`; áp dụng lên production **trước** khi đẩy mã (mã đọc cột `paused_at` của `submissions`).
+
+**Database**
+
+- `submissions.paused_at timestamptz` (lúc dừng đồng hồ, null khi đang chạy) và `paused_total interval not null default 0` (tổng thời gian đã dừng, để mốc bắt đầu thật vẫn tính lại được: `started_at - paused_total`).
+- Mọi giờ của lượt (giới hạn, giờ các phần, 1 phút ân hạn, tự nộp) suy ra từ `started_at`. Vì vậy **tạm dừng chỉ ghi `paused_at`; làm tiếp dịch `started_at` và các mốc `draft_answers.finishedSections` tới đúng bằng thời gian đã dừng** (làm tròn tới giây, để cộng vào mốc giờ không phụ thuộc độ dài ngày). Mọi công thức cũ giữ nguyên, kể cả `isHandedInAtTimeLimit` và "làm trong X phút" (nay là thời gian làm thật, không tính lúc nghỉ).
+- `guard_submission_change` giữ `started_at` bất biến, trừ một cửa: hàm `resume_attempt` đặt `reng.resume = 'on'` (theo giao dịch, như `reng.regrade`) và chỉ cho `started_at` tăng đúng `paused_total` mới - cũ, đồng thời `paused_at` về null.
+- `check_open_attempt` tính giới hạn thời gian tại `coalesce(paused_at, now())` và, sau mọi kiểm tra khác, trả **`paused`** khi `paused_at` có giá trị. `save_attempt_draft` và `submit_attempt` trả nguyên mã này, nên tab cũ không lưu hay nộp được.
+- `pause_attempt(user, submission)`: `paused` (gọi lại vẫn `paused`), `not_exam` (bài không có `assignment_exams`), `past_due` (quá giờ, kể cả trong phút ân hạn), hoặc mã của `check_open_attempt` (`submitted`, `closed`, `not_found`).
+- `resume_attempt(user, submission)`: `resumed`, `not_paused` (đã chạy; tab khác đã làm tiếp), hoặc `past_due`/`closed`/... Tăng `draft_revision` vì `finishedSections` đổi, nên tab giữ đồng hồ cũ bị từ chối rồi tải lại.
+- `list_expired_attempts` và `submit_expired_attempt`: giới hạn thời gian của lượt đang dừng tính tại `paused_at`, nên lượt dừng không bao giờ hết giờ; **hạn đóng đề (`due_at`) vẫn là giờ thật** và vẫn nộp lượt đang dừng, với `submitted_at = due_at`.
+
+**Máy chủ và API**
+
+- `lib/server/assignments.ts`: `pausedAt` trong `Attempt` và `OpenAttemptView`; `pauseAttempt`, `resumeAttempt`; mã `paused` trong kết quả lưu và nộp. `handInEndedAttempt` và `statusOf` (`exam-center.ts`) xét hết giờ theo `examClockNow(pausedAt, now)`.
+- `POST /api/submissions/[id]/pause` và `/resume` (`authorizeMutation`, cùng kiểu với `/draft`, `/submit`). Lượt đã kết thúc (`past_due`, `closed`, `submitted`) thì trang tải lại để hiện đúng trạng thái.
+- `lib/exam-sections.ts`: `examStandingAt` cho biết phần đang mở và thời gian còn lại của phần và của cả đề tại một thời điểm (đồng hồ dừng). `lib/exam-pause.ts`: `summarizePausedExam` ghép thêm số câu đã trả lời và, nếu đang ở phần nghe, câu mà lượt nghe phát tiếp (`firstUnheardClip` trên đúng các clip của phần).
+
+**Trình duyệt**
+
+- `ExamTimer`: nút Tạm dừng cạnh đồng hồ (`onPause`, `isPausing`, `isPauseDisabled`). `AttemptRunner.handlePause`: (1) `ExamListeningRun.interrupt()` dừng audio và đếm giây, trả id clip bị cắt giữa chừng; (2) `updateDraft` trừ một lượt nghe của clip đó, để làm tiếp phát lại từ đầu; (3) `flush()` (nay trả trạng thái lưu) - khác `saved` thì dừng việc tạm dừng và báo lỗi; (4) POST `/pause`; (5) `router.refresh()`. Nếu bước nào hỏng, lượt nghe chờ ở "Phát tiếp từ câu k" và đồng hồ chưa dừng.
+- Trang `/assignments/[id]`: lượt có `pausedAt` hiện `ExamPausedPanel` thay `AttemptRunnerLoader`; `items` không truyền xuống trình duyệt. `ResumeAttemptButton` gọi `/resume` rồi `router.refresh()`; runner dựng lại với đồng hồ đã dịch.
+- `use-draft-sync`: trạng thái `paused` (chặn lưu, báo và có nút Tải lại).
+
+**Nghe lại ở kết quả**
+
+- `ListeningPlayer` có chế độ `isReview` (nhãn "Nghe lại", không đếm lượt, không giới hạn, vẫn Lùi 5 giây và Chậm 0,75x). `ReviewAudio` (client) bọc nó cho `ResultRow` (server component): `replayAudioOf(item)` lấy hash audio của câu `listen`/`dictation`. Một phần tử `Audio` tại một thời điểm (biến `playingElement` của `ListeningPlayer`).
+- Mỗi `ResultRow` có `id="result-q<số câu>"`; `JlptResult` nhận `listeningHref` và thêm link "Nghe lại từng câu" vào dòng Nghe hiểu của "Câu đúng theo phần". Link nhắm câu nghe đầu tiên còn hiện sau khi lọc (Đúng/Sai).
+
+**Kiểm thử:** `tests/exam-pause-migration.test.ts` (PGlite), `tests/exam-pause.test.ts`, `tests/exam-sections.test.ts`, `e2e-supabase/exam-pause.spec.ts`; [báo cáo](../testing/exam-pause-replay-2026-12-03.md).

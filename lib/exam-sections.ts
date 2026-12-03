@@ -66,6 +66,55 @@ export function finishSection(
   return finished;
 }
 
+export interface ExamStanding {
+  /** The section the clock is in, or null for an exam taken on a single clock. */
+  sectionIndex: number | null;
+  /** What is left of that section, never more than what is left of the exam; null without one. */
+  sectionLeftMs: number | null;
+  /** What is left of the whole exam, as its timer counts it. */
+  totalLeftMs: number;
+}
+
+interface ExamStandingInput {
+  pacing: readonly ExamPacingStep[];
+  startedAt: string;
+  finishedAt?: readonly string[];
+  limitMinutes: number;
+  /** The time the clock shows: the moment of a pause, for the page of a paused exam. */
+  at: Date;
+}
+
+/**
+ * Where an exam's clock stands at a time: the open section and the time left in it and in the
+ * whole exam. The paused page reads it at the moment of the pause, so it tells the learner what
+ * waits for them (the timer then goes on from exactly this).
+ */
+export function examStandingAt({
+  pacing,
+  startedAt,
+  finishedAt = [],
+  limitMinutes,
+  at,
+}: ExamStandingInput): ExamStanding {
+  const now = at.getTime();
+  const limitEnd = Date.parse(startedAt) + limitMinutes * MINUTE_MS;
+  if (pacing.length < 2) {
+    return { sectionIndex: null, sectionLeftMs: null, totalLeftMs: Math.max(0, limitEnd - now) };
+  }
+  const windows = scheduleExamSections(pacing, startedAt, finishedAt);
+  const sectionIndex = Math.min(openSectionIndex(windows, now), windows.length - 1);
+  const examEnd = Math.min(limitEnd, Date.parse(windows[windows.length - 1].endsAt));
+  const totalLeftMs = Math.max(0, examEnd - now);
+  return {
+    sectionIndex,
+    sectionLeftMs: Math.min(
+      totalLeftMs,
+      Math.max(0, Date.parse(windows[sectionIndex].endsAt) - now),
+    ),
+    totalLeftMs,
+  };
+}
+
 interface SectionLockInput {
   pacing: readonly ExamPacingStep[];
   startedAt: string;

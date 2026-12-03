@@ -82,14 +82,26 @@ function ExamStatusCell({ exam, classId }: { exam: ExamRow; classId: string }) {
       </Link>
     );
   }
-  return (
+  const isUnderWay = status.kind === "in-progress" || status.kind === "paused";
+  const link = (
     <Link
       href={`/assignments/${exam.assignmentId}`}
-      className={buttonVariants({ variant: status.kind === "in-progress" ? "default" : "outline" })}
+      className={buttonVariants({ variant: isUnderWay ? "default" : "outline" })}
     >
-      {status.kind === "in-progress" ? "Làm tiếp" : "Làm đề"}
+      {isUnderWay ? "Làm tiếp" : "Làm đề"}
     </Link>
   );
+  if (status.kind === "paused") {
+    return (
+      <div className="exam-outcome">
+        <p>
+          <span className="exam-status">Đang tạm dừng, đồng hồ chưa chạy</span>
+        </p>
+        {link}
+      </div>
+    );
+  }
+  return link;
 }
 
 // A class the user only teaches has no status: the teacher may reopen any exam for the class.

@@ -71,6 +71,7 @@ Tên file và thư mục dùng tiếng Anh; ngôn ngữ nội dung tài liệu v
 | Làm tiếp đề xuất giao diện: Hôm nay dạy gì ở trang chủ, tiến độ lớp, làm bài từng câu trên PC, ôn tập, lịch học và chuỗi ngày, âm thanh (11/11/2026) | [BD](basic-design/teaching-service.md#làm-tiếp-các-đề-xuất-giao-diện--11112026-chiều) | [DD](detail-design/teaching-service.md#làm-tiếp-các-đề-xuất-giao-diện--11112026-chiều) | [rà soát](testing/ui-polish-2026-11-11.md#đề-xuất-tiếp-theo-đã-làm-cùng-ngày) |
 | Giao diện dễ dùng và sinh động hơn: trang chủ thành viên, mục lục trang lớp, tiến độ làm bài, hiệu ứng luyện tập (11/11/2026) | [BD](basic-design/teaching-service.md#giao-diện-dễ-dùng-và-sinh-động-hơn--11112026) | [DD](detail-design/teaching-service.md#giao-diện-dễ-dùng-và-sinh-động-hơn--11112026) | [rà soát](testing/ui-polish-2026-11-11.md) |
 | Giao diện sáng và tối (10/11/2026) | — | [DD](detail-design/teaching-service.md#giao-diện-sáng-và-tối--10112026) | [rà soát](testing/code-review-2026-11-10.md#gộp-giao-diện-sáng-và-tối) |
+| Tạm dừng đề thi thử và nghe lại audio ở trang kết quả (03/12/2026) | [BD](basic-design/exam-center.md#tạm-dừng-đề-và-nghe-lại-ở-kết-quả--03122026) | [DD](detail-design/phase-3.md#tạm-dừng-đề-và-nghe-lại-ở-kết-quả--03122026) | [kiểm chứng](testing/exam-pause-replay-2026-12-03.md) |
 | Đề JLPT N4 tháng 07/2024, 12/2024, 07/2025 và 12/2025 với bản ghi âm gốc cắt theo câu (27/11/2026; hai đề 2024 thêm 30/11/2026) | [BD](basic-design/exam-center.md#đề-jlpt-n4-tháng-072025--27112026), [biên soạn 07/2024](content-authoring.md#đề-jlpt-n4-tháng-072024-30112026), [biên soạn 12/2024](content-authoring.md#đề-jlpt-n4-tháng-122024-30112026), [biên soạn 07](content-authoring.md#đề-jlpt-n4-tháng-072025-27112026), [biên soạn 12](content-authoring.md#đề-jlpt-n4-tháng-122025-27112026) | [DD](detail-design/phase-3.md#đề-trọn-bộ-ngoài-jlptjp-và-audio-thu-sẵn--27112026) | `tests/jlpt-recorded-tests.test.ts` |
 | Bộ đề JLPT N5, N4 có bản in: đề chính thức 2018, 2012 và đề thi thử Reng cố định (23/11/2026) | [prompt](prompts/jlpt-exam-sets.md), [BD](basic-design/exam-center.md#bộ-đề-có-bản-in--23112026) | [DD](detail-design/phase-3.md#bộ-đề-cố-định-và-bản-in-jlpt--23112026) | [kiểm chứng](testing/jlpt-exam-sets-2026-11-23.md) |
 | Thi đấu cả lớp ngay trên slide, học viên trả lời bằng điện thoại (18/11/2026) | [BD](basic-design/teaching-service.md#thi-đấu-cả-lớp--18112026) | [DD](detail-design/teaching-service.md#thi-đấu-cả-lớp--18112026) | [kiểm chứng](testing/teaching-service.md#thi-đấu-cả-lớp--18112026) |
@@ -88,6 +89,10 @@ Luồng soạn bài được chốt: giáo viên tự soạn theo mẫu, bắt �
 ## Báo cáo kiểm thử và rà soát
 
 Mới nhất ở trên. Mỗi báo cáo ghi trạng thái lúc viết; phần "còn lại" của báo cáo cũ có thể đã được làm ở báo cáo sau.
+
+### 03/12/2026
+
+- Tạm dừng đề thi thử (đồng hồ dừng tại chỗ, làm tiếp) và nghe lại audio từng câu ở trang kết quả: [kiểm chứng và các quyết định](testing/exam-pause-replay-2026-12-03.md).
 
 ### 01/12/2026
 

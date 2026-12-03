@@ -456,6 +456,14 @@ export function isExamTimeUp(startedAt: string, timeLimitMinutes: number, now: D
   return now.getTime() > Date.parse(startedAt) + timeLimitMinutes * 60 * 1000 + EXAM_CLOSE_GRACE_MS;
 }
 
+/**
+ * The time an exam's clock shows: it stands still at the moment of a pause. The time limit, the
+ * section windows and the minute's grace are all judged at this time, not the wall clock's.
+ */
+export function examClockNow(pausedAt: string | null, now: Date) {
+  return pausedAt ? new Date(pausedAt) : now;
+}
+
 /** Handed in by Reng when the time ran out, at the end of the limit. */
 export function isHandedInAtTimeLimit(
   submittedAt: string | null,

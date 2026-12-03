@@ -4,6 +4,7 @@ import { test } from "node:test";
 import { parseAttemptDraft } from "@/lib/assignment";
 import { baseExamTitle, isRetakeTitle, retakeTitle } from "@/lib/exam-library";
 import {
+  examStandingAt,
   finishSection,
   lockExamSections,
   openSectionIndex,
@@ -158,4 +159,47 @@ test("a retake is numbered after the exams of the same title", () => {
   assert.equal(baseExamTitle(`${title} — lần 3`), title);
   assert.equal(isRetakeTitle(title), false);
   assert.equal(isRetakeTitle(`${title} — lần 2`), true);
+});
+
+test("the standing of an exam at a pause says the open section and the time left", () => {
+  const stand = (minutes: number, finishedAt?: string[]) =>
+    examStandingAt({
+      pacing: PACING,
+      startedAt: STARTED,
+      finishedAt,
+      limitMinutes: 115,
+      at: at(minutes),
+    });
+  // 10 minutes in: section 1 (25 minutes) has 15 left; the exam has 105.
+  assert.deepEqual(stand(10), {
+    sectionIndex: 0,
+    sectionLeftMs: 15 * MINUTE,
+    totalLeftMs: 105 * MINUTE,
+  });
+  // 30 minutes in: section 2 opened at 25 and runs to 80; the exam has 85 left.
+  assert.deepEqual(stand(30), {
+    sectionIndex: 1,
+    sectionLeftMs: 50 * MINUTE,
+    totalLeftMs: 85 * MINUTE,
+  });
+  // Section 1 handed in at minute 12 drops its 13 spare minutes: section 2 runs 12 to 67 and
+  // listening 67 to 102, so the exam ends at 102 and has 82 left at minute 20.
+  assert.deepEqual(stand(20, [iso(12)]), {
+    sectionIndex: 1,
+    sectionLeftMs: 47 * MINUTE,
+    totalLeftMs: 82 * MINUTE,
+  });
+  // In listening, the section's time is the exam's time left.
+  assert.deepEqual(stand(100), {
+    sectionIndex: 2,
+    sectionLeftMs: 15 * MINUTE,
+    totalLeftMs: 15 * MINUTE,
+  });
+  // Past the end nothing is left, and the last section stays the open one.
+  assert.deepEqual(stand(200), { sectionIndex: 2, sectionLeftMs: 0, totalLeftMs: 0 });
+  // An exam on a single clock has no section.
+  assert.deepEqual(
+    examStandingAt({ pacing: [], startedAt: STARTED, limitMinutes: 60, at: at(15) }),
+    { sectionIndex: null, sectionLeftMs: null, totalLeftMs: 45 * MINUTE },
+  );
 });

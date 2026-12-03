@@ -28,6 +28,8 @@ export type SyncStatus =
   | "submitted"
   | "closed"
   | "past_due"
+  // The exam's clock was stopped from another tab or device: the server keeps its draft as it is.
+  | "paused"
   | "stale";
 
 // These outcomes stop autosave until the learner reloads the attempt.
@@ -36,6 +38,7 @@ const BLOCKING_STATUSES: readonly SyncStatus[] = [
   "submitted",
   "closed",
   "past_due",
+  "paused",
   "stale",
 ];
 
@@ -120,6 +123,7 @@ const SUBMIT_MESSAGES: Record<string, string> = {
   conflict: "Bài làm vừa được lưu từ tab khác. Tải bản mới nhất rồi nộp lại.",
   closed: "Giáo viên đã đóng bài này nên không nộp được nữa.",
   past_due: "Đã quá hạn và bài không cho nộp muộn.",
+  paused: "Đề đang tạm dừng ở tab hoặc thiết bị khác. Tải lại trang để làm tiếp.",
   not_found: "Không tìm thấy lượt làm bài này.",
 };
 
@@ -292,8 +296,9 @@ export function useDraftSync(options: DraftSyncOptions) {
     [backupLocally, schedule, updateStatus],
   );
 
-  // Saves immediately, e.g. when the learner moves to another question.
-  const flush = useCallback(async () => {
+  // Saves immediately, e.g. when the learner moves to another question. Returns where saving
+  // stands afterwards: "saved" means the server holds everything the learner did.
+  const flush = useCallback(async (): Promise<SyncStatus> => {
     if (timerRef.current !== null) {
       window.clearTimeout(timerRef.current);
       timerRef.current = null;
@@ -301,6 +306,7 @@ export function useDraftSync(options: DraftSyncOptions) {
     if (statusRef.current === "pending" || savingRef.current) {
       await save();
     }
+    return statusRef.current;
   }, [save]);
 
   const retry = useCallback(() => {

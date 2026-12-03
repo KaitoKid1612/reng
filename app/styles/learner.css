@@ -477,6 +477,70 @@
   display: grid;
   gap: 2px;
 }
+/* The clock and the button that stops it share a line. */
+.exam-clock-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+}
+.exam-pause {
+  min-height: 32px;
+  padding: 4px 10px;
+  font-size: 14px;
+}
+/* The page of a paused exam (exam-paused-panel.tsx): where the clock stopped, no questions. */
+.exam-paused h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+}
+.exam-paused-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  max-width: 760px;
+  margin: 12px 0 16px;
+}
+.exam-paused-wide {
+  grid-column: 1 / -1;
+}
+.exam-paused-resume {
+  margin: 16px 0 12px;
+}
+@media (min-width: 700px) {
+  .exam-paused-facts {
+    grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
+  }
+  .exam-paused-wide {
+    grid-column: auto;
+  }
+  /* Without a section the facts are three tiles. */
+  .exam-paused-facts:not(:has(.exam-paused-wide)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .exam-paused-resume .button {
+    width: 100%;
+  }
+}
+.exam-paused-facts > div {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.exam-paused-facts dt {
+  font-size: 13px;
+  color: var(--muted);
+}
+.exam-paused-facts dd {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
 .exam-pacing {
   display: flex;
   flex-wrap: wrap;

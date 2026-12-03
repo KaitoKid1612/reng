@@ -91,7 +91,7 @@ Người dùng muốn đề thi thử đúng như kỳ thi thật: có giờ và
   - Làm xong sớm: bấm **Nộp phần này**, xác nhận (có số câu trống của phần), phần sau bắt đầu ngay với đủ số phút; giờ thừa bỏ đi. Không quay lại phần đã qua.
   - Server cũng khoá: lưu hay nộp đáp án cho phần đã qua hoặc phần chưa tới đều không được nhận.
   - Trang bắt đầu thi ghi số phút từng phần và các quy tắc trên trong một đoạn (thay câu "số phút tính từ lúc bấm Bắt đầu thi" của 27/11/2026).
-- **Làm tiếp:** đồng hồ vẫn chạy khi đóng trang; mở lại thì vào đúng phần đang tới giờ. Đề đã quá giờ mà chưa nộp hiện "Hết giờ, xem kết quả" thay vì "Làm tiếp".
+- **Làm tiếp:** đồng hồ vẫn chạy khi đóng trang; mở lại thì vào đúng phần đang tới giờ. Đề đã quá giờ mà chưa nộp hiện "Hết giờ, xem kết quả" thay vì "Làm tiếp". Từ 03/12/2026 học viên cần nghỉ thì bấm **Tạm dừng** để dừng đồng hồ ([bên dưới](#tạm-dừng-đề-và-nghe-lại-ở-kết-quả--03122026)); đóng trang mà không bấm thì đồng hồ vẫn chạy như phòng thi.
 - **Làm lại:** mỗi đề vẫn một lượt. Chủ lớp có nút **Mở lại** cạnh tên đề trong bảng đề đã mở (mọi loại đề): mở một đề mới cùng câu, cùng thứ tự, tên "… — lần 2", hạn đóng mới. Kết quả lần trước giữ nguyên để so sánh. Lớp tự học tự mở lại được; lớp dạy thì giáo viên quyết khi nào cho làm lại.
 - **Chấm điểm theo mức đỗ JLPT:** cách chấm đã đúng quy tắc đỗ của JLPT N4/N5 từ trước (ngôn ngữ – đọc hiểu /120 sàn 38, nghe hiểu /60 sàn 19, tổng /180 đỗ từ 80 ở N5, 90 ở N4; phải đạt cả ba). Trang kết quả nay trình bày như phiếu điểm: ba dòng, mỗi dòng điểm, mức cần đạt và Đạt/Chưa đạt. Điểm vẫn là ước tính quy đổi theo tỉ lệ câu đúng, vì JLPT chấm theo độ khó từng câu mà Reng không có.
 
@@ -132,6 +132,30 @@ Người dùng hỏi cách chấm, điểm liệt, phần nghe và cấu trúc �
   - **Đề không theo cấu trúc đề thật vẫn ra được nhưng ghi rõ.** Ví dụ đề ghép từ ngân hàng thiếu dạng câu (N5 25/20/20) hoặc đề còn thiếu câu (N4 07/2026: 70 câu). Form Thi thử JLPT, trang bắt đầu thi và phiếu điểm đều ghi "Đề này không theo đúng cấu trúc đề thật (65 câu, đề N5 thật có 67 câu), nên điểm /180 chỉ để tham khảo" (`describeJlptStructureGap`). Đề đúng cấu trúc hiện nay, hoặc đề cũ đủ phần nghe, không có dòng này.
 - **Tờ đề nghe như đề thật (01/12/2026):** câu nghe của đề Reng in "もんだいN　kばん" và lời hướng dẫn của もんだい ở câu đầu; câu hỏi và tình huống chỉ có trong bản ghi, như tờ đề thật. Câu mà bản ghi không đọc câu hỏi thì không vào đề ghép từ ngân hàng ([kiểm chứng](../testing/n4-difficulty-2026-12-01.md)).
 - **Còn khác đề thật:** điểm là tỉ lệ câu đúng quy đổi. JLPT dùng điểm quy đổi theo độ khó từng câu (scaled score), nên đây chỉ là ước tính.
+
+## Tạm dừng đề và nghe lại ở kết quả — 03/12/2026
+
+Người dùng muốn (1) mở lại đề đang làm dở và tạm dừng được, đồng hồ ngừng đếm đúng chỗ đó; (2) ở trang kết quả của đề nghe có nút phát lại audio của từng câu, vì làm xong chỉ thấy đáp án và lời giải mà không có file nghe để đối chiếu. Quyết định cách làm (người dùng giao cho Reng cân nhắc luồng và giao diện):
+
+**Tạm dừng**
+
+- Chỉ đề thi thử có giờ (`assignment_exams`) tạm dừng được; bài luyện thường, luyện hằng ngày không có nút này.
+- **Nút Tạm dừng nằm cạnh đồng hồ** ở thanh dưới ("Phần 1/3: còn 19:58 [⏸ Tạm dừng]"), vì nó là nút của chính đồng hồ; điện thoại giữ đồng hồ và nút trên một dòng. Không có hộp xác nhận (làm tiếp là hoàn tác được). Trang bắt đầu thi nói trước cách nghỉ giữa chừng.
+- Bấm Tạm dừng: Reng lưu bài trước, rồi dừng đồng hồ trên máy chủ. Mất mạng hoặc lưu lỗi thì chưa dừng, đồng hồ vẫn chạy và trang báo rõ; không bao giờ dừng mà mất đáp án.
+- **Trang đề đang tạm dừng không hiện câu hỏi** (câu hỏi cũng không được gửi tới trình duyệt): đồng hồ đã dừng thì không ai được xem đề hay làm thêm. Trang ghi giờ dừng, phần đang ở, **còn lại của phần**, **còn lại cả đề**, số câu đã trả lời, nút **Làm tiếp** lớn. Mở lại trang, đổi máy, tải lại vẫn thấy đúng trang này.
+- **Làm tiếp:** đồng hồ chạy tiếp đúng từ số giây còn lại lúc dừng, không tính thời gian nghỉ. Trang Luyện đề ghi "Đang tạm dừng, đồng hồ chưa chạy" cạnh nút Làm tiếp.
+- **Giờ đóng đề của lớp không dừng:** tạm dừng không kéo dài hạn đóng đề. Tới hạn mà chưa làm tiếp thì Reng nộp các câu đã lưu như mọi đề quá hạn; trang tạm dừng ghi giờ đóng đề.
+- Tab cũ còn hiện câu hỏi của đề đã dừng ở nơi khác không lưu thêm được: báo "Đề đang tạm dừng ở tab hoặc thiết bị khác" và nút Tải lại.
+- **Tạm dừng khi đang ở phần nghe:** được phép. Audio và đếm giây chọn đáp án dừng ngay. Câu đang phát dở **không tính là đã nghe**, nên làm tiếp thì phát lại từ đầu câu đó; câu đã nghe xong (đang trong giây chọn đáp án) coi như đã nghe, phần nghe đi tiếp từ câu sau. Trang tạm dừng nói rõ phần nghe sẽ phát từ câu số mấy. Bấm Làm tiếp là phần nghe phát ngay, nên chuẩn bị tai nghe trước khi bấm. Cái giá: học viên có thể bấm Tạm dừng giữa một câu để nghe câu đó lần nữa; số lần nghe chỉ để tham khảo, không quyết điểm. Muốn chặt như phòng thi thì khoá nút này trong phần nghe (người dùng quyết).
+
+**Nghe lại ở trang kết quả**
+
+- Mỗi câu nghe có trình phát ngay dưới câu hỏi và trước đáp án, lời nghe: **Nghe lại**, **Lùi 5 giây**, **Chậm 0,75x**. Nghe bao nhiêu lần cũng được, không tính lượt nghe, không đổi điểm. Bắt đầu một clip thì clip khác đang phát dừng.
+- Trong bảng "Câu đúng theo phần" dòng Nghe hiểu có link **Nghe lại từng câu** nhảy tới câu nghe đầu tiên của phần xem lại (đề 67 câu có 24 câu nghe ở cuối danh sách). Không thêm câu chú thích nào khác, theo yêu cầu "không chú thích" ngày 27/11/2026.
+- Có ở mọi trang kết quả có câu nghe và ở lịch sử bài hằng ngày (cùng thành phần `ResultRow`); chỉ hiện sau khi học viên được xem đáp án.
+- Link nghe bản ghi gốc trên jlpt.jp của đề chính thức vẫn còn.
+
+Chi tiết ở [DD](../detail-design/phase-3.md#tạm-dừng-đề-và-nghe-lại-ở-kết-quả--03122026); kiểm chứng ở [báo cáo](../testing/exam-pause-replay-2026-12-03.md).
 
 ## Không làm
 
