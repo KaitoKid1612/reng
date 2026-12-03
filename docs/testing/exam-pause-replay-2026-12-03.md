@@ -32,6 +32,17 @@ Người dùng muốn: (1) mở lại đề làm dở và **tạm dừng** đư�
   - Sửa hai số cũ của `exam-center.spec.ts` không do đợt này: bản in đề JLPT 13 → 14 dòng và "Thêm đề có sẵn của Reng" 11 → 12 đề (10 → 11 sau khi thêm một đề), vì đề N5 07/2024 mới thêm ở các commit trước.
 - **Xem giao diện thật (trình duyệt headless, dữ liệu local):** trang đề đang tạm dừng, thanh đồng hồ có nút Tạm dừng, trang kết quả có trình phát; ở 1280 và 1920 (máy tính) rồi 390 (điện thoại), nền sáng và tối. Các chỗ đã sửa sau khi xem: ô thông tin xuống dòng xấu (lưới `2fr 1fr 1fr 1fr` từ 700px, hai cột trên điện thoại), khoảng cách trên nút Làm tiếp, nút Làm tiếp chiếm cả bề rộng trên điện thoại, bỏ câu gợi ý thừa. Console và lỗi trang trong luồng thật sạch.
 
+## Duyệt như học viên (03/12/2026)
+
+Đi lại cả luồng như một học viên làm đề ngay trước kỳ thi, bằng trình duyệt thật ở 1440 px rồi 390 px: Luyện đề → trang bắt đầu thi → làm → Tạm dừng → trang tạm dừng → Luyện đề → Làm tiếp → nộp từng phần → phần nghe → nộp bài → kết quả → nghe lại (cả nền tối). Tìm ra và đã sửa:
+
+| Thấy gì | Sửa |
+|---|---|
+| Trang tạm dừng: ô "Còn lại của phần này" xuống dòng, cao hơn các ô khác (bảng bị giới hạn 760 px) | Nhãn ngắn "Phần này còn", "Cả đề còn"; bảng rộng tới 880 px |
+| Điện thoại: thanh tiến độ ở thanh dưới bị bóp còn vài điểm ảnh | Thanh có chiều rộng tối thiểu và tự xuống dòng khi hết chỗ |
+| Bấm "Nộp phần 2" là audio phát ngay mà hộp xác nhận không báo, trong khi phần nghe không tạm dừng được | Hộp xác nhận báo trước: audio phát ngay, một lần mỗi câu, không tạm dừng, đeo tai nghe và chỉnh âm lượng trước |
+| Trang bắt đầu thi: hai dòng về tạm dừng và phần nghe lặp ý | Gộp và rút gọn |
+
 ## Chưa làm, ghi lại
 
 - **Giáo viên xem bài của học viên** chưa có trình phát (kết quả của họ là trang khác); việc học viên tự đối chiếu mới là yêu cầu.

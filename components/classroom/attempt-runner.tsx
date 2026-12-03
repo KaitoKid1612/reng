@@ -711,7 +711,9 @@ export function AttemptRunner({
                 ? `Còn ${blankToAnswer} câu${openWindow ? " của phần này" : ""} chưa trả lời; câu trống tính 0 điểm.`
                 : `Bạn đã trả lời tất cả câu hỏi${openWindow ? " của phần này" : ""}.`}{" "}
               {!isLastSection &&
-                "Phần sau bắt đầu ngay với đủ giờ của nó; không quay lại phần này được."}
+                (windows[sectionIndex + 1]?.section === "listening"
+                  ? "Phần sau là Nghe hiểu: audio phát ngay khi bạn nộp, mỗi câu một lần và không tạm dừng được. Hãy đeo tai nghe và chỉnh âm lượng trước; không quay lại phần này được."
+                  : "Phần sau bắt đầu ngay với đủ giờ của nó; không quay lại phần này được.")}
               {isLastSection &&
                 (mode === "test"
                   ? "Sau khi nộp không sửa được câu trả lời."

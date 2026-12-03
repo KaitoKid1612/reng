@@ -391,7 +391,7 @@ Thiết kế ở [BD](../basic-design/exam-center.md#tạm-dừng-đề-và-nghe
 
 **Trình duyệt**
 
-- `ExamTimer`: nút Tạm dừng cạnh đồng hồ (`onPause`, `isPausing`, `isPauseDisabled`; không có `onPause` thì không hiện nút). `AttemptRunner.handlePause`: (1) `flush()` (nay trả trạng thái lưu) - khác `saved` thì dừng việc tạm dừng và báo lỗi; (2) POST `/pause`; (3) `router.refresh()`. Nếu bước nào hỏng, đồng hồ chưa dừng và đề tiếp tục ở trang này. Trong phần nghe (`openWindow.section === "listening"`) runner không truyền `onPause`, nên nút không hiện; mã `listening` từ máy chủ hiện câu "Phần nghe không tạm dừng được, như ở phòng thi." (chỉ gặp khi đồng hồ máy lệch hoặc gọi API trực tiếp).
+- `ExamTimer`: nút Tạm dừng cạnh đồng hồ (`onPause`, `isPausing`, `isPauseDisabled`; không có `onPause` thì không hiện nút). `AttemptRunner.handlePause`: (1) `flush()` (nay trả trạng thái lưu) - khác `saved` thì dừng việc tạm dừng và báo lỗi; (2) POST `/pause`; (3) `router.refresh()`. Nếu bước nào hỏng, đồng hồ chưa dừng và đề tiếp tục ở trang này. Hộp xác nhận nộp phần (`submit-confirm`) đổi lời khi `windows[sectionIndex + 1].section === "listening"`: báo audio phát ngay, một lần mỗi câu, không tạm dừng được. Trong phần nghe (`openWindow.section === "listening"`) runner không truyền `onPause`, nên nút không hiện; mã `listening` từ máy chủ hiện câu "Phần nghe không tạm dừng được, như ở phòng thi." (chỉ gặp khi đồng hồ máy lệch hoặc gọi API trực tiếp).
 - Trang `/assignments/[id]`: lượt có `pausedAt` hiện `ExamPausedPanel` thay `AttemptRunnerLoader`; `items` không truyền xuống trình duyệt. `ResumeAttemptButton` gọi `/resume` rồi `router.refresh()`; runner dựng lại với đồng hồ đã dịch.
 - `use-draft-sync`: trạng thái `paused` (chặn lưu, báo và có nút Tải lại).
 

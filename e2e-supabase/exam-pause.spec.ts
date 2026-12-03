@@ -90,8 +90,7 @@ test("a learner pauses an exam, finds it waiting and goes on with the clock wher
   const facts = page.locator(".exam-paused-facts");
   await expect(facts).toContainText("Phần 1/3: Chữ Hán – từ vựng");
   await expect(facts).toContainText("1/67 câu");
-  const left =
-    (await facts.locator("div", { hasText: "Còn lại của phần này" }).textContent()) ?? "";
+  const left = (await facts.locator("div", { hasText: "Phần này còn" }).textContent()) ?? "";
   const examPath = new URL(page.url()).pathname;
 
   const submission = await adminClient()
@@ -139,6 +138,14 @@ test("a learner pauses an exam, finds it waiting and goes on with the clock wher
   // through as in the exam room: it has no pause button, and the server refuses a direct request.
   for (const part of [1, 2]) {
     await page.getByRole("button", { name: "Nộp phần này", exact: true }).click();
+    // The part before listening says what is coming: the audio plays at once and cannot be paused.
+    const confirm = page.locator(".submit-confirm");
+    if (part === 2) {
+      await expect(confirm).toContainText("Phần sau là Nghe hiểu");
+      await expect(confirm).toContainText("không tạm dừng được");
+    } else {
+      await expect(confirm).not.toContainText("không tạm dừng được");
+    }
     await page.getByRole("button", { name: `Nộp phần ${part}`, exact: true }).click();
     await expect(page.locator(".exam-section-head")).toContainText(`Phần ${part + 1}/3`);
     if (part === 1) {

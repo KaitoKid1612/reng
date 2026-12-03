@@ -44,13 +44,13 @@ export function ExamPausedPanel({
               </dd>
             </div>
             <div>
-              <dt>Còn lại của phần này</dt>
+              <dt>Phần này còn</dt>
               <dd>{formatExamClock(section.leftMs)}</dd>
             </div>
           </>
         )}
         <div>
-          <dt>Còn lại của cả đề</dt>
+          <dt>Cả đề còn</dt>
           <dd>{formatExamClock(summary.totalLeftMs)}</dd>
         </div>
         <div>

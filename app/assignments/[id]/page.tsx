@@ -299,13 +299,13 @@ export default async function AssignmentPage({ params }: AssignmentPageProps) {
                     <li>Làm xong sớm: bấm Nộp phần này để sang phần sau ngay.</li>
                     <li>Không quay lại phần đã qua.</li>
                     <li>
-                      Cần nghỉ giữa chừng: bấm Tạm dừng, đồng hồ dừng tại chỗ và câu hỏi được ẩn;
-                      Làm tiếp thì đồng hồ chạy tiếp. Giờ đóng đề của lớp không dừng theo.
+                      Cần nghỉ giữa chừng: bấm Tạm dừng, đồng hồ dừng và câu hỏi được ẩn; Làm tiếp
+                      thì chạy tiếp. Giờ đóng đề của lớp không dừng theo.
                     </li>
                     <li>
-                      Phần nghe phát liền một mạch như phòng thi: mỗi câu một lần, sau đó vài giây
-                      chọn đáp án rồi tự sang câu sau. Phần nghe không tạm dừng được, nên nghỉ trước
-                      khi sang phần này.
+                      Phần nghe phát liền một mạch như phòng thi: mỗi câu một lần, vài giây chọn đáp
+                      án rồi tự sang câu sau, và không tạm dừng được, nên nghỉ trước khi sang phần
+                      này.
                     </li>
                   </ul>
                 </>
