@@ -156,7 +156,7 @@ test("a class owner opens the fixed Reng exam once and prints its booklets; a le
   const prints = page.locator("section", {
     has: page.getByRole("heading", { name: "Bản in đề JLPT" }),
   });
-  await expect(prints.locator(".exam-library-row")).toHaveCount(13);
+  await expect(prints.locator(".exam-library-row")).toHaveCount(14);
 
   const email = `print-learner-${RUN_ID}-${Date.now()}@reng.local`;
   await createConfirmedStudent(email, "learner-password-1", "Học viên in");
@@ -242,7 +242,7 @@ test("a class owner adds a whole JLPT test that ships with Reng and opens it, wi
   // An empty library shows the tests it can add, unfolded.
   await expect(section).toContainText("Thư viện chưa có đề.");
   const addable = section.locator(".exam-library-add");
-  await expect(addable.locator("summary")).toHaveText("Thêm đề có sẵn của Reng (11 đề)");
+  await expect(addable.locator("summary")).toHaveText("Thêm đề có sẵn của Reng (12 đề)");
   const test202407 = addable.locator(".exam-library-row", {
     hasText: "Đề JLPT N4 tháng 07/2024",
   });
@@ -251,7 +251,7 @@ test("a class owner adds a whole JLPT test that ships with Reng and opens it, wi
   await page.waitForURL(/\/exams\?(added|error)=/, { timeout: 60_000 });
   expect(new URL(page.url()).searchParams.get("error")).toBeNull();
   await expect(section.getByText("Đã thêm đề vào thư viện của lớp.")).toBeVisible();
-  await expect(addable.locator("summary")).toHaveText("Thêm đề có sẵn của Reng (10 đề)");
+  await expect(addable.locator("summary")).toHaveText("Thêm đề có sẵn của Reng (11 đề)");
 
   // The class pins the teacher's own published copy, closed to learners until the real test.
   const pinned = await adminClient()
