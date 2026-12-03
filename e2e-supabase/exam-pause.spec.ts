@@ -172,6 +172,8 @@ test("a learner pauses an exam, finds it waiting and goes on with the clock wher
   await page.waitForURL(/\/results/);
 
   // The result keeps the clips: each listening question plays again beside its answer.
+  // The review shows one question at a time; the whole list is one click away.
+  await page.getByRole("button", { name: "Cả bài", exact: true }).click();
   const replays = page.locator(".result-row .listening-player");
   await expect(replays).toHaveCount(24);
   await expect(page.getByRole("button", { name: "Nghe lại" })).toHaveCount(24);

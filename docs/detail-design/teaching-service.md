@@ -361,7 +361,7 @@ Rà soát luồng soạn → giao → làm bài → slide: [báo cáo](../testin
 - `getStudentDetail` (`lib/server/reports.ts`) trả thêm `dailyDays`, dựng từ các dòng bài đã có (giáo viên thấy điểm ngay), giới hạn từ `joined_at` tới `left_at` hoặc hôm nay.
 - Component (`components/daily-history/`): `DailyStatTiles`, `DailyScoreChart` (dùng `ScoreColumnChart`, `CHART_DAYS = 30`), `DailyDayChips` (chú thích màu, ô `.day-chip` có `aria-current="date"`, tên đọc màn hình gồm ngày đầy đủ và kết quả). CSS ở `app/charts.css` (`.band-legend`, `.day-chips`, `.day-chip`, `.day-figures`, `.day-heading`, `.day-steps`).
 - `app/classes/[id]/daily-practice/page.tsx`: tham số `day` (YYYY-MM-DD, sai hoặc thiếu thì lấy ngày mới nhất) và `outcome`. Ngày đã chọn dùng `getStudentResults`, nên điểm và đáp án qua cùng cổng `isFeedbackAvailable` như trang kết quả. Link ô ngày và cột có `#daily-day`.
-- `components/classroom/result-row.tsx` (`ResultRow`) tách từ trang kết quả để trang kết quả và trang ngày dùng chung. `outcomeHref` nối `&outcome=` khi đường dẫn đã có query.
+- `components/classroom/result-row.tsx` (`ResultRow`) tách từ trang kết quả để trang kết quả và trang ngày dùng chung. `outcomeHref` nối `&outcome=` khi đường dẫn đã có query. Từ 03/12/2026 cả hai trang đưa danh sách qua `ResultReviewList` (xem [Xem lại kết quả từng câu](phase-3.md#xem-lại-kết-quả-từng-câu--03122026)).
 - Trang giáo viên `app/teach/classes/[id]/students/[uid]/page.tsx`: tham số `day`; link ngày là `?day=…#assignment-<id>`, mỗi `details.student-assignment` có `id` tương ứng và bài của ngày được chọn mở sẵn khi không lọc Đúng/Sai.
 
 ## Hôm nay học gì — 03/11/2026

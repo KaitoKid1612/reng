@@ -401,3 +401,20 @@ Thiết kế ở [BD](../basic-design/exam-center.md#tạm-dừng-đề-và-nghe
 - Mỗi `ResultRow` có `id="result-q<số câu>"`; `JlptResult` nhận `listeningHref` và thêm link "Nghe lại từng câu" vào dòng Nghe hiểu của "Câu đúng theo phần". Link nhắm câu nghe đầu tiên còn hiện sau khi lọc (Đúng/Sai).
 
 **Kiểm thử:** `tests/exam-pause-migration.test.ts` (PGlite), `tests/exam-pause.test.ts` (kể cả `isPauseLockedAt`), `tests/exam-sections.test.ts`, `e2e-supabase/exam-pause.spec.ts`; [báo cáo](../testing/exam-pause-replay-2026-12-03.md).
+
+## Xem lại kết quả từng câu — 03/12/2026
+
+Thiết kế ở [BD](../basic-design/exam-center.md#xem-lại-kết-quả-từng-câu--03122026). Chỉ đổi giao diện; không có migration, RPC hay thay đổi quyền.
+
+- `components/classroom/result-review-list.tsx` (server): `ResultReviewList({ items, grammarLinks })` dựng `ResultRow` cho từng câu ở máy chủ rồi đưa cho `ResultReview` dưới dạng `entries` (`id`, `number`, `isCorrect`, `isBlank`, `sectionLabel` từ `JLPT_SECTION_SHORT_LABELS`, `node`). `key` là danh sách số câu, nên đổi bộ lọc thì thành phần dựng lại và bắt đầu từ câu sai đầu tiên của tập mới.
+- `components/classroom/result-review.tsx` (client): trạng thái `view` (`single` | `all`, lưu `localStorage` khóa `reng-review-view`) và `index` (vị trí trong `entries`). Chỉ câu hiện tại được dựng (`!isSingle || position === index`), nên đổi câu thì `ListeningPlayer` của câu cũ bị gỡ và dọn dẹp tự dừng audio; ở chế độ Cả bài mọi câu được dựng.
+  - Sau khi hydrate: điện thoại (`max-width: 600px`) luôn `single` và gập Danh sách câu; nơi khác đọc lựa chọn đã lưu.
+  - Hash `#result-q<số>` đọc lúc mount và ở `hashchange` (link "Nghe lại từng câu"); chọn câu rồi cuộn tới `id="result-q<số>"` của `ResultRow`. `select` đổi hash bằng `history.replaceState`, không sinh sự kiện.
+  - `scrollRef`: `"row"` (tới hash, đổi chế độ) cuộn tới câu; `"top"` (nút, phím) chỉ cuộn khi hàng nút trên đã ra khỏi màn hình, và dùng chính câu làm điểm neo khi hàng nút trên bị ẩn (điện thoại).
+  - Phím ← → (chỉ ở `single`, bỏ qua khi gõ trong ô nhập, có phím bổ trợ, hoặc ở `[role=slider]`).
+  - Câu sai trước/tiếp: tìm trong `wrongIndexes`, nút vô hiệu ở hai đầu (không vòng lại).
+- Danh sách câu tái dùng `.question-map` và `.question-map-grid` của trang làm bài (✓/✗ trong `.question-map-mark`); CSS riêng `result-review-*`, `result-map-*` ở `app/styles/questions.css`. Nút gạt dùng lại `.attempt-view-toggle` (ẩn ở điện thoại), đặt tuyệt đối ở dòng tiêu đề của Danh sách câu để các ô số dùng được hết bề rộng.
+- Dùng ở `app/assignments/[id]/results/page.tsx` và `app/classes/[id]/daily-practice/page.tsx`. Trang chi tiết học viên của giáo viên giữ danh sách nhóm thu gọn như cũ (`ResultRow` trực tiếp).
+
+**Kiểm thử:** `e2e-supabase/result-review.spec.ts`; `exam-pause.spec.ts` và `listening.spec.ts` bấm Cả bài trước khi đếm mọi câu; [báo cáo](../testing/result-review-2026-12-03.md).
+

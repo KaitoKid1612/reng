@@ -4,7 +4,8 @@ import Link from "next/link";
 import { describeAssignmentKind } from "@/components/classroom/assignment-labels";
 import { JlptResult } from "@/components/classroom/jlpt-result";
 import { QuestionCredits } from "@/components/classroom/question-credits";
-import { replayAudioOf, resultRowId, ResultRow } from "@/components/classroom/result-row";
+import { ResultReviewList } from "@/components/classroom/result-review-list";
+import { replayAudioOf, resultRowId } from "@/components/classroom/result-row";
 import { buttonVariants } from "@/components/ui/button";
 import { OutcomeFilter } from "@/components/ui/outcome-filter";
 import { ScoreRing } from "@/components/ui/score-ring";
@@ -255,14 +256,7 @@ export default async function ResultsPage({ params, searchParams }: ResultsPageP
               Hiển thị {visibleItems.length} / {view.items.length} câu.
             </p>
 
-            {visibleItems.map(({ item, number }) => (
-              <ResultRow
-                key={item.view.id}
-                item={item}
-                number={number}
-                grammarLinks={grammarLinks}
-              />
-            ))}
+            <ResultReviewList items={visibleItems} grammarLinks={grammarLinks} />
             <QuestionCredits credits={view.items.map((item) => item.view.credit)} />
           </section>
         </>

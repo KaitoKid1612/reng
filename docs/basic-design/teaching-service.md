@@ -295,7 +295,7 @@ Kiểm tra từng dạng (trắc nghiệm một/nhiều đáp án, điền từ 
 
 Theo phản hồi của giáo viên pilot (chữ sát nhau, khó tìm câu sai):
 
-- Trang kết quả của học viên và trang chi tiết học viên của giáo viên có bộ lọc **Tất cả / Sai / Đúng** kèm số câu; số thứ tự câu giữ theo bài. Bộ lọc là đường dẫn (`?outcome=wrong|correct`), tải lại hay gửi link vẫn giữ.
+- Trang kết quả của học viên và trang chi tiết học viên của giáo viên có bộ lọc **Tất cả / Sai / Đúng** kèm số câu; số thứ tự câu giữ theo bài. Bộ lọc là đường dẫn (`?outcome=wrong|correct`), tải lại hay gửi link vẫn giữ. **Từ 03/12/2026** trang kết quả của học viên và lịch sử bài hằng ngày không xếp mọi câu thành một danh sách dài mà xem lại từng câu một (xem [Xem lại kết quả từng câu](exam-center.md#xem-lại-kết-quả-từng-câu--03122026)).
 - Trang chi tiết học viên gom mỗi bài giao thành một nhóm thu gọn (tiêu đề có "N sai / M câu" hoặc "chưa nộp"); không lọc thì chỉ mở bài mới nhất đã nộp, khi lọc thì mở mọi bài có câu khớp. Mỗi câu hiện nhãn Đúng/Sai, đề, câu trả lời và đáp án trên các dòng riêng.
 - Thanh điều hướng không bẻ đôi tên mục; khi không đủ chỗ, cả mục xuống hàng.
 

@@ -1,7 +1,7 @@
 import { cache } from "react";
 import Link from "next/link";
 
-import { ResultRow } from "@/components/classroom/result-row";
+import { ResultReviewList } from "@/components/classroom/result-review-list";
 import { DailyDayChips } from "@/components/daily-history/daily-day-chips";
 import { DailyScoreChart } from "@/components/daily-history/daily-score-chart";
 import { DailyStatTiles } from "@/components/daily-history/daily-stat-tiles";
@@ -190,9 +190,7 @@ function DayResult({ day, view, grammarLinks, path, outcome, now }: DayResultPro
       <p role="status" className="small muted">
         Hiển thị {visible.length} / {view.items.length} câu.
       </p>
-      {visible.map(({ item, number }) => (
-        <ResultRow key={item.view.id} item={item} number={number} grammarLinks={grammarLinks} />
-      ))}
+      <ResultReviewList items={visible} grammarLinks={grammarLinks} />
     </>
   );
 }

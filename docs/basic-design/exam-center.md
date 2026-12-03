@@ -157,6 +157,22 @@ Người dùng muốn (1) mở lại đề đang làm dở và tạm dừng đư
 
 Chi tiết ở [DD](../detail-design/phase-3.md#tạm-dừng-đề-và-nghe-lại-ở-kết-quả--03122026); kiểm chứng ở [báo cáo](../testing/exam-pause-replay-2026-12-03.md).
 
+## Xem lại kết quả từng câu — 03/12/2026
+
+Người dùng xem trang kết quả của một đề trên production (`/assignments/<id>/results#result-q58`) và nói: tìm câu sai rồi xem từng câu trong một danh sách dài như vậy thì xấu, không nắm được. Một đề 67–85 câu thành 67–85 thẻ dài (có bản dịch lời nghe, giải thích), nên học viên phải cuộn rất xa và không biết mình còn bao nhiêu câu sai.
+
+Cách làm, dùng chung cho trang kết quả và lịch sử bài hằng ngày:
+
+- **Mặc định xem từng câu một, mở ở câu sai đầu tiên** (đúng hết thì ở câu 1). Học viên vào thẳng chỗ cần học.
+- **Danh sách câu** ở trên cùng, luôn mở trên máy tính: mọi câu là một ô số có ✓ (đúng) hoặc ✗ (sai), màu xanh hoặc đỏ nhưng không dựa vào màu. Đề JLPT chia theo phần (Chữ Hán – từ vựng, Ngữ pháp – đọc hiểu, Nghe hiểu) kèm "sai N" của từng phần; bài thường là một nhóm. Bấm ô để tới câu đó. Điện thoại gập sẵn để câu hỏi không bị đẩy xuống.
+- **Chuyển câu:** hàng nút ở trên và dưới câu: **Câu trước / Câu sau**, và **Câu sai trước / Câu sai tiếp** đi thẳng qua các câu sai, bỏ qua câu đúng; dòng giữa ghi "Câu 58 · câu sai thứ 43/49". Phím ← → chuyển câu. Bấm nút ở dưới một câu dài thì câu mới được đưa lên đầu màn hình. Điện thoại chỉ giữ hàng nút ở dưới câu (hàng ở trên chỉ làm câu hỏi xuống thấp hơn).
+- **Địa chỉ giữ chỗ:** chuyển câu thì địa chỉ đổi thành `#result-q<số>`; tải lại hoặc gửi link vẫn mở đúng câu. Link "Nghe lại từng câu" ở bảng điểm dùng đúng cơ chế này (tới câu nghe đầu tiên).
+- **Cả bài:** nút gạt Từng câu / Cả bài (nhớ theo trình duyệt, như trang làm bài) đưa danh sách dài trở lại cho ai muốn xem một lượt; bấm ô số thì cuộn tới câu. Điện thoại luôn xem từng câu.
+- **Bộ lọc Tất cả / Sai / Đúng giữ nguyên** (đường dẫn `?outcome=`): lọc "Sai" thì Danh sách câu và việc chuyển câu chỉ gồm câu sai. Dòng "Hiển thị n / m câu." giữ nguyên.
+- Mỗi câu vẫn là `ResultRow` cũ (đáp án của bạn, đáp án đúng, lời nghe, giải thích, link ôn mẫu, nút Nghe lại). Chuyển câu thì phát audio đang chạy dừng, vì câu cũ bị gỡ khỏi trang.
+
+Chi tiết ở [DD](../detail-design/phase-3.md#xem-lại-kết-quả-từng-câu--03122026); kiểm chứng ở [báo cáo](../testing/result-review-2026-12-03.md).
+
 ## Không làm
 
 - Học viên tự mở đề ở lớp mình không làm chủ: cần thêm migration. Người dùng chọn để giáo viên mở.

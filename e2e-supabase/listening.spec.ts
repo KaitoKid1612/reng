@@ -325,6 +325,8 @@ test("practice assignments keep listen counts and the report flags weak listenin
   await student.getByRole("button", { name: "Xác nhận nộp", exact: true }).click();
   await student.waitForURL(/\/results$/);
   await expect(student.locator(".score-ring")).toContainText("100%");
+  // The review shows one question at a time; both transcripts are on the page in the whole list.
+  await student.getByRole("button", { name: "Cả bài", exact: true }).click();
   await expect(student.locator(".transcript")).toHaveText([
     `Lời nghe: ${LISTEN.transcript} (bạn đã nghe 1 lần)`,
     `Lời nghe: ${DICTATION.transcript} (bạn đã nghe 6 lần)`,

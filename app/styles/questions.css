@@ -390,6 +390,85 @@
   font-size: 17px;
   white-space: pre-line;
 }
+/* The review of graded answers (result-review.tsx): the map of every question, one question at a
+   time with buttons to the next wrong one, or the whole list. */
+.result-review-head {
+  position: relative;
+  margin-bottom: 8px;
+}
+.result-review-head .result-map {
+  margin-bottom: 0;
+}
+/* The switch sits on the line of the map's title, so the chips can use the whole width. */
+.result-review-head .attempt-view-toggle {
+  position: absolute;
+  top: 2px;
+  right: 0;
+}
+.result-map-group + .result-map-group {
+  margin-top: 4px;
+}
+.result-map-label {
+  margin: 8px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+.result-map-label .muted {
+  font-weight: 400;
+}
+.result-map .question-map-grid {
+  grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+  padding-bottom: 4px;
+}
+.result-review-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin: 12px 0;
+  scroll-margin-top: 88px;
+}
+.result-review-step,
+.result-review-wrong {
+  display: flex;
+  gap: 8px;
+}
+.result-review-position {
+  flex: 1 1 160px;
+  margin: 0;
+  font-weight: 600;
+  text-align: center;
+}
+.result-review-position .muted {
+  font-weight: 400;
+  font-size: 14px;
+}
+.result-review-nav .button {
+  gap: 4px;
+  padding-inline: 14px;
+}
+/* A phone shows one question at a time whatever was chosen, so the list view's switch is hidden
+   there (the runner's switch does the same), and the buttons above the question are left out:
+   the question starts right under the folded map and the buttons below it do the walking. */
+@media (max-width: 600px) {
+  .result-review-head .attempt-view-toggle,
+  .result-review-nav[data-where="top"] {
+    display: none;
+  }
+  .result-review-nav {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .result-review-position {
+    flex: none;
+    order: -1;
+  }
+  .result-review-step .button,
+  .result-review-wrong .button {
+    flex: 1 1 0;
+  }
+}
 /* Pills that filter a list, such as answers by outcome; the current one is filled. */
 .filter-pills {
   display: flex;
