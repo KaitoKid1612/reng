@@ -23,6 +23,7 @@ import {
 import { describeParticleSlip, gradeAttempt } from "@/lib/grading/grade";
 import { grammarRefs } from "@/lib/grammar-links";
 import { answerSecondsFor, examBookletPrompts } from "@/lib/exam-listening";
+import { isPauseLockedAt } from "@/lib/exam-pause";
 import { lockExamSections } from "@/lib/exam-sections";
 import {
   EXAM_CLOSE_GRACE_MS,
@@ -646,17 +647,49 @@ const pauseResultSchema = z
 
 /**
  * Stops the clock of the learner's open exam attempt (pause_attempt). The page saves the draft
- * first: while paused the server refuses saves, and the page shows no questions.
+ * first: while paused the server refuses saves, and the page shows no questions. The listening
+ * section of an exam taken section by section cannot be paused: its recording runs straight
+ * through as in the exam room, so the answer is `listening` and the clock keeps running.
  */
 export async function pauseAttempt(userId: string, submissionId: string) {
   if (!z.uuid().safeParse(submissionId).success) {
     return { status: "not_found" as const };
+  }
+  const submission = await loadOwnedSubmission(userId, submissionId);
+  if (
+    submission.status === "in_progress" &&
+    !submission.paused_at &&
+    (await isInListeningSection(submission, new Date()))
+  ) {
+    return { status: "listening" as const };
   }
   return callRpc(
     "pause_attempt",
     { p_user_id: userId, p_submission_id: submissionId },
     pauseResultSchema,
   );
+}
+
+async function isInListeningSection(submission: SubmissionRow, now: Date) {
+  const exam = (await listAssignmentExams([submission.assignment_id])).get(
+    submission.assignment_id,
+  );
+  if (!exam) {
+    return false;
+  }
+  const items = await loadAssignmentItems(submission.assignment_id);
+  return isPauseLockedAt({
+    pacing: planExamPacing(
+      exam.level,
+      exam.timeLimitMinutes,
+      items.map((item) => jlptSectionOf(item)),
+      submission.started_at,
+    ),
+    startedAt: submission.started_at,
+    finishedAt: parseStoredDraft(items, submission.draft_answers).finishedSections,
+    limitMinutes: exam.timeLimitMinutes,
+    at: now,
+  });
 }
 
 /** Starts the paused clock again where it stopped (resume_attempt moves the attempt's start on). */

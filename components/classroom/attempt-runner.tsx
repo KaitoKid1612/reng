@@ -39,10 +39,7 @@ import { formatStudyDateTime } from "@/lib/study-days";
 import type { GrammarLinks } from "@/lib/grammar-links";
 import type { ExamPacingStep } from "@/lib/jlpt";
 import type { CheckedAnswer } from "@/lib/practice-progress";
-import type {
-  ExamListeningRunHandle,
-  ListeningClip,
-} from "@/components/classroom/exam-listening-run";
+import type { ListeningClip } from "@/components/classroom/exam-listening-run";
 import type { AttemptView } from "@/components/classroom/attempt-view";
 import type { QuestionMapItem } from "@/components/classroom/question-map";
 import type { SyncStatus } from "@/components/classroom/use-draft-sync";
@@ -180,7 +177,6 @@ export function AttemptRunner({
   // paused exam instead of this runner.
   const [isPausing, setIsPausing] = useState(false);
   const [pauseMessage, setPauseMessage] = useState("");
-  const listeningRunRef = useRef<ExamListeningRunHandle>(null);
   const listRef = useRef<HTMLOListElement>(null);
   const sectionTopRef = useRef<HTMLDivElement>(null);
   const isReadOnly = READ_ONLY_STATUSES.includes(sync.status) || isSubmitting;
@@ -445,23 +441,15 @@ export function AttemptRunner({
     );
   }
 
-  // "Tạm dừng": stop the listening run, save everything, then stop the clock on the server. The
-  // page is refreshed into the paused view; if any step fails the exam goes on here, its clock
-  // never having stopped.
+  // "Tạm dừng": save everything, then stop the clock on the server. The page is refreshed into the
+  // paused view; if any step fails the exam goes on here, its clock never having stopped. The
+  // listening section has no pause (no button here, and the server refuses it).
   async function handlePause() {
     if (!exam || isPausing || isReadOnly) {
       return;
     }
     setIsPausing(true);
     setPauseMessage("");
-    // A clip cut off by the pause is not counted as heard: it plays again when the exam goes on.
-    const cutOff = listeningRunRef.current?.interrupt() ?? null;
-    if (cutOff) {
-      sync.updateDraft((current) => ({
-        ...current,
-        listens: { ...current.listens, [cutOff]: Math.max(0, (current.listens[cutOff] ?? 0) - 1) },
-      }));
-    }
     const saving = await sync.flush();
     if (saving !== "saved") {
       setIsPausing(false);
@@ -484,7 +472,11 @@ export function AttemptRunner({
         router.refresh();
         return;
       }
-      setPauseMessage("Chưa tạm dừng được. Bạn thử lại nhé.");
+      setPauseMessage(
+        code === "listening"
+          ? "Phần nghe không tạm dừng được, như ở phòng thi."
+          : "Chưa tạm dừng được. Bạn thử lại nhé.",
+      );
     } catch {
       setPauseMessage("Mất kết nối nên chưa tạm dừng được. Kiểm tra mạng rồi thử lại.");
     }
@@ -750,7 +742,6 @@ export function AttemptRunner({
         )}
         {isListeningRun && (
           <ExamListeningRun
-            ref={listeningRunRef}
             key={sectionIndex}
             clips={listeningClips}
             initialListens={sync.draft.listens}
@@ -777,7 +768,7 @@ export function AttemptRunner({
             }
             onSectionEnd={handleSectionEnd}
             onAutoSubmit={handleAutoSubmit}
-            onPause={handlePause}
+            onPause={openWindow?.section === "listening" ? undefined : handlePause}
             isPausing={isPausing}
             isPauseDisabled={isReadOnly || isConfirming}
           />

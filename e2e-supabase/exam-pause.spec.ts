@@ -135,23 +135,30 @@ test("a learner pauses an exam, finds it waiting and goes on with the clock wher
   expect(resumed.data?.paused_at).toBeNull();
   expect(resumed.data?.paused_total).not.toBe("00:00:00");
 
-  // A part handed in early moves the clock into the next one; pausing there keeps its place.
+  // A part handed in early moves the clock into the next one. The listening section runs straight
+  // through as in the exam room: it has no pause button, and the server refuses a direct request.
   for (const part of [1, 2]) {
     await page.getByRole("button", { name: "Nộp phần này", exact: true }).click();
     await page.getByRole("button", { name: `Nộp phần ${part}`, exact: true }).click();
     await expect(page.locator(".exam-section-head")).toContainText(`Phần ${part + 1}/3`);
+    if (part === 1) {
+      // Part 2 can still be paused.
+      await expect(page.getByRole("button", { name: "Tạm dừng", exact: true })).toBeEnabled();
+    }
   }
   await expect(page.locator(".exam-listening-run")).toBeVisible();
-  await page.getByRole("button", { name: "Tạm dừng", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Đề đang tạm dừng" })).toBeVisible({
-    timeout: 20_000,
+  await expect(page.getByRole("button", { name: "Tạm dừng", exact: true })).toHaveCount(0);
+  const refused = await page.request.post(`/api/submissions/${submission.data?.id}/pause`, {
+    headers: { Origin: new URL(page.url()).origin },
   });
-  await expect(page.locator(".exam-paused-facts")).toContainText("Phần 3/3: Nghe hiểu");
-  // A clip the pause cut off is not counted as heard: the run starts again from the first clip.
-  await expect(page.locator(".exam-paused")).toContainText("phần nghe bắt đầu phát từ câu 44");
-  await page.getByRole("button", { name: "Làm tiếp", exact: true }).click();
-  await expect(page.locator(".exam-listening-run")).toBeVisible({ timeout: 20_000 });
-  await expect(page.locator(".exam-section-head")).toContainText("Phần 3/3: Nghe hiểu");
+  expect(refused.status()).toBe(409);
+  expect(await refused.json()).toMatchObject({ code: "listening" });
+  const running = await adminClient()
+    .from("submissions")
+    .select("paused_at")
+    .eq("id", submission.data?.id ?? "")
+    .single();
+  expect(running.data?.paused_at).toBeNull();
 
   await page.getByRole("button", { name: "Nộp bài", exact: true }).click();
   await page.getByRole("button", { name: "Xác nhận nộp", exact: true }).click();

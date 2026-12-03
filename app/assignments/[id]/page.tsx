@@ -145,13 +145,9 @@ export default async function AssignmentPage({ params }: AssignmentPageProps) {
             ),
             startedAt: openAttempt.startedAt,
             pausedAt: openAttempt.pausedAt,
+            finishedAt: openAttempt.draft.finishedSections,
             limitMinutes: exam.timeLimitMinutes,
-            draft: openAttempt.draft,
-            items: openAttempt.items.map((item) => ({
-              id: item.view.id,
-              type: item.view.type,
-              audio: item.view.type === "listen" ? item.view.audio : null,
-            })),
+            questionCount: openAttempt.items.length,
             answeredCount:
               openAttempt.items.length -
               countBlankAnswers(
@@ -308,7 +304,8 @@ export default async function AssignmentPage({ params }: AssignmentPageProps) {
                     </li>
                     <li>
                       Phần nghe phát liền một mạch như phòng thi: mỗi câu một lần, sau đó vài giây
-                      chọn đáp án rồi tự sang câu sau.
+                      chọn đáp án rồi tự sang câu sau. Phần nghe không tạm dừng được, nên nghỉ trước
+                      khi sang phần này.
                     </li>
                   </ul>
                 </>

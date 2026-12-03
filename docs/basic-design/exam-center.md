@@ -146,7 +146,7 @@ Người dùng muốn (1) mở lại đề đang làm dở và tạm dừng đư
 - **Làm tiếp:** đồng hồ chạy tiếp đúng từ số giây còn lại lúc dừng, không tính thời gian nghỉ. Trang Luyện đề ghi "Đang tạm dừng, đồng hồ chưa chạy" cạnh nút Làm tiếp.
 - **Giờ đóng đề của lớp không dừng:** tạm dừng không kéo dài hạn đóng đề. Tới hạn mà chưa làm tiếp thì Reng nộp các câu đã lưu như mọi đề quá hạn; trang tạm dừng ghi giờ đóng đề.
 - Tab cũ còn hiện câu hỏi của đề đã dừng ở nơi khác không lưu thêm được: báo "Đề đang tạm dừng ở tab hoặc thiết bị khác" và nút Tải lại.
-- **Tạm dừng khi đang ở phần nghe:** được phép. Audio và đếm giây chọn đáp án dừng ngay. Câu đang phát dở **không tính là đã nghe**, nên làm tiếp thì phát lại từ đầu câu đó; câu đã nghe xong (đang trong giây chọn đáp án) coi như đã nghe, phần nghe đi tiếp từ câu sau. Trang tạm dừng nói rõ phần nghe sẽ phát từ câu số mấy. Bấm Làm tiếp là phần nghe phát ngay, nên chuẩn bị tai nghe trước khi bấm. Cái giá: học viên có thể bấm Tạm dừng giữa một câu để nghe câu đó lần nữa; số lần nghe chỉ để tham khảo, không quyết điểm. Muốn chặt như phòng thi thì khoá nút này trong phần nghe (người dùng quyết).
+- **Phần nghe không tạm dừng được:** như phòng thi, phần nghe phát liền một mạch, nên trong phần Nghe hiểu của đề chia phần nút Tạm dừng ẩn, và máy chủ từ chối cả yêu cầu gọi thẳng (mã `listening`, đồng hồ vẫn chạy). Nếu cho dừng thì học viên có thể bấm Tạm dừng giữa một câu để nghe lại câu đó. Các phần trước đó vẫn tạm dừng được; trang bắt đầu thi và Hướng dẫn nói trước để học viên nghỉ trước khi sang phần nghe. Đề không chia phần (một đồng hồ) không bị khoá. Luyện hằng ngày không có tạm dừng: bài hằng ngày không cần chặt như luyện đề (người dùng quyết 03/12/2026).
 
 **Nghe lại ở trang kết quả**
 

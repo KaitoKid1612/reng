@@ -22,17 +22,7 @@ export function ExamPausedPanel({
   summary,
   closesAt,
 }: ExamPausedPanelProps) {
-  const { section, listening } = summary;
-  let listeningNote: string | null = null;
-  if (listening) {
-    if (listening.nextPosition === null) {
-      listeningNote = "Phần nghe đã phát hết. Làm tiếp để kiểm tra lại đáp án rồi nộp bài.";
-    } else if (listening.hasStarted) {
-      listeningNote = `Làm tiếp thì phần nghe phát tiếp từ câu ${listening.nextPosition}. Câu đang nghe dở lúc dừng được nghe lại từ đầu.`;
-    } else {
-      listeningNote = `Làm tiếp thì phần nghe bắt đầu phát từ câu ${listening.nextPosition}, nên chuẩn bị tai nghe trước khi bấm.`;
-    }
-  }
+  const { section } = summary;
   return (
     <section className="form-card exam-paused" aria-labelledby="exam-paused-title">
       <h2 id="exam-paused-title">
@@ -70,7 +60,6 @@ export function ExamPausedPanel({
           </dd>
         </div>
       </dl>
-      {listeningNote && <p>{listeningNote}</p>}
       <div className="exam-paused-resume">
         <ResumeAttemptButton submissionId={submissionId} />
       </div>

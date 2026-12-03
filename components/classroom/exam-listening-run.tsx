@@ -1,13 +1,11 @@
 "use client";
 
 import { Play } from "lucide-react";
-import { useEffect, useImperativeHandle, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { firstUnheardClip } from "@/lib/exam-listening";
 import { lessonAudioUrl } from "@/lib/lesson-audio-url";
-
-import type { Ref } from "react";
 
 export interface ListeningClip {
   id: string;
@@ -17,19 +15,7 @@ export interface ListeningClip {
   answerSeconds: number;
 }
 
-// What the page asks of the run when the learner pauses the exam.
-export interface ExamListeningRunHandle {
-  /**
-   * Stops the audio and the countdown where they are. Returns the clip that was cut off while it
-   * played (its listen was already counted; the page takes the count back, so the clip plays again
-   * from its start when the exam goes on), or null when no clip was playing. The run then waits at
-   * the first clip not heard, as after a reload, in case the pause fails and the exam goes on here.
-   */
-  interrupt: () => string | null;
-}
-
 interface ExamListeningRunProps {
-  ref?: Ref<ExamListeningRunHandle>;
   clips: readonly ListeningClip[];
   // Listens saved in the draft when the section opened; heard clips are not played again.
   initialListens: Readonly<Record<string, number>>;
@@ -51,7 +37,6 @@ const LOAD_TIMEOUT_MS = 20_000;
  * device stops it. A reload goes on from the first clip not heard.
  */
 export function ExamListeningRun({
-  ref,
   clips,
   initialListens,
   isLocked,
@@ -87,23 +72,6 @@ export function ExamListeningRun({
   useEffect(() => {
     callbacks.current = { onListen, onClipStart };
   }, [onListen, onClipStart]);
-
-  useImperativeHandle(ref, () => ({
-    interrupt() {
-      const current = currentRef.current;
-      if (!current) {
-        return null;
-      }
-      const isCutOff = current.isActive;
-      clearTimer();
-      stopAudio();
-      // A clip cut off plays again; one that had finished (its answer time was running) is heard.
-      const resumeAt = isCutOff || !current.hasStarted ? current.at : current.at + 1;
-      setIndex(resumeAt);
-      setPhase(resumeAt >= clips.length ? "done" : "ready");
-      return isCutOff && current.hasStarted ? current.id : null;
-    },
-  }));
 
   function clearTimer() {
     if (timerRef.current !== null) {

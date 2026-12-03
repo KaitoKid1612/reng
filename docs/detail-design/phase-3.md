@@ -387,11 +387,11 @@ Thiết kế ở [BD](../basic-design/exam-center.md#tạm-dừng-đề-và-nghe
 
 - `lib/server/assignments.ts`: `pausedAt` trong `Attempt` và `OpenAttemptView`; `pauseAttempt`, `resumeAttempt`; mã `paused` trong kết quả lưu và nộp. `handInEndedAttempt` và `statusOf` (`exam-center.ts`) xét hết giờ theo `examClockNow(pausedAt, now)`.
 - `POST /api/submissions/[id]/pause` và `/resume` (`authorizeMutation`, cùng kiểu với `/draft`, `/submit`). Lượt đã kết thúc (`past_due`, `closed`, `submitted`) thì trang tải lại để hiện đúng trạng thái.
-- `lib/exam-sections.ts`: `examStandingAt` cho biết phần đang mở và thời gian còn lại của phần và của cả đề tại một thời điểm (đồng hồ dừng). `lib/exam-pause.ts`: `summarizePausedExam` ghép thêm số câu đã trả lời và, nếu đang ở phần nghe, câu mà lượt nghe phát tiếp (`firstUnheardClip` trên đúng các clip của phần).
+- `lib/exam-sections.ts`: `examStandingAt` cho biết phần đang mở và thời gian còn lại của phần và của cả đề tại một thời điểm (đồng hồ dừng). `lib/exam-pause.ts`: `summarizePausedExam` ghép thêm số câu đã trả lời; `isPauseLockedAt` cho biết đồng hồ đang ở phần nghe của đề chia phần (còn giờ, từ 2 phần trở lên). `pauseAttempt` gọi nó trước `pause_attempt` (đọc lượt, đề và các câu của đề để dựng lịch các phần như `keepClosedSections`) và trả `listening` (route trả 409) thay vì dừng đồng hồ.
 
 **Trình duyệt**
 
-- `ExamTimer`: nút Tạm dừng cạnh đồng hồ (`onPause`, `isPausing`, `isPauseDisabled`). `AttemptRunner.handlePause`: (1) `ExamListeningRun.interrupt()` dừng audio và đếm giây, trả id clip bị cắt giữa chừng; (2) `updateDraft` trừ một lượt nghe của clip đó, để làm tiếp phát lại từ đầu; (3) `flush()` (nay trả trạng thái lưu) - khác `saved` thì dừng việc tạm dừng và báo lỗi; (4) POST `/pause`; (5) `router.refresh()`. Nếu bước nào hỏng, lượt nghe chờ ở "Phát tiếp từ câu k" và đồng hồ chưa dừng.
+- `ExamTimer`: nút Tạm dừng cạnh đồng hồ (`onPause`, `isPausing`, `isPauseDisabled`; không có `onPause` thì không hiện nút). `AttemptRunner.handlePause`: (1) `flush()` (nay trả trạng thái lưu) - khác `saved` thì dừng việc tạm dừng và báo lỗi; (2) POST `/pause`; (3) `router.refresh()`. Nếu bước nào hỏng, đồng hồ chưa dừng và đề tiếp tục ở trang này. Trong phần nghe (`openWindow.section === "listening"`) runner không truyền `onPause`, nên nút không hiện; mã `listening` từ máy chủ hiện câu "Phần nghe không tạm dừng được, như ở phòng thi." (chỉ gặp khi đồng hồ máy lệch hoặc gọi API trực tiếp).
 - Trang `/assignments/[id]`: lượt có `pausedAt` hiện `ExamPausedPanel` thay `AttemptRunnerLoader`; `items` không truyền xuống trình duyệt. `ResumeAttemptButton` gọi `/resume` rồi `router.refresh()`; runner dựng lại với đồng hồ đã dịch.
 - `use-draft-sync`: trạng thái `paused` (chặn lưu, báo và có nút Tải lại).
 
@@ -400,4 +400,4 @@ Thiết kế ở [BD](../basic-design/exam-center.md#tạm-dừng-đề-và-nghe
 - `ListeningPlayer` có chế độ `isReview` (nhãn "Nghe lại", không đếm lượt, không giới hạn, vẫn Lùi 5 giây và Chậm 0,75x). `ReviewAudio` (client) bọc nó cho `ResultRow` (server component): `replayAudioOf(item)` lấy hash audio của câu `listen`/`dictation`. Một phần tử `Audio` tại một thời điểm (biến `playingElement` của `ListeningPlayer`).
 - Mỗi `ResultRow` có `id="result-q<số câu>"`; `JlptResult` nhận `listeningHref` và thêm link "Nghe lại từng câu" vào dòng Nghe hiểu của "Câu đúng theo phần". Link nhắm câu nghe đầu tiên còn hiện sau khi lọc (Đúng/Sai).
 
-**Kiểm thử:** `tests/exam-pause-migration.test.ts` (PGlite), `tests/exam-pause.test.ts`, `tests/exam-sections.test.ts`, `e2e-supabase/exam-pause.spec.ts`; [báo cáo](../testing/exam-pause-replay-2026-12-03.md).
+**Kiểm thử:** `tests/exam-pause-migration.test.ts` (PGlite), `tests/exam-pause.test.ts` (kể cả `isPauseLockedAt`), `tests/exam-sections.test.ts`, `e2e-supabase/exam-pause.spec.ts`; [báo cáo](../testing/exam-pause-replay-2026-12-03.md).
