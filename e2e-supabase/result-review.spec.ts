@@ -146,9 +146,17 @@ test("a learner reviews a finished exam one question at a time, starting from th
   );
   await expect(current).toHaveAttribute("data-correct", "false");
 
+  const resultsUrl = page.url().split("?")[0].split("#")[0];
+  // The mistake book plays a listening question's clip again too, beside its answer.
+  await page.goto("/mistakes");
+  await expect(page.locator(".mistake-card .listening-player").first()).toBeVisible();
+  await expect(
+    page.locator(".mistake-card").getByRole("button", { name: "Nghe lại" }).first(),
+  ).toBeVisible();
+
   // A phone keeps one question at a time, with the map folded and the walking buttons below it.
   await page.setViewportSize({ width: 390, height: 800 });
-  await page.goto(page.url().split("?")[0].split("#")[0]);
+  await page.goto(resultsUrl);
   await expect(review.locator("details.result-map")).not.toHaveAttribute("open", "");
   await expect(review.getByRole("button", { name: "Cả bài", exact: true })).toBeHidden();
   await expect(review.getByRole("navigation", { name: "Chuyển câu (trên)" })).toBeHidden();

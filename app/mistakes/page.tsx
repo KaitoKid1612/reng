@@ -1,6 +1,8 @@
 import Link from "next/link";
 
 import { PassageDetails } from "@/components/classroom/passage-details";
+import { replayAudioOf } from "@/components/classroom/result-row";
+import { ReviewAudio } from "@/components/classroom/review-audio";
 import { FuriganaText } from "@/components/lessons/japanese-text";
 import { buttonVariants } from "@/components/ui/button";
 import { answerLang } from "@/lib/assignment";
@@ -99,6 +101,8 @@ export default async function MistakesPage({ searchParams }: MistakesPageProps) 
                 <p lang={entry.view.lang} className="mistake-prompt">
                   <FuriganaText text={entry.view.prompt} />
                 </p>
+                {/* The clip to hear again beside the answer and the transcript below. */}
+                {replayAudioOf(entry) && <ReviewAudio audio={replayAudioOf(entry)} />}
                 <dl className="mistake-answers">
                   <div className="mistake-answer" data-kind="wrong">
                     <dt>Bạn trả lời</dt>

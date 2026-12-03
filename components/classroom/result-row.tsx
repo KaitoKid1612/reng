@@ -25,9 +25,11 @@ export function resultRowId(number: number) {
   return `result-q${number}`;
 }
 
-/** The clip of a listening question, which the review plays again; null for other questions. */
-export function replayAudioOf(item: ResultItem) {
-  const { view } = item;
+/**
+ * The clip of a listening question, which the review plays again; null for other questions. The
+ * results page and the mistake book both use it.
+ */
+export function replayAudioOf({ view }: { view: ResultItem["view"] }) {
   return view.type === "listen" || view.type === "dictation" ? view.audio : null;
 }
 

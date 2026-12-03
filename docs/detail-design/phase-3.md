@@ -397,7 +397,7 @@ Thiết kế ở [BD](../basic-design/exam-center.md#tạm-dừng-đề-và-nghe
 
 **Nghe lại ở kết quả**
 
-- `ListeningPlayer` có chế độ `isReview` (nhãn "Nghe lại", không đếm lượt, không giới hạn, vẫn Lùi 5 giây và Chậm 0,75x). `ReviewAudio` (client) bọc nó cho `ResultRow` (server component): `replayAudioOf(item)` lấy hash audio của câu `listen`/`dictation`. Một phần tử `Audio` tại một thời điểm (biến `playingElement` của `ListeningPlayer`).
+- `ListeningPlayer` có chế độ `isReview` (nhãn "Nghe lại", không đếm lượt, không giới hạn, vẫn Lùi 5 giây và Chậm 0,75x). `ReviewAudio` (client) bọc nó cho `ResultRow` (server component) và cho thẻ của Sổ lỗi (`app/mistakes/page.tsx`): `replayAudioOf({ view })` lấy hash audio của câu `listen`/`dictation`, nên nhận cả `ResultItem` lẫn `MistakeEntry`. Một phần tử `Audio` tại một thời điểm (biến `playingElement` của `ListeningPlayer`).
 - Mỗi `ResultRow` có `id="result-q<số câu>"`; `JlptResult` nhận `listeningHref` và thêm link "Nghe lại từng câu" vào dòng Nghe hiểu của "Câu đúng theo phần". Link nhắm câu nghe đầu tiên còn hiện sau khi lọc (Đúng/Sai).
 
 **Kiểm thử:** `tests/exam-pause-migration.test.ts` (PGlite), `tests/exam-pause.test.ts` (kể cả `isPauseLockedAt`), `tests/exam-sections.test.ts`, `e2e-supabase/exam-pause.spec.ts`; [báo cáo](../testing/exam-pause-replay-2026-12-03.md).

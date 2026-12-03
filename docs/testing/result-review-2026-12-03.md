@@ -25,6 +25,14 @@ Người dùng mở trang kết quả một đề trên production (`/assignment
 - **Sửa các spec cũ vì hành vi mới:** `exam-pause.spec.ts` và `listening.spec.ts` bấm Cả bài trước khi đếm mọi thẻ hoặc lời nghe.
 - **Đạt:** `result-review`, `exam-pause`, `listening`, `classroom`, `n4-grammar-review`, `teaching-authoring`, `minna-teaching`, `question-authoring`, `match-question`, `answer-variants`.
 
+## Duyệt tiếp các trang quanh đó
+
+Làm một bài luyện hằng ngày trong lớp tự học (10 câu, toàn câu sai) rồi xem tiếp như học viên, bằng trình duyệt thật:
+
+- **Lịch sử bài hằng ngày** (`/classes/<id>/daily-practice`): dùng cùng Xem lại từng câu; Danh sách câu chia ba phần, mở ở câu sai đầu tiên. Không có gì phải sửa.
+- **Sổ lỗi:** các thẻ câu nghe sai chỉ có chữ "Giải thích và lời nghe" gập lại, không có audio, đúng cái khó đã nêu ban đầu (không có file nghe để đối chiếu). Đã thêm nút **Nghe lại** (Lùi 5 giây, Chậm 0,75x) dưới câu hỏi của thẻ câu nghe, dùng lại `ReviewAudio`; có khoảng cách với câu hỏi và đáp án. `result-review.spec.ts` kiểm có trình phát trong thẻ Sổ lỗi.
+- **Ôn tập** (`/review`, mở từ Sổ lỗi): thẻ câu hiện đúng, không phải sửa.
+
 ## Chưa làm
 
 - Trang chi tiết học viên của giáo viên giữ danh sách nhóm thu gọn như cũ, vì đó là bảng theo dõi nhiều bài chứ không phải học viên đang xem lại lỗi.

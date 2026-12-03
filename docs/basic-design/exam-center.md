@@ -152,7 +152,7 @@ Người dùng muốn (1) mở lại đề đang làm dở và tạm dừng đư
 
 - Mỗi câu nghe có trình phát ngay dưới câu hỏi và trước đáp án, lời nghe: **Nghe lại**, **Lùi 5 giây**, **Chậm 0,75x**. Nghe bao nhiêu lần cũng được, không tính lượt nghe, không đổi điểm. Bắt đầu một clip thì clip khác đang phát dừng.
 - Trong bảng "Câu đúng theo phần" dòng Nghe hiểu có link **Nghe lại từng câu** nhảy tới câu nghe đầu tiên của phần xem lại (đề 67 câu có 24 câu nghe ở cuối danh sách). Không thêm câu chú thích nào khác, theo yêu cầu "không chú thích" ngày 27/11/2026.
-- Có ở mọi trang kết quả có câu nghe và ở lịch sử bài hằng ngày (cùng thành phần `ResultRow`); chỉ hiện sau khi học viên được xem đáp án.
+- Có ở mọi trang kết quả có câu nghe, ở lịch sử bài hằng ngày (cùng thành phần `ResultRow`) và ở **Sổ lỗi** (thẻ câu nghe sai có nút Nghe lại dưới câu hỏi, trước đáp án, vì đó là chỗ học viên quay lại ôn lỗi); chỉ hiện sau khi học viên được xem đáp án.
 - Link nghe bản ghi gốc trên jlpt.jp của đề chính thức vẫn còn.
 
 Chi tiết ở [DD](../detail-design/phase-3.md#tạm-dừng-đề-và-nghe-lại-ở-kết-quả--03122026); kiểm chứng ở [báo cáo](../testing/exam-pause-replay-2026-12-03.md).

@@ -270,7 +270,7 @@ const LEARNER_SECTIONS: GuideSection[] = [
     title: "Ôn tập và tiến độ",
     steps: [
       "Ôn tập đưa ra từ vựng và câu đã sai khi tới lịch ôn.",
-      "Sổ lỗi gom câu sai theo từng bài giao, lọc được câu Đến hạn ôn; câu đúng 3 lần liên tiếp khi ôn được tính là đã thuộc.",
+      "Sổ lỗi gom câu sai theo từng bài giao, lọc được câu Đến hạn ôn; câu đúng 3 lần liên tiếp khi ôn được tính là đã thuộc. Câu nghe sai có nút Nghe lại ngay dưới câu để nghe đối chiếu với đáp án và lời nghe.",
       "Tiến độ của tôi cho thấy chuỗi ngày học với các mốc và lịch 12 tuần, bài đã đọc, kết quả bài tập, tỉ lệ đúng theo dạng câu và thẻ ôn tập.",
       "Ba nút Ôn tập, Sổ lỗi và Tiến độ của tôi nằm ở mục Ôn lại và tiến độ trong Lớp của tôi và ở mục Lối tắt trên trang chủ.",
     ],

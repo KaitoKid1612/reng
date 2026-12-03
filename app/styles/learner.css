@@ -638,6 +638,10 @@
   background: color-mix(in srgb, var(--correct) 8%, var(--surface));
   color: var(--correct);
 }
+/* The clip to hear again sits under the question, clear of it and of the answers. */
+.mistake-card .listening-player {
+  margin: 10px 0;
+}
 .mistake-more {
   margin: 10px 0 0;
 }
