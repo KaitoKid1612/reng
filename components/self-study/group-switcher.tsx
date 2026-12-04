@@ -76,6 +76,19 @@ export function GroupSwitcher({ label, unit, groupWord, groups, children }: Grou
     }
   }, [hash, itemGroup]);
 
+  // On a phone the chips are one sideways-scrolling row; keep the chosen one in sight without
+  // moving the page up or down.
+  useEffect(() => {
+    const row = document.querySelector("#group-switcher-top ul");
+    const chip = row?.querySelector("[aria-current]");
+    if (!row || !chip || row.scrollWidth <= row.clientWidth) {
+      return;
+    }
+    const rowBox = row.getBoundingClientRect();
+    const chipBox = chip.getBoundingClientRect();
+    row.scrollLeft += chipBox.left - rowBox.left - (rowBox.width - chipBox.width) / 2;
+  }, [active]);
+
   function choose(id: string) {
     showHash(id);
     document.getElementById("group-switcher-top")?.scrollIntoView({ block: "start" });

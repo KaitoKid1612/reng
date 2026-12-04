@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { GroupSwitcher } from "@/components/self-study/group-switcher";
 import { VocabPicture } from "@/components/lessons/vocab-picture";
+import { VocabViewSwitch } from "@/components/vocab/vocab-view-switch";
 import { VOCAB_POS_LABELS } from "@/lib/jlpt-vocab";
 import { vocabIconPath } from "@/lib/vocab-icons";
 
@@ -12,11 +13,19 @@ interface JlptVocabListProps {
   practiceHref: string;
 }
 
+interface ExampleProps {
+  sentence: string;
+}
+
+interface VocabRowProps {
+  item: JlptVocab;
+}
+
 // The example with the word marked, as a learner would underline it in a textbook.
-function Example({ sentence }: { sentence: string }) {
+function Example({ sentence }: ExampleProps) {
   const parts = sentence.split(/\[\[(.+?)\]\]/u);
   return (
-    <span lang="ja">
+    <p className="vocab-example-ja" lang="ja">
       {parts.map((part, index) =>
         index % 2 ? (
           <strong className="vocab-target" key={index}>
@@ -26,11 +35,13 @@ function Example({ sentence }: { sentence: string }) {
           part
         ),
       )}
-    </span>
+    </p>
   );
 }
 
-function VocabRow({ item }: { item: JlptVocab }) {
+// One word in three layers: what it is (word, reading, meaning, tags), how the exam uses it (the
+// example in its own box), then the notes, labelled and quieter, for a second read.
+function VocabRow({ item }: VocabRowProps) {
   return (
     <li className="vocab-entry" id={`vocab-${item.reading}`}>
       <div className="vocab-head">
@@ -45,21 +56,31 @@ function VocabRow({ item }: { item: JlptVocab }) {
         )}
         {item.paper && <span className="kanji-paper-badge">Đã ra đề {item.paper.join(", ")}</span>}
       </div>
-      <p className="vocab-meaning">
-        {item.meaning} <span className="vocab-pos">({VOCAB_POS_LABELS[item.pos]})</span>
+      <p className="vocab-meaning">{item.meaning}</p>
+      <p className="vocab-tags">
+        <span className="vocab-tag">{VOCAB_POS_LABELS[item.pos]}</span>
+        {item.hanViet && <span className="vocab-tag">Hán Việt: {item.hanViet}</span>}
       </p>
-      {item.hanViet && <p className="vocab-han-viet">Hán Việt: {item.hanViet}</p>}
-      <p className="vocab-example">
+      <div className="vocab-example">
         <Example sentence={item.example.ja} />
-        <br />
-        <span className="muted">{item.example.vi}</span>
-      </p>
-      {item.similar && (
-        <p className="vocab-similar">
-          Gần nghĩa: <span lang="ja">{item.similar}</span>
-        </p>
+        <p className="vocab-example-vi">{item.example.vi}</p>
+      </div>
+      {(item.similar || item.tip) && (
+        <dl className="vocab-notes">
+          {item.similar && (
+            <div>
+              <dt>Gần nghĩa</dt>
+              <dd lang="ja">{item.similar}</dd>
+            </div>
+          )}
+          {item.tip && (
+            <div>
+              <dt>Mẹo</dt>
+              <dd>{item.tip}</dd>
+            </div>
+          )}
+        </dl>
       )}
-      {item.tip && <p className="vocab-tip">{item.tip}</p>}
     </li>
   );
 }
@@ -67,7 +88,7 @@ function VocabRow({ item }: { item: JlptVocab }) {
 // Every word of a level, topic by topic, each topic with a link to practise just its words.
 export function JlptVocabList({ data, practiceHref }: JlptVocabListProps) {
   return (
-    <>
+    <VocabViewSwitch>
       <GroupSwitcher
         label="Chủ đề"
         unit="từ"
@@ -104,6 +125,6 @@ export function JlptVocabList({ data, practiceHref }: JlptVocabListProps) {
           );
         })}
       </GroupSwitcher>
-    </>
+    </VocabViewSwitch>
   );
 }

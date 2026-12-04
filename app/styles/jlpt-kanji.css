@@ -48,6 +48,25 @@
   background: var(--primary-soft);
   font-weight: 600;
 }
+/* On a phone the 20-odd topics would stack into a screen of buttons above the first word, so
+   they become one row that scrolls sideways; the fading edge shows there is more. */
+@media (max-width: 640px) {
+  .kanji-group-nav ul {
+    flex-wrap: nowrap;
+    /* Room for the focus ring, which the scrolling row would otherwise clip. */
+    margin: -8px -8px 8px;
+    padding: 8px 40px 8px 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
+  }
+  .kanji-group-nav li {
+    flex: none;
+  }
+  .kanji-group-nav a {
+    white-space: nowrap;
+  }
+}
 .kanji-count {
   color: var(--muted);
   font-variant-numeric: tabular-nums;

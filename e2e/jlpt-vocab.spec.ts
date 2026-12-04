@@ -57,6 +57,16 @@ test("the vocabulary list fits a phone and unknown levels are not found", async 
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto("/jlpt-vocab/n4");
   await expect(page.locator(".vocab-entry").first()).toBeVisible();
+  await expect(page.locator(".vocab-entry").first()).toBeInViewport();
+  // The brief view keeps the word and meaning, hides the example, and is remembered.
+  await page.getByRole("button", { name: "Chỉ từ và nghĩa" }).click();
+  await expect(page.locator(".vocab-example").first()).toBeHidden();
+  await page.reload();
+  await expect(page.getByRole("button", { name: "Chỉ từ và nghĩa" })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await expect(page.locator(".vocab-meaning").first()).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(
     true,
   );

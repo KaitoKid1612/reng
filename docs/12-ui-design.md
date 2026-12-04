@@ -79,7 +79,7 @@ Phương án duyệt ngày 18/11/2026, lập theo skill `frontend-design`: Reng 
 
 Đo chiều cao trang (PC 1440 / điện thoại 390) trước khi sửa: Từ vựng N4 50.274 / 110.635px, Kanji N5 25.077 / 60.833px, trang đọc Bài 27 10.177 / 13.953px. Học viên phải cuộn rất lâu mới thấy hết, dễ nản.
 
-- **Một nhóm một lần** (`components/self-study/group-switcher.tsx`): trang Từ vựng và Kanji theo cấp chỉ hiện nhóm đang chọn, có nút **Tất cả** và link nhóm tiếp theo; lựa chọn nằm trong địa chỉ (`#<nhóm>`). Sau khi sửa: Từ vựng N4 3.551 / 7.834px, Kanji N5 4.013 / 9.230px. Lời giới thiệu rút còn 1–2 câu; phần giải thích về danh sách JLPT gập trong **Về danh sách này**.
+- **Một nhóm một lần** (`components/self-study/group-switcher.tsx`): trang Từ vựng và Kanji theo cấp chỉ hiện nhóm đang chọn, có nút **Tất cả** và link nhóm tiếp theo; lựa chọn nằm trong địa chỉ (`#<nhóm>`). Sau khi sửa: Từ vựng N4 3.551 / 7.834px, Kanji N5 4.013 / 9.230px. Lời giới thiệu rút còn 1–2 câu; phần giải thích về danh sách JLPT gập trong **Về danh sách này**. Từ 04/12/2026, dưới 640px hàng nút nhóm là một dòng cuộn ngang, mép phải mờ dần, nút đang chọn tự cuộn vào giữa (cả trang luyện kanji, từ vựng), để nội dung đầu tiên không bị đẩy xuống dưới một màn hình nút.
 - **Trang đọc bài**: hàng link nhảy tới Từ vựng (số từ), Mẫu câu (số mẫu), Hội thoại, Bảng và luyện tập. Từ 1024px danh sách từ vựng xếp 2 cột, chữ và cách đọc cùng một dòng; nút Nghe của câu ví dụ nằm cạnh câu. Bài 27 còn khoảng 7.700px trên PC; điện thoại giữ dạng một cột gọn đã có.
 - Trang Hướng dẫn giữ nguyên: đã có mục lục bên cạnh, bước đánh số và thẻ chọn vai.
 

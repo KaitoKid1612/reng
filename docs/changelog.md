@@ -2,6 +2,10 @@
 
 Những thay đổi chính theo ngày, mới nhất ở trên. Báo cáo kiểm thử và rà soát đầy đủ ở [mục lục tài liệu](README.md#báo-cáo-kiểm-thử-và-rà-soát).
 
+### 04/12/2026
+
+- **Từ vựng N4 dễ đọc hơn:** mỗi từ chia tầng (chữ và nghĩa lớn; loại từ, Hán Việt thành thẻ nhỏ; câu ví dụ trong khung riêng; Gần nghĩa, Mẹo có nhãn). Nút **Chỉ từ và nghĩa** để lướt nhanh một chủ đề trước kỳ thi. Trên điện thoại hàng chủ đề cuộn ngang, từ đầu tiên hiện ngay màn hình đầu ([kiểm chứng](testing/jlpt-vocab-readability-2026-12-04.md)).
+
 ### 03/12/2026
 
 - **Xem lại kết quả từng câu:** trang kết quả và lịch sử bài hằng ngày hiện từng câu một, mở ở câu sai đầu tiên, với Danh sách câu ✓/✗ theo phần, Câu sai tiếp/trước, phím ← →, link `#result-q58` mở đúng câu; nút Cả bài giữ danh sách dài ([thiết kế](basic-design/exam-center.md#xem-lại-kết-quả-từng-câu--03122026)).
