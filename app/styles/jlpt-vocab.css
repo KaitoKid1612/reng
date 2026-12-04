@@ -106,8 +106,9 @@
 .vocab-view-switch {
   margin-bottom: 16px;
 }
+/* 300px keeps a picture, the word, its reading and the paper badge on one line. */
 .vocab-view[data-view="brief"] .vocab-list {
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
   column-gap: 32px;
 }
 .vocab-view[data-view="brief"] .vocab-entry {
@@ -149,4 +150,8 @@
   align-self: center;
   width: 40px;
   height: 40px;
+}
+.vocab-view[data-view="brief"] .vocab-head .vocab-picture {
+  width: 32px;
+  height: 32px;
 }
