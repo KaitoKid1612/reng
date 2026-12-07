@@ -4,6 +4,9 @@ import { AssignmentForm } from "@/components/teach/assignment-form";
 import { ClassLessonForm } from "@/components/teach/class-lesson-form";
 import { JlptExamForm } from "@/components/teach/jlpt-exam-form";
 import { PinVersionButton } from "@/components/teach/pin-version-button";
+import n3WeekOne from "@/content/assessments/n3-weekly-check-01.json";
+import { testQuestionInputSchema } from "@/lib/assignment";
+import { N3_UNIT_COURSE_ID } from "@/lib/course-map";
 import {
   countJlptSections,
   examTitle,
@@ -67,6 +70,16 @@ export default async function AssignPage({ params }: AssignPageProps) {
         label: optionLabel(lesson),
         versionNo: lesson.versionNo,
         newerVersionNo: newerVersion(lesson),
+        testPreset:
+          lesson.courseId === N3_UNIT_COURSE_ID && lesson.lessonOrder === 1
+            ? n3WeekOne.map((entry) => {
+                const question = testQuestionInputSchema.parse(entry);
+                if (question.type !== "choice") {
+                  throw new Error("The N3 week one preset must contain choice questions.");
+                }
+                return { ...question, passage: question.passage ?? "" };
+              })
+            : undefined,
         questions: questions.map((question) => ({
           id: question.id,
           type: question.type,

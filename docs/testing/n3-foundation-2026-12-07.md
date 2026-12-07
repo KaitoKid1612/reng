@@ -62,6 +62,12 @@ Phạm vi: [BD](../basic-design/kanji-practice.md#kanji-n3--07122026).
 - `tests/course-map-weekly-board.test.ts` kiểm tra khóa `n3-unit` sinh thẻ `n3-unit-01` cho bài 1.
 - `tests/daily-practice.test.ts` dùng hai bài và cùng một ngân hàng cho hai lớp có lịch mở khác nhau. Bài 2 được tính ngay khi tới giờ mở. Câu gắn cả hai bài chỉ xuất hiện khi cả hai mở. Nguồn chưa có bài mở cho tập câu rỗng.
 
+## Thử luồng bài tuần 1
+
+- `tests/japanese-lessons.test.ts` kiểm tra bài mẫu qua bộ kiểm tra xuất bản và so bản lưu với nội dung gốc. Các mẫu câu được đưa vào nhóm tra ngữ pháp và hình từ vựng dùng biểu tượng sẵn có.
+- `e2e-supabase/n3-course.spec.ts` kiểm tra tạo và xuất bản một bài rồi ghim vào lớp dạy và lớp tự học. Hai lớp đều nhận 14 câu hằng ngày từ bài. Học viên lớp dạy mở flashcard, nộp bài luyện và thấy sao trên lộ trình. Giáo viên giao đề riêng 8 câu, học viên nộp được nhưng phiếu điểm vẫn ẩn trước hạn. Dữ liệu chạy trên Supabase local.
+- Hai câu nghe chuyển tiếp lấy từ bộ ôn N4 của Reng. Chưa có bản thu mới dành riêng cho N3.
+
 ## Còn lại
 
 - Đối chiếu số câu N3 với đề mẫu chính thức. Ngày kiểm tra, jlpt.jp chỉ trả trang bảo trì.

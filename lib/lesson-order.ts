@@ -1,3 +1,5 @@
+import { N3_UNIT_COURSE_ID } from "@/lib/course-map";
+
 /**
  * Order of a teacher's lessons: course by course in teaching order (Minna Shokyū I, then II, then
  * JLPT material from N5 up), then by the lesson's order in its course, then by title. Sorting by
@@ -45,6 +47,7 @@ export function courseGroupLabel(courseId: string) {
     return `Minna no Nihongo ${books[minna[1]] ?? minna[1]}`;
   }
   const named: Record<string, string> = {
+    [N3_UNIT_COURSE_ID]: "JLPT N3",
     "n4-grammar": "Tổng ôn ngữ pháp N4",
     "n4-tips": "Mẹo làm đề N4",
     chinese: "Bài soạn theo mẫu",

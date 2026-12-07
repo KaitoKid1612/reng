@@ -144,7 +144,7 @@ test("dialogue and table slides explain what is missing before publishing", () =
   assert.equal(lessonContentSchema.safeParse(ragged).success, false);
 });
 
-test("the Minna starters are registered in lesson order", () => {
+test("the Japanese starters are registered in course and lesson order", () => {
   assert.deepEqual(
     STARTER_LESSONS.map((starter) => [starter.id, starter.draft.courseId, starter.draft.order]),
     [
@@ -214,6 +214,7 @@ test("the Minna starters are registered in lesson order", () => {
       ["n4-tips-5", "n4-tips", 5],
       ["n4-tips-6", "n4-tips", 6],
       ["n4-tips-7", "n4-tips", 7],
+      ["n3-unit-01", "n3-unit", 1],
     ],
   );
   assert.deepEqual(findStarterLesson("minna-1-11")?.draft, lessonDraftSchema.parse(rawStarter));

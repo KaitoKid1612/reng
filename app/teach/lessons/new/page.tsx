@@ -11,6 +11,7 @@ import { listOwnedLessons } from "@/lib/server/classes";
 import {
   findStarterForLesson,
   MINNA_STARTERS,
+  N3_STARTERS,
   N4_REVIEW_STARTERS,
   N4_TIPS_STARTERS,
 } from "@/lib/starter-lessons";
@@ -99,6 +100,10 @@ export default async function NewLessonPage() {
             Cách làm đề, mẹo kanji, từ vựng, đọc, nghe và lịch ôn, có câu luyện áp dụng.
           </span>
         </Link>
+        <Link href="#n3-starter-title" className="link-card">
+          <span className="link-card-title">Ôn JLPT N3 theo tuần</span>
+          <span className="small muted">Bắt đầu với bài Kế hoạch và thói quen học tập.</span>
+        </Link>
         <Link href="#detailed-lesson-title" className="link-card">
           <span className="link-card-title">Soạn bài tiếng Nhật từ đầu</span>
           <span className="small muted">
@@ -137,6 +142,10 @@ export default async function NewLessonPage() {
           mẹo có ví dụ và câu luyện để áp dụng ngay. Số liệu đề thi theo trang chính thức JLPT.
         </p>
         {renderStarters(N4_TIPS_STARTERS)}
+      </section>
+      <section className="section-block" aria-labelledby="n3-starter-title">
+        <h2 id="n3-starter-title">Ôn JLPT N3 theo tuần</h2>
+        {renderStarters(N3_STARTERS)}
       </section>
       <div className="create-lesson-columns">
         <section className="section-block" aria-labelledby="detailed-lesson-title">

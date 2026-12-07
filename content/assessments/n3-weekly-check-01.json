@@ -1,0 +1,81 @@
+[
+  {
+    "type": "choice",
+    "prompt": "授業に遅刻しました。「遅刻」の読み方はどれですか。",
+    "options": ["ちごく", "ちこく", "しこく", "ちこう"],
+    "answer": [1],
+    "explain": "遅刻 đọc là ちこく, nghĩa là đến muộn.",
+    "points": 1,
+    "multiple": false
+  },
+  {
+    "type": "choice",
+    "prompt": "先生に出す前に、名前を書いたかどうか（　）した。",
+    "options": ["変更", "提出", "遅刻", "確認"],
+    "answer": [3],
+    "explain": "確認する là kiểm tra xem đã ghi tên hay chưa.",
+    "points": 1,
+    "multiple": false
+  },
+  {
+    "type": "choice",
+    "prompt": "引っ越す（　）、持っていく本と置いていく本を選び直す。",
+    "options": ["たびに", "ところで", "ものの", "ばかりで"],
+    "answer": [0],
+    "explain": "引っ越すたびに là mỗi lần chuyển nhà thì lại chọn lại sách.",
+    "points": 1,
+    "multiple": false
+  },
+  {
+    "type": "choice",
+    "prompt": "図書館が開いている（　）、本を返しておこう。もうすぐ閉まるよ。",
+    "options": ["たびに", "ついでに", "うちに", "ところへ"],
+    "answer": [2],
+    "explain": "開いているうちに là tranh thủ lúc thư viện còn mở.",
+    "points": 1,
+    "multiple": false
+  },
+  {
+    "type": "choice",
+    "prompt": "駅まで友達を迎えに行った（　）、駅前で夕飯も買って帰った。",
+    "options": ["たびに", "ほどに", "おかげで", "ついでに"],
+    "answer": [3],
+    "explain": "ついでに diễn tả việc mua thêm đồ ăn nhân chuyến đi đón bạn.",
+    "points": 1,
+    "multiple": false
+  },
+  {
+    "type": "choice",
+    "prompt": "会社では、欠席するときは朝九時までに連絡する（　）。",
+    "options": ["ことにしよう", "ことになっている", "ところだった", "ようになった"],
+    "answer": [1],
+    "explain": "ことになっている mô tả quy định hiện hành của công ty.",
+    "points": 1,
+    "multiple": false
+  },
+  {
+    "type": "choice",
+    "prompt": "新しい締め切りはいつですか。",
+    "options": ["月曜日の午後五時", "水曜日の午前五時", "水曜日の午後五時", "木曜日の午後五時"],
+    "answer": [2],
+    "explain": "Hạn mới là thứ Tư lúc 17 giờ.",
+    "points": 1,
+    "passage": "【提出のお知らせ】レポートの締め切りは月曜日から水曜日の午後五時に変更になりました。メールで送ってください。遅れそうな場合は、締め切りの前に先生に連絡してください。",
+    "multiple": false
+  },
+  {
+    "type": "choice",
+    "prompt": "締め切りに間に合わないと思うときは、どうしますか。",
+    "options": [
+      "締め切り前に先生に連絡する。",
+      "水曜日の夜に教室へ行く。",
+      "月曜日に紙で出す。",
+      "締め切り後に説明する。"
+    ],
+    "answer": [0],
+    "explain": "Nếu có thể nộp muộn, học viên phải liên lạc với giáo viên trước hạn.",
+    "points": 1,
+    "passage": "【提出のお知らせ】レポートの締め切りは月曜日から水曜日の午後五時に変更になりました。メールで送ってください。遅れそうな場合は、締め切りの前に先生に連絡してください。",
+    "multiple": false
+  }
+]

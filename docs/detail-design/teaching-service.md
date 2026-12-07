@@ -249,6 +249,8 @@ Mã nguồn:
 
 Khi nguồn bài hằng ngày có thẻ `n3-unit-XX`, `findDailyPracticeSource` lấy lịch mở từ các phiên bản bài đang ghim của lớp. Bộ lọc dùng cùng `stageTag` với Lộ trình khóa học, áp dụng trước khi đếm độ phủ và trước khi xoay vòng câu. Câu gắn nhiều bài chỉ vào tập ứng viên khi tất cả bài đó đã mở. Nếu nguồn đang ghim có thẻ N3 mà chưa có câu đủ điều kiện, cả trang lớp và job sáng nhận trạng thái `no_questions`.
 
+Bài mẫu N3 tuần 1 đi qua cùng luồng tạo bản nháp, xuất bản và ghim bài. Trang giao bài của giáo viên chỉ nạp đề riêng từ `content/assessments/n3-weekly-check-01.json` khi lớp có bài khóa `n3-unit` thứ nhất. Form chỉ hiện nút nạp khi trình soạn đề còn trống. Các câu được đưa vào bài giao qua luồng kiểm tra riêng và chính sách phản hồi hiện có.
+
 ### Trang theo dõi lớp với dữ liệu lớn — 02/11/2026
 
 Lớp ôn 60 câu/ngày có một học viên làm mục "Câu cả lớp sai nhiều" liệt kê mọi câu sai của mọi bài (mỗi câu sai của người duy nhất là 100%), dài hàng nghìn pixel. `components/teach/hard-question-list.tsx` hiện mỗi bài giao là một `<details>`, bài mới nhất mở sẵn, tiêu đề có số câu và dấu ▸/▾; mỗi câu một dòng lưới đề bài + "sai/đã nộp", phần "học viên sai" chỉ dành cho trình đọc màn hình. "Bài đã giao" hiện 5 bài mới nhất, bài cũ hơn trong `<details>` "Bài cũ hơn (N)". Không đổi RPC thống kê hay quy tắc 50%.

@@ -39,6 +39,7 @@ export interface AssignableLesson {
   versionNo: number;
   // A newer published version the class does not use yet; its new questions are not offered.
   newerVersionNo?: number | null;
+  testPreset?: Omit<Extract<TestQuestionDraft, { type: "choice" }>, "key">[];
   questions: {
     id: string;
     type: AssignableQuestion["type"];
@@ -142,6 +143,21 @@ export function AssignmentForm({
       const position = after === -1 ? current.length : after + 1;
       return [...current.slice(0, position), draft, ...current.slice(position)];
     });
+  }
+
+  function handleLoadTestPreset() {
+    if (!lesson?.testPreset || testQuestions.length) {
+      return;
+    }
+    const firstKey = nextKeyRef.current;
+    nextKeyRef.current += lesson.testPreset.length;
+    setTestQuestions(
+      lesson.testPreset.map((question, index) => ({ ...question, key: firstKey + index })),
+    );
+    if (isSuggestedTitle) {
+      setTitle("N3 · Kiểm tra tuần 1");
+    }
+    setIsReviewing(false);
   }
 
   // The server also rejects deadlines in the past, using its own clock.
@@ -369,6 +385,11 @@ export function AssignmentForm({
       {mode === "test" && (
         <section aria-labelledby="test-questions-title">
           <h3 id="test-questions-title">Câu hỏi kiểm tra riêng</h3>
+          {lesson?.testPreset && testQuestions.length === 0 && (
+            <Button variant="outline" onClick={handleLoadTestPreset}>
+              Dùng đề kiểm tra N3 tuần 1
+            </Button>
+          )}
           {testQuestions.map((draft, index) => (
             <TestQuestionEditor
               key={draft.key}

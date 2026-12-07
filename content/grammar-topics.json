@@ -54,7 +54,10 @@
         ["minna-1-11:g1102"],
         ["minna-1-11:g1103"],
         ["minna-1-11:g1104"],
-        ["minna-2-42:g4204"]
+        ["minna-2-42:g4204"],
+        ["n3-unit-01:each-time"],
+        ["n3-unit-01:while-still"],
+        ["n3-unit-01:on-the-way"]
       ]
     },
     {
@@ -338,6 +341,7 @@
         ["minna-2-36:g3603", "n4-grammar-2:n4g-you-ni-suru"],
         ["n4-grammar-2:n4g-koto-ni-suru"],
         ["n4-grammar-2:n4g-koto-ni-naru"],
+        ["n3-unit-01:arrangement"],
         ["minna-2-44:g4404"]
       ]
     },

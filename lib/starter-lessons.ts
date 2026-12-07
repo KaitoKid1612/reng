@@ -64,6 +64,8 @@ import n4Tips4 from "@/content/starters/n4-tips-4.json";
 import n4Tips5 from "@/content/starters/n4-tips-5.json";
 import n4Tips6 from "@/content/starters/n4-tips-6.json";
 import n4Tips7 from "@/content/starters/n4-tips-7.json";
+import n3Unit01 from "@/content/starters/n3-unit-01.json";
+import { N3_UNIT_COURSE_ID } from "@/lib/course-map";
 import { lessonDraftSchema } from "@/lib/lesson-schema";
 
 import type { LessonDraft } from "@/lib/lesson-schema";
@@ -474,6 +476,12 @@ export const STARTER_LESSONS: readonly StarterLesson[] = [
     buttonLabel: "Tạo mẹo N4 · 7",
     draft: lessonDraftSchema.parse(n4Tips7),
   },
+  {
+    id: "n3-unit-01",
+    course: "JLPT N3",
+    buttonLabel: "Tạo bài N3 · 1 từ mẫu",
+    draft: lessonDraftSchema.parse(n3Unit01),
+  },
 ];
 
 // The new-lesson page lists each course in its own section; Minna Sơ cấp I and II run as one list.
@@ -485,6 +493,9 @@ export const N4_REVIEW_STARTERS = STARTER_LESSONS.filter(
 );
 export const N4_TIPS_STARTERS = STARTER_LESSONS.filter(
   (starter) => starter.draft.courseId === "n4-tips",
+);
+export const N3_STARTERS = STARTER_LESSONS.filter(
+  (starter) => starter.draft.courseId === N3_UNIT_COURSE_ID,
 );
 
 export function findStarterLesson(id: string) {

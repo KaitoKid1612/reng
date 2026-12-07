@@ -58,6 +58,10 @@ Việt vừa soạn vừa làm đề: để agent soạn và soát ngân hàng c
 
 ## Cấu trúc nội dung
 
+Bài mẫu tuần 1 theo chủ đề **Kế hoạch và thói quen học tập** có 12 từ, 4 mẫu ngữ pháp, 2 đoạn đọc, 12 câu luyện viết và 2 câu nghe chuyển tiếp dùng bản thu từ bộ ôn N4 do Reng biên soạn. Tạo bản nháp từ **Giảng dạy → Tạo bài mới → Ôn JLPT N3 theo tuần**, xuất bản và ghim cùng bài vào hai lớp. Trong giai đoạn thử luồng, ghim chính bài tuần 1 làm nguồn câu hằng ngày.
+
+Ở lớp đã ghim bài 1, chọn **Giao bài → Kiểm tra → Dùng đề kiểm tra N3 tuần 1** để nạp 8 câu mới vào trình soạn đề riêng. Giáo viên có thể sửa câu, đặt hạn và công bố điểm sau hạn. Bài kiểm tra không xuất hiện trong bộ câu luyện của bài tuần.
+
 Toàn bộ do Reng tự biên soạn như N4, mỗi phần được một agent khác soát độc lập; không chép câu sách hay đề.
 
 ```text
@@ -98,7 +102,7 @@ Migration: `20261207090000_jlpt_n3`, `20261207090100_kanji_review_cards` (chưa 
 
 | Việc | Chờ gì |
 |---|---|
-| Soạn bài `n3-unit-01` trở đi | Người dùng chọn khung thứ tự ngữ pháp (Soumatome, Shin Kanzen Master, Minna Chuukyuu I hoặc Reng tự xếp theo chủ đề) |
+| Soạn bài `n3-unit-02` trở đi | Soát bài mẫu tuần 1 và chốt thứ tự các chủ đề tiếp theo |
 | `/jlpt-vocab/n3` | `content/vocab/n3.json`; khi có file thì thêm `n3` vào `VOCAB_LEVELS` |
 | Đề mẫu N3 chính thức, đối chiếu số câu | Người dùng cung cấp đề, hoặc jlpt.jp hết bảo trì |
 | Audio câu nghe N3 | Chọn giữ Unreal Speech (gói miễn phí, hội thoại N3 dài hơn) hay chuyển Azure (cần khóa) |
