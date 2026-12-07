@@ -14,7 +14,7 @@
         "jp": "よてい",
         "kanji": "予定",
         "romaji": "yotei",
-        "vi": "kế hoạch, lịch dự kiến",
+        "vi": "dự định, lịch đã định",
         "audio": null,
         "image": "/icons/vocab/calendar.svg"
       },
@@ -23,7 +23,7 @@
         "jp": "へんこう",
         "kanji": "変更",
         "romaji": "henkou",
-        "vi": "thay đổi",
+        "vi": "thay đổi (lịch, nội dung đã định)",
         "audio": null
       },
       {
@@ -115,7 +115,7 @@
         "explain": "V thể từ điển hoặc N + の + たびに. Hành động hoặc cảm nhận ở vế sau lặp lại mỗi lần sự việc ở vế trước xảy ra.",
         "examples": [
           {
-            "jp": "授業のたびに、分からなかった表現をノートに記録します。",
+            "jp": "{授業|じゅぎょう}のたびに、分からなかった表現をノートに記録します。",
             "vi": "Mỗi buổi học, tôi đều ghi lại những cách diễn đạt chưa hiểu vào sổ.",
             "audio": null
           }
@@ -125,7 +125,7 @@
         "id": "while-still",
         "pattern": "〜うちに",
         "vi": "Trong khi còn … thì tranh thủ …",
-        "explain": "Vる／Vている／Vない, tính từ い, tính từ な + な, hoặc N + の, rồi thêm うちに. Trong bài này, dùng để làm việc gì trước khi hoàn cảnh thay đổi.",
+        "explain": "Vている／Vない, động từ chỉ trạng thái (ある, いる, できる…), tính từ い, tính từ な + な, hoặc N + の, rồi thêm うちに. Trong bài này, dùng để tranh thủ làm việc gì trước khi hoàn cảnh thay đổi. Với động từ hành động ở thể từ điển (行く, 聞く…), うちに không mang nghĩa tranh thủ.",
         "examples": [
           {
             "jp": "まだ時間があるうちに、来週の予定を確認しましょう。",
@@ -165,7 +165,7 @@
       {
         "id": "title",
         "type": "title",
-        "jp": "第１課　学習の計画と習慣",
+        "jp": "{第|だい}１{課|か}　学習の計画と習慣",
         "vi": "Bài 1 · Kế hoạch và thói quen học tập"
       },
       {
@@ -226,7 +226,7 @@
       {
         "id": "dialogue",
         "type": "dialogue",
-        "title": "Đổi ngày học nhóm",
+        "title": "Xem tài liệu trước hạn",
         "reveal": false,
         "lines": [
           {
@@ -250,7 +250,7 @@
         "id": "listening",
         "type": "note",
         "title": "Nghe chuyển tiếp từ N4",
-        "body": "Hai câu nghe ôn lại cách phân biệt chi tiết được đề xuất ban đầu với thông tin cuối cùng được chốt. Khi nghe, ghi lại cả hai trước khi chọn."
+        "body": "Hai câu nghe ôn lại cách phân biệt thông tin ban đầu hoặc thường lệ với thông tin cuối cùng. Khi nghe, ghi lại cả hai trước khi chọn."
       }
     ],
     "questions": [
@@ -258,7 +258,7 @@
         "id": "reading-kakunin",
         "type": "choice",
         "prompt": "予定を確認しました。「確認」の読み方はどれですか。",
-        "options": ["かくねん", "かくにん", "かっにん", "こうにん"],
+        "options": ["かくねん", "かくにん", "がくにん", "こうにん"],
         "answer": [1],
         "explain": "確認 đọc là かくにん, nghĩa là xác nhận hoặc kiểm tra.",
         "points": 1,
@@ -267,7 +267,7 @@
       {
         "id": "reading-keizoku",
         "type": "choice",
-        "prompt": "練習を続けます。「続けます」の読み方はどれですか。",
+        "prompt": "{練習|れんしゅう}を続けます。「続けます」の読み方はどれですか。",
         "options": ["つづけます", "つつけます", "とどけます", "つなげます"],
         "answer": [0],
         "explain": "続ける đọc là つづける, nghĩa là duy trì hoặc tiếp tục.",
@@ -289,13 +289,13 @@
         "type": "choice",
         "prompt": "「連絡」の使い方として最もよいものはどれですか。",
         "options": [
-          "音楽を連絡して聞きました。",
-          "窓を連絡してから帰りました。",
-          "走った距離を連絡に書きました。",
+          "かばんの中を連絡してから、家を出ました。",
+          "忘れないように、宿題の{範囲|はんい}を{手帳|てちょう}に連絡しておきました。",
+          "走った{距離|きょり}を連絡に書きました。",
           "遅れそうだったので、先生に連絡しました。"
         ],
         "answer": [3],
-        "explain": "連絡する là báo tin hoặc liên lạc với ai. Ở đây người nói báo cho giáo viên vì có thể đến muộn.",
+        "explain": "連絡する là báo tin hoặc liên lạc với ai. Ở đây người nói báo cho giáo viên vì có thể đến muộn. Xem trong cặp là 確認, ghi vào sổ tay là メモ, ghi lại quãng đường là 記録.",
         "points": 1,
         "tags": ["n3-unit-01", "jlpt:n3", "usage"]
       },
@@ -322,7 +322,7 @@
       {
         "id": "grammar-choice",
         "type": "choice",
-        "prompt": "郵便局へ行く（　）、隣の店で今日使うノートも買ってきてください。",
+        "prompt": "{郵便局|ゆうびんきょく}へ行く（　）、{隣|となり}の店で今日使うノートも買ってきてください。",
         "options": ["かわりに", "ついでに", "たびに", "ばかりに"],
         "answer": [1],
         "explain": "ついでに chỉ việc mua sổ được làm thêm nhân chuyến đến bưu điện. も cũng cho biết đây là việc thêm.",
@@ -332,8 +332,8 @@
       {
         "id": "grammar-arrangement",
         "type": "choice",
-        "prompt": "この教室では、ルールで携帯の電源を切る（　）。",
-        "options": ["たびです", "ところでした", "ようになれます", "ことになっています"],
+        "prompt": "この教室では、{授業|じゅぎょう}中は{携帯|けいたい}の{電源|でんげん}を切る（　）。",
+        "options": ["たびです", "ところでした", "ばかりです", "ことになっています"],
         "answer": [3],
         "explain": "ことになっています nói về quy định đang áp dụng.",
         "points": 1,
@@ -343,7 +343,7 @@
         "id": "read-notice-time",
         "type": "choice",
         "prompt": "今週の勉強会について、変わったことは何ですか。",
-        "options": ["開始時刻", "曜日", "実施方法", "資料の内容"],
+        "options": ["開始時刻", "曜日", "{実施|じっし}方法", "資料の内容"],
         "answer": [2],
         "explain": "Hình thức đổi sang trực tuyến. Giờ bắt đầu vẫn như cũ.",
         "points": 1,
@@ -364,10 +364,10 @@
       {
         "id": "read-habit-change",
         "type": "choice",
-        "prompt": "筆者は勉強の仕方をどう変えましたか。",
+        "prompt": "{筆者|ひっしゃ}は勉強の仕方をどう変えましたか。",
         "options": [
-          "毎日新しい単語を十個覚えた。",
-          "前の日に間違えた単語も復習するようにした。",
+          "毎日新しい単語を{十個|じゅっこ}覚えた。",
+          "前の日に間違えた単語も{復習|ふくしゅう}するようにした。",
           "通勤中は記事だけを読むようにした。",
           "辞書を使わないことにした。"
         ],
@@ -375,7 +375,7 @@
         "explain": "Người viết giảm số từ mới xuống tối đa năm từ và xem lại những từ từng làm sai hôm trước.",
         "points": 1,
         "tags": ["n3-unit-01", "jlpt:n3", "short-reading"],
-        "passage": "以前は通勤中に新しい単語ばかり覚えていたが、翌週にはほとんど忘れていた。そこで、新しい単語を一日に五つまでにし、その代わり前日に間違えた単語を見直すようにした。一か月後、短い記事なら辞書を見る回数が減った。"
+        "passage": "以前は通勤中に新しい単語ばかり覚えていたが、{翌週|よくしゅう}にはほとんど忘れていた。そこで、新しい単語を一日に五つまでにし、その代わり前日に間違えた単語を見直すようにした。一か月後、短い記事なら辞書を見る回数が{減|へ}った。"
       },
       {
         "id": "read-habit-result",
@@ -385,13 +385,13 @@
           "記事をまったく読まなくなった。",
           "新しい単語を増やした。",
           "長い記事を辞書なしで読めた。",
-          "短い記事を読むとき、辞書を引く回数が減った。"
+          "短い記事を読むとき、辞書を引く回数が{減|へ}った。"
         ],
         "answer": [3],
         "explain": "Khi đọc bài ngắn, số lần tra từ điển giảm xuống.",
         "points": 1,
         "tags": ["n3-unit-01", "jlpt:n3", "short-reading"],
-        "passage": "以前は通勤中に新しい単語ばかり覚えていたが、翌週にはほとんど忘れていた。そこで、新しい単語を一日に五つまでにし、その代わり前日に間違えた単語を見直すようにした。一か月後、短い記事なら辞書を見る回数が減った。"
+        "passage": "以前は通勤中に新しい単語ばかり覚えていたが、{翌週|よくしゅう}にはほとんど忘れていた。そこで、新しい単語を一日に五つまでにし、その代わり前日に間違えた単語を見直すようにした。一か月後、短い記事なら辞書を見る回数が{減|へ}った。"
       },
       {
         "id": "listen-bridge-1",

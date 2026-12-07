@@ -594,7 +594,7 @@
       "group": "people",
       "hanViet": "Ngự",
       "meaning": "tiền tố kính ngữ (ご, お); thuộc về vua",
-      "on": ["ゴ"],
+      "on": ["ギョ", "ゴ"],
       "kun": ["おん-", "お-"],
       "words": [
         {
@@ -1802,15 +1802,15 @@
           "meaning": "cơm suất"
         }
       ],
-      "tip": "Bộ miên 宀 (mái nhà) + một nét ngang và 疋 (giống nửa dưới chữ 足, cái chân): đặt chân dưới mái nhà, ở yên một chỗ — ĐỊNH (cố định).",
+      "tip": "Bộ miên 宀 (mái nhà) + phần dưới viết giống 疋 (biến thể của 正, gần giống nửa dưới chữ 足, cái chân): đặt chân dưới mái nhà, ở yên một chỗ — ĐỊNH (cố định).",
       "lookalikes": [
         {
           "kanji": "足",
-          "note": "足 (Túc: chân): trên là 口; 定 trên là mái 宀 và một nét ngang, không có 口."
+          "note": "足 (Túc: chân): trên là 口; 定 trên là mái 宀, không có 口."
         },
         {
           "kanji": "完",
-          "note": "完 (Hoàn: hoàn thành): dưới mái 宀 là 元; 定 dưới mái là 一 và 疋."
+          "note": "完 (Hoàn: hoàn thành): dưới mái 宀 là 元; 定 dưới mái là phần viết giống 疋."
         }
       ]
     },
@@ -2818,7 +2818,7 @@
         },
         {
           "kanji": "木",
-          "note": "木 (Mộc: cây): không có bốn chấm quanh nét ngang."
+          "note": "木 (Mộc: cây): không có hai chấm 丷 ở trên; 米 là 丷 đặt trên 木."
         }
       ]
     },
@@ -4006,7 +4006,7 @@
     },
     {
       "kanji": "最",
-      "radical": 13,
+      "radical": 73,
       "group": "time",
       "hanViet": "Tối",
       "meaning": "nhất",
@@ -4076,7 +4076,7 @@
       "group": "time",
       "hanViet": "Tích",
       "meaning": "ngày xưa",
-      "on": [],
+      "on": ["セキ", "シャク"],
       "kun": ["むかし"],
       "words": [
         {
@@ -6025,7 +6025,7 @@
       "hanViet": "Viên",
       "meaning": "vườn",
       "on": ["エン"],
-      "kun": [],
+      "kun": ["その"],
       "words": [
         {
           "written": "公園",
@@ -6430,7 +6430,7 @@
       "hanViet": "Phóng",
       "meaning": "thả ra, buông; phát (sóng)",
       "on": ["ホウ"],
-      "kun": ["はな(す)", "はな(れる)"],
+      "kun": ["はな(す)", "はな(れる)", "はな(つ)"],
       "words": [
         {
           "written": "放送",
@@ -7486,7 +7486,7 @@
         },
         {
           "kanji": "務",
-          "note": "務 (Vụ: nhiệm vụ): trên là 矛 và 攵, không phải 奴; 務める là đảm nhiệm, 努める là cố gắng."
+          "note": "務 (Vụ: nhiệm vụ): bên trái là 矛, bên phải là 攵, dưới là 力, không có 奴; 務める là đảm nhiệm, 努める là cố gắng."
         }
       ]
     },
@@ -9485,7 +9485,7 @@
         {
           "written": "行列",
           "reading": "ぎょうれつ",
-          "meaning": "hàng người xếp"
+          "meaning": "hàng người xếp hàng; đoàn diễu hành"
         },
         {
           "written": "列車",
@@ -9549,7 +9549,7 @@
       "hanViet": "Diện",
       "meaning": "mặt; bề mặt; phương diện",
       "on": ["メン"],
-      "kun": ["おも"],
+      "kun": ["おも", "おもて"],
       "words": [
         {
           "written": "面白い",
@@ -11183,7 +11183,40 @@
       "lookalikes": [
         {
           "kanji": "遇",
-          "note": "遇 (Ngộ: gặp gỡ): bên trái là 辶 thay cho 亻."
+          "note": "遇 (Ngộ: gặp gỡ): bộ 辶 bao bên trái và bên dưới 禺, thay cho 亻 đứng bên trái."
+        }
+      ]
+    },
+    {
+      "kanji": "無",
+      "radical": 86,
+      "group": "existence",
+      "hanViet": "Vô",
+      "meaning": "không có",
+      "on": ["ム", "ブ"],
+      "kun": ["な(い)"],
+      "words": [
+        {
+          "written": "無理",
+          "reading": "むり",
+          "meaning": "quá sức, không thể"
+        },
+        {
+          "written": "無料",
+          "reading": "むりょう",
+          "meaning": "miễn phí"
+        },
+        {
+          "written": "無事",
+          "reading": "ぶじ",
+          "meaning": "bình an, suôn sẻ"
+        }
+      ],
+      "tip": "Hình người cầm vật múa đứng trên bốn chấm lửa 灬: mọi thứ cháy hết, chẳng còn gì — VÔ (không có).",
+      "lookalikes": [
+        {
+          "kanji": "舞",
+          "note": "舞 (Vũ: múa): dưới là 舛 (hai bàn chân); 無 dưới là bốn chấm 灬."
         }
       ]
     }

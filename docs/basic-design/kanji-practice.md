@@ -146,10 +146,10 @@ Dữ liệu: thẻ là `srs_cards` loại `kanji`, `source_id` `jlpt-kanji-<cấ
 
 Cho nhóm ôn N3 kỳ 07/2027 ([BD N3](n3-course.md)). `/jlpt-kanji/n3` cùng các trang theo bộ, luyện và flashcard như N5/N4; nút cấp có thêm **Kanji N3**, thẻ ở Tự học đổi thành **Kanji N5–N3**.
 
-- **Danh sách 335 chữ.** JLPT không công bố danh sách, nên lấy bảng N3 thường dùng (bảng của Jonathan Waller, tanos.co.uk, 367 chữ), bỏ 33 chữ Reng đã xếp ở N5/N4, thêm 公 (bảng đó xếp N4 nhưng N4 của Reng chưa có). Chỉ dùng danh sách cấp; không dùng âm đọc hay nghĩa của KANJIDIC.
+- **Danh sách 336 chữ.** JLPT không công bố danh sách, nên lấy bảng N3 thường dùng (bảng của Jonathan Waller, tanos.co.uk, 367 chữ), bỏ 33 chữ Reng đã xếp ở N5/N4, thêm 公 (bảng đó xếp N4 nhưng N4 của Reng chưa có). Lượt soát 07/12/2026 thấy 無 (無理, 無料) không có ở cấp nào nên thêm vào N3 theo cùng lý do: 336 chữ. Chỉ dùng danh sách cấp; không dùng âm đọc hay nghĩa của KANJIDIC.
 - **19 nhóm chủ đề**, ví dụ Con người và gia đình, Cảm xúc và mong muốn, Suy nghĩ và phán đoán, Công việc, tiền bạc và kinh tế, Xã hội, luật pháp và an toàn.
 - **Bộ thủ** theo `kRSUnicode` của Unihan (Unicode 18). Kiểm tra lại cả 292 chữ N5/N4: khớp hết. Danh mục bộ thêm 27 bộ (几, 卩, 厂, 幺, 弋, 彐, 彡, 戈, 支, 殳, 疋, 皿, 米, 网, 羊, 舛, 舟, 艮, 衣, 角, 辛, 酉, 非, 面, 革, 飛, 髟), tổng 147.
-- **Nội dung Reng tự viết**: âm Hán Việt, nghĩa, âm On/Kun, 2–3 từ ví dụ, mẹo nhớ, chữ dễ nhầm (304/335 chữ có). Năm agent soạn theo nhóm, năm agent khác soát chéo từng trường; sau đó bỏ các âm hiếm như 権 ゴン, 政 ショウ, 末 バツ.
+- **Nội dung Reng tự viết**: âm Hán Việt, nghĩa, âm On/Kun, 2–3 từ ví dụ, mẹo nhớ, chữ dễ nhầm (305/336 chữ có). Năm agent soạn theo nhóm, năm agent khác soát chéo từng trường; sau đó bỏ các âm hiếm như 権 ゴン, 政 ショウ, 末 バツ.
 - **Từ ví dụ chỉ dùng chữ N5, N4, N3.** Vì vậy một số từ thường gặp ở đề N3 chưa vào được, vì có chữ mà bảng xếp N2: 結婚 (結), 準備 (準), 階段 (階), 保険 (保), 簡単 (簡), 掃除 (掃). Mẹo nhớ có nhắc vài từ trong số này.
 - **Chưa có thẻ Đã ra đề**: Reng chưa có đề mẫu N3 chính thức, nên dòng giải thích thẻ ẩn khi cấp chưa có chữ nào được đánh dấu. `lib/kanji-paper.ts` có mục N3 rỗng.
 - **Trang theo bộ** của N3 ghi "Đã học ở N5 và N4"; mỗi chữ đã học link về trang bộ thủ của đúng cấp của chữ đó.

@@ -1,7 +1,7 @@
 [
   {
     "type": "choice",
-    "prompt": "授業に遅刻しました。「遅刻」の読み方はどれですか。",
+    "prompt": "{授業|じゅぎょう}に遅刻しました。「遅刻」の読み方はどれですか。",
     "options": ["ちごく", "ちこく", "しこく", "ちこう"],
     "answer": [1],
     "explain": "遅刻 đọc là ちこく, nghĩa là đến muộn.",
@@ -46,10 +46,10 @@
   },
   {
     "type": "choice",
-    "prompt": "会社では、欠席するときは朝九時までに連絡する（　）。",
-    "options": ["ことにしよう", "ことになっている", "ところだった", "ようになった"],
+    "prompt": "この会社の{規則|きそく}では、仕事を休むときは朝九時までに{上司|じょうし}に連絡する（　）。",
+    "options": ["ことにしよう", "ことになっている", "ところだった", "ばかりだ"],
     "answer": [1],
-    "explain": "ことになっている mô tả quy định hiện hành của công ty.",
+    "explain": "ことになっている mô tả quy định đã có sẵn của công ty ({規則|きそく}では). ことにしよう là tự quyết định hoặc rủ làm, không hợp với \"theo quy định\".",
     "points": 1,
     "multiple": false
   },
@@ -73,7 +73,7 @@
       "締め切り後に説明する。"
     ],
     "answer": [0],
-    "explain": "Nếu có thể nộp muộn, học viên phải liên lạc với giáo viên trước hạn.",
+    "explain": "Nếu thấy có thể không kịp hạn (遅れそうな場合), học viên phải liên lạc với giáo viên trước hạn.",
     "points": 1,
     "passage": "【提出のお知らせ】レポートの締め切りは月曜日から水曜日の午後五時に変更になりました。メールで送ってください。遅れそうな場合は、締め切りの前に先生に連絡してください。",
     "multiple": false
