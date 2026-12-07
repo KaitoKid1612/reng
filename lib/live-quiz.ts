@@ -13,6 +13,18 @@ export const LIVE_PLAYER_POLL_MS = 1500;
 export const LIVE_HOST_POLL_MS = 1000;
 const MAX_OPTIONS = 6;
 
+// The round sizes a teacher can pick for a lesson with this many eligible questions. A size
+// larger than the lesson plays every question, so only the first such size is offered: two
+// buttons that both say "8 câu" would be the same round.
+export function liveCountOptions(eligible: number) {
+  const fits = LIVE_QUESTION_COUNTS.filter((count) => count < eligible);
+  const all = LIVE_QUESTION_COUNTS.find((count) => count >= eligible);
+  return [...fits, ...(all ? [all] : [])].map((count) => ({
+    count,
+    shown: Math.min(count, eligible),
+  }));
+}
+
 // What the round keeps of a question: the key stays on the server until the answer is shown.
 export const liveQuestionSchema = z.object({
   id: z.string(),
@@ -134,6 +146,39 @@ export function countLiveChoices(
     }
   }
   return counts;
+}
+
+// The questions the class should go over after a round: the ones most players missed (wrong or
+// unanswered), with the answer and the wrong option most of them picked.
+export function summarizeLiveMisses(
+  questions: readonly LiveQuestion[],
+  answers: readonly LiveAnswerRow[],
+  playerCount: number,
+  asked: number,
+  limit = 3,
+) {
+  return questions
+    .slice(0, asked)
+    .map((question, index) => {
+      const mine = answers.filter((answer) => answer.questionIndex === index);
+      const wrong = countLiveChoices(
+        mine.filter((answer) => !answer.isCorrect),
+        index,
+        question.options.length,
+      );
+      const most = Math.max(0, ...wrong);
+      return {
+        index,
+        instruction: question.instruction ?? null,
+        prompt: question.prompt,
+        answer: question.options[question.answer] ?? "",
+        missed: playerCount - mine.filter((answer) => answer.isCorrect).length,
+        commonWrong: most > 0 ? (question.options[wrong.indexOf(most)] ?? null) : null,
+      };
+    })
+    .filter((question) => question.missed > 0)
+    .sort((a, b) => b.missed - a.missed || a.index - b.index)
+    .slice(0, limit);
 }
 
 export const OPTION_LETTERS = ["A", "B", "C", "D", "E", "F"] as const;

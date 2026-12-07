@@ -191,10 +191,20 @@ test("a live round runs from the shared slides to a learner's phone", async ({ b
 
   // The only player has answered, so the answer shows by itself on both screens.
   await expect(host.getByText("✓ Đáp án", { exact: true })).toBeVisible();
-  await expect(phone.getByText(/^(Đúng rồi! \+\d+ điểm|Chưa đúng\.)$/)).toBeVisible();
+  const verdict = phone.getByText(/^(Đúng rồi! \+\d+ điểm|Chưa đúng\.)$/);
+  await expect(verdict).toBeVisible();
+  const isRight = (await verdict.textContent())?.startsWith("Đúng") ?? false;
   await expect(host.getByRole("list", { name: "Bảng xếp hạng" })).toContainText(learner.name);
   await host.getByRole("button", { name: "Kết thúc sớm", exact: true }).click();
   await expect(host.getByText("Kết quả", { exact: true })).toBeVisible();
+  // The end screen lists the questions to go over again, out of the one question asked.
+  if (isRight) {
+    await expect(host.getByText("Cả lớp trả lời đúng hết 1 câu.")).toBeVisible();
+  } else {
+    const misses = host.getByRole("region", { name: "Câu cần chữa lại" });
+    await expect(misses.getByText("Câu 1 · 1/1 bạn chưa đúng")).toBeVisible();
+    await expect(misses.getByText(/^Đáp án:/)).toBeVisible();
+  }
   await expect(phone.getByText("Kết thúc!")).toBeVisible();
   await expect(phone.getByText(/^Bạn hạng 1\/1 với \d+ điểm/)).toBeVisible();
   await page.context().close();

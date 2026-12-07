@@ -3,8 +3,10 @@ import { test } from "node:test";
 
 import {
   countLiveChoices,
+  liveCountOptions,
   pickLiveQuestions,
   rankLivePlayers,
+  summarizeLiveMisses,
   toLiveQuestion,
 } from "../lib/live-quiz";
 
@@ -83,4 +85,66 @@ test("players rank by points, then right answers, and equal scores share a rank"
     ],
   );
   assert.deepEqual(countLiveChoices(answers, 0, 4), [3, 0, 1, 0]);
+});
+
+test("the round sizes on offer never repeat a number of questions", () => {
+  const shown = (eligible: number) => liveCountOptions(eligible).map((option) => option.shown);
+  assert.deepEqual(shown(3), [3]);
+  assert.deepEqual(shown(5), [5]);
+  assert.deepEqual(shown(8), [5, 8]);
+  assert.deepEqual(shown(10), [5, 10]);
+  assert.deepEqual(shown(12), [5, 10, 12]);
+  assert.deepEqual(shown(40), [5, 10, 15]);
+  // The button for "every question" still sends a size the API accepts.
+  assert.deepEqual(
+    liveCountOptions(8).map((option) => option.count),
+    [5, 10],
+  );
+});
+
+test("after a round the class sees the questions most players missed, worst first", () => {
+  const questions = ["a", "b", "c", "d"].map((id) => ({
+    id,
+    prompt: `prompt ${id}`,
+    options: ["が", "を", "に"],
+    answer: 1,
+    explain: "",
+  }));
+  const row = (userId: string, questionIndex: number, choice: number) => ({
+    userId,
+    questionIndex,
+    choice,
+    isCorrect: choice === 1,
+    points: choice === 1 ? 500 : 0,
+  });
+  const answers = [
+    // Question 1: everyone right.
+    row("u1", 0, 1),
+    row("u2", 0, 1),
+    row("u3", 0, 1),
+    // Question 2: one wrong, one did not answer.
+    row("u1", 1, 1),
+    row("u2", 1, 2),
+    // Question 3: everyone wrong, most picked に.
+    row("u1", 2, 2),
+    row("u2", 2, 2),
+    row("u3", 2, 0),
+    // Question 4 was never asked: the round finished early.
+    row("u1", 3, 0),
+  ];
+  const misses = summarizeLiveMisses(questions, answers, 3, 3);
+  assert.deepEqual(
+    misses.map(({ index, missed, answer, commonWrong }) => ({
+      index,
+      missed,
+      answer,
+      commonWrong,
+    })),
+    [
+      { index: 2, missed: 3, answer: "を", commonWrong: "に" },
+      { index: 1, missed: 2, answer: "を", commonWrong: "に" },
+    ],
+  );
+  assert.deepEqual(summarizeLiveMisses(questions, answers, 3, 0), []);
+  assert.equal(summarizeLiveMisses(questions, answers, 3, 3, 1).length, 1);
 });

@@ -8,6 +8,7 @@ import {
   liveQuestionSchema,
   pickLiveQuestions,
   rankLivePlayers,
+  summarizeLiveMisses,
 } from "@/lib/live-quiz";
 import { loadPinnedLessonQuestions } from "@/lib/server/assignments";
 import { getTeacherClass } from "@/lib/server/classes";
@@ -218,6 +219,8 @@ export async function getLiveHostState(teacherId: string, quizId: string) {
     answers.filter((answer) => answer.questionIndex === quiz.current_index).map((a) => a.userId),
   );
   const showStandings = quiz.phase === "reveal" || quiz.phase === "finished";
+  // A round finished from the lobby never showed a question.
+  const asked = quiz.question_started_at ? quiz.current_index + 1 : 0;
   return {
     id: quiz.id,
     phase: quiz.phase as LivePhase,
@@ -242,6 +245,11 @@ export async function getLiveHostState(teacherId: string, quizId: string) {
           .slice(0, TOP_STANDINGS)
           .map(({ name, points, correct, rank }) => ({ name, points, correct, rank }))
       : [],
+    asked: quiz.phase === "finished" ? asked : null,
+    misses:
+      quiz.phase === "finished"
+        ? summarizeLiveMisses(quiz.questions, answers, players.length, asked)
+        : [],
   };
 }
 

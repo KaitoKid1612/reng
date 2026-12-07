@@ -148,6 +148,14 @@ Thiết kế ở [BD](../basic-design/teaching-service.md#thi-đấu-cả-lớp-
 - **E2E cuối đợt (18/11/2026, gồm ngân hàng Minna 1–25, mã QR và thi đấu):** `npm run test:e2e` 36/36. `npm run test:e2e:supabase` 45 đạt, 1 hỏng, 1 không chạy (bước sau trong cùng file). Ca hỏng là `authoring.spec.ts` › nhập từ vựng: trang trình soạn mở ngay sau khi nhập CSV gặp `TypeError: fetch failed` khi server gọi Supabase local qua Podman (Postgres và PostgREST không ghi lỗi). Ca này chập chờn (đạt 1/5 lần trên mã mới) và cũng hỏng 1/2 lần trên `54ad0c0` (trước đợt), nên không do đợt này gây ra; mở trang đó bằng tay trên dev server không lỗi. Mọi ca khác, gồm thi đấu cả lớp và mã QR, đạt.
 - **Production:** người dùng áp migration bằng `npx supabase db push --linked` ngày 18/11/2026 (kết quả lệnh: "Applying migration 20261118040000_live_quizzes.sql... Finished supabase db push.").
 
+### Số câu và câu cần chữa lại — 07/12/2026
+
+Codex rà lượt thi đấu cho buổi N3 và thấy bài N3 tuần 1 có 8 câu dùng được làm hai nút 10 và 15 cùng hiện "8 câu"; màn kết thúc cũng chưa cho giáo viên biết câu nào cần chữa.
+
+- **Test:** `tests/live-quiz.test.ts` thêm hai ca. Các mức câu không lặp (3 → [3], 8 → [5, 8], 10 → [5, 10], 12 → [5, 10, 12], 40 → [5, 10, 15]; nút "8 câu" gửi 10). Câu cần chữa lại: câu cả phòng đúng bị bỏ qua, người không trả lời tính là chưa đúng, câu chưa chiếu (kết thúc sớm) không tính, xếp câu nhiều người chưa đúng lên trước, phương án sai phổ biến nhất đúng. `npm run check` 603/603.
+- **E2E:** `e2e-supabase/teach-and-learn.spec.ts` kiểm màn kết thúc theo kết quả của học viên: đúng thì "Cả lớp trả lời đúng hết 1 câu.", sai thì mục "Câu cần chữa lại" có "Câu 1 · 1/1 bạn chưa đúng" và đáp án. Spec 5/5 đạt trên Supabase local (đã áp hai migration N3 ngày 07/12 bằng psql).
+- **Giao diện:** chụp khung chọn ở 1440px và màn kết thúc ở 1440px và 760px với một câu sai ("Đáp án: だい · Nhiều bạn chọn: かい"); không tràn, không xuống dòng lạ. axe trên khung giáo viên ở màn kết thúc có mục mới: 0 lỗi ở nền sáng và nền tối.
+
 ## Mã QR trên slide — 18/11/2026
 
 Thiết kế ở [slide engine](../05-slide-engine.md#mã-qr-trên-slide--đã-làm-18112026). Môi trường: Supabase local (Podman), `next dev` ở 127.0.0.1:3017, Chromium headless qua Playwright, tài khoản thử teacher@reng.local.

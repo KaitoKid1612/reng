@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import { FuriganaText } from "@/components/lessons/japanese-text";
 import {
   LiveCountdown,
   LiveQuestionText,
@@ -10,7 +11,12 @@ import {
 } from "@/components/live/live-shared";
 import { Button } from "@/components/ui/button";
 import { QrCode } from "@/components/ui/qr-code";
-import { LIVE_HOST_POLL_MS, LIVE_QUESTION_COUNTS, LIVE_SECONDS } from "@/lib/live-quiz";
+import {
+  LIVE_HOST_POLL_MS,
+  LIVE_QUESTION_COUNTS,
+  LIVE_SECONDS,
+  liveCountOptions,
+} from "@/lib/live-quiz";
 
 import type { LiveAction } from "@/lib/live-quiz";
 import type { LiveHostState } from "@/lib/server/live-quiz";
@@ -181,14 +187,14 @@ export function LiveQuizHost({ setup, quizId, onQuizIdChange, onClose }: LiveQui
         <fieldset>
           <legend>Số câu</legend>
           <div className="live-choice-row">
-            {LIVE_QUESTION_COUNTS.map((option) => (
+            {liveCountOptions(setup.eligible).map((option) => (
               <Button
-                key={option}
-                variant={count === option ? "default" : "outline"}
-                aria-pressed={count === option}
-                onClick={() => setCount(option)}
+                key={option.count}
+                variant={count === option.count ? "default" : "outline"}
+                aria-pressed={count === option.count}
+                onClick={() => setCount(option.count)}
               >
-                {Math.min(option, setup.eligible)} câu
+                {option.shown} câu
               </Button>
             ))}
           </div>
@@ -319,6 +325,13 @@ export function LiveQuizHost({ setup, quizId, onQuizIdChange, onClose }: LiveQui
       <div className="live-finished">
         <p className="live-big">Kết quả</p>
         {state.standings.length ? <Standings rows={state.standings} /> : <p>Phòng đã đóng.</p>}
+        {state.misses.length > 0 ? (
+          <Misses rows={state.misses} players={state.players.length} lang={state.lang} />
+        ) : (
+          Boolean(state.asked && state.players.length) && (
+            <p className="live-all-right">Cả lớp trả lời đúng hết {state.asked} câu.</p>
+          )
+        )}
         <div className="live-actions">
           <Button onClick={startOver}>Thi đấu lượt mới</Button>
           <Button variant="outline" onClick={onClose}>
@@ -358,5 +371,49 @@ function Standings({ rows }: { rows: LiveHostState["standings"] }) {
         </li>
       ))}
     </ol>
+  );
+}
+
+function Misses({
+  rows,
+  players,
+  lang,
+}: {
+  rows: LiveHostState["misses"];
+  players: number;
+  lang: string;
+}) {
+  return (
+    <section className="live-misses" aria-labelledby="live-misses-title">
+      <h3 id="live-misses-title">Câu cần chữa lại</h3>
+      <ol>
+        {rows.map((row) => (
+          <li key={row.index}>
+            <p className="live-miss-head">
+              Câu {row.index + 1} · {row.missed}/{players} bạn chưa đúng
+            </p>
+            <div lang={lang}>
+              <LiveQuestionText instruction={row.instruction} prompt={row.prompt} />
+            </div>
+            <p className="live-miss-keys">
+              <span>
+                Đáp án:{" "}
+                <strong lang={lang}>
+                  <FuriganaText text={row.answer} />
+                </strong>
+              </span>
+              {row.commonWrong && (
+                <span>
+                  Nhiều bạn chọn:{" "}
+                  <span lang={lang}>
+                    <FuriganaText text={row.commonWrong} />
+                  </span>
+                </span>
+              )}
+            </p>
+          </li>
+        ))}
+      </ol>
+    </section>
   );
 }
