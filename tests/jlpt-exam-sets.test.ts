@@ -12,9 +12,11 @@ import {
 } from "@/lib/jlpt-exam-sets";
 import { jlptPartOf, jlptTestParts } from "@/lib/jlpt-parts";
 
+import type { JlptLevel } from "@/lib/jlpt";
 import type { LessonQuestion } from "@/lib/lesson-schema";
 
-const BANK_FILES = {
+// The bank each level's fixed exams come from; a level without fixed exams has none.
+const BANK_FILES: Partial<Record<JlptLevel, string>> = {
   N5: "content/review-banks/n5-jlpt-mock.json",
   N4: "content/review-banks/n4-jlpt-mock-standard.json",
 };
@@ -95,6 +97,7 @@ test("fixed Reng exams never repeat a question and keep each reading passage who
       seen.add(question.id);
     }
     const file = BANK_FILES[set.level];
+    assert.ok(file, `${set.id} names a level whose bank this test knows`);
     const bank = JSON.parse(await readFile(file, "utf8")) as {
       content: { questions: LessonQuestion[] };
     };
@@ -113,7 +116,7 @@ test("fixed Reng exams never repeat a question and keep each reading passage who
 });
 
 test("fixed Reng exams avoid the questions of the class's daily review banks", async () => {
-  const daily = {
+  const daily: Partial<Record<JlptLevel, string[]>> = {
     N5: [
       ...(await questionIdsOf("content/review-banks/n5-daily-with-listening.json")),
       ...(await questionIdsOf("content/review-banks/n5-minna-1-25.json")),
@@ -121,7 +124,7 @@ test("fixed Reng exams avoid the questions of the class's daily review banks", a
     N4: [...(await questionIdsOf("content/review-banks/n4-daily-with-listening.json"))],
   };
   for (const set of fixedRengExamSets()) {
-    const reviewed = new Set(daily[set.level]);
+    const reviewed = new Set(daily[set.level] ?? []);
     assert.deepEqual(
       set.questions.filter((question) => reviewed.has(question.id)).map((question) => question.id),
       [],

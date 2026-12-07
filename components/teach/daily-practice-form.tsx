@@ -6,6 +6,7 @@ import { dailyPracticeAction } from "@/app/actions/classes";
 import { ActionFeedback } from "@/components/teach/action-feedback";
 import { Button } from "@/components/ui/button";
 import { dailyPracticeSizeOptions } from "@/lib/daily-practice";
+import { JLPT_LEVELS } from "@/lib/jlpt";
 import {
   DAILY_FORMAT_LABELS,
   DAILY_FORMATS,
@@ -143,10 +144,8 @@ export function DailyPracticeForm({
   );
 }
 
-// The full sizes say what they hold, since 53 and 67 look arbitrary beside 60 and 70.
+// The full sizes say what they hold, since 53, 67 and 84 look arbitrary beside 60 and 70.
 function fullTestNote(count: number) {
-  if (count === jlptFullDailySize("N4")) {
-    return ` (đủ đề N4 + ${JLPT_DAILY_LISTENING} câu nghe)`;
-  }
-  return count === jlptFullDailySize("N5") ? ` (đủ đề N5 + ${JLPT_DAILY_LISTENING} câu nghe)` : "";
+  const level = JLPT_LEVELS.find((item) => jlptFullDailySize(item) === count);
+  return level ? ` (đủ đề ${level} + ${JLPT_DAILY_LISTENING} câu nghe)` : "";
 }

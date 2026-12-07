@@ -1,19 +1,24 @@
 import { AUTO_SUBMIT_LEAD_MS } from "@/lib/assignment";
 import { selectBalancedDailyQuestions } from "@/lib/daily-practice";
-import { jlptPartOf, jlptSectionQuestionCount, jlptTestParts } from "@/lib/jlpt-parts";
+import { JLPT_PARTS, jlptPartOf, jlptSectionQuestionCount, jlptTestParts } from "@/lib/jlpt-parts";
 import { formatStudyDay, toStudyDay } from "@/lib/study-days";
 
 import type { DailyQuestionUse } from "@/lib/daily-practice";
+import type { JlptScoreSection } from "@/lib/jlpt-parts";
 
 // JLPT mock exams: a one-attempt test drawn from a review bank by the exam's sections, with a
 // time limit counted from the start of each attempt. Scores are scaled to the exam's 180 points
 // as an estimate only; the official score uses item statistics this app does not have.
 
-export const JLPT_LEVELS = ["N5", "N4"] as const;
+// Easiest first; a list of levels reads in this order.
+export const JLPT_LEVELS = ["N5", "N4", "N3"] as const;
 
 // The real test plays each listening clip once, so a mock exam does too: no pause, rewind or
 // slower speed (see ListeningPlayer's isSinglePass).
 export const JLPT_EXAM_MAX_LISTENS = 1;
+
+const JLPT_PART_ORDER = new Map(JLPT_PARTS.map((part, index) => [part.tag, index]));
+const LAST_PART = JLPT_PARTS.length;
 export type JlptLevel = (typeof JLPT_LEVELS)[number];
 
 export const JLPT_SECTIONS = ["vocabulary", "grammarReading", "listening"] as const;
@@ -28,7 +33,8 @@ export const JLPT_SECTION_LABELS: Record<JlptSection, string> = {
 interface JlptPreset {
   // The official time of the level since 2020 (all sections together).
   minutes: number;
-  // Questions per section; the total stays within the 70-question cap of an assignment.
+  // Questions per section of an exam drawn from a bank that does not fill every part of the test;
+  // the total stays within the 70-question cap of an assignment.
   quotas: Record<JlptSection, number>;
   // Pass mark out of 180.
   passMark: number;
@@ -37,14 +43,73 @@ interface JlptPreset {
 export const JLPT_PRESETS: Record<JlptLevel, JlptPreset> = {
   N5: { minutes: 90, quotas: { vocabulary: 25, grammarReading: 20, listening: 20 }, passMark: 80 },
   N4: { minutes: 115, quotas: { vocabulary: 25, grammarReading: 25, listening: 20 }, passMark: 90 },
+  N3: { minutes: 140, quotas: { vocabulary: 25, grammarReading: 25, listening: 20 }, passMark: 95 },
 };
 
-// N5 and N4 report two scored sections: language knowledge with reading (0–120, at least 38)
-// and listening (0–60, at least 19).
-export const JLPT_LANGUAGE_MAX = 120;
-export const JLPT_LISTENING_MAX = 60;
-export const JLPT_LANGUAGE_MIN = 38;
-export const JLPT_LISTENING_MIN = 19;
+export interface JlptScoreRule {
+  key: JlptScoreSection;
+  // The bank sections it adds up: N5/N4 report reading within language knowledge.
+  covers: readonly JlptScoreSection[];
+  label: string;
+  // A word for a table cell beside the score ("Nghe 40/60").
+  shortLabel: string;
+  // The section in a sentence, after "dưới điểm sàn" reasons ("nghe hiểu dưới điểm sàn").
+  phrase: string;
+  max: number;
+  min: number;
+}
+
+const LISTENING_RULE: JlptScoreRule = {
+  key: "listening",
+  covers: ["listening"],
+  label: "Nghe hiểu",
+  shortLabel: "Nghe",
+  phrase: "nghe hiểu",
+  max: 60,
+  min: 19,
+};
+
+// The scored sections of the JLPT result. N5 and N4 report two: language knowledge with reading
+// (0–120, at least 38) and listening (0–60, at least 19). N3 reports three of 0–60, each at
+// least 19: language knowledge (vocabulary and grammar), reading and listening.
+const TWO_SECTION_RULES: readonly JlptScoreRule[] = [
+  {
+    key: "language",
+    covers: ["language", "reading"],
+    label: "Ngôn ngữ – đọc hiểu",
+    shortLabel: "Ngôn ngữ – đọc",
+    phrase: "ngôn ngữ và đọc hiểu",
+    max: 120,
+    min: 38,
+  },
+  LISTENING_RULE,
+];
+
+export const JLPT_SCORE_RULES: Record<JlptLevel, readonly JlptScoreRule[]> = {
+  N5: TWO_SECTION_RULES,
+  N4: TWO_SECTION_RULES,
+  N3: [
+    {
+      key: "language",
+      covers: ["language"],
+      label: "Kiến thức ngôn ngữ (chữ, từ, ngữ pháp)",
+      shortLabel: "Ngôn ngữ",
+      phrase: "kiến thức ngôn ngữ",
+      max: 60,
+      min: 19,
+    },
+    {
+      key: "reading",
+      covers: ["reading"],
+      label: "Đọc hiểu",
+      shortLabel: "Đọc",
+      phrase: "đọc hiểu",
+      max: 60,
+      min: 19,
+    },
+    LISTENING_RULE,
+  ],
+};
 
 export const MIN_EXAM_MINUTES = 5;
 export const MAX_EXAM_MINUTES = 240;
@@ -68,6 +133,26 @@ export interface JlptQuestionShape {
   type: string;
   tags: readonly string[];
   passage?: string | null;
+}
+
+/**
+ * The scored section of a question: its part's, else reading for a question on a passage or with
+ * a reading tag, else language knowledge for the other written questions of an exam.
+ */
+export function jlptScoreSectionOf(question: JlptQuestionShape): JlptScoreSection | null {
+  const section = jlptSectionOf(question);
+  if (!section) {
+    return null;
+  }
+  const part = jlptPartOf(question);
+  if (part) {
+    return part.scoring;
+  }
+  if (section === "listening") {
+    return "listening";
+  }
+  const tags = question.tags.map((tag) => tag.trim().toLowerCase());
+  return question.passage || tags.some((tag) => READING_TAGS.has(tag)) ? "reading" : "language";
 }
 
 /**
@@ -147,7 +232,7 @@ function keepPassagesTogether(ids: readonly string[], passageOf: ReadonlyMap<str
 }
 
 const OFFICIAL_TAG = /^official:/;
-const LEVEL_TAG = /^jlpt:(n[45])$/;
+const LEVEL_TAG = /^jlpt:(n[345])$/;
 
 // Each question of a test reused whole, such as a JLPT official workbook, carries an
 // official:… tag (official:jlpt-2018).
@@ -160,7 +245,7 @@ export function isOfficialTest(questions: readonly JlptQuestionShape[]) {
   );
 }
 
-// The level an official test was written for, from its jlpt:n5 / jlpt:n4 tags.
+// The level an official test was written for, from its jlpt:n5 / jlpt:n4 / jlpt:n3 tags.
 export function officialTestLevel(questions: readonly JlptQuestionShape[]): JlptLevel | null {
   for (const question of questions) {
     for (const tag of question.tags) {
@@ -173,18 +258,11 @@ export function officialTestLevel(questions: readonly JlptQuestionShape[]): Jlpt
   return null;
 }
 
-const LISTENING_PART = /^section:([1-4])$/;
-
-// The part of the real listening test a question was written for (section:1 課題理解 to
-// section:4 即時応答), or 5 for a question written for daily practice.
-function listeningPartOf(tags: readonly string[]) {
-  for (const tag of tags) {
-    const part = LISTENING_PART.exec(tag.trim().toLowerCase());
-    if (part) {
-      return Number(part[1]);
-    }
-  }
-  return 5;
+// The place of a question's part in the real listening test (課題理解 first), or after every
+// part for a question written for daily practice.
+function listeningPartOf(question: JlptQuestionShape) {
+  const part = jlptPartOf(question);
+  return part ? (JLPT_PART_ORDER.get(part.tag) ?? LAST_PART) : LAST_PART;
 }
 
 /**
@@ -353,10 +431,10 @@ export function composeJlptExam(
     );
     if (section === "listening") {
       const partOf = new Map(
-        bySection.listening.map((question) => [question.id, listeningPartOf(question.tags)]),
+        bySection.listening.map((question) => [question.id, listeningPartOf(question)]),
       );
       // A stable sort keeps the selector's order within a part.
-      picked.sort((a, b) => (partOf.get(a) ?? 5) - (partOf.get(b) ?? 5));
+      picked.sort((a, b) => (partOf.get(a) ?? LAST_PART) - (partOf.get(b) ?? LAST_PART));
     }
     questionIds.push(...keepPassagesTogether(picked, passages));
     counts[section] = picked.length;
@@ -366,6 +444,9 @@ export function composeJlptExam(
 
 export interface JlptScoredItem {
   section: JlptSection | null;
+  // The scored section; without it a written question counts as language knowledge, which is
+  // enough for N5/N4 but not for N3, whose reading is scored apart.
+  scoring?: JlptScoreSection | null;
   isCorrect: boolean;
   pointsEarned: number;
   points: number;
@@ -392,49 +473,59 @@ export function scoreJlptSections(items: readonly JlptScoredItem[]): JlptSection
   }).filter((score) => score.total > 0);
 }
 
+export interface JlptScoreLine {
+  rule: JlptScoreRule;
+  score: number;
+  isMet: boolean;
+}
+
 export interface JlptEstimate {
-  language: number;
-  listening: number;
+  // One line per scored section of the level, in the score report's order.
+  lines: JlptScoreLine[];
   total: number;
   passMark: number;
   isPassing: boolean;
-  missesLanguageMinimum: boolean;
-  missesListeningMinimum: boolean;
+}
+
+function scoringOf(item: JlptScoredItem): JlptScoreSection | null {
+  if (item.scoring !== undefined) {
+    return item.scoring;
+  }
+  if (!item.section) {
+    return null;
+  }
+  return item.section === "listening" ? "listening" : "language";
 }
 
 /**
- * The exam's two scored sections scaled from the share of points earned. Without listening
- * questions (a bank with no audio) there is nothing to estimate the pass from.
+ * The level's scored sections scaled from the share of points earned in each. An exam missing a
+ * scored section (a bank with no audio, an N3 set without reading) has nothing to estimate from.
  */
 export function estimateJlptScore(
   level: JlptLevel,
-  scores: readonly JlptSectionScore[],
+  items: readonly JlptScoredItem[],
 ): JlptEstimate | null {
-  const sum = (sections: readonly JlptSection[], key: "earned" | "max") =>
-    scores
-      .filter((score) => sections.includes(score.section))
-      .reduce((total, score) => total + score[key], 0);
-  const languageMax = sum(["vocabulary", "grammarReading"], "max");
-  const listeningMax = sum(["listening"], "max");
-  if (!languageMax || !listeningMax) {
-    return null;
+  const lines: JlptScoreLine[] = [];
+  for (const rule of JLPT_SCORE_RULES[level]) {
+    const inRule = items.filter((item) => {
+      const scoring = scoringOf(item);
+      return scoring !== null && rule.covers.includes(scoring);
+    });
+    const max = inRule.reduce((total, item) => total + item.points, 0);
+    if (!max) {
+      return null;
+    }
+    const earned = inRule.reduce((total, item) => total + item.pointsEarned, 0);
+    const score = Math.round((rule.max * earned) / max);
+    lines.push({ rule, score, isMet: score >= rule.min });
   }
-  const language = Math.round(
-    (JLPT_LANGUAGE_MAX * sum(["vocabulary", "grammarReading"], "earned")) / languageMax,
-  );
-  const listening = Math.round((JLPT_LISTENING_MAX * sum(["listening"], "earned")) / listeningMax);
-  const total = language + listening;
+  const total = lines.reduce((sum, line) => sum + line.score, 0);
   const passMark = JLPT_PRESETS[level].passMark;
-  const missesLanguageMinimum = language < JLPT_LANGUAGE_MIN;
-  const missesListeningMinimum = listening < JLPT_LISTENING_MIN;
   return {
-    language,
-    listening,
+    lines,
     total,
     passMark,
-    isPassing: total >= passMark && !missesLanguageMinimum && !missesListeningMinimum,
-    missesLanguageMinimum,
-    missesListeningMinimum,
+    isPassing: total >= passMark && lines.every((line) => line.isMet),
   };
 }
 
@@ -476,16 +567,18 @@ export function isHandedInAtTimeLimit(
   );
 }
 
-// The real test's minutes for each section since 2020: N5 90 and N4 115 in all.
+// The real test's minutes for each section since 2020: N5 90, N4 115 and N3 140 in all.
 export const JLPT_SECTION_MINUTES: Record<JlptLevel, Record<JlptSection, number>> = {
   N5: { vocabulary: 20, grammarReading: 40, listening: 30 },
   N4: { vocabulary: 25, grammarReading: 55, listening: 35 },
+  N3: { vocabulary: 30, grammarReading: 70, listening: 40 },
 };
 
 // Before the test of December 2020 (jlpt.jp, "Changes in test time and approximate number of test
 // items for N4 and N5"): more questions and more time, N5 105 and N4 125 minutes in all. The
 // official workbooks of 2012 and 2018 and older practice books are written this way.
-const JLPT_SECTION_MINUTES_BEFORE_2020: Record<JlptLevel, Record<JlptSection, number>> = {
+// N3 kept its sizes and minutes, so it has no older test.
+const JLPT_SECTION_MINUTES_BEFORE_2020: Partial<Record<JlptLevel, Record<JlptSection, number>>> = {
   N5: { vocabulary: 25, grammarReading: 50, listening: 30 },
   N4: { vocabulary: 30, grammarReading: 60, listening: 35 },
 };
@@ -493,17 +586,22 @@ const JLPT_SECTION_MINUTES_BEFORE_2020: Record<JlptLevel, Record<JlptSection, nu
 // A section of the older test: N4 had 35 vocabulary and 35 grammar and reading questions against
 // 28 and 29 now, N5 about 35 and 32 against 21 and 22. Past the midpoint a test is the older one;
 // an exam composed from a bank (25 vocabulary at most) stays below it.
-const QUESTIONS_BEFORE_2020: Record<JlptLevel, Record<"vocabulary" | "grammarReading", number>> = {
+const QUESTIONS_BEFORE_2020: Partial<
+  Record<JlptLevel, Record<"vocabulary" | "grammarReading", number>>
+> = {
   N5: { vocabulary: 35, grammarReading: 32 },
   N4: { vocabulary: 35, grammarReading: 35 },
 };
 
 /** Whether a test's section sizes are those of the JLPT before December 2020. */
 export function isJlptTestBefore2020(level: JlptLevel, sections: Record<JlptSection, number>) {
-  return (["vocabulary", "grammarReading"] as const).some(
-    (section) =>
-      sections[section] * 2 >
-      QUESTIONS_BEFORE_2020[level][section] + jlptSectionQuestionCount(level, section),
+  const older = QUESTIONS_BEFORE_2020[level];
+  return (
+    older !== undefined &&
+    (["vocabulary", "grammarReading"] as const).some(
+      (section) =>
+        sections[section] * 2 > older[section] + jlptSectionQuestionCount(level, section),
+    )
   );
 }
 
@@ -515,13 +613,15 @@ export function isJlptTestBefore2020(level: JlptLevel, sections: Record<JlptSect
 export function describeJlptStructureGap(level: JlptLevel, sections: Record<JlptSection, number>) {
   const real = jlptTestSectionCounts(level);
   const isCurrent = JLPT_SECTIONS.every((section) => sections[section] === real[section]);
+  const older = QUESTIONS_BEFORE_2020[level];
   // An older test is whole only with both written sections at their older size and full listening.
   const isOlder =
+    older !== undefined &&
     (["vocabulary", "grammarReading"] as const).every(
       (section) =>
-        sections[section] * 2 >
-        QUESTIONS_BEFORE_2020[level][section] + jlptSectionQuestionCount(level, section),
-    ) && sections.listening === real.listening;
+        sections[section] * 2 > older[section] + jlptSectionQuestionCount(level, section),
+    ) &&
+    sections.listening === real.listening;
   if (isCurrent || isOlder) {
     return null;
   }
@@ -543,9 +643,8 @@ export function countSectionsOf(sections: readonly (JlptSection | null)[]) {
 
 /** The official minutes per section for a test of these section sizes. */
 export function jlptSectionMinutes(level: JlptLevel, sections: Record<JlptSection, number>) {
-  return isJlptTestBefore2020(level, sections)
-    ? JLPT_SECTION_MINUTES_BEFORE_2020[level]
-    : JLPT_SECTION_MINUTES[level];
+  const older = JLPT_SECTION_MINUTES_BEFORE_2020[level];
+  return older && isJlptTestBefore2020(level, sections) ? older : JLPT_SECTION_MINUTES[level];
 }
 
 /**

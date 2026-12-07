@@ -1,6 +1,5 @@
 import Link from "next/link";
 
-import { JLPT_LANGUAGE_MAX, JLPT_LISTENING_MAX } from "@/lib/jlpt";
 import { describeJlptCountdown } from "@/lib/jlpt-sessions";
 import { describeJlptOutcome } from "@/lib/jlpt-history";
 import { formatStudyDateTime } from "@/lib/study-days";
@@ -41,12 +40,7 @@ export function JlptHistory({ entries, hrefFor, now }: JlptHistoryProps) {
             <tr>
               <th scope="col">Đề</th>
               <th scope="col">Nộp lúc</th>
-              <th scope="col" className="numeric">
-                Ngôn ngữ và đọc hiểu
-              </th>
-              <th scope="col" className="numeric">
-                Nghe hiểu
-              </th>
+              <th scope="col">Điểm từng phần</th>
               <th scope="col" className="numeric">
                 Tổng
               </th>
@@ -60,11 +54,12 @@ export function JlptHistory({ entries, hrefFor, now }: JlptHistoryProps) {
                   <Link href={hrefFor(entry)}>{entry.title}</Link> ({entry.level})
                 </th>
                 <td data-label="Nộp lúc">{formatStudyDateTime(entry.submittedAt)}</td>
-                <td className="numeric" data-label="Ngôn ngữ và đọc hiểu">
-                  {entry.estimate ? `${entry.estimate.language}/${JLPT_LANGUAGE_MAX}` : "—"}
-                </td>
-                <td className="numeric" data-label="Nghe hiểu">
-                  {entry.estimate ? `${entry.estimate.listening}/${JLPT_LISTENING_MAX}` : "—"}
+                <td data-label="Điểm từng phần">
+                  {entry.estimate
+                    ? entry.estimate.lines
+                        .map((line) => `${line.rule.shortLabel} ${line.score}/${line.rule.max}`)
+                        .join(" · ")
+                    : "—"}
                 </td>
                 <td className="numeric" data-label="Tổng">
                   {entry.estimate

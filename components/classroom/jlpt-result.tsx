@@ -1,10 +1,6 @@
 import {
   describeJlptStructureGap,
   estimateJlptScore,
-  JLPT_LANGUAGE_MAX,
-  JLPT_LANGUAGE_MIN,
-  JLPT_LISTENING_MAX,
-  JLPT_LISTENING_MIN,
   JLPT_SECTION_LABELS,
   scoreJlptSections,
 } from "@/lib/jlpt";
@@ -26,11 +22,12 @@ interface JlptResultProps {
 }
 
 // Shown once the results may be seen. It leads like the JLPT score report: the 180-point total
-// and the verdict, then the two scored sections and the total, each against what passing needs;
+// and the verdict, then the level's scored sections (two at N5/N4, three at N3) and the total,
+// each against what passing needs;
 // the correct answers per section follow.
 export function JlptResult({ level, items, meta, change = null, listeningHref }: JlptResultProps) {
   const scores = scoreJlptSections(items);
-  const estimate = estimateJlptScore(level, scores);
+  const estimate = estimateJlptScore(level, items);
   const structureGap = describeJlptStructureGap(level, {
     vocabulary: 0,
     grammarReading: 0,
@@ -66,20 +63,16 @@ export function JlptResult({ level, items, meta, change = null, listeningHref }:
             {meta}
           </div>
           <ul className="jlpt-meters" aria-label={`Điểm theo cách chấm JLPT ${level}`}>
-            <ScoreMeter
-              label="Ngôn ngữ – đọc hiểu"
-              score={estimate.language}
-              max={JLPT_LANGUAGE_MAX}
-              needed={JLPT_LANGUAGE_MIN}
-              neededLabel="điểm sàn"
-            />
-            <ScoreMeter
-              label="Nghe hiểu"
-              score={estimate.listening}
-              max={JLPT_LISTENING_MAX}
-              needed={JLPT_LISTENING_MIN}
-              neededLabel="điểm sàn"
-            />
+            {estimate.lines.map((line) => (
+              <ScoreMeter
+                key={line.rule.key}
+                label={line.rule.label}
+                score={line.score}
+                max={line.rule.max}
+                needed={line.rule.min}
+                neededLabel="điểm sàn"
+              />
+            ))}
             <ScoreMeter
               label="Tổng điểm"
               score={estimate.total}
@@ -89,7 +82,7 @@ export function JlptResult({ level, items, meta, change = null, listeningHref }:
             />
           </ul>
           <p className="small muted">
-            Đỗ {level} cần cả ba: tổng từ {estimate.passMark}/180 và mỗi phần không dưới điểm sàn.
+            Đỗ {level} cần tổng từ {estimate.passMark}/180 và mỗi phần không dưới điểm sàn.
           </p>
           {structureGap && (
             <p className="small">

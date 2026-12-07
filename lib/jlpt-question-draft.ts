@@ -94,6 +94,9 @@ export const jlptQuestionDraftSchema = z
 
 export type JlptQuestionDraft = z.infer<typeof jlptQuestionDraftSchema>;
 
+// The levels that have a draft file of Reng's original questions.
+export const JLPT_DRAFT_LEVELS = ["N5", "N4"] as const satisfies readonly JlptLevel[];
+
 export function jlptDraftFileNames(level: JlptLevel) {
   const name = level.toLowerCase();
   return {

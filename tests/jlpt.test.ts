@@ -9,12 +9,17 @@ import {
   countJlptSections,
   currentPacingStep,
   describeAttemptTime,
+  describeJlptStructureGap,
   estimateJlptScore,
   examHandInAt,
   formatExamClock,
   isExamTimeUp,
   isHandedInAtTimeLimit,
+  isJlptTestBefore2020,
   JLPT_EXAM_MAX_LISTENS,
+  jlptExamMinutes,
+  jlptScoreSectionOf,
+  jlptTestSectionCounts,
   officialTestLevel,
   jlptSectionOf,
   planExamPacing,
@@ -29,7 +34,8 @@ import {
 } from "@/lib/jlpt-parts";
 import { describeJlptCountdown, findNextJlptSession } from "@/lib/jlpt-sessions";
 
-import type { JlptExamCandidate, JlptSectionScore } from "@/lib/jlpt";
+import type { JlptExamCandidate, JlptScoredItem, JlptSection } from "@/lib/jlpt";
+import type { JlptScoreSection } from "@/lib/jlpt-parts";
 
 async function loadBank(file: string): Promise<JlptExamCandidate[]> {
   const bank = JSON.parse(await readFile(`content/review-banks/${file}`, "utf8")) as {
@@ -225,50 +231,117 @@ test("a passage asked with several kinds of question still stays together", () =
   }
 });
 
-const score = (section: JlptSectionScore["section"], earned: number, max: number) => ({
-  section,
-  correct: earned,
-  total: max,
-  earned,
-  max,
-});
+// `total` answers of one section, the first `correct` of them right.
+const answers = (
+  section: JlptSection,
+  correct: number,
+  total: number,
+  scoring?: JlptScoreSection,
+): JlptScoredItem[] =>
+  Array.from({ length: total }, (_, index) => ({
+    section,
+    ...(scoring ? { scoring } : {}),
+    isCorrect: index < correct,
+    pointsEarned: index < correct ? 1 : 0,
+    points: 1,
+  }));
+
+const lineScores = (estimate: ReturnType<typeof estimateJlptScore>) =>
+  estimate?.lines.map((line) => [line.rule.key, line.score, line.isMet]);
 
 test("the estimate scales to 180 points and applies the pass mark and section minimums", () => {
-  assert.deepEqual(
-    estimateJlptScore("N5", [
-      score("vocabulary", 25, 25),
-      score("grammarReading", 20, 20),
-      score("listening", 20, 20),
-    ]),
-    {
-      language: 120,
-      listening: 60,
-      total: 180,
-      passMark: 80,
-      isPassing: true,
-      missesLanguageMinimum: false,
-      missesListeningMinimum: false,
-    },
-  );
-  const lowLanguage = estimateJlptScore("N4", [
-    score("vocabulary", 7, 25),
-    score("grammarReading", 7, 25),
-    score("listening", 20, 20),
+  const full = estimateJlptScore("N5", [
+    ...answers("vocabulary", 25, 25),
+    ...answers("grammarReading", 20, 20),
+    ...answers("listening", 20, 20),
   ]);
-  assert.equal(lowLanguage?.language, 34);
+  assert.deepEqual(lineScores(full), [
+    ["language", 120, true],
+    ["listening", 60, true],
+  ]);
+  assert.equal(full?.total, 180);
+  assert.equal(full?.passMark, 80);
+  assert.equal(full?.isPassing, true);
+  const lowLanguage = estimateJlptScore("N4", [
+    ...answers("vocabulary", 7, 25),
+    ...answers("grammarReading", 7, 25),
+    ...answers("listening", 20, 20),
+  ]);
+  assert.equal(lowLanguage?.lines[0].score, 34);
   assert.equal(lowLanguage?.total, 94, "above the N4 pass mark of 90");
   assert.equal(lowLanguage?.isPassing, false, "but under the language minimum of 38");
   const nearlyN5 = estimateJlptScore("N5", [
-    score("vocabulary", 9, 25),
-    score("grammarReading", 7, 20),
-    score("listening", 6, 20),
+    ...answers("vocabulary", 9, 25),
+    ...answers("grammarReading", 7, 20),
+    ...answers("listening", 6, 20),
   ]);
   assert.equal(nearlyN5?.total, 61);
   assert.equal(nearlyN5?.isPassing, false);
   assert.equal(
-    estimateJlptScore("N5", [score("vocabulary", 20, 25), score("grammarReading", 18, 20)]),
+    estimateJlptScore("N5", [
+      ...answers("vocabulary", 20, 25),
+      ...answers("grammarReading", 18, 20),
+    ]),
     null,
     "without listening there is no estimate",
+  );
+});
+
+test("N3 scores language, reading and listening apart, each out of 60 with a minimum of 19", () => {
+  const items = [
+    ...answers("vocabulary", 30, 35, "language"),
+    ...answers("grammarReading", 20, 23, "language"),
+    ...answers("grammarReading", 4, 16, "reading"),
+    ...answers("listening", 24, 28, "listening"),
+  ];
+  const estimate = estimateJlptScore("N3", items);
+  assert.deepEqual(lineScores(estimate), [
+    ["language", 52, true],
+    ["reading", 15, false],
+    ["listening", 51, true],
+  ]);
+  assert.equal(estimate?.total, 118, "over the N3 pass mark of 95");
+  assert.equal(estimate?.isPassing, false, "but reading is under its minimum of 19");
+  assert.equal(
+    estimateJlptScore(
+      "N3",
+      items.filter((item) => item.scoring !== "reading"),
+    ),
+    null,
+    "an N3 set without reading has nothing to estimate the pass from",
+  );
+  // N5/N4 count reading within language knowledge.
+  assert.equal(estimateJlptScore("N4", items)?.lines.length, 2);
+});
+
+test("an N3 question's scored section comes from its part, else from its passage", () => {
+  assert.equal(jlptScoreSectionOf({ type: "choice", tags: ["grammar-form"] }), "language");
+  assert.equal(jlptScoreSectionOf({ type: "choice", tags: ["long-reading"] }), "reading");
+  assert.equal(
+    jlptScoreSectionOf({ type: "choice", tags: ["grammar"], passage: "日本の夏は…" }),
+    "reading",
+  );
+  assert.equal(jlptScoreSectionOf({ type: "choice", tags: ["grammar"] }), "language");
+  assert.equal(jlptScoreSectionOf({ type: "listen", tags: ["listening-summary"] }), "listening");
+  assert.equal(jlptScoreSectionOf({ type: "dictation", tags: [] }), null);
+});
+
+test("the N3 test has 102 questions in 140 minutes and keeps them when it is whole", () => {
+  assert.deepEqual(jlptTestSectionCounts("N3"), {
+    vocabulary: 35,
+    grammarReading: 39,
+    listening: 28,
+  });
+  const whole = { vocabulary: 35, grammarReading: 39, listening: 28 };
+  assert.equal(jlptExamMinutes("N3", whole), 140);
+  assert.equal(describeJlptStructureGap("N3", whole), null);
+  assert.equal(
+    isJlptTestBefore2020("N3", { vocabulary: 50, grammarReading: 50, listening: 28 }),
+    false,
+  );
+  assert.equal(
+    describeJlptStructureGap("N3", { vocabulary: 25, grammarReading: 25, listening: 20 }),
+    "70 câu, đề N3 thật có 102 câu",
   );
 });
 

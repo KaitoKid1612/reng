@@ -91,10 +91,10 @@ test("daily practice publishes one assignment per class and Vietnam day, only wh
       db.query("select public.set_daily_practice($1, $2, 2)", [TEACHER, classRow.id]),
       /reng:invalid_input/,
     );
-    // The daily set supports up to 70 questions; larger sizes are refused.
-    await db.query("select public.set_daily_practice($1, $2, 70)", [TEACHER, classRow.id]);
+    // The daily set supports up to 90 questions (a full N3 set is 84); larger sizes are refused.
+    await db.query("select public.set_daily_practice($1, $2, 90)", [TEACHER, classRow.id]);
     await assert.rejects(
-      db.query("select public.set_daily_practice($1, $2, 71)", [TEACHER, classRow.id]),
+      db.query("select public.set_daily_practice($1, $2, 91)", [TEACHER, classRow.id]),
       /reng:invalid_input/,
     );
     await db.query("select public.set_daily_practice($1, $2, 5)", [TEACHER, classRow.id]);
@@ -131,8 +131,13 @@ test("daily practice publishes one assignment per class and Vietnam day, only wh
     assert.equal((await format()).daily_practice_format, "jlpt-n4");
     await db.query("select public.set_daily_practice($1, $2, 5, null, 10)", [TEACHER, classRow.id]);
     assert.equal((await format()).daily_practice_format, "jlpt-n4");
+    await db.query("select public.set_daily_practice($1, $2, 84, null, 10, 'jlpt-n3')", [
+      TEACHER,
+      classRow.id,
+    ]);
+    assert.equal((await format()).daily_practice_format, "jlpt-n3");
     await assert.rejects(
-      db.query("select public.set_daily_practice($1, $2, 5, null, 10, 'jlpt-n3')", [
+      db.query("select public.set_daily_practice($1, $2, 5, null, 10, 'jlpt-n2')", [
         TEACHER,
         classRow.id,
       ]),

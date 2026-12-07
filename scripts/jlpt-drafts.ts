@@ -3,9 +3,9 @@ import { dirname, resolve } from "node:path";
 
 import { format, resolveConfig } from "prettier";
 
-import { JLPT_LEVELS } from "../lib/jlpt";
 import {
   buildJlptDraftLesson,
+  JLPT_DRAFT_LEVELS,
   jlptDraftFileNames,
   jlptQuestionDraftSchema,
 } from "../lib/jlpt-question-draft";
@@ -14,7 +14,7 @@ import {
 // content/jlpt/generated/. It never publishes a lesson, creates an assignment or touches a
 // database; a draft reaches learners only through a review bank a teacher publishes.
 async function main() {
-  for (const level of JLPT_LEVELS) {
+  for (const level of JLPT_DRAFT_LEVELS) {
     const files = jlptDraftFileNames(level);
     const draft = jlptQuestionDraftSchema.parse(
       JSON.parse(await readFile(resolve(files.source), "utf8")),

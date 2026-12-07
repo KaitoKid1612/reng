@@ -30,6 +30,7 @@ import {
   examClockNow,
   isExamTimeUp,
   JLPT_EXAM_MAX_LISTENS,
+  jlptScoreSectionOf,
   jlptSectionOf,
   planExamPacing,
   planStudyPacing,
@@ -60,6 +61,7 @@ import type {
   TestQuestionInput,
 } from "@/lib/assignment";
 import type { JlptLevel, JlptSection } from "@/lib/jlpt";
+import type { JlptScoreSection } from "@/lib/jlpt-parts";
 import type { ScoredAttempt } from "@/lib/practice-progress";
 import type { AssignmentExam } from "@/lib/server/assignment-exams";
 
@@ -1004,6 +1006,8 @@ export interface ResultItem {
   points: number;
   // The JLPT section of the question, used by mock exam results; null when it fits none.
   section: JlptSection | null;
+  // Its scored section: N3 scores reading apart from grammar.
+  scoring: JlptScoreSection | null;
   // Where reused material came from, with the original recording of a listening question.
   source: { url: string; audioUrl: string | null } | null;
   // The grammar points the question tests (its "grammar:" tags), linked once feedback is shown.
@@ -1045,6 +1049,7 @@ export async function loadAttemptResultItems(submissionId: string, assignmentId:
       listenCount: isListeningQuestion(question) ? (answer?.listen_count ?? 0) : null,
       points: question.points,
       section: jlptSectionOf(question),
+      scoring: jlptScoreSectionOf(question),
       source: question.source
         ? { url: question.source.url, audioUrl: question.source.audioUrl ?? null }
         : null,

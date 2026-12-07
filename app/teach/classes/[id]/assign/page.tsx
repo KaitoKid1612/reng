@@ -171,7 +171,11 @@ export default async function AssignPage({ params }: AssignPageProps) {
                 fullTestLevels: lesson.fullTestLevels,
               }))}
             defaultDueAt={examDueAt}
-            defaultTitles={{ N5: examTitle("N5", now), N4: examTitle("N4", now) }}
+            defaultTitles={{
+              N5: examTitle("N5", now),
+              N4: examTitle("N4", now),
+              N3: examTitle("N3", now),
+            }}
           />
         </section>
       )}

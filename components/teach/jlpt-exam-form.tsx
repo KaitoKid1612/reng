@@ -66,11 +66,8 @@ export function JlptExamForm({ classId, lessons, defaultDueAt, defaultTitles }: 
   // The bank with the most questions that fit the exam's sections comes first.
   const bestLesson = [...lessons].sort((a, b) => classifiedCount(b) - classifiedCount(a))[0];
   // An official test sets its own level, so a page that opens on an N4 workbook starts at N4.
-  const [level, setLevel] = useState<JlptLevel>(
-    typed?.level === "N4" || typed?.level === "N5"
-      ? typed.level
-      : (bestLesson?.officialLevel ?? "N5"),
-  );
+  const typedLevel = JLPT_LEVELS.find((item) => item === typed?.level);
+  const [level, setLevel] = useState<JlptLevel>(typedLevel ?? bestLesson?.officialLevel ?? "N5");
   const [chosenLessonId, setLessonId] = useState(typed?.lessonId ?? "");
   const [minutes, setMinutes] = useState(
     typed?.timeLimitMinutes ?? String(defaultMinutes(bestLesson, level)),
@@ -145,8 +142,8 @@ export function JlptExamForm({ classId, lessons, defaultDueAt, defaultTitles }: 
   if (!lessons.length) {
     return (
       <p className="notice-panel">
-        Lớp chưa có bài nào có câu luyện. Thêm ngân hàng ôn N5 hoặc N4 vào lớp ở mục Nội dung lớp,
-        rồi quay lại tạo đề.
+        Lớp chưa có bài nào có câu luyện. Thêm ngân hàng ôn N5, N4 hoặc N3 vào lớp ở mục Nội dung
+        lớp, rồi quay lại tạo đề.
       </p>
     );
   }

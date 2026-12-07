@@ -33,7 +33,7 @@ export function summarizeJlptHistory(results: readonly JlptExamResult[]): JlptHi
   const lastTotal = new Map<JlptLevel, number>();
   const entries = oldestFirst.map((result): JlptHistoryEntry => {
     const sections = scoreJlptSections(result.items);
-    const estimate = estimateJlptScore(result.level, sections);
+    const estimate = estimateJlptScore(result.level, result.items);
     const previous = lastTotal.get(result.level);
     if (estimate) {
       lastTotal.set(result.level, estimate.total);
@@ -50,6 +50,8 @@ export function summarizeJlptHistory(results: readonly JlptExamResult[]): JlptHi
   });
   return entries.reverse();
 }
+
+const COUNT_WORDS: Record<number, string> = { 2: "hai", 3: "ba" };
 
 // The reason a mock exam falls short, in the order the JLPT applies its rules, short enough for a
 // table cell. Without an estimate, the sections the exam has say which part is missing.
@@ -71,13 +73,12 @@ export function describeJlptOutcome(
   if (estimate.isPassing) {
     return "Ước tính đỗ";
   }
+  const missed = estimate.lines.filter((line) => !line.isMet);
   let minimums: string | null = null;
-  if (estimate.missesLanguageMinimum && estimate.missesListeningMinimum) {
-    minimums = "hai phần dưới điểm sàn";
-  } else if (estimate.missesLanguageMinimum) {
-    minimums = "ngôn ngữ và đọc hiểu dưới điểm sàn";
-  } else if (estimate.missesListeningMinimum) {
-    minimums = "nghe hiểu dưới điểm sàn";
+  if (missed.length === 1) {
+    minimums = `${missed[0].rule.phrase} dưới điểm sàn`;
+  } else if (missed.length > 1) {
+    minimums = `${COUNT_WORDS[missed.length] ?? missed.length} phần dưới điểm sàn`;
   }
   const reasons = [
     minimums,

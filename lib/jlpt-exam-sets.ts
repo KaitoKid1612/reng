@@ -89,8 +89,10 @@ function officialSets(): JlptExamSet[] {
 function testSets(): JlptExamSet[] {
   return JLPT_TEST_FILES.map((file) => {
     const parsed = bankFileSchema.parse(file);
-    const level = /^jlpt-(n[45])-/.exec(parsed.id)?.[1].toUpperCase();
-    if (level !== "N4" && level !== "N5") {
+    const level = JLPT_LEVELS.find(
+      (item) => item === /^jlpt-(n[345])-/.exec(parsed.id)?.[1].toUpperCase(),
+    );
+    if (!level) {
       throw new Error(`Whole test ${parsed.id} does not name its level`);
     }
     return {

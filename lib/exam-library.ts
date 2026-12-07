@@ -126,7 +126,7 @@ export function describeExamSource(
         : (testTag?.slice("official:".length) ?? null),
     };
   }
-  // N4 first: an N4 bank also holds every N5 part, but its questions carry the N4 tag.
+  // Highest level first: an N4 bank also holds every N5 part, but its questions carry the N4 tag.
   for (const level of [...JLPT_LEVELS].reverse()) {
     const { total, remaining } = countBankExams(questions, level, used);
     if (total >= 1) {

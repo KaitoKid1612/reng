@@ -39,7 +39,27 @@ test("a full N4 daily set takes every language part of one test and ten listenin
   });
   assert.deepEqual(
     plan.map((item) => item.part.tag),
+    JLPT_PARTS.map((part) => part.tag).filter(
+      (tag) => tag !== "long-reading" && tag !== "listening-summary",
+    ),
+  );
+});
+
+test("an N3 daily set adds the long passage and summary listening of the N3 test", () => {
+  assert.equal(jlptFullDailySize("N3"), 84);
+  const plan = planJlptDailyParts("N3", 84, 10);
+  assert.deepEqual(
+    plan.map((item) => item.part.tag),
     JLPT_PARTS.map((part) => part.tag),
+  );
+  const counts = countsOf(plan);
+  assert.equal(counts["long-reading"], 4);
+  assert.equal(counts["kanji-reading"], 8);
+  assert.equal(
+    plan
+      .filter((item) => item.part.section === "listening")
+      .reduce((sum, item) => sum + item.count, 0),
+    10,
   );
 });
 
@@ -78,6 +98,11 @@ test("bank questions name their part by tag, listening by its section tag", () =
     "listening-utterance",
   );
   assert.equal(jlptPartOf({ type: "listen", tags: ["listening"] }), null);
+  // An N3 clip names its part, since N3 numbers its listening parts differently.
+  assert.equal(
+    jlptPartOf({ type: "listen", tags: ["jlpt:n3", "section:3", "listening-summary"] })?.label,
+    "概要理解",
+  );
   // A listening tag on a reading question does not make it listening.
   assert.equal(jlptPartOf({ type: "choice", tags: ["listening-task"] }), null);
   assert.equal(jlptSectionOf({ type: "choice", tags: ["n4", "usage"] }), "vocabulary");
@@ -88,11 +113,11 @@ test("bank questions name their part by tag, listening by its section tag", () =
 });
 
 // A bank with every part: two-question sheets for info-search, three-question passages for
-// mid-reading, four-blank texts for text-grammar, and listening by section tag. A number gives
+// mid-reading, four-blank texts for text-grammar, and listening by part tag. A number gives
 // every part that many questions; a function gives each part its own count.
 function makeBank(perPart: number | ((tag: string) => number)) {
   const bank: DailyCandidate[] = [];
-  JLPT_PARTS.forEach((part, partIndex) => {
+  JLPT_PARTS.forEach((part) => {
     const groupSize = { "text-grammar": 4, "mid-reading": 3, "info-search": 2 }[part.tag] ?? 0;
     const count = typeof perPart === "number" ? perPart : perPart(part.tag);
     for (let index = 0; index < count; index += 1) {
@@ -100,7 +125,7 @@ function makeBank(perPart: number | ((tag: string) => number)) {
       bank.push({
         id: `${part.tag}-${index}`,
         type: isListening ? "listen" : "choice",
-        tags: isListening ? ["listening", `section:${partIndex - 10}`] : ["n4", part.tag],
+        tags: isListening ? ["listening", part.tag] : ["n4", part.tag],
         group: groupSize ? `${part.tag}-passage-${Math.floor(index / groupSize)}` : undefined,
       });
     }
@@ -110,6 +135,10 @@ function makeBank(perPart: number | ((tag: string) => number)) {
 
 function partOfId(id: string) {
   return JLPT_PARTS.findIndex((part) => id.startsWith(`${part.tag}-`));
+}
+
+function isListeningId(id: string) {
+  return JLPT_PARTS[partOfId(id)]?.section === "listening";
 }
 
 test("a JLPT daily set follows the test order, keeps passages whole and rotates for days", () => {
@@ -137,7 +166,7 @@ test("a JLPT daily set follows the test order, keeps passages whole and rotates 
       .map((id) => bank.find((item) => item.id === id)?.group);
     assert.equal(new Set(midGroups).size, 1);
     for (const id of ids) {
-      if (partOfId(id) < 11) {
+      if (!isListeningId(id)) {
         assert.equal(seen.has(id), false, `${id} repeated within a week`);
       }
       seen.add(id);
@@ -150,10 +179,7 @@ test("a part short of questions borrows from its own section, and listening 0 st
   const bank = makeBank(10).filter((item) => !item.id.startsWith("usage-"));
   bank.push({ id: "loose-1", type: "fill", tags: ["n4", "forms"] });
   const ids = selectJlptDailyQuestions(bank, [], 67, "seed", "N4", 0);
-  assert.equal(
-    ids.some((id) => partOfId(id) >= 11),
-    false,
-  );
+  assert.equal(ids.some(isListeningId), false);
   const vocabulary = ids.filter((id) => {
     const index = partOfId(id);
     return index >= 0 && JLPT_PARTS[index].section === "vocabulary";

@@ -10,27 +10,30 @@ export function ExamPrintList() {
   return (
     <section className="exam-class" aria-labelledby="exam-print-sets">
       <h2 id="exam-print-sets">Bản in đề JLPT</h2>
-      {JLPT_LEVELS.map((level) => (
-        <div key={level}>
-          <h3>{level}</h3>
-          <ul className="exam-library">
-            {JLPT_EXAM_SETS.filter((set) => set.level === level).map((set) => (
-              <li key={set.id} className="exam-library-row">
-                <p className="exam-title">{set.title}</p>
-                <ul className="exam-print-links">
-                  {printBookletsOf(set).map((booklet) => (
-                    <li key={booklet}>
-                      <Link href={`/exams/print/${set.id}?booklet=${booklet}`}>
-                        {PRINT_BOOKLET_LABELS[booklet]}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
+      {/* A level without a printable exam yet (N3 before its sets) shows no empty heading. */}
+      {JLPT_LEVELS.filter((level) => JLPT_EXAM_SETS.some((set) => set.level === level)).map(
+        (level) => (
+          <div key={level}>
+            <h3>{level}</h3>
+            <ul className="exam-library">
+              {JLPT_EXAM_SETS.filter((set) => set.level === level).map((set) => (
+                <li key={set.id} className="exam-library-row">
+                  <p className="exam-title">{set.title}</p>
+                  <ul className="exam-print-links">
+                    {printBookletsOf(set).map((booklet) => (
+                      <li key={booklet}>
+                        <Link href={`/exams/print/${set.id}?booklet=${booklet}`}>
+                          {PRINT_BOOKLET_LABELS[booklet]}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ),
+      )}
     </section>
   );
 }

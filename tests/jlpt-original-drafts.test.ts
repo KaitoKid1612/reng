@@ -2,14 +2,14 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 
-import { JLPT_LEVELS } from "../lib/jlpt";
 import {
   buildJlptDraftLesson,
+  JLPT_DRAFT_LEVELS,
   jlptDraftFileNames,
   jlptQuestionDraftSchema,
 } from "../lib/jlpt-question-draft";
 
-for (const level of JLPT_LEVELS) {
+for (const level of JLPT_DRAFT_LEVELS) {
   test(`the ${level} original draft is valid and its generated lesson is current`, async () => {
     const files = jlptDraftFileNames(level);
     const draft = jlptQuestionDraftSchema.parse(JSON.parse(await readFile(files.source, "utf8")));

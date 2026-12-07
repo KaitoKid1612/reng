@@ -20,8 +20,9 @@ const question = (index: number) => ({
 });
 
 // Migration 20261111042428: an official workbook test (N5 91, N4 98 questions) fits one exam,
-// and the exam opens while its source lesson stays closed to learners.
-test("an official test is one exam of up to 100 questions that opens before its lesson", async () => {
+// and the exam opens while its source lesson stays closed to learners. Migration 20261207090000
+// raised the size to 120 for the 102 questions of an N3 test.
+test("an official test is one exam of up to 120 questions that opens before its lesson", async () => {
   const db = new PGlite();
   await db.exec(`
     create role anon nologin;
@@ -42,7 +43,7 @@ test("an official test is one exam of up to 100 questions that opens before its 
     await db.query("insert into auth.users(id, email_confirmed_at) values ($1, now())", [id]);
   }
   await db.query("update public.profiles set role = 'teacher' where id = $1", [TEACHER]);
-  const questions = Array.from({ length: 101 }, (_, index) => question(index + 1));
+  const questions = Array.from({ length: 121 }, (_, index) => question(index + 1));
   const content = {
     schemaVersion: 1,
     vocab: [],
@@ -88,10 +89,10 @@ test("an official test is one exam of up to 100 questions that opens before its 
     [regular],
   );
   await db.exec("set role service_role");
-  const publish = (count: number) =>
+  const publish = (count: number, level = "N4") =>
     db.query<{ id: string }>(
-      `select public.publish_jlpt_mock_exam($1, $2, 'official', 'Đề chính thức N4', 'N4', now() + interval '7 days', 115, 'after_submit', $3) as id`,
-      [TEACHER, classId, questions.slice(0, count).map((item) => item.id)],
+      `select public.publish_jlpt_mock_exam($1, $2, 'official', 'Đề chính thức', $4, now() + interval '7 days', 115, 'after_submit', $3) as id`,
+      [TEACHER, classId, questions.slice(0, count).map((item) => item.id), level],
     );
   const exam = (await publish(98)).rows[0].id;
   const items = (
@@ -104,8 +105,19 @@ test("an official test is one exam of up to 100 questions that opens before its 
     )
   ).rows[0];
   assert.deepEqual(items, { count: 98, first: "q1", last: "q98" }, "every question, in order");
-  assert.ok((await publish(100)).rows[0].id);
-  await assert.rejects(publish(101), /invalid_items/);
+  assert.ok((await publish(120)).rows[0].id);
+  await assert.rejects(publish(121), /invalid_items/);
+  // A whole N3 test passes at 95/180, kept as 53% on the assignment.
+  const n3 = (await publish(102, "N3")).rows[0].id;
+  const n3Row = (
+    await db.query<{ pass_score: number; level: string }>(
+      `select a.pass_score, e.level from public.assignments a
+       join public.assignment_exams e on e.assignment_id = a.id where a.id = $1`,
+      [n3],
+    )
+  ).rows[0];
+  assert.deepEqual(n3Row, { pass_score: 53, level: "N3" });
+  await assert.rejects(publish(10, "N2"), /invalid_input/);
   await assert.rejects(publish(0), /invalid_items/);
 
   const start = async (assignmentId: string) =>

@@ -7,12 +7,18 @@ const VIETNAM_OFFSET_MS = 7 * 60 * 60 * 1000;
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 const DAILY_PRACTICE_SIZES = [5, 7, 10, 15, 20, 30, 40, 60, 70] as const;
-// The database accepts any size in this range, for example a size set while importing a bank.
+// The database accepts any size in this range, for example a size set while importing a bank. It
+// reaches past the 70 questions a teacher may pick for an assignment so that a full N3 daily set
+// (74 language and reading questions and 10 listening) fits.
 export const MIN_DAILY_PRACTICE_SIZE = 3;
-export const MAX_DAILY_PRACTICE_SIZE = 70;
+export const MAX_DAILY_PRACTICE_SIZE = 90;
 
 // A JLPT-format class may take every language and reading question of one test each day.
-export const JLPT_FULL_DAILY_SIZES = [jlptFullDailySize("N5"), jlptFullDailySize("N4")];
+export const JLPT_FULL_DAILY_SIZES = [
+  jlptFullDailySize("N5"),
+  jlptFullDailySize("N4"),
+  jlptFullDailySize("N3"),
+];
 
 // The usual sizes plus the class's current one, so the menu never shows a different value
 // from the one in use, and saving it unchanged keeps it.

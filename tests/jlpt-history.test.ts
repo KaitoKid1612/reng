@@ -55,8 +55,10 @@ test("mock exams read newest first, each compared with the earlier exam of its l
     ],
   );
   const [second, , first] = history;
-  assert.equal(first?.estimate?.language, 72);
-  assert.equal(first?.estimate?.listening, 30);
+  assert.deepEqual(
+    first?.estimate?.lines.map((line) => line.score),
+    [72, 30],
+  );
   assert.equal(describeJlptOutcome(first?.estimate ?? null), "Ước tính đỗ");
   assert.equal(
     describeJlptOutcome(second?.estimate ?? null),
@@ -103,4 +105,23 @@ test("both sections under their minimum read as one reason", () => {
     describeJlptOutcome(entry?.estimate ?? null),
     "Chưa đỗ: hai phần dưới điểm sàn, tổng dưới 90",
   );
+});
+
+test("an N3 exam names the scored section under its minimum", () => {
+  const [entry] = summarizeJlptHistory([
+    {
+      ...FIRST_N4,
+      level: "N3",
+      items: [
+        ...answers("vocabulary", 35, 30).map((item) => ({ ...item, scoring: "language" as const })),
+        ...answers("grammarReading", 16, 3).map((item) => ({
+          ...item,
+          scoring: "reading" as const,
+        })),
+        ...answers("listening", 28, 24),
+      ],
+    },
+  ]);
+  assert.equal(entry?.estimate?.lines.length, 3);
+  assert.equal(describeJlptOutcome(entry?.estimate ?? null), "Chưa đỗ: đọc hiểu dưới điểm sàn");
 });

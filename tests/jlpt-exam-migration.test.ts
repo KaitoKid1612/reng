@@ -143,7 +143,7 @@ test("JLPT mock exams are one timed attempt, closed a minute after the limit and
       ],
     );
   await assert.rejects(publish(OTHER_TEACHER), /class_not_found/);
-  await assert.rejects(publish(TEACHER, { level: "N3" }), /invalid_input/);
+  await assert.rejects(publish(TEACHER, { level: "N2" }), /invalid_input/);
   await assert.rejects(publish(TEACHER, { minutes: 3 }), /invalid_input/);
   await assert.rejects(publish(TEACHER, { feedback: "never" }), /invalid_input/);
   await assert.rejects(publish(TEACHER, { due: "-1 hour" }), /due_in_past/);
