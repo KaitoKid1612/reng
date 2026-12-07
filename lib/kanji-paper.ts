@@ -17,6 +17,8 @@ const PAPERS: Record<KanjiLevel, { year: number; questions: unknown }[]> = {
     { year: 2012, questions: n42012.content.questions },
     { year: 2018, questions: n42018.content.questions },
   ],
+  // No official N3 sample paper is in content/jlpt yet.
+  n3: [],
 };
 
 /** Each kanji the papers of a level asked about, with the words that used it. */

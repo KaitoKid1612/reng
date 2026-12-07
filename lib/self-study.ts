@@ -22,7 +22,7 @@ export const SELF_STUDY_SUBJECTS: readonly SelfStudySubject[] = [
     id: "japanese",
     name: "Tiếng Nhật",
     summary:
-      "Cho người mới bắt đầu: làm quen chữ viết, học kanji N5–N4, từ vựng N4 và tra mẫu câu trong các bài công khai.",
+      "Cho người mới bắt đầu: làm quen chữ viết, học kanji N5–N3, từ vựng N4 và tra mẫu câu trong các bài công khai.",
     tools: [
       {
         href: "/kana",
@@ -39,7 +39,7 @@ export const SELF_STUDY_SUBJECTS: readonly SelfStudySubject[] = [
       },
       {
         href: "/jlpt-kanji/n5",
-        label: "Kanji N5–N4",
+        label: "Kanji N5–N3",
         description:
           "Kanji thi JLPT kèm âm Hán Việt, mẹo nhớ, chữ đã ra đề mẫu; xếp theo chủ đề hoặc theo bộ thủ, luyện từng nhóm.",
         glyph: { text: "漢", lang: "ja" },
@@ -94,10 +94,13 @@ export const SELF_STUDY_PATHS: readonly string[] = [
   ...SELF_STUDY_SUBJECTS.flatMap((subject) => subject.tools.map((tool) => tool.href)),
   // The other pages of the kanji tool, whose card links to the N5 list.
   "/jlpt-kanji/n4",
+  "/jlpt-kanji/n3",
   "/jlpt-kanji/n5/radicals",
   "/jlpt-kanji/n4/radicals",
+  "/jlpt-kanji/n3/radicals",
   "/jlpt-kanji/n5/practice",
   "/jlpt-kanji/n4/practice",
+  "/jlpt-kanji/n3/practice",
   "/jlpt-kanji/han-viet",
   "/jlpt-vocab/n4/practice",
 ];

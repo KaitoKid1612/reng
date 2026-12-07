@@ -16,7 +16,7 @@ import { paperWordsOf } from "@/lib/kanji-paper";
 
 import type { KanjiLevel } from "@/lib/jlpt-kanji";
 
-const LEVELS: KanjiLevel[] = ["n5", "n4"];
+const LEVELS: KanjiLevel[] = ["n5", "n4", "n3"];
 
 const item = (kanji: string, words: string[]) => ({
   kanji,
@@ -55,6 +55,7 @@ test("words use only kanji of their level or lower, and each level has its group
   const n5 = KANJI_LEVEL_DATA.n5;
   assert.ok(n5.items.length >= 100);
   assert.ok(KANJI_LEVEL_DATA.n4.items.length >= 150);
+  assert.ok(KANJI_LEVEL_DATA.n3.items.length >= 300);
   for (const entry of n5.items) {
     for (const word of entry.words) {
       for (const kanji of kanjiIn(word.written)) {
@@ -155,6 +156,7 @@ test("look-alike forms swap one kanji, then two, like the exam's wrong options",
 test("a kanji flashcard keeps its schedule per level and shows readings, meaning and words", () => {
   assert.equal(kanjiDeckSource("n4"), "jlpt-kanji-n4");
   assert.equal(kanjiLevelOfSource("jlpt-kanji-n4"), "n4");
+  assert.equal(kanjiLevelOfSource("jlpt-kanji-n3"), "n3");
   assert.equal(kanjiLevelOfSource("jlpt-kanji-n2"), null);
   assert.equal(kanjiLevelOfSource("lesson-01"), null);
   const item = KANJI_LEVEL_DATA.n4.items.find((entry) => entry.kanji === "朝");
@@ -171,4 +173,8 @@ test("a kanji flashcard keeps its schedule per level and shows readings, meaning
 test("each level's words may use the kanji of the levels before it", () => {
   assert.equal(lowerLevelKanji("n5").size, 0);
   assert.equal(lowerLevelKanji("n4").size, KANJI_LEVEL_DATA.n5.items.length);
+  assert.equal(
+    lowerLevelKanji("n3").size,
+    KANJI_LEVEL_DATA.n5.items.length + KANJI_LEVEL_DATA.n4.items.length,
+  );
 });

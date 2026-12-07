@@ -63,7 +63,7 @@ Toàn bộ do Reng tự biên soạn như N4, mỗi phần được một agent 
 ```text
 content/starters/n3-unit-01…16.json   Bài tuần: slide từ, kanji, ngữ pháp, đoạn đọc ngắn, bài tập
                                       (vocab trong bài → flashcard và lịch ôn sẵn có)
-content/kanji/n3.json                 Kanji N3, cùng schema N5/N4; từ ví dụ chỉ dùng kanji N5+N4+N3
+content/kanji/n3.json                 Kanji N3 (đã có, 335 chữ), cùng schema N5/N4; từ ví dụ chỉ dùng kanji N5+N4+N3
 content/vocab/n3.json                 Trang tra cứu và luyện theo chủ đề, cùng schema N4, thêm "unit"
 content/review-banks/n3-daily.json    Ngân hàng câu cộng dồn theo bài, rồi theo cấu trúc đề
 content/review-banks/n3-jlpt-mock.json
@@ -85,7 +85,8 @@ Câu hỏi mang thẻ `n3-unit-XX` để Lộ trình khóa học tính sao độ
 - **Chấm điểm N3 ba phần.** Kiến thức ngôn ngữ (chữ, từ, ngữ pháp) /60, đọc hiểu /60, nghe /60. Mỗi phần sàn 19, tổng đỗ từ 95/180, lưu trên bài giao là 53%. Ngữ pháp thi chung giờ với đọc hiểu nhưng tính điểm cùng từ vựng, nên phần tính điểm lấy theo dạng câu (`JlptPart.scoring`); câu không có thẻ dạng mà có đoạn văn hoặc thẻ `reading` tính vào đọc hiểu. N5/N4 giữ hai phần như cũ. Phiếu điểm và bảng lịch sử thi thử hiện số dòng theo cấp; câu "Chưa đỗ" nêu đúng phần dưới sàn.
 - **Câu nghe N3 ghi dạng bằng thẻ part.** N4/N5 đánh số `section:1…4`; N3 xếp 概要理解 thứ ba nên số thứ tự mang nghĩa khác. Câu nghe N3 dùng thẻ `listening-task`, `listening-point`, `listening-summary`, `listening-utterance`, `listening-response`. Thẻ part được ưu tiên hơn `section:N`.
 - **Giới hạn số câu.** Bài hằng ngày đủ đề N3 cần 74 câu chữ và đọc cộng 10 câu nghe, tức 84 câu. Giới hạn bài hằng ngày và bài luyện tập phía sau nó nâng từ 70 lên 90. Giáo viên tự chọn câu cho bài giao vẫn tối đa 70. Đề thi thử nâng từ 100 lên 120 câu.
-- **Flashcard và lịch ôn kanji theo cấp:** xem [BD kanji](kanji-practice.md#flashcard-và-lịch-ôn-kanji-theo-cấp--07122026). Dùng ngay cho kanji N4 ở giai đoạn 0, và cho N3 khi có `content/kanji/n3.json`.
+- **Flashcard và lịch ôn kanji theo cấp:** xem [BD kanji](kanji-practice.md#flashcard-và-lịch-ôn-kanji-theo-cấp--07122026). Dùng ngay cho kanji N4 ở giai đoạn 0.
+- **Kanji N3 (335 chữ, 19 nhóm):** `/jlpt-kanji/n3`, kèm flashcard, luyện theo dạng đề và trang theo bộ ([BD kanji](kanji-practice.md#kanji-n3--07122026)). Khi soạn bài tuần, kanji của bài nên lấy từ danh sách này để thẻ ôn của bài và của trang kanji là một.
 - **Điểm thi thử của cả lớp theo ba phần:** trang theo dõi lớp có mục Thi thử JLPT với số bạn dưới sàn ở từng phần và bảng từng học viên ([BD](exam-center.md#điểm-thi-thử-của-cả-lớp--07122026)). Dùng từ đợt thi thử hằng tháng để biết buổi online nên chữa phần nào.
 - **Thêm một cấp kanji chỉ cần một file.** `lib/kanji-data.ts` đọc các cấp theo thứ tự `KANJI_LEVELS`; từ ví dụ của mỗi cấp được dùng kanji của các cấp trước nó.
 
@@ -96,7 +97,7 @@ Migration: `20261207090000_jlpt_n3`, `20261207090100_kanji_review_cards` (chưa 
 | Việc | Chờ gì |
 |---|---|
 | Soạn bài `n3-unit-01` trở đi | Người dùng chọn khung thứ tự ngữ pháp (Soumatome, Shin Kanzen Master, Minna Chuukyuu I hoặc Reng tự xếp theo chủ đề) |
-| `/jlpt-vocab/n3`, `/jlpt-kanji/n3` | `content/vocab/n3.json`, `content/kanji/n3.json`; khi có file thì thêm `n3` vào `VOCAB_LEVELS`, `KANJI_LEVELS` và `LEVEL_FILES` |
+| `/jlpt-vocab/n3` | `content/vocab/n3.json`; khi có file thì thêm `n3` vào `VOCAB_LEVELS` |
 | Đề mẫu N3 chính thức, đối chiếu số câu | Người dùng cung cấp đề, hoặc jlpt.jp hết bảo trì |
 | Audio câu nghe N3 | Chọn giữ Unreal Speech (gói miễn phí, hội thoại N3 dài hơn) hay chuyển Azure (cần khóa) |
 | Lời dẫn từng もんだい nghe N3 trên đề và quãng nghỉ trả lời của 概要理解 | Bản ghi hoặc đề N3 thật để chép lời dẫn và đo quãng nghỉ; hiện câu nghe N3 giữ lời hỏi Reng viết và nghỉ mặc định 10 giây |

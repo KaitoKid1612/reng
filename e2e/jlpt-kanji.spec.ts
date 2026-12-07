@@ -16,7 +16,7 @@ test("learners find the N5 kanji from self-study, read a card and practise one g
   page,
 }) => {
   await page.goto("/self-study");
-  await page.getByRole("link", { name: /Kanji N5–N4/ }).click();
+  await page.getByRole("link", { name: /Kanji N5–N3/ }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Kanji N5 cho người Việt");
   await expect(page.locator(".kanji-card")).toHaveCount(n5.items.length);
 
@@ -65,14 +65,14 @@ test("learners find the N5 kanji from self-study, read a card and practise one g
 
 test("the kanji lists fit a phone and unknown levels are not found", async ({ page, request }) => {
   await page.setViewportSize({ width: 360, height: 800 });
-  for (const path of ["n5", "n4", "n5/radicals", "n4/radicals"]) {
+  for (const path of ["n5", "n4", "n3", "n5/radicals", "n4/radicals", "n3/radicals"]) {
     await page.goto(`/jlpt-kanji/${path}`);
     await expect(page.locator(".kanji-card").first()).toBeVisible();
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
     ).toBe(true);
   }
-  expect((await request.get("/jlpt-kanji/n3")).status()).toBe(404);
+  expect((await request.get("/jlpt-kanji/n2")).status()).toBe(404);
 });
 
 test("the exam kinds offer near-miss readings, and the Hán Việt rules are counted", async ({

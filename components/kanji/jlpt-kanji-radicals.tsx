@@ -2,7 +2,7 @@ import Link from "next/link";
 
 import { KanjiCard } from "@/components/kanji/jlpt-kanji-list";
 import { GroupSwitcher } from "@/components/self-study/group-switcher";
-import { groupByRadical, radicalForms } from "@/lib/jlpt-kanji";
+import { groupByRadical, KANJI_LEVELS, radicalForms } from "@/lib/jlpt-kanji";
 import { KANJI_LEVEL_DATA, KANJI_RADICALS } from "@/lib/kanji-data";
 
 import type { KanjiLevel } from "@/lib/jlpt-kanji";
@@ -14,19 +14,23 @@ interface JlptKanjiRadicalsProps {
 
 const OTHER_ID = "bo-khac";
 
+const LEARNT_LABELS: Record<KanjiLevel, string> = { n5: "", n4: "N5", n3: "N5 và N4" };
+
 function radicalId(number: number) {
   return `bo-${number}`;
 }
 
 /**
  * A level's kanji by radical, one radical at a time: its forms, name and meaning, then the cards.
- * At N4 a radical also lists the N5 kanji that have it, already learnt. Radicals with a single
+ * Above N5 a radical also lists the lower levels' kanji that have it, already learnt. Radicals with a single
  * kanji at the level share one last group, where each card names its radical.
  */
 export function JlptKanjiRadicals({ level, practiceHref }: JlptKanjiRadicalsProps) {
   const data = KANJI_LEVEL_DATA[level];
   const { shared, single } = groupByRadical(data, KANJI_RADICALS);
-  const lower = level === "n4" ? KANJI_LEVEL_DATA.n5.items : [];
+  const lower = KANJI_LEVELS.slice(0, KANJI_LEVELS.indexOf(level)).flatMap((lowerLevel) =>
+    KANJI_LEVEL_DATA[lowerLevel].items.map((item) => ({ item, level: lowerLevel })),
+  );
   const singleItems = single.flatMap((group) => group.items);
   return (
     <GroupSwitcher
@@ -45,7 +49,7 @@ export function JlptKanjiRadicals({ level, practiceHref }: JlptKanjiRadicalsProp
     >
       {shared.map(({ radical, items }) => {
         const id = radicalId(radical.number);
-        const learnt = lower.filter((item) => item.radical === radical.number);
+        const learnt = lower.filter(({ item }) => item.radical === radical.number);
         return (
           <section
             className="kanji-group"
@@ -69,11 +73,14 @@ export function JlptKanjiRadicals({ level, practiceHref }: JlptKanjiRadicalsProp
                 </p>
                 {learnt.length > 0 && (
                   <p className="kanji-radical-learnt">
-                    Đã học ở N5:{" "}
-                    {learnt.map((item, index) => (
+                    Đã học ở {LEARNT_LABELS[level]}:{" "}
+                    {learnt.map(({ item, level: itemLevel }, index) => (
                       <span key={item.kanji}>
                         {index > 0 && " "}
-                        <Link href={`/jlpt-kanji/n5/radicals#kanji-${item.kanji}`} lang="ja">
+                        <Link
+                          href={`/jlpt-kanji/${itemLevel}/radicals#kanji-${item.kanji}`}
+                          lang="ja"
+                        >
                           {item.kanji}
                         </Link>
                       </span>

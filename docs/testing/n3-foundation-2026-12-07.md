@@ -36,6 +36,27 @@ Phạm vi: [BD](../basic-design/exam-center.md#điểm-thi-thử-của-cả-lớ
   - Thứ tự bảng: tổng thấp nhất lên đầu, sau đó lượt nộp chưa ước tính được, cuối cùng bạn chưa nộp.
 - **Chưa mở bằng trình duyệt.** Mục cần lớp có đề thi thử và bài nộp trên Supabase local. **E2E chưa chạy.**
 
+## Kanji N3
+
+Phạm vi: [BD](../basic-design/kanji-practice.md#kanji-n3--07122026).
+
+- `npm run check`: 598/598 test qua. `content/kanji/n3.json` qua Zod khi build: 335 chữ, 19 nhóm. Mọi bộ thủ có trong danh mục, danh mục không thừa bộ nào.
+- `tests/jlpt-kanji.test.ts` thêm N3 vào các kiểm tra theo cấp:
+  - từ ví dụ chỉ dùng chữ cấp mình hoặc cấp dưới;
+  - chữ xếp theo thứ tự nhóm;
+  - ghi chú chữ dễ nhầm bắt đầu bằng chính chữ đó;
+  - N3 được dùng 292 chữ N5+N4;
+  - `jlpt-kanji-n3` ↔ cấp N3.
+- `tests/kanji-radicals.test.ts`: thêm 8 chữ N3 vào mẫu bộ thủ tra theo Unihan (勝 19, 戦 62, 解 148, 飛 183, 酒 164, 髪 190, 当 58, 処 16).
+- Dữ liệu nháp đã chạy qua một script kiểm tra riêng (luật của schema cộng so sánh với Unihan). 31 cảnh báo còn lại đều do Unihan ghi âm Nôm hoặc cách viết khác (吸 cộp, 晴 tạnh, 冷 lạnh, 期 kì…), đã đối chiếu và giữ âm Hán Việt thông dụng.
+- Mở tay trên dev server riêng (port 3031), Chromium 360×800:
+  - `/jlpt-kanji/n3`, `/n3/radicals`, `/n3/cards`, `/n3/practice` trả 200; `/jlpt-kanji/n2` trả 404.
+  - Trang không cuộn ngang (`scrollWidth` 360).
+  - Hàng nút cấp có Kanji N3. Không có dòng "Đã ra đề". Ghi chú: "học sau 292 chữ N5 và N4".
+  - Trang theo bộ ghi "Đã học ở N5 và N4"; link 働 trỏ tới `/jlpt-kanji/n4/radicals#kanji-働`.
+  - Flashcard nhóm Thi đấu hiện "Thẻ 1 / 11".
+- **E2E chưa chạy.** `e2e/jlpt-kanji.spec.ts` đã thêm N3 vào kiểm tra màn hình điện thoại; trang cấp không có giờ thử bằng `n2`.
+
 ## Còn lại
 
 - Đối chiếu số câu N3 với đề mẫu chính thức. Ngày kiểm tra, jlpt.jp chỉ trả trang bảo trì.

@@ -1,3 +1,4 @@
+import n3 from "@/content/kanji/n3.json";
 import n4 from "@/content/kanji/n4.json";
 import n5 from "@/content/kanji/n5.json";
 import phoneticFamilies from "@/content/kanji/phonetic-families.json";
@@ -14,7 +15,7 @@ import type { JlptKanjiLevelData, KanjiLevel } from "@/lib/jlpt-kanji";
 
 // The data file of each level. A level's words may use the kanji of the levels before it in
 // KANJI_LEVELS, and it lists none of them again (N4 uses N5's), so a new level is one file here.
-const LEVEL_FILES: Record<KanjiLevel, unknown> = { n5, n4 };
+const LEVEL_FILES: Record<KanjiLevel, unknown> = { n5, n4, n3 };
 
 const parsedLevels = new Map<KanjiLevel, JlptKanjiLevelData>();
 const lowerLevels = new Map<KanjiLevel, ReadonlySet<string>>();
@@ -41,6 +42,7 @@ function levelData(level: KanjiLevel) {
 export const KANJI_LEVEL_DATA: Record<KanjiLevel, JlptKanjiLevelData> = {
   n5: levelData("n5"),
   n4: levelData("n4"),
+  n3: levelData("n3"),
 };
 
 const allLevels = KANJI_LEVELS.map(levelData);

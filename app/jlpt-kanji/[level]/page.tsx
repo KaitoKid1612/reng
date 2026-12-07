@@ -7,6 +7,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { isKanjiLevel, KANJI_LEVEL_LABELS, KANJI_LEVELS } from "@/lib/jlpt-kanji";
 import { KANJI_LEVEL_DATA } from "@/lib/kanji-data";
 
+import type { KanjiLevel } from "@/lib/jlpt-kanji";
 import type { Metadata } from "next";
 
 interface JlptKanjiPageProps {
@@ -14,6 +15,13 @@ interface JlptKanjiPageProps {
 }
 
 export const dynamicParams = false;
+
+// What a learner has studied before a level; N3 words also use the N5 and N4 kanji.
+const LEARNT_BEFORE: Record<KanjiLevel, string> = {
+  n5: "",
+  n4: `, học sau ${KANJI_LEVEL_DATA.n5.items.length} chữ N5`,
+  n3: `, học sau ${KANJI_LEVEL_DATA.n5.items.length + KANJI_LEVEL_DATA.n4.items.length} chữ N5 và N4`,
+};
 
 export function generateStaticParams() {
   return KANJI_LEVELS.map((level) => ({ level }));
@@ -74,18 +82,21 @@ export default async function JlptKanjiPage({ params }: JlptKanjiPageProps) {
         ))}
       </nav>
       <KanjiViewTabs level={level} current="topic" />
-      <p className="kanji-note">
-        Thẻ <span className="kanji-paper-badge">Đã ra đề</span>: {asked} chữ hai đề mẫu chính thức
-        (2012, 2018) đã hỏi.
-      </p>
+      {asked > 0 && (
+        <p className="kanji-note">
+          Thẻ <span className="kanji-paper-badge">Đã ra đề</span>: {asked} chữ hai đề mẫu chính thức
+          (2012, 2018) đã hỏi.
+        </p>
+      )}
       <details className="kanji-about">
         <summary>Về danh sách này</summary>
         <p>
           Từ 2010, JLPT không công bố danh sách kanji chính thức; đây là các chữ thường dạy cho{" "}
           {label}
-          {level === "n4" ? ", học sau 105 chữ N5" : ""}. Đề thi chỉ hỏi kanji trong phần Chữ và từ
-          vựng: <span lang="ja">もんだい1</span> cho từ viết bằng kanji, chọn cách đọc;{" "}
-          <span lang="ja">もんだい2</span> cho cách đọc, chọn kanji. Đề mẫu lấy từ jlpt.jp.
+          {LEARNT_BEFORE[level]}. Đề thi chỉ hỏi kanji trong phần Chữ và từ vựng:{" "}
+          <span lang="ja">もんだい1</span> cho từ viết bằng kanji, chọn cách đọc;{" "}
+          <span lang="ja">もんだい2</span> cho cách đọc, chọn kanji.
+          {asked > 0 ? " Đề mẫu lấy từ jlpt.jp." : ""}
         </p>
       </details>
       <JlptKanjiList

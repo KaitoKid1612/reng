@@ -11,10 +11,10 @@ import {
 } from "@/lib/jlpt-kanji";
 import { KANJI_LEVEL_DATA, KANJI_RADICALS, phoneticFamilyOf } from "@/lib/kanji-data";
 
-const levels = [KANJI_LEVEL_DATA.n5, KANJI_LEVEL_DATA.n4];
+const levels = [KANJI_LEVEL_DATA.n5, KANJI_LEVEL_DATA.n4, KANJI_LEVEL_DATA.n3];
 const all = levels.flatMap((data) => data.items);
 
-test("every N5 and N4 kanji has a radical from the catalog, and the catalog has no spare one", () => {
+test("every N5–N3 kanji has a radical from the catalog, and the catalog has no spare one", () => {
   const used = new Set(all.map((item) => item.radical));
   for (const item of all) {
     assert.ok(KANJI_RADICALS.has(item.radical), `${item.kanji} radical ${item.radical}`);
@@ -48,6 +48,15 @@ test("radicals checked against Unihan stay as they were looked up", () => {
     医: 23,
     都: 163,
     院: 170,
+    // N3, looked up the same way on 07/12/2026.
+    勝: 19,
+    戦: 62,
+    解: 148,
+    飛: 183,
+    酒: 164,
+    髪: 190,
+    当: 58,
+    処: 16,
   };
   for (const [kanji, radical] of Object.entries(expected)) {
     assert.equal(byKanji.get(kanji), radical, kanji);
