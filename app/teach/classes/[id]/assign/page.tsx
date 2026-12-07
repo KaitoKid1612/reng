@@ -13,6 +13,7 @@ import {
   fillsJlptTest,
   isOfficialTest,
   JLPT_LEVELS,
+  mainJlptLevel,
   officialTestLevel,
 } from "@/lib/jlpt";
 import { requireTeacher } from "@/lib/server/account";
@@ -94,6 +95,7 @@ export default async function AssignPage({ params }: AssignPageProps) {
           fillsJlptTest(questions.filter(asksLikeJlptTest), level),
         ),
         officialLevel: isOfficialTest(questions) ? (officialTestLevel(questions) ?? "N5") : null,
+        taggedLevel: mainJlptLevel(questions),
       };
     }),
   );
@@ -181,6 +183,7 @@ export default async function AssignPage({ params }: AssignPageProps) {
                 label: lesson.label,
                 sections: lesson.jlptSections,
                 officialLevel: lesson.officialLevel,
+                taggedLevel: lesson.taggedLevel,
                 fullTestLevels: lesson.fullTestLevels,
               }))}
             defaultDueAt={examDueAt}

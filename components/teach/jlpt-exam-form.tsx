@@ -29,6 +29,8 @@ export interface JlptExamLessonOption {
   sections: Record<JlptSection, number>;
   // An official test (JLPT workbook) is given whole, at the level it was written for.
   officialLevel: JlptLevel | null;
+  // The level most of its questions are tagged with: the level an exam from it opens at.
+  taggedLevel: JlptLevel | null;
   // Levels at which the bank fills the real test part by part (85 questions for N4).
   fullTestLevels: JlptLevel[];
 }
@@ -67,7 +69,9 @@ export function JlptExamForm({ classId, lessons, defaultDueAt, defaultTitles }: 
   const bestLesson = [...lessons].sort((a, b) => classifiedCount(b) - classifiedCount(a))[0];
   // An official test sets its own level, so a page that opens on an N4 workbook starts at N4.
   const typedLevel = JLPT_LEVELS.find((item) => item === typed?.level);
-  const [level, setLevel] = useState<JlptLevel>(typedLevel ?? bestLesson?.officialLevel ?? "N5");
+  const [level, setLevel] = useState<JlptLevel>(
+    typedLevel ?? bestLesson?.officialLevel ?? bestLesson?.taggedLevel ?? "N5",
+  );
   const [chosenLessonId, setLessonId] = useState(typed?.lessonId ?? "");
   const [minutes, setMinutes] = useState(
     typed?.timeLimitMinutes ?? String(defaultMinutes(bestLesson, level)),
@@ -120,7 +124,7 @@ export function JlptExamForm({ classId, lessons, defaultDueAt, defaultTitles }: 
     if (!next) {
       return;
     }
-    const nextLevel = next.officialLevel ?? level;
+    const nextLevel = next.officialLevel ?? next.taggedLevel ?? level;
     if (minutes === String(defaultMinutes(lesson, level))) {
       setMinutes(String(defaultMinutes(next, nextLevel)));
     }

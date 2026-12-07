@@ -258,6 +258,30 @@ export function officialTestLevel(questions: readonly JlptQuestionShape[]): Jlpt
   return null;
 }
 
+/**
+ * The level most of a bank's questions are tagged with (jlpt:n3…), so a mock exam drawn from an
+ * N3 unit opens at N3; null when no question names a level.
+ */
+export function mainJlptLevel(questions: readonly JlptQuestionShape[]): JlptLevel | null {
+  const counts = new Map<JlptLevel, number>();
+  for (const question of questions) {
+    for (const tag of question.tags) {
+      const level = LEVEL_TAG.exec(tag.trim().toLowerCase());
+      if (level) {
+        const key = level[1].toUpperCase() as JlptLevel;
+        counts.set(key, (counts.get(key) ?? 0) + 1);
+      }
+    }
+  }
+  let best: JlptLevel | null = null;
+  for (const level of JLPT_LEVELS) {
+    if ((counts.get(level) ?? 0) > (best ? (counts.get(best) ?? 0) : 0)) {
+      best = level;
+    }
+  }
+  return best;
+}
+
 // The place of a question's part in the real listening test (課題理解 first), or after every
 // part for a question written for daily practice.
 function listeningPartOf(question: JlptQuestionShape) {

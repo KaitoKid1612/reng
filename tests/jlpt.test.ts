@@ -25,6 +25,7 @@ import {
   planExamPacing,
   planJlptExam,
   planStudyPacing,
+  mainJlptLevel,
 } from "@/lib/jlpt";
 import {
   jlptFullDailySize,
@@ -528,4 +529,17 @@ test("a bank written in the test's parts gives the real test's size and part ord
   // A bank short of one part falls back to the section shares.
   const short = bank.filter((question) => !question.tags.includes("info-search"));
   assert.equal(composeJlptExam(short, [], "N4", "class:short").questionIds.length, 70);
+});
+
+test("a mock exam from an N3 unit opens at N3, the level most of its questions name", () => {
+  const tagged = (...tags: string[]) => ({ type: "choice", tags });
+  assert.equal(
+    mainJlptLevel([
+      tagged("n3-unit-01", "jlpt:n3"),
+      tagged("JLPT:N3"),
+      tagged("jlpt:n4", "listening-point"),
+    ]),
+    "N3",
+  );
+  assert.equal(mainJlptLevel([tagged("minna-12")]), null);
 });
