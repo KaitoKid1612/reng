@@ -37,6 +37,17 @@
 .flashcard-back {
   font-size: 22px;
 }
+/* The words a kanji card lists once turned; smaller than the meaning, one per line. */
+.flashcard-examples {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 17px;
+  line-height: 1.6;
+}
+.flashcard-examples span {
+  color: var(--muted);
+}
 .rating-row {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

@@ -1,4 +1,5 @@
 import type { RawAnswer } from "@/lib/grading/raw-answer";
+import type { KanjiLevel } from "@/lib/jlpt-kanji";
 import type { ReviewRating } from "@/lib/review-ratings";
 
 export type ReviewRequest =
@@ -9,6 +10,13 @@ export type ReviewRequest =
       rating: ReviewRating;
       revision: number | null;
       versionId?: string;
+    }
+  | {
+      kind: "kanji";
+      level: KanjiLevel;
+      kanji: string;
+      rating: ReviewRating;
+      revision: number | null;
     }
   | {
       kind: "mistake";

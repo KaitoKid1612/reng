@@ -10,18 +10,43 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { signInPath } from "@/lib/auth-paths";
 import { REVIEW_RATINGS } from "@/lib/review-ratings";
 
+import type { ReviewRequest } from "@/components/review/review-request";
+import type { KanjiLevel } from "@/lib/jlpt-kanji";
 import type { ReviewRating } from "@/lib/review-ratings";
 import type { VocabDeckCard } from "@/lib/server/reviews";
 
+// Where the cards come from: a lesson's words, whose ratings are checked against the version the
+// cards were read from, or a JLPT level's kanji (all of them or one group's, at `path`).
+export type FlashcardSource =
+  | { kind: "vocab"; lessonId: string; versionId: string }
+  | { kind: "kanji"; level: KanjiLevel; path: string };
+
 interface FlashcardDeckProps {
-  lessonId: string;
-  // Ratings are checked against the version the cards come from.
-  versionId: string;
+  source: FlashcardSource;
   cards: VocabDeckCard[];
   canSchedule: boolean;
 }
 
-export function FlashcardDeck({ lessonId, versionId, cards, canSchedule }: FlashcardDeckProps) {
+function reviewRequestFor(
+  source: FlashcardSource,
+  cardId: string,
+  rating: ReviewRating,
+  revision: number | null,
+): ReviewRequest {
+  if (source.kind === "kanji") {
+    return { kind: "kanji", level: source.level, kanji: cardId, rating, revision };
+  }
+  return {
+    kind: "vocab",
+    lessonId: source.lessonId,
+    vocabId: cardId,
+    rating,
+    revision,
+    versionId: source.versionId,
+  };
+}
+
+export function FlashcardDeck({ source, cards, canSchedule }: FlashcardDeckProps) {
   const [index, setIndex] = useState(0);
   const [isFlipped, setIsFlipped] = useState(false);
   const [revisions, setRevisions] = useState(
@@ -48,14 +73,10 @@ export function FlashcardDeck({ lessonId, versionId, cards, canSchedule }: Flash
     }
     requestIdRef.current ??= crypto.randomUUID();
     setIsSending(true);
-    const response = await sendReview(requestIdRef.current, {
-      kind: "vocab",
-      lessonId,
-      vocabId: card.vocab.id,
-      rating,
-      revision: revisions.get(card.vocab.id) ?? null,
-      versionId,
-    });
+    const response = await sendReview(
+      requestIdRef.current,
+      reviewRequestFor(source, card.vocab.id, rating, revisions.get(card.vocab.id) ?? null),
+    );
     setIsSending(false);
     if (response.status === "ok" && typeof response.data.revision === "number") {
       const revision = response.data.revision;
@@ -109,16 +130,21 @@ export function FlashcardDeck({ lessonId, versionId, cards, canSchedule }: Flash
   }, []);
 
   if (!card) {
-    return <p>Bài này chưa có từ vựng.</p>;
+    return <p>{source.kind === "kanji" ? "Nhóm này chưa có chữ." : "Bài này chưa có từ vựng."}</p>;
   }
+  const deckId = source.kind === "kanji" ? `kanji-${source.level}` : source.lessonId;
+  const returnPath =
+    source.kind === "kanji"
+      ? source.path
+      : `/vocabulary/${source.lessonId}?version=${source.versionId}`;
 
   if (canSchedule && ratedIds.size >= cards.length) {
     return (
       <section aria-labelledby="deck-done-title" className="form-card">
         <h2 id="deck-done-title">Xong bộ thẻ</h2>
         <p>
-          Bạn đã ôn xong {cards.length} thẻ của bài này. Reng đã lưu lịch ôn: thẻ nào đến hạn sẽ
-          hiện ở Ôn tập.
+          Bạn đã ôn xong {cards.length} thẻ{source.kind === "kanji" ? "" : " của bài này"}. Reng đã
+          lưu lịch ôn: thẻ nào đến hạn sẽ hiện ở Ôn tập.
         </p>
         <div className="button-row">
           <Link href="/review" className={buttonVariants()}>
@@ -143,14 +169,14 @@ export function FlashcardDeck({ lessonId, versionId, cards, canSchedule }: Flash
   }
 
   return (
-    <section aria-label="Flashcard từ vựng">
+    <section aria-label={source.kind === "kanji" ? "Flashcard kanji" : "Flashcard từ vựng"}>
       <p className="question-meta">
         <span>
           Thẻ {(index % cards.length) + 1} / {cards.length}
         </span>
         <span>{revisions.get(card.vocab.id) ? "Đã có lịch ôn" : "Thẻ mới"}</span>
       </p>
-      <VocabCardFace lessonId={lessonId} vocab={card.vocab} isFlipped={isFlipped} />
+      <VocabCardFace deckId={deckId} vocab={card.vocab} isFlipped={isFlipped} />
       {!isFlipped && (
         <Button className="full-width" onClick={() => setIsFlipped(true)}>
           Lật thẻ
@@ -159,10 +185,8 @@ export function FlashcardDeck({ lessonId, versionId, cards, canSchedule }: Flash
       {isFlipped && canSchedule && <RatingButtons isDisabled={isSending} onRate={handleRate} />}
       {isFlipped && !canSchedule && (
         <p className="small muted">
-          <Link href={signInPath(`/vocabulary/${lessonId}?version=${versionId}`)}>
-            Đăng nhập tài khoản học viên
-          </Link>{" "}
-          để Reng lưu lịch ôn cho bạn.
+          <Link href={signInPath(returnPath)}>Đăng nhập tài khoản học viên</Link> để Reng lưu lịch
+          ôn cho bạn.
         </p>
       )}
       {message && (

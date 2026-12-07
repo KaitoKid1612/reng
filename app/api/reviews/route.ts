@@ -1,7 +1,8 @@
 import { z } from "zod";
 
 import { authorizeMutation, errorResponse, jsonResponse, readJsonBody } from "@/lib/server/api";
-import { recordMistakeReview, recordVocabReview } from "@/lib/server/reviews";
+import { KANJI_LEVELS } from "@/lib/jlpt-kanji";
+import { recordKanjiReview, recordMistakeReview, recordVocabReview } from "@/lib/server/reviews";
 import { REVIEW_RATINGS } from "@/lib/review-ratings";
 
 const identifier = z
@@ -23,6 +24,14 @@ const bodySchema = z.discriminatedUnion("kind", [
       .optional(),
   }),
   z.object({
+    kind: z.literal("kanji"),
+    requestId: z.uuid(),
+    level: z.enum(KANJI_LEVELS),
+    kanji: z.string().regex(/^\p{Script=Han}$/u),
+    rating: z.union(REVIEW_RATINGS.map((rating) => z.literal(rating))),
+    revision: z.number().int().positive().nullable(),
+  }),
+  z.object({
     kind: z.literal("mistake"),
     requestId: z.uuid(),
     assignmentId: z.uuid(),
@@ -42,6 +51,9 @@ export async function POST(request: Request) {
     const now = new Date();
     if (body.kind === "vocab") {
       return jsonResponse(await recordVocabReview(auth.account.id, body, now));
+    }
+    if (body.kind === "kanji") {
+      return jsonResponse(await recordKanjiReview(auth.account.id, body, now));
     }
     return jsonResponse(await recordMistakeReview(auth.account.id, body, now));
   } catch (error) {

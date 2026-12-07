@@ -61,6 +61,14 @@ function parseMistakeOutcome(data: Record<string, unknown>): MistakeOutcome | nu
   };
 }
 
+// Where a card comes from, beside its number: a lesson's words, a level's kanji or a mistake.
+function cardSourceLabel(card: ReviewCard) {
+  if (card.kind === "vocab") {
+    return `Từ vựng: ${card.lessonTitle}`;
+  }
+  return card.kind === "kanji" ? card.deckTitle : `Sổ lỗi: ${card.assignmentTitle}`;
+}
+
 export function ReviewSession({ cards, streak, hasStudiedToday, hasMore }: ReviewSessionProps) {
   const [index, setIndex] = useState(0);
   const [isFlipped, setIsFlipped] = useState(false);
@@ -82,6 +90,7 @@ export function ReviewSession({ cards, streak, hasStudiedToday, hasMore }: Revie
   const nextButtonRef = useRef<HTMLButtonElement>(null);
   const hasMovedRef = useRef(false);
   const card = cards[index];
+  const isFlashcard = card?.kind === "vocab" || card?.kind === "kanji";
 
   // The buttons a learner presses give way to the next step, so focus follows: to Thẻ tiếp theo
   // once an answer is graded, and to the new card after moving on.
@@ -100,7 +109,7 @@ export function ReviewSession({ cards, streak, hasStudiedToday, hasMore }: Revie
   // the lesson flashcards; keys on a field or a button keep their usual meaning.
   const keys = useRef({ isVocab: false, isFlipped, canRate: false, handleRate });
   useEffect(() => {
-    keys.current = { isVocab: card?.kind === "vocab", isFlipped, canRate: !isSending, handleRate };
+    keys.current = { isVocab: isFlashcard, isFlipped, canRate: !isSending, handleRate };
   });
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
@@ -166,16 +175,26 @@ export function ReviewSession({ cards, streak, hasStudiedToday, hasMore }: Revie
   }
 
   async function handleRate(rating: ReviewRating) {
-    if (card?.kind !== "vocab") {
+    if (card?.kind !== "vocab" && card?.kind !== "kanji") {
       return;
     }
-    const data = await send({
-      kind: "vocab",
-      lessonId: card.lessonId,
-      vocabId: card.vocab.id,
-      rating,
-      revision: card.revision,
-    });
+    const data = await send(
+      card.kind === "vocab"
+        ? {
+            kind: "vocab",
+            lessonId: card.lessonId,
+            vocabId: card.vocab.id,
+            rating,
+            revision: card.revision,
+          }
+        : {
+            kind: "kanji",
+            level: card.level,
+            kanji: card.vocab.id,
+            rating,
+            revision: card.revision,
+          },
+    );
     if (data) {
       handleNext();
     }
@@ -282,18 +301,18 @@ export function ReviewSession({ cards, streak, hasStudiedToday, hasMore }: Revie
           Thẻ {index + 1} / {cards.length}
         </span>
         <span className="practice-top-end">
-          <span>
-            {card.kind === "vocab"
-              ? `Từ vựng: ${card.lessonTitle}`
-              : `Sổ lỗi: ${card.assignmentTitle}`}
-          </span>
+          <span>{cardSourceLabel(card)}</span>
           <SoundToggle />
         </span>
       </p>
       <progress className="review-progress" value={index} max={cards.length} aria-hidden="true" />
-      {card.kind === "vocab" ? (
+      {card.kind !== "mistake" ? (
         <>
-          <VocabCardFace lessonId={card.lessonId} vocab={card.vocab} isFlipped={isFlipped} />
+          <VocabCardFace
+            deckId={card.kind === "vocab" ? card.lessonId : `kanji-${card.level}`}
+            vocab={card.vocab}
+            isFlipped={isFlipped}
+          />
           {isFlipped ? (
             <RatingButtons isDisabled={isSending} onRate={handleRate} />
           ) : (

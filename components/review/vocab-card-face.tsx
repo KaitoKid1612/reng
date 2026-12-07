@@ -4,12 +4,13 @@ import { VocabPicture } from "@/components/lessons/vocab-picture";
 import type { StudyWord } from "@/lib/study-words";
 
 interface VocabCardFaceProps {
-  lessonId: string;
+  // The deck the card belongs to (a lesson ID, kanji-n4), which keys its sound.
+  deckId: string;
   vocab: StudyWord;
   isFlipped: boolean;
 }
 
-export function VocabCardFace({ lessonId, vocab, isFlipped }: VocabCardFaceProps) {
+export function VocabCardFace({ deckId, vocab, isFlipped }: VocabCardFaceProps) {
   return (
     <div className="flashcard" data-flipped={isFlipped}>
       <span className="flashcard-front" lang={vocab.lang}>
@@ -25,8 +26,17 @@ export function VocabCardFace({ lessonId, vocab, isFlipped }: VocabCardFaceProps
           )}
           {vocab.romanization && <p className="small muted">{vocab.romanization}</p>}
           <p>{vocab.meaning}</p>
+          {vocab.examples && (
+            <ul className="flashcard-examples" lang="ja">
+              {vocab.examples.map((example) => (
+                <li key={example.written}>
+                  {example.written}（{example.reading}）<span lang="vi"> {example.meaning}</span>
+                </li>
+              ))}
+            </ul>
+          )}
           <PronunciationButton
-            id={`${lessonId}:${vocab.id}`}
+            id={`${deckId}:${vocab.id}`}
             text={vocab.spokenText}
             label={vocab.audioLabel}
             audio={vocab.audio}

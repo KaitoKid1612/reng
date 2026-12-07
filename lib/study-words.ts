@@ -20,6 +20,8 @@ export interface StudyWord {
   locale: SpeechLocale;
   // Japanese lessons may carry a picture of the word; shown once the card is turned.
   image?: string;
+  // A kanji card lists words that use the character, shown once the card is turned.
+  examples?: readonly { written: string; reading: string; meaning: string }[];
 }
 
 export function toStudyWords(version: AnyLessonVersion): StudyWord[] {

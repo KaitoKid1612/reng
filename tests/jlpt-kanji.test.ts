@@ -3,10 +3,13 @@ import { test } from "node:test";
 
 import {
   collectPaperKanji,
+  kanjiDeckSource,
   kanjiIn,
+  kanjiLevelOfSource,
   lookalikeForms,
   parseKanjiLevel,
   practiceWordsOf,
+  toKanjiStudyWord,
 } from "@/lib/jlpt-kanji";
 import { KANJI_LEVEL_DATA, lowerLevelKanji } from "@/lib/kanji-data";
 import { paperWordsOf } from "@/lib/kanji-paper";
@@ -147,4 +150,25 @@ test("look-alike forms swap one kanji, then two, like the exam's wrong options",
       }
     }
   }
+});
+
+test("a kanji flashcard keeps its schedule per level and shows readings, meaning and words", () => {
+  assert.equal(kanjiDeckSource("n4"), "jlpt-kanji-n4");
+  assert.equal(kanjiLevelOfSource("jlpt-kanji-n4"), "n4");
+  assert.equal(kanjiLevelOfSource("jlpt-kanji-n2"), null);
+  assert.equal(kanjiLevelOfSource("lesson-01"), null);
+  const item = KANJI_LEVEL_DATA.n4.items.find((entry) => entry.kanji === "朝");
+  assert.ok(item);
+  const card = toKanjiStudyWord(item);
+  assert.equal(card.id, "朝");
+  assert.equal(card.front, "朝");
+  assert.equal(card.reading, "チョウ・あさ");
+  assert.equal(card.meaning, "TRIỀU – buổi sáng");
+  assert.equal(card.spokenText, "あさごはん", "the sound is its first word");
+  assert.equal(card.examples?.length, item.words.length);
+});
+
+test("each level's words may use the kanji of the levels before it", () => {
+  assert.equal(lowerLevelKanji("n5").size, 0);
+  assert.equal(lowerLevelKanji("n4").size, KANJI_LEVEL_DATA.n5.items.length);
 });

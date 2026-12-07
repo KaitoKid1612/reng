@@ -352,7 +352,10 @@ export async function getProgressSummary(userId: string, now: Date, calendarSinc
       )
     : [];
   const scored = assignments.filter((item) => item.latestPercent !== null);
-  const vocabCards = cards.filter((card) => card.item_type === "vocab");
+  // Flashcards: a lesson's words and a level's kanji are scheduled alike.
+  const vocabCards = cards.filter(
+    (card) => card.item_type === "vocab" || card.item_type === "kanji",
+  );
   const mistakes = cards.filter((card) => card.item_type === "mistake");
   const today = toStudyDay(now);
   return {

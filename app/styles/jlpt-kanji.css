@@ -90,6 +90,9 @@
   margin-left: auto;
   font-weight: 600;
 }
+.kanji-group-cards {
+  font-weight: 600;
+}
 .kanji-cards {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));

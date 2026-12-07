@@ -287,8 +287,9 @@ export default async function ProgressPage() {
       <section className="section-block" aria-labelledby="card-progress">
         <h2 id="card-progress">Thẻ ôn tập</h2>
         <p>
-          {summary.vocab.total} thẻ từ vựng ({summary.vocab.due} đến hạn), {summary.mistakes.open}{" "}
-          câu trong sổ lỗi chưa thuộc, {summary.mistakes.resolved} câu đã thuộc.
+          {summary.vocab.total} thẻ từ vựng và kanji ({summary.vocab.due} đến hạn),{" "}
+          {summary.mistakes.open} câu trong sổ lỗi chưa thuộc, {summary.mistakes.resolved} câu đã
+          thuộc.
         </p>
         <Link href="/review">Ôn tập ngay</Link>
       </section>

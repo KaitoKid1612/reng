@@ -12,6 +12,13 @@ import {
   toStoredRawAnswer,
 } from "@/lib/assignment";
 import { describeParticleSlip, gradeQuestion } from "@/lib/grading/grade";
+import {
+  KANJI_LEVEL_LABELS,
+  kanjiDeckSource,
+  kanjiLevelOfSource,
+  toKanjiStudyWord,
+} from "@/lib/jlpt-kanji";
+import { KANJI_LEVEL_DATA } from "@/lib/kanji-data";
 import { parseRawAnswer } from "@/lib/grading/raw-answer";
 import { findClassLessonVersions, loadAccessibleLessonVersion } from "@/lib/server/lesson-access";
 import { toStudyWords } from "@/lib/study-words";
@@ -36,6 +43,7 @@ import {
 } from "@/lib/srs";
 
 import type { QuestionView } from "@/lib/assignment";
+import type { KanjiLevel } from "@/lib/jlpt-kanji";
 import type { ReviewRating } from "@/lib/review-ratings";
 import type { StudyWord } from "@/lib/study-words";
 
@@ -73,6 +81,14 @@ export interface VocabReviewCard {
   revision: number;
 }
 
+export interface KanjiReviewCard {
+  kind: "kanji";
+  level: KanjiLevel;
+  deckTitle: string;
+  vocab: VocabItem;
+  revision: number;
+}
+
 export interface MistakeReviewCard {
   kind: "mistake";
   assignmentId: string;
@@ -82,7 +98,13 @@ export interface MistakeReviewCard {
   correctStreak: number;
 }
 
-export type ReviewCard = VocabReviewCard | MistakeReviewCard;
+export type ReviewCard = VocabReviewCard | KanjiReviewCard | MistakeReviewCard;
+
+/** The kanji of a level as flashcards, or undefined for a character the level does not list. */
+function findKanjiWord(level: KanjiLevel, kanji: string) {
+  const item = KANJI_LEVEL_DATA[level].items.find((entry) => entry.kanji === kanji);
+  return item ? toKanjiStudyWord(item) : undefined;
+}
 
 // A flashcard link names the version it was opened from (the class page or the lesson being read).
 // Without one, or when the reader may not open it, the reader's class version is used; public
@@ -189,6 +211,20 @@ async function toReviewCards(userId: string, rows: readonly CardRow[], now: Date
       }
       continue;
     }
+    if (row.item_type === "kanji") {
+      const level = kanjiLevelOfSource(row.source_id);
+      const vocab = level ? findKanjiWord(level, row.item_id) : undefined;
+      if (level && vocab) {
+        cards.push({
+          kind: "kanji",
+          level,
+          deckTitle: `Kanji ${KANJI_LEVEL_LABELS[level]}`,
+          vocab,
+          revision: row.revision,
+        });
+      }
+      continue;
+    }
     const source = sources.get(row.source_id);
     const question = source?.questions.find((item) => item.id === row.item_id);
     if (source?.isVisible && question) {
@@ -218,7 +254,7 @@ export async function listDueCards(
         .from("srs_cards")
         .select(CARD_COLUMNS)
         .eq("user_id", userId)
-        .in("item_type", ["vocab", "mistake"])
+        .in("item_type", ["vocab", "kanji", "mistake"])
         .is("resolved_at", null)
         .lte("due", now.toISOString())
         // Cards due at the same moment keep one order, so pages neither repeat nor skip rows.
@@ -263,7 +299,7 @@ const reviewResultSchema = z
 
 interface ReviewWrite {
   userId: string;
-  itemType: "vocab" | "mistake";
+  itemType: "vocab" | "kanji" | "mistake";
   sourceId: string;
   itemId: string;
   requestId: string;
@@ -349,6 +385,44 @@ export async function recordVocabReview(userId: string, input: VocabReviewInput,
     itemType: "vocab",
     sourceId: input.lessonId,
     itemId: input.vocabId,
+    requestId: input.requestId,
+    expectedRevision: input.revision,
+    rating: input.rating,
+    isCorrect: null,
+    state,
+    correctStreak: 0,
+    isResolved: false,
+  });
+  return { revision: result.revision, due: state.due };
+}
+
+export interface KanjiReviewInput {
+  level: KanjiLevel;
+  kanji: string;
+  rating: ReviewRating;
+  requestId: string;
+  revision: number | null;
+}
+
+/** A rating of a kanji flashcard: the first one starts the card's schedule, as for words. */
+export async function recordKanjiReview(userId: string, input: KanjiReviewInput, now: Date) {
+  if (!findKanjiWord(input.level, input.kanji)) {
+    throw new ServiceError("not_found");
+  }
+  const sourceId = kanjiDeckSource(input.level);
+  const card = await loadCard(userId, "kanji", sourceId, input.kanji);
+  if (card && (await findRecordedReview(userId, input.requestId))) {
+    return { revision: card.revision, due: card.due };
+  }
+  if ((card?.revision ?? null) !== input.revision) {
+    throw new ServiceError("conflict");
+  }
+  const state = scheduleReview(currentState(card, now), input.rating, now);
+  const result = await writeReview({
+    userId,
+    itemType: "kanji",
+    sourceId,
+    itemId: input.kanji,
     requestId: input.requestId,
     expectedRevision: input.revision,
     rating: input.rating,
@@ -587,6 +661,39 @@ export async function getVocabularyDeck(
     cards: toStudyWords(version).map((vocab): VocabDeckCard => {
       const card = cards.find((item) => item.item_id === vocab.id);
       return { vocab, revision: card?.revision ?? null, due: card?.due ?? null };
+    }),
+  };
+}
+
+/**
+ * A level's kanji as a flashcard deck, all of them or one group's, with the learner's schedule of
+ * each card; a guest gets the cards without a schedule.
+ */
+export async function getKanjiDeck(userId: string | null, level: KanjiLevel, groupId?: string) {
+  const data = KANJI_LEVEL_DATA[level];
+  const group = data.groups.find((item) => item.id === groupId);
+  const items = group ? data.items.filter((item) => item.group === group.id) : data.items;
+  const cards = userId
+    ? await selectRows(
+        createServiceClient()
+          .from("srs_cards")
+          .select(CARD_COLUMNS)
+          .eq("user_id", userId)
+          .eq("item_type", "kanji")
+          .eq("source_id", kanjiDeckSource(level)),
+        cardRowSchema,
+      )
+    : [];
+  return {
+    level,
+    group: group ?? null,
+    cards: items.map((item): VocabDeckCard => {
+      const card = cards.find((row) => row.item_id === item.kanji);
+      return {
+        vocab: toKanjiStudyWord(item),
+        revision: card?.revision ?? null,
+        due: card?.due ?? null,
+      };
     }),
   };
 }

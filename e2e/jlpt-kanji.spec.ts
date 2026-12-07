@@ -137,3 +137,29 @@ test("learners switch to the radical view, open one radical, see N5 kanji it sha
   await page.goto("/jlpt-kanji/han-viet#cung-phan-am");
   await expect(page.locator(".phonetic-families > li")).toHaveCount(10);
 });
+
+test("a guest turns the N4 kanji flashcards of one group from the kanji page", async ({ page }) => {
+  await page.goto("/jlpt-kanji/n4");
+  await page
+    .getByRole("navigation", { name: "Nhóm chữ" })
+    .getByRole("link", { name: /^Thời gian và bốn mùa \(/ })
+    .click();
+  await page.locator("#time-seasons").getByRole("link", { name: "Flashcard" }).click();
+  await expect(page).toHaveURL(/\/jlpt-kanji\/n4\/cards\?group=time-seasons$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Flashcard kanji N4: Thời gian và bốn mùa",
+  );
+  await expect(page.locator(".question-meta").first()).toContainText("Thẻ 1 /");
+  await page.getByRole("button", { name: "Lật thẻ" }).click();
+  // 朝: readings, Sino-Vietnamese reading with meaning, and its words once turned.
+  const card = page.locator(".flashcard");
+  await expect(card).toContainText("チョウ・あさ");
+  await expect(card).toContainText("TRIỀU – buổi sáng");
+  await expect(card.locator(".flashcard-examples li")).toHaveCount(3);
+  // A guest is asked to sign in before any rating is saved.
+  await expect(page.getByRole("link", { name: "Đăng nhập tài khoản học viên" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Nhớ" })).toHaveCount(0);
+
+  await page.goto("/jlpt-kanji/n9/cards");
+  await expect(page.getByRole("heading", { level: 1 })).not.toHaveText(/Flashcard kanji/);
+});

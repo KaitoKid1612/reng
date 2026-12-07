@@ -48,8 +48,7 @@ export default async function VocabularyPage({ params, searchParams }: Vocabular
         <p className="sample-notice">Bài mẫu đang chờ giáo viên duyệt nội dung và phát âm.</p>
       )}
       <FlashcardDeck
-        lessonId={deck.lessonId}
-        versionId={deck.versionId}
+        source={{ kind: "vocab", lessonId: deck.lessonId, versionId: deck.versionId }}
         cards={deck.cards}
         canSchedule={isStudent}
       />

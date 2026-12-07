@@ -10,6 +10,8 @@ import type { JlptKanji, JlptKanjiLevelData } from "@/lib/jlpt-kanji";
 interface JlptKanjiListProps {
   data: JlptKanjiLevelData;
   practiceHref: string;
+  // The flashcards of the level, whose ratings start each character's review schedule.
+  cardsHref: string;
 }
 
 // The note starts with the look-alike, which the card already shows large beside it.
@@ -117,7 +119,7 @@ export function KanjiCard({
 }
 
 // Every kanji of a level, group by group, each group with a link to practise just its words.
-export function JlptKanjiList({ data, practiceHref }: JlptKanjiListProps) {
+export function JlptKanjiList({ data, practiceHref, cardsHref }: JlptKanjiListProps) {
   return (
     <>
       <GroupSwitcher
@@ -145,6 +147,9 @@ export function JlptKanjiList({ data, practiceHref }: JlptKanjiListProps) {
                 <span className="kanji-count">{items.length} chữ</span>
                 <Link href={`${practiceHref}?group=${group.id}`} className="kanji-group-practice">
                   Luyện nhóm này
+                </Link>
+                <Link href={`${cardsHref}?group=${group.id}`} className="kanji-group-cards">
+                  Flashcard
                 </Link>
               </div>
               <ul className="kanji-cards">

@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import type { KanjiWord } from "@/lib/kanji-practice";
+import type { StudyWord } from "@/lib/study-words";
 
 // Kanji for JLPT N5 and N4, for Vietnamese learners: each character with its Sino-Vietnamese
 // reading (âm Hán Việt), meaning, on/kun readings, a few words that use only kanji of its level
@@ -141,6 +142,46 @@ export function parseKanjiLevel(input: unknown, known: ReadonlySet<string> = new
 
 export function isKanjiLevel(value: string): value is KanjiLevel {
   return (KANJI_LEVELS as readonly string[]).includes(value);
+}
+
+const DECK_SOURCE_PREFIX = "jlpt-kanji-";
+
+/**
+ * The review schedule of a level's kanji is kept per learner with this source (srs_cards
+ * source_id, "jlpt-kanji-n4"), one card per character (item_id is the character).
+ */
+export function kanjiDeckSource(level: KanjiLevel) {
+  return `${DECK_SOURCE_PREFIX}${level}`;
+}
+
+export function kanjiLevelOfSource(sourceId: string): KanjiLevel | null {
+  const level = sourceId.startsWith(DECK_SOURCE_PREFIX)
+    ? sourceId.slice(DECK_SOURCE_PREFIX.length)
+    : "";
+  return isKanjiLevel(level) ? level : null;
+}
+
+/**
+ * A kanji as a flashcard: the character on the front; on the back its readings, its
+ * Sino-Vietnamese reading with the meaning, and its words. The sound is its first word, since a
+ * character read alone says little.
+ */
+export function toKanjiStudyWord(item: JlptKanji): StudyWord {
+  const [firstWord] = item.words;
+  return {
+    id: item.kanji,
+    front: item.kanji,
+    lang: "ja",
+    reading: [...item.on, ...item.kun].join("・"),
+    readingLang: "ja",
+    romanization: "",
+    meaning: `${item.hanViet.toLocaleUpperCase("vi")} – ${item.meaning}`,
+    spokenText: firstWord.reading,
+    audioLabel: firstWord.written,
+    audio: null,
+    locale: "ja-JP",
+    examples: item.words,
+  };
 }
 
 interface PaperQuestion {

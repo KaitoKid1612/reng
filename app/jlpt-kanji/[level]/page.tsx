@@ -50,9 +50,17 @@ export default async function JlptKanjiPage({ params }: JlptKanjiPageProps) {
             <Link href="/jlpt-kanji/han-viet">xem quy luật đoán âm On</Link>.
           </p>
         </div>
-        <Link href={`/jlpt-kanji/${level}/practice`} className={buttonVariants()}>
-          Luyện kanji {label}
-        </Link>
+        <div className="button-row">
+          <Link href={`/jlpt-kanji/${level}/practice`} className={buttonVariants()}>
+            Luyện kanji {label}
+          </Link>
+          <Link
+            href={`/jlpt-kanji/${level}/cards`}
+            className={buttonVariants({ variant: "outline" })}
+          >
+            Flashcard
+          </Link>
+        </div>
       </div>
       <nav className="kanji-level-switch" aria-label="Cấp độ">
         {KANJI_LEVELS.map((item) => (
@@ -80,7 +88,11 @@ export default async function JlptKanjiPage({ params }: JlptKanjiPageProps) {
           <span lang="ja">もんだい2</span> cho cách đọc, chọn kanji. Đề mẫu lấy từ jlpt.jp.
         </p>
       </details>
-      <JlptKanjiList data={data} practiceHref={`/jlpt-kanji/${level}/practice`} />
+      <JlptKanjiList
+        data={data}
+        practiceHref={`/jlpt-kanji/${level}/practice`}
+        cardsHref={`/jlpt-kanji/${level}/cards`}
+      />
     </>
   );
 }
