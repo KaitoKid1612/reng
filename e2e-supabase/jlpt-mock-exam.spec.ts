@@ -153,7 +153,7 @@ test("a teacher gives a timed N5 mock exam and a learner sees section results", 
     await expect(results.locator(".jlpt-section-list")).toContainText(section);
   }
   await expect(results).toContainText("/180 điểm (ước tính)");
-  await expect(results).toContainText("Đỗ N5 cần cả ba: tổng từ 80/180");
+  await expect(results).toContainText("Đỗ N5 cần tổng từ 80/180 và mỗi phần không dưới điểm sàn.");
   await expect(results).toContainText("không theo đúng cấu trúc đề thật");
   await expect(learnerPage.locator(".result-summary")).toHaveCount(0);
   const total = (await results.locator(".jlpt-total strong").textContent()) ?? "";
@@ -179,7 +179,9 @@ test("a teacher gives a timed N5 mock exam and a learner sees section results", 
   await context.close();
 
   await page.goto(`/teach/classes/${classId}`);
+  // The roster, not the Thi thử JLPT table, which lists the learner too.
   await page
+    .getByRole("region", { name: "Học viên", exact: true })
     .getByRole("row", { name: new RegExp(learner.name) })
     .getByRole("link", { name: learner.name })
     .click();
