@@ -360,6 +360,26 @@ progress::-webkit-progress-value {
   background: color-mix(in srgb, var(--correct) 14%, transparent);
   color: var(--correct);
 }
+.result-corrected {
+  margin: 8px 0;
+  padding: 8px 12px;
+  border-inline-start: 3px solid var(--correct);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--correct) 12%, var(--surface));
+  color: var(--foreground);
+  font-weight: 600;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .result-corrected {
+    animation: result-corrected-in 220ms ease-out;
+  }
+}
+@keyframes result-corrected-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
 /* JLPT mock exam result (jlpt-result.tsx): the total and verdict beside three bars, each with a
    mark where passing starts. Desktop puts the total left and the bars in a row; a phone stacks. */
 .jlpt-report {

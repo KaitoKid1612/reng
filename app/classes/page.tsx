@@ -115,9 +115,6 @@ export default async function ClassesPage() {
           </Link>
         )}
       </div>
-      {boards.map((board) => (
-        <WeeklyBoardTeaser key={board.teacherId} board={board} />
-      ))}
       {hasClass ? (
         <TodayPlan plan={today} now={now} showClass={hasSeveralClasses} />
       ) : (
@@ -141,6 +138,9 @@ export default async function ClassesPage() {
           </p>
         </section>
       )}
+      {boards.map((board) => (
+        <WeeklyBoardTeaser key={board.teacherId} board={board} />
+      ))}
       {/* Classes come before the full work list, which can run long, so opening a class to read a
           lesson or check the timetable never means scrolling past every open assignment. */}
       {hasClass && (

@@ -7,15 +7,21 @@ import type { TodayRow } from "@/lib/learner-today";
 
 interface TodayRowsProps {
   rows: readonly TodayRow[];
+  emphasizeFirstAction?: boolean;
 }
 
 // The first thing to do today gets the main button; everything else stays secondary.
-export function TodayRows({ rows }: TodayRowsProps) {
+export function TodayRows({ rows, emphasizeFirstAction = false }: TodayRowsProps) {
   const primaryKey = rows.find((row) => row.isAction)?.key;
   return (
     <ul className="item-list">
       {rows.map((row) => (
-        <li key={row.key}>
+        <li
+          key={row.key}
+          className={
+            emphasizeFirstAction && row.key === primaryKey ? "today-first-action" : undefined
+          }
+        >
           <div>
             <p className="today-kind">{row.kind}</p>
             <h3>

@@ -21,6 +21,7 @@ import {
   toTestQuestions,
 } from "@/lib/assignment";
 import { describeParticleSlip, gradeAttempt } from "@/lib/grading/grade";
+import { isBlankAnswer } from "@/lib/grading/raw-answer";
 import { grammarRefs } from "@/lib/grammar-links";
 import { answerSecondsFor, examBookletPrompts } from "@/lib/exam-listening";
 import { isPauseLockedAt } from "@/lib/exam-pause";
@@ -1070,6 +1071,8 @@ export interface StudentResultsView {
   studyMinutes: number | null;
   // The submitted attempt before the latest, so the result can say whether the score moved.
   previousAttempt: ScoredAttempt | null;
+  // Previously answered incorrectly, then answered correctly on the latest submitted retry.
+  correctedQuestionCount: number;
 }
 
 export async function getStudentResults(
@@ -1099,7 +1102,25 @@ export async function getStudentResults(
     maxScore: canShow ? latest.maxScore : null,
     passed: canShow ? latest.passed : null,
   };
-  const items = latest && canShow ? await loadAttemptResultItems(latest.id, assignment.id) : [];
+  const previous = canShow ? submitted[1] : undefined;
+  const [items, priorMistakes] = await Promise.all([
+    latest && canShow ? loadAttemptResultItems(latest.id, assignment.id) : [],
+    previous && assignment.mode === "practice"
+      ? selectRows(
+          createServiceClient()
+            .from("answers")
+            .select("question_id, raw")
+            .eq("submission_id", previous.id)
+            .eq("is_correct", false),
+          answerRowSchema.pick({ question_id: true, raw: true }),
+        )
+      : [],
+  ]);
+  const previouslyWrong = new Set(
+    priorMistakes
+      .filter((answer) => !isBlankAnswer(toStoredRawAnswer(answer.raw) ?? undefined))
+      .map((answer) => answer.question_id),
+  );
   const studyLevel =
     !assignment.exam && assignment.mode === "practice"
       ? dailyFormatLevel(classRow.daily_practice_format)
@@ -1121,7 +1142,10 @@ export async function getStudentResults(
     // Nothing graded leaves the server before the feedback time.
     items,
     studyMinutes: studyMinutes || null,
-    previousAttempt: canShow ? toScoredAttempt(submitted[1]) : null,
+    previousAttempt: toScoredAttempt(previous),
+    correctedQuestionCount: items.filter(
+      (item) => item.isCorrect && previouslyWrong.has(item.view.id),
+    ).length,
   };
 }
 

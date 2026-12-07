@@ -6,6 +6,7 @@ import {
   describeDueReview,
   describeLessonOpened,
   describeTodayAssignment,
+  focusTodayItems,
   MAX_TODAY_ASSIGNMENTS,
   MAX_TODAY_LESSONS,
   foldMissedDailySets,
@@ -61,6 +62,31 @@ const empty: TodayInput = {
   dueMistakeCount: 0,
   hasMoreDueCards: false,
 };
+
+test("the class highlights a live session or urgent assignment before review, and review before later work", () => {
+  const input = {
+    ...empty,
+    openAssignments: [work({ dueAt: iso("2026-11-05T20:00:00") })],
+    dueCardCount: 6,
+  };
+  const firstAction = (day: TodayInput, atTime = now) =>
+    toTodayRows(focusTodayItems(buildTodayPlan(day, atTime).items, atTime), atTime, false)[0];
+  assert.equal(firstAction(input)?.action, "Ôn 6 thẻ");
+  assert.equal(
+    firstAction({ ...input, dueCardCount: 50, dueMistakeCount: 50, hasMoreDueCards: true })?.action,
+    "Ôn 50+ thẻ",
+  );
+  assert.equal(firstAction(input, at("2026-11-03T20:00:00"))?.action, "Vào lớp");
+  assert.equal(
+    firstAction({ ...input, openAssignments: [work({ dueAt: iso("2026-11-03T23:00:00") })] })
+      ?.action,
+    "Làm bài",
+  );
+  assert.equal(
+    firstAction({ ...input, openAssignments: [work({ inProgress: true })] })?.action,
+    "Làm tiếp",
+  );
+});
 
 test("a session later today comes first; tomorrow's session and self-study classes do not", () => {
   const thursdayOnly = {
@@ -282,17 +308,17 @@ test("new lessons are capped, and due review cards close the list", () => {
 
 test("the review row names vocabulary cards, mistakes or both", () => {
   assert.deepEqual(describeDueReview(12, 0, false), {
-    title: "Thẻ từ vựng đến hạn",
+    title: "Thẻ ôn tập đến hạn",
     meta: "12 thẻ",
   });
   assert.deepEqual(describeDueReview(5, 5, false), { title: "Câu sai cần ôn lại", meta: "5 câu" });
   assert.deepEqual(describeDueReview(17, 5, false), {
     title: "Thẻ ôn tập đến hạn",
-    meta: "12 từ vựng, 5 câu sai",
+    meta: "12 thẻ từ hoặc kanji, 5 câu sai",
   });
   assert.deepEqual(describeDueReview(50, 12, true), {
     title: "Thẻ ôn tập đến hạn",
-    meta: "50+ thẻ, gồm từ vựng và câu sai",
+    meta: "50+ thẻ, có câu sai cần ôn",
   });
   const [row] = toTodayRows(
     [{ kind: "review", count: 5, mistakeCount: 5, hasMore: false }],

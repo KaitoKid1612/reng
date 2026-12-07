@@ -46,3 +46,9 @@ Rà bằng tài khoản học viên trên Supabase local, desktop 1440 trước 
 5. Đề thi thử N4 đã nộp: "Giảm 24 điểm so với lần thi thử trước" dưới kết luận, ở desktop 1440 và điện thoại 390 nền tối.
 6. Tự nộp khi hết giờ: bắt đầu "Đề luyện N4 – Đề 1" và trả lời một câu, rồi lùi giờ bắt đầu 3 giờ trong database. Trang Luyện đề ghi "Hết giờ, xem kết quả". Trước khi sửa, lần đầu mở trang kết quả báo "Bạn chưa nộp lượt nào" (lặp lại được). Sau khi sửa, lần đầu đã hiện phiếu điểm và "Reng tự nộp lúc hết giờ … với các câu đã lưu".
 7. axe (WCAG 2.1 AA): kết quả bài luyện (390 sáng, 1280 tối), kết quả đề thi (1440 sáng, 390 tối), màn hình làm bài có nhãn chuỗi đúng (1280 tối): không có lỗi. Không cuộn ngang.
+
+## Việc học tiếp theo và câu sửa đúng — 07/12/2026
+
+- `tests/learner-today.test.ts` kiểm tra việc đang diễn ra hoặc đến hạn được ưu tiên, và nút ôn có số lượng khi không có việc gấp.
+- `e2e-supabase/teach-and-learn.spec.ts` kiểm tra bài hằng ngày là việc nổi bật trên trang lớp rộng 360 px.
+- `e2e-supabase/classroom.spec.ts` kiểm tra một câu làm sai rồi sửa đúng được ghi nhận ở trang kết quả, và đề đang giữ điểm vẫn chỉ hiện biên nhận.

@@ -260,6 +260,21 @@ export interface TodayPlan {
   moreAssignmentCount: number;
 }
 
+// In class, lead with a live session or urgent work, then an available review break.
+export function focusTodayItems(items: readonly TodayItem[], now: Date) {
+  const today = toStudyDay(now);
+  const focus =
+    items.find((item) => item.kind === "session" && item.isLive) ??
+    items.find(
+      (item) =>
+        item.kind === "assignment" &&
+        (item.inProgress || (item.dueAt !== null && toStudyDay(item.dueAt) === today)),
+    ) ??
+    items.find((item) => item.kind === "review") ??
+    items.find((item) => item.kind !== "session");
+  return focus ? [focus, ...items.filter((item) => item !== focus)] : items;
+}
+
 // Today's sessions come first because they are fixed in time, then work, new lessons and review.
 export function buildTodayPlan(input: TodayInput, now: Date): TodayPlan {
   const names = new Map(input.classes.map((item) => [item.id, item.name]));
@@ -315,21 +330,20 @@ export function describeLessonOpened(openedAt: string, now: Date) {
   return `Mở ngày ${date}/${month}`;
 }
 
-// Due cards are vocabulary from lessons and mistakes from assignments, so the row names what is
-// waiting instead of calling every card a vocabulary card.
+// Due cards include vocabulary, kanji and mistakes from assignments.
 export function describeDueReview(count: number, mistakeCount: number, hasMore: boolean) {
   const total = `${count}${hasMore ? "+" : ""}`;
   if (mistakeCount === 0) {
-    return { title: "Thẻ từ vựng đến hạn", meta: `${total} thẻ` };
+    return { title: "Thẻ ôn tập đến hạn", meta: `${total} thẻ` };
   }
-  if (mistakeCount >= count) {
+  if (mistakeCount >= count && !hasMore) {
     return { title: "Câu sai cần ôn lại", meta: `${total} câu` };
   }
   return {
     title: "Thẻ ôn tập đến hạn",
     meta: hasMore
-      ? `${total} thẻ, gồm từ vựng và câu sai`
-      : `${count - mistakeCount} từ vựng, ${mistakeCount} câu sai`,
+      ? `${total} thẻ, có câu sai cần ôn`
+      : `${count - mistakeCount} thẻ từ hoặc kanji, ${mistakeCount} câu sai`,
   };
 }
 
@@ -398,15 +412,18 @@ export function toTodayRows(items: readonly TodayItem[], now: Date, showClass: b
           action: "Đọc bài",
           isAction: true,
         };
-      case "review":
+      case "review": {
+        const total = `${item.count}${item.hasMore ? "+" : ""}`;
+        const unit = item.mistakeCount === item.count && !item.hasMore ? "câu sai" : "thẻ";
         return {
           key: "review",
           kind: "Ôn tập",
           ...describeDueReview(item.count, item.mistakeCount, item.hasMore),
           href: "/review",
-          action: "Ôn tập",
+          action: `Ôn ${total} ${unit}`,
           isAction: true,
         };
+      }
     }
   });
 }

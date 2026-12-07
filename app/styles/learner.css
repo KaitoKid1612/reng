@@ -343,6 +343,29 @@
 .today-plan > .item-list > li:last-child {
   border-bottom: 0;
 }
+.today-plan .item-list > .today-first-action {
+  margin: 8px 0;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-inline-start: 4px solid var(--primary);
+  border-radius: calc(var(--radius) * 2);
+  background: var(--primary-soft);
+}
+.today-first-action > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 540px) {
+  .today-plan .item-list > .today-first-action {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .today-first-action > a:last-child {
+    align-self: flex-start;
+    max-width: 100%;
+  }
+}
 .today-more {
   margin: 0 0 12px;
   padding-top: 12px;

@@ -230,14 +230,20 @@ test("a teacher studies in a self-study class, never as a learner of their own c
   await page.getByRole("button", { name: "Giao bài hôm nay ngay", exact: true }).click();
   await expect(page.getByText("Đã giao bài luyện hôm nay (7 câu)")).toBeVisible();
 
+  await page.setViewportSize({ width: 360, height: 800 });
   await page.goto("/classes");
   const selfStudyItem = page.locator(".item-list li").filter({ hasText: SELF_STUDY_NAME });
   await expect(selfStudyItem).toContainText("Lớp tự học của bạn");
   await expect(page.locator(".item-list li").filter({ hasText: CLASS_NAME })).toHaveCount(0);
   // Today's daily set leads "Hôm nay học gì" and stays in the full list below.
   await expect(
-    page.locator("section.today-plan").getByRole("link", { name: /Luyện tập hằng ngày/ }),
+    page.locator("section.today-plan .today-first-action").getByRole("link", {
+      name: /Luyện tập hằng ngày/,
+    }),
   ).toBeVisible();
+  expect(
+    await page.locator("section.today-plan").evaluate((panel) => panel.scrollWidth),
+  ).toBeLessThanOrEqual(360);
   await expect(
     page.locator("section[aria-labelledby=open-work]").getByRole("link", {
       name: /Luyện tập hằng ngày/,

@@ -32,3 +32,8 @@ Lộ trình và mục mẫu ngữ pháp hay sai đọc chung một lượt câu 
 - **Dữ liệu:** migration `20261120090000_weekly_board.sql` thêm `classes.weekly_board` và `profiles.hide_from_board` (mặc định `false`, chỉ server ghi). Code đọc hai cột này kiểu "có thì dùng", nên lên trước migration vẫn chạy, chỉ chưa có bảng.
 
 Kiểm chứng: [lộ trình và bảng tuần 20/11/2026](../testing/learner-motivation-2026-11-20.md).
+
+## Việc học tiếp theo và phản hồi khi làm lại
+
+- **Lớp của tôi** đưa “Hôm nay học gì” lên trước bảng tuần. Việc được đề xuất có thẻ nổi bật và một nút chính. Ưu tiên buổi học đang diễn ra, bài đang làm dở hoặc đến hạn hôm nay, rồi thẻ đến hạn. Số thẻ có thể gồm từ vựng, kanji và câu sai.
+- **Kết quả bài luyện** cho biết có bao nhiêu câu đã trả lời sai ở lượt nộp ngay trước đó và làm đúng ở lượt mới. Câu bỏ trống ở lượt trước không được tính là câu đã sửa. Khi có câu sai, nút xem câu sai đưa người học đến danh sách đã lọc ngay trên trang kết quả.

@@ -1,5 +1,5 @@
 import { TodayRows } from "@/components/classroom/today-rows";
-import { toTodayRows } from "@/lib/learner-today";
+import { focusTodayItems, toTodayRows } from "@/lib/learner-today";
 
 import type { TodayPlan as Plan } from "@/lib/learner-today";
 
@@ -11,12 +11,12 @@ interface TodayPlanProps {
 }
 
 export function TodayPlan({ plan, now, showClass }: TodayPlanProps) {
-  const rows = toTodayRows(plan.items, now, showClass);
+  const rows = toTodayRows(focusTodayItems(plan.items, now), now, showClass);
   return (
     <section className="today-plan" aria-labelledby="today-title">
       <h2 id="today-title">Hôm nay học gì</h2>
       {rows.length ? (
-        <TodayRows rows={rows} />
+        <TodayRows rows={rows} emphasizeFirstAction />
       ) : (
         <p className="muted">
           Hôm nay chưa có việc nào cần làm. Đọc lại bài đã học hoặc luyện thêm ở lớp của bạn nhé.

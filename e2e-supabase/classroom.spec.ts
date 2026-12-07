@@ -221,6 +221,7 @@ test("practice feedback, mistake book, two-tab conflict and offline saving", asy
   await page.waitForURL(`**/assignments/${state.practiceId}/results`);
   await expect(page.locator(".score-ring")).toContainText("100%");
   await expect(page.locator(".result-headline")).toHaveText("Đúng hết, xuất sắc!");
+  await expect(page.getByText("Bạn đã sửa đúng 1 câu từng sai ở lượt trước.")).toBeVisible();
   // The retry is compared with the attempt handed in before it, which scored nothing.
   await expect(page.locator(".result-change")).toHaveText(/^Tăng \d+ điểm so với lượt \d+$/);
 });

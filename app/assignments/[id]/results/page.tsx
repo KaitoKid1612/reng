@@ -65,6 +65,7 @@ export default async function ResultsPage({ params, searchParams }: ResultsPageP
     matchesOutcome(item.isCorrect, outcome),
   );
   const firstListening = visibleItems.find(({ item }) => replayAudioOf(item));
+  const outcomes = countOutcomes(view.items);
   const now = new Date();
   // Questions tagged with a grammar point link to the class lesson that explains it.
   const grammarLinks = view.items.some((item) => item.grammarRefs.length)
@@ -124,6 +125,14 @@ export default async function ResultsPage({ params, searchParams }: ResultsPageP
       <Link href="/mistakes" className={buttonVariants({ variant: "outline" })}>
         Mở sổ lỗi
       </Link>
+      {outcomes.wrong > 0 && outcome !== "wrong" && (
+        <Link
+          href={`/assignments/${assignment.id}/results?outcome=wrong#answer-review`}
+          className={buttonVariants({ variant: "outline" })}
+        >
+          Xem {outcomes.wrong} câu sai
+        </Link>
+      )}
       {dailyDate && (
         <Link
           href={`/classes/${assignment.classId}/daily-practice?day=${dailyDate}#daily-day`}
@@ -240,6 +249,11 @@ export default async function ResultsPage({ params, searchParams }: ResultsPageP
                     điểm mới.
                   </p>
                 )}
+                {view.correctedQuestionCount > 0 && (
+                  <p className="result-corrected">
+                    Bạn đã sửa đúng {view.correctedQuestionCount} câu từng sai ở lượt trước.
+                  </p>
+                )}
               </div>
             </div>
           )}
@@ -250,7 +264,7 @@ export default async function ResultsPage({ params, searchParams }: ResultsPageP
             <OutcomeFilter
               path={`/assignments/${assignment.id}/results`}
               outcome={outcome}
-              counts={countOutcomes(view.items)}
+              counts={outcomes}
             />
             <p role="status" className="small muted">
               Hiển thị {visibleItems.length} / {view.items.length} câu.

@@ -384,6 +384,8 @@ Rà soát luồng soạn → giao → làm bài → slide: [báo cáo](../testin
   - Hai truy vấn này đọc theo lô bằng `selectRowsIn`; danh sách rỗng thì không gọi.
 - `planLearnerToday(agenda, now)` (`lib/server/learner-today.ts`) đọc lịch lớp và dựng kế hoạch. `app/classes/page.tsx` (`TodayPlan`) và `GET /api/me/agenda` cùng dùng hàm này, nên hai nơi không lệch nhau. API trả `{ agenda: { rows, moreAssignmentCount } }`; `components/classroom/home-agenda.tsx` hiện 4 dòng đầu. `components/classroom/today-rows.tsx` là phần hiển thị chung.
 - Hàm phụ: `describeSessionTime` (`lib/class-schedule.ts`) và `formatStudyTime` (`lib/study-days.ts`).
+- Trên `/classes`, `focusTodayItems` đưa một việc cần làm lên đầu bảng. Thứ tự ưu tiên cho thẻ nổi bật áp dụng riêng cho trang này, dùng cùng danh sách với trang chủ. Nút ôn hiển thị số thẻ, dùng đơn vị “câu sai” khi toàn bộ tập được đếm đều là câu sai và đã biết đủ số lượng.
+- `getStudentResults` chỉ đọc câu trả lời sai của lượt nộp ngay trước đó khi có thể công bố kết quả bài luyện. Số câu sửa đúng là giao của tập câu đã trả lời sai ở lượt trước và câu đúng ở lượt mới theo mã câu. Dữ liệu cũ để trống không được tính.
 - `requireTeacher` (`lib/server/account.ts`) chuyển người không phải giáo viên tới `/teach/start`. Phép kiểm tra vai trò chạy trước mọi truy vấn, nên không lộ ID lớp hay bài.
 
 ## Luồng giáo viên rõ hơn — 03/11/2026
