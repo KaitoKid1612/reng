@@ -6,10 +6,25 @@ Ngày 07/12/2026. Bối cảnh: Việt vừa thi N4 (06/12/2026) và sẽ thi N3
 
 | Giai đoạn | Thời gian | Nội dung |
 |---|---|---|
-| 0. Ôn N4, đo đầu vào | 07/12 – 20/12/2026 (2 tuần) | Làm lại hai đề N4 chính thức và đề Reng, đọc sổ lỗi; flashcard kanji N4 (`/jlpt-kanji/n4/cards`) và từ Minna 26–50 vào lịch ôn; lấp từ N4 còn hổng (394 từ của Reng là phần tuyển chọn, N3 coi như đã thuộc khoảng 1.500 từ N5+N4) |
-| 1. Học mới N3 | 21/12/2026 – 18/04/2027 (17 tuần: 16 bài, nghỉ tuần Tết, mùng 1 là 06/02/2027) | Mỗi tuần một bài: khoảng 110 từ, 23 kanji, 8 mẫu ngữ pháp, 2–3 đoạn đọc ngắn, nghe 3 buổi; ôn lịch SRS mỗi ngày |
-| 2. Luyện theo dạng đề | 19/04 – 06/06/2027 (7 tuần) | Bài hằng ngày chuyển sang "Theo cấu trúc đề JLPT N3"; đọc đoạn vừa, đoạn dài, tìm thông tin; nghe 概要理解 và 即時応答 |
+| 0. Tổng ôn N4, đo đầu vào | 07/12/2026 – 03/01/2027 (4 tuần) | Xem bảng tổng ôn N4 bên dưới. Lấp từ N4 còn hổng: 394 từ của Reng là phần tuyển chọn, còn N3 coi như người học đã thuộc khoảng 1.500 từ N5+N4 |
+| 1. Học mới N3 | 04/01 – 02/05/2027 (17 tuần: 16 bài, nghỉ tuần Tết, mùng 1 là 06/02/2027) | Mỗi tuần một bài: khoảng 110 từ, 23 kanji, 8 mẫu ngữ pháp, 2–3 đoạn đọc ngắn, nghe 3 buổi; ôn lịch SRS mỗi ngày |
+| 2. Luyện theo dạng đề | 03/05 – 06/06/2027 (5 tuần) | Bài hằng ngày chuyển sang "Theo cấu trúc đề JLPT N3"; đọc đoạn vừa, đoạn dài, tìm thông tin; nghe 概要理解 và 即時応答 |
 | 3. Thi thử | 07/06 – 04/07/2027 (4 tuần) | Mỗi tuần 1–2 đề đủ 102 câu, có giờ từng phần, chữa sổ lỗi; tuần cuối học nhẹ |
+
+Ngày 07/12/2026 người dùng chốt tổng ôn N4 4 tuần thay vì 2: Việt còn yếu N4, mà N3 xây trên ngữ pháp, kanji và từ của N4. Đổi lại, giai đoạn luyện dạng đề còn 5 tuần.
+
+### Tổng ôn N4 (giai đoạn 0)
+
+Không cần tính năng mới; mọi thứ đã có ở lớp N4 của Việt.
+
+| Khi nào | Làm gì | Ở Reng |
+|---|---|---|
+| Tuần đầu | Làm một đề N4 thật chưa làm để đo đầu vào; đọc sổ lỗi xem hổng phần nào | Luyện đề: 7 đề thật 2024–2026, 2 đề mẫu jlpt.jp, 4 đề Reng |
+| Mỗi ngày | Bài hằng ngày 67 câu theo cấu trúc đề N4; ôn thẻ đến hạn; 1–2 nhóm flashcard kanji N4 | `/review`, `/jlpt-kanji/n4/cards` |
+| Mỗi ngày | Làm lại câu sai, xem lại mẫu ngữ pháp hay sai | Sổ lỗi, mẫu ngữ pháp yếu |
+| Chủ nhật | Một đề trọn bộ có giờ, so với tuần trước | Luyện đề, lịch sử thi thử |
+
+**Điều kiện sang N3:** một đề N4 chưa làm đạt từ 120/180 và không phần nào dưới sàn. Tới 03/01/2027 chưa đạt thì ôn thêm 1–2 tuần, lùi giờ mở các bài N3 và rút bớt giai đoạn luyện dạng đề.
 
 Một ngày thường khoảng 45–60 phút: 15 phút ôn thẻ đến hạn, 20 phút bài mới, 15 phút đọc hoặc nghe. Đăng ký thi kỳ tháng 7 tại Việt Nam thường mở khoảng tháng 3, theo thông báo của đơn vị tổ chức.
 
