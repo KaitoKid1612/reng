@@ -7,14 +7,17 @@ import {
   daysBefore,
   endOfVietnamDay,
   isDailyQuestionType,
+  n3UnitTags,
+  openN3UnitTags,
   orderDailySourceLessons,
+  questionsForOpenN3Units,
   selectDailyQuestionsWithListeningQuota,
   selectJlptDailyQuestions,
   toVietnamDate,
 } from "@/lib/daily-practice";
 import { DAILY_FORMATS, dailyFormatLevel } from "@/lib/jlpt-parts";
 import { listAssignablePracticeQuestions } from "@/lib/server/assignments";
-import { getTeacherClass } from "@/lib/server/classes";
+import { getTeacherClass, listClassLessons } from "@/lib/server/classes";
 import {
   callRpc,
   createServiceClient,
@@ -108,10 +111,22 @@ export async function findDailyPracticeSource(
   if (!candidates.length) {
     return { status: "no_lesson" };
   }
+  let openUnits: ReadonlySet<string> | undefined;
   for (const lessonId of candidates) {
     const questions = (await listAssignablePracticeQuestions(classId, lessonId)).filter(
       (question) => isDailyQuestionType(question.type),
     );
+    if (questions.some((question) => n3UnitTags(question.tags).length > 0)) {
+      openUnits ??= openN3UnitTags(await listClassLessons(classId), now);
+      const eligible = questionsForOpenN3Units(questions, openUnits);
+      if (eligible.length) {
+        return { status: "found", lessonId, questions: eligible };
+      }
+      if (lessonId === pinned?.lesson_id) {
+        return { status: "no_questions" };
+      }
+      continue;
+    }
     if (questions.length) {
       return { status: "found", lessonId, questions };
     }

@@ -71,7 +71,9 @@ content/listening/n3-*.json           Câu nghe N3, ghi dạng bằng thẻ part
 content/jlpt/official/n3-*.json       Đề mẫu chính thức N3 khi người dùng cung cấp
 ```
 
-Câu hỏi mang thẻ `n3-unit-XX` để Lộ trình khóa học tính sao độ thuộc bài, và thẻ dạng (`kanji-reading`, `long-reading`…) để bài hằng ngày và đề thi thử xếp theo もんだい.
+Bài tuần dùng mã khóa `n3-unit` và số thứ tự 1–16. Câu hỏi mang thẻ hai chữ số `n3-unit-01`…`n3-unit-16` để Lộ trình khóa học tính sao độ thuộc bài, và thẻ dạng (`kanji-reading`, `long-reading`…) để bài hằng ngày và đề thi thử xếp theo もんだい.
+
+Ghim ngân hàng N3 làm nguồn bài hằng ngày ở cả hai lớp. Khi nguồn có thẻ bài tuần N3, bài hằng ngày chỉ lấy câu có đủ các bài gắn thẻ đã mở trong chính lớp đó, kể cả khi đang dùng chế độ Theo tỉ lệ. Câu không có thẻ bài tuần không vào bài hằng ngày từ nguồn này. Nếu ngân hàng đang ghim chưa có câu nào đủ điều kiện, hệ thống chờ đến khi có bài mở.
 
 ## Phần nền N3 đã làm — 07/12/2026
 

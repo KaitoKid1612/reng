@@ -57,6 +57,11 @@ Phạm vi: [BD](../basic-design/kanji-practice.md#kanji-n3--07122026).
   - Flashcard nhóm Thi đấu hiện "Thẻ 1 / 11".
 - **E2E chưa chạy.** `e2e/jlpt-kanji.spec.ts` đã thêm N3 vào kiểm tra màn hình điện thoại; trang cấp không có giờ thử bằng `n2`.
 
+## Lịch mở bài và sao N3
+
+- `tests/course-map-weekly-board.test.ts` kiểm tra khóa `n3-unit` sinh thẻ `n3-unit-01` cho bài 1.
+- `tests/daily-practice.test.ts` dùng hai bài và cùng một ngân hàng cho hai lớp có lịch mở khác nhau. Bài 2 được tính ngay khi tới giờ mở. Câu gắn cả hai bài chỉ xuất hiện khi cả hai mở. Nguồn chưa có bài mở cho tập câu rỗng.
+
 ## Còn lại
 
 - Đối chiếu số câu N3 với đề mẫu chính thức. Ngày kiểm tra, jlpt.jp chỉ trả trang bảo trì.

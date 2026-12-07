@@ -6,13 +6,35 @@ import {
   daysBefore,
   endOfVietnamDay,
   isDailyQuestionType,
+  openN3UnitTags,
   orderDailySourceLessons,
+  questionsForOpenN3Units,
   repeatsEveryDay,
   selectBalancedDailyQuestions,
   selectDailyQuestions,
   selectDailyQuestionsWithListeningQuota,
   toVietnamDate,
 } from "../lib/daily-practice";
+
+test("a shared N3 bank accumulates only the units open in each class", () => {
+  const now = new Date("2027-01-11T00:00:00Z");
+  const unitOne = { courseId: "n3-unit", lessonOrder: 1, availableAt: "2027-01-04T00:00:00Z" };
+  const unitTwo = { courseId: "n3-unit", lessonOrder: 2, availableAt: now.toISOString() };
+  const bank = [
+    { id: "first", tags: ["n3-unit-01", "grammar-form"] },
+    { id: "second", tags: ["n3-unit-02", "listening-point"] },
+    { id: "both", tags: ["n3-unit-01", "n3-unit-02"] },
+    { id: "untagged", tags: ["usage"] },
+  ];
+  const teaching = openN3UnitTags([unitOne, unitTwo], now);
+  const selfStudy = openN3UnitTags(
+    [unitOne, { ...unitTwo, availableAt: "2027-01-12T00:00:00Z" }],
+    now,
+  );
+  assert.deepEqual(questionsForOpenN3Units(bank, teaching), bank.slice(0, 3));
+  assert.deepEqual(questionsForOpenN3Units(bank, selfStudy), [bank[0]]);
+  assert.deepEqual(questionsForOpenN3Units(bank, openN3UnitTags([], now)), []);
+});
 
 test("practice days follow Vietnam time and end at 23:59:59 there", () => {
   assert.equal(toVietnamDate(new Date("2026-10-29T16:59:59Z")), "2026-10-29");

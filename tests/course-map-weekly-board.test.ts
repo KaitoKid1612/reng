@@ -16,6 +16,7 @@ test("stage tags follow the question tags of each course", () => {
   assert.equal(stageTag("minna-1", 17), "minna-17");
   assert.equal(stageTag("minna-2", 26), "minna-26");
   assert.equal(stageTag("chukyu-1", 3), "chukyu-1-3");
+  assert.equal(stageTag("n3-unit", 1), "n3-unit-01");
 });
 
 test("stars need a high rate, and three stars need enough answers", () => {

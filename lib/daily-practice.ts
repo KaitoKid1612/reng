@@ -1,3 +1,4 @@
+import { N3_UNIT_COURSE_ID, stageTag } from "@/lib/course-map";
 import { JLPT_PARTS, jlptFullDailySize, jlptPartOf, planJlptDailyParts } from "@/lib/jlpt-parts";
 
 import type { JlptLevel, JlptSection } from "@/lib/jlpt";
@@ -71,6 +72,37 @@ export function orderDailySourceLessons(
     return [...newestFirst];
   }
   return [openPinnedLessonId, ...newestFirst.filter((id) => id !== openPinnedLessonId)];
+}
+
+export function n3UnitTags(tags: readonly string[]) {
+  return tags.filter((tag) => /^n3-unit-\d{2}$/.test(tag));
+}
+
+export function questionsForOpenN3Units<Question extends { tags: readonly string[] }>(
+  questions: readonly Question[],
+  openUnits: ReadonlySet<string>,
+) {
+  return questions.filter((question) => {
+    const units = n3UnitTags(question.tags);
+    return units.length > 0 && units.every((tag) => openUnits.has(tag));
+  });
+}
+
+interface DailyCourseLesson {
+  courseId: string;
+  lessonOrder: number;
+  availableAt: string;
+}
+
+export function openN3UnitTags(lessons: readonly DailyCourseLesson[], now: Date) {
+  return new Set(
+    lessons
+      .filter(
+        (lesson) =>
+          lesson.courseId === N3_UNIT_COURSE_ID && Date.parse(lesson.availableAt) <= now.getTime(),
+      )
+      .map((lesson) => stageTag(lesson.courseId, lesson.lessonOrder)),
+  );
 }
 
 type DailySourceState = "automatic" | "pinned" | "fallback";

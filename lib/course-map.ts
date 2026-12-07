@@ -33,8 +33,13 @@ export interface TaggedAnswer {
   isCorrect: boolean;
 }
 
-// Minna starters and banks tag every question minna-<lesson>; other courses use <course>-<lesson>.
+export const N3_UNIT_COURSE_ID = "n3-unit";
+
+// Minna uses a shared prefix across books; N3 uses the same two digits as its lesson IDs.
 export function stageTag(courseId: string, lessonOrder: number) {
+  if (courseId === N3_UNIT_COURSE_ID) {
+    return `${courseId}-${String(lessonOrder).padStart(2, "0")}`;
+  }
   return courseId.startsWith("minna-") ? `minna-${lessonOrder}` : `${courseId}-${lessonOrder}`;
 }
 
