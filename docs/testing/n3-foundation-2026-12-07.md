@@ -25,6 +25,17 @@ Phạm vi: [BD ôn JLPT N3](../basic-design/n3-course.md#phần-nền-n3-đã-l�
 | `tests/jlpt-kanji.test.ts` | `jlpt-kanji-n4` ↔ cấp; mặt sau thẻ 朝; tập kanji các cấp dưới đọc theo thứ tự cấp |
 | `tests/jlpt-exam-sets.test.ts`, `tests/jlpt-original-drafts.test.ts` | Cấp N3 chưa có bộ đề cố định hay bản nháp không làm hỏng các kiểm tra theo cấp |
 
+## Điểm thi thử của cả lớp
+
+Phạm vi: [BD](../basic-design/exam-center.md#điểm-thi-thử-của-cả-lớp--07122026).
+
+- `npm run check`: 598/598 test qua.
+- `tests/jlpt-class.test.ts`:
+  - Đề N3 ba bạn: tổng 120, 135, 63. Kết quả: một bạn ước tính đỗ; trung bình từng phần 45/25/36; đọc hiểu 2 bạn dưới sàn, nghe hiểu 1 bạn; câu "đọc hiểu 2 bạn, nghe hiểu 1 bạn".
+  - Đề N4 không có câu nghe: không ước tính, không có trung bình, không ai bị tính dưới sàn.
+  - Thứ tự bảng: tổng thấp nhất lên đầu, sau đó lượt nộp chưa ước tính được, cuối cùng bạn chưa nộp.
+- **Chưa mở bằng trình duyệt.** Mục cần lớp có đề thi thử và bài nộp trên Supabase local. **E2E chưa chạy.**
+
 ## Còn lại
 
 - Đối chiếu số câu N3 với đề mẫu chính thức. Ngày kiểm tra, jlpt.jp chỉ trả trang bảo trì.

@@ -2,6 +2,7 @@ import { cache } from "react";
 import Link from "next/link";
 
 import { ClassAssignmentList } from "@/components/teach/class-assignment-list";
+import { ClassJlptSection } from "@/components/teach/class-jlpt-section";
 import { ClassLessonList } from "@/components/teach/class-lesson-list";
 import { ClassScheduleForm } from "@/components/teach/class-schedule-form";
 import { ClassSectionNav } from "@/components/teach/class-section-nav";
@@ -30,6 +31,7 @@ import { getCurrentAccount, requireTeacher } from "@/lib/server/account";
 import { getClassSchedule } from "@/lib/server/class-schedule";
 import { listClassSessions } from "@/lib/server/class-sessions";
 import { findDailyPracticeSource } from "@/lib/server/daily-practice";
+import { listClassJlptExams } from "@/lib/server/jlpt-history";
 import { loadOrNotFound } from "@/lib/server/pages";
 import { getClassReport, HARD_QUESTION_ASSIGNMENTS } from "@/lib/server/reports";
 import { isClassOnWeeklyBoard } from "@/lib/server/weekly-board";
@@ -65,15 +67,22 @@ interface ClassReportPageProps {
 interface ClassSectionOptions {
   hasJoinCode: boolean;
   hasLearners: boolean;
+  hasJlptExams: boolean;
   isSelfStudy: boolean;
 }
 
 // The sections in page order; the join code sits at the top until the first learner joins.
-function listClassSections({ hasJoinCode, hasLearners, isSelfStudy }: ClassSectionOptions) {
+function listClassSections({
+  hasJoinCode,
+  hasLearners,
+  hasJlptExams,
+  isSelfStudy,
+}: ClassSectionOptions) {
   const joinCode = { id: "join-code", label: "Mã lớp" };
   return [
     ...(hasJoinCode && !hasLearners ? [joinCode] : []),
     { id: "students-title", label: "Học viên" },
+    ...(hasJlptExams ? [{ id: "class-jlpt", label: "Thi thử JLPT" }] : []),
     { id: "hard-questions", label: "Câu sai nhiều" },
     { id: "daily-practice-title", label: "Luyện tập hằng ngày" },
     { id: "assignments-title", label: "Bài đã giao" },
@@ -115,7 +124,7 @@ export default async function ClassReportPage({ params, searchParams }: ClassRep
     message: messageFor(assignment),
   }));
   // The source lookup reads question lists, so it only runs while daily practice is on.
-  const [sessions, dailySource, schedule, isOnBoard] = await Promise.all([
+  const [sessions, dailySource, schedule, isOnBoard, jlptExams] = await Promise.all([
     classRow.self_study ? [] : listClassSessions(classRow.id),
     classRow.daily_practice_size
       ? findDailyPracticeSource(classRow.id, classRow.daily_practice_lesson_id, now)
@@ -123,6 +132,10 @@ export default async function ClassReportPage({ params, searchParams }: ClassRep
     getClassSchedule(classRow.id),
     // Before the board's migration the flag cannot be read; the form then shows it off.
     isClassOnWeeklyBoard(classRow.id).catch(() => false),
+    listClassJlptExams(
+      report.assignments,
+      report.reports.map(({ member }) => member.userId),
+    ),
   ]);
   const nextSessionText = describeUpcomingSession(schedule.slots, now);
   const dailyLevel = dailyFormatLevel(classRow.daily_practice_format);
@@ -229,6 +242,7 @@ export default async function ClassReportPage({ params, searchParams }: ClassRep
         sections={listClassSections({
           hasJoinCode: joinCodeControls !== null,
           hasLearners,
+          hasJlptExams: jlptExams.length > 0,
           isSelfStudy: classRow.self_study,
         })}
       />
@@ -255,6 +269,14 @@ export default async function ClassReportPage({ params, searchParams }: ClassRep
           formerMemberCount={report.formerMemberCount}
         />
       </section>
+      <ClassJlptSection
+        classId={classRow.id}
+        exams={jlptExams}
+        members={report.reports.map(({ member }) => ({
+          userId: member.userId,
+          name: member.fullName || member.email,
+        }))}
+      />
       <section className="section-block" aria-labelledby="hard-questions">
         <h2 id="hard-questions">Câu cả lớp sai nhiều</h2>
         <p className="small muted">

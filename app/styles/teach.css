@@ -390,3 +390,9 @@
   cursor: progress;
   opacity: 0.6;
 }
+
+/* A mock exam section under its JLPT minimum on the class page (Thi thử JLPT). */
+.score-below {
+  color: var(--wrong);
+  font-weight: 600;
+}

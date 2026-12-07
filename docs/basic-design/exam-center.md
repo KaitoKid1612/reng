@@ -174,6 +174,19 @@ Cách làm, dùng chung cho trang kết quả và lịch sử bài hằng ngày:
 
 Chi tiết ở [DD](../detail-design/phase-3.md#xem-lại-kết-quả-từng-câu--03122026); kiểm chứng ở [báo cáo](../testing/result-review-2026-12-03.md).
 
+## Điểm thi thử của cả lớp — 07/12/2026
+
+Lớp ôn N3 thi thử hằng tháng (từ tháng 4/2027 hằng tuần). Giáo viên cần biết phần nào kéo cả lớp xuống, nhất là đọc hiểu, phần N3 tính điểm riêng. Trước đây phải mở từng học viên mới biết.
+
+Trang theo dõi lớp có mục **Thi thử JLPT** (sau Học viên, có trong thanh mục lục) khi lớp đã giao đề thi thử:
+
+- **Dòng tóm tắt đề mới nhất:** "Thi thử N3 — tháng 6 (N3): 5/7 bạn đã nộp, 2 bạn ước tính đỗ. Dưới điểm sàn: đọc hiểu 3 bạn, nghe hiểu 1 bạn."
+- **Bảng từng học viên** của đề mới nhất: mỗi phần điểm một cột (N3 ba cột Kiến thức ngôn ngữ, Đọc hiểu, Nghe hiểu; N5/N4 hai cột), Tổng /180 và Kết quả như bảng lịch sử của học viên ("Ước tính đỗ", "Chưa đỗ: đọc hiểu dưới điểm sàn"). Phần dưới sàn tô màu sai kèm chữ "dưới sàn", nên không chỉ dựa vào màu. Bạn điểm thấp nhất đứng đầu, sau đó bạn có bài nộp nhưng đề thiếu phần nên chưa ước tính, cuối cùng bạn "Chưa nộp". Tên mở trang học viên, nơi có điểm từng đề của bạn đó.
+- **Các đề trước:** tối đa 5 đề cũ hơn (cộng đề mới nhất là 6), mỗi đề một dòng: số bạn nộp, số bạn ước tính đỗ, điểm trung bình từng phần, tổng trung bình.
+- **Cách tính giống phiếu điểm của học viên:** lượt nộp mới nhất của mỗi học viên đang trong lớp, câu bỏ trống tính sai, quy đổi theo phần điểm của cấp. Giáo viên xem được ngay cả khi học viên chưa được xem kết quả (bài kiểm tra xem sau hạn). Chủ lớp dạy không được tính (CR-20).
+
+Chi tiết ở [DD](../detail-design/teaching-service.md#điểm-thi-thử-của-cả-lớp--07122026); kiểm chứng ở [báo cáo](../testing/n3-foundation-2026-12-07.md#điểm-thi-thử-của-cả-lớp).
+
 ## Không làm
 
 - Học viên tự mở đề ở lớp mình không làm chủ: cần thêm migration. Người dùng chọn để giáo viên mở.

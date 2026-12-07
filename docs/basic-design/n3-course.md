@@ -37,7 +37,7 @@ Nhịp một tuần ở giai đoạn 1:
 | Mỗi ngày | Bài hằng ngày cộng dồn các bài đã học, ôn thẻ đến hạn, làm lại sổ lỗi | Cron bài hằng ngày, `/review`, `/mistakes`, email và Web Push |
 | Một buổi online | Chữa câu sai nhiều, thi đấu 10 câu | Lịch học, nhật ký buổi dạy, Thi đấu |
 | Chủ nhật | Bài kiểm tra tuần, chốt bảng tuần | Giao bài (test, xem kết quả sau hạn) |
-| Hằng tháng (từ tháng 4 hằng tuần) | Đề thi thử đủ phần | `/exams`, giao đề thi thử N3 |
+| Hằng tháng (từ tháng 4 hằng tuần) | Đề thi thử đủ phần | `/exams`, giao đề thi thử N3; mục Thi thử JLPT ở trang lớp |
 
 Việt vừa soạn vừa làm đề: để agent soạn và soát ngân hàng câu, Việt chỉ duyệt slide bài học và không mở phần câu hỏi trước khi làm.
 
@@ -71,6 +71,7 @@ Câu hỏi mang thẻ `n3-unit-XX` để Lộ trình khóa học tính sao độ
 - **Câu nghe N3 ghi dạng bằng thẻ part.** N4/N5 đánh số `section:1…4`; N3 xếp 概要理解 thứ ba nên số thứ tự mang nghĩa khác. Câu nghe N3 dùng thẻ `listening-task`, `listening-point`, `listening-summary`, `listening-utterance`, `listening-response`. Thẻ part được ưu tiên hơn `section:N`.
 - **Giới hạn số câu.** Bài hằng ngày đủ đề N3 cần 74 câu chữ và đọc cộng 10 câu nghe, tức 84 câu. Giới hạn bài hằng ngày và bài luyện tập phía sau nó nâng từ 70 lên 90. Giáo viên tự chọn câu cho bài giao vẫn tối đa 70. Đề thi thử nâng từ 100 lên 120 câu.
 - **Flashcard và lịch ôn kanji theo cấp:** xem [BD kanji](kanji-practice.md#flashcard-và-lịch-ôn-kanji-theo-cấp--07122026). Dùng ngay cho kanji N4 ở giai đoạn 0, và cho N3 khi có `content/kanji/n3.json`.
+- **Điểm thi thử của cả lớp theo ba phần:** trang theo dõi lớp có mục Thi thử JLPT với số bạn dưới sàn ở từng phần và bảng từng học viên ([BD](exam-center.md#điểm-thi-thử-của-cả-lớp--07122026)). Dùng từ đợt thi thử hằng tháng để biết buổi online nên chữa phần nào.
 - **Thêm một cấp kanji chỉ cần một file.** `lib/kanji-data.ts` đọc các cấp theo thứ tự `KANJI_LEVELS`; từ ví dụ của mỗi cấp được dùng kanji của các cấp trước nó.
 
 Migration: `20261207090000_jlpt_n3`, `20261207090100_kanji_review_cards` (chưa áp dụng production). Kiểm chứng: [báo cáo](../testing/n3-foundation-2026-12-07.md).
