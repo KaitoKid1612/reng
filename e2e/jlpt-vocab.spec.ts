@@ -4,7 +4,13 @@ import { expect, test } from "@playwright/test";
 
 const n4 = JSON.parse(readFileSync("content/vocab/n4.json", "utf8")) as {
   groups: { id: string; title: string }[];
-  items: { reading: string; group: string; example: { ja: string; choices: string[] } }[];
+  items: {
+    word: string;
+    reading: string;
+    group: string;
+    similar?: string;
+    example: { ja: string; choices: string[] };
+  }[];
 };
 const firstGroup = n4.groups[0];
 // The answer of each fill-in question of the first topic, keyed by the sentence with its blank.
@@ -31,6 +37,8 @@ test("learners open N4 vocabulary from self-study and fill blanks like the exam"
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     `Luyện từ vựng N4: ${firstGroup.title}`,
   );
+  await page.getByLabel("Tự chọn dạng câu").check();
+  await page.getByLabel("Chọn cách đọc chữ Hán (もんだい1)").uncheck();
   await page.getByLabel("Chọn từ gần nghĩa (もんだい4)").uncheck();
   await page.getByLabel("Số câu mỗi phiên").selectOption("all");
   await page.getByRole("button", { name: "Bắt đầu luyện" }).click();
@@ -48,6 +56,44 @@ test("learners open N4 vocabulary from self-study and fill blanks like the exam"
       .click();
   }
   await expect(page.locator(".result-score")).toContainText(`${answers.size}`);
+});
+
+test("the exam mode asks readings, blanks and synonyms in the paper's order", async ({ page }) => {
+  const topic = n4.groups.find((group) => group.id === "feelings");
+  expect(topic).toBeTruthy();
+  const blank = (sentence: string) => sentence.replace(/\[\[(.+?)\]\]/u, "（　　）");
+  // The right option for each prompt: a word's reading, a sentence's word, a reading's synonym.
+  const rightOption = new Map<string, string>();
+  for (const item of n4.items) {
+    rightOption.set(item.word, item.reading);
+    rightOption.set(blank(item.example.ja), item.example.ja.match(/\[\[(.+?)\]\]/u)?.[1] ?? "");
+    if (item.similar) {
+      rightOption.set(item.reading, item.similar);
+    }
+  }
+  await page.goto("/jlpt-vocab/n4/practice?group=feelings");
+  await expect(page.getByLabel(/Như đề JLPT/)).toBeChecked();
+  await page.getByLabel("Số câu mỗi phiên").selectOption("10");
+  await page.getByRole("button", { name: "Bắt đầu luyện" }).click();
+  const titles: string[] = [];
+  for (let index = 0; index < 10; index++) {
+    const title = (await page.locator(".practice-title").textContent()) ?? "";
+    titles.push(title);
+    const prompt = (await page.getByTestId("vocab-prompt").textContent()) ?? "";
+    const answer = rightOption.get(prompt);
+    expect(answer, prompt).toBeTruthy();
+    await page.locator(".choice-option", { hasText: new RegExp(`^${answer}$`) }).click();
+    await page.getByRole("button", { name: "Kiểm tra" }).click();
+    await expect(page.locator(".answer-feedback")).toContainText("Đúng rồi!");
+    await page.getByRole("button", { name: index === 9 ? "Xem kết quả" : "Câu tiếp theo" }).click();
+  }
+  // 9 : 10 : 5 of ten questions is 4 readings, 4 blanks and 2 synonyms, in that order.
+  expect(titles).toEqual([
+    ...Array(4).fill("Chữ Hán này đọc thế nào?"),
+    ...Array(4).fill("Chọn từ điền vào （　　）"),
+    ...Array(2).fill("Từ hoặc cụm nào gần nghĩa nhất?"),
+  ]);
+  await expect(page.locator(".result-score")).toContainText("10");
 });
 
 test("the vocabulary list fits a phone and unknown levels are not found", async ({

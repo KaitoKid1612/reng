@@ -10,7 +10,12 @@ import { Button } from "@/components/ui/button";
 import { PracticeScore } from "@/components/ui/score-ring";
 import { withWord } from "@/lib/jlpt-vocab";
 import { countPracticeStreak } from "@/lib/practice-streak";
-import { createVocabSession, VOCAB_KIND_LABELS, VOCAB_KINDS } from "@/lib/vocab-practice";
+import {
+  createVocabSession,
+  VOCAB_EXAM_KINDS,
+  VOCAB_KIND_LABELS,
+  VOCAB_KINDS,
+} from "@/lib/vocab-practice";
 
 import type { JlptVocab } from "@/lib/jlpt-vocab";
 import type { VocabKind, VocabQuestion } from "@/lib/vocab-practice";
@@ -27,14 +32,33 @@ interface Answer {
   choice: number;
 }
 
+interface ExplanationProps {
+  item: JlptVocab;
+}
+
+type PracticeMode = "exam" | "custom";
+
 const TITLES: Record<VocabKind, string> = {
+  reading: "Chữ Hán này đọc thế nào?",
   fill: "Chọn từ điền vào （　　）",
   similar: "Từ hoặc cụm nào gần nghĩa nhất?",
   meaning: "Từ này nghĩa là gì?",
+  word: "Từ tiếng Nhật nào có nghĩa này?",
+};
+
+// The part of the paper's vocabulary section a kind comes from; the memory drills have none.
+const MONDAI: Partial<Record<VocabKind, string>> = {
+  reading: "もんだい1",
+  fill: "もんだい3",
+  similar: "もんだい4",
 };
 
 function optionLang(kind: VocabKind) {
   return kind === "meaning" ? "vi" : "ja";
+}
+
+function promptLang(kind: VocabKind) {
+  return kind === "word" ? "vi" : "ja";
 }
 
 function resultOf(question: VocabQuestion, chosen: number, index: number) {
@@ -46,7 +70,7 @@ function resultOf(question: VocabQuestion, chosen: number, index: number) {
 
 // What the learner sees after checking: the sentence with the word in place, its translation and
 // the word itself, so a wrong pick is corrected with the whole context.
-function Explanation({ item }: { item: JlptVocab }) {
+function Explanation({ item }: ExplanationProps) {
   return (
     <span>
       <span lang="ja">{withWord(item.example.ja)}</span> {item.example.vi}{" "}
@@ -59,7 +83,9 @@ function Explanation({ item }: { item: JlptVocab }) {
 }
 
 export function VocabPractice({ items, pool }: VocabPracticeProps) {
-  const [kinds, setKinds] = useState<VocabKind[]>(["fill", "similar"]);
+  const [mode, setMode] = useState<PracticeMode>("exam");
+  const [kinds, setKinds] = useState<VocabKind[]>([...VOCAB_EXAM_KINDS]);
+  const canStart = mode === "exam" || kinds.length > 0;
   const [questionCount, setQuestionCount] = useState(items.length > 10 ? "10" : "all");
   const [questions, setQuestions] = useState<VocabQuestion[]>([]);
   const [index, setIndex] = useState(0);
@@ -103,7 +129,7 @@ export function VocabPractice({ items, pool }: VocabPracticeProps) {
   function handleStart(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const count = questionCount === "all" ? items.length : Number(questionCount);
-    start(createVocabSession(items, kinds, count, pool));
+    start(createVocabSession(items, mode === "exam" ? "exam" : kinds, count, pool));
   }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -136,6 +162,29 @@ export function VocabPractice({ items, pool }: VocabPracticeProps) {
     return (
       <form className="practice-setup" onSubmit={handleStart}>
         <fieldset>
+          <legend>Cách luyện</legend>
+          <div className="group-options vocab-mode-options">
+            <label className="choice-label">
+              <input
+                type="radio"
+                name="vocab-mode"
+                checked={mode === "exam"}
+                onChange={() => setMode("exam")}
+              />
+              Như đề JLPT: đọc chữ Hán, điền từ, từ gần nghĩa, theo tỉ lệ và thứ tự của đề
+            </label>
+            <label className="choice-label">
+              <input
+                type="radio"
+                name="vocab-mode"
+                checked={mode === "custom"}
+                onChange={() => setMode("custom")}
+              />
+              Tự chọn dạng câu
+            </label>
+          </div>
+        </fieldset>
+        <fieldset hidden={mode !== "custom"}>
           <legend>Dạng câu</legend>
           <div className="group-options">
             {VOCAB_KINDS.map((kind) => (
@@ -174,11 +223,11 @@ export function VocabPractice({ items, pool }: VocabPracticeProps) {
           </select>
         </div>
         <p className="small muted">
-          {kinds.length
-            ? "Mỗi từ xuất hiện một lần trong phiên. Từ không có từ gần nghĩa được hỏi dạng khác."
+          {canStart
+            ? "Mỗi từ xuất hiện một lần trong phiên. Từ không hỏi được một dạng (không có chữ Hán, không có từ gần nghĩa) được hỏi dạng khác."
             : "Chọn ít nhất một dạng câu để bắt đầu."}
         </p>
-        <Button type="submit" disabled={!kinds.length}>
+        <Button type="submit" disabled={!canStart}>
           Bắt đầu luyện
         </Button>
         <p className="small muted">Phiên luyện này không lưu điểm.</p>
@@ -238,6 +287,7 @@ export function VocabPractice({ items, pool }: VocabPracticeProps) {
   }
 
   const question = questions[index];
+  const mondai = MONDAI[question.kind];
   const last = answers[answers.length - 1];
   const isCorrect = isChecked && last?.choice === question.answerIndex;
   let submitLabel = "Kiểm tra";
@@ -247,7 +297,15 @@ export function VocabPractice({ items, pool }: VocabPracticeProps) {
   return (
     <div className="practice-session practice-split" ref={sessionRef}>
       <div className="practice-top">
-        <p>Từ vựng</p>
+        <p>
+          Từ vựng
+          {mondai && (
+            <>
+              {" · "}
+              <span lang="ja">{mondai}</span>
+            </>
+          )}
+        </p>
         <span className="practice-top-end">
           <span>
             Câu {index + 1} / {questions.length}
@@ -262,7 +320,11 @@ export function VocabPractice({ items, pool }: VocabPracticeProps) {
       />
       <h2 className="practice-title">{TITLES[question.kind]}</h2>
       <div className="flashcard vocab-prompt" data-kind={question.kind}>
-        <span className="vocab-prompt-text" lang="ja" data-testid="vocab-prompt">
+        <span
+          className="vocab-prompt-text"
+          lang={promptLang(question.kind)}
+          data-testid="vocab-prompt"
+        >
           {question.prompt}
         </span>
         {question.kind === "meaning" && question.item.word !== question.item.reading && (

@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: PracticePageProps): Promise<M
   const label = isVocabLevel(level) ? VOCAB_LEVEL_LABELS[level] : "";
   return {
     title: `Luyện từ vựng ${label} theo dạng đề JLPT`,
-    description: `Luyện từ vựng ${label} theo chủ đề: điền từ vào câu như đề thi, chọn từ gần nghĩa, chọn nghĩa tiếng Việt.`,
+    description: `Luyện từ vựng ${label} theo chủ đề: chọn cách đọc chữ Hán, điền từ vào câu, chọn từ gần nghĩa như đề thi; chọn nghĩa tiếng Việt và chọn từ theo nghĩa.`,
     alternates: { canonical: `/jlpt-vocab/${level}/practice` },
   };
 }
@@ -49,9 +49,9 @@ export default async function JlptVocabPracticePage({ params, searchParams }: Pr
             Luyện từ vựng {label}: {group ? group.title : "tất cả chủ đề"}
           </h1>
           <p>
-            Mặc định là hai dạng của phần Từ vựng trong đề: điền từ vào câu (
-            <span lang="ja">もんだい3</span>), phương án sai cùng loại từ và cùng cách chia; chọn từ
-            gần nghĩa (<span lang="ja">もんだい4</span>). {items.length} từ.
+            Mặc định luyện như phần Từ vựng của đề, theo tỉ lệ của đề: chọn cách đọc chữ Hán (
+            <span lang="ja">もんだい1</span>), điền từ vào câu (<span lang="ja">もんだい3</span>),
+            chọn từ gần nghĩa (<span lang="ja">もんだい4</span>). {items.length} từ.
           </p>
         </div>
         <Link

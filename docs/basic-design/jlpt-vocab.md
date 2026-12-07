@@ -8,14 +8,16 @@ Phần Từ vựng của hai đề mẫu N4 (`content/jlpt/official/n4-2012.json
 
 - **もんだい3** điền từ vào câu. Phương án sai cùng loại từ và cùng cách chia, ví dụ ひえて / なおって / ぬれて / かわいて. Câu viết chủ yếu bằng kana, có dấu cách giữa các cụm.
 - **もんだい4** chọn câu gần nghĩa: しゅっぱつしました ≈ でました; có khi thay bằng cả một cụm (ねぼう ≈ おきるのが おそく なる).
+- **もんだい1** đọc chữ Hán (9 câu một đề), **もんだい2** viết bằng chữ Hán (6 câu).
 - **もんだい5** chọn câu dùng từ đúng. Chưa làm: mỗi từ phải viết thêm 3 câu dùng sai.
+- Chưa làm もんだい2: phương án sai (chữ cùng âm, chữ giống hình) cần soạn và soát cho từng từ, máy tự ghép dễ ra một từ có thật.
 
 ## Màn hình
 
 | URL | Hành vi |
 |---|---|
 | `/jlpt-vocab/n4` | Hàng nút chủ đề → mỗi lần hiện **một** chủ đề (mặc định chủ đề đầu, nút **Tất cả** hiện hết, địa chỉ giữ `#<chủ đề>`, link `#vocab-…` mở chủ đề chứa từ đó, cuối chủ đề có link **Chủ đề tiếp theo**; từ 26/11/2026, trước đó cả 388 từ trên một trang cao khoảng 50.000px). Mỗi chủ đề là danh sách kẻ dòng, 2 cột trên màn hình rộng. Mỗi từ có cách viết, cách đọc, nghĩa, loại từ, âm Hán Việt (từ gốc Hán), câu ví dụ có gạch chân từ và bản dịch, từ gần nghĩa, mẹo, thẻ **Đã ra đề** kèm năm. Từ 04/12/2026 mỗi từ chia ba tầng: chữ, cách đọc và nghĩa (chữ lớn, nghĩa đậm); loại từ và Hán Việt thành thẻ nhỏ; câu ví dụ trong khung riêng có vạch trái; Gần nghĩa và Mẹo có nhãn, chữ nhỏ hơn. Nút **Đầy đủ / Chỉ từ và nghĩa** ẩn câu ví dụ và ghi chú, xếp 3 từ một hàng trên PC để lướt nhanh; trình duyệt nhớ lựa chọn. Mỗi chủ đề có link **Luyện chủ đề này** |
-| `/jlpt-vocab/n4/practice?group=` | Chọn chủ đề hoặc Tất cả. Ba dạng câu chọn bốn: **Điền từ vào câu** (câu có （　　）, phương án là đáp án và 3 từ sai tác giả viết sẵn), **Chọn từ gần nghĩa**, **Chọn nghĩa tiếng Việt**. Mặc định chọn hai dạng đầu. Sau khi bấm Kiểm tra, đáp án đúng có ✓, lựa chọn sai có ✗, kèm câu đầy đủ, bản dịch và nghĩa. Có kết quả, danh sách câu sai, luyện lại câu sai. Không lưu điểm |
+| `/jlpt-vocab/n4/practice?group=` | Chọn chủ đề hoặc Tất cả. Năm dạng câu chọn bốn (từ 04/12/2026; trước đó ba dạng sau và mặc định hai dạng đầu của chúng): **Chọn cách đọc chữ Hán** (もんだい1, từ viết bằng chữ Hán, phương án sai đổi âm đục, trường âm, っ, âm nhỏ ở phần chữ Hán và giữ nguyên kana đi kèm; từ ngắn như 眠る thêm cách đọc của từ khác cùng kana, độ dài gần bằng), **Điền từ vào câu** (câu có （　　）, phương án là đáp án và 3 từ sai tác giả viết sẵn), **Chọn từ gần nghĩa**, **Chọn nghĩa tiếng Việt**, **Chọn từ tiếng Nhật theo nghĩa**. Hai dạng ghi nhớ không lấy từ cùng nghĩa (準備 / 用意 đều "chuẩn bị") hay từ ghi là gần nghĩa của nhau làm phương án sai. **Cách luyện** mặc định **Như đề JLPT**: đọc chữ Hán, điền từ, từ gần nghĩa theo tỉ lệ 9 : 10 : 5 của hai đề mẫu N4, xếp theo thứ tự của đề; từ không hỏi được một dạng nhường chỗ cho dạng khác; đầu câu ghi もんだい của dạng đó. **Tự chọn dạng câu** cho chọn các dạng, các dạng thay phiên nhau. Sau khi bấm Kiểm tra, đáp án đúng có ✓, lựa chọn sai có ✗, kèm câu đầy đủ, bản dịch và nghĩa. Có kết quả, danh sách câu sai, luyện lại câu sai. Không lưu điểm |
 
 Bố cục danh sách không dùng lưới card giống thẻ kanji, mà kẻ dòng như trang từ vựng trong sách ([thiết kế UI](../12-ui-design.md#ô-tập-viết--nét-nhận-diện-18112026)).
 

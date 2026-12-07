@@ -47,7 +47,7 @@ export const SELF_STUDY_SUBJECTS: readonly SelfStudySubject[] = [
       {
         href: "/jlpt-vocab/n4",
         label: "Từ vựng N4",
-        description: "Từ vựng N4 theo chủ đề, câu ví dụ kiểu đề; luyện điền từ và từ gần nghĩa.",
+        description: "Từ vựng N4 theo chủ đề, câu ví dụ kiểu đề; luyện như phần Từ vựng của đề.",
         glyph: { text: "語", lang: "ja" },
       },
       {

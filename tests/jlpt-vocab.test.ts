@@ -97,3 +97,58 @@ test("a session asks each word once, in the exam's shapes, falling back when the
   assert.ok(mixed.every((question) => question.kind !== "similar" || question.item.similar));
   assert.equal(createVocabSession(items, ["meaning"], 2, items, seeded(9)).length, 2);
 });
+
+test("reading questions change only the kanji part, and the exam mode follows the paper's mix", () => {
+  const items = VOCAB_LEVEL_DATA.n4.items;
+  const reading = createVocabSession(items, ["reading"], items.length, items, seeded(11));
+  // Most words written in kanji get a reading question (330 of 356 when written).
+  assert.ok(reading.length > 300);
+  for (const question of reading) {
+    const { options, item } = question;
+    assert.equal(question.prompt, item.word);
+    assert.match(item.word, /\p{Script=Han}/u);
+    assert.equal(options[question.answerIndex], item.reading);
+    assert.equal(new Set(options).size, 4);
+    // The okurigana (眠る → る) is visible, so every option keeps it.
+    const suffix = item.word.match(/[\p{Script=Hiragana}]+$/u)?.[0] ?? "";
+    assert.ok(
+      options.every((option) => option.endsWith(suffix)),
+      `${item.word}: ${options.join(" / ")}`,
+    );
+  }
+
+  const meaningOf = new Map(items.map((item) => [item.word, item.meaning]));
+  for (const question of createVocabSession(items, ["word"], 60, items, seeded(13))) {
+    assert.equal(question.prompt, question.item.meaning);
+    assert.equal(question.options[question.answerIndex], question.item.word);
+    // 準備 and 用意 are both "chuẩn bị": a wrong option never shares a sense with the answer.
+    for (const option of question.options) {
+      if (option !== question.item.word) {
+        assert.notEqual(meaningOf.get(option), question.item.meaning);
+      }
+    }
+  }
+
+  const exam = createVocabSession(items, "exam", 24, items, seeded(17));
+  const kinds = exam.map((question) => question.kind);
+  assert.deepEqual(
+    [
+      kinds.filter((kind) => kind === "reading").length,
+      kinds.filter((kind) => kind === "fill").length,
+      kinds.filter((kind) => kind === "similar").length,
+    ],
+    [9, 10, 5],
+  );
+  // Grouped like the paper: readings, then blanks, then synonyms.
+  assert.deepEqual(
+    kinds,
+    [...kinds].sort(
+      (a, b) =>
+        ["reading", "fill", "similar"].indexOf(a) - ["reading", "fill", "similar"].indexOf(b),
+    ),
+  );
+  assert.equal(new Set(exam.map((question) => question.item)).size, exam.length);
+  const topic = items.filter((item) => item.group === "katakana");
+  // A topic without kanji still gives one question per word.
+  assert.equal(createVocabSession(topic, "exam", 99, items, seeded(19)).length, topic.length);
+});

@@ -56,7 +56,7 @@ Tên file và thư mục dùng tiếng Anh; ngôn ngữ nội dung tài liệu v
 | Lịch sử bài tập hằng ngày: điểm từng ngày như trang Sheet cũ, cho học viên và giáo viên (04/11/2026) | [BD](basic-design/teaching-service.md#lịch-sử-bài-tập-hằng-ngày--04112026) | [DD](detail-design/teaching-service.md#lịch-sử-bài-tập-hằng-ngày--04112026) | [kiểm chứng](testing/flow-fixes-2026-11-03.md#lịch-sử-bài-tập-hằng-ngày-04112026) |
 | Luyện đề JLPT: đề chính thức, đề Reng đúng cấu trúc đề thật, thư viện đề của lớp (19/11/2026) | [BD](basic-design/exam-center.md) | [DD](detail-design/phase-3.md#thi-thử-jlpt--09112026) | [kiểm chứng](testing/exam-center-2026-11-19.md) |
 | Lộ trình khóa học trên trang lớp, bảng xếp hạng tuần giữa các lớp của một giáo viên (20/11/2026) | [BD](basic-design/learner-motivation.md) | — | [kiểm chứng](testing/learner-motivation-2026-11-20.md) |
-| Từ vựng N4 theo chủ đề, luyện theo dạng đề (19/11/2026) | [BD](basic-design/jlpt-vocab.md) | — | [kiểm chứng](testing/jlpt-vocab-2026-11-19.md), [dễ đọc hơn 04/12](testing/jlpt-vocab-readability-2026-12-04.md) |
+| Từ vựng N4 theo chủ đề, luyện theo dạng đề (19/11/2026) | [BD](basic-design/jlpt-vocab.md) | — | [kiểm chứng](testing/jlpt-vocab-2026-11-19.md), [dễ đọc hơn 04/12](testing/jlpt-vocab-readability-2026-12-04.md), [thêm dạng câu 04/12](testing/jlpt-vocab-practice-kinds-2026-12-04.md) |
 | Luyện kanji theo bài; Kanji N5/N4 theo cấp có âm Hán Việt và mẹo nhớ (18/11/2026); theo bộ thủ, chữ cùng phần âm (30/11/2026) | [BD](basic-design/kanji-practice.md), [Kanji N5/N4](basic-design/kanji-practice.md#kanji-n5n4-theo-cấp--18112026), [theo bộ](basic-design/kanji-practice.md#học-theo-bộ-thủ-và-chữ-cùng-phần-âm--30112026) | — | [kiểm chứng](testing/jlpt-kanji-2026-11-18.md), [theo bộ](testing/kanji-radicals-2026-11-30.md) |
 | Tự nộp lượt bỏ dở khi hết hạn (05/11/2026) | [BD](basic-design/phase-3.md#tự-nộp-lượt-còn-mở-khi-hết-hạn--05112026) | [DD](detail-design/phase-3.md#tự-nộp-lượt-còn-mở-khi-hết-hạn--05112026) | [rà soát](testing/system-review-2026-11-05.md) |
 | Furigana trong bài tập (05/11/2026) | [BD](basic-design/phase-3.md#furigana-trong-bài-tập--05112026) | [DD](detail-design/phase-3.md#furigana-trong-bài-tập--05112026) | [rà soát](testing/system-review-2026-11-05.md) |
@@ -93,6 +93,7 @@ Mới nhất ở trên. Mỗi báo cáo ghi trạng thái lúc viết; phần "c
 
 ### 04/12/2026
 
+- Luyện từ vựng N4 thêm dạng chọn cách đọc, chọn từ theo nghĩa và chế độ Như đề: [cách tạo phương án, tỉ lệ, kiểm chứng](testing/jlpt-vocab-practice-kinds-2026-12-04.md).
 - Trang Từ vựng N4 dễ đọc hơn: [vấn đề, thay đổi, kiểm chứng](testing/jlpt-vocab-readability-2026-12-04.md).
 
 ### 03/12/2026

@@ -4,6 +4,7 @@ Những thay đổi chính theo ngày, mới nhất ở trên. Báo cáo kiểm 
 
 ### 04/12/2026
 
+- **Luyện từ vựng N4 thêm dạng câu:** chọn cách đọc chữ Hán (もんだい1, 330/356 từ có chữ Hán), chọn từ tiếng Nhật theo nghĩa. Mặc định **Như đề JLPT**: đọc chữ Hán, điền từ, từ gần nghĩa theo tỉ lệ 9 : 10 : 5 và thứ tự của đề; **Tự chọn dạng câu** giữ cách cũ ([kiểm chứng](testing/jlpt-vocab-practice-kinds-2026-12-04.md)).
 - **Từ vựng N4 dễ đọc hơn:** mỗi từ chia tầng (chữ và nghĩa lớn; loại từ, Hán Việt thành thẻ nhỏ; câu ví dụ trong khung riêng; Gần nghĩa, Mẹo có nhãn). Nút **Chỉ từ và nghĩa** để lướt nhanh một chủ đề trước kỳ thi. Trên điện thoại hàng chủ đề cuộn ngang, từ đầu tiên hiện ngay màn hình đầu ([kiểm chứng](testing/jlpt-vocab-readability-2026-12-04.md)).
 
 ### 03/12/2026
