@@ -37,8 +37,9 @@ Mọi tài khoản đã đăng nhập; mục **Luyện đề** ở thanh đầu 
 - Ngân hàng viết theo dạng đề, đủ câu cho mọi dạng của cấp (`fillsJlptTest`), cho ra đề đúng số câu và thứ tự như đề thật (`composeJlptExam`, `jlptTestParts`):
   - **N4: 85 câu.** Từ vựng 7/5/8/4/4; ngữ pháp và đọc hiểu 13/4/4/3/3/2; nghe 8/7/5/8.
   - **N5: 67 câu.** Từ vựng 7/5/6/3; ngữ pháp và đọc hiểu 9/4/4/2/2/1; nghe 7/6/5/6.
+  - **N3: 102 câu** (từ 07/12/2026). Từ vựng 8/6/11/5/5; ngữ pháp và đọc hiểu 13/5/5/4/6/4/2 (thêm 内容理解（長文）); nghe 6/6/3/4/9 (thêm 概要理解). Giờ 30/70/40 phút; chấm ba phần /60, mỗi phần sàn 19, tổng đỗ từ 95 ([BD N3](n3-course.md#phần-nền-n3-đã-làm--07122026)).
 - Mỗi dạng chọn câu chưa ra ở các đề trước của lớp. Câu cùng đoạn văn đi liền nhau.
-- Ngân hàng thiếu một dạng thì quay về cách cũ (`JLPT_PRESETS`: N5 25/20/20, N4 25/25/20).
+- Ngân hàng thiếu một dạng thì quay về cách cũ (`JLPT_PRESETS`: N5 25/20/20, N4 và N3 25/25/20).
 - Form **Thi thử JLPT** ở trang Giao bài xem trước đúng con số này.
 
 | Cấp | Đề chính thức | Đề Reng (không trùng câu) |
@@ -93,7 +94,7 @@ Người dùng muốn đề thi thử đúng như kỳ thi thật: có giờ và
   - Trang bắt đầu thi ghi số phút từng phần và các quy tắc trên trong một đoạn (thay câu "số phút tính từ lúc bấm Bắt đầu thi" của 27/11/2026).
 - **Làm tiếp:** đồng hồ vẫn chạy khi đóng trang; mở lại thì vào đúng phần đang tới giờ. Đề đã quá giờ mà chưa nộp hiện "Hết giờ, xem kết quả" thay vì "Làm tiếp". Từ 03/12/2026 học viên cần nghỉ thì bấm **Tạm dừng** để dừng đồng hồ ([bên dưới](#tạm-dừng-đề-và-nghe-lại-ở-kết-quả--03122026)); đóng trang mà không bấm thì đồng hồ vẫn chạy như phòng thi.
 - **Làm lại:** mỗi đề vẫn một lượt. Chủ lớp có nút **Mở lại** cạnh tên đề trong bảng đề đã mở (mọi loại đề): mở một đề mới cùng câu, cùng thứ tự, tên "… — lần 2", hạn đóng mới. Kết quả lần trước giữ nguyên để so sánh. Lớp tự học tự mở lại được; lớp dạy thì giáo viên quyết khi nào cho làm lại.
-- **Chấm điểm theo mức đỗ JLPT:** cách chấm đã đúng quy tắc đỗ của JLPT N4/N5 từ trước (ngôn ngữ – đọc hiểu /120 sàn 38, nghe hiểu /60 sàn 19, tổng /180 đỗ từ 80 ở N5, 90 ở N4; phải đạt cả ba). Trang kết quả nay trình bày như phiếu điểm: ba dòng, mỗi dòng điểm, mức cần đạt và Đạt/Chưa đạt. Điểm vẫn là ước tính quy đổi theo tỉ lệ câu đúng, vì JLPT chấm theo độ khó từng câu mà Reng không có.
+- **Chấm điểm theo mức đỗ JLPT:** cách chấm đã đúng quy tắc đỗ của JLPT N4/N5 từ trước (ngôn ngữ – đọc hiểu /120 sàn 38, nghe hiểu /60 sàn 19, tổng /180 đỗ từ 80 ở N5, 90 ở N4; phải đạt cả ba). Trang kết quả nay trình bày như phiếu điểm: ba dòng, mỗi dòng điểm, mức cần đạt và Đạt/Chưa đạt. Từ 07/12/2026 đề N3 có bốn dòng (kiến thức ngôn ngữ, đọc hiểu, nghe hiểu, mỗi phần /60 sàn 19, rồi tổng /180 đỗ từ 95); bảng thi thử ở trang Tiến độ gộp hai cột điểm phần thành một cột **Điểm từng phần** ("Ngôn ngữ 30/60 · Đọc 25/60 · Nghe 40/60"). Điểm vẫn là ước tính quy đổi theo tỉ lệ câu đúng, vì JLPT chấm theo độ khó từng câu mà Reng không có.
 
 - **Rà giao diện cùng ngày (desktop 1280/1440/1920, điện thoại 390, nền tối):**
   - Trang bắt đầu thi liệt kê ba phần thành từng dòng (tên phần, số câu, số phút) và ba gạch đầu dòng quy tắc, thay đoạn văn dài. Đề đã nộp ghi "Bạn đã nộp đề này." (trước là "đã dùng hết số lượt"); chủ lớp tự học có thêm nút **Làm lại đề này**.

@@ -1,0 +1,88 @@
+# Basic Design — Ôn JLPT N3 trên Reng
+
+Ngày 07/12/2026. Bối cảnh: Việt vừa thi N4 (06/12/2026) và sẽ thi N3 kỳ tháng 7/2027 (chủ nhật 04/07/2027, còn khoảng 30 tuần), cùng một nhóm bạn. Tài liệu này chốt lộ trình học, cách tổ chức trên Reng, cấu trúc nội dung, phần nền đã làm và phần còn chờ.
+
+## Lộ trình 30 tuần
+
+| Giai đoạn | Thời gian | Nội dung |
+|---|---|---|
+| 0. Ôn N4, đo đầu vào | 07/12 – 20/12/2026 (2 tuần) | Làm lại hai đề N4 chính thức và đề Reng, đọc sổ lỗi; flashcard kanji N4 (`/jlpt-kanji/n4/cards`) và từ Minna 26–50 vào lịch ôn; lấp từ N4 còn hổng (394 từ của Reng là phần tuyển chọn, N3 coi như đã thuộc khoảng 1.500 từ N5+N4) |
+| 1. Học mới N3 | 21/12/2026 – 18/04/2027 (17 tuần: 16 bài, nghỉ tuần Tết, mùng 1 là 06/02/2027) | Mỗi tuần một bài: khoảng 110 từ, 23 kanji, 8 mẫu ngữ pháp, 2–3 đoạn đọc ngắn, nghe 3 buổi; ôn lịch SRS mỗi ngày |
+| 2. Luyện theo dạng đề | 19/04 – 06/06/2027 (7 tuần) | Bài hằng ngày chuyển sang "Theo cấu trúc đề JLPT N3"; đọc đoạn vừa, đoạn dài, tìm thông tin; nghe 概要理解 và 即時応答 |
+| 3. Thi thử | 07/06 – 04/07/2027 (4 tuần) | Mỗi tuần 1–2 đề đủ 102 câu, có giờ từng phần, chữa sổ lỗi; tuần cuối học nhẹ |
+
+Một ngày thường khoảng 45–60 phút: 15 phút ôn thẻ đến hạn, 20 phút bài mới, 15 phút đọc hoặc nghe. Đăng ký thi kỳ tháng 7 tại Việt Nam thường mở khoảng tháng 3, theo thông báo của đơn vị tổ chức.
+
+Số liệu N3 (khoảng 1.700–1.800 từ, 350–370 kanji, 120–130 mẫu ngữ pháp mới so với N4) là ước lượng thường dùng: JLPT không công bố danh sách từ hay kanji từ 2010.
+
+## Tổ chức trên Reng: hai lớp chạy cùng nhịp
+
+Chủ lớp không làm học viên trong lớp mình dạy (CR-20), còn lớp tự học chỉ có chủ lớp. Việt vừa tổ chức vừa học nên dùng hai lớp:
+
+| Lớp | Thành viên | Dùng để |
+|---|---|---|
+| **JLPT N3 – 07/2027** (lớp dạy, Việt là giáo viên) | Các bạn vào bằng mã lớp | Xếp bài theo tuần, giao bài, bài hằng ngày, lịch học và Google Meet, thi đấu cả lớp, theo dõi tỉ lệ nộp và câu sai nhiều |
+| **Ôn N3 – Việt** (lớp tự học) | Chỉ Việt | Việt học và làm bài như mọi học viên |
+
+- Hai lớp ghim cùng các bài `n3-unit-01…16`, cùng `available_at` và cùng ngân hàng câu.
+- Bật **Bảng xếp hạng tuần** cho cả hai lớp: lớp tự học của chủ lớp đứng chung bảng với học viên của các lớp cùng giáo viên ([BD](learner-motivation.md#bảng-xếp-hạng-tuần)).
+- Sổ lỗi, lịch ôn và sao độ thuộc bài tính riêng từng người, nên một bài chung cho cả lớp vẫn ôn đúng chỗ yếu của mỗi người.
+- Nhóm lệch hẳn hai trình độ thì tách hai lớp dạy, mỗi lớp một nhịp.
+
+Nhịp một tuần ở giai đoạn 1:
+
+| Khi nào | Học viên | Tính năng có sẵn |
+|---|---|---|
+| Thứ 2 | Bài tuần mới mở: đọc slide từ, kanji, ngữ pháp; flashcard | `class_lessons.available_at`, Lộ trình khóa học |
+| Mỗi ngày | Bài hằng ngày cộng dồn các bài đã học, ôn thẻ đến hạn, làm lại sổ lỗi | Cron bài hằng ngày, `/review`, `/mistakes`, email và Web Push |
+| Một buổi online | Chữa câu sai nhiều, thi đấu 10 câu | Lịch học, nhật ký buổi dạy, Thi đấu |
+| Chủ nhật | Bài kiểm tra tuần, chốt bảng tuần | Giao bài (test, xem kết quả sau hạn) |
+| Hằng tháng (từ tháng 4 hằng tuần) | Đề thi thử đủ phần | `/exams`, giao đề thi thử N3 |
+
+Việt vừa soạn vừa làm đề: để agent soạn và soát ngân hàng câu, Việt chỉ duyệt slide bài học và không mở phần câu hỏi trước khi làm.
+
+## Cấu trúc nội dung
+
+Toàn bộ do Reng tự biên soạn như N4, mỗi phần được một agent khác soát độc lập; không chép câu sách hay đề.
+
+```text
+content/starters/n3-unit-01…16.json   Bài tuần: slide từ, kanji, ngữ pháp, đoạn đọc ngắn, bài tập
+                                      (vocab trong bài → flashcard và lịch ôn sẵn có)
+content/kanji/n3.json                 Kanji N3, cùng schema N5/N4; từ ví dụ chỉ dùng kanji N5+N4+N3
+content/vocab/n3.json                 Trang tra cứu và luyện theo chủ đề, cùng schema N4, thêm "unit"
+content/review-banks/n3-daily.json    Ngân hàng câu cộng dồn theo bài, rồi theo cấu trúc đề
+content/review-banks/n3-jlpt-mock.json
+content/listening/n3-*.json           Câu nghe N3, ghi dạng bằng thẻ part (xem dưới), hội thoại hai giọng
+content/jlpt/official/n3-*.json       Đề mẫu chính thức N3 khi người dùng cung cấp
+```
+
+Câu hỏi mang thẻ `n3-unit-XX` để Lộ trình khóa học tính sao độ thuộc bài, và thẻ dạng (`kanji-reading`, `long-reading`…) để bài hằng ngày và đề thi thử xếp theo もんだい.
+
+## Phần nền N3 đã làm — 07/12/2026
+
+- **Cấp N3 trong đề thi thử và bài hằng ngày.** `JLPT_LEVELS` có N3; cách chia bài hằng ngày có "Theo cấu trúc đề JLPT N3"; giáo viên chọn N3 khi tạo đề thi thử.
+- **Cấu trúc đề N3: 102 câu, 140 phút.**
+  - Chữ Hán – từ vựng 30 phút: 漢字読み 8, 表記 6, 文脈規定 11, 言い換え類義 5, 用法 5.
+  - Ngữ pháp – đọc hiểu 70 phút: 文法形式の判断 13, 文の組み立て 5, 文章の文法 5, 内容理解（短文）4, 内容理解（中文）6, **内容理解（長文）4**, 情報検索 2.
+  - Nghe 40 phút: 課題理解 6, ポイント理解 6, **概要理解 3**, 発話表現 4, 即時応答 9.
+  - Hai dạng in đậm chỉ N3 có: thẻ `long-reading` và `listening-summary`.
+  - Số câu theo đặc tả đề từ 2010. Ngày 07/12/2026 trang jlpt.jp đang bảo trì nên chưa đối chiếu được; đối chiếu lại khi có đề mẫu N3 chính thức trong `content/jlpt`.
+- **Chấm điểm N3 ba phần.** Kiến thức ngôn ngữ (chữ, từ, ngữ pháp) /60, đọc hiểu /60, nghe /60. Mỗi phần sàn 19, tổng đỗ từ 95/180, lưu trên bài giao là 53%. Ngữ pháp thi chung giờ với đọc hiểu nhưng tính điểm cùng từ vựng, nên phần tính điểm lấy theo dạng câu (`JlptPart.scoring`); câu không có thẻ dạng mà có đoạn văn hoặc thẻ `reading` tính vào đọc hiểu. N5/N4 giữ hai phần như cũ. Phiếu điểm và bảng lịch sử thi thử hiện số dòng theo cấp; câu "Chưa đỗ" nêu đúng phần dưới sàn.
+- **Câu nghe N3 ghi dạng bằng thẻ part.** N4/N5 đánh số `section:1…4`; N3 xếp 概要理解 thứ ba nên số thứ tự mang nghĩa khác. Câu nghe N3 dùng thẻ `listening-task`, `listening-point`, `listening-summary`, `listening-utterance`, `listening-response`. Thẻ part được ưu tiên hơn `section:N`.
+- **Giới hạn số câu.** Bài hằng ngày đủ đề N3 cần 74 câu chữ và đọc cộng 10 câu nghe, tức 84 câu. Giới hạn bài hằng ngày và bài luyện tập phía sau nó nâng từ 70 lên 90. Giáo viên tự chọn câu cho bài giao vẫn tối đa 70. Đề thi thử nâng từ 100 lên 120 câu.
+- **Flashcard và lịch ôn kanji theo cấp:** xem [BD kanji](kanji-practice.md#flashcard-và-lịch-ôn-kanji-theo-cấp--07122026). Dùng ngay cho kanji N4 ở giai đoạn 0, và cho N3 khi có `content/kanji/n3.json`.
+- **Thêm một cấp kanji chỉ cần một file.** `lib/kanji-data.ts` đọc các cấp theo thứ tự `KANJI_LEVELS`; từ ví dụ của mỗi cấp được dùng kanji của các cấp trước nó.
+
+Migration: `20261207090000_jlpt_n3`, `20261207090100_kanji_review_cards` (chưa áp dụng production). Kiểm chứng: [báo cáo](../testing/n3-foundation-2026-12-07.md).
+
+## Còn chờ
+
+| Việc | Chờ gì |
+|---|---|
+| Soạn bài `n3-unit-01` trở đi | Người dùng chọn khung thứ tự ngữ pháp (Soumatome, Shin Kanzen Master, Minna Chuukyuu I hoặc Reng tự xếp theo chủ đề) |
+| `/jlpt-vocab/n3`, `/jlpt-kanji/n3` | `content/vocab/n3.json`, `content/kanji/n3.json`; khi có file thì thêm `n3` vào `VOCAB_LEVELS`, `KANJI_LEVELS` và `LEVEL_FILES` |
+| Đề mẫu N3 chính thức, đối chiếu số câu | Người dùng cung cấp đề, hoặc jlpt.jp hết bảo trì |
+| Audio câu nghe N3 | Chọn giữ Unreal Speech (gói miễn phí, hội thoại N3 dài hơn) hay chuyển Azure (cần khóa) |
+| Lời dẫn từng もんだい nghe N3 trên đề và quãng nghỉ trả lời của 概要理解 | Bản ghi hoặc đề N3 thật để chép lời dẫn và đo quãng nghỉ; hiện câu nghe N3 giữ lời hỏi Reng viết và nghỉ mặc định 10 giây |
+| Giao một bài cho nhiều lớp | Làm khi việc giao hai lần (lớp dạy và lớp tự học) thật sự phiền |
+| Số người, trình độ và lịch buổi online của nhóm | Người dùng chốt; quyết định một hay hai lớp dạy |

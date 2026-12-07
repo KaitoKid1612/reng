@@ -2,6 +2,12 @@
 
 Những thay đổi chính theo ngày, mới nhất ở trên. Báo cáo kiểm thử và rà soát đầy đủ ở [mục lục tài liệu](README.md#báo-cáo-kiểm-thử-và-rà-soát).
 
+### 07/12/2026
+
+- **Ôn JLPT N3 trên Reng:** lộ trình 30 tuần tới kỳ thi 04/07/2027, tổ chức hai lớp chạy cùng nhịp (lớp dạy cho cả nhóm, lớp tự học của chủ lớp), cấu trúc nội dung N3 và các việc còn chờ ([thiết kế](basic-design/n3-course.md)).
+- **Cấp N3 trong đề thi thử và bài hằng ngày:** đề N3 102 câu, giờ 30/70/40 phút, thêm dạng 内容理解（長文） và 概要理解. Điểm chấm ba phần (kiến thức ngôn ngữ, đọc hiểu, nghe hiểu), mỗi phần /60 sàn 19, tổng đỗ từ 95. Bài hằng ngày có cách chia "Theo cấu trúc đề JLPT N3"; giới hạn bài hằng ngày nâng lên 90 câu, đề thi thử lên 120 câu. Cần migration `20261207090000_jlpt_n3` ([kiểm chứng](testing/n3-foundation-2026-12-07.md)).
+- **Flashcard kanji có lịch ôn:** `/jlpt-kanji/n4/cards` (và N5), theo cả cấp hoặc từng nhóm. Chấm Quên/Khó/Nhớ/Dễ thì Reng hẹn ngày ôn, thẻ đến hạn hiện ở Ôn tập cùng thẻ từ vựng. Dùng cho 2 tuần ôn N4 trước khi học N3. Cần migration `20261207090100_kanji_review_cards`.
+
 ### 04/12/2026
 
 - **Luyện từ vựng N4 thêm dạng câu:** chọn cách đọc chữ Hán (もんだい1, 330/356 từ có chữ Hán), chọn từ tiếng Nhật theo nghĩa. Mặc định **Như đề JLPT**: đọc chữ Hán, điền từ, từ gần nghĩa theo tỉ lệ 9 : 10 : 5 và thứ tự của đề; **Tự chọn dạng câu** giữ cách cũ ([kiểm chứng](testing/jlpt-vocab-practice-kinds-2026-12-04.md)).

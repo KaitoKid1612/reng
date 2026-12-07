@@ -128,3 +128,16 @@ Dữ liệu và luật:
 - `content/kanji/radicals.json`: 120 bộ, mỗi bộ có dạng Khang Hy, dạng biến thể trong chữ (人 → 亻, 水 → 氵, 辵 → 辶, 艸 → 艹…), tên Hán Việt và nghĩa do Reng viết. Bộ chỉ để tra từ điển (一 丨 丶 丿 乙 亅 二 亠 八 冂 十) có `structural`: trang nói rõ các chữ trong nhóm không cùng nghĩa và xếp các bộ này sau các bộ có nghĩa.
 - `content/kanji/phonetic-families.json`: chỉ nhận nhóm mà **mọi** chữ đều là chữ N5/N4 có âm On chung ghi trong thẻ; kiểm tra lúc build. Nhóm chỉ gần âm (主 住 注: シュ, ジュウ, チュウ) không đưa vào.
 - Bộ khác trong từ điển Nhật đôi khi xếp khác Khang Hy (ví dụ 聞 thuộc bộ Nhĩ 耳, không phải Môn 門); trang theo Khang Hy vì đó là cách tra từ điển chữ Hán.
+
+## Flashcard và lịch ôn kanji theo cấp — 07/12/2026
+
+Phục vụ giai đoạn ôn N4 trước khi học N3 ([BD N3](n3-course.md)): trước đây trang Kanji N5/N4 chỉ có luyện theo dạng đề, không lưu gì, nên chữ đã học không được hẹn ôn lại.
+
+| URL | Hành vi |
+|---|---|
+| `/jlpt-kanji/[level]/cards` | Flashcard mọi chữ của cấp; `?group=` chỉ một nhóm, hàng nút nhóm như trang luyện. Mặt trước là chữ; lật ra cách đọc On・Kun, **ÂM HÁN VIỆT – nghĩa**, các từ ví dụ (chữ, cách đọc, nghĩa), nút Nghe đọc từ ví dụ đầu. Phím như flashcard từ vựng (cách để lật, ← →, 1–4 chấm). Khách lật được thẻ, có link đăng nhập; học viên chấm Quên/Khó/Nhớ/Dễ, Reng hẹn ngày ôn. Cấp không có trả 404 |
+| `/jlpt-kanji/[level]` | Nút **Flashcard** cạnh Luyện kanji; mỗi nhóm có link **Flashcard** cạnh Luyện nhóm này |
+| `/review` | Thẻ kanji đến hạn ôn chung với thẻ từ vựng và sổ lỗi, đầu thẻ ghi "Kanji N4" |
+| `/progress` | Số thẻ ghi "thẻ từ vựng và kanji" |
+
+Dữ liệu: thẻ là `srs_cards` loại `kanji`, `source_id` `jlpt-kanji-<cấp>`, `item_id` là chữ. Lần chấm đầu tạo thẻ như thẻ từ vựng (migration `20261207090100_kanji_review_cards` sửa `record_review`, trước đó chỉ cho tạo thẻ `vocab`). API `/api/reviews` nhận `kind: "kanji"`, kiểm tra chữ có trong cấp. Chữ bị bỏ khỏi file dữ liệu thì thẻ cũ không còn hiện ở Ôn tập. Bảng `kanji_entries` vẫn chưa cần, vì dữ liệu kanji nằm trong `content/kanji`.
