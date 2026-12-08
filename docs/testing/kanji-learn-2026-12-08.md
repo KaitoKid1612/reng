@@ -28,6 +28,15 @@ Dev server local, Playwright, desktop 1280, 1440, 1920 và điện thoại 360, 
 
 Đặt số ngay tại điểm đầu nét làm 432/628 chữ có hai số đứng sát nhau (dưới 7 đơn vị lưới, ví dụ 日 nét 1 và 2, 苦 nét 6 và 7). `strokeNumberPositions` nay đặt số phía sau điểm đầu, ngược hướng viết; số nào chạm số trước thì xoay quanh điểm đầu sang chỗ thoáng nhất. Kết quả: 0 chữ có hai số gần hơn 7 (gần nhất 7,5). Số có viền màu nền nên đọc được khi nằm trên nét khác. Test mới chặn mọi chữ có hai số gần hơn 7 hoặc số ra ngoài ô. Xem bằng mắt 日 苦 書 曜 四 何 聞 銀 働 験.
 
+## Giao diện Flashcard kanji (làm tiếp cùng ngày)
+
+Người dùng gửi ảnh `/jlpt-kanji/n5/cards` ở desktop. Kiểm tra local ở 1280, 1440, 1920, 360, 390, sáng và tối, lật thẻ bằng phím cách:
+
+- Chữ mặt trước chỉ 44px, 一 trông như dấu gạch: thẻ kanji nay 96px (80px điện thoại), thẻ từ vựng giữ 44px.
+- 11 nút nhóm chiếm 5 hàng, ở 1280×800 thẻ bắt đầu ở y=628 và nút Lật thẻ dưới mép màn hình: nhóm gập vào "Đổi nhóm chữ (11 nhóm)", thẻ bắt đầu ở y=423, nút Lật thẻ hiện ngay. Chọn nhóm xong mục gập tự đóng (trang Học chữ mới cũng vậy).
+- Ghi chú đăng nhập dính mép thẻ, "Xem mẹo nhớ" dính dòng phím tắt: thêm khoảng cách.
+- axe không lỗi, không cuộn ngang, không lỗi console ở mọi cỡ.
+
 ## Còn lại
 
 - Chưa chạy toàn bộ E2E thường và E2E Supabase.

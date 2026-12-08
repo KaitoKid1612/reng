@@ -97,7 +97,7 @@ export default async function KanjiLearnPage({ params, searchParams }: KanjiLear
           )}
         </div>
         {/* Up to 19 topics would push the first character below the fold, so they fold away. */}
-        <details className="kanji-learn-groups">
+        <details key={group?.id ?? "all"} className="kanji-group-picker">
           <summary>Đang học: {group ? group.title : "theo thứ tự các nhóm"}. Đổi nhóm</summary>
           <nav className="kanji-group-nav" aria-label="Chọn nhóm để học">
             <ul>

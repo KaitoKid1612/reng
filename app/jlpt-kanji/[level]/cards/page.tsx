@@ -59,25 +59,29 @@ export default async function KanjiCardsPage({ params, searchParams }: KanjiCard
             ? `, ${scheduled} chữ đã có lịch ôn. Chấm mức nhớ để Reng hẹn ngày ôn lại.`
             : ". Không cần tài khoản để lật thẻ."}
         </p>
-        <nav className="kanji-group-nav" aria-label="Chọn nhóm chữ">
-          <ul>
-            <li>
-              <Link href={base} aria-current={deck.group ? undefined : "page"}>
-                Tất cả
-              </Link>
-            </li>
-            {KANJI_LEVEL_DATA[level].groups.map((item) => (
-              <li key={item.id}>
-                <Link
-                  href={`${base}?group=${item.id}`}
-                  aria-current={item.id === deck.group?.id ? "page" : undefined}
-                >
-                  {item.title}
+        {/* Eleven to nineteen topics would push the card below the fold, so they fold away. */}
+        <details key={deck.group?.id ?? "all"} className="kanji-group-picker">
+          <summary>Đổi nhóm chữ ({KANJI_LEVEL_DATA[level].groups.length} nhóm)</summary>
+          <nav className="kanji-group-nav" aria-label="Chọn nhóm chữ">
+            <ul>
+              <li>
+                <Link href={base} aria-current={deck.group ? undefined : "page"}>
+                  Tất cả
                 </Link>
               </li>
-            ))}
-          </ul>
-        </nav>
+              {KANJI_LEVEL_DATA[level].groups.map((item) => (
+                <li key={item.id}>
+                  <Link
+                    href={`${base}?group=${item.id}`}
+                    aria-current={item.id === deck.group?.id ? "page" : undefined}
+                  >
+                    {item.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </details>
         <FlashcardDeck
           key={path}
           source={{ kind: "kanji", level, path }}

@@ -254,15 +254,17 @@
 .kanji-learn-progress progress {
   width: 100%;
 }
-.kanji-learn-groups {
+/* The topics of a level, folded under one line on the learn and flashcard pages so the first
+   character shows without scrolling. */
+.kanji-group-picker {
   margin: 0 0 16px;
 }
-.kanji-learn-groups summary {
+.kanji-group-picker summary {
   color: var(--primary);
   font-weight: 600;
   cursor: pointer;
 }
-.kanji-learn-groups .kanji-group-nav {
+.kanji-group-picker .kanji-group-nav {
   margin-top: 12px;
 }
 .kanji-learn-steps {
@@ -804,4 +806,15 @@
 .phonetic-family-component {
   font-size: 28px;
   line-height: 1;
+}
+
+/* A kanji flashcard shows one character: large enough to read every stroke. */
+.flashcard-deck[data-kind="kanji"] .flashcard-front {
+  font-size: 96px;
+  line-height: 1.2;
+}
+@media (max-width: 600px) {
+  .flashcard-deck[data-kind="kanji"] .flashcard-front {
+    font-size: 80px;
+  }
 }

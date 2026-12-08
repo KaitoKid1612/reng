@@ -135,7 +135,7 @@ Phục vụ giai đoạn ôn N4 trước khi học N3 ([BD N3](n3-course.md)): t
 
 | URL | Hành vi |
 |---|---|
-| `/jlpt-kanji/[level]/cards` | Flashcard mọi chữ của cấp; `?group=` chỉ một nhóm, hàng nút nhóm như trang luyện. Mặt trước là chữ; lật ra cách đọc On・Kun, **ÂM HÁN VIỆT – nghĩa**, các từ ví dụ (chữ, cách đọc, nghĩa), nút Nghe đọc từ ví dụ đầu. Phím như flashcard từ vựng (cách để lật, ← →, 1–4 chấm). Khách lật được thẻ, có link đăng nhập; học viên chấm Quên/Khó/Nhớ/Dễ, Reng hẹn ngày ôn. Cấp không có trả 404 |
+| `/jlpt-kanji/[level]/cards` | Flashcard mọi chữ của cấp; `?group=` chỉ một nhóm; các nút nhóm gập trong **Đổi nhóm chữ (n nhóm)** để thẻ và nút Lật thẻ hiện ngay màn hình đầu, chọn nhóm xong mục tự gập lại (08/12/2026). Mặt trước là chữ, cỡ 96px (80px trên điện thoại); lật ra cách đọc On・Kun, **ÂM HÁN VIỆT – nghĩa**, các từ ví dụ (chữ, cách đọc, nghĩa), nút Nghe đọc từ ví dụ đầu. Phím như flashcard từ vựng (cách để lật, ← →, 1–4 chấm). Khách lật được thẻ, có link đăng nhập; học viên chấm Quên/Khó/Nhớ/Dễ, Reng hẹn ngày ôn. Cấp không có trả 404 |
 | `/jlpt-kanji/[level]` | Nút **Flashcard** cạnh Luyện kanji; mỗi nhóm có link **Flashcard** cạnh Luyện nhóm này |
 | `/review` | Thẻ kanji đến hạn ôn chung với thẻ từ vựng và sổ lỗi, đầu thẻ ghi "Kanji N4" |
 | `/progress` | Số thẻ ghi "thẻ từ vựng và kanji" |

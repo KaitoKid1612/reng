@@ -169,7 +169,11 @@ export function FlashcardDeck({ source, cards, canSchedule }: FlashcardDeckProps
   }
 
   return (
-    <section aria-label={source.kind === "kanji" ? "Flashcard kanji" : "Flashcard từ vựng"}>
+    <section
+      className="flashcard-deck"
+      data-kind={source.kind}
+      aria-label={source.kind === "kanji" ? "Flashcard kanji" : "Flashcard từ vựng"}
+    >
       <p className="question-meta">
         <span>
           Thẻ {(index % cards.length) + 1} / {cards.length}

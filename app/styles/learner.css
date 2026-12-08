@@ -37,6 +37,13 @@
 .flashcard-back {
   font-size: 22px;
 }
+/* The note under a turned card (sign in to keep a schedule) and the links after the deck. */
+.flashcard + .small {
+  margin-top: 8px;
+}
+.flashcard-deck + p {
+  margin-top: 16px;
+}
 /* The words a kanji card lists once turned; smaller than the meaning, one per line. */
 .flashcard-examples {
   margin: 8px 0 0;
