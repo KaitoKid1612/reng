@@ -17,7 +17,7 @@ export default function SourcesPage() {
       <h2>Bảng chữ cái</h2>
       <p>
         Hiragana và Katakana được biên soạn trong dự án, gồm âm cơ bản, âm đục, âm nửa đục và âm
-        ghép. Mỗi hệ có 104 mục. Trang hiện chưa nhập dữ liệu từ JMdict, KANJIDIC2 hoặc KanjiVG.
+        ghép. Mỗi hệ có 104 mục. Trang hiện chưa nhập dữ liệu từ JMdict hoặc KANJIDIC2.
       </p>
       <h2>Kanji N5, N4 và N3</h2>
       <p>
@@ -25,6 +25,19 @@ export default function SourcesPage() {
         <Link href="/jlpt-kanji/n5">Kanji N5–N3</Link> do Reng biên soạn. JLPT không công bố danh
         sách kanji từ năm 2010, nên đây là các chữ thường dạy cho mỗi cấp. Thẻ &quot;Đã ra đề&quot;
         lấy từ phần chữ Hán của hai đề mẫu chính thức nêu ở mục Đề chính thức JLPT bên dưới.
+      </p>
+      {/* KanjiVG's CC BY-SA 3.0 asks for credit and a link to its site wherever the data is used. */}
+      <p>
+        Thứ tự nét, hoạt hình nét viết và chữ mẫu trong ô tập viết dùng dữ liệu{" "}
+        <a href="https://kanjivg.tagaini.net" rel="noopener">
+          KanjiVG
+        </a>{" "}
+        của Ulrich Apel và các cộng tác viên (bản r20260714), theo giấy phép{" "}
+        <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener">
+          Creative Commons BY-SA 3.0
+        </a>
+        . Reng chỉ lấy đường nét và thứ tự nét của các chữ N5–N3; phần dữ liệu nét trích ra (file{" "}
+        <code>content/kanji/strokes.json</code>) cũng theo giấy phép CC BY-SA 3.0.
       </p>
       <h2>Từ vựng N4</h2>
       <p>

@@ -34,6 +34,7 @@
     "listening:sql": "node --env-file-if-exists=.env.local --import tsx scripts/listening-draft-sql.ts",
     "listening:merge": "node --import tsx scripts/merge-daily-listening.ts",
     "kanji:paper": "node --import tsx scripts/mark-paper-kanji.ts",
+    "kanji:strokes": "node --import tsx scripts/kanji-strokes.ts",
     "jlpt:drafts": "node --import tsx scripts/jlpt-drafts.ts",
     "seed:local": "node --env-file-if-exists=.env.local --import tsx scripts/seed-local.ts",
     "seed:demo": "node --env-file-if-exists=.env.local --import tsx scripts/seed-demo.ts",
