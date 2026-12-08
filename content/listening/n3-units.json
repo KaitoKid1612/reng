@@ -222,6 +222,133 @@
         "responseType": "choice",
         "options": ["1", "2", "3"],
         "answer": [2]
+      },
+      {
+        "id": "n3-u04-l-01",
+        "prompt": "課題理解｜男の人はこれからまず何をしますか。",
+        "explain": "Tàu ngừng chạy vì tai nạn, có chở thay bằng tàu điện ngầm, nhưng người đi bằng tiền nạp trong thẻ IC thì không thuộc diện được chở thay ({振替輸送|ふりかえゆそう}の{対象|たいしょう}になりません), phải tự trả tiền tàu điện ngầm. Anh ấy quyết định đi tàu điện ngầm, và nhân viên bảo trước khi ra cửa soát vé hãy cho xem thẻ ở quầy để hủy lượt vào ga ({改札|かいさつ}を出る前に、あちらの窓口で…カードをお見せください). Vậy việc đầu tiên là cho nhân viên ở quầy xem thẻ IC (đáp án 2). Nạp tiền vào thẻ, nếu cần, là việc ở ga tàu điện ngầm sau đó (1); anh ấy không thuộc diện chở thay nên không có vé chở thay (3); anh ấy không chờ một tiếng (4).",
+        "points": 1,
+        "tags": ["n3-unit-04", "jlpt:n3", "listening-task"],
+        "audio": "d827a4705140d38c1e8ac08dc2d691ec",
+        "transcript": "ナレーター：駅で係員と男の人が話しています。男の人はこれからまず何をしますか。男：すみません、みなと駅まで行きたいんですが、電車はいつ動きますか。係員：申し{訳|わけ}ございません。さくら駅で{事故|じこ}があったため、ただいま運転を見合わせております。{再開|さいかい}は一時間後の予定です。男：一時間ですか。困ったな。ほかに行き方はありますか。係員：{地下鉄|ちかてつ}で{振替輸送|ふりかえゆそう}を行っております。{地下鉄|ちかてつ}の{東西線|とうざいせん}で、みなと駅まで行けますよ。男：ICカードのチャージで乗ったんですが、それでも{大丈夫|だいじょうぶ}ですか。係員：申し{訳|わけ}ございません。ICカードのチャージで乗った方は、{振替輸送|ふりかえゆそう}の{対象|たいしょう}になりません。{地下鉄|ちかてつ}の{運賃|うんちん}をお払いいただくことになります。男：そうですか。じゃ、{地下鉄|ちかてつ}で行きます。係員：それでは、{改札|かいさつ}を出る前に、あちらの窓口でICカードの入場の{記録|きろく}を取り消しますので、カードをお見せください。{地下鉄|ちかてつ}の駅は、東口を出て右へ二分ほどです。男：分かりました。ナレーター：男の人はこれからまず何をしますか。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": [
+          "{地下鉄|ちかてつ}の駅で、ICカードにチャージする",
+          "窓口で、係員にICカードを見せる",
+          "{改札|かいさつ}で、{振替輸送|ふりかえゆそう}の{切符|きっぷ}をもらう",
+          "一時間待って、電車に乗る"
+        ],
+        "answer": [1]
+      },
+      {
+        "id": "n3-u04-l-02",
+        "prompt": "概要理解｜男の人は、自転車で{通勤|つうきん}することについて、どう思っていますか。",
+        "explain": "Người nói kể: đạp xe đi làm mất thời gian ngang với tàu; lúc đầu lo ngày mưa, ngày nóng nhưng ngày mưa thì đi tàu nên không sao; nhờ vận động buổi sáng mà đầu óc tỉnh táo, không còn mệt vì tàu đông; \"không thể quay lại đi tàu nữa\". Ý chính: tốt hơn mình nghĩ và muốn tiếp tục (đáp án 3). Thời gian không lâu hơn tàu (1); ngày mưa không có vấn đề vì đi tàu (2); lo ngày nóng chỉ là lúc đầu (4).",
+        "points": 1,
+        "tags": ["n3-unit-04", "jlpt:n3", "listening-summary"],
+        "audio": "3e9816bba6d239078effe7caeac8dcac",
+        "transcript": "ナレーター：ラジオで男の人が話しています。男：わたしは去年の春から、自転車で会社に通っています。それまでは{満員|まんいん}電車で四十分かかっていましたが、自転車でも同じくらいの時間で着きます。最初は、雨の日や夏の暑い日はどうしようと心配していました。でも、雨の日だけ電車にすれば、問題ありませんでした。何より、朝、体を動かすおかげで、仕事を始めるときにはもう頭がすっきりしているんです。{混雑|こんざつ}のせいで疲れることもなくなりました。もう電車の{通勤|つうきん}には戻れませんね。ナレーター：男の人は、自転車で{通勤|つうきん}することについて、どう思っていますか。ナレーター：１、時間はかかるが、体にいい。２、雨の日が大変なので、やめたい。３、思っていたよりよくて、続けたい。４、暑い日が多いので、心配だ。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": ["1", "2", "3", "4"],
+        "answer": [2]
+      },
+      {
+        "id": "n3-u04-l-03",
+        "prompt": "発話表現｜説明を聞いて、男の人が何と言うか、最もよいものを１から３の中から一つえらんでください。",
+        "explain": "Muốn biết tàu này có dừng ở ga さくら không thì hỏi thẳng: この電車、さくら駅に止まりますか (đáp án 3). もう過ぎましたか hỏi ga đã qua chưa, không trả lời được tàu có dừng hay không; 教えましょうか là đề nghị chỉ giúp người kia, ngược vai.",
+        "points": 1,
+        "tags": ["n3-unit-04", "jlpt:n3", "listening-utterance"],
+        "audio": "3d75da03433339fcda4a562a6f5c65c0",
+        "transcript": "ナレーター：男の人は電車に乗っています。この電車がさくら駅に止まるかどうか知りたいです。{隣|となり}の人に何と言いますか。男：１、すみません、さくら駅は、もう過ぎましたか。２、すみません、さくら駅に止まったら、教えましょうか。３、すみません、この電車、さくら駅に止まりますか。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": ["1", "2", "3"],
+        "answer": [2]
+      },
+      {
+        "id": "n3-u04-l-04",
+        "prompt": "即時応答｜文を聞いて、最もよい返事を１から３の中から一つえらんでください。",
+        "explain": "Nhân viên hỏi túi bị quên trông như thế nào (どんなかばんですか), nên trả lời bằng đặc điểm: 黒くて、小さいポケットが二つついています (đáp án 1). きのうの夜、{網棚|あみだな}に置き忘れました trả lời quên khi nào, ở đâu; はい、{身分証明書|みぶんしょうめいしょ}を持ってきました trả lời chuyện giấy tờ, không phải câu hỏi về cái túi.",
+        "points": 1,
+        "tags": ["n3-unit-04", "jlpt:n3", "listening-response"],
+        "audio": "8efb9a85b79b51567f2bf0d72a38d91b",
+        "transcript": "係員：お忘れ物ですね。どんなかばんですか。女：１、黒くて、小さいポケットが二つついています。２、きのうの夜、{網棚|あみだな}に置き忘れました。３、はい、{身分証明書|みぶんしょうめいしょ}を持ってきました。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": ["1", "2", "3"],
+        "answer": [0]
+      },
+      {
+        "id": "n3-u05-l-01",
+        "prompt": "課題理解｜女の人はこのあと、まず何をしなければなりませんか。",
+        "explain": "Người phụ nữ đã đặt thẻ bảo hiểm My Number lên máy xong (これでいいですか → はい). Nhân viên muốn chị điền triệu chứng vào phiếu khai bệnh, nhưng 「その前に、熱を{測|はか}っていただけますか」: trước đó phải đo nhiệt độ. Sổ theo dõi thuốc thì đưa bác sĩ xem lúc khám ({診察|しんさつ}のときに), tức là sau. Vì vậy việc đầu tiên là đo nhiệt độ.",
+        "points": 1,
+        "tags": ["n3-unit-05", "jlpt:n3", "listening-task"],
+        "audio": "718d7bd266581bfa76ccfa59384ae73b",
+        "transcript": "ナレーター：病院の受付で、女の人と受付の人が話しています。女の人はこのあと、まず何をしなければなりませんか。受付：こんにちは。こちらは初めてですか。女：はい、初めてです。きのうから、せきが止まらなくて。受付：では、マイナ{保険証|ほけんしょう}を、そちらの{機械|きかい}に置いてください。女：はい。……これでいいですか。受付：はい、ありがとうございます。それから、こちらの{問診票|もんしんひょう}に今の{症状|しょうじょう}を書いていただきたいんですが、その前に、熱を{測|はか}っていただけますか。{体温計|たいおんけい}はこちらです。女：はい。あの、ほかの病院でもらった薬を飲んでいるんですが、お薬{手帳|てちょう}も出したほうがいいですか。受付：お薬{手帳|てちょう}は、{診察|しんさつ}のときに先生に見せてください。女：わかりました。ナレーター：女の人はこのあと、まず何をしなければなりませんか。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": [
+          "マイナ{保険証|ほけんしょう}を{機械|きかい}に置く",
+          "熱を{測|はか}る",
+          "{問診票|もんしんひょう}に{症状|しょうじょう}を書く",
+          "お薬{手帳|てちょう}を先生に見せる"
+        ],
+        "answer": [1]
+      },
+      {
+        "id": "n3-u05-l-02",
+        "prompt": "ポイント理解｜男の人はどうして薬を時間どおりに飲んでいませんでしたか。",
+        "explain": "Anh ấy nói 「朝ごはんを食べないので、朝の分は飲まなくていいと思っちゃって」: vì không ăn sáng nên tưởng không cần uống liều buổi sáng (túi thuốc ghi 毎食後). Anh phủ nhận chuyện hay quên (忘れたわけじゃないんです) và chuyện thuốc đắng (苦い薬でもないし); bài không nói đến tác dụng phụ.",
+        "points": 1,
+        "tags": ["n3-unit-05", "jlpt:n3", "listening-point"],
+        "audio": "45f06373bc3380d8f4b78565af7ed1e5",
+        "transcript": "ナレーター：会社で女の人と男の人が話しています。男の人はどうして薬を時間どおりに飲んでいませんでしたか。女：中村さん、せき、まだ止まらないんですか。先週、病院に行ったんですよね。男：ええ。でも実は、薬をちゃんと飲んでいなかったんです。女：え、忘れっぽいから？男：いや、忘れたわけじゃないんです。苦い薬でもないし。女：じゃ、どうして？男：薬の{袋|ふくろ}に「毎食後」って書いてあるでしょう。ぼく、朝ごはんを食べないので、朝の分は飲まなくていいと思っちゃって。女：ああ、それで、一日に二回しか飲んでいなかったんですね。男：ええ。昼と夜だけでした。女：食べないときはどうすればいいか、{薬局|やっきょく}に電話して聞いてみたらどうですか。男：そうですね。そうします。ナレーター：男の人はどうして薬を時間どおりに飲んでいませんでしたか。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": [
+          "薬を飲むのをよく忘れるから",
+          "薬が苦くて飲みにくいから",
+          "朝ごはんを食べないから",
+          "薬の{副作用|ふくさよう}で眠くなるから"
+        ],
+        "answer": [2]
+      },
+      {
+        "id": "n3-u05-l-03",
+        "prompt": "発話表現｜説明を聞いて、男の人が何と言うか、最もよいものを１から３の中から一つえらんでください。",
+        "explain": "Muốn xin cấp trên cho mình nghỉ thì dùng 〜させていただけませんか: 休ませていただけませんか (đáp án 1). 休んでいただけませんか là nhờ cấp trên nghỉ, ngược vai; 休んでもかまいませんよ là câu cho phép người khác nghỉ, chỉ cấp trên mới nói.",
+        "points": 1,
+        "tags": ["n3-unit-05", "jlpt:n3", "listening-utterance"],
+        "audio": "c93f88d35ce97b6ad771e4235d07944d",
+        "transcript": "ナレーター：男の人は、朝から熱があります。会社に電話して、{上司|じょうし}に、今日は休みたいと言います。何と言いますか。男：１、熱っぽいので、今日は休ませていただけませんか。２、熱っぽいので、今日は休んでいただけませんか。３、熱っぽいので、今日は休んでもかまいませんよ。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": ["1", "2", "3"],
+        "answer": [0]
+      },
+      {
+        "id": "n3-u05-l-04",
+        "prompt": "即時応答｜文を聞いて、最もよい返事を１から３の中から一つえらんでください。",
+        "explain": "Đồng nghiệp hỏi đã khỏi cảm chưa ({風邪|かぜ}はもういいんですか). Đáp hợp nhất: ええ、おかげさまで、もうすっかり (vâng, nhờ trời, tôi khỏi hẳn rồi). ええ、お大事に là câu chúc người đang ốm, người được hỏi thăm không nói; ええ、早くよくなるといいですね là câu nói về người khác đang ốm, không phải câu trả lời về chính mình.",
+        "points": 1,
+        "tags": ["n3-unit-05", "jlpt:n3", "listening-response"],
+        "audio": "1cd77b66c3bd95b29b34c83e8e916b9c",
+        "transcript": "女：あ、林さん。{風邪|かぜ}はもういいんですか。男：１、ええ、お大事に。２、ええ、早くよくなるといいですね。３、ええ、おかげさまで、もうすっかり。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": ["1", "2", "3"],
+        "answer": [2]
       }
     ]
   }

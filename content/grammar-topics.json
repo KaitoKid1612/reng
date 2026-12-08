@@ -61,7 +61,8 @@
         ["n3-unit-01:before-it-changes"],
         ["n3-unit-01:after-interval"],
         ["n3-unit-02:every-other"],
-        ["n3-unit-02:every-each"]
+        ["n3-unit-02:every-each"],
+        ["n3-unit-04:from-through"]
       ]
     },
     {
@@ -82,7 +83,8 @@
         ["minna-2-26:g2606"],
         ["minna-2-27:g2706"],
         ["minna-1-14:g1405"],
-        ["n3-unit-03:for-someone"]
+        ["n3-unit-03:for-someone"],
+        ["n3-unit-04:along"]
       ]
     },
     {
@@ -139,7 +141,9 @@
         ["minna-2-35:g3505", "n4-grammar-4:n4g-ba-hodo"],
         ["n4-grammar-5:n4g-you-na-hiyu"],
         ["n3-unit-03:for-its"],
-        ["n3-unit-03:considering"]
+        ["n3-unit-03:considering"],
+        ["n3-unit-05:slightly"],
+        ["n3-unit-05:tend-to"]
       ]
     },
     {
@@ -188,7 +192,9 @@
         ["minna-1-21:g2106"],
         ["minna-2-32:g3201"],
         ["minna-2-26:g2605"],
-        ["minna-2-35:g3504"]
+        ["minna-2-35:g3504"],
+        ["n3-unit-05:advice-koto"],
+        ["n3-unit-05:ought-to"]
       ]
     },
     {
@@ -212,7 +218,9 @@
         ["minna-2-33:g3301"],
         ["minna-2-36:g3604"],
         ["minna-2-48:g4805", "n4-grammar-6:n4g-sasete-itadakemasenka"],
-        ["n4-grammar-6:n4g-sasete-kudasai"]
+        ["n4-grammar-6:n4g-sasete-kudasai"],
+        ["n3-unit-05:get-by-without"],
+        ["n3-unit-05:no-need"]
       ]
     },
     {
@@ -242,7 +250,8 @@
         ["minna-2-43:g4303"],
         ["n3-unit-02:nearly-happened"],
         ["n3-unit-02:in-the-middle-of"],
-        ["n3-unit-02:just-when"]
+        ["n3-unit-02:just-when"],
+        ["n3-unit-04:the-moment"]
       ]
     },
     {
@@ -270,7 +279,10 @@
         ["n4-grammar-1:n4g-zuni"],
         ["minna-2-34:g3401"],
         ["minna-2-34:g3402"],
-        ["n3-unit-03:in-exchange"]
+        ["n3-unit-03:in-exchange"],
+        ["n3-unit-04:depending-on"],
+        ["n3-unit-04:thanks-to"],
+        ["n3-unit-04:because-of-bad"]
       ]
     },
     {
@@ -318,7 +330,8 @@
         ["n3-unit-03:freshly-made"],
         ["n3-unit-02:left-as-is"],
         ["n3-unit-02:half-done"],
-        ["n3-unit-02:do-completely"]
+        ["n3-unit-02:do-completely"],
+        ["n3-unit-05:left-on"]
       ]
     },
     {
@@ -362,7 +375,9 @@
         ["n3-unit-01:arrangement"],
         ["minna-2-44:g4404"],
         ["n3-unit-01:personal-rule"],
-        ["n3-unit-03:intended-for"]
+        ["n3-unit-03:intended-for"],
+        ["n3-unit-04:refuse-to"],
+        ["n3-unit-04:about-to-try"]
       ]
     },
     {
@@ -381,7 +396,8 @@
         ["n4-grammar-5:n4g-sou-na"],
         ["minna-2-47:g4702", "n4-grammar-5:n4g-you-desu"],
         ["n4-grammar-5:n4g-mitai-desu"],
-        ["n4-grammar-5:n4g-rashii"]
+        ["n4-grammar-5:n4g-rashii"],
+        ["n3-unit-05:ish"]
       ]
     },
     {

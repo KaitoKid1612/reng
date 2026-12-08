@@ -1,0 +1,2102 @@
+{
+  "id": "n3-unit-04",
+  "title": "N3 · Bài 4 – Giao thông và đi lại",
+  "titleJa": "第４課　交通と移動",
+  "summary": "Đi tàu giờ cao điểm, mua vé, xử lý tàu chậm và tuyến thay thế, hỏi đường và tìm đồ bỏ quên; đọc thông báo ngừng chạy tàu, bảng giờ tàu và luyện 8 mẫu từ 〜たとたん đến 〜(よ)うとする.",
+  "order": 4,
+  "courseId": "n3-unit",
+  "isSample": true,
+  "content": {
+    "schemaVersion": 1,
+    "vocab": [
+      {
+        "id": "word-1",
+        "jp": "まんいんでんしゃ",
+        "kanji": "満員電車",
+        "romaji": "man'in densha",
+        "vi": "tàu chật cứng người (giờ cao điểm)",
+        "audio": null,
+        "image": "/icons/vocab/train.svg"
+      },
+      {
+        "id": "word-2",
+        "jp": "つうきん",
+        "kanji": "通勤",
+        "romaji": "tsuukin",
+        "vi": "việc đi làm hằng ngày (đi lại giữa nhà và nơi làm); {通勤|つうきん}する",
+        "audio": null
+      },
+      {
+        "id": "word-3",
+        "jp": "しはつ",
+        "kanji": "始発",
+        "romaji": "shihatsu",
+        "vi": "chuyến tàu đầu tiên trong ngày; 始発駅: ga xuất phát của tuyến",
+        "audio": null
+      },
+      {
+        "id": "word-4",
+        "jp": "かくえきていしゃ",
+        "kanji": "各駅停車",
+        "romaji": "kakueki teisha",
+        "vi": "tàu dừng ở mọi ga (tàu thường)",
+        "audio": null
+      },
+      {
+        "id": "word-5",
+        "jp": "かいそく",
+        "kanji": "快速",
+        "romaji": "kaisoku",
+        "vi": "tàu nhanh (bỏ qua một số ga nhỏ, không mất phụ phí)",
+        "audio": null
+      },
+      {
+        "id": "word-6",
+        "jp": "しゅうでん",
+        "kanji": "終電",
+        "romaji": "shuuden",
+        "vi": "chuyến tàu cuối cùng trong ngày",
+        "audio": null
+      },
+      {
+        "id": "word-7",
+        "jp": "ざせき",
+        "kanji": "座席",
+        "romaji": "zaseki",
+        "vi": "ghế ngồi (trên tàu, xe, trong rạp)",
+        "audio": null,
+        "image": "/icons/vocab/seat.svg"
+      },
+      {
+        "id": "word-8",
+        "jp": "しゃりょう",
+        "kanji": "車両",
+        "romaji": "sharyou",
+        "vi": "toa tàu; xe cộ nói chung",
+        "audio": null
+      },
+      {
+        "id": "word-9",
+        "jp": "せんろ",
+        "kanji": "線路",
+        "romaji": "senro",
+        "vi": "đường ray",
+        "audio": null
+      },
+      {
+        "id": "word-10",
+        "jp": "しゅうてん",
+        "kanji": "終点",
+        "romaji": "shuuten",
+        "vi": "ga cuối, điểm cuối của tuyến",
+        "audio": null
+      },
+      {
+        "id": "word-11",
+        "jp": "はっしゃ",
+        "kanji": "発車",
+        "romaji": "hassha",
+        "vi": "(tàu, xe) chuyển bánh, rời ga; 発車する",
+        "audio": null
+      },
+      {
+        "id": "word-12",
+        "jp": "ばんせん",
+        "kanji": "番線",
+        "romaji": "bansen",
+        "vi": "số đường ray ở sân ga: ３{番線|ばんせん} = đường số 3",
+        "audio": null
+      },
+      {
+        "id": "word-13",
+        "jp": "じょうきゃく",
+        "kanji": "乗客",
+        "romaji": "joukyaku",
+        "vi": "hành khách (trên tàu, xe)",
+        "audio": null
+      },
+      {
+        "id": "word-14",
+        "jp": "のぼり",
+        "kanji": "上り",
+        "romaji": "nobori",
+        "vi": "chiều lên (tàu chạy về phía Tokyo hoặc trung tâm)",
+        "audio": null
+      },
+      {
+        "id": "word-15",
+        "jp": "くだり",
+        "kanji": "下り",
+        "romaji": "kudari",
+        "vi": "chiều xuống (tàu chạy ra xa Tokyo hoặc trung tâm)",
+        "audio": null
+      },
+      {
+        "id": "word-16",
+        "jp": "こみあう",
+        "kanji": "込み合う",
+        "romaji": "komiau",
+        "vi": "đông nghẹt, chen chúc (込み合った車内)",
+        "audio": null
+      },
+      {
+        "id": "word-17",
+        "jp": "ちえん",
+        "kanji": "遅延",
+        "romaji": "chien",
+        "vi": "sự chậm trễ (tàu, xe); {遅延|ちえん}する",
+        "audio": null
+      },
+      {
+        "id": "word-18",
+        "jp": "うんきゅう",
+        "kanji": "運休",
+        "romaji": "unkyuu",
+        "vi": "sự ngừng chạy (cả chuyến tàu, xe, máy bay bị hủy)",
+        "audio": null
+      },
+      {
+        "id": "word-19",
+        "jp": "のりおくれる",
+        "kanji": "乗り遅れる",
+        "romaji": "noriokureru",
+        "vi": "lỡ (tàu, xe), không kịp lên",
+        "audio": null
+      },
+      {
+        "id": "word-20",
+        "jp": "こんざつ",
+        "kanji": "混雑",
+        "romaji": "konzatsu",
+        "vi": "sự đông đúc, chen chúc; {混雑|こんざつ}する",
+        "audio": null
+      },
+      {
+        "id": "word-21",
+        "jp": "ていしゃ",
+        "kanji": "停車",
+        "romaji": "teisha",
+        "vi": "(tàu, xe) dừng lại; {停車|ていしゃ}する",
+        "audio": null
+      },
+      {
+        "id": "word-22",
+        "jp": "さいかい",
+        "kanji": "再開",
+        "romaji": "saikai",
+        "vi": "sự bắt đầu lại, hoạt động lại; 運転{再開|さいかい}: tàu chạy lại",
+        "audio": null
+      },
+      {
+        "id": "word-23",
+        "jp": "みあわせる",
+        "kanji": "見合わせる",
+        "romaji": "miawaseru",
+        "vi": "tạm hoãn, tạm ngừng (運転を見合わせる: tạm ngừng chạy tàu)",
+        "audio": null
+      },
+      {
+        "id": "word-24",
+        "jp": "ふりかえゆそう",
+        "kanji": "振替輸送",
+        "romaji": "furikae yusou",
+        "vi": "chở thay: khi tàu ngừng, khách đi tuyến khác bằng vé hoặc vé tháng của mình (đi bằng tiền nạp trong thẻ IC thường không được)",
+        "audio": null
+      },
+      {
+        "id": "word-25",
+        "jp": "ちえんしょうめいしょ",
+        "kanji": "遅延証明書",
+        "romaji": "chien shoumeisho",
+        "vi": "giấy xác nhận tàu chậm (nộp cho trường, công ty)",
+        "audio": null
+      },
+      {
+        "id": "word-26",
+        "jp": "りんじ",
+        "kanji": "臨時",
+        "romaji": "rinji",
+        "vi": "tạm thời, đặc biệt, ngoài lịch thường: {臨時|りんじ}バス",
+        "audio": null
+      },
+      {
+        "id": "word-27",
+        "jp": "うんこう",
+        "kanji": "運行",
+        "romaji": "unkou",
+        "vi": "sự chạy theo lịch của tàu, xe; 運行する",
+        "audio": null
+      },
+      {
+        "id": "word-28",
+        "jp": "ふっきゅう",
+        "kanji": "復旧",
+        "romaji": "fukkyuu",
+        "vi": "sự khôi phục lại như cũ (sau sự cố); {復旧|ふっきゅう}する",
+        "audio": null
+      },
+      {
+        "id": "word-29",
+        "jp": "えいきょう",
+        "kanji": "影響",
+        "romaji": "eikyou",
+        "vi": "ảnh hưởng: 大雪の{影響|えいきょう}で",
+        "audio": null
+      },
+      {
+        "id": "word-30",
+        "jp": "おおはば",
+        "kanji": "大幅",
+        "romaji": "oohaba",
+        "vi": "nhiều, lớn (mức thay đổi): {大幅|おおはば}に遅れる",
+        "audio": null
+      },
+      {
+        "id": "word-31",
+        "jp": "つうか",
+        "kanji": "通過",
+        "romaji": "tsuuka",
+        "vi": "(tàu) chạy qua mà không dừng; 通過する",
+        "audio": null
+      },
+      {
+        "id": "word-32",
+        "jp": "のりすごす",
+        "kanji": "乗り過ごす",
+        "romaji": "norisugosu",
+        "vi": "đi quá ga cần xuống (vì ngủ quên, mải làm việc khác)",
+        "audio": null
+      },
+      {
+        "id": "word-33",
+        "jp": "ていきけん",
+        "kanji": "定期券",
+        "romaji": "teikiken",
+        "vi": "vé tháng (vé dùng nhiều lần cho một đoạn tuyến trong một thời hạn)",
+        "audio": null
+      },
+      {
+        "id": "word-34",
+        "jp": "かたみち",
+        "kanji": "片道",
+        "romaji": "katamichi",
+        "vi": "một chiều",
+        "audio": null
+      },
+      {
+        "id": "word-35",
+        "jp": "じょうしゃけん",
+        "kanji": "乗車券",
+        "romaji": "joushaken",
+        "vi": "vé đi tàu, xe (vé lượt)",
+        "audio": null,
+        "image": "/icons/vocab/ticket.svg"
+      },
+      {
+        "id": "word-36",
+        "jp": "うんちん",
+        "kanji": "運賃",
+        "romaji": "unchin",
+        "vi": "tiền vé, cước đi tàu xe",
+        "audio": null
+      },
+      {
+        "id": "word-37",
+        "jp": "かいさつ",
+        "kanji": "改札",
+        "romaji": "kaisatsu",
+        "vi": "cửa soát vé",
+        "audio": null,
+        "image": "/icons/vocab/station.svg"
+      },
+      {
+        "id": "word-38",
+        "jp": "のりこし",
+        "kanji": "乗り越し",
+        "romaji": "norikoshi",
+        "vi": "việc đi quá đoạn đã trả tiền; 乗り越す",
+        "audio": null
+      },
+      {
+        "id": "word-39",
+        "jp": "かいすうけん",
+        "kanji": "回数券",
+        "romaji": "kaisuuken",
+        "vi": "tập vé nhiều lượt (mua sẵn, thường được rẻ hơn)",
+        "audio": null
+      },
+      {
+        "id": "word-40",
+        "jp": "せいさん",
+        "kanji": "精算",
+        "romaji": "seisan",
+        "vi": "sự tính lại và trả phần tiền còn thiếu; {精算|せいさん}機: máy bù tiền vé",
+        "audio": null
+      },
+      {
+        "id": "word-41",
+        "jp": "はらいもどし",
+        "kanji": "払い戻し",
+        "romaji": "haraimodoshi",
+        "vi": "sự hoàn lại tiền (vé); 払い戻す",
+        "audio": null
+      },
+      {
+        "id": "word-42",
+        "jp": "していせき",
+        "kanji": "指定席",
+        "romaji": "shiteiseki",
+        "vi": "ghế đặt trước, có số ghế",
+        "audio": null
+      },
+      {
+        "id": "word-43",
+        "jp": "じゆうせき",
+        "kanji": "自由席",
+        "romaji": "jiyuuseki",
+        "vi": "ghế tự do, không đặt trước",
+        "audio": null
+      },
+      {
+        "id": "word-44",
+        "jp": "とっきゅうけん",
+        "kanji": "特急券",
+        "romaji": "tokkyuuken",
+        "vi": "vé phụ thu để đi tàu tốc hành đặc biệt",
+        "audio": null
+      },
+      {
+        "id": "word-45",
+        "jp": "くかん",
+        "kanji": "区間",
+        "romaji": "kukan",
+        "vi": "đoạn đường (giữa hai ga, hai điểm)",
+        "audio": null
+      },
+      {
+        "id": "word-46",
+        "jp": "ゆうこう",
+        "kanji": "有効",
+        "romaji": "yuukou",
+        "vi": "có hiệu lực, còn dùng được: {有効|ゆうこう}期限 = hạn dùng",
+        "audio": null
+      },
+      {
+        "id": "word-47",
+        "jp": "とちゅうげしゃ",
+        "kanji": "途中下車",
+        "romaji": "tochuu gesha",
+        "vi": "xuống ở một ga giữa đường rồi đi tiếp bằng cùng vé (chỉ một số loại vé được phép)",
+        "audio": null
+      },
+      {
+        "id": "word-48",
+        "jp": "けんばいき",
+        "kanji": "券売機",
+        "romaji": "kenbaiki",
+        "vi": "máy bán vé",
+        "audio": null
+      },
+      {
+        "id": "word-49",
+        "jp": "じゅうたい",
+        "kanji": "渋滞",
+        "romaji": "juutai",
+        "vi": "sự tắc đường, kẹt xe; {渋滞|じゅうたい}する",
+        "audio": null,
+        "image": "/icons/vocab/automobile.svg"
+      },
+      {
+        "id": "word-50",
+        "jp": "おうだんほどう",
+        "kanji": "横断歩道",
+        "romaji": "oudan hodou",
+        "vi": "vạch kẻ cho người đi bộ sang đường",
+        "audio": null,
+        "image": "/icons/vocab/person-walking.svg"
+      },
+      {
+        "id": "word-51",
+        "jp": "ほどう",
+        "kanji": "歩道",
+        "romaji": "hodou",
+        "vi": "vỉa hè, phần đường cho người đi bộ",
+        "audio": null
+      },
+      {
+        "id": "word-52",
+        "jp": "しゃせん",
+        "kanji": "車線",
+        "romaji": "shasen",
+        "vi": "làn xe: 右の{車線|しゃせん}、三{車線|しゃせん}の道路",
+        "audio": null
+      },
+      {
+        "id": "word-53",
+        "jp": "つうこうどめ",
+        "kanji": "通行止め",
+        "romaji": "tsuukoudome",
+        "vi": "cấm đi qua, đường bị chặn",
+        "audio": null
+      },
+      {
+        "id": "word-54",
+        "jp": "いっぽうつうこう",
+        "kanji": "一方通行",
+        "romaji": "ippou tsuukou",
+        "vi": "đường một chiều",
+        "audio": null
+      },
+      {
+        "id": "word-55",
+        "jp": "こうそくどうろ",
+        "kanji": "高速道路",
+        "romaji": "kousoku douro",
+        "vi": "đường cao tốc",
+        "audio": null
+      },
+      {
+        "id": "word-56",
+        "jp": "しゃどう",
+        "kanji": "車道",
+        "romaji": "shadou",
+        "vi": "lòng đường dành cho xe",
+        "audio": null
+      },
+      {
+        "id": "word-57",
+        "jp": "おいこす",
+        "kanji": "追い越す",
+        "romaji": "oikosu",
+        "vi": "vượt lên (xe, người đi phía trước)",
+        "audio": null
+      },
+      {
+        "id": "word-58",
+        "jp": "そくど",
+        "kanji": "速度",
+        "romaji": "sokudo",
+        "vi": "tốc độ: 速度を落とす = giảm tốc độ",
+        "audio": null
+      },
+      {
+        "id": "word-59",
+        "jp": "ふみきり",
+        "kanji": "踏切",
+        "romaji": "fumikiri",
+        "vi": "chỗ đường bộ cắt ngang đường ray (có rào chắn)",
+        "audio": null
+      },
+      {
+        "id": "word-60",
+        "jp": "ほこうしゃ",
+        "kanji": "歩行者",
+        "romaji": "hokousha",
+        "vi": "người đi bộ",
+        "audio": null
+      },
+      {
+        "id": "word-61",
+        "jp": "まわりみち",
+        "kanji": "回り道",
+        "romaji": "mawarimichi",
+        "vi": "đường vòng; 回り道する: đi vòng",
+        "audio": null
+      },
+      {
+        "id": "word-62",
+        "jp": "ちかみち",
+        "kanji": "近道",
+        "romaji": "chikamichi",
+        "vi": "đường tắt, đường gần hơn",
+        "audio": null
+      },
+      {
+        "id": "word-63",
+        "jp": "とびだす",
+        "kanji": "飛び出す",
+        "romaji": "tobidasu",
+        "vi": "lao ra, chạy vụt ra (đường)",
+        "audio": null
+      },
+      {
+        "id": "word-64",
+        "jp": "ちゅうしゃ",
+        "kanji": "駐車",
+        "romaji": "chuusha",
+        "vi": "sự đỗ xe; {駐車|ちゅうしゃ}場: bãi đỗ xe, {駐車禁止|ちゅうしゃきんし}: cấm đỗ xe",
+        "audio": null
+      },
+      {
+        "id": "word-65",
+        "jp": "みちじゅん",
+        "kanji": "道順",
+        "romaji": "michijun",
+        "vi": "đường đi từng bước để đến nơi",
+        "audio": null
+      },
+      {
+        "id": "word-66",
+        "jp": "ほうめん",
+        "kanji": "方面",
+        "romaji": "houmen",
+        "vi": "hướng, phía (tàu đi về phía …): 東京方面",
+        "audio": null
+      },
+      {
+        "id": "word-67",
+        "jp": "めじるし",
+        "kanji": "目印",
+        "romaji": "mejirushi",
+        "vi": "vật làm mốc để nhận ra (tòa nhà, cửa hàng…)",
+        "audio": null
+      },
+      {
+        "id": "word-68",
+        "jp": "つきあたり",
+        "kanji": "突き当たり",
+        "romaji": "tsukiatari",
+        "vi": "cuối đường (chỗ không đi thẳng được nữa)",
+        "audio": null
+      },
+      {
+        "id": "word-69",
+        "jp": "まがりかど",
+        "kanji": "曲がり角",
+        "romaji": "magarikado",
+        "vi": "góc đường, chỗ rẽ",
+        "audio": null
+      },
+      {
+        "id": "word-70",
+        "jp": "むかいがわ",
+        "kanji": "向かい側",
+        "romaji": "mukaigawa",
+        "vi": "phía đối diện, bên kia đường",
+        "audio": null
+      },
+      {
+        "id": "word-71",
+        "jp": "てまえ",
+        "kanji": "手前",
+        "romaji": "temae",
+        "vi": "phía trước (khi chưa tới): 駅の手前 = chỗ gần tới ga",
+        "audio": null
+      },
+      {
+        "id": "word-72",
+        "jp": "ななめ",
+        "kanji": "斜め",
+        "romaji": "naname",
+        "vi": "chéo, xiên: {斜|なな}め前 = chếch phía trước",
+        "audio": null
+      },
+      {
+        "id": "word-73",
+        "jp": "とおりすぎる",
+        "kanji": "通り過ぎる",
+        "romaji": "toorisugiru",
+        "vi": "đi ngang qua; đi quá (chỗ cần đến)",
+        "audio": null
+      },
+      {
+        "id": "word-74",
+        "jp": "ひきかえす",
+        "kanji": "引き返す",
+        "romaji": "hikikaesu",
+        "vi": "quay lại theo đường cũ",
+        "audio": null
+      },
+      {
+        "id": "word-75",
+        "jp": "ほうがく",
+        "kanji": "方角",
+        "romaji": "hougaku",
+        "vi": "phương hướng (đông, tây, nam, bắc)",
+        "audio": null
+      },
+      {
+        "id": "word-76",
+        "jp": "ほうこう",
+        "kanji": "方向",
+        "romaji": "houkou",
+        "vi": "hướng, chiều đi",
+        "audio": null
+      },
+      {
+        "id": "word-77",
+        "jp": "はんたいがわ",
+        "kanji": "反対側",
+        "romaji": "hantaigawa",
+        "vi": "phía ngược lại, phía bên kia",
+        "audio": null
+      },
+      {
+        "id": "word-78",
+        "jp": "むかう",
+        "kanji": "向かう",
+        "romaji": "mukau",
+        "vi": "đi về phía, hướng tới",
+        "audio": null
+      },
+      {
+        "id": "word-79",
+        "jp": "きょり",
+        "kanji": "距離",
+        "romaji": "kyori",
+        "vi": "khoảng cách",
+        "audio": null
+      },
+      {
+        "id": "word-80",
+        "jp": "まよう",
+        "kanji": "迷う",
+        "romaji": "mayou",
+        "vi": "lạc (道に迷う); phân vân, lưỡng lự",
+        "audio": null
+      },
+      {
+        "id": "word-81",
+        "jp": "おとしもの",
+        "kanji": "落とし物",
+        "romaji": "otoshimono",
+        "vi": "đồ đánh rơi",
+        "audio": null,
+        "image": "/icons/vocab/purse.svg"
+      },
+      {
+        "id": "word-82",
+        "jp": "あみだな",
+        "kanji": "網棚",
+        "romaji": "amidana",
+        "vi": "giá để hành lý phía trên ghế trên tàu",
+        "audio": null,
+        "image": "/icons/vocab/luggage.svg"
+      },
+      {
+        "id": "word-83",
+        "jp": "あずかる",
+        "kanji": "預かる",
+        "romaji": "azukaru",
+        "vi": "nhận giữ, giữ hộ (đồ của người khác)",
+        "audio": null
+      },
+      {
+        "id": "word-84",
+        "jp": "とくちょう",
+        "kanji": "特徴",
+        "romaji": "tokuchou",
+        "vi": "đặc điểm (để nhận ra)",
+        "audio": null
+      },
+      {
+        "id": "word-85",
+        "jp": "もちぬし",
+        "kanji": "持ち主",
+        "romaji": "mochinushi",
+        "vi": "chủ của đồ vật",
+        "audio": null
+      },
+      {
+        "id": "word-86",
+        "jp": "おきわすれる",
+        "kanji": "置き忘れる",
+        "romaji": "okiwasureru",
+        "vi": "để quên (đồ ở đâu đó)",
+        "audio": null
+      },
+      {
+        "id": "word-87",
+        "jp": "こころあたり",
+        "kanji": "心当たり",
+        "romaji": "kokoroatari",
+        "vi": "điều nghĩ ra được, manh mối trong đầu (心当たりがある)",
+        "audio": null
+      },
+      {
+        "id": "word-88",
+        "jp": "ほかん",
+        "kanji": "保管",
+        "romaji": "hokan",
+        "vi": "sự cất giữ, bảo quản; {保管|ほかん}する",
+        "audio": null
+      },
+      {
+        "id": "word-89",
+        "jp": "みぶんしょうめいしょ",
+        "kanji": "身分証明書",
+        "romaji": "mibun shoumeisho",
+        "vi": "giấy tờ tùy thân",
+        "audio": null,
+        "image": "/icons/vocab/identification-card.svg"
+      },
+      {
+        "id": "word-90",
+        "jp": "なかみ",
+        "kanji": "中身",
+        "romaji": "nakami",
+        "vi": "đồ bên trong (túi, hộp)",
+        "audio": null
+      },
+      {
+        "id": "word-91",
+        "jp": "ふんしつ",
+        "kanji": "紛失",
+        "romaji": "funshitsu",
+        "vi": "sự đánh mất, thất lạc (cách nói trang trọng); {紛失|ふんしつ}する",
+        "audio": null
+      },
+      {
+        "id": "word-92",
+        "jp": "とどけでる",
+        "kanji": "届け出る",
+        "romaji": "todokederu",
+        "vi": "khai báo, báo (với cảnh sát, cơ quan)",
+        "audio": null
+      },
+      {
+        "id": "word-93",
+        "jp": "みおぼえ",
+        "kanji": "見覚え",
+        "romaji": "mioboe",
+        "vi": "cảm giác đã từng thấy (見覚えがある: trông quen)",
+        "audio": null
+      },
+      {
+        "id": "word-94",
+        "jp": "おとしぬし",
+        "kanji": "落とし主",
+        "romaji": "otoshinushi",
+        "vi": "người đánh rơi đồ",
+        "audio": null
+      },
+      {
+        "id": "word-95",
+        "jp": "てがかり",
+        "kanji": "手がかり",
+        "romaji": "tegakari",
+        "vi": "manh mối",
+        "audio": null
+      },
+      {
+        "id": "word-96",
+        "jp": "えきいん",
+        "kanji": "駅員",
+        "romaji": "ekiin",
+        "vi": "nhân viên nhà ga",
+        "audio": null
+      }
+    ],
+    "grammar": [
+      {
+        "id": "the-moment",
+        "pattern": "〜たとたん(に)",
+        "vi": "Vừa … thì lập tức (bất ngờ)",
+        "explain": "Cách nối: V thể た + とたん(に) (開いたとたん、着いたとたんに). Nghĩa: ngay lúc A vừa xảy ra thì B xảy ra, thường là điều bất ngờ, ngoài dự tính. A thường là hành động diễn ra trong chốc lát (開く、出る、座る、乗る…). Hạn chế: B là việc người nói chứng kiến hoặc tự xảy ra ngoài ý muốn; không dùng cho hành động có chủ ý của chính người nói, và không dùng với ý chí, rủ rê, nhờ vả hay mệnh lệnh (không nói 駅に着いたとたん、電話してください). Vì vậy câu thường ở thì quá khứ. Khác 〜たら (N4): たら nêu điều kiện hoặc lúc phát hiện, vế sau dùng được ý chí (駅に着いたら電話してください) và không có sắc thái bất ngờ, ngay tức khắc. Dùng được cả khi nói lẫn viết.",
+        "examples": [
+          {
+            "jp": "電車のドアが開いたとたん、たくさんの人が降りてきた。",
+            "vi": "Cửa tàu vừa mở là rất nhiều người ùa xuống.",
+            "audio": null
+          },
+          {
+            "jp": "席に座ったとたんに、電車が急に止まった。",
+            "vi": "Tôi vừa ngồi xuống ghế thì tàu đột ngột dừng lại.",
+            "audio": null
+          },
+          {
+            "jp": "電車を降りたとたん、{網棚|あみだな}にかばんを置き忘れたことに気がついた。",
+            "vi": "Vừa xuống tàu, tôi nhận ra mình đã để quên túi trên giá hành lý.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "depending-on",
+        "pattern": "〜によって／〜による",
+        "vi": "Tùy theo …; do …; bằng …",
+        "explain": "Cách nối: N + によって + V; N + による + N; N + によっては. Có bốn cách dùng: (1) tùy theo, vế sau là 違う、変わる、さまざまだ (区間によって{運賃|うんちん}が違う); によっては = tùy trường hợp, có khi … (天気によっては運休することもある); (2) nguyên nhân, hay gặp trong thông báo, tin tức ({事故|じこ}によって電車が止まった、大雪による{遅延|ちえん}); (3) phương tiện, cách làm (バスによる{振替輸送|ふりかえゆそう}: chở thay bằng xe buýt); (4) chỉ người làm trong câu bị động (N4), chủ yếu với việc tạo ra, viết, phát hiện (この地図は学生たちによって作られた). Nghĩa (2) và (3) là văn trang trọng; khi nói thường dùng で (大雪で遅れた、バスで行く). Dạng による đứng trước danh từ; ở cuối câu, 〜による／〜によります nghĩa là \"còn tùy\" (人による: tùy người).",
+        "examples": [
+          {
+            "jp": "{定期券|ていきけん}の値段は、区間と期間によって違う。",
+            "vi": "Giá vé tháng khác nhau tùy theo đoạn tuyến và thời hạn.",
+            "audio": null
+          },
+          {
+            "jp": "大雪による{遅延|ちえん}で、会社に一時間遅れて着いた。",
+            "vi": "Vì tàu chậm do tuyết lớn, tôi đến công ty muộn một tiếng.",
+            "audio": null
+          },
+          {
+            "jp": "{路線|ろせん}によっては、終電が十二時前に出てしまう。",
+            "vi": "Tùy tuyến, có tuyến chuyến tàu cuối đã chạy trước 12 giờ đêm.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "thanks-to",
+        "pattern": "〜おかげで",
+        "vi": "Nhờ … mà (kết quả tốt)",
+        "explain": "Cách nối: N + の + おかげで; V／Aい thể thường + おかげで; Aな + な + おかげで; cuối câu là 〜おかげだ. Nghĩa: nhờ A mà có kết quả tốt B; có sắc thái biết ơn người hoặc điều mang lại kết quả đó. Khác 〜せいで: せいで dùng khi kết quả xấu và có ý trách. Nếu dùng おかげで cho kết quả xấu thì là mỉa mai (君のおかげで、遅刻したよ: nhờ cậu cả đấy, tôi bị muộn rồi). Câu quen thuộc おかげさまで dùng để đáp khi được hỏi thăm. Dùng được cả khi nói lẫn viết.",
+        "examples": [
+          {
+            "jp": "地図アプリのおかげで、初めての町でも迷わなかった。",
+            "vi": "Nhờ ứng dụng bản đồ mà ở thành phố lần đầu đến tôi cũng không bị lạc.",
+            "audio": null
+          },
+          {
+            "jp": "{快速|かいそく}に乗れたおかげで、約束の時間に間に合った。",
+            "vi": "Nhờ lên kịp tàu nhanh mà tôi đến đúng giờ hẹn.",
+            "audio": null
+          },
+          {
+            "jp": "駅にエレベーターができたおかげで、大きな{荷物|にもつ}があっても楽になった。",
+            "vi": "Nhờ ga có thang máy mà mang hành lý to cũng nhàn hơn.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "because-of-bad",
+        "pattern": "〜せいで／〜せいか",
+        "vi": "Tại … mà (kết quả xấu) / có lẽ tại …",
+        "explain": "Cách nối: giống おかげで: N + の + せいで; V／Aい thể thường + せいで; Aな + な + せいで; cuối câu là 〜せいだ. Nghĩa: tại A mà xảy ra kết quả xấu B, có ý đổ lỗi cho A. 〜せいか = có lẽ tại A, khi người nói không chắc chắn về nguyên nhân; せいか chủ yếu đi với kết quả không tốt, đôi khi với kết quả trung tính (気のせいか: chắc tại mình tưởng tượng). Khác 〜おかげで: kết quả tốt. 〜のせいにする = đổ lỗi cho. Vì mang cảm xúc trách móc nên thông báo trang trọng không dùng せいで mà dùng 〜のため、〜による.",
+        "examples": [
+          {
+            "jp": "{事故|じこ}のせいで、高速道路が二時間も{渋滞|じゅうたい}した。",
+            "vi": "Tại tai nạn mà đường cao tốc tắc những hai tiếng.",
+            "audio": null
+          },
+          {
+            "jp": "ゆうべ遅くまで起きていたせいか、今朝は電車で乗り過ごしてしまった。",
+            "vi": "Có lẽ tại tối qua thức khuya mà sáng nay tôi ngồi tàu quá ga.",
+            "audio": null
+          },
+          {
+            "jp": "雪のせいで、始発から電車が運休している。",
+            "vi": "Tại tuyết mà từ chuyến đầu tiên tàu đã ngừng chạy.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "refuse-to",
+        "pattern": "〜ようとしない",
+        "vi": "(Người khác) không chịu …, nhất định không …",
+        "explain": "Cách nối: V thể ý chí (〜よう／〜おう) + としない; quá khứ: 〜ようとしなかった. Nghĩa: người khác nhất định không chịu làm điều mà người nói cho là nên làm, dù được khuyên hoặc có lý do để làm. Chủ ngữ thường là ngôi thứ ba; không dùng để nói ý muốn hiện tại của chính mình. Khác 〜ない: 聞かない chỉ nêu sự thật là không hỏi; 聞こうとしない cho thấy người ấy có thể làm mà không chịu làm, và người nói không hài lòng. Với だれも (だれも〜ようとしなかった) nghĩa là không ai chịu làm. Khác 〜(よ)うとする (mẫu 8): định, cố làm. Dùng được cả khi nói lẫn viết.",
+        "examples": [
+          {
+            "jp": "電車は{混|こ}んでいるのに、ドアの前の人は{奥|おく}へ動こうとしない。",
+            "vi": "Tàu đông thế mà người đứng trước cửa nhất định không chịu dịch vào trong.",
+            "audio": null
+          },
+          {
+            "jp": "弟は何度言っても、自転車にかぎをかけようとしない。",
+            "vi": "Nói bao nhiêu lần rồi mà em trai tôi vẫn không chịu khóa xe đạp.",
+            "audio": null
+          },
+          {
+            "jp": "父は道に迷っても、だれにも道を聞こうとしない。",
+            "vi": "Bố tôi có lạc đường cũng nhất định không chịu hỏi ai.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "from-through",
+        "pattern": "〜から〜にかけて",
+        "vi": "Trong khoảng từ … đến … (không rõ ranh giới)",
+        "explain": "Cách nối: N1 (thời gian, nơi chốn) + から + N2 + にかけて; trước danh từ: 〜から〜にかけての N. Nghĩa: trong suốt một khoảng từ N1 đến N2, không chỉ rõ chính xác lúc (chỗ) bắt đầu và kết thúc. Hay dùng cho thời tiết, giao thông, sự việc lan ra hoặc kéo dài (今夜から明日の朝にかけて雪が降る). Không dùng cho một hành động có giờ giấc rõ ràng của một người (không nói 九時から五時にかけて働く). Khác 〜から〜まで (N5): まで có mốc bắt đầu và kết thúc rõ (九時から五時まで働く). Dùng được cả khi nói lẫn viết; rất hay gặp trong dự báo thời tiết và thông báo giao thông.",
+        "examples": [
+          {
+            "jp": "夕方から夜にかけて、駅前の道路は毎日{渋滞|じゅうたい}する。",
+            "vi": "Từ chiều tối đến đêm, đường trước ga ngày nào cũng tắc.",
+            "audio": null
+          },
+          {
+            "jp": "今夜から明日の朝にかけて、大雪で電車が遅れるかもしれません。",
+            "vi": "Từ đêm nay đến sáng mai, tàu có thể bị chậm vì tuyết lớn.",
+            "audio": null
+          },
+          {
+            "jp": "関東から東北にかけての広い{地域|ちいき}で、強い風が吹いている。",
+            "vi": "Gió mạnh đang thổi trên một vùng rộng từ Kanto đến Tohoku.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "along",
+        "pattern": "〜に沿って",
+        "vi": "Dọc theo …; theo đúng …",
+        "explain": "Cách nối: N + に{沿|そ}って + V; trước danh từ: N + に{沿|そ}った + N, hoặc N + {沿|ぞ}いの + N (川{沿|ぞ}いの道). Nghĩa: (1) dọc theo một thứ kéo dài như sông, con đường, đường ray, bờ biển ({線路|せんろ}に{沿|そ}って歩く); (2) theo đúng, không lệch khỏi một kế hoạch, chỉ dẫn, mong muốn có sẵn (計画に{沿|そ}って進める、{矢印|やじるし}に{沿|そ}ってお進みください). Khác 〜を通って: を通って là đi xuyên qua một nơi (公園を通って駅へ行く), còn に{沿|そ}って là đi song song bên cạnh. Khác 〜にしたがって (bài 11): にしたがって là làm theo mệnh lệnh, quy định; に{沿|そ}って ở nghĩa (2) nhấn mạnh bám sát một khuôn khổ có sẵn. Nghĩa (2) hơi trang trọng, hay gặp trong biển báo, thông báo.",
+        "examples": [
+          {
+            "jp": "{線路|せんろ}に{沿|そ}って十分ほど歩くと、次の駅が見えてくる。",
+            "vi": "Đi bộ dọc đường ray khoảng mười phút là thấy ga tiếp theo.",
+            "audio": null
+          },
+          {
+            "jp": "出口へは、{矢印|やじるし}に{沿|そ}ってお進みください。",
+            "vi": "Ra lối ra, xin quý khách đi theo mũi tên.",
+            "audio": null
+          },
+          {
+            "jp": "市の計画に{沿|そ}って、駅前に広い歩道が作られた。",
+            "vi": "Theo đúng kế hoạch của thành phố, một vỉa hè rộng đã được làm trước ga.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "about-to-try",
+        "pattern": "〜(よ)うとする",
+        "vi": "Định … thì …; cố …",
+        "explain": "Cách nối: V thể ý chí (〜よう／〜おう) + とする. Nghĩa: (1) cố làm, thử làm, thường là không thành (ドアを開けようとしたが、開かなかった); (2) định làm, đúng lúc sắp làm thì có việc khác xen vào: 〜ようとしたとき／〜ようとしたら; (3) với chủ ngữ không phải người: sắp … (電車が発車しようとしている). Khác 〜(よ)うと思う (N4): chỉ là ý định trong đầu, chưa bắt tay làm; (よ)うとする là đã bắt đầu hành động hoặc ở ngay sát lúc làm. Khác 〜てみる (N4): てみる là làm thật để xem kết quả. Dạng phủ định 〜ようとしない là mẫu 5 (không chịu). Dùng được cả khi nói lẫn viết.",
+        "examples": [
+          {
+            "jp": "バスを降りようとしたら、運転手さんに呼び止められた。",
+            "vi": "Tôi định xuống xe buýt thì bị bác tài gọi lại.",
+            "audio": null
+          },
+          {
+            "jp": "何度も思い出そうとしたが、どこで{傘|かさ}を置き忘れたのか分からない。",
+            "vi": "Tôi cố nhớ lại mấy lần mà vẫn không biết đã để quên ô ở đâu.",
+            "audio": null
+          },
+          {
+            "jp": "発車しようとしている電車に、男の人が走って乗った。",
+            "vi": "Một người đàn ông chạy lên con tàu đang sắp chuyển bánh.",
+            "audio": null
+          }
+        ]
+      }
+    ],
+    "slides": [
+      {
+        "id": "title",
+        "type": "title",
+        "jp": "{第|だい}４{課|か}　交通と{移動|いどう}",
+        "vi": "Bài 4 · Giao thông và đi lại"
+      },
+      {
+        "id": "train-1",
+        "type": "vocab",
+        "refs": ["word-1", "word-2", "word-3", "word-4", "word-5", "word-6", "word-7", "word-8"]
+      },
+      {
+        "id": "train-2",
+        "type": "vocab",
+        "refs": [
+          "word-9",
+          "word-10",
+          "word-11",
+          "word-12",
+          "word-13",
+          "word-14",
+          "word-15",
+          "word-16"
+        ]
+      },
+      {
+        "id": "delay-1",
+        "type": "vocab",
+        "refs": [
+          "word-17",
+          "word-18",
+          "word-19",
+          "word-20",
+          "word-21",
+          "word-22",
+          "word-23",
+          "word-24"
+        ]
+      },
+      {
+        "id": "delay-2",
+        "type": "vocab",
+        "refs": [
+          "word-25",
+          "word-26",
+          "word-27",
+          "word-28",
+          "word-29",
+          "word-30",
+          "word-31",
+          "word-32"
+        ]
+      },
+      {
+        "id": "ticket-1",
+        "type": "vocab",
+        "refs": [
+          "word-33",
+          "word-34",
+          "word-35",
+          "word-36",
+          "word-37",
+          "word-38",
+          "word-39",
+          "word-40"
+        ]
+      },
+      {
+        "id": "ticket-2",
+        "type": "vocab",
+        "refs": [
+          "word-41",
+          "word-42",
+          "word-43",
+          "word-44",
+          "word-45",
+          "word-46",
+          "word-47",
+          "word-48"
+        ]
+      },
+      {
+        "id": "road-1",
+        "type": "vocab",
+        "refs": [
+          "word-49",
+          "word-50",
+          "word-51",
+          "word-52",
+          "word-53",
+          "word-54",
+          "word-55",
+          "word-56"
+        ]
+      },
+      {
+        "id": "road-2",
+        "type": "vocab",
+        "refs": [
+          "word-57",
+          "word-58",
+          "word-59",
+          "word-60",
+          "word-61",
+          "word-62",
+          "word-63",
+          "word-64"
+        ]
+      },
+      {
+        "id": "direction-1",
+        "type": "vocab",
+        "refs": [
+          "word-65",
+          "word-66",
+          "word-67",
+          "word-68",
+          "word-69",
+          "word-70",
+          "word-71",
+          "word-72"
+        ]
+      },
+      {
+        "id": "direction-2",
+        "type": "vocab",
+        "refs": [
+          "word-73",
+          "word-74",
+          "word-75",
+          "word-76",
+          "word-77",
+          "word-78",
+          "word-79",
+          "word-80"
+        ]
+      },
+      {
+        "id": "lost-1",
+        "type": "vocab",
+        "refs": [
+          "word-81",
+          "word-82",
+          "word-83",
+          "word-84",
+          "word-85",
+          "word-86",
+          "word-87",
+          "word-88"
+        ]
+      },
+      {
+        "id": "lost-2",
+        "type": "vocab",
+        "refs": [
+          "word-89",
+          "word-90",
+          "word-91",
+          "word-92",
+          "word-93",
+          "word-94",
+          "word-95",
+          "word-96"
+        ]
+      },
+      {
+        "id": "kanji",
+        "type": "table",
+        "title": "Kanji của bài (1/2)",
+        "columns": ["Chữ và âm Hán Việt", "Từ", "Cách đọc"],
+        "rows": [
+          ["船 · Thuyền", "船、風船", "ふね、ふうせん"],
+          ["路 · Lộ", "道路、通路", "どうろ、つうろ"],
+          ["追 · Truy", "追い越す、追加", "おいこす、ついか"],
+          ["返 · Phản", "返す、引き返す", "かえす、ひきかえす"],
+          ["飛 · Phi", "飛び出す、飛行機", "とびだす、ひこうき"],
+          ["渡 · Độ", "渡る、渡す", "わたる、わたす"],
+          ["突 · Đột", "突き当たり、突然", "つきあたり、とつぜん"],
+          ["途 · Đồ", "途中、途中下車", "とちゅう、とちゅうげしゃ"],
+          ["越 · Việt", "乗り越し、引っ越す", "のりこし、ひっこす"],
+          ["込 · Nhập (chữ Nhật tự tạo)", "込み合う、申し込む", "こみあう、もうしこむ"],
+          ["戻 · Lệ", "戻る、払い戻し", "もどる、はらいもどし"]
+        ]
+      },
+      {
+        "id": "kanji-2",
+        "type": "table",
+        "title": "Kanji của bài (2/2)",
+        "columns": ["Chữ và âm Hán Việt", "Từ", "Cách đọc"],
+        "rows": [
+          ["到 · Đáo", "到着", "とうちゃく"],
+          ["速 · Tốc", "速度、高速道路", "そくど、こうそくどうろ"],
+          ["過 · Quá", "通過、通り過ぎる、乗り過ごす", "つうか、とおりすぎる、のりすごす"],
+          ["号 · Hiệu", "番号、信号", "ばんごう、しんごう"],
+          ["降 · Giáng", "降りる、以降", "おりる、いこう"],
+          ["落 · Lạc", "落とし物、落とし主", "おとしもの、おとしぬし"],
+          ["押 · Áp", "押す、押し入れ", "おす、おしいれ"],
+          ["席 · Tịch", "座席、指定席、自由席", "ざせき、していせき、じゆうせき"],
+          ["座 · Tọa", "座る、座席", "すわる、ざせき"],
+          ["列 · Liệt", "列、列車、行列", "れつ、れっしゃ、ぎょうれつ"],
+          ["向 · Hướng", "向かう、向かい側、方向", "むかう、むかいがわ、ほうこう"]
+        ]
+      },
+      {
+        "id": "slide-the-moment",
+        "type": "grammar",
+        "ref": "the-moment"
+      },
+      {
+        "id": "example-the-moment",
+        "type": "example",
+        "ref": "the-moment",
+        "reveal": true
+      },
+      {
+        "id": "slide-depending-on",
+        "type": "grammar",
+        "ref": "depending-on"
+      },
+      {
+        "id": "example-depending-on",
+        "type": "example",
+        "ref": "depending-on",
+        "reveal": true
+      },
+      {
+        "id": "slide-thanks-to",
+        "type": "grammar",
+        "ref": "thanks-to"
+      },
+      {
+        "id": "example-thanks-to",
+        "type": "example",
+        "ref": "thanks-to",
+        "reveal": true
+      },
+      {
+        "id": "slide-because-of-bad",
+        "type": "grammar",
+        "ref": "because-of-bad"
+      },
+      {
+        "id": "example-because-of-bad",
+        "type": "example",
+        "ref": "because-of-bad",
+        "reveal": true
+      },
+      {
+        "id": "slide-refuse-to",
+        "type": "grammar",
+        "ref": "refuse-to"
+      },
+      {
+        "id": "example-refuse-to",
+        "type": "example",
+        "ref": "refuse-to",
+        "reveal": true
+      },
+      {
+        "id": "slide-from-through",
+        "type": "grammar",
+        "ref": "from-through"
+      },
+      {
+        "id": "example-from-through",
+        "type": "example",
+        "ref": "from-through",
+        "reveal": true
+      },
+      {
+        "id": "slide-along",
+        "type": "grammar",
+        "ref": "along"
+      },
+      {
+        "id": "example-along",
+        "type": "example",
+        "ref": "along",
+        "reveal": true
+      },
+      {
+        "id": "slide-about-to-try",
+        "type": "grammar",
+        "ref": "about-to-try"
+      },
+      {
+        "id": "example-about-to-try",
+        "type": "example",
+        "ref": "about-to-try",
+        "reveal": true
+      },
+      {
+        "id": "contrast",
+        "type": "table",
+        "title": "Phân biệt các mẫu dễ nhầm",
+        "columns": ["Mẫu", "Ý chính", "Ví dụ"],
+        "rows": [
+          [
+            "〜たとたん(に)",
+            "Vừa A thì B xảy ra ngay, bất ngờ; B không phải ý chí người nói",
+            "ドアが開いたとたん、人が降りてきた。"
+          ],
+          [
+            "〜たら",
+            "Khi, nếu A thì B; B dùng được ý chí, không nhấn mạnh bất ngờ (N4)",
+            "駅に着いたら、電話してください。"
+          ],
+          [
+            "〜によって／〜による",
+            "Tùy theo; do (văn viết); bằng (văn viết)",
+            "区間によって{運賃|うんちん}が違う。"
+          ],
+          [
+            "Nによって Vられる",
+            "Chỉ người làm trong câu bị động (N4)",
+            "この地図は学生たちによって作られた。"
+          ],
+          [
+            "〜おかげで",
+            "Nhờ … (kết quả tốt, biết ơn)",
+            "友達が起こしてくれたおかげで、間に合った。"
+          ],
+          [
+            "〜せいで／〜せいか",
+            "Tại … (kết quả xấu, trách) / có lẽ tại …",
+            "{事故|じこ}のせいで{渋滞|じゅうたい}した。"
+          ],
+          ["〜ようとしない", "(Người khác) nhất định không chịu …", "兄は人の話を聞こうとしない。"],
+          ["〜(よ)うとする", "Định, cố …; ngay lúc sắp …", "乗ろうとしたとき、ドアが閉まった。"],
+          ["〜(よ)うと思う", "Chỉ là ý định trong đầu (N4)", "来年、車を買おうと思う。"],
+          [
+            "〜から〜にかけて",
+            "Trong khoảng từ … đến …, ranh giới không rõ",
+            "今夜から明日にかけて雪が降る。"
+          ],
+          ["〜から〜まで", "Mốc bắt đầu, kết thúc rõ ràng (N5)", "九時から五時まで働く。"],
+          ["〜に{沿|そ}って", "Dọc theo; theo đúng (kế hoạch, chỉ dẫn)", "川に{沿|そ}って歩く。"]
+        ]
+      },
+      {
+        "id": "reading",
+        "type": "note",
+        "title": "Đọc thông báo: đoạn nào ngừng chạy, đi bằng gì?",
+        "body": "さくら{線|せん}をご利用のお客様へ\n{線路|せんろ}工事による運休のお知らせ\n\n２月13日（土）・14日（日）の２日間、{線路|せんろ}工事のため、みどり駅〜ひかり駅の区間で、終日運転を見合わせます。\nこの区間では、{臨時|りんじ}バスを運行します。バスは、みどり駅東口とひかり駅西口から、20分おきに出ます。{乗車券|じょうしゃけん}・{定期券|ていきけん}をお持ちのお客様は、そのままバスにご乗車いただけます。\nみどり駅より手前の区間と、ひかり駅から先の区間は、いつもどおり運行します。時刻も変わりません。\nバスは電車より時間がかかりますので、早めにお出かけください。\n\nさくら{鉄道|てつどう}\n\nGạch chân đoạn ngừng chạy và ngày, phương tiện thay thế, ai được lên xe buýt bằng vé đang có, và những gì vẫn giữ nguyên như cũ."
+      },
+      {
+        "id": "reading-timetable",
+        "type": "table",
+        "title": "Đọc bảng giờ tàu: みなと駅 → さくら空港　平日の朝の時刻表と{運賃|うんちん}",
+        "columns": ["種類", "みなと駅 発", "空港 着", "{運賃|うんちん}", "{特急券|とっきゅうけん}"],
+        "rows": [
+          ["{各駅停車|かくえきていしゃ}", "7:05", "8:20", "650円", "いりません"],
+          ["{快速|かいそく}", "7:15", "8:05", "650円", "いりません"],
+          ["特急つばさ１号", "7:30", "8:00", "650円", "500円"],
+          ["{各駅停車|かくえきていしゃ}", "7:35", "8:50", "650円", "いりません"],
+          ["{快速|かいそく}", "7:45", "8:35", "650円", "いりません"],
+          ["特急つばさ３号", "8:00", "8:30", "650円", "500円"],
+          ["空港バス", "7:40", "8:40", "1,000円", "いりません"]
+        ]
+      },
+      {
+        "id": "reading-timetable-notes",
+        "type": "note",
+        "title": "Bảng giờ tàu (tiếp): lưu ý",
+        "body": "※ICカードで乗ると、電車の{運賃|うんちん}は640円です。\n※特急は全席指定席です。{特急券|とっきゅうけん}は、乗る前に駅の{券売機|けんばいき}か窓口でお買い求めください。車内で買うと760円になります。\n※空港バスは、道路が込んでいると遅れることがあります。\n\nChọn chuyến theo giờ phải đến, có phải trả {特急券|とっきゅうけん} hay không, và tính tiền khi đi bằng thẻ IC hoặc vé giấy."
+      },
+      {
+        "id": "reading-column",
+        "type": "note",
+        "title": "Đọc bài viết ngắn: đi làm sớm một tiếng",
+        "body": "以前は毎朝８時の電車で{通勤|つうきん}していたが、{満員|まんいん}電車で本も読めず、会社に着くころにはいつも疲れていた。そこで先月から、会社の{時差|じさ}{通勤|つうきん}の{制度|せいど}を使って、家を１時間早く出ることにした。家の近くの駅は始発駅なので、この時間なら座れる。座席で日本語の勉強ができるようになったし、帰りも１時間早くなった。朝早く起きるのは大変だが、前より疲れなくなった。\n\nTrước đây người viết gặp vấn đề gì, đã đổi cách đi làm thế nào sau そこで, và điều gì tốt hơn, điều gì vẫn vất vả?"
+      },
+      {
+        "id": "dialogue",
+        "type": "dialogue",
+        "title": "Hỏi đường ở nhà ga",
+        "reveal": false,
+        "lines": [
+          {
+            "speaker": "Lan",
+            "jp": "すみません、さくら美術館へ行きたいんですが、どの出口から出ればいいですか。",
+            "vi": "Xin lỗi, tôi muốn đến bảo tàng mỹ thuật Sakura, nên ra lối nào ạ?"
+          },
+          {
+            "speaker": "駅員",
+            "jp": "美術館でしたら、東口が一番近いですよ。",
+            "vi": "Nếu là bảo tàng thì lối ra phía Đông gần nhất ạ."
+          },
+          {
+            "speaker": "Lan",
+            "jp": "東口を出てから、どう行けばいいでしょうか。",
+            "vi": "Ra lối Đông rồi thì đi thế nào ạ?"
+          },
+          {
+            "speaker": "駅員",
+            "jp": "出たら、{線路|せんろ}に{沿|そ}って三分ほど歩いてください。突き当たりを左に曲がると、大きな公園があります。",
+            "vi": "Ra khỏi ga thì chị đi dọc đường ray khoảng ba phút. Đến cuối đường rẽ trái là có một công viên lớn."
+          },
+          {
+            "speaker": "Lan",
+            "jp": "公園ですね。何か{目印|めじるし}はありますか。",
+            "vi": "Công viên ạ. Có gì làm mốc không ạ?"
+          },
+          {
+            "speaker": "駅員",
+            "jp": "公園の向かい側に、赤い{屋根|やね}の{郵便局|ゆうびんきょく}があります。美術館は、その{隣|となり}です。",
+            "vi": "Đối diện công viên có bưu điện mái đỏ. Bảo tàng ở ngay cạnh đó."
+          },
+          {
+            "speaker": "Lan",
+            "jp": "よく分かりました。ありがとうございます。",
+            "vi": "Tôi hiểu rồi. Cảm ơn anh."
+          },
+          {
+            "speaker": "駅員",
+            "jp": "いえ。もし迷ったら、{郵便局|ゆうびんきょく}で聞いてみてくださいね。",
+            "vi": "Không có gì. Nếu lạc thì chị thử hỏi ở bưu điện nhé."
+          }
+        ]
+      },
+      {
+        "id": "dialogue-delay",
+        "type": "dialogue",
+        "title": "Tàu chậm, sắp trễ hẹn",
+        "reveal": false,
+        "lines": [
+          {
+            "speaker": "Hoa",
+            "jp": "もしもし、ケンタ？ごめん、約束の時間に間に合いそうにないの。",
+            "vi": "Alo, Kenta à? Xin lỗi, chắc mình không kịp giờ hẹn rồi."
+          },
+          {
+            "speaker": "Kenta",
+            "jp": "どうしたの？電車が遅れてるの？",
+            "vi": "Sao thế? Tàu chậm à?"
+          },
+          {
+            "speaker": "Hoa",
+            "jp": "うん。前の駅で車両が{故障|こしょう}したせいで、もう二十分も止まってるの。",
+            "vi": "Ừ. Tại một toa tàu bị hỏng ở ga trước mà tàu dừng đã hai mươi phút rồi."
+          },
+          {
+            "speaker": "Kenta",
+            "jp": "大変だね。{振替輸送|ふりかえゆそう}はやってないの？",
+            "vi": "Mệt nhỉ. Không có chở thay bằng tuyến khác à?"
+          },
+          {
+            "speaker": "Hoa",
+            "jp": "やってるけど、駅を出ようとしたら、{改札|かいさつ}がすごく込み合ってて……。",
+            "vi": "Có, nhưng lúc mình định ra khỏi ga thì cửa soát vé đông nghẹt…"
+          },
+          {
+            "speaker": "Kenta",
+            "jp": "そうか。無理しないで、運転{再開|さいかい}を待ったほうがいいかもね。",
+            "vi": "Vậy à. Đừng cố, có lẽ đợi tàu chạy lại thì hơn."
+          },
+          {
+            "speaker": "Hoa",
+            "jp": "あ、今「まもなく発車します」ってアナウンスがあった！動いたら{連絡|れんらく}するね。",
+            "vi": "A, vừa có thông báo \"tàu sắp chạy\"! Tàu chạy rồi mình báo nhé."
+          },
+          {
+            "speaker": "Kenta",
+            "jp": "{了解|りょうかい}。駅に着いたら、{改札|かいさつ}の前で待ってるよ。",
+            "vi": "OK. Tới ga thì mình đợi trước cửa soát vé nhé."
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "type": "quiz",
+        "ref": "u04-grammar-the-moment"
+      },
+      {
+        "id": "quiz-because-of",
+        "type": "quiz",
+        "ref": "u04-grammar-because-of-bad"
+      },
+      {
+        "id": "listening",
+        "type": "note",
+        "title": "Nghe: hướng dẫn ở nhà ga, ý kiến và câu hỏi ngắn",
+        "body": "Ở bài này, câu nghe xoay quanh đi lại. Khi nghe nhân viên nhà ga hướng dẫn, ghi theo thứ tự: tàu có chạy không, đi bằng gì thay, ai được dùng cách đó, và việc phải làm trước tiên (まず、〜前に). Khi nghe ý kiến, phân biệt điều người nói lo lúc đầu (最初は…心配でした) với điều họ nghĩ bây giờ (でも、…).\n\nỞ đề N3, {課題理解|かだいりかい} hỏi việc phải làm trước tiên hoặc tiếp theo; {概要理解|がいようりかい} hỏi ý chính và chỉ đọc lựa chọn trong audio; {発話表現|はつわひょうげん} chọn câu nói hợp với tình huống; {即時応答|そくじおうとう} chọn câu đáp hợp nhất ngay sau một câu nói.",
+        "teacherNotes": "Bài có 4 câu nghe N3 (課題理解, 概要理解, 発話表現, 即時応答). Kịch bản ở content/listening/n3-units.json; chép vào bài sau khi đã tạo audio."
+      }
+    ],
+    "questions": [
+      {
+        "id": "u04-reading-zaseki",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "この電車の[[座席]]は、全部指定席です。",
+        "options": ["ざいせき", "ざせき", "ざぜき", "すわせき"],
+        "answer": [1],
+        "explain": "座席（ざせき）: ghế ngồi. 座 đọc ざ, 席 đọc せき (không đục). Câu: Ghế trên tàu này đều là ghế đặt trước. ざいせき thêm い, đó là cách đọc của {在籍|ざいせき} (có tên trong danh sách), từ khác; ざぜき thêm dấu đục vào せき; すわせき ghép âm Kun すわ(る) với せき, không có từ này.",
+        "points": 1,
+        "tags": ["n3-unit-04", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u04-reading-touchaku",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "台風のため、飛行機の[[到着]]が二時間遅れた。",
+        "options": ["とうじゃく", "とちゃく", "どうちゃく", "とうちゃく"],
+        "answer": [3],
+        "explain": "到着（とうちゃく）: sự đến nơi. 到 đọc とう (trường âm, không đục), 着 đọc ちゃく. Câu: Vì bão, máy bay đến muộn hai tiếng. とうじゃく thêm dấu đục vào ちゃく; とちゃく thiếu trường âm; どうちゃく thêm dấu đục vào とう.",
+        "points": 1,
+        "tags": ["n3-unit-04", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u04-reading-tsuuka",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "この電車は、次の駅を[[通過]]します。",
+        "options": ["つうか", "つうが", "とおか", "つか"],
+        "answer": [0],
+        "explain": "通過（つうか）: chạy qua mà không dừng. 通 đọc つう, 過 đọc か (không đục). Câu: Tàu này chạy qua ga tiếp theo mà không dừng. つうが thêm dấu đục; とおか dùng âm Kun とお(る) của 通, không ghép với か; つか thiếu trường âm.",
+        "points": 1,
+        "tags": ["n3-unit-04", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u04-reading-oikosu",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "前の車を[[追い越す]]ときは、よく注意してください。",
+        "options": ["ついこす", "おいごす", "おいこす", "おこす"],
+        "answer": [2],
+        "explain": "追い越す（おいこす）: vượt lên xe phía trước. 追い đọc âm Kun おい, 越す đọc こす (không đục). Câu: Khi vượt xe phía trước, hãy chú ý cẩn thận. ついこす dùng âm On つい của 追 (như 追加), không dùng trong từ này; おいごす thêm dấu đục vào こす; おこす thiếu い, thành từ khác (起こす: đánh thức).",
+        "points": 1,
+        "tags": ["n3-unit-04", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u04-reading-houkou",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "駅とは反対の[[方向]]に歩いてしまった。",
+        "options": ["ほうごう", "ほうこう", "ほこう", "ほうむき"],
+        "answer": [1],
+        "explain": "方向（ほうこう）: hướng, chiều đi. 方 đọc ほう, 向 đọc こう (không đục). Câu: Tôi lỡ đi theo hướng ngược với nhà ga. ほうごう thêm dấu đục; ほこう thiếu trường âm, là cách đọc của 歩行 (đi bộ); ほうむき ghép âm Kun むき của 向, không có từ này.",
+        "points": 1,
+        "tags": ["n3-unit-04", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u04-reading-gyouretsu",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "駅前のバス{停|てい}に、長い[[行列]]ができている。",
+        "options": ["こうれつ", "ぎょれつ", "ぎょうれい", "ぎょうれつ"],
+        "answer": [3],
+        "explain": "行列（ぎょうれつ）: hàng người xếp hàng. 行 ở đây đọc ぎょう (như 行事), 列 đọc れつ. Câu: Ở bến xe buýt trước ga đang có một hàng người dài. こうれつ dùng cách đọc こう của 行 (như 旅行), không dùng trong từ này; ぎょれつ thiếu trường âm; ぎょうれい đọc nhầm 列 thành れい.",
+        "points": 1,
+        "tags": ["n3-unit-04", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u04-write-modoru",
+        "type": "choice",
+        "instruction": "問題２　＿＿＿のことばを漢字で書くとき、最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "忘れ物に気がついて、家に[[もどった]]。",
+        "options": ["涙った", "房った", "戻った", "戸った"],
+        "answer": [2],
+        "explain": "もどる = 戻る: quay lại. 戻 = {戸|と} ở trên, 大 ở dưới. Câu: Nhận ra quên đồ nên tôi quay lại nhà. {涙|なみだ} (Lệ: nước mắt) có thêm bộ 氵; {房|ぼう} (Phòng) có 方 ở dưới {戸|と}; {戸|と} (Hộ: cánh cửa) thiếu 大. Không chữ nào trong ba chữ đó đọc là もど(る).",
+        "points": 1,
+        "tags": ["n3-unit-04", "jlpt:n3", "orthography"]
+      },
+      {
+        "id": "u04-write-wataru",
+        "type": "choice",
+        "instruction": "問題２　＿＿＿のことばを漢字で書くとき、最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "信号が青になってから、道を[[わたって]]ください。",
+        "options": ["渡って", "度って", "波って", "液って"],
+        "answer": [0],
+        "explain": "わたる = 渡る: băng qua (đường, sông). 渡 = 氵 + 度. Câu: Hãy sang đường sau khi đèn chuyển xanh. 度 (Độ: lần, độ) thiếu bộ 氵; {波|なみ} (Ba: sóng) và {液|えき} (Dịch: chất lỏng) cũng có 氵 nhưng phần bên phải khác, không đọc là わた(る).",
+        "points": 1,
+        "tags": ["n3-unit-04", "jlpt:n3", "orthography"]
+      },
+      {
+        "id": "u04-write-osu",
+        "type": "choice",
+        "instruction": "問題２　＿＿＿のことばを漢字で書くとき、最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "バスを降りるときは、窓の横のボタンを[[おして]]ください。",
+        "options": ["甲して", "抽して", "油して", "押して"],
+        "answer": [3],
+        "explain": "おす = 押す: ấn, đẩy. 押 = 扌 (tay) + {甲|こう}. Câu: Khi xuống xe buýt, hãy ấn nút bên cạnh cửa sổ. {甲|こう} (Giáp) thiếu bộ 扌; {抽|ちゅう} (Trừu) là 扌 + 由, phần bên phải khác; {油|あぶら} (Du: dầu) có bộ 氵 chứ không phải 扌.",
+        "points": 1,
+        "tags": ["n3-unit-04", "jlpt:n3", "orthography"]
+      },
+      {
+        "id": "u04-write-sokudo",
+        "type": "choice",
+        "instruction": "問題２　＿＿＿のことばを漢字で書くとき、最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "雨の日は、[[そくど]]を落として運転してください。",
+        "options": ["連度", "速度", "遠度", "速席"],
+        "answer": [1],
+        "explain": "そくど = 速度: tốc độ. 速 = 辶 + 束; 度 = 广 + 廿 + 又. Câu: Ngày mưa, hãy giảm tốc độ khi lái xe. 連 (Liên) và 遠 (Viễn) cũng có 辶 nhưng không đọc là そく; 席 (Tịch: chỗ ngồi) giống 度 ở phần trên nhưng dưới là 巾, đọc せき.",
+        "points": 1,
+        "tags": ["n3-unit-04", "jlpt:n3", "orthography"]
+      },
+      {
+        "id": "u04-word-tsuukoudome",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "{事故|じこ}のため、この先は（　　）になっていて、車は通れません。",
+        "options": ["通行止め", "一方通行", "{車線|しゃせん}", "{踏切|ふみきり}"],
+        "answer": [0],
+        "explain": "通行止め（つうこうどめ）: cấm đi qua. Câu: Vì tai nạn, đoạn phía trước bị chặn, xe không đi qua được. 一方通行 (đường một chiều) thì xe vẫn đi được theo một chiều, trái với 車は通れません; {車線|しゃせん} (làn xe) và {踏切|ふみきり} (chỗ đường cắt đường ray) là bộ phận của con đường, không phải tình trạng do tai nạn gây ra.",
+        "points": 1,
+        "tags": ["n3-unit-04", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u04-word-noriokureru",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "{寝坊|ねぼう}して、いつも乗る電車に（　　）しまった。",
+        "options": ["乗り越して", "乗り過ごして", "乗り遅れて", "込み合って"],
+        "answer": [2],
+        "explain": "乗り遅れる（のりおくれる）: lỡ tàu. 電車に乗り遅れる. Câu: Tôi ngủ quên nên lỡ chuyến tàu vẫn đi. 乗り越す (đi quá đoạn đã trả tiền) và 乗り過ごす (đi quá ga cần xuống) đều là việc xảy ra khi đã ở trên tàu, không đi với 電車に và không phải hậu quả của ngủ quên ở nhà; 込み合う (đông nghẹt) là tình trạng của tàu, không phải việc của người.",
+        "points": 1,
+        "tags": ["n3-unit-04", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u04-word-tsuukin",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "毎朝の（　　）は、{片道|かたみち}一時間半もかかるので大変だ。",
+        "options": ["{運賃|うんちん}", "始発", "区間", "{通勤|つうきん}"],
+        "answer": [3],
+        "explain": "{通勤|つうきん}（つうきん）: việc đi làm hằng ngày. Câu: Mỗi sáng đi làm mất những một tiếng rưỡi một chiều nên rất vất vả. {運賃|うんちん} (tiền vé) không tính bằng giờ; 始発 (chuyến đầu tiên) là một chuyến tàu, không \"mất một tiếng rưỡi một chiều\" theo nghĩa vất vả của người đi; 区間 (đoạn tuyến) không đi với 毎朝の và かかる như vậy.",
+        "points": 1,
+        "tags": ["n3-unit-04", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u04-word-kaisoku",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "この電車は（　　）なので、小さい駅には止まりません。",
+        "options": ["{各駅停車|かくえきていしゃ}", "{快速|かいそく}", "終電", "上り"],
+        "answer": [1],
+        "explain": "{快速|かいそく}（かいそく）: tàu nhanh, bỏ qua một số ga nhỏ. Câu: Tàu này là tàu nhanh nên không dừng ở các ga nhỏ. {各駅停車|かくえきていしゃ} là tàu dừng ở mọi ga, ngược nghĩa; 終電 (chuyến cuối) và 上り (chiều lên) chỉ nói giờ chạy hay chiều chạy, không giải thích được vì sao không dừng ở ga nhỏ.",
+        "points": 1,
+        "tags": ["n3-unit-04", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u04-word-okiwasureru",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "電車に{傘|かさ}を（　　）しまったので、駅の忘れ物センターに問い合わせた。",
+        "options": ["{預|あず}かって", "{届|とど}け出て", "置き忘れて", "引き返して"],
+        "answer": [2],
+        "explain": "置き忘れる（おきわすれる）: để quên đồ ở đâu đó. Câu: Tôi để quên ô trên tàu nên đã hỏi trung tâm đồ thất lạc của nhà ga. {預|あず}かる là nhận giữ đồ của người khác, không hợp với ô của mình; {届|とど}け出る là khai báo (với cảnh sát, cơ quan), không đi với 電車に{傘|かさ}を; 引き返す là quay lại đường cũ, không có tân ngữ {傘|かさ}を.",
+        "points": 1,
+        "tags": ["n3-unit-04", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u04-word-eikyou",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "大雪の（　　）で、今日は朝から電車が遅れている。",
+        "options": ["{影響|えいきょう}", "{遅延|ちえん}", "運行", "{目印|めじるし}"],
+        "answer": [0],
+        "explain": "{影響|えいきょう}（えいきょう）: ảnh hưởng. 〜の{影響|えいきょう}で = do ảnh hưởng của … Câu: Do ảnh hưởng của tuyết lớn, hôm nay tàu bị chậm từ sáng. {遅延|ちえん} (chậm trễ) là kết quả, đặt vào thì thành \"tàu chậm vì sự chậm trễ của tuyết\", không có nghĩa; 運行 (việc tàu xe chạy theo lịch) không phải là thứ tuyết gây ra, 大雪の運行 không có nghĩa; {目印|めじるし} (vật làm mốc) không liên quan.",
+        "points": 1,
+        "tags": ["n3-unit-04", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u04-word-mejirushi",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "この{辺|あた}りは同じような建物が多いので、何か（　　）になる物を教えてください。",
+        "options": ["{道順|みちじゅん}", "方面", "手前", "{目印|めじるし}"],
+        "answer": [3],
+        "explain": "{目印|めじるし}（めじるし）: vật làm mốc. {目印|めじるし}になる物 = thứ có thể làm mốc. Câu: Khu này nhiều tòa nhà giống nhau nên xin chỉ cho tôi thứ gì đó làm mốc. {道順|みちじゅん} (đường đi từng bước) không phải là \"một vật\"; 方面 (hướng) và 手前 (phía trước khi chưa tới) không đi với 〜になる物 theo nghĩa này.",
+        "points": 1,
+        "tags": ["n3-unit-04", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u04-para-unkyuu",
+        "type": "choice",
+        "instruction": "問題４　＿＿＿に意味が最も近いものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "今日は{事故|じこ}で、この{線|せん}の電車が[[運休している]]。",
+        "options": ["遅れている", "走っていない", "こんでいる", "止まらずに走っている"],
+        "answer": [1],
+        "explain": "運休（うんきゅう）している: tàu ngừng chạy = 走っていない (không chạy). Câu: Hôm nay vì tai nạn, tàu tuyến này ngừng chạy. 遅れている là vẫn chạy nhưng chậm ({遅延|ちえん}); こんでいる là đông ({混雑|こんざつ}); 止まらずに走っている là chạy không dừng (通過), đều không phải ngừng chạy.",
+        "points": 1,
+        "tags": ["n3-unit-04", "jlpt:n3", "paraphrase"]
+      },
+      {
+        "id": "u04-para-komiau",
+        "type": "choice",
+        "instruction": "問題４　＿＿＿に意味が最も近いものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "この時間の電車は、いつも[[込み合って]]いる。",
+        "options": ["遅れて", "すいて", "こんで", "止まって"],
+        "answer": [2],
+        "explain": "込み合う（こみあう）: đông nghẹt = こむ ({混|こ}む). Câu: Tàu giờ này lúc nào cũng đông nghẹt. すいている (vắng) là ngược nghĩa; 遅れている (chậm) và 止まっている (đang dừng) nói về giờ chạy, không nói về lượng người.",
+        "points": 1,
+        "tags": ["n3-unit-04", "jlpt:n3", "paraphrase"]
+      },
+      {
+        "id": "u04-para-chikamichi",
+        "type": "choice",
+        "instruction": "問題４　＿＿＿に意味が最も近いものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "駅前の店の人に、学校への[[近道]]を教えてもらった。",
+        "options": [
+          "早く着ける道",
+          "{景色|けしき}がきれいな道",
+          "車が通れない道",
+          "広くて歩きやすい道"
+        ],
+        "answer": [0],
+        "explain": "近道（ちかみち）: đường tắt = 早く着ける道 (đường đến nhanh hơn). Câu: Tôi được người ở cửa hàng trước ga chỉ cho đường tắt đến trường. Đường cảnh đẹp, đường xe không đi được hay đường rộng dễ đi đều có thể dài hơn, không phải nghĩa của 近道.",
+        "points": 1,
+        "tags": ["n3-unit-04", "jlpt:n3", "paraphrase"]
+      },
+      {
+        "id": "u04-para-seisan",
+        "type": "choice",
+        "instruction": "問題４　＿＿＿に意味が最も近いものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "乗り越したので、{改札|かいさつ}を出る前に[[{精算|せいさん}した]]。",
+        "options": [
+          "払ったお金を返してもらった",
+          "駅員に{切符|きっぷ}を見せた",
+          "{切符|きっぷ}をなくしたと言った",
+          "足りないお金を払った"
+        ],
+        "answer": [3],
+        "explain": "{精算|せいさん}（せいさん）する: tính lại và trả phần tiền còn thiếu = 足りないお金を払う. Câu: Vì đi quá đoạn đã mua vé nên trước khi ra cửa soát vé, tôi đã bù tiền. Được trả lại tiền là 払い戻し; chỉ đưa vé cho nhân viên xem hay báo mất vé đều chưa phải là trả phần tiền thiếu.",
+        "points": 1,
+        "tags": ["n3-unit-04", "jlpt:n3", "paraphrase"]
+      },
+      {
+        "id": "u04-usage-temae",
+        "type": "choice",
+        "instruction": "問題５　つぎのことばの使い方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "手前",
+        "options": [
+          "試験の三日[[手前]]から、毎晩遅くまで勉強した。",
+          "この服は、わたしには少し[[手前]]だ。",
+          "駅の少し[[手前]]で、タクシーを止めてもらった。",
+          "旅行の[[手前]]に、ホテルを予約しておいた。"
+        ],
+        "answer": [2],
+        "explain": "手前（てまえ）: phía trước một địa điểm, chỗ sắp tới nơi. Câu đúng: Tôi nhờ taxi dừng ở chỗ gần tới ga một chút. Về thời gian thì dùng 前: 試験の三日前から、旅行の前に; áo hơi chật là 小さい hoặc きつい. 手前 ở đây chỉ vị trí; nói \"mấy ngày trước một sự kiện\" thì không dùng 手前.",
+        "points": 1,
+        "tags": ["n3-unit-04", "jlpt:n3", "usage"]
+      },
+      {
+        "id": "u04-usage-azukaru",
+        "type": "choice",
+        "instruction": "問題５　つぎのことばの使い方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "{預|あず}かる",
+        "options": [
+          "銀行にお金を[[{預|あず}かった]]。",
+          "旅行の間、となりの人の犬を[[{預|あず}かる]]ことになった。",
+          "図書館で本を三{冊|さつ}[[{預|あず}かった]]。",
+          "寒いので、コートを[[{預|あず}かって]]出かけた。"
+        ],
+        "answer": [1],
+        "explain": "{預|あず}かる（あずかる）: nhận giữ đồ, con vật của người khác. Câu đúng: Trong thời gian hàng xóm đi du lịch, tôi sẽ trông giữ con chó của họ. Gửi tiền vào ngân hàng là {預|あず}ける (người gửi dùng {預|あず}ける, người nhận dùng {預|あず}かる); mượn sách thư viện là 借りる; mặc áo khoác là 着る.",
+        "points": 1,
+        "tags": ["n3-unit-04", "jlpt:n3", "usage"]
+      },
+      {
+        "id": "u04-usage-yuukou",
+        "type": "choice",
+        "instruction": "問題５　つぎのことばの使い方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "{有効|ゆうこう}",
+        "options": [
+          "あの店員はとても[[{有効|ゆうこう}]]で、親切だ。",
+          "今日は[[{有効|ゆうこう}]]な天気なので、散歩に行こう。",
+          "このかばんは軽くて[[{有効|ゆうこう}]]だ。",
+          "この{切符|きっぷ}は、買った日だけ[[{有効|ゆうこう}]]です。"
+        ],
+        "answer": [3],
+        "explain": "{有効|ゆうこう}（ゆうこう）: có hiệu lực, còn dùng được (vé, giấy tờ, thời hạn). Câu đúng: Vé này chỉ có giá trị trong ngày mua. Nhân viên giỏi giang là 有能 hoặc よく働く; trời đẹp là いい天気; túi nhẹ và tiện là 便利だ.",
+        "points": 1,
+        "tags": ["n3-unit-04", "jlpt:n3", "usage"]
+      },
+      {
+        "id": "u04-usage-hikikaesu",
+        "type": "choice",
+        "instruction": "問題５　つぎのことばの使い方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "引き返す",
+        "options": [
+          "道が通行止めだったので、来た道を[[引き返した]]。",
+          "借りた本を、図書館に[[引き返した]]。",
+          "友達のメールに、すぐ[[引き返した]]。",
+          "電話に出られなかったので、あとで[[引き返した]]。"
+        ],
+        "answer": [0],
+        "explain": "引き返す（ひきかえす）: quay lại theo đường cũ. Câu đúng: Đường bị chặn nên tôi quay lại theo đường đã đến. Trả sách là 返す ({返却|へんきゃく}する); trả lời email là 返信する (返事をする); gọi lại là かけ直す.",
+        "points": 1,
+        "tags": ["n3-unit-04", "jlpt:n3", "usage"]
+      },
+      {
+        "id": "u04-grammar-the-moment",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "車に乗った（　　）、急に気分が悪くなった。",
+        "options": ["とたん", "ついでに", "うちに", "あいだ"],
+        "answer": [0],
+        "explain": "Câu: Vừa lên xe là tôi bỗng thấy khó chịu. V thể た + とたん: vừa A thì B bất ngờ xảy ra; 急に là dấu hiệu. ついでに cần một việc chính để làm thêm việc phụ, mà \"thấy khó chịu\" không phải việc mình chủ động làm; うちに và あいだ không đi sau thể た (phải là 乗っているうちに／乗っているあいだ).",
+        "points": 1,
+        "tags": ["n3-unit-04", "jlpt:n3", "grammar-form", "grammar:the-moment"]
+      },
+      {
+        "id": "u04-grammar-depending-on",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "バスの{運賃|うんちん}は、乗る{距離|きょり}（　　）変わります。",
+        "options": ["にとって", "について", "によって", "のおかげで"],
+        "answer": [2],
+        "explain": "Câu: Tiền vé xe buýt thay đổi tùy theo quãng đường đi. N + によって + 変わる: tùy theo. {距離|きょり}にとって (đối với quãng đường) cần vế sau là đánh giá từ phía người, vật đó; {距離|きょり}について (về quãng đường) không đi với 変わる; {距離|きょり}のおかげで (nhờ quãng đường) cần một kết quả tốt, không phải sự thay đổi tùy trường hợp.",
+        "points": 1,
+        "tags": ["n3-unit-04", "jlpt:n3", "grammar-form", "grammar:depending-on"]
+      },
+      {
+        "id": "u04-grammar-thanks-to",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "駅員さんが{道順|みちじゅん}をていねいに教えてくれた（　　）、迷わずに着けた。",
+        "options": ["せいで", "おかげで", "とたん", "かわりに"],
+        "answer": [1],
+        "explain": "Câu: Nhờ nhân viên nhà ga chỉ đường tận tình mà tôi đến nơi không bị lạc. おかげで: nhờ A mà có kết quả tốt. せいで dùng cho kết quả xấu; とたん cần B là việc bất ngờ xảy ra ngay lúc đó, còn \"đến nơi không lạc\" là kết quả sau cả quãng đường; かわりに (thay vào đó, bù lại) không có ý nguyên nhân – kết quả.",
+        "points": 1,
+        "tags": ["n3-unit-04", "jlpt:n3", "grammar-form", "grammar:thanks-to"]
+      },
+      {
+        "id": "u04-grammar-because-of-bad",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "バスが遅れた（　　）、飛行機に乗り遅れてしまった。",
+        "options": ["おかげで", "とたん", "によって", "せいで"],
+        "answer": [3],
+        "explain": "Câu: Tại xe buýt đến muộn mà tôi bị lỡ máy bay. せいで: tại A mà có kết quả xấu; 〜てしまった cho thấy kết quả không mong muốn. おかげで dùng cho kết quả tốt; とたん cần B xảy ra ngay lúc A, mà lỡ máy bay là hậu quả về sau; によって không đi sau thể た của động từ (phải là 遅れたことによって, lại là văn viết).",
+        "points": 1,
+        "tags": ["n3-unit-04", "jlpt:n3", "grammar-form", "grammar:because-of-bad"]
+      },
+      {
+        "id": "u04-grammar-refuse-to",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "何度注意しても、{息子|むすこ}は自転車に乗るときヘルメットを（　　）。",
+        "options": ["かぶろうとする", "かぶったとたんだ", "かぶろうとしない", "かぶるせいだ"],
+        "answer": [2],
+        "explain": "Câu: Nhắc bao nhiêu lần, con trai tôi vẫn không chịu đội mũ bảo hiểm khi đi xe đạp. 何度注意しても (nhắc mấy cũng …) đòi vế sau là việc người kia không chịu làm: 〜ようとしない. かぶろうとする (định, cố đội) mâu thuẫn với 何度注意しても; とたんだ không đứng cuối câu như vậy; せいだ cần A là nguyên nhân của một kết quả xấu, câu này không có kết quả nào.",
+        "points": 1,
+        "tags": ["n3-unit-04", "jlpt:n3", "grammar-form", "grammar:refuse-to"]
+      },
+      {
+        "id": "u04-grammar-from-through",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "年末から年始（　　）、{新幹線|しんかんせん}はとても込み合う。",
+        "options": ["にかけて", "にとって", "にそって", "によって"],
+        "answer": [0],
+        "explain": "Câu: Khoảng từ cuối năm sang đầu năm, tàu Shinkansen rất đông. 〜から〜にかけて: trong khoảng thời gian không rõ ranh giới; から ở trước là dấu hiệu. 年始にとって (đối với đầu năm), 年始にそって (dọc theo đầu năm) không có nghĩa; 年始によって (tùy đầu năm) không đi với から và không có gì để \"thay đổi tùy theo\".",
+        "points": 1,
+        "tags": ["n3-unit-04", "jlpt:n3", "grammar-form", "grammar:from-through"]
+      },
+      {
+        "id": "u04-grammar-along",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "この道は、{海岸|かいがん}（　　）十キロ続いている。",
+        "options": ["にかけて", "にとって", "によって", "にそって"],
+        "answer": [3],
+        "explain": "Câu: Con đường này chạy dọc bờ biển suốt mười cây số. N + に{沿|そ}って: dọc theo một thứ kéo dài. にかけて chỉ một khoảng (thường là 〜から〜にかけて; đứng một mình như 週末にかけて thì nói về thời gian), không diễn tả \"chạy dọc theo\" một vật; {海岸|かいがん}にとって (đối với bờ biển) không có nghĩa; {海岸|かいがん}によって (tùy bờ biển / do bờ biển) không hợp với 続いている.",
+        "points": 1,
+        "tags": ["n3-unit-04", "jlpt:n3", "grammar-form", "grammar:along"]
+      },
+      {
+        "id": "u04-grammar-about-to-try",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "{満員|まんいん}電車に（　　）としたが、人が多すぎて乗れなかった。",
+        "options": ["乗れる", "乗ろう", "乗った", "乗りたい"],
+        "answer": [1],
+        "explain": "Câu: Tôi cố lên chuyến tàu chật cứng nhưng người đông quá nên không lên được. V thể ý chí + とする: cố làm (nhưng không thành), 〜としたが là dấu hiệu. Thể khả năng, thể た và たい không ghép với とした để mang nghĩa \"cố làm\": 乗れるとした、乗りたいとした không dùng, còn 乗ったとした nghĩa là \"cứ cho là đã lên\", không hợp với vế sau.",
+        "points": 1,
+        "tags": ["n3-unit-04", "jlpt:n3", "grammar-form", "grammar:about-to-try"]
+      },
+      {
+        "id": "u04-comp-the-moment",
+        "type": "choice",
+        "instruction": "問題２　つぎの文の＿★＿に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "＿＿＿＿ ＿＿＿＿ ＿★＿ ＿＿＿＿、急に雨が降り出した。",
+        "options": ["駅の", "とたん", "出た", "{改札|かいさつ}を"],
+        "answer": [2],
+        "explain": "Câu đúng: 駅の{改札|かいさつ}を出たとたん、急に雨が降り出した。（Vừa ra khỏi cửa soát vé của nhà ga thì trời đột nhiên đổ mưa.） Thứ tự: 駅の → {改札|かいさつ}を → 出た → とたん; ô ★ là 出た. 駅の bổ nghĩa cho {改札|かいさつ}, {改札|かいさつ}を là tân ngữ của 出た, và とたん phải đứng ngay sau thể た.",
+        "points": 1,
+        "tags": ["n3-unit-04", "jlpt:n3", "composition", "grammar:the-moment"]
+      },
+      {
+        "id": "u04-comp-thanks-to",
+        "type": "choice",
+        "instruction": "問題２　つぎの文の＿★＿に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "タクシーで行ったが、＿＿＿＿ ＿＿＿＿ ＿★＿ ＿＿＿＿、二十分で空港に着いた。",
+        "options": ["いた", "道が", "すいて", "おかげで"],
+        "answer": [0],
+        "explain": "Câu đúng: タクシーで行ったが、道がすいていたおかげで、二十分で空港に着いた。（Tôi đi taxi, nhờ đường vắng mà hai mươi phút đã đến sân bay.） Thứ tự: 道が → すいて → いた → おかげで; ô ★ là いた. すいて＋いた tạo thành すいていた, và おかげで đi sau thể thường đó.",
+        "points": 1,
+        "tags": ["n3-unit-04", "jlpt:n3", "composition", "grammar:thanks-to"]
+      },
+      {
+        "id": "u04-comp-along",
+        "type": "choice",
+        "instruction": "問題２　つぎの文の＿★＿に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "この＿＿＿＿ ＿＿＿＿ ＿★＿ ＿＿＿＿、駅に着きます。",
+        "options": ["川に", "いけば", "{沿|そ}って", "歩いて"],
+        "answer": [3],
+        "explain": "Câu đúng: この川に{沿|そ}って歩いていけば、駅に着きます。（Cứ đi bộ dọc con sông này là đến ga.） Thứ tự: 川に → {沿|そ}って → 歩いて → いけば; ô ★ là 歩いて. この bổ nghĩa cho 川; 川に{沿|そ}って là \"dọc theo sông\"; 歩いて＋いけば (cứ đi bộ tiếp thì) đứng trước 駅に着きます.",
+        "points": 1,
+        "tags": ["n3-unit-04", "jlpt:n3", "composition", "grammar:along"]
+      },
+      {
+        "id": "u04-comp-about-to-try",
+        "type": "choice",
+        "instruction": "問題２　つぎの文の＿★＿に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "＿＿＿＿ ＿＿＿＿ ＿★＿ ＿＿＿＿、カードのチャージが足りなくて止められた。",
+        "options": ["{改札|かいさつ}を", "と", "通ろう", "したら"],
+        "answer": [1],
+        "explain": "Câu đúng: {改札|かいさつ}を通ろうとしたら、カードのチャージが足りなくて止められた。（Tôi định đi qua cửa soát vé thì bị chặn lại vì tiền nạp trong thẻ không đủ.） Thứ tự: {改札|かいさつ}を → 通ろう → と → したら; ô ★ là と. {改札|かいさつ}を là tân ngữ của 通ろう; thể ý chí + とする (ở đây là としたら) = định làm thì …",
+        "points": 1,
+        "tags": ["n3-unit-04", "jlpt:n3", "composition", "grammar:about-to-try"]
+      },
+      {
+        "id": "u04-tg-shikashi",
+        "type": "choice",
+        "instruction": "問題３　つぎの{文章|ぶんしょう}を読んで、{文章|ぶんしょう}全体の内容を考えて、［　］の中に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "passage": "下の{文章|ぶんしょう}は、留学生が書いた作文です。\n\n日本の電車\nレ・ミン\n\n　日本に来て一番{驚|おどろ}いたのは、電車が時間どおりに来ることだ。わたしの国では、バスが三十分遅れることも{珍|めずら}しくない。［ 1 ］、日本では、電車が五分遅れただけで、「ご{迷惑|めいわく}をおかけして申し{訳|わけ}ございません」というアナウンスが流れる。\n　先週、大雪のせいで電車が一時間も止まった。わたしもその駅で電車を待っていた。駅はとても込み合っていたが、だれも大きな声で{文句|もんく}を言おうと［ 2 ］。みんな静かにスマホを見ながら、運転の{再開|さいかい}を待っていた。",
+        "prompt": "［ 1 ］",
+        "options": ["そのうえ", "そこで", "たとえば", "しかし"],
+        "answer": [3],
+        "explain": "Câu trước nói ở nước của người viết, xe buýt chậm 30 phút cũng không lạ. Câu sau nói ở Nhật, tàu chậm 5 phút đã có thông báo xin lỗi: hai ý trái ngược nhau, nên dùng しかし (nhưng). そのうえ (hơn nữa) thêm một ý cùng chiều; そこで (vì thế nên làm …) cần vế sau là hành động để đối phó; たとえば (ví dụ) phải đưa ví dụ cho ý trước, mà chuyện ở Nhật không phải ví dụ về nước người viết.",
+        "points": 1,
+        "tags": ["n3-unit-04", "jlpt:n3", "text-grammar"]
+      },
+      {
+        "id": "u04-tg-shinakatta",
+        "type": "choice",
+        "instruction": "問題３　つぎの{文章|ぶんしょう}を読んで、{文章|ぶんしょう}全体の内容を考えて、［　］の中に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "passage": "下の{文章|ぶんしょう}は、留学生が書いた作文です。\n\n日本の電車\nレ・ミン\n\n　日本に来て一番{驚|おどろ}いたのは、電車が時間どおりに来ることだ。わたしの国では、バスが三十分遅れることも{珍|めずら}しくない。［ 1 ］、日本では、電車が五分遅れただけで、「ご{迷惑|めいわく}をおかけして申し{訳|わけ}ございません」というアナウンスが流れる。\n　先週、大雪のせいで電車が一時間も止まった。わたしもその駅で電車を待っていた。駅はとても込み合っていたが、だれも大きな声で{文句|もんく}を言おうと［ 2 ］。みんな静かにスマホを見ながら、運転の{再開|さいかい}を待っていた。",
+        "prompt": "［ 2 ］",
+        "options": ["しなかった", "した", "していた", "しよう"],
+        "answer": [0],
+        "explain": "Câu: Nhà ga rất đông nhưng không ai lớn tiếng phàn nàn. だれも luôn đi với vế phủ định, và chuyện đã xảy ra tuần trước nên dùng quá khứ: だれも〜ようとしなかった = không ai chịu (định) làm. した và していた là khẳng định, không đi với だれも theo nghĩa \"không ai\"; しよう là thể ý chí, không kết thúc câu kể chuyện quá khứ như vậy.",
+        "points": 1,
+        "tags": ["n3-unit-04", "jlpt:n3", "text-grammar"]
+      },
+      {
+        "id": "u04-read-notice",
+        "type": "choice",
+        "instruction": "問題４　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（駅にはってあるお知らせです。）\n\nさくら{線|せん}をご利用のお客様へ\n{線路|せんろ}工事による運休のお知らせ\n\n２月13日（土）・14日（日）の２日間、{線路|せんろ}工事のため、みどり駅〜ひかり駅の区間で、終日運転を見合わせます。\nこの区間では、{臨時|りんじ}バスを運行します。バスは、みどり駅東口とひかり駅西口から、20分おきに出ます。{乗車券|じょうしゃけん}・{定期券|ていきけん}をお持ちのお客様は、そのままバスにご乗車いただけます。\nみどり駅より手前の区間と、ひかり駅から先の区間は、いつもどおり運行します。時刻も変わりません。\nバスは電車より時間がかかりますので、早めにお出かけください。\n\nさくら{鉄道|てつどう}",
+        "prompt": "２月13日に、{定期券|ていきけん}でみどり駅からひかり駅まで行く人は、どうすればいいか。",
+        "options": [
+          "みどり駅で{乗車券|じょうしゃけん}を買ってから、{臨時|りんじ}バスに乗る。",
+          "いつもと同じ時刻の電車に、{定期券|ていきけん}で乗る。",
+          "みどり駅東口から、{定期券|ていきけん}を持って{臨時|りんじ}バスに乗る。",
+          "ひかり駅西口から出る{臨時|りんじ}バスに乗る。"
+        ],
+        "answer": [2],
+        "explain": "Ngày 13 và 14/2, đoạn みどり – ひかり ngừng chạy cả ngày, thay bằng xe buýt tạm thời chạy từ cửa Đông ga みどり và cửa Tây ga ひかり, 20 phút một chuyến; ai có vé lượt hoặc vé tháng thì cứ thế lên xe (そのままバスにご乗車いただけます). Người đi từ みどり đến ひかり nên lên xe ở cửa Đông ga みどり. Không cần mua vé mới; tàu đoạn này không chạy (chỉ đoạn trước みどり và sau ひかり chạy như thường, giờ tàu ở đó không đổi); xe ở cửa Tây ga ひかり là xe chạy theo chiều ngược lại, từ ひかり về みどり.",
+        "points": 1,
+        "tags": ["n3-unit-04", "jlpt:n3", "short-reading"]
+      },
+      {
+        "id": "u04-read-column",
+        "type": "choice",
+        "instruction": "問題４　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（会社員のリンさんが書いた{文章|ぶんしょう}です。）\n\n以前は毎朝８時の電車で{通勤|つうきん}していたが、{満員|まんいん}電車で本も読めず、会社に着くころにはいつも疲れていた。そこで先月から、会社の{時差|じさ}{通勤|つうきん}の{制度|せいど}を使って、家を１時間早く出ることにした。家の近くの駅は始発駅なので、この時間なら座れる。座席で日本語の勉強ができるようになったし、帰りも１時間早くなった。朝早く起きるのは大変だが、前より疲れなくなった。",
+        "prompt": "リンさんについて、正しいものはどれか。",
+        "options": [
+          "今は、電車の中で座って勉強している。",
+          "今は、前より１時間遅く家に帰っている。",
+          "今は、朝早く起きるのが楽になった。",
+          "今は、{満員|まんいん}電車の中で本を読んでいる。"
+        ],
+        "answer": [0],
+        "explain": "「家の近くの駅は始発駅なので、この時間なら座れる。座席で日本語の勉強ができるようになった」→ bây giờ Linh được ngồi và học trên tàu. Giờ về sớm hơn một tiếng (帰りも１時間早くなった), không phải muộn hơn; dậy sớm vẫn vất vả (朝早く起きるのは大変だ); đọc sách trong tàu chật là điều trước đây không làm được ({満員|まんいん}電車で本も読めず).",
+        "points": 1,
+        "tags": ["n3-unit-04", "jlpt:n3", "short-reading"]
+      },
+      {
+        "id": "u04-read-lost",
+        "type": "choice",
+        "instruction": "問題４　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（電車に置き忘れたかばんについて問い合わせた人に、{鉄道|てつどう}会社から{届|とど}いたメールです。）\n\n{件名|けんめい}：お忘れ物について\n\nグエン様\n\nお問い合わせいただいた黒いかばんは、終点のさくら駅で見つかりました。中に入っていた{財布|さいふ}と本も、こちらで確認しております。\nかばんは、２月５日（金）まで、さくら駅の忘れ物センターでお{預|あず}かりします。６日（土）からは、ひかり駅の忘れ物センターに{移|うつ}しますので、ご注意ください。\n受け取りにいらっしゃるときは、{身分証明書|みぶんしょうめいしょ}をお持ちください。センターの受付時間は、どちらの駅も午前９時から午後８時までです。\n\nさくら{鉄道|てつどう}　お客様センター",
+        "prompt": "グエンさんは、２月６日の夕方に、かばんを受け取りに行く。どうすればいいか。",
+        "options": [
+          "{身分証明書|みぶんしょうめいしょ}を持って、さくら駅の忘れ物センターへ行く。",
+          "{身分証明書|みぶんしょうめいしょ}を持って、ひかり駅の忘れ物センターへ行く。",
+          "午後８時を過ぎてから、ひかり駅の忘れ物センターへ行く。",
+          "さくら駅に電話して、かばんを家に送ってもらう。"
+        ],
+        "answer": [1],
+        "explain": "Túi được giữ ở ga さくら đến hết thứ Sáu 5/2; từ thứ Bảy 6/2 chuyển sang trung tâm đồ thất lạc ở ga ひかり. Khi đến nhận phải mang giấy tờ tùy thân. Vậy ngày 6 phải mang giấy tờ đến ga ひかり. Ga さくら chỉ giữ đến ngày 5; cả hai trung tâm đều chỉ làm việc đến 8 giờ tối (giờ làm việc như nhau ở hai ga), nên sau 8 giờ thì không nhận được; email không nói đến việc gửi túi về nhà.",
+        "points": 1,
+        "tags": ["n3-unit-04", "jlpt:n3", "short-reading"]
+      },
+      {
+        "id": "u04-read-directions-why",
+        "type": "choice",
+        "instruction": "問題５　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（留学生のアンさんが書いた{文章|ぶんしょう}です。）\n\n道を聞く\n\n　日本に来たころ、わたしは地図アプリがあれば、どこへでも一人で行けると思っていた。\n　ところが、初めて友達の家に行こうとしたとき、アプリの地図に{沿|そ}って歩いたのに、同じ所を何度も回ってしまった。駅には出口がたくさんあって、自分がどの出口から出たのか分からなくなっていたのだ。三十分たって、やっと近くの店の人に道を聞いた。店の人は「この道をまっすぐ行って、突き当たりを右に曲がってください。向かい側にある白いマンションがそうですよ」と教えてくれた。{目印|めじるし}を教えてもらったおかげで、五分で友達の家に着いた。\n　①[[それからは]]、知らない所へ行くとき、アプリを見るだけでなく、駅を出たら、まず駅員さんや近くの人に道を聞くようにしている。人に聞くと、地図には書いていない{目印|めじるし}を教えてもらえる。それに、日本語の{練習|れんしゅう}にもなる。",
+        "prompt": "{筆者|ひっしゃ}が道に迷ったのはなぜか。",
+        "options": [
+          "アプリの地図が古くて、間違っていたから",
+          "友達の家の住所を知らなかったから",
+          "店の人の説明が分かりにくかったから",
+          "駅を出たあと、どの出口から出たのか分からなくなっていたから"
+        ],
+        "answer": [3],
+        "explain": "「駅には出口がたくさんあって、自分がどの出口から出たのか分からなくなっていたのだ」→ nhà ga có nhiều lối ra và người viết không biết mình đã ra ở lối nào. Bài không nói bản đồ trong ứng dụng sai, người viết vẫn đi theo nó (アプリの地図に{沿|そ}って歩いた); bài không nói người viết không biết địa chỉ; nhờ người ở cửa hàng chỉ mốc mà năm phút đã đến nơi, nên lời chỉ đường không khó hiểu.",
+        "points": 1,
+        "tags": ["n3-unit-04", "jlpt:n3", "mid-reading"]
+      },
+      {
+        "id": "u04-read-directions-now",
+        "type": "choice",
+        "instruction": "問題５　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（留学生のアンさんが書いた{文章|ぶんしょう}です。）\n\n道を聞く\n\n　日本に来たころ、わたしは地図アプリがあれば、どこへでも一人で行けると思っていた。\n　ところが、初めて友達の家に行こうとしたとき、アプリの地図に{沿|そ}って歩いたのに、同じ所を何度も回ってしまった。駅には出口がたくさんあって、自分がどの出口から出たのか分からなくなっていたのだ。三十分たって、やっと近くの店の人に道を聞いた。店の人は「この道をまっすぐ行って、突き当たりを右に曲がってください。向かい側にある白いマンションがそうですよ」と教えてくれた。{目印|めじるし}を教えてもらったおかげで、五分で友達の家に着いた。\n　①[[それからは]]、知らない所へ行くとき、アプリを見るだけでなく、駅を出たら、まず駅員さんや近くの人に道を聞くようにしている。人に聞くと、地図には書いていない{目印|めじるし}を教えてもらえる。それに、日本語の{練習|れんしゅう}にもなる。",
+        "prompt": "①[[それからは]]、{筆者|ひっしゃ}は知らない所へ行くとき、どうしているか。",
+        "options": [
+          "アプリは使わないで、人に道を聞くだけにしている。",
+          "アプリも見ながら、駅を出たら人に道を聞く。",
+          "出かける前に、友達に{目印|めじるし}を聞いておく。",
+          "日本語の{練習|れんしゅう}のために、わざと遠回りをする。"
+        ],
+        "answer": [1],
+        "explain": "「アプリを見るだけでなく、駅を出たら、まず駅員さんや近くの人に道を聞くようにしている」→ vẫn xem ứng dụng, và ra khỏi ga thì hỏi đường người khác. 〜だけでなく cho thấy người viết vẫn dùng ứng dụng, nên \"không dùng ứng dụng\" là sai; bài không nói hỏi bạn về mốc trước khi đi; luyện tiếng Nhật chỉ là cái lợi thêm khi hỏi đường, không phải cố tình đi đường vòng.",
+        "points": 1,
+        "tags": ["n3-unit-04", "jlpt:n3", "mid-reading"]
+      },
+      {
+        "id": "u04-read-timetable-train",
+        "type": "choice",
+        "instruction": "問題７　つぎのページは、駅にある時刻表と{運賃|うんちん}の{案内|あんない}である。これを読んで、下の質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "みなと駅 → さくら空港　平日の朝の時刻表と{運賃|うんちん}\n\n■ 電車（{運賃|うんちん}650円）\n・{各駅停車|かくえきていしゃ}　7:05発 → 8:20着\n・{快速|かいそく}　7:15発 → 8:05着\n・特急つばさ１号　7:30発 → 8:00着（{特急券|とっきゅうけん}500円）\n・{各駅停車|かくえきていしゃ}　7:35発 → 8:50着\n・{快速|かいそく}　7:45発 → 8:35着\n・特急つばさ３号　8:00発 → 8:30着（{特急券|とっきゅうけん}500円）\n■ 空港バス（{運賃|うんちん}1,000円）\n・7:40発 → 8:40着\n\n※ICカードで乗ると、電車の{運賃|うんちん}は640円です。\n※特急は全席指定席です。{特急券|とっきゅうけん}は、乗る前に駅の{券売機|けんばいき}か窓口でお買い求めください。車内で買うと760円になります。\n※空港バスは、道路が込んでいると遅れることがあります。",
+        "prompt": "ナムさんは、平日にみなと駅から電車でさくら空港へ行く。飛行機に乗るので、８時40分までに空港に着きたい。{特急券|とっきゅうけん}のお金は払いたくない。できるだけ遅くみなと駅を出たい。どれに乗ればいいか。",
+        "options": [
+          "7時15分の{快速|かいそく}",
+          "7時35分の{各駅停車|かくえきていしゃ}",
+          "7時45分の{快速|かいそく}",
+          "8時の特急つばさ３号"
+        ],
+        "answer": [2],
+        "explain": "Điều kiện: đi tàu, đến sân bay trước 8:40, không trả vé phụ thu tàu tốc hành đặc biệt ({特急券|とっきゅうけん}), rời ga muộn nhất có thể. Tàu nhanh 7:45 đến 8:35 → kịp, không cần {特急券|とっきゅうけん}. Tàu nhanh 7:15 (đến 8:05) cũng kịp nhưng đi sớm hơn 30 phút; tàu thường 7:35 đến 8:50, muộn hơn 8:40; つばさ３号 lúc 8:00 đến 8:30 nhưng phải mua {特急券|とっきゅうけん} 500 yên. Xe buýt 7:40 không phải tàu điện, lại đến đúng 8:40 và có thể trễ.",
+        "points": 1,
+        "tags": ["n3-unit-04", "jlpt:n3", "info-search"]
+      },
+      {
+        "id": "u04-read-timetable-fare",
+        "type": "choice",
+        "instruction": "問題７　つぎのページは、駅にある時刻表と{運賃|うんちん}の{案内|あんない}である。これを読んで、下の質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "みなと駅 → さくら空港　平日の朝の時刻表と{運賃|うんちん}\n\n■ 電車（{運賃|うんちん}650円）\n・{各駅停車|かくえきていしゃ}　7:05発 → 8:20着\n・{快速|かいそく}　7:15発 → 8:05着\n・特急つばさ１号　7:30発 → 8:00着（{特急券|とっきゅうけん}500円）\n・{各駅停車|かくえきていしゃ}　7:35発 → 8:50着\n・{快速|かいそく}　7:45発 → 8:35着\n・特急つばさ３号　8:00発 → 8:30着（{特急券|とっきゅうけん}500円）\n■ 空港バス（{運賃|うんちん}1,000円）\n・7:40発 → 8:40着\n\n※ICカードで乗ると、電車の{運賃|うんちん}は640円です。\n※特急は全席指定席です。{特急券|とっきゅうけん}は、乗る前に駅の{券売機|けんばいき}か窓口でお買い求めください。車内で買うと760円になります。\n※空港バスは、道路が込んでいると遅れることがあります。",
+        "prompt": "リンさんは、ICカードで電車に乗って、特急つばさ３号でさくら空港へ行く。{特急券|とっきゅうけん}は、乗る前に駅の{券売機|けんばいき}で買う。全部でいくら払うか。",
+        "options": ["1,140円", "1,150円", "1,400円", "640円"],
+        "answer": [0],
+        "explain": "Đi bằng thẻ IC thì tiền vé tàu là 640 yên (không phải 650 yên); つばさ là tàu tốc hành đặc biệt nên cần {特急券|とっきゅうけん} 500 yên khi mua ở máy bán vé trước khi lên tàu. Tổng: 640 + 500 = 1.140 yên. 1.150 yên là tính tiền vé giấy (650 + 500); 1.400 yên là mua {特急券|とっきゅうけん} trên tàu (640 + 760); 640 yên là quên tiền {特急券|とっきゅうけん}.",
+        "points": 1,
+        "tags": ["n3-unit-04", "jlpt:n3", "info-search"]
+      },
+      {
+        "id": "n3-u04-l-01",
+        "prompt": "課題理解｜男の人はこれからまず何をしますか。",
+        "explain": "Tàu ngừng chạy vì tai nạn, có chở thay bằng tàu điện ngầm, nhưng người đi bằng tiền nạp trong thẻ IC thì không thuộc diện được chở thay ({振替輸送|ふりかえゆそう}の{対象|たいしょう}になりません), phải tự trả tiền tàu điện ngầm. Anh ấy quyết định đi tàu điện ngầm, và nhân viên bảo trước khi ra cửa soát vé hãy cho xem thẻ ở quầy để hủy lượt vào ga ({改札|かいさつ}を出る前に、あちらの窓口で…カードをお見せください). Vậy việc đầu tiên là cho nhân viên ở quầy xem thẻ IC (đáp án 2). Nạp tiền vào thẻ, nếu cần, là việc ở ga tàu điện ngầm sau đó (1); anh ấy không thuộc diện chở thay nên không có vé chở thay (3); anh ấy không chờ một tiếng (4).",
+        "points": 1,
+        "tags": ["n3-unit-04", "jlpt:n3", "listening-task"],
+        "audio": "d827a4705140d38c1e8ac08dc2d691ec",
+        "transcript": "ナレーター：駅で係員と男の人が話しています。男の人はこれからまず何をしますか。男：すみません、みなと駅まで行きたいんですが、電車はいつ動きますか。係員：申し{訳|わけ}ございません。さくら駅で{事故|じこ}があったため、ただいま運転を見合わせております。{再開|さいかい}は一時間後の予定です。男：一時間ですか。困ったな。ほかに行き方はありますか。係員：{地下鉄|ちかてつ}で{振替輸送|ふりかえゆそう}を行っております。{地下鉄|ちかてつ}の{東西線|とうざいせん}で、みなと駅まで行けますよ。男：ICカードのチャージで乗ったんですが、それでも{大丈夫|だいじょうぶ}ですか。係員：申し{訳|わけ}ございません。ICカードのチャージで乗った方は、{振替輸送|ふりかえゆそう}の{対象|たいしょう}になりません。{地下鉄|ちかてつ}の{運賃|うんちん}をお払いいただくことになります。男：そうですか。じゃ、{地下鉄|ちかてつ}で行きます。係員：それでは、{改札|かいさつ}を出る前に、あちらの窓口でICカードの入場の{記録|きろく}を取り消しますので、カードをお見せください。{地下鉄|ちかてつ}の駅は、東口を出て右へ二分ほどです。男：分かりました。ナレーター：男の人はこれからまず何をしますか。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": [
+          "{地下鉄|ちかてつ}の駅で、ICカードにチャージする",
+          "窓口で、係員にICカードを見せる",
+          "{改札|かいさつ}で、{振替輸送|ふりかえゆそう}の{切符|きっぷ}をもらう",
+          "一時間待って、電車に乗る"
+        ],
+        "answer": [1]
+      },
+      {
+        "id": "n3-u04-l-02",
+        "prompt": "概要理解｜男の人は、自転車で{通勤|つうきん}することについて、どう思っていますか。",
+        "explain": "Người nói kể: đạp xe đi làm mất thời gian ngang với tàu; lúc đầu lo ngày mưa, ngày nóng nhưng ngày mưa thì đi tàu nên không sao; nhờ vận động buổi sáng mà đầu óc tỉnh táo, không còn mệt vì tàu đông; \"không thể quay lại đi tàu nữa\". Ý chính: tốt hơn mình nghĩ và muốn tiếp tục (đáp án 3). Thời gian không lâu hơn tàu (1); ngày mưa không có vấn đề vì đi tàu (2); lo ngày nóng chỉ là lúc đầu (4).",
+        "points": 1,
+        "tags": ["n3-unit-04", "jlpt:n3", "listening-summary"],
+        "audio": "3e9816bba6d239078effe7caeac8dcac",
+        "transcript": "ナレーター：ラジオで男の人が話しています。男：わたしは去年の春から、自転車で会社に通っています。それまでは{満員|まんいん}電車で四十分かかっていましたが、自転車でも同じくらいの時間で着きます。最初は、雨の日や夏の暑い日はどうしようと心配していました。でも、雨の日だけ電車にすれば、問題ありませんでした。何より、朝、体を動かすおかげで、仕事を始めるときにはもう頭がすっきりしているんです。{混雑|こんざつ}のせいで疲れることもなくなりました。もう電車の{通勤|つうきん}には戻れませんね。ナレーター：男の人は、自転車で{通勤|つうきん}することについて、どう思っていますか。ナレーター：１、時間はかかるが、体にいい。２、雨の日が大変なので、やめたい。３、思っていたよりよくて、続けたい。４、暑い日が多いので、心配だ。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": ["1", "2", "3", "4"],
+        "answer": [2]
+      },
+      {
+        "id": "n3-u04-l-03",
+        "prompt": "発話表現｜説明を聞いて、男の人が何と言うか、最もよいものを１から３の中から一つえらんでください。",
+        "explain": "Muốn biết tàu này có dừng ở ga さくら không thì hỏi thẳng: この電車、さくら駅に止まりますか (đáp án 3). もう過ぎましたか hỏi ga đã qua chưa, không trả lời được tàu có dừng hay không; 教えましょうか là đề nghị chỉ giúp người kia, ngược vai.",
+        "points": 1,
+        "tags": ["n3-unit-04", "jlpt:n3", "listening-utterance"],
+        "audio": "3d75da03433339fcda4a562a6f5c65c0",
+        "transcript": "ナレーター：男の人は電車に乗っています。この電車がさくら駅に止まるかどうか知りたいです。{隣|となり}の人に何と言いますか。男：１、すみません、さくら駅は、もう過ぎましたか。２、すみません、さくら駅に止まったら、教えましょうか。３、すみません、この電車、さくら駅に止まりますか。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": ["1", "2", "3"],
+        "answer": [2]
+      },
+      {
+        "id": "n3-u04-l-04",
+        "prompt": "即時応答｜文を聞いて、最もよい返事を１から３の中から一つえらんでください。",
+        "explain": "Nhân viên hỏi túi bị quên trông như thế nào (どんなかばんですか), nên trả lời bằng đặc điểm: 黒くて、小さいポケットが二つついています (đáp án 1). きのうの夜、{網棚|あみだな}に置き忘れました trả lời quên khi nào, ở đâu; はい、{身分証明書|みぶんしょうめいしょ}を持ってきました trả lời chuyện giấy tờ, không phải câu hỏi về cái túi.",
+        "points": 1,
+        "tags": ["n3-unit-04", "jlpt:n3", "listening-response"],
+        "audio": "8efb9a85b79b51567f2bf0d72a38d91b",
+        "transcript": "係員：お忘れ物ですね。どんなかばんですか。女：１、黒くて、小さいポケットが二つついています。２、きのうの夜、{網棚|あみだな}に置き忘れました。３、はい、{身分証明書|みぶんしょうめいしょ}を持ってきました。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": ["1", "2", "3"],
+        "answer": [0]
+      }
+    ]
+  }
+}

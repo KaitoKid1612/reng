@@ -4,6 +4,7 @@ Những thay đổi chính theo ngày, mới nhất ở trên. Báo cáo kiểm 
 
 ### 08/12/2026
 
+- **N3 bài 4–5:** "Giao thông và đi lại" và "Sức khỏe và bệnh viện", cùng cỡ với bài 2–3. Giáo viên tạo từ **Tạo bài N3 · 4/5 từ mẫu**.
 - **N3 bài 2–3:** "Nhà ở và sinh hoạt" và "Mua sắm và tiền bạc", cùng cỡ với bài 1 (96 từ, 22 kanji, 8 mẫu, 41 slide, 46 câu luyện, 4 câu nghe có audio). Giáo viên tạo từ **Tạo bài N3 · 2/3 từ mẫu**.
 - **N3 theo bài:** khung 16 bài (`content/n3-syllabus.json`: chủ đề, 124 mẫu ngữ pháp không trùng N4, 336 kanji chia đủ mỗi chữ một bài, nhóm từ, bài đọc, câu nghe). Bài tuần 1 viết lại bản đầy đủ làm mẫu cho bài 2–16: 96 từ, 22 kanji, 8 mẫu, 40 slide, 43 câu luyện theo もんだい của đề, 6 câu nghe (4 câu N3 mới, audio Unreal Speech trong `content/listening/n3-units.json`). Một agent soạn, một agent khác soát ([thiết kế](basic-design/n3-course.md#khung-16-bài--08122026)).
 

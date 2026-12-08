@@ -1,0 +1,2111 @@
+{
+  "id": "n3-unit-05",
+  "title": "N3 · Bài 5 – Sức khỏe và bệnh viện",
+  "titleJa": "第５課　健康と病院",
+  "summary": "Đi khám lần đầu ở phòng khám Nhật, đọc hướng dẫn trên túi thuốc, xin nghỉ vì ốm, giữ giấc ngủ và khám sức khỏe ở công ty; luyện 8 mẫu từ 〜気味 đến 〜べきだ.",
+  "order": 5,
+  "courseId": "n3-unit",
+  "isSample": true,
+  "content": {
+    "schemaVersion": 1,
+    "vocab": [
+      {
+        "id": "word-1",
+        "jp": "しょうじょう",
+        "kanji": "症状",
+        "romaji": "shoujou",
+        "vi": "triệu chứng (của bệnh)",
+        "audio": null
+      },
+      {
+        "id": "word-2",
+        "jp": "ずつう",
+        "kanji": "頭痛",
+        "romaji": "zutsuu",
+        "vi": "đau đầu; 頭痛がする",
+        "audio": null
+      },
+      {
+        "id": "word-3",
+        "jp": "せき",
+        "kanji": "咳",
+        "romaji": "seki",
+        "vi": "ho, cơn ho; せきが出る (thường viết bằng hiragana)",
+        "audio": null
+      },
+      {
+        "id": "word-4",
+        "jp": "はきけ",
+        "kanji": "吐き気",
+        "romaji": "hakike",
+        "vi": "cảm giác buồn nôn; {吐|は}き気がする",
+        "image": "/icons/vocab/nauseated-face.svg",
+        "audio": null
+      },
+      {
+        "id": "word-5",
+        "jp": "さむけ",
+        "kanji": "寒気",
+        "romaji": "samuke",
+        "vi": "cảm giác ớn lạnh trong người (hay gặp khi sắp sốt); 寒気がする",
+        "audio": null
+      },
+      {
+        "id": "word-6",
+        "jp": "はなみず",
+        "kanji": "鼻水",
+        "romaji": "hanamizu",
+        "vi": "nước mũi; {鼻水|はなみず}が出る",
+        "audio": null
+      },
+      {
+        "id": "word-7",
+        "jp": "ふくつう",
+        "kanji": "腹痛",
+        "romaji": "fukutsuu",
+        "vi": "đau bụng (cách nói trang trọng, hay gặp ở bệnh viện)",
+        "audio": null
+      },
+      {
+        "id": "word-8",
+        "jp": "めまい",
+        "romaji": "memai",
+        "vi": "chóng mặt; めまいがする",
+        "audio": null
+      },
+      {
+        "id": "word-9",
+        "jp": "くしゃみ",
+        "romaji": "kushami",
+        "vi": "cái hắt hơi; くしゃみが出る",
+        "image": "/icons/vocab/sneezing-face.svg",
+        "audio": null
+      },
+      {
+        "id": "word-10",
+        "jp": "はつねつ",
+        "kanji": "発熱",
+        "romaji": "hatsunetsu",
+        "vi": "sự phát sốt (ở Nhật thường coi là từ 37,5 độ); 発熱する",
+        "image": "/icons/vocab/face-with-thermometer.svg",
+        "audio": null
+      },
+      {
+        "id": "word-11",
+        "jp": "げり",
+        "kanji": "下痢",
+        "romaji": "geri",
+        "vi": "tiêu chảy; {下痢|げり}をする",
+        "audio": null
+      },
+      {
+        "id": "word-12",
+        "jp": "かゆい",
+        "romaji": "kayui",
+        "vi": "ngứa",
+        "audio": null
+      },
+      {
+        "id": "word-13",
+        "jp": "だるい",
+        "romaji": "darui",
+        "vi": "uể oải, người nặng nề, không muốn làm gì",
+        "audio": null
+      },
+      {
+        "id": "word-14",
+        "jp": "いたみ",
+        "kanji": "痛み",
+        "romaji": "itami",
+        "vi": "cơn đau, chỗ đau",
+        "audio": null
+      },
+      {
+        "id": "word-15",
+        "jp": "いきぐるしい",
+        "kanji": "息苦しい",
+        "romaji": "ikigurushii",
+        "vi": "khó thở, ngột ngạt",
+        "audio": null
+      },
+      {
+        "id": "word-16",
+        "jp": "びねつ",
+        "kanji": "微熱",
+        "romaji": "binetsu",
+        "vi": "sốt nhẹ (khoảng 37 độ mấy)",
+        "audio": null
+      },
+      {
+        "id": "word-17",
+        "jp": "しんさつ",
+        "kanji": "診察",
+        "romaji": "shinsatsu",
+        "vi": "sự khám bệnh (bác sĩ khám cho bệnh nhân); {診察|しんさつ}を受ける",
+        "image": "/icons/vocab/stethoscope.svg",
+        "audio": null
+      },
+      {
+        "id": "word-18",
+        "jp": "じゅしん",
+        "kanji": "受診",
+        "romaji": "jushin",
+        "vi": "sự đi khám bệnh (phía bệnh nhân); {受診|じゅしん}する",
+        "audio": null
+      },
+      {
+        "id": "word-19",
+        "jp": "ほけんしょう",
+        "kanji": "保険証",
+        "romaji": "hokenshou",
+        "vi": "thẻ bảo hiểm y tế; nay dùng マイナ{保険証|ほけんしょう} (thẻ My Number kiêm thẻ bảo hiểm), chưa đăng ký thì dùng {資格確認書|しかくかくにんしょ} (giấy xác nhận tư cách bảo hiểm)",
+        "image": "/icons/vocab/identification-card.svg",
+        "audio": null
+      },
+      {
+        "id": "word-20",
+        "jp": "まちあいしつ",
+        "kanji": "待合室",
+        "romaji": "machiaishitsu",
+        "vi": "phòng chờ (ở bệnh viện, nhà ga)",
+        "audio": null
+      },
+      {
+        "id": "word-21",
+        "jp": "ないか",
+        "kanji": "内科",
+        "romaji": "naika",
+        "vi": "khoa nội (cảm, đau bụng, bệnh mãn tính…)",
+        "audio": null
+      },
+      {
+        "id": "word-22",
+        "jp": "けんさ",
+        "kanji": "検査",
+        "romaji": "kensa",
+        "vi": "sự xét nghiệm, kiểm tra; {検査|けんさ}を受ける",
+        "audio": null
+      },
+      {
+        "id": "word-23",
+        "jp": "もんしんひょう",
+        "kanji": "問診票",
+        "romaji": "monshinhyou",
+        "vi": "phiếu khai bệnh (ghi triệu chứng, thuốc đang uống, dị ứng… trước khi khám)",
+        "audio": null
+      },
+      {
+        "id": "word-24",
+        "jp": "しょしん",
+        "kanji": "初診",
+        "romaji": "shoshin",
+        "vi": "lần khám đầu tiên ở một bệnh viện, phòng khám",
+        "audio": null
+      },
+      {
+        "id": "word-25",
+        "jp": "げか",
+        "kanji": "外科",
+        "romaji": "geka",
+        "vi": "khoa ngoại (vết thương, phẫu thuật)",
+        "audio": null
+      },
+      {
+        "id": "word-26",
+        "jp": "じびか",
+        "kanji": "耳鼻科",
+        "romaji": "jibika",
+        "vi": "khoa tai mũi họng (tên đầy đủ: {耳鼻咽喉科|じびいんこうか})",
+        "audio": null
+      },
+      {
+        "id": "word-27",
+        "jp": "ひふか",
+        "kanji": "皮膚科",
+        "romaji": "hifuka",
+        "vi": "khoa da liễu",
+        "audio": null
+      },
+      {
+        "id": "word-28",
+        "jp": "しんさつけん",
+        "kanji": "診察券",
+        "romaji": "shinsatsuken",
+        "vi": "thẻ khám bệnh (bệnh viện cấp ở lần khám đầu, mang theo mỗi lần đến)",
+        "audio": null
+      },
+      {
+        "id": "word-29",
+        "jp": "しょうにか",
+        "kanji": "小児科",
+        "romaji": "shounika",
+        "vi": "khoa nhi",
+        "audio": null
+      },
+      {
+        "id": "word-30",
+        "jp": "しか",
+        "kanji": "歯科",
+        "romaji": "shika",
+        "vi": "nha khoa (nói thường ngày: 歯医者)",
+        "image": "/icons/vocab/tooth.svg",
+        "audio": null
+      },
+      {
+        "id": "word-31",
+        "jp": "しょうかいじょう",
+        "kanji": "紹介状",
+        "romaji": "shoukaijou",
+        "vi": "giấy giới thiệu của bác sĩ phòng khám gửi bệnh viện lớn; nhiều bệnh viện lớn thu thêm phí khám lần đầu nếu không có",
+        "audio": null
+      },
+      {
+        "id": "word-32",
+        "jp": "しんだん",
+        "kanji": "診断",
+        "romaji": "shindan",
+        "vi": "sự chẩn đoán; {診断|しんだん}する; {診断書|しんだんしょ}: giấy chẩn đoán của bác sĩ",
+        "audio": null
+      },
+      {
+        "id": "word-33",
+        "jp": "やっきょく",
+        "kanji": "薬局",
+        "romaji": "yakkyoku",
+        "vi": "nhà thuốc (nhận thuốc theo đơn, bán thuốc)",
+        "audio": null
+      },
+      {
+        "id": "word-34",
+        "jp": "のみぐすり",
+        "kanji": "飲み薬",
+        "romaji": "nomigusuri",
+        "vi": "thuốc uống",
+        "image": "/icons/vocab/pill.svg",
+        "audio": null
+      },
+      {
+        "id": "word-35",
+        "jp": "ふくさよう",
+        "kanji": "副作用",
+        "romaji": "fukusayou",
+        "vi": "tác dụng phụ (của thuốc)",
+        "audio": null
+      },
+      {
+        "id": "word-36",
+        "jp": "ちりょう",
+        "kanji": "治療",
+        "romaji": "chiryou",
+        "vi": "sự điều trị; {治療|ちりょう}する、{治療|ちりょう}を受ける",
+        "audio": null
+      },
+      {
+        "id": "word-37",
+        "jp": "しゅじゅつ",
+        "kanji": "手術",
+        "romaji": "shujutsu",
+        "vi": "ca mổ, phẫu thuật; {手術|しゅじゅつ}する、{手術|しゅじゅつ}を受ける",
+        "audio": null
+      },
+      {
+        "id": "word-38",
+        "jp": "きく",
+        "kanji": "効く",
+        "romaji": "kiku",
+        "vi": "(thuốc) có tác dụng, công hiệu: 薬が{効|き}く",
+        "audio": null
+      },
+      {
+        "id": "word-39",
+        "jp": "しょほうせん",
+        "kanji": "処方箋",
+        "romaji": "shohousen",
+        "vi": "đơn thuốc bác sĩ kê; ở Nhật thường phải nộp cho nhà thuốc trong 4 ngày, tính cả ngày cấp (nếu bác sĩ không ghi thời hạn khác trên đơn)",
+        "audio": null
+      },
+      {
+        "id": "word-40",
+        "jp": "やくざいし",
+        "kanji": "薬剤師",
+        "romaji": "yakuzaishi",
+        "vi": "dược sĩ",
+        "audio": null
+      },
+      {
+        "id": "word-41",
+        "jp": "じょうざい",
+        "kanji": "錠剤",
+        "romaji": "jouzai",
+        "vi": "thuốc viên nén; đếm bằng {錠|じょう} (じょう)",
+        "audio": null
+      },
+      {
+        "id": "word-42",
+        "jp": "こなぐすり",
+        "kanji": "粉薬",
+        "romaji": "konagusuri",
+        "vi": "thuốc bột; đếm bằng {包|ほう} (ほう): gói",
+        "audio": null
+      },
+      {
+        "id": "word-43",
+        "jp": "ぬりぐすり",
+        "kanji": "塗り薬",
+        "romaji": "nurigusuri",
+        "vi": "thuốc bôi ngoài da",
+        "audio": null
+      },
+      {
+        "id": "word-44",
+        "jp": "しょくご",
+        "kanji": "食後",
+        "romaji": "shokugo",
+        "vi": "sau bữa ăn (trên túi thuốc: trong khoảng 30 phút sau khi ăn)",
+        "audio": null
+      },
+      {
+        "id": "word-45",
+        "jp": "しょくぜん",
+        "kanji": "食前",
+        "romaji": "shokuzen",
+        "vi": "trước bữa ăn (trên túi thuốc: khoảng 30 phút trước khi ăn)",
+        "audio": null
+      },
+      {
+        "id": "word-46",
+        "jp": "いたみどめ",
+        "kanji": "痛み止め",
+        "romaji": "itamidome",
+        "vi": "thuốc giảm đau",
+        "audio": null
+      },
+      {
+        "id": "word-47",
+        "jp": "おくすりてちょう",
+        "kanji": "お薬手帳",
+        "romaji": "okusuritechou",
+        "vi": "sổ theo dõi thuốc (ghi các thuốc đã được kê, đưa dược sĩ xem khi nhận thuốc)",
+        "audio": null
+      },
+      {
+        "id": "word-48",
+        "jp": "ふくよう",
+        "kanji": "服用",
+        "romaji": "fukuyou",
+        "vi": "sự uống thuốc (cách nói trên giấy tờ); 服用する",
+        "audio": null
+      },
+      {
+        "id": "word-49",
+        "jp": "たいちょう",
+        "kanji": "体調",
+        "romaji": "taichou",
+        "vi": "thể trạng, tình trạng sức khỏe: 体調がいい／悪い、体調を{崩|くず}す",
+        "audio": null
+      },
+      {
+        "id": "word-50",
+        "jp": "たいじゅう",
+        "kanji": "体重",
+        "romaji": "taijuu",
+        "vi": "cân nặng; {体重計|たいじゅうけい}: cái cân",
+        "audio": null
+      },
+      {
+        "id": "word-51",
+        "jp": "すいみんぶそく",
+        "kanji": "睡眠不足",
+        "romaji": "suiminbusoku",
+        "vi": "thiếu ngủ (cách nói trang trọng)",
+        "audio": null
+      },
+      {
+        "id": "word-52",
+        "jp": "ひろう",
+        "kanji": "疲労",
+        "romaji": "hirou",
+        "vi": "sự mệt mỏi (cách nói trang trọng)",
+        "audio": null
+      },
+      {
+        "id": "word-53",
+        "jp": "かいふく",
+        "kanji": "回復",
+        "romaji": "kaifuku",
+        "vi": "sự hồi phục; {回復|かいふく}する",
+        "audio": null
+      },
+      {
+        "id": "word-54",
+        "jp": "たいおん",
+        "kanji": "体温",
+        "romaji": "taion",
+        "vi": "thân nhiệt; {体温計|たいおんけい}: nhiệt kế",
+        "audio": null
+      },
+      {
+        "id": "word-55",
+        "jp": "けつあつ",
+        "kanji": "血圧",
+        "romaji": "ketsuatsu",
+        "vi": "huyết áp",
+        "audio": null
+      },
+      {
+        "id": "word-56",
+        "jp": "しょくよく",
+        "kanji": "食欲",
+        "romaji": "shokuyoku",
+        "vi": "sự thèm ăn: 食欲がある／ない",
+        "audio": null
+      },
+      {
+        "id": "word-57",
+        "jp": "ねぶそく",
+        "kanji": "寝不足",
+        "romaji": "nebusoku",
+        "vi": "thiếu ngủ (cách nói thường ngày)",
+        "audio": null
+      },
+      {
+        "id": "word-58",
+        "jp": "たいりょく",
+        "kanji": "体力",
+        "romaji": "tairyoku",
+        "vi": "thể lực, sức lực",
+        "audio": null
+      },
+      {
+        "id": "word-59",
+        "jp": "へいねつ",
+        "kanji": "平熱",
+        "romaji": "heinetsu",
+        "vi": "thân nhiệt bình thường của một người",
+        "audio": null
+      },
+      {
+        "id": "word-60",
+        "jp": "かたこり",
+        "kanji": "肩こり",
+        "romaji": "katakori",
+        "vi": "chứng mỏi cứng vai",
+        "audio": null
+      },
+      {
+        "id": "word-61",
+        "jp": "ねつき",
+        "kanji": "寝つき",
+        "romaji": "netsuki",
+        "vi": "việc vào giấc ngủ: 寝つきがいい (dễ ngủ)／悪い (khó ngủ)",
+        "audio": null
+      },
+      {
+        "id": "word-62",
+        "jp": "そうたい",
+        "kanji": "早退",
+        "romaji": "soutai",
+        "vi": "sự về sớm (rời trường, công ty trước giờ); {早退|そうたい}する",
+        "audio": null
+      },
+      {
+        "id": "word-63",
+        "jp": "けっきん",
+        "kanji": "欠勤",
+        "romaji": "kekkin",
+        "vi": "sự nghỉ làm, vắng mặt ở công ty; {欠勤|けっきん}する",
+        "audio": null
+      },
+      {
+        "id": "word-64",
+        "jp": "あんせい",
+        "kanji": "安静",
+        "romaji": "ansei",
+        "vi": "sự nằm yên nghỉ ngơi để chữa bệnh: {安静|あんせい}にする",
+        "audio": null
+      },
+      {
+        "id": "word-65",
+        "jp": "こっせつ",
+        "kanji": "骨折",
+        "romaji": "kossetsu",
+        "vi": "sự gãy xương; {骨折|こっせつ}する",
+        "image": "/icons/vocab/bone.svg",
+        "audio": null
+      },
+      {
+        "id": "word-66",
+        "jp": "やけど",
+        "kanji": "火傷",
+        "romaji": "yakedo",
+        "vi": "vết bỏng; やけどする (chữ {火傷|やけど} đọc là やけど)",
+        "audio": null
+      },
+      {
+        "id": "word-67",
+        "jp": "ほうたい",
+        "kanji": "包帯",
+        "romaji": "houtai",
+        "vi": "băng quấn vết thương: {包帯|ほうたい}を{巻|ま}く",
+        "audio": null
+      },
+      {
+        "id": "word-68",
+        "jp": "きゅうきゅうしゃ",
+        "kanji": "救急車",
+        "romaji": "kyuukyuusha",
+        "vi": "xe cấp cứu (ở Nhật gọi số 119)",
+        "image": "/icons/vocab/ambulance.svg",
+        "audio": null
+      },
+      {
+        "id": "word-69",
+        "jp": "はれる",
+        "kanji": "腫れる",
+        "romaji": "hareru",
+        "vi": "sưng lên",
+        "audio": null
+      },
+      {
+        "id": "word-70",
+        "jp": "きずぐち",
+        "kanji": "傷口",
+        "romaji": "kizuguchi",
+        "vi": "miệng vết thương",
+        "audio": null
+      },
+      {
+        "id": "word-71",
+        "jp": "ねんざ",
+        "kanji": "捻挫",
+        "romaji": "nenza",
+        "vi": "bong gân; {捻挫|ねんざ}する",
+        "audio": null
+      },
+      {
+        "id": "word-72",
+        "jp": "しゅっけつ",
+        "kanji": "出血",
+        "romaji": "shukketsu",
+        "vi": "sự chảy máu; {出血|しゅっけつ}する",
+        "audio": null
+      },
+      {
+        "id": "word-73",
+        "jp": "おうきゅうてあて",
+        "kanji": "応急手当",
+        "romaji": "oukyuuteate",
+        "vi": "sơ cứu",
+        "audio": null
+      },
+      {
+        "id": "word-74",
+        "jp": "ばんそうこう",
+        "kanji": "絆創膏",
+        "romaji": "bansoukou",
+        "vi": "băng dán cá nhân",
+        "audio": null
+      },
+      {
+        "id": "word-75",
+        "jp": "いたむ",
+        "kanji": "痛む",
+        "romaji": "itamu",
+        "vi": "đau, nhức (vết thương, răng, khớp…): {傷|きず}が痛む",
+        "audio": null
+      },
+      {
+        "id": "word-76",
+        "jp": "しっぷ",
+        "kanji": "湿布",
+        "romaji": "shippu",
+        "vi": "miếng dán giảm đau: {湿布|しっぷ}を{貼|は}る",
+        "audio": null
+      },
+      {
+        "id": "word-77",
+        "jp": "あしくび",
+        "kanji": "足首",
+        "romaji": "ashikubi",
+        "vi": "cổ chân",
+        "audio": null
+      },
+      {
+        "id": "word-78",
+        "jp": "ぶつける",
+        "romaji": "butsukeru",
+        "vi": "va, đập (một chỗ trên người vào vật gì): 頭をぶつける",
+        "audio": null
+      },
+      {
+        "id": "word-79",
+        "jp": "ひねる",
+        "romaji": "hineru",
+        "vi": "vặn; trẹo (chân, tay): 足首をひねる",
+        "audio": null
+      },
+      {
+        "id": "word-80",
+        "jp": "しょうどく",
+        "kanji": "消毒",
+        "romaji": "shoudoku",
+        "vi": "sự sát trùng, khử trùng; {消毒|しょうどく}する",
+        "audio": null
+      },
+      {
+        "id": "word-81",
+        "jp": "えいよう",
+        "kanji": "栄養",
+        "romaji": "eiyou",
+        "vi": "dinh dưỡng",
+        "audio": null
+      },
+      {
+        "id": "word-82",
+        "jp": "けんこうしんだん",
+        "kanji": "健康診断",
+        "romaji": "kenkoushindan",
+        "vi": "khám sức khỏe; công ty ở Nhật phải cho nhân viên khám định kỳ mỗi năm một lần",
+        "audio": null
+      },
+      {
+        "id": "word-83",
+        "jp": "しょくせいかつ",
+        "kanji": "食生活",
+        "romaji": "shokuseikatsu",
+        "vi": "thói quen ăn uống",
+        "audio": null
+      },
+      {
+        "id": "word-84",
+        "jp": "きんにく",
+        "kanji": "筋肉",
+        "romaji": "kinniku",
+        "vi": "cơ bắp",
+        "image": "/icons/vocab/flexed-biceps.svg",
+        "audio": null
+      },
+      {
+        "id": "word-85",
+        "jp": "てきど",
+        "kanji": "適度",
+        "romaji": "tekido",
+        "vi": "vừa phải, điều độ (tính từ đuôi な): {適度|てきど}な運動",
+        "audio": null
+      },
+      {
+        "id": "word-86",
+        "jp": "うんどうぶそく",
+        "kanji": "運動不足",
+        "romaji": "undoubusoku",
+        "vi": "thiếu vận động",
+        "audio": null
+      },
+      {
+        "id": "word-87",
+        "jp": "よぼう",
+        "kanji": "予防",
+        "romaji": "yobou",
+        "vi": "sự phòng ngừa, phòng bệnh; {予防|よぼう}する",
+        "audio": null
+      },
+      {
+        "id": "word-88",
+        "jp": "はやねはやおき",
+        "kanji": "早寝早起き",
+        "romaji": "hayanehayaoki",
+        "vi": "ngủ sớm dậy sớm",
+        "audio": null
+      },
+      {
+        "id": "word-89",
+        "jp": "えんぶん",
+        "kanji": "塩分",
+        "romaji": "enbun",
+        "vi": "lượng muối (trong đồ ăn)",
+        "audio": null
+      },
+      {
+        "id": "word-90",
+        "jp": "かたよる",
+        "kanji": "偏る",
+        "romaji": "katayoru",
+        "vi": "lệch, thiên về một phía: {栄養|えいよう}が{偏|かたよ}る (ăn uống thiếu cân đối)",
+        "audio": null
+      },
+      {
+        "id": "word-91",
+        "jp": "いんしゅ",
+        "kanji": "飲酒",
+        "romaji": "inshu",
+        "vi": "việc uống rượu bia; 飲酒する",
+        "audio": null
+      },
+      {
+        "id": "word-92",
+        "jp": "せいかつしゅうかんびょう",
+        "kanji": "生活習慣病",
+        "romaji": "seikatsushuukanbyou",
+        "vi": "bệnh do lối sống (tiểu đường, huyết áp cao…)",
+        "audio": null
+      },
+      {
+        "id": "word-93",
+        "jp": "ストレッチ",
+        "romaji": "sutorecchi",
+        "vi": "động tác giãn cơ; ストレッチする",
+        "audio": null
+      },
+      {
+        "id": "word-94",
+        "jp": "さいけんさ",
+        "kanji": "再検査",
+        "romaji": "saikensa",
+        "vi": "sự xét nghiệm lại (khi kết quả khám có điểm cần xem kỹ)",
+        "audio": null
+      },
+      {
+        "id": "word-95",
+        "jp": "くうふく",
+        "kanji": "空腹",
+        "romaji": "kuufuku",
+        "vi": "bụng đói: 空腹のまま (để bụng đói)",
+        "audio": null
+      },
+      {
+        "id": "word-96",
+        "jp": "きつえん",
+        "kanji": "喫煙",
+        "romaji": "kitsuen",
+        "vi": "việc hút thuốc lá; {喫煙|きつえん}所: chỗ hút thuốc",
+        "audio": null
+      }
+    ],
+    "grammar": [
+      {
+        "id": "slightly",
+        "pattern": "〜気味",
+        "vi": "Hơi có vẻ … (thường là xấu)",
+        "explain": "Cách nối: N + 気味 ({風邪|かぜ}気味、{緊張|きんちょう}気味); Vます bỏ ます + 気味 (疲れ気味、太り気味、遅れ気味). Dùng như danh từ: 〜気味だ, 〜気味の N, 〜気味で. Đọc là ぎみ. Nghĩa: đang hơi có trạng thái hoặc dấu hiệu đó, ở mức nhẹ; gần như luôn là điều không mong muốn, và nói về trạng thái lúc này mà người nói cảm thấy. Khác 〜がち: がち nói khuynh hướng hay lặp lại (hay bị, thường bị), còn 気味 nói mức nhẹ của trạng thái hiện tại: {風邪|かぜ}気味だ (bây giờ hơi cảm) khác {風邪|かぜ}をひきがちだ (hay bị cảm). Khác 〜っぽい: っぽい dùng rộng hơn và mang màu khẩu ngữ. Thường không gắn vào tính từ. 気味が悪い (きみがわるい: ghê, rợn) là từ khác. Dùng cả khi nói lẫn viết.",
+        "examples": [
+          {
+            "jp": "今週は残業が続いて、少し疲れ気味だ。",
+            "vi": "Tuần này làm thêm giờ liên tục nên tôi hơi mệt.",
+            "audio": null
+          },
+          {
+            "jp": "{風邪|かぜ}気味なので、今日は早めに寝ることにします。",
+            "vi": "Tôi hơi cảm nên hôm nay sẽ đi ngủ sớm.",
+            "audio": null
+          },
+          {
+            "jp": "最近、運動不足で太り気味だから、駅まで歩くようにしている。",
+            "vi": "Dạo này thiếu vận động nên hơi lên cân, tôi cố đi bộ ra ga.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "tend-to",
+        "pattern": "〜がち",
+        "vi": "Hay, dễ … (thường là xấu)",
+        "explain": "Cách nối: Vます bỏ ます + がち (忘れがち、休みがち、なりがち); một số danh từ + がち (病気がち、{留守|るす}がち、{遠慮|えんりょ}がち、{曇|くも}りがち). Dùng như tính từ đuôi な: 〜がちだ, 〜がちな N, 〜がちで. Nghĩa: hay xảy ra, có khuynh hướng dễ rơi vào việc đó; gần như luôn là việc không tốt. Cần có sự lặp lại hoặc một khuynh hướng, không dùng cho chuyện chỉ xảy ra một lần. Khác Vます＋やすい (N4): やすい nói việc gì dễ làm (この薬は小さくて飲みやすい) hoặc tính chất dễ bị như vậy, dùng được cả cho điều tốt; がち không có nghĩa \"dễ làm\" và không dùng cho điều tốt. Khác 〜気味: 気味 là mức nhẹ của trạng thái lúc này. Dùng cả khi nói lẫn viết.",
+        "examples": [
+          {
+            "jp": "冬は体を動かさなくなりがちなので、週末はなるべく散歩している。",
+            "vi": "Mùa đông người ta hay ít vận động nên cuối tuần tôi cố đi dạo.",
+            "audio": null
+          },
+          {
+            "jp": "一人暮らしを始めると、食事が{偏|かたよ}りがちだ。",
+            "vi": "Bắt đầu sống một mình thì bữa ăn hay bị thiếu cân đối.",
+            "audio": null
+          },
+          {
+            "jp": "薬を飲み忘れがちな人は、スマホのアラームを使うといい。",
+            "vi": "Người hay quên uống thuốc thì nên dùng chuông báo trên điện thoại.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "ish",
+        "pattern": "〜っぽい",
+        "vi": "Có vẻ, hơi …; hay …",
+        "explain": "Cách nối: N + っぽい (熱っぽい、{風邪|かぜ}っぽい、子どもっぽい); Vます bỏ ます + っぽい (忘れっぽい、怒りっぽい); Aい bỏ い + っぽい (安っぽい); từ chỉ màu (白っぽい). Biến đổi như tính từ đuôi い (っぽくて、っぽかった). Nghĩa: (1) có cảm giác, có vẻ như: 熱っぽい (người hâm hấp sốt), 白っぽい (trăng trắng); (2) đi với động từ: hay …, dễ … (tính cách): 忘れっぽい (hay quên); (3) giống như … dù thật ra không phải, thường là chê: 子どもっぽい (trẻ con, nói về người lớn). Khác 〜らしい (đúng chất): 子どもらしい là hồn nhiên đúng kiểu trẻ con, ý khen; người lớn mà 子どもっぽい là bị chê. Chủ yếu dùng khi nói, sắc thái thân mật.",
+        "examples": [
+          {
+            "jp": "朝から熱っぽくて、何もする気になれない。",
+            "vi": "Từ sáng người cứ hâm hấp sốt, chẳng muốn làm gì.",
+            "audio": null
+          },
+          {
+            "jp": "最近忘れっぽくなって、薬を飲んだかどうか思い出せないことがある。",
+            "vi": "Dạo này tôi hay quên, có lúc không nhớ đã uống thuốc chưa.",
+            "audio": null
+          },
+          {
+            "jp": "三十歳なのに{注射|ちゅうしゃ}をこわがるなんて子どもっぽい、と笑われた。",
+            "vi": "Tôi bị cười là ba mươi tuổi rồi mà còn sợ tiêm, trẻ con quá.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "get-by-without",
+        "pattern": "〜ないで済む／〜ずに済む",
+        "vi": "Không phải … mà vẫn xong",
+        "explain": "Cách nối: Vない + で済む; Vない bỏ ない + ずに済む (する → せずに済む). Nghĩa: tưởng là phải làm một việc vất vả hay tốn kém, nhưng nhờ hoàn cảnh mà không phải làm, mọi chuyện vẫn ổn; thường kèm cảm giác nhẹ nhõm. Hay dùng ở thể quá khứ: 〜ないで済んだ. Mẫu gần: N + で済む (薬だけで済む: chỉ cần thuốc là xong). Khác 〜なくてもいい (N4): なくてもいい là phán đoán \"không cần\", cho phép; ないで済む là kết quả thực tế: đã tránh được việc đó. ずに済む trang trọng hơn, hay dùng khi viết; ないで済む hay dùng khi nói; khẩu ngữ cũng nói 〜なくて済む.",
+        "examples": [
+          {
+            "jp": "早めに薬を飲んだので、会社を休まずに済んだ。",
+            "vi": "Tôi uống thuốc sớm nên không phải nghỉ làm.",
+            "audio": null
+          },
+          {
+            "jp": "{骨|ほね}は折れていなかったので、{手術|しゅじゅつ}をしないで済んだ。",
+            "vi": "Xương không bị gãy nên tôi không phải mổ.",
+            "audio": null
+          },
+          {
+            "jp": "夜も開いている{薬局|やっきょく}が駅前にあって、遠くまで行かないで済んだ。",
+            "vi": "Trước ga có nhà thuốc mở cả buổi tối nên tôi không phải đi xa.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "advice-koto",
+        "pattern": "〜ことだ",
+        "vi": "Tốt nhất là nên … (lời khuyên)",
+        "explain": "Cách nối: Vる／Vない + ことだ. Nghĩa: lời khuyên cụ thể \"tốt nhất là …\", thường do người có kinh nghiệm hoặc ở vị trí trên nói với người nghe về hoàn cảnh của chính họ. Không dùng để khuyên người trên (cấp trên, thầy cô) và không nói về việc của chính mình. Khác 〜べきだ: べきだ là điều nên làm theo lẽ phải, áp dụng chung cho mọi người; ことだ là cách làm cụ thể cho tình huống của người nghe. Khác 〜ほうがいい (N4): ほうがいい nhẹ nhàng hơn, dùng được với nhiều người hơn. Chú ý: tính từ + ことだ (うれしいことだ、残念なことだ) là câu cảm thán, không phải lời khuyên. Dùng cả khi nói lẫn viết, giọng hơi như dạy bảo.",
+        "examples": [
+          {
+            "jp": "{風邪|かぜ}を早く治したいなら、{温|あたた}かくして、ゆっくり休むことだ。",
+            "vi": "Muốn khỏi cảm nhanh thì tốt nhất là giữ ấm và nghỉ ngơi thật thoải mái.",
+            "audio": null
+          },
+          {
+            "jp": "やせたいなら、食事を{抜|ぬ}くより、毎日少しずつ歩くことだ。",
+            "vi": "Muốn giảm cân thì thay vì bỏ bữa, tốt nhất là mỗi ngày đi bộ một ít.",
+            "audio": null
+          },
+          {
+            "jp": "薬の飲み方が分からないときは、{遠慮|えんりょ}しないで{薬剤師|やくざいし}に聞くことだ。",
+            "vi": "Khi không biết cách uống thuốc thì tốt nhất là cứ hỏi dược sĩ, đừng ngại.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "no-need",
+        "pattern": "〜ことはない",
+        "vi": "Không cần phải …",
+        "explain": "Cách nối: Vる + ことはない. Nghĩa: không cần phải …, chẳng có lý do gì phải …; dùng để trấn an, động viên, hoặc bảo người nghe đừng làm quá. Hay đi với 何も、わざわざ、そんなに. Khác 〜なくてもいい (N4): なくてもいい chỉ nói việc đó không bắt buộc, trung tính; ことはない thêm ý của người nói \"làm vậy là thừa, đừng lo\". Không dùng ことはない để hỏi xin phép: muốn hỏi \"tôi không đi có được không\" thì nói 行かなくてもいいですか. Chú ý: Vた + ことはない là \"chưa từng\" (N4), nghĩa khác. Dùng cả khi nói lẫn viết.",
+        "examples": [
+          {
+            "jp": "熱はもう下がったんだから、そんなに心配することはないよ。",
+            "vi": "Hạ sốt rồi nên không cần lo đến thế đâu.",
+            "audio": null
+          },
+          {
+            "jp": "これくらいのけがなら、わざわざ{救急車|きゅうきゅうしゃ}を呼ぶことはない。",
+            "vi": "Vết thương cỡ này thì không cần mất công gọi xe cấp cứu.",
+            "audio": null
+          },
+          {
+            "jp": "分からないことがあったら、一人で{悩|なや}むことはない。何でも聞いてね。",
+            "vi": "Có gì không hiểu thì không cần một mình lo nghĩ đâu. Cứ hỏi nhé.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "left-on",
+        "pattern": "Vます＋っぱなし",
+        "vi": "Để nguyên … (bỏ mặc, không làm tiếp); … suốt",
+        "explain": "Cách nối: Vます bỏ ます + っぱなし (開けっぱなし、つけっぱなし、出しっぱなし、立ちっぱなし). Dùng như danh từ: 〜っぱなしだ, 〜っぱなしにする, 〜っぱなしの N, 〜っぱなしで. Nghĩa: (1) làm một việc rồi để nguyên, không làm việc lẽ ra phải làm tiếp (tắt, đóng, cất…), mang ý chê, cẩu thả: 電気をつけっぱなしにする; (2) một trạng thái kéo dài liên tục, thường gây mệt: 一日中立ちっぱなし、座りっぱなし. Khác 〜まま (bài 2): まま chỉ trạng thái được giữ nguyên, trung tính, đi được sau Vた／Vない／N／A (靴をはいたまま入ってください: cứ đi nguyên giày mà vào); っぱなし chỉ đi sau Vます và thường mang ý bỏ mặc hoặc kéo dài quá mức. Hay dùng khi nói; viết bằng kanji là 〜っ{放|ぱな}し.",
+        "examples": [
+          {
+            "jp": "仕事で一日中座りっぱなしなので、一時間に一回は立って体を動かしている。",
+            "vi": "Công việc ngồi suốt cả ngày nên cứ một tiếng tôi lại đứng dậy vận động một lần.",
+            "audio": null
+          },
+          {
+            "jp": "{冷蔵庫|れいぞうこ}のドアを開けっぱなしにしないでね。",
+            "vi": "Đừng để cửa tủ lạnh mở toang nhé.",
+            "audio": null
+          },
+          {
+            "jp": "薬を{机|つくえ}の上に出しっぱなしにすると、子どもが間違えて飲むかもしれない。",
+            "vi": "Để thuốc bày trên bàn thì trẻ con có thể uống nhầm.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "ought-to",
+        "pattern": "〜べきだ／〜べきではない",
+        "vi": "Nên / không nên (theo lẽ phải)",
+        "explain": "Cách nối: Vる + べきだ; する → すべきだ (するべきだ cũng dùng); phủ định: Vる + べきではない (không nói ないべきだ); quá khứ: べきだった (lẽ ra nên …, tiếc nuối). Định ngữ: 〜べき N. Nghĩa: nên, phải … theo lẽ phải, lương tâm hoặc thường thức xã hội. Khác 〜ほうがいい (N4): ほうがいい là lời khuyên nhẹ cho một tình huống cụ thể; べきだ mạnh và mang tính nguyên tắc, nói thẳng với người khác dễ thành áp đặt, không dùng với người trên. Khác 〜なければならない: việc luật hay quy định bắt buộc (車に乗るときはシートベルトをしなければならない) thì không dùng べきだ. Dùng cả khi nói lẫn viết.",
+        "examples": [
+          {
+            "jp": "具合が悪いときは、無理をしないで休むべきだ。",
+            "vi": "Khi không khỏe thì nên nghỉ, đừng cố quá sức.",
+            "audio": null
+          },
+          {
+            "jp": "薬は、決められた{量|りょう}を守って飲むべきだ。",
+            "vi": "Thuốc thì nên uống đúng liều đã được kê.",
+            "audio": null
+          },
+          {
+            "jp": "あんなにせきが出ていたのだから、もっと早く病院に行くべきだった。",
+            "vi": "Ho nhiều như thế thì lẽ ra phải đi viện sớm hơn.",
+            "audio": null
+          }
+        ]
+      }
+    ],
+    "slides": [
+      {
+        "id": "title",
+        "type": "title",
+        "jp": "{第|だい}５{課|か}　{健康|けんこう}と病院",
+        "vi": "Bài 5 · Sức khỏe và bệnh viện"
+      },
+      {
+        "id": "symptom-1",
+        "type": "vocab",
+        "refs": ["word-1", "word-2", "word-3", "word-4", "word-5", "word-6", "word-7", "word-8"]
+      },
+      {
+        "id": "symptom-2",
+        "type": "vocab",
+        "refs": [
+          "word-9",
+          "word-10",
+          "word-11",
+          "word-12",
+          "word-13",
+          "word-14",
+          "word-15",
+          "word-16"
+        ]
+      },
+      {
+        "id": "visit-1",
+        "type": "vocab",
+        "refs": [
+          "word-17",
+          "word-18",
+          "word-19",
+          "word-20",
+          "word-21",
+          "word-22",
+          "word-23",
+          "word-24"
+        ]
+      },
+      {
+        "id": "visit-2",
+        "type": "vocab",
+        "refs": [
+          "word-25",
+          "word-26",
+          "word-27",
+          "word-28",
+          "word-29",
+          "word-30",
+          "word-31",
+          "word-32"
+        ]
+      },
+      {
+        "id": "medicine-1",
+        "type": "vocab",
+        "refs": [
+          "word-33",
+          "word-34",
+          "word-35",
+          "word-36",
+          "word-37",
+          "word-38",
+          "word-39",
+          "word-40"
+        ]
+      },
+      {
+        "id": "medicine-2",
+        "type": "vocab",
+        "refs": [
+          "word-41",
+          "word-42",
+          "word-43",
+          "word-44",
+          "word-45",
+          "word-46",
+          "word-47",
+          "word-48"
+        ]
+      },
+      {
+        "id": "condition-1",
+        "type": "vocab",
+        "refs": [
+          "word-49",
+          "word-50",
+          "word-51",
+          "word-52",
+          "word-53",
+          "word-54",
+          "word-55",
+          "word-56"
+        ]
+      },
+      {
+        "id": "condition-2",
+        "type": "vocab",
+        "refs": [
+          "word-57",
+          "word-58",
+          "word-59",
+          "word-60",
+          "word-61",
+          "word-62",
+          "word-63",
+          "word-64"
+        ]
+      },
+      {
+        "id": "injury-1",
+        "type": "vocab",
+        "refs": [
+          "word-65",
+          "word-66",
+          "word-67",
+          "word-68",
+          "word-69",
+          "word-70",
+          "word-71",
+          "word-72"
+        ]
+      },
+      {
+        "id": "injury-2",
+        "type": "vocab",
+        "refs": [
+          "word-73",
+          "word-74",
+          "word-75",
+          "word-76",
+          "word-77",
+          "word-78",
+          "word-79",
+          "word-80"
+        ]
+      },
+      {
+        "id": "lifestyle-1",
+        "type": "vocab",
+        "refs": [
+          "word-81",
+          "word-82",
+          "word-83",
+          "word-84",
+          "word-85",
+          "word-86",
+          "word-87",
+          "word-88"
+        ]
+      },
+      {
+        "id": "lifestyle-2",
+        "type": "vocab",
+        "refs": [
+          "word-89",
+          "word-90",
+          "word-91",
+          "word-92",
+          "word-93",
+          "word-94",
+          "word-95",
+          "word-96"
+        ]
+      },
+      {
+        "id": "kanji",
+        "type": "table",
+        "title": "Kanji của bài (1/2)",
+        "columns": ["Chữ và âm Hán Việt", "Từ", "Cách đọc"],
+        "rows": [
+          ["命 · Mệnh", "命、生命", "いのち、せいめい"],
+          ["指 · Chỉ", "指、指す", "ゆび、さす"],
+          ["息 · Tức", "息、息苦しい", "いき、いきぐるしい"],
+          ["歯 · Xỉ", "歯、歯科", "は、しか"],
+          ["亡 · Vong", "亡くなる、死亡", "なくなる、しぼう"],
+          ["治 · Trị", "治す、政治", "なおす、せいじ"],
+          ["吸 · Hấp", "吸う、呼吸", "すう、こきゅう"],
+          ["腹 · Phúc", "お腹、腹痛、空腹", "おなか、ふくつう、くうふく"],
+          ["痛 · Thống", "頭痛、痛み止め", "ずつう、いたみどめ"],
+          ["眠 · Miên", "眠る、眠気", "ねむる、ねむけ"],
+          ["背 · Bối", "背中、背が高い", "せなか、せがたかい"]
+        ]
+      },
+      {
+        "id": "kanji-2",
+        "type": "table",
+        "title": "Kanji của bài (2/2)",
+        "columns": ["Chữ và âm Hán Việt", "Từ", "Cách đọc"],
+        "rows": [
+          ["髪 · Phát", "髪、白髪", "かみ、しらが"],
+          ["疲 · Bì", "疲れる、疲労", "つかれる、ひろう"],
+          ["苦 · Khổ", "苦しい、苦手", "くるしい、にがて"],
+          ["状 · Trạng", "現状、招待状", "げんじょう、しょうたいじょう"],
+          ["配 · Phối", "心配、配る", "しんぱい、くばる"],
+          ["欠 · Khiếm, Khuyết", "欠勤、欠ける", "けっきん、かける"],
+          ["険 · Hiểm", "危険、険しい", "きけん、けわしい"],
+          ["常 · Thường", "日常、常に", "にちじょう、つねに"],
+          ["熱 · Nhiệt", "発熱、平熱", "はつねつ、へいねつ"],
+          ["冷 · Lãnh", "冷たい、冷やす", "つめたい、ひやす"],
+          ["危 · Nguy", "危ない、危険", "あぶない、きけん"]
+        ]
+      },
+      {
+        "id": "slide-slightly",
+        "type": "grammar",
+        "ref": "slightly"
+      },
+      {
+        "id": "example-slightly",
+        "type": "example",
+        "ref": "slightly",
+        "reveal": true
+      },
+      {
+        "id": "slide-tend-to",
+        "type": "grammar",
+        "ref": "tend-to"
+      },
+      {
+        "id": "example-tend-to",
+        "type": "example",
+        "ref": "tend-to",
+        "reveal": true
+      },
+      {
+        "id": "slide-ish",
+        "type": "grammar",
+        "ref": "ish"
+      },
+      {
+        "id": "example-ish",
+        "type": "example",
+        "ref": "ish",
+        "reveal": true
+      },
+      {
+        "id": "slide-get-by-without",
+        "type": "grammar",
+        "ref": "get-by-without"
+      },
+      {
+        "id": "example-get-by-without",
+        "type": "example",
+        "ref": "get-by-without",
+        "reveal": true
+      },
+      {
+        "id": "slide-advice-koto",
+        "type": "grammar",
+        "ref": "advice-koto"
+      },
+      {
+        "id": "example-advice-koto",
+        "type": "example",
+        "ref": "advice-koto",
+        "reveal": true
+      },
+      {
+        "id": "slide-no-need",
+        "type": "grammar",
+        "ref": "no-need"
+      },
+      {
+        "id": "example-no-need",
+        "type": "example",
+        "ref": "no-need",
+        "reveal": true
+      },
+      {
+        "id": "slide-left-on",
+        "type": "grammar",
+        "ref": "left-on"
+      },
+      {
+        "id": "example-left-on",
+        "type": "example",
+        "ref": "left-on",
+        "reveal": true
+      },
+      {
+        "id": "slide-ought-to",
+        "type": "grammar",
+        "ref": "ought-to"
+      },
+      {
+        "id": "example-ought-to",
+        "type": "example",
+        "ref": "ought-to",
+        "reveal": true
+      },
+      {
+        "id": "contrast",
+        "type": "table",
+        "title": "Phân biệt các mẫu dễ nhầm",
+        "columns": ["Mẫu", "Ý chính", "Ví dụ"],
+        "rows": [
+          [
+            "〜気味",
+            "Hơi có trạng thái đó lúc này (mức nhẹ, thường xấu)",
+            "{風邪|かぜ}気味で、のどが少し痛い。"
+          ],
+          ["〜がち", "Hay bị, có khuynh hướng lặp lại (thường xấu)", "冬は運動不足になりがちだ。"],
+          ["Vます＋やすい", "Dễ làm; dễ bị (dùng cả cho điều tốt)", "この薬は小さくて飲みやすい。"],
+          ["〜っぽい", "Có vẻ như; hay …; giống … (khẩu ngữ)", "熱っぽい／忘れっぽい"],
+          ["〜らしい", "Đúng chất, ra dáng (ý khen)", "子どもらしい元気な声"],
+          [
+            "〜ないで済む",
+            "Tránh được việc tưởng phải làm (kết quả thật)",
+            "{手術|しゅじゅつ}をしないで済んだ。"
+          ],
+          ["〜なくてもいい", "Không bắt buộc (phán đoán, cho phép)", "明日は来なくてもいい。"],
+          ["〜ことだ", "Lời khuyên cụ thể cho người nghe", "早く治したいなら、よく寝ることだ。"],
+          ["〜べきだ", "Nên, theo lẽ phải (mạnh, mang tính nguyên tắc)", "約束は守るべきだ。"],
+          ["〜ほうがいい", "Lời khuyên nhẹ cho tình huống cụ thể", "今日は早く寝たほうがいい。"],
+          [
+            "〜ことはない",
+            "Không cần phải (trấn an, bảo đừng làm quá)",
+            "そんなに心配することはない。"
+          ],
+          [
+            "Vます＋っぱなし／〜まま",
+            "Bỏ mặc, kéo dài (chê)／Giữ nguyên (trung tính)",
+            "水を出しっぱなし／靴をはいたまま"
+          ]
+        ]
+      },
+      {
+        "id": "reading-medicine",
+        "type": "table",
+        "title": "Đọc giấy hướng dẫn thuốc: ひまわり{薬局|やっきょく}　リン様のお薬",
+        "columns": ["薬", "飲む時間", "１回の{量|りょう}", "{日数|にっすう}"],
+        "rows": [
+          ["せきの薬（白い{錠剤|じょうざい}）", "１日３回　毎食後", "１{錠|じょう}", "５日分"],
+          [
+            "{鼻水|はなみず}の薬（{黄色|きいろ}いカプセル）",
+            "１日２回　朝食後と寝る前",
+            "１カプセル",
+            "５日分"
+          ],
+          ["{胃|い}の薬（{粉薬|こなぐすり}）", "１日３回　毎食後", "１{包|ほう}", "５日分"],
+          [
+            "熱・痛み止め（ピンクの{錠剤|じょうざい}）",
+            "熱が38.5度以上のときや、痛みが強いとき",
+            "１{錠|じょう}",
+            "５回分"
+          ]
+        ]
+      },
+      {
+        "id": "reading-medicine-notes",
+        "type": "note",
+        "title": "Giấy hướng dẫn thuốc (tiếp): điều cần tránh",
+        "body": "【注意】\n・{鼻水|はなみず}の薬を飲むと、眠くなることがあります。飲んだあとは、車や自転車を運転しないでください。\n・熱・痛み止めは、１日３回までです。一度飲んだら、次に飲むまで６時間以上あけてください。\n・薬は、お酒といっしょに飲まないでください。\n・飲み忘れたときは、気がついたときに１回分を飲んでください。ただし、次に飲む時間が近いときは、１回とばしてください。２回分を一度に飲んではいけません。\n・薬を全部飲んでもせきが止まらないときは、もう一度{受診|じゅしん}してください。\n\nThuốc nào uống sau mỗi bữa, thuốc nào chỉ uống khi cần, hai lần uống thuốc hạ sốt phải cách nhau bao lâu, và quên uống thì làm gì?"
+      },
+      {
+        "id": "reading-checkup",
+        "type": "note",
+        "title": "Đọc thông báo: khám sức khỏe định kỳ ở công ty",
+        "body": "【定期{健康|けんこう}{診断|しんだん}のお知らせ】\n社員の皆さん\n今年の{健康|けんこう}{診断|しんだん}を、次のとおり行います。\n日時：２月１７日（水）・１８日（木）　午前９時〜１１時\n※どちらの日にするか、２月１０日（水）までに{総務部|そうむぶ}に{連絡|れんらく}してください。\n今年は、去年までのように病院へ行くのではなく、{健診車|けんしんしゃ}が会社に来ます。場所は本社の{駐車場|ちゅうしゃじょう}です。\n{検査|けんさ}の内容と受付の時間は、去年と同じです。前の日の夜９時からは何も食べないでください。これも去年と同じです。水は少しなら飲んでもかまいません。\n{総務部|そうむぶ}\n\nĐiều gì thay đổi so với năm ngoái, điều gì giữ nguyên, nhân viên phải báo gì trước ngày nào, và tối hôm trước phải chú ý gì?"
+      },
+      {
+        "id": "reading-sleep",
+        "type": "note",
+        "title": "Đọc bài viết của bác sĩ: thói quen ngủ",
+        "body": "ぐっすり眠るために　　{内科医|ないかい}・木村\n　なかなか眠れない人は、寝る前にスマホを見ていませんか。{画面|がめん}の強い光を見ると、{脳|のう}が「まだ昼だ」と感じて、眠りにくくなります。寝る一時間前には、スマホを置くことです。夕方からは、コーヒーや{緑茶|りょくちゃ}も{控|ひか}えたほうがいいでしょう。\n　また、休みの日に昼まで寝ていると、月曜日の朝がつらくなりがちです。休日も、{平日|へいじつ}と同じ時間に起きるようにしましょう。眠い日は昼寝をしてもかまいませんが、午後三時までに、三十分以内にしてください。\n\nBác sĩ khuyên làm gì trước khi ngủ, vào ngày nghỉ và khi ngủ trưa? Vì sao xem điện thoại trước khi ngủ lại khó ngủ?"
+      },
+      {
+        "id": "dialogue",
+        "type": "dialogue",
+        "title": "Khám lần đầu ở phòng khám",
+        "reveal": false,
+        "lines": [
+          {
+            "speaker": "受付",
+            "jp": "こんにちは。こちらは初めてですか。",
+            "vi": "Xin chào. Chị đến phòng khám này lần đầu phải không ạ?"
+          },
+          {
+            "speaker": "Lan",
+            "jp": "はい。きのうから熱っぽくて、せきも出るんです。",
+            "vi": "Vâng. Từ hôm qua tôi cứ hâm hấp sốt, lại còn ho nữa."
+          },
+          {
+            "speaker": "受付",
+            "jp": "では、マイナ{保険証|ほけんしょう}を、こちらの{機械|きかい}に置いてください。",
+            "vi": "Vậy chị đặt thẻ bảo hiểm My Number lên máy này giúp tôi."
+          },
+          {
+            "speaker": "Lan",
+            "jp": "はい。……あの、{診察券|しんさつけん}はもらえますか。",
+            "vi": "Vâng… À, tôi có được nhận thẻ khám bệnh không ạ?"
+          },
+          {
+            "speaker": "受付",
+            "jp": "お帰りのときにお渡しします。それから、この{問診票|もんしんひょう}に、今の{症状|しょうじょう}と飲んでいる薬を書いてください。",
+            "vi": "Lúc chị về tôi sẽ đưa ạ. Còn bây giờ chị ghi triệu chứng hiện tại và thuốc đang uống vào phiếu khai bệnh này giúp tôi."
+          },
+          {
+            "speaker": "Lan",
+            "jp": "薬は何も飲んでいないんですが……。",
+            "vi": "Tôi không uống thuốc gì cả…"
+          },
+          {
+            "speaker": "受付",
+            "jp": "それでしたら、「なし」に{丸|まる}をつけるだけで{結構|けっこう}です。",
+            "vi": "Vậy thì chị chỉ cần khoanh vào ô 「なし」 (không có) là được."
+          },
+          {
+            "speaker": "受付",
+            "jp": "書き終わったら、熱を{測|はか}って、{待合室|まちあいしつ}でお待ちください。",
+            "vi": "Ghi xong thì chị đo nhiệt độ rồi ngồi chờ ở phòng chờ nhé."
+          }
+        ]
+      },
+      {
+        "id": "dialogue-sleep",
+        "type": "dialogue",
+        "title": "Thiếu ngủ vì điện thoại",
+        "reveal": false,
+        "lines": [
+          {
+            "speaker": "Aoi",
+            "jp": "ミンさん、最近元気がないね。顔色もよくないよ。",
+            "vi": "Minh này, dạo này trông cậu không khỏe nhỉ. Sắc mặt cũng không tốt."
+          },
+          {
+            "speaker": "Minh",
+            "jp": "ちょっと寝不足気味なんだ。夜、ベッドでスマホを見始めると、止まらなくて。",
+            "vi": "Tớ hơi thiếu ngủ. Tối nằm trên giường mà bắt đầu xem điện thoại là không dừng được."
+          },
+          {
+            "speaker": "Aoi",
+            "jp": "寝る前にスマホを見ると、眠りにくくなるらしいよ。寝る一時間前には見ないことだね。",
+            "vi": "Nghe nói xem điện thoại trước khi ngủ thì khó ngủ hơn đấy. Tốt nhất là một tiếng trước khi ngủ đừng xem."
+          },
+          {
+            "speaker": "Minh",
+            "jp": "でも、ベッドの横で{充電|じゅうでん}しっぱなしだから、つい手が{伸|の}びちゃうんだ。",
+            "vi": "Nhưng tớ cứ cắm sạc suốt cạnh giường nên lại lỡ với tay lấy."
+          },
+          {
+            "speaker": "Aoi",
+            "jp": "じゃ、{充電|じゅうでん}は別の部屋でするべきだよ。",
+            "vi": "Thế thì nên sạc ở phòng khác."
+          },
+          {
+            "speaker": "Minh",
+            "jp": "そうだね。それに、週末に昼まで寝れば{大丈夫|だいじょうぶ}だと思ってた。",
+            "vi": "Ừ nhỉ. Mà tớ còn tưởng cuối tuần ngủ bù đến trưa là ổn."
+          },
+          {
+            "speaker": "Aoi",
+            "jp": "休みの日も{平日|へいじつ}と同じ時間に起きたほうがいいって、お医者さんの記事に書いてあったよ。",
+            "vi": "Bài viết của bác sĩ có nói ngày nghỉ cũng nên dậy cùng giờ với ngày thường đấy."
+          },
+          {
+            "speaker": "Minh",
+            "jp": "そうなんだ。じゃ、今夜から試してみるよ。",
+            "vi": "Thế à. Vậy tớ thử từ tối nay."
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "type": "quiz",
+        "ref": "u05-grammar-ought-to"
+      },
+      {
+        "id": "quiz-left-on",
+        "type": "quiz",
+        "ref": "u05-grammar-left-on"
+      },
+      {
+        "id": "listening",
+        "type": "note",
+        "title": "Nghe: thứ tự việc phải làm, lý do thật và lời xin phép",
+        "body": "Ở bài này, câu nghe xoay quanh việc đi khám và giữ sức khỏe. Khi nghe ở quầy lễ tân, chia ba nhóm: việc đã làm xong, việc làm ngay (その前に…) và việc để sau ({診察|しんさつ}のときに…). Khi nghe lý do, gạch đi những lý do người nói phủ nhận (〜わけじゃない、〜でもないし).\n\nỞ đề N3, {課題理解|かだいりかい} hỏi việc phải làm trước tiên; ポイント理解 hỏi lý do, cảm xúc; {発話表現|はつわひょうげん} hỏi câu mình nên nói trong một tình huống, chú ý ai làm việc gì (休ませていただく khác 休んでいただく); {即時応答|そくじおうとう} chọn câu đáp hợp nhất ngay sau một câu nói.",
+        "teacherNotes": "Bài có 4 câu nghe N3 (課題理解, ポイント理解, 発話表現, 即時応答). Kịch bản ở content/listening/n3-units.json; chép vào bài sau khi đã tạo audio."
+      }
+    ],
+    "questions": [
+      {
+        "id": "u05-reading-zutsuu",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "ゆうべから[[頭痛]]が続いているので、病院に行くことにした。",
+        "options": ["とうつう", "ずつう", "ずうつう", "あたまつう"],
+        "answer": [1],
+        "explain": "頭痛（ずつう）: đau đầu. 頭 ở đây đọc ず (âm đặc biệt, như trong 頭上 ずじょう), 痛 đọc つう. Câu: Từ tối qua cứ đau đầu mãi nên tôi quyết định đi viện. とうつう dùng âm とう của 頭 (như 先頭), không dùng trong từ này; ずうつう thêm trường âm sai; あたまつう ghép âm Kun あたま với つう, không có từ này.",
+        "points": 1,
+        "tags": ["n3-unit-05", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u05-reading-samuke",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "熱はないが、なんだか[[寒気]]がする。",
+        "options": ["さむき", "かんけ", "さむげ", "さむけ"],
+        "answer": [3],
+        "explain": "寒気（さむけ）: cảm giác ớn lạnh trong người; 寒気がする. 寒 đọc âm Kun さむ, 気 đọc け (như {吐|は}き気、眠気). Câu: Không sốt nhưng không hiểu sao thấy ớn lạnh. さむき đọc 気 thành き; かんけ ghép âm On かん với け, không có từ này; さむげ thêm dấu đục.",
+        "points": 1,
+        "tags": ["n3-unit-05", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u05-reading-taichou",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "[[体調]]が悪いときは、無理をしないでください。",
+        "options": ["たいちょう", "たいちょ", "たいしょう", "からだちょう"],
+        "answer": [0],
+        "explain": "体調（たいちょう）: thể trạng, tình trạng sức khỏe. 体 đọc たい, 調 đọc ちょう (trường âm). Câu: Khi trong người không khỏe thì đừng cố quá sức. たいちょ thiếu trường âm; たいしょう đọc nhầm ちょう thành しょう; からだちょう ghép âm Kun からだ với ちょう, không có từ này.",
+        "points": 1,
+        "tags": ["n3-unit-05", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u05-reading-hatsunetsu",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "[[発熱]]のある方は、受付でお知らせください。",
+        "options": ["はっねつ", "ほつねつ", "はつねつ", "はつあつ"],
+        "answer": [2],
+        "explain": "発熱（はつねつ）: sự phát sốt. 発 đọc はつ, 熱 đọc ねつ. Câu: Quý khách nào bị sốt xin báo ở quầy lễ tân. はっねつ sai vì âm ngắt っ không đứng trước hàng な; ほつねつ dùng âm ほつ của 発 (như 発作 ほっさ), không dùng ở đây; はつあつ đọc nhầm 熱 thành あつ (âm Kun của 熱い).",
+        "points": 1,
+        "tags": ["n3-unit-05", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u05-reading-ikigurushii",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "{階段|かいだん}を急いで上ったら、[[息苦しく]]なった。",
+        "options": ["いきくるしく", "いきぐるしく", "そくぐるしく", "いきにがしく"],
+        "answer": [1],
+        "explain": "息苦しい（いきぐるしい）: khó thở. 息 đọc いき, 苦しい đọc くるしい và đục thành ぐるしい khi đứng sau. Câu: Vội vã leo cầu thang xong thì thấy khó thở. いきくるしく thiếu dấu đục; そくぐるしく dùng âm On そく của 息 (như 休息); いきにがしく dùng âm にが của 苦い (đắng), không có từ này.",
+        "points": 1,
+        "tags": ["n3-unit-05", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u05-reading-shokuyoku",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "{風邪|かぜ}が治って、やっと[[食欲]]が出てきた。",
+        "options": ["しょくよく", "しょくよっく", "しょっよく", "たべよく"],
+        "answer": [0],
+        "explain": "食欲（しょくよく）: sự thèm ăn. 食 đọc しょく, 欲 đọc よく. Câu: Khỏi cảm rồi, cuối cùng tôi đã thấy thèm ăn trở lại. しょくよっく thêm âm ngắt; しょっよく biến く thành っ, sai vì sau đó là よ; たべよく ghép âm Kun たべ(る) với よく, không có từ này.",
+        "points": 1,
+        "tags": ["n3-unit-05", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u05-write-netsu",
+        "type": "choice",
+        "instruction": "問題２　＿＿＿のことばを漢字で書くとき、最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "子どもが夜中に[[ねつ]]を出した。",
+        "options": ["熟", "勢", "煮", "熱"],
+        "answer": [3],
+        "explain": "ねつ = 熱: cơn sốt. Câu: Đứa con bị sốt lúc nửa đêm. Bốn chữ trông giống nhau: 熟 (Thục: chín) phía trên là 孰, không phải 埶 như 熱; 勢 (Thế: thế lực) có 力 thay cho 灬 ở dưới; 煮 (Chử: nấu, にる) phía trên là 者.",
+        "points": 1,
+        "tags": ["n3-unit-05", "jlpt:n3", "orthography"]
+      },
+      {
+        "id": "u05-write-iki",
+        "type": "choice",
+        "instruction": "問題２　＿＿＿のことばを漢字で書くとき、最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "大きく[[いき]]を吸って、ゆっくりはいてください。",
+        "options": ["思", "恩", "息", "急"],
+        "answer": [2],
+        "explain": "いき = 息: hơi thở. 息 = 自 trên 心. Câu: Hãy hít một hơi thật sâu rồi thở ra từ từ. 思 (Tư: nghĩ, おもう) có 田 ở trên; 恩 (Ân: ơn) có 因 ở trên; 急 (Cấp: gấp, いそぐ) phần trên là ⺈ và ヨ. Cả ba đều có 心 ở dưới nhưng không đọc いき.",
+        "points": 1,
+        "tags": ["n3-unit-05", "jlpt:n3", "orthography"]
+      },
+      {
+        "id": "u05-write-kiken",
+        "type": "choice",
+        "instruction": "問題２　＿＿＿のことばを漢字で書くとき、最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "この川は深くて[[きけん]]なので、泳がないでください。",
+        "options": ["危険", "危検", "危験", "色険"],
+        "answer": [0],
+        "explain": "きけん = 危険: nguy hiểm. 険 (Hiểm) có bộ 阝 (gò đất) bên trái. Câu: Con sông này sâu và nguy hiểm, xin đừng bơi. 検 (Kiểm, bộ 木: {検査|けんさ}) và 験 (Nghiệm, bộ 馬: 試験) cùng đọc けん nhưng không dùng trong 危険; 色 (Sắc: màu) trông giống 危 nhưng không có 厂 phía trên.",
+        "points": 1,
+        "tags": ["n3-unit-05", "jlpt:n3", "orthography"]
+      },
+      {
+        "id": "u05-write-itami",
+        "type": "choice",
+        "instruction": "問題２　＿＿＿のことばを漢字で書くとき、最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "薬を飲んだら、[[いたみ]]がだいぶ楽になった。",
+        "options": ["疲み", "痛み", "通み", "涌み"],
+        "answer": [1],
+        "explain": "いたみ = 痛み: cơn đau. 痛 = bộ 疒 (bệnh) + 甬. Câu: Uống thuốc xong cơn đau đỡ đi nhiều. 疲 (Bì: mệt, つかれる) cũng có 疒 nhưng bên trong là 皮; 通 (Thông, かよう) và 涌 (Dũng: trào ra) có 甬 nhưng không có 疒. Không có cách viết 疲み、通み、涌み cho いたみ.",
+        "points": 1,
+        "tags": ["n3-unit-05", "jlpt:n3", "orthography"]
+      },
+      {
+        "id": "u05-word-fukusayou",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "この薬は（　　）で眠くなることがあるので、飲んだあとは車を運転しないでください。",
+        "options": [
+          "{症状|しょうじょう}",
+          "{治療|ちりょう}",
+          "{副作用|ふくさよう}",
+          "{検査|けんさ}"
+        ],
+        "answer": [2],
+        "explain": "{副作用|ふくさよう}（ふくさよう）: tác dụng phụ. Câu: Thuốc này có tác dụng phụ là có thể gây buồn ngủ nên sau khi uống đừng lái xe. {症状|しょうじょう} (triệu chứng) là dấu hiệu của bệnh, không phải cái thuốc gây ra; {治療|ちりょう} (điều trị) và {検査|けんさ} (xét nghiệm) không làm người ta buồn ngủ, và 薬は{治療|ちりょう}で／{検査|けんさ}で眠くなる không có nghĩa.",
+        "points": 1,
+        "tags": ["n3-unit-05", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u05-word-shohousen",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "病院でもらった（　　）を{薬局|やっきょく}に出して、薬を受け取った。",
+        "options": [
+          "{診察券|しんさつけん}",
+          "{紹介状|しょうかいじょう}",
+          "{問診票|もんしんひょう}",
+          "{処方箋|しょほうせん}"
+        ],
+        "answer": [3],
+        "explain": "{処方箋|しょほうせん}（しょほうせん）: đơn thuốc. Câu: Tôi nộp đơn thuốc nhận ở bệnh viện cho nhà thuốc và nhận thuốc. {診察券|しんさつけん} là thẻ khám của chính bệnh viện đó, không dùng ở nhà thuốc; {紹介状|しょうかいじょう} là giấy bác sĩ viết gửi bệnh viện khác; {問診票|もんしんひょう} là phiếu bệnh nhân tự điền trước khi khám, nộp ở bệnh viện.",
+        "points": 1,
+        "tags": ["n3-unit-05", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u05-word-nebusoku",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "ゆうべ遅くまでゲームをしていたので、今日は（　　）で頭がぼうっとする。",
+        "options": ["寝不足", "食欲", "体重", "{回復|かいふく}"],
+        "answer": [0],
+        "explain": "寝不足（ねぶそく）: thiếu ngủ. Câu: Tối qua chơi game đến khuya nên hôm nay thiếu ngủ, đầu óc lơ mơ. 食欲 (sự thèm ăn) và 体重 (cân nặng) không phải hậu quả của thức khuya; {回復|かいふく} (hồi phục) thì ngược lại, không làm đầu óc lơ mơ.",
+        "points": 1,
+        "tags": ["n3-unit-05", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u05-word-hareru",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "転んだときにぶつけた足首が、赤く（　　）きた。",
+        "options": ["{効|き}いて", "{腫|は}れて", "{偏|かたよ}って", "吸って"],
+        "answer": [1],
+        "explain": "{腫|は}れる（はれる）: sưng lên. 赤く{腫|は}れてきた: sưng đỏ dần lên. Câu: Cổ chân bị va khi ngã đã sưng đỏ lên. {効|き}く dùng cho thuốc có tác dụng; {偏|かたよ}る là lệch về một phía ({栄養|えいよう}が{偏|かたよ}る); 吸う là hút, hít, cần tân ngữ. Không cái nào nói được tình trạng của cổ chân bị va.",
+        "points": 1,
+        "tags": ["n3-unit-05", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u05-word-hokenshou",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "受付で（　　）を出せば、病院で払うお金は、多くの場合、{治療費|ちりょうひ}の３割になる。",
+        "options": [
+          "{診察券|しんさつけん}",
+          "{処方箋|しょほうせん}",
+          "{保険証|ほけんしょう}",
+          "お薬{手帳|てちょう}"
+        ],
+        "answer": [2],
+        "explain": "{保険証|ほけんしょう}（ほけんしょう）: thẻ bảo hiểm y tế; phần lớn người lớn dưới 70 tuổi ở Nhật chỉ tự trả 30% tiền khám chữa (trẻ nhỏ và người cao tuổi trả tỉ lệ thấp hơn). Câu: Nếu xuất trình thẻ bảo hiểm ở quầy lễ tân thì trong đa số trường hợp, số tiền trả ở bệnh viện chỉ còn 30% chi phí điều trị. {診察券|しんさつけん} chỉ để bệnh viện tra hồ sơ; {処方箋|しょほうせん} do bác sĩ đưa sau khi khám, mang đến nhà thuốc; お薬{手帳|てちょう} ghi lại các thuốc đã uống. Ba thứ này không quyết định việc chỉ trả 30%.",
+        "points": 1,
+        "tags": ["n3-unit-05", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u05-word-ansei",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "医者に、熱が下がるまでは家で（　　）にしているように言われた。",
+        "options": ["{適度|てきど}", "空腹", "{回復|かいふく}", "{安静|あんせい}"],
+        "answer": [3],
+        "explain": "{安静|あんせい}（あんせい）にする: nằm yên nghỉ ngơi để chữa bệnh. Câu: Bác sĩ dặn tôi ở nhà nghỉ ngơi cho đến khi hạ sốt. {適度|てきど} (vừa phải) phải đi với một hoạt động ({適度|てきど}な運動), không nói 家で{適度|てきど}にしている; 空腹にしている không phải lời dặn khi bị sốt; {回復|かいふく} là danh từ đi với する ({回復|かいふく}する), không dùng {回復|かいふく}にしている.",
+        "points": 1,
+        "tags": ["n3-unit-05", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u05-word-kiku",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "この痛み止めはよく（　　）ので、飲んで三十分ぐらいで頭痛が楽になった。",
+        "options": ["{効|き}く", "痛む", "{腫|は}れる", "{偏|かたよ}る"],
+        "answer": [0],
+        "explain": "{効|き}く（きく）: (thuốc) có tác dụng. Câu: Thuốc giảm đau này rất công hiệu nên uống khoảng 30 phút là đỡ đau đầu. 痛む (đau) và {腫|は}れる (sưng) là việc của cơ thể, không phải của thuốc, và ngược với \"đỡ đau\"; {偏|かたよ}る (lệch) không nói về thuốc.",
+        "points": 1,
+        "tags": ["n3-unit-05", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u05-para-samuke",
+        "type": "choice",
+        "instruction": "問題４　＿＿＿に意味が最も近いものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "今朝から[[寒気がする]]。",
+        "options": ["体が熱く感じる", "体が寒く感じる", "頭が重く感じる", "のどが痛く感じる"],
+        "answer": [1],
+        "explain": "寒気（さむけ）がする: thấy ớn lạnh trong người = 体が寒く感じる. Câu: Từ sáng nay tôi thấy ớn lạnh. 体が熱く感じる là ngược lại (thấy nóng người); 頭が重い là nặng đầu; のどが痛い là đau họng. Đều là triệu chứng khác.",
+        "points": 1,
+        "tags": ["n3-unit-05", "jlpt:n3", "paraphrase"]
+      },
+      {
+        "id": "u05-para-suiminbusoku",
+        "type": "choice",
+        "instruction": "問題４　＿＿＿に意味が最も近いものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "最近、[[{睡眠|すいみん}不足の日]]が続いている。",
+        "options": [
+          "寝すぎてしまう日",
+          "朝ごはんを食べない日",
+          "体を動かさない日",
+          "寝る時間が足りない日"
+        ],
+        "answer": [3],
+        "explain": "{睡眠|すいみん}不足（すいみんぶそく）: thiếu ngủ = 寝る時間が足りない. Câu: Dạo này cứ liên tục những ngày thiếu ngủ. 寝すぎてしまう là ngủ quá nhiều, ngược nghĩa; không ăn sáng là 朝食を{抜|ぬ}く; không vận động là 運動不足.",
+        "points": 1,
+        "tags": ["n3-unit-05", "jlpt:n3", "paraphrase"]
+      },
+      {
+        "id": "u05-para-tsukaregimi",
+        "type": "choice",
+        "instruction": "問題４　＿＿＿に意味が最も近いものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "このごろ、[[疲れ気味だ]]。",
+        "options": [
+          "少し疲れている",
+          "ひどく疲れて動けない",
+          "前より元気になった",
+          "疲れたふりをしている"
+        ],
+        "answer": [0],
+        "explain": "疲れ気味（つかれぎみ）だ: hơi mệt (mức nhẹ) = 少し疲れている. Câu: Dạo này tôi hơi mệt. ひどく疲れて動けない là mệt nặng đến mức không cử động được, quá mức của 気味; 前より元気になった là ngược nghĩa; 疲れたふりをする là giả vờ mệt, trong khi 気味 nói người đó thật sự hơi mệt.",
+        "points": 1,
+        "tags": ["n3-unit-05", "jlpt:n3", "paraphrase"]
+      },
+      {
+        "id": "u05-para-shokuyoku",
+        "type": "choice",
+        "instruction": "問題４　＿＿＿に意味が最も近いものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "{風邪|かぜ}で[[食欲がない]]。",
+        "options": ["食べる物がない", "食べてはいけない", "何も食べたくない", "食べる時間がない"],
+        "answer": [2],
+        "explain": "食欲（しょくよく）がない: không thấy thèm ăn = 何も食べたくない. Câu: Vì cảm nên tôi chẳng muốn ăn gì. 食べる物がない là không có đồ ăn; 食べてはいけない là bị cấm ăn; 食べる時間がない là không có thời gian. Cả ba đều không nói về cảm giác thèm ăn.",
+        "points": 1,
+        "tags": ["n3-unit-05", "jlpt:n3", "paraphrase"]
+      },
+      {
+        "id": "u05-usage-kaifuku",
+        "type": "choice",
+        "instruction": "問題５　つぎのことばの使い方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "{回復|かいふく}",
+        "options": [
+          "落とした{財布|さいふ}が、駅の{事務所|じむしょ}で[[{回復|かいふく}]]した。",
+          "{手術|しゅじゅつ}のあと、父の体力は少しずつ[[{回復|かいふく}]]してきた。",
+          "友達に借りた本を、きのう[[{回復|かいふく}]]した。",
+          "{壊|こわ}れたかさを、自分で[[{回復|かいふく}]]した。"
+        ],
+        "answer": [1],
+        "explain": "{回復|かいふく}（かいふく）: hồi phục (sức khỏe, thể lực trở lại như trước). Câu đúng: Sau ca mổ, thể lực của bố tôi dần hồi phục. Ví bị rơi được tìm thấy là 見つかった; trả sách đã mượn là 返した; tự sửa ô bị hỏng là 直した.",
+        "points": 1,
+        "tags": ["n3-unit-05", "jlpt:n3", "usage"]
+      },
+      {
+        "id": "u05-usage-ansei",
+        "type": "choice",
+        "instruction": "問題５　つぎのことばの使い方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "{安静|あんせい}",
+        "options": [
+          "図書館では[[{安静|あんせい}]]にしてください。",
+          "[[{安静|あんせい}]]な町で、のんびり暮らしたい。",
+          "試験の前なのに、兄はとても[[{安静|あんせい}]]だ。",
+          "足を{骨折|こっせつ}したので、しばらく家で[[{安静|あんせい}]]にしていなければならない。"
+        ],
+        "answer": [3],
+        "explain": "{安静|あんせい}（あんせい）: nằm yên nghỉ ngơi để chữa bệnh, thường theo lời dặn của bác sĩ. Câu đúng: Tôi bị gãy chân nên phải nằm nghỉ ở nhà một thời gian. Giữ yên lặng ở thư viện là 静かにする; thị trấn yên tĩnh là 静かな町; anh trai bình tĩnh trước kỳ thi là 落ち着いている.",
+        "points": 1,
+        "tags": ["n3-unit-05", "jlpt:n3", "usage"]
+      },
+      {
+        "id": "u05-usage-shoujou",
+        "type": "choice",
+        "instruction": "問題５　つぎのことばの使い方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "{症状|しょうじょう}",
+        "options": [
+          "この道路は、雨の日は[[{症状|しょうじょう}]]が悪くなる。",
+          "試験の[[{症状|しょうじょう}]]は、来週発表される。",
+          "医者に、いつからどんな[[{症状|しょうじょう}]]があるかと聞かれた。",
+          "彼女は明るい[[{症状|しょうじょう}]]で、友達が多い。"
+        ],
+        "answer": [2],
+        "explain": "{症状|しょうじょう}（しょうじょう）: triệu chứng của bệnh. Câu đúng: Bác sĩ hỏi tôi có triệu chứng gì, từ khi nào. Tình trạng con đường là {状態|じょうたい}; kết quả kỳ thi là {結果|けっか}; tính cách vui vẻ là {性格|せいかく}.",
+        "points": 1,
+        "tags": ["n3-unit-05", "jlpt:n3", "usage"]
+      },
+      {
+        "id": "u05-usage-soutai",
+        "type": "choice",
+        "instruction": "問題５　つぎのことばの使い方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "{早退|そうたい}",
+        "options": [
+          "午後から熱が出たので、会社を[[{早退|そうたい}]]した。",
+          "電車が、予定より五分[[{早退|そうたい}]]した。",
+          "明日は朝五時に[[{早退|そうたい}]]して、山に登る。",
+          "{宿題|しゅくだい}を急いで[[{早退|そうたい}]]して、遊びに行った。"
+        ],
+        "answer": [0],
+        "explain": "{早退|そうたい}（そうたい）: rời trường hoặc công ty trước giờ quy định. Câu đúng: Từ chiều bị sốt nên tôi xin về sớm. Tàu chạy sớm hơn giờ là 早く出発した; dậy lúc 5 giờ là 早起きする; làm xong bài tập là {宿題|しゅくだい}を済ませた／終わらせた.",
+        "points": 1,
+        "tags": ["n3-unit-05", "jlpt:n3", "usage"]
+      },
+      {
+        "id": "u05-grammar-slightly",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "{体重計|たいじゅうけい}に乗ったら、先月より二キロも増えていた。少し太り（　　）なので、夜のおやつはやめることにした。",
+        "options": ["やすい", "っぽい", "気味", "っぱなし"],
+        "answer": [2],
+        "explain": "Câu: Lên cân thì thấy tăng những 2 kg so với tháng trước. Vì hơi lên cân nên tôi quyết định bỏ ăn vặt buổi tối. Vます + 気味: hơi có trạng thái đó ở thời điểm này; 気味 dùng như danh từ nên nối bằng なので. やすい là tính từ đuôi い nên không đi với なので (phải là 太りやすいので), và やすい nói khuynh hướng dễ bị chứ không nói trạng thái bây giờ; っぽい cũng là tính từ đuôi い (phải là っぽいので) và không nói 太りっぽい; っぱなし là để mặc không làm tiếp, 太りっぱなし không phải cách nói của việc hơi lên cân.",
+        "points": 1,
+        "tags": ["n3-unit-05", "jlpt:n3", "grammar-form", "grammar:slightly"]
+      },
+      {
+        "id": "u05-grammar-tend-to",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "祖母は若いころから病気（　　）で、よく仕事を休んだそうだ。",
+        "options": ["っぽい", "がち", "やすい", "たて"],
+        "answer": [1],
+        "explain": "Câu: Nghe nói bà tôi từ hồi trẻ đã hay ốm vặt, thường xuyên nghỉ làm. 病気がち: hay bị ốm, một khuynh hướng lặp lại; がち như tính từ đuôi な nên nối bằng で. っぽい là tính từ đuôi い, phải là っぽくて, không nói 病気っぽいで; やすい chỉ đi sau Vます, không đi sau danh từ 病気 (và cũng phải là やすくて); たて cũng chỉ đi sau Vます.",
+        "points": 1,
+        "tags": ["n3-unit-05", "jlpt:n3", "grammar-form", "grammar:tend-to"]
+      },
+      {
+        "id": "u05-grammar-ish",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "なんだか体が熱（　　）ので、今日は早めに帰ることにした。",
+        "options": ["がち", "らしい", "気味", "っぽい"],
+        "answer": [3],
+        "explain": "Câu: Không hiểu sao người cứ hâm hấp sốt nên hôm nay tôi quyết định về sớm. N + っぽい: có cảm giác như; 熱っぽい = hâm hấp sốt; っぽい là tính từ đuôi い nên nối thẳng với ので. 気味 dùng như danh từ (phải là 気味なので), và với cơn sốt thì cách nói tự nhiên là 熱っぽい; がち cần một khuynh hướng lặp lại và là tính từ đuôi な (phải là がちなので), 熱がち không phải cách nói; 熱らしい (đúng chất cơn sốt, hoặc nghe nói là sốt) không thể làm vị ngữ cho 体が.",
+        "points": 1,
+        "tags": ["n3-unit-05", "jlpt:n3", "grammar-form", "grammar:ish"]
+      },
+      {
+        "id": "u05-grammar-get-by-without",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "近くに住む兄が車で病院まで送ってくれたので、{救急車|きゅうきゅうしゃ}を（　　）済んだ。",
+        "options": ["呼ばずに", "呼ばないに", "呼ばなくに", "呼ぶずに"],
+        "answer": [0],
+        "explain": "Câu: Anh trai sống gần đó đưa tôi đến bệnh viện bằng ô tô nên tôi không phải gọi xe cấp cứu. Vない bỏ ない + ずに済む: 呼ばない → 呼ばずに済んだ. 呼ばないに và 呼ばなくに không phải dạng đúng (phải là 呼ばないで済む hoặc 呼ばなくて済む); ず phải nối với thể ない (呼ば), không nối với thể từ điển 呼ぶ.",
+        "points": 1,
+        "tags": ["n3-unit-05", "jlpt:n3", "grammar-form", "grammar:get-by-without"]
+      },
+      {
+        "id": "u05-grammar-advice-koto",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "{健康|けんこう}{診断|しんだん}の{結果|けっか}が気になるなら、一人で{悩|なや}まないで、早めに医者に相談する（　　）。",
+        "options": ["ことはない", "ことだ", "べきではない", "ことがある"],
+        "answer": [1],
+        "explain": "Câu: Nếu lo về kết quả khám sức khỏe thì tốt nhất là đừng lo một mình mà hãy sớm hỏi ý kiến bác sĩ. Vる + ことだ: lời khuyên cụ thể. ことはない (không cần hỏi) và べきではない (không nên hỏi) mâu thuẫn với 早めに và 一人で{悩|なや}まないで; ことがある (đôi khi có hỏi) chỉ kể lại thói quen, không hợp với vế \"nếu lo thì …\".",
+        "points": 1,
+        "tags": ["n3-unit-05", "jlpt:n3", "grammar-form", "grammar:advice-koto"]
+      },
+      {
+        "id": "u05-grammar-no-need",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "{検査|けんさ}の{結果|けっか}は問題ありませんでしたから、何も心配する（　　）と思いますよ。",
+        "options": ["ことだ", "べきだ", "ことにする", "ことはない"],
+        "answer": [3],
+        "explain": "Câu: Kết quả xét nghiệm không có vấn đề gì nên tôi nghĩ anh không cần lo lắng gì cả đâu. Vる + ことはない: không cần phải, dùng để trấn an; 何も đi với vế phủ định. ことだ (tốt nhất là nên lo) và べきだ (nên lo) vừa ngược với vế \"không có vấn đề\", vừa không đi với 何も; ことにする (quyết định lo) cũng là thể khẳng định, không đi với 何も và không hợp nghĩa.",
+        "points": 1,
+        "tags": ["n3-unit-05", "jlpt:n3", "grammar-form", "grammar:no-need"]
+      },
+      {
+        "id": "u05-grammar-left-on",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "ゆうべ、テレビをつけ（　　）で寝てしまった。",
+        "options": ["かけ", "たて", "っぱなし", "気味"],
+        "answer": [2],
+        "explain": "Câu: Tối qua tôi để nguyên ti vi bật mà ngủ mất. Vます + っぱなし: để nguyên, không làm việc lẽ ra phải làm (tắt ti vi). かけ là làm dở, nhưng bật ti vi là việc xong ngay, không có つけかけ với nghĩa này; たて chỉ độ mới của đồ vừa làm ra ({焼|や}きたて); 気味 là hơi có trạng thái, không đi với つける.",
+        "points": 1,
+        "tags": ["n3-unit-05", "jlpt:n3", "grammar-form", "grammar:left-on"]
+      },
+      {
+        "id": "u05-grammar-ought-to",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "38度以上の熱があるときは、無理をして会社に行く（　　）。",
+        "options": ["ないべきだ", "べきではない", "べきだった", "がちだ"],
+        "answer": [1],
+        "explain": "Câu: Khi sốt từ 38 độ trở lên thì không nên cố đi làm. Phủ định của べきだ là Vる + べきではない. ないべきだ không phải dạng đúng (và cũng không thể đứng sau 行く); べきだった (lẽ ra nên đi) là tiếc nuối về một việc đã qua, không hợp với câu nói chung \"khi sốt thì …\" và ngược nghĩa với 無理をして; がち đi sau Vます (行きがち), không đi sau thể từ điển 行く.",
+        "points": 1,
+        "tags": ["n3-unit-05", "jlpt:n3", "grammar-form", "grammar:ought-to"]
+      },
+      {
+        "id": "u05-comp-ought-to",
+        "type": "choice",
+        "instruction": "問題２　つぎの文の＿★＿に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "熱があるときは、＿＿＿＿ ＿＿＿＿ ＿★＿ ＿＿＿＿べきではない。",
+        "options": ["行く", "多い", "所へ", "人の"],
+        "answer": [2],
+        "explain": "Câu đúng: 熱があるときは、人の多い所へ行くべきではない。（Khi bị sốt thì không nên đến chỗ đông người.） Thứ tự: 人の → 多い → 所へ → 行く; ô ★ là 所へ. 人の多い là cụm bổ nghĩa cho 所 (の thay が trong mệnh đề định ngữ), 所へ là nơi đến của 行く, và 行く đứng ngay trước べきではない.",
+        "points": 1,
+        "tags": ["n3-unit-05", "jlpt:n3", "composition", "grammar:ought-to"]
+      },
+      {
+        "id": "u05-comp-get-by-without",
+        "type": "choice",
+        "instruction": "問題２　つぎの文の＿★＿に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "料理中にやけどをしたが、すぐに＿＿＿＿ ＿★＿ ＿＿＿＿ ＿＿＿＿済んだ。",
+        "options": ["ひどくならずに", "冷やした", "おかげで", "水道の水で"],
+        "answer": [1],
+        "explain": "Câu đúng: 料理中にやけどをしたが、すぐに水道の水で冷やしたおかげで、ひどくならずに済んだ。（Tôi bị bỏng khi nấu ăn, nhưng nhờ làm mát ngay bằng nước máy nên vết bỏng không nặng thêm.） Thứ tự: 水道の水で → 冷やした → おかげで → ひどくならずに; ô ★ là 冷やした. 水道の水で là phương tiện của 冷やした (cùng với すぐに ở trước); おかげで nối sau động từ thể た và nêu lý do tốt; ひどくならずに nối thẳng với 済んだ.",
+        "points": 1,
+        "tags": ["n3-unit-05", "jlpt:n3", "composition", "grammar:get-by-without"]
+      },
+      {
+        "id": "u05-comp-left-on",
+        "type": "choice",
+        "instruction": "問題２　つぎの文の＿★＿に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "歯をみがいているあいだも、＿＿＿＿ ＿＿＿＿ ＿★＿ ＿＿＿＿にしないでください。",
+        "options": ["出し", "っぱなし", "水を", "水道の"],
+        "answer": [0],
+        "explain": "Câu đúng: 歯をみがいているあいだも、水道の水を出しっぱなしにしないでください。（Cả trong lúc đánh răng cũng đừng để nước máy chảy suốt.） Thứ tự: 水道の → 水を → 出し → っぱなし; ô ★ là 出し. 水道の bổ nghĩa cho 水, 水を là tân ngữ của 出す, và っぱなし gắn vào thể ます 出し rồi nối với にしない.",
+        "points": 1,
+        "tags": ["n3-unit-05", "jlpt:n3", "composition", "grammar:left-on"]
+      },
+      {
+        "id": "u05-comp-tend-to",
+        "type": "choice",
+        "instruction": "問題２　つぎの文の＿★＿に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "外食が多いと、＿＿＿＿ ＿＿＿＿ ＿★＿ ＿＿＿＿ので、野菜を多めに食べるようにしている。",
+        "options": ["な", "{偏|かたよ}り", "{栄養|えいよう}が", "がち"],
+        "answer": [3],
+        "explain": "Câu đúng: 外食が多いと、{栄養|えいよう}が{偏|かたよ}りがちなので、野菜を多めに食べるようにしている。（Ăn ngoài nhiều thì dinh dưỡng hay bị thiếu cân đối, nên tôi cố ăn nhiều rau hơn.） Thứ tự: {栄養|えいよう}が → {偏|かたよ}り → がち → な; ô ★ là がち. {栄養|えいよう}が là chủ ngữ của {偏|かたよ}る, がち gắn vào thể ます {偏|かたよ}り, và がち như tính từ đuôi な nên cần な trước ので.",
+        "points": 1,
+        "tags": ["n3-unit-05", "jlpt:n3", "composition", "grammar:tend-to"]
+      },
+      {
+        "id": "u05-tg-shikashi",
+        "type": "choice",
+        "instruction": "問題３　つぎの{文章|ぶんしょう}を読んで、{文章|ぶんしょう}全体の内容を考えて、［　］の中に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "passage": "下の{文章|ぶんしょう}は、留学生が書いた作文です。\n\n日本の病院と{薬局|やっきょく}\nグエン・ミン\n\n　わたしの町の病院では、{診察|しんさつ}のあと、病院の中で薬をもらっていた。［ 1 ］、日本では、病院で{処方箋|しょほうせん}をもらって、病院の外の{薬局|やっきょく}で薬を受け取ることが多い。初めは、二か所に行くのは{面倒|めんどう}だと思った。\n　でも、{薬局|やっきょく}でお薬{手帳|てちょう}を見せると、{薬剤師|やくざいし}さんがほかの病院でもらった薬も分かるので、どんな薬を飲んでいるか、毎回説明［ 2 ］。今は、便利な{仕組|しく}みだと思っている。",
+        "prompt": "［ 1 ］",
+        "options": ["しかし", "そのため", "たとえば", "それに"],
+        "answer": [0],
+        "explain": "Câu trước kể ở bệnh viện quê mình, khám xong nhận thuốc ngay trong viện; câu sau nói ở Nhật thường nhận thuốc ở nhà thuốc bên ngoài. Hai ý trái nhau nên dùng しかし (nhưng). そのため (vì vậy) biến cách làm ở quê thành lý do của cách làm ở Nhật, sai logic; たとえば (ví dụ) phải đưa ví dụ cho ý trước; それに (thêm nữa) nối hai ý cùng chiều.",
+        "points": 1,
+        "tags": ["n3-unit-05", "jlpt:n3", "text-grammar"]
+      },
+      {
+        "id": "u05-tg-shinaide-sumu",
+        "type": "choice",
+        "instruction": "問題３　つぎの{文章|ぶんしょう}を読んで、{文章|ぶんしょう}全体の内容を考えて、［　］の中に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "passage": "下の{文章|ぶんしょう}は、留学生が書いた作文です。\n\n日本の病院と{薬局|やっきょく}\nグエン・ミン\n\n　わたしの町の病院では、{診察|しんさつ}のあと、病院の中で薬をもらっていた。［ 1 ］、日本では、病院で{処方箋|しょほうせん}をもらって、病院の外の{薬局|やっきょく}で薬を受け取ることが多い。初めは、二か所に行くのは{面倒|めんどう}だと思った。\n　でも、{薬局|やっきょく}でお薬{手帳|てちょう}を見せると、{薬剤師|やくざいし}さんがほかの病院でもらった薬も分かるので、どんな薬を飲んでいるか、毎回説明［ 2 ］。今は、便利な{仕組|しく}みだと思っている。",
+        "prompt": "［ 2 ］",
+        "options": ["しなければならない", "しがちだ", "しないで済む", "しっぱなしだ"],
+        "answer": [2],
+        "explain": "Câu: Xuất trình sổ theo dõi thuốc thì dược sĩ biết được cả thuốc mình nhận ở bệnh viện khác, nên không phải lần nào cũng giải thích mình đang uống thuốc gì. 〜ないで済む: tránh được một việc phiền nhờ hoàn cảnh; câu sau (便利な{仕組|しく}み) cũng khớp. しなければならない (phải giải thích) mâu thuẫn với \"dược sĩ đã biết\"; しがちだ (hay giải thích) và しっぱなしだ (giải thích suốt, bỏ mặc) không phải kết quả của việc xuất trình sổ.",
+        "points": 1,
+        "tags": ["n3-unit-05", "jlpt:n3", "text-grammar"]
+      },
+      {
+        "id": "u05-read-checkup",
+        "type": "choice",
+        "instruction": "問題４　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（会社の{掲示板|けいじばん}にあるお知らせです。）\n\n【定期{健康|けんこう}{診断|しんだん}のお知らせ】\n社員の皆さん\n今年の{健康|けんこう}{診断|しんだん}を、次のとおり行います。\n日時：２月１７日（水）・１８日（木）　午前９時〜１１時\n※どちらの日にするか、２月１０日（水）までに{総務部|そうむぶ}に{連絡|れんらく}してください。\n今年は、去年までのように病院へ行くのではなく、{健診車|けんしんしゃ}が会社に来ます。場所は本社の{駐車場|ちゅうしゃじょう}です。\n{検査|けんさ}の内容と受付の時間は、去年と同じです。前の日の夜９時からは何も食べないでください。これも去年と同じです。水は少しなら飲んでもかまいません。\n{総務部|そうむぶ}",
+        "prompt": "今年の{健康|けんこう}{診断|しんだん}について、去年と違うことは何か。",
+        "options": [
+          "{検査|けんさ}の内容が、去年より増える。",
+          "受付の時間が、去年と変わる。",
+          "前の日の夜９時からも、食事をしてもよくなる。",
+          "会社に来る{健診車|けんしんしゃ}で、{健康|けんこう}{診断|しんだん}を受ける。"
+        ],
+        "answer": [3],
+        "explain": "「今年は、去年までのように病院へ行くのではなく、{健診車|けんしんしゃ}が会社に来ます」→ năm nay xe khám sức khỏe đến công ty, không phải đi bệnh viện như mọi năm. Nội dung xét nghiệm và giờ tiếp nhận giống năm ngoái ({検査|けんさ}の内容と受付の時間は、去年と同じです); từ 9 giờ tối hôm trước vẫn không được ăn, cũng giống năm ngoái (これも去年と同じです).",
+        "points": 1,
+        "tags": ["n3-unit-05", "jlpt:n3", "short-reading"]
+      },
+      {
+        "id": "u05-read-sleep",
+        "type": "choice",
+        "instruction": "問題４　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（新聞の{健康|けんこう}のページにある、医者が書いた{文章|ぶんしょう}です。）\n\nぐっすり眠るために　　{内科医|ないかい}・木村\n　なかなか眠れない人は、寝る前にスマホを見ていませんか。{画面|がめん}の強い光を見ると、{脳|のう}が「まだ昼だ」と感じて、眠りにくくなります。寝る一時間前には、スマホを置くことです。夕方からは、コーヒーや{緑茶|りょくちゃ}も{控|ひか}えたほうがいいでしょう。\n　また、休みの日に昼まで寝ていると、月曜日の朝がつらくなりがちです。休日も、{平日|へいじつ}と同じ時間に起きるようにしましょう。眠い日は昼寝をしてもかまいませんが、午後三時までに、三十分以内にしてください。",
+        "prompt": "この{文章|ぶんしょう}で、医者がすすめていることはどれか。",
+        "options": [
+          "眠れないときは、眠くなるまでスマホを見る。",
+          "休みの日も、{平日|へいじつ}と同じ時間に起きる。",
+          "{平日|へいじつ}に寝不足になったら、休みの日に昼まで寝る。",
+          "昼寝は、夕方に一時間ぐらいする。"
+        ],
+        "answer": [1],
+        "explain": "「休日も、{平日|へいじつ}と同じ時間に起きるようにしましょう」→ bác sĩ khuyên ngày nghỉ cũng dậy cùng giờ với ngày thường. Bác sĩ khuyên một tiếng trước khi ngủ nên bỏ điện thoại xuống, vì ánh sáng màn hình làm khó ngủ; ngủ bù đến trưa ngày nghỉ thì sáng thứ Hai lại hay mệt hơn (つらくなりがち), nên không khuyên ngủ bù; ngủ trưa thì trước 3 giờ chiều và không quá 30 phút.",
+        "points": 1,
+        "tags": ["n3-unit-05", "jlpt:n3", "short-reading"]
+      },
+      {
+        "id": "u05-read-sickmail",
+        "type": "choice",
+        "instruction": "問題４　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（会社員のグエンさんが、朝、{上司|じょうし}に送ったメールです。）\n\n{件名|けんめい}：本日の休みについて\n\n田中{課長|かちょう}\n\nおはようございます。グエンです。\n昨日の夜から寒気がして、今朝{測|はか}ったら、熱が３８度ありました。申し{訳|わけ}ありませんが、本日は休ませていただけないでしょうか。\n午前中に、近くの{内科|ないか}を{受診|じゅしん}するつもりです。\n午後の会議の資料は、昨日のうちに山本さんにメールで送ってあります。\n明日出社できるかどうかは、{診察|しんさつ}を受けてから、夕方までにご{連絡|れんらく}します。\n\nグエン",
+        "prompt": "グエンさんは、今日このあと何をすると言っているか。",
+        "options": [
+          "病院で{診察|しんさつ}を受けてから、夕方までに{課長|かちょう}に{連絡|れんらく}する。",
+          "会議の資料を、山本さんにメールで送る。",
+          "午後の会議に出てから、病院に行く。",
+          "明日の朝、{課長|かちょう}に電話をして、出社できるかどうか伝える。"
+        ],
+        "answer": [0],
+        "explain": "「午前中に、近くの{内科|ないか}を{受診|じゅしん}するつもりです」và「明日出社できるかどうかは、{診察|しんさつ}を受けてから、夕方までにご{連絡|れんらく}します」→ buổi sáng đi khám, rồi trước buổi chiều tối báo lại cho trưởng phòng. Tài liệu đã gửi cho anh Yamamoto từ hôm qua (送ってあります), không cần gửi nữa; Nguyễn xin nghỉ cả ngày nên không dự cuộc họp buổi chiều; việc có đi làm ngày mai hay không sẽ báo trước chiều tối nay, không phải sáng mai.",
+        "points": 1,
+        "tags": ["n3-unit-05", "jlpt:n3", "short-reading"]
+      },
+      {
+        "id": "u05-read-gaman-reason",
+        "type": "choice",
+        "instruction": "問題５　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（ベトナム{出身|しゅっしん}の会社員、ランさんが書いた{文章|ぶんしょう}です。）\n\nがまんしないこと\n\n　日本に来てからの三年間、わたしは少しぐらい具合が悪くても、①[[病院に行かずに済ませていた]]。病院はお金がかかりそうだと思っていたし、日本語で{症状|しょうじょう}をうまく説明できるかどうか、心配だったからだ。熱っぽいときは、ドラッグストアで買った薬を飲んで、会社に行っていた。\n　ところが、去年の冬、せきが二週間も止まらなくなった。夜も眠れなくなって、やっと近くの{内科|ないか}に行った。{問診票|もんしんひょう}には体の絵があって、痛い所に{丸|まる}をつければよかったので、安心した。医者には「もっと早く来るべきでしたね」と言われた。会計で払ったお金も、{保険証|ほけんしょう}があったので{治療費|ちりょうひ}の３割だけで、思っていたよりずっと安かった。\n　この経験から、体調が悪いときにがまんするのは、まじめなことではないと分かった。無理をして働けば病気が長引くし、{同僚|どうりょう}にうつしてしまうかもしれない。今は、おかしいと思ったら、早めに{受診|じゅしん}するようにしている。",
+        "prompt": "①[[病院に行かずに済ませていた]]のはなぜか。",
+        "options": [
+          "ドラッグストアで買った薬を飲めば、すぐに治ったから",
+          "会社が忙しくて、病院に行く時間がなかったから",
+          "近くに、外国人が{受診|じゅしん}できる病院がなかったから",
+          "病院はお金がかかりそうだし、日本語で{症状|しょうじょう}を説明できるか心配だったから"
+        ],
+        "answer": [3],
+        "explain": "Ngay sau ①: 「病院はお金がかかりそうだと思っていたし、日本語で{症状|しょうじょう}をうまく説明できるかどうか、心配だったからだ」→ nghĩ đi viện tốn tiền và lo không giải thích được triệu chứng bằng tiếng Nhật. Bài chỉ nói uống thuốc mua ở hiệu thuốc rồi vẫn đi làm, không nói thuốc làm khỏi ngay; bài không nhắc công việc bận; cuối cùng chị đến phòng khám nội ở gần nhà (近くの{内科|ないか}) và được khám bình thường.",
+        "points": 1,
+        "tags": ["n3-unit-05", "jlpt:n3", "mid-reading"]
+      },
+      {
+        "id": "u05-read-gaman-main",
+        "type": "choice",
+        "instruction": "問題５　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（ベトナム{出身|しゅっしん}の会社員、ランさんが書いた{文章|ぶんしょう}です。）\n\nがまんしないこと\n\n　日本に来てからの三年間、わたしは少しぐらい具合が悪くても、①[[病院に行かずに済ませていた]]。病院はお金がかかりそうだと思っていたし、日本語で{症状|しょうじょう}をうまく説明できるかどうか、心配だったからだ。熱っぽいときは、ドラッグストアで買った薬を飲んで、会社に行っていた。\n　ところが、去年の冬、せきが二週間も止まらなくなった。夜も眠れなくなって、やっと近くの{内科|ないか}に行った。{問診票|もんしんひょう}には体の絵があって、痛い所に{丸|まる}をつければよかったので、安心した。医者には「もっと早く来るべきでしたね」と言われた。会計で払ったお金も、{保険証|ほけんしょう}があったので{治療費|ちりょうひ}の３割だけで、思っていたよりずっと安かった。\n　この経験から、体調が悪いときにがまんするのは、まじめなことではないと分かった。無理をして働けば病気が長引くし、{同僚|どうりょう}にうつしてしまうかもしれない。今は、おかしいと思ったら、早めに{受診|じゅしん}するようにしている。",
+        "prompt": "この{文章|ぶんしょう}で{筆者|ひっしゃ}が一番言いたいことは何か。",
+        "options": [
+          "日本の病院は安いので、何度行ってもかまわない。",
+          "{問診票|もんしんひょう}は、日本語ができなくても書けるようになっている。",
+          "体調が悪いときは、がまんしないで早めに{受診|じゅしん}したほうがいい。",
+          "{風邪|かぜ}のときは、ドラッグストアの薬を飲んで会社を休むべきだ。"
+        ],
+        "answer": [2],
+        "explain": "Đoạn cuối: 「体調が悪いときにがまんするのは、まじめなことではない」và「おかしいと思ったら、早めに{受診|じゅしん}するようにしている」→ khi không khỏe thì đừng chịu đựng, nên đi khám sớm. Chi phí rẻ hơn dự tính chỉ là một chi tiết, người viết không nói đi bao nhiêu lần cũng được; phiếu khai bệnh có hình vẽ cơ thể cũng chỉ là chi tiết trải nghiệm; bài không khuyên tự uống thuốc mua ngoài mà khuyên đi khám.",
+        "points": 1,
+        "tags": ["n3-unit-05", "jlpt:n3", "mid-reading"]
+      },
+      {
+        "id": "u05-read-medicine-lunch",
+        "type": "choice",
+        "instruction": "問題７　つぎのページは、{薬局|やっきょく}でもらった薬の説明である。これを読んで、下の質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "ひまわり{薬局|やっきょく}　リン様のお薬\n■ せきの薬（白い{錠剤|じょうざい}）：１日３回　毎食後　１回１{錠|じょう}　５日分\n■ {鼻水|はなみず}の薬（{黄色|きいろ}いカプセル）：１日２回　朝食後と寝る前　１回１カプセル　５日分\n■ {胃|い}の薬（{粉薬|こなぐすり}）：１日３回　毎食後　１回１{包|ほう}　５日分\n■ 熱・痛み止め（ピンクの{錠剤|じょうざい}）：熱が38.5度以上のときや、痛みが強いとき　１回１{錠|じょう}　５回分\n\n【注意】\n・{鼻水|はなみず}の薬を飲むと、眠くなることがあります。飲んだあとは、車や自転車を運転しないでください。\n・熱・痛み止めは、１日３回までです。一度飲んだら、次に飲むまで６時間以上あけてください。\n・薬は、お酒といっしょに飲まないでください。\n・飲み忘れたときは、気がついたときに１回分を飲んでください。ただし、次に飲む時間が近いときは、１回とばしてください。２回分を一度に飲んではいけません。\n・薬を全部飲んでもせきが止まらないときは、もう一度{受診|じゅしん}してください。",
+        "prompt": "リンさんは、今、熱が37.2度で、痛みはない。今日の昼ごはんのあとに飲む薬はどれか。",
+        "options": [
+          "せきの薬と、{鼻水|はなみず}の薬と、{胃|い}の薬",
+          "せきの薬と{胃|い}の薬",
+          "せきの薬と、{胃|い}の薬と、熱・痛み止め",
+          "{鼻水|はなみず}の薬と、熱・痛み止め"
+        ],
+        "answer": [1],
+        "explain": "Sau bữa trưa là một trong các lần 毎食後 (sau mỗi bữa): thuốc ho và thuốc dạ dày. Thuốc nước mũi chỉ uống sau bữa sáng và trước khi ngủ (朝食後と寝る前), không uống sau bữa trưa; thuốc hạ sốt giảm đau chỉ uống khi sốt từ 38,5 độ hoặc đau nhiều, mà Linh đang 37,2 độ và không đau.",
+        "points": 1,
+        "tags": ["n3-unit-05", "jlpt:n3", "info-search"]
+      },
+      {
+        "id": "u05-read-medicine-interval",
+        "type": "choice",
+        "instruction": "問題７　つぎのページは、{薬局|やっきょく}でもらった薬の説明である。これを読んで、下の質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "ひまわり{薬局|やっきょく}　リン様のお薬\n■ せきの薬（白い{錠剤|じょうざい}）：１日３回　毎食後　１回１{錠|じょう}　５日分\n■ {鼻水|はなみず}の薬（{黄色|きいろ}いカプセル）：１日２回　朝食後と寝る前　１回１カプセル　５日分\n■ {胃|い}の薬（{粉薬|こなぐすり}）：１日３回　毎食後　１回１{包|ほう}　５日分\n■ 熱・痛み止め（ピンクの{錠剤|じょうざい}）：熱が38.5度以上のときや、痛みが強いとき　１回１{錠|じょう}　５回分\n\n【注意】\n・{鼻水|はなみず}の薬を飲むと、眠くなることがあります。飲んだあとは、車や自転車を運転しないでください。\n・熱・痛み止めは、１日３回までです。一度飲んだら、次に飲むまで６時間以上あけてください。\n・薬は、お酒といっしょに飲まないでください。\n・飲み忘れたときは、気がついたときに１回分を飲んでください。ただし、次に飲む時間が近いときは、１回とばしてください。２回分を一度に飲んではいけません。\n・薬を全部飲んでもせきが止まらないときは、もう一度{受診|じゅしん}してください。",
+        "prompt": "リンさんは、朝８時に熱・痛み止めを飲んだ。午後１時に、また38.8度の熱が出た。次に熱・痛み止めを飲めるのは、いちばん早くて何時か。",
+        "options": ["午後２時", "午後１時", "午後４時", "午後８時"],
+        "answer": [0],
+        "explain": "「一度飲んだら、次に飲むまで６時間以上あけてください」→ 8 giờ sáng + 6 tiếng = 2 giờ chiều. Sốt 38,8 độ (trên 38,5) nên được uống, và đây mới là lần thứ hai trong ngày (tối đa 3 lần). 1 giờ chiều mới cách 5 tiếng, chưa đủ 6 tiếng; 4 giờ chiều và 8 giờ tối thì uống được nhưng không phải sớm nhất.",
+        "points": 1,
+        "tags": ["n3-unit-05", "jlpt:n3", "info-search"]
+      },
+      {
+        "id": "n3-u05-l-01",
+        "prompt": "課題理解｜女の人はこのあと、まず何をしなければなりませんか。",
+        "explain": "Người phụ nữ đã đặt thẻ bảo hiểm My Number lên máy xong (これでいいですか → はい). Nhân viên muốn chị điền triệu chứng vào phiếu khai bệnh, nhưng 「その前に、熱を{測|はか}っていただけますか」: trước đó phải đo nhiệt độ. Sổ theo dõi thuốc thì đưa bác sĩ xem lúc khám ({診察|しんさつ}のときに), tức là sau. Vì vậy việc đầu tiên là đo nhiệt độ.",
+        "points": 1,
+        "tags": ["n3-unit-05", "jlpt:n3", "listening-task"],
+        "audio": "718d7bd266581bfa76ccfa59384ae73b",
+        "transcript": "ナレーター：病院の受付で、女の人と受付の人が話しています。女の人はこのあと、まず何をしなければなりませんか。受付：こんにちは。こちらは初めてですか。女：はい、初めてです。きのうから、せきが止まらなくて。受付：では、マイナ{保険証|ほけんしょう}を、そちらの{機械|きかい}に置いてください。女：はい。……これでいいですか。受付：はい、ありがとうございます。それから、こちらの{問診票|もんしんひょう}に今の{症状|しょうじょう}を書いていただきたいんですが、その前に、熱を{測|はか}っていただけますか。{体温計|たいおんけい}はこちらです。女：はい。あの、ほかの病院でもらった薬を飲んでいるんですが、お薬{手帳|てちょう}も出したほうがいいですか。受付：お薬{手帳|てちょう}は、{診察|しんさつ}のときに先生に見せてください。女：わかりました。ナレーター：女の人はこのあと、まず何をしなければなりませんか。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": [
+          "マイナ{保険証|ほけんしょう}を{機械|きかい}に置く",
+          "熱を{測|はか}る",
+          "{問診票|もんしんひょう}に{症状|しょうじょう}を書く",
+          "お薬{手帳|てちょう}を先生に見せる"
+        ],
+        "answer": [1]
+      },
+      {
+        "id": "n3-u05-l-02",
+        "prompt": "ポイント理解｜男の人はどうして薬を時間どおりに飲んでいませんでしたか。",
+        "explain": "Anh ấy nói 「朝ごはんを食べないので、朝の分は飲まなくていいと思っちゃって」: vì không ăn sáng nên tưởng không cần uống liều buổi sáng (túi thuốc ghi 毎食後). Anh phủ nhận chuyện hay quên (忘れたわけじゃないんです) và chuyện thuốc đắng (苦い薬でもないし); bài không nói đến tác dụng phụ.",
+        "points": 1,
+        "tags": ["n3-unit-05", "jlpt:n3", "listening-point"],
+        "audio": "45f06373bc3380d8f4b78565af7ed1e5",
+        "transcript": "ナレーター：会社で女の人と男の人が話しています。男の人はどうして薬を時間どおりに飲んでいませんでしたか。女：中村さん、せき、まだ止まらないんですか。先週、病院に行ったんですよね。男：ええ。でも実は、薬をちゃんと飲んでいなかったんです。女：え、忘れっぽいから？男：いや、忘れたわけじゃないんです。苦い薬でもないし。女：じゃ、どうして？男：薬の{袋|ふくろ}に「毎食後」って書いてあるでしょう。ぼく、朝ごはんを食べないので、朝の分は飲まなくていいと思っちゃって。女：ああ、それで、一日に二回しか飲んでいなかったんですね。男：ええ。昼と夜だけでした。女：食べないときはどうすればいいか、{薬局|やっきょく}に電話して聞いてみたらどうですか。男：そうですね。そうします。ナレーター：男の人はどうして薬を時間どおりに飲んでいませんでしたか。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": [
+          "薬を飲むのをよく忘れるから",
+          "薬が苦くて飲みにくいから",
+          "朝ごはんを食べないから",
+          "薬の{副作用|ふくさよう}で眠くなるから"
+        ],
+        "answer": [2]
+      },
+      {
+        "id": "n3-u05-l-03",
+        "prompt": "発話表現｜説明を聞いて、男の人が何と言うか、最もよいものを１から３の中から一つえらんでください。",
+        "explain": "Muốn xin cấp trên cho mình nghỉ thì dùng 〜させていただけませんか: 休ませていただけませんか (đáp án 1). 休んでいただけませんか là nhờ cấp trên nghỉ, ngược vai; 休んでもかまいませんよ là câu cho phép người khác nghỉ, chỉ cấp trên mới nói.",
+        "points": 1,
+        "tags": ["n3-unit-05", "jlpt:n3", "listening-utterance"],
+        "audio": "c93f88d35ce97b6ad771e4235d07944d",
+        "transcript": "ナレーター：男の人は、朝から熱があります。会社に電話して、{上司|じょうし}に、今日は休みたいと言います。何と言いますか。男：１、熱っぽいので、今日は休ませていただけませんか。２、熱っぽいので、今日は休んでいただけませんか。３、熱っぽいので、今日は休んでもかまいませんよ。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": ["1", "2", "3"],
+        "answer": [0]
+      },
+      {
+        "id": "n3-u05-l-04",
+        "prompt": "即時応答｜文を聞いて、最もよい返事を１から３の中から一つえらんでください。",
+        "explain": "Đồng nghiệp hỏi đã khỏi cảm chưa ({風邪|かぜ}はもういいんですか). Đáp hợp nhất: ええ、おかげさまで、もうすっかり (vâng, nhờ trời, tôi khỏi hẳn rồi). ええ、お大事に là câu chúc người đang ốm, người được hỏi thăm không nói; ええ、早くよくなるといいですね là câu nói về người khác đang ốm, không phải câu trả lời về chính mình.",
+        "points": 1,
+        "tags": ["n3-unit-05", "jlpt:n3", "listening-response"],
+        "audio": "1cd77b66c3bd95b29b34c83e8e916b9c",
+        "transcript": "女：あ、林さん。{風邪|かぜ}はもういいんですか。男：１、ええ、お大事に。２、ええ、早くよくなるといいですね。３、ええ、おかげさまで、もうすっかり。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": ["1", "2", "3"],
+        "answer": [2]
+      }
+    ]
+  }
+}
