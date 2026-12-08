@@ -424,7 +424,14 @@
     stroke-dashoffset: 0;
   }
 }
+/* A halo in the page colour keeps a number readable where it crosses another stroke. */
 .kanji-stroke-numbers text {
+  dominant-baseline: central;
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 2px;
+  stroke-linejoin: round;
   fill: var(--primary);
   font-family: var(--font-sans);
   font-size: 8px;

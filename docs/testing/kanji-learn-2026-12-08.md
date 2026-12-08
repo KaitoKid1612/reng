@@ -24,8 +24,11 @@ Dev server local, Playwright, desktop 1280, 1440, 1920 và điện thoại 360, 
 4. axe (WCAG 2 A/AA): màn học sáng và tối, màn kết quả, trang N3 đã mở mục nhóm: không có lỗi. Không cuộn ngang ở 360/390/1280/1920; không có lỗi console.
 5. Sửa trong lúc kiểm tra: trang học bị khung 560px ép (nút Xem lại nét viết bị bóp, cách đọc rớt dòng) nên đổi sang khung 880px; chữ hỏi trong bài kiểm tra phóng to; focus chuyển về tiêu đề kết quả khi xong bài; hàng 19 nhóm của N3 gập vào "Đang học: … Đổi nhóm" để phần học hiện ngay màn hình đầu.
 
+## Số thứ tự nét (làm tiếp cùng ngày)
+
+Đặt số ngay tại điểm đầu nét làm 432/628 chữ có hai số đứng sát nhau (dưới 7 đơn vị lưới, ví dụ 日 nét 1 và 2, 苦 nét 6 và 7). `strokeNumberPositions` nay đặt số phía sau điểm đầu, ngược hướng viết; số nào chạm số trước thì xoay quanh điểm đầu sang chỗ thoáng nhất. Kết quả: 0 chữ có hai số gần hơn 7 (gần nhất 7,5). Số có viền màu nền nên đọc được khi nằm trên nét khác. Test mới chặn mọi chữ có hai số gần hơn 7 hoặc số ra ngoài ô. Xem bằng mắt 日 苦 書 曜 四 何 聞 銀 働 験.
+
 ## Còn lại
 
 - Chưa chạy toàn bộ E2E thường và E2E Supabase.
-- Số nét đặt ở điểm đầu nét nên vài chữ có hai số sát nhau (苦: 6 và 7).
 - Production cần deploy code; không có migration mới.

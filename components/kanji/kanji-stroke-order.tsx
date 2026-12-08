@@ -4,7 +4,7 @@ import { RotateCcw } from "lucide-react";
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
-import { KANJI_STROKE_GRID, strokeStart } from "@/lib/kanji-strokes";
+import { KANJI_STROKE_GRID, strokeNumberPositions } from "@/lib/kanji-strokes";
 
 import type { CSSProperties } from "react";
 
@@ -17,18 +17,15 @@ interface StrokeNumbersProps {
   strokes: readonly string[];
 }
 
-// Each stroke's number sits just before its starting point, where a writing book prints it.
+// Each stroke's number sits just behind its starting point, where a writing book prints it.
 export function StrokeNumbers({ strokes }: StrokeNumbersProps) {
   return (
     <g className="kanji-stroke-numbers" aria-hidden="true">
-      {strokes.map((stroke, index) => {
-        const start = strokeStart(stroke);
-        return (
-          <text key={index} x={Math.max(4, start.x - 5)} y={Math.max(9, start.y - 3)}>
-            {index + 1}
-          </text>
-        );
-      })}
+      {strokeNumberPositions(strokes).map((position, index) => (
+        <text key={index} x={position.x} y={position.y}>
+          {index + 1}
+        </text>
+      ))}
     </g>
   );
 }

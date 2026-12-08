@@ -179,7 +179,7 @@ Kiểm tra nhanh (`lib/kanji-learning.ts`):
 Thứ tự nét và tập viết:
 
 - Dữ liệu: `content/kanji/strokes.json`, đường nét từng chữ theo thứ tự viết, lấy từ KanjiVG bản r20260714 (CC BY-SA 3.0) bằng `npm run kanji:strokes -- --source <kanjivg-YYYYMMDD.xml.gz>`. Script chỉ đọc file bản phát hành đã tải và chỉ ghi file JSON này; chỉ lấy dạng chuẩn của chữ, bỏ các biến thể. Đủ 628 chữ N5–N3. File khoảng 0,5 MB nên chỉ đọc ở server (`lib/server/kanji-strokes.ts`): trang học chỉ gửi đường nét của 5 chữ trong lượt.
-- Hoạt hình: mỗi nét là một path `pathLength=1`, vẽ dần bằng `stroke-dashoffset`, nét sau chờ nét trước. Số nét đặt ở điểm đầu của nét. Khi bật giảm chuyển động (`prefers-reduced-motion`), các nét hiện ngay kèm số.
+- Hoạt hình: mỗi nét là một path `pathLength=1`, vẽ dần bằng `stroke-dashoffset`, nét sau chờ nét trước. Số nét đặt ngay sau điểm đầu của nét, ngược hướng viết; số nào chạm số trước thì xoay sang chỗ thoáng, và có viền màu nền để đọc được khi nằm trên nét khác. Khi bật giảm chuyển động (`prefers-reduced-motion`), các nét hiện ngay kèm số.
 - Ô tập viết: viết bằng ngón tay, bút hoặc chuột trên chữ mờ (tắt được). Có **Xoá nét cuối**, **Viết lại**, **So với chữ mẫu** (phủ chữ mẫu có số nét lên nét của học viên). Reng không chấm nét, chỉ đếm số nét so với chữ mẫu ("Bạn viết 2/3 nét").
 - Ghi công: trang /sources (KanjiVG, tác giả, bản, giấy phép, phần dữ liệu trích theo CC BY-SA 3.0) và dòng "Thứ tự nét: KanjiVG" cuối trang học.
 

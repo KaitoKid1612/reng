@@ -4,7 +4,13 @@ import { test } from "node:test";
 import strokesFile from "@/content/kanji/strokes.json";
 import { KANJI_LEVELS } from "@/lib/jlpt-kanji";
 import { KANJI_LEVEL_DATA } from "@/lib/kanji-data";
-import { extractKanjiVgStrokes, parseKanjiStrokes, strokeStart } from "@/lib/kanji-strokes";
+import {
+  extractKanjiVgStrokes,
+  KANJI_STROKE_GRID,
+  parseKanjiStrokes,
+  strokeNumberPositions,
+  strokeStart,
+} from "@/lib/kanji-strokes";
 
 const file = parseKanjiStrokes(strokesFile);
 
@@ -27,6 +33,26 @@ test("A stroke number is placed at the first point of its path", () => {
   assert.deepEqual(strokeStart("M26.63,50.89c1.63,0.4,4.64,0.6"), { x: 26.63, y: 50.89 });
   assert.deepEqual(strokeStart("M 52 17.37 c 1 1"), { x: 52, y: 17.37 });
   assert.throws(() => strokeStart("c1,2"));
+});
+
+test("Stroke numbers stay inside the square and never touch each other", () => {
+  for (const [character, strokes] of Object.entries(file.strokes)) {
+    const positions = strokeNumberPositions(strokes);
+    assert.equal(positions.length, strokes.length);
+    for (const [index, point] of positions.entries()) {
+      assert.ok(point.x > 0 && point.x < KANJI_STROKE_GRID && point.y > 0, character);
+      for (const other of positions.slice(0, index)) {
+        // Numbers are 8 units high; centres 7 units apart still read as two numbers.
+        assert.ok(
+          Math.hypot(point.x - other.x, point.y - other.y) >= 7,
+          `${character} ${index + 1}`,
+        );
+      }
+    }
+  }
+  // 日 starts strokes 1 and 2 at the same corner; the second number moves aside.
+  const [first, second] = strokeNumberPositions(file.strokes["日"]);
+  assert.ok(Math.hypot(first.x - second.x, first.y - second.y) >= 7);
 });
 
 test("KanjiVG strokes are read in stroke order, skipping variants, and a missing kanji fails", () => {
