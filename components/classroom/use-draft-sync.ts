@@ -174,6 +174,9 @@ export function useDraftSync(options: DraftSyncOptions) {
   const unconfirmedRef = useRef<{ draft: AttemptDraft; change: number }[]>(
     initial.unconfirmed.map((draft) => ({ draft, change: -1 })),
   );
+  // The draft of the request still waiting for its reply. Backups list it with the unconfirmed
+  // sends, so a reload before the reply arrives still recognizes the server copy as this save.
+  const inFlightRef = useRef<AttemptDraft | null>(null);
 
   const updateStatus = useCallback((next: SyncStatus) => {
     statusRef.current = next;
@@ -185,7 +188,10 @@ export function useDraftSync(options: DraftSyncOptions) {
       writeLocalDraft(key, {
         baseRevision: revisionRef.current,
         draft: next,
-        unconfirmed: unconfirmedRef.current.map((sent) => sent.draft),
+        unconfirmed: [
+          ...unconfirmedRef.current.map((sent) => sent.draft),
+          ...(inFlightRef.current ? [inFlightRef.current] : []),
+        ].slice(-MAX_UNCONFIRMED),
         changedAt: new Date().toISOString(),
       });
     },
@@ -198,11 +204,15 @@ export function useDraftSync(options: DraftSyncOptions) {
     const sent = draftRef.current;
     const body = JSON.stringify({ revision: revisionRef.current, draft: sent });
     updateStatus("saving");
+    inFlightRef.current = sent;
+    backupLocally(draftRef.current);
     try {
       const response = await fetch(`/api/submissions/${options.submissionId}/draft`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body,
+      }).finally(() => {
+        inFlightRef.current = null;
       });
       const data = await readJson(response);
       // A conflict whose server copy is a draft this browser sent earlier means that save
