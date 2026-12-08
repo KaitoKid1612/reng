@@ -113,9 +113,9 @@ Thứ tự được sắp để rủi ro lớn nhất gặp sớm nhất. Giai �
 | Player luyện nghe (S15) | Khóa transcript, đếm lần nghe |
 | Dạng bài nghe chọn đáp án và dictation | |
 | Nhập audio hội thoại | Thu âm hoặc TTS đa giọng |
-| Import KANJIDIC2 và KanjiVG | Lọc SKIP codes, xem `10-...md` |
+| Import KANJIDIC2 và KanjiVG | KanjiVG (thứ tự nét) đã dùng từ 08/12/2026; KANJIDIC2 chưa, xem `10-...md` |
 | Màn hình kanji (S10) | |
-| Xem thứ tự nét | `stroke-dasharray` |
+| Xem thứ tự nét | Đã có 08/12/2026 ở trang Học chữ mới, kèm ô tập viết |
 | Furigana bật tắt | Thẻ `<ruby>` |
 
 **Coi là xong khi:** audio lỗi không mất lượt nghe, transcript chỉ mở đúng lúc, dictation chấm đúng phương án khai báo; kanji và thứ tự nét hiển thị rõ trên điện thoại, dữ liệu có nguồn và credit. Không cache transcript/đáp án test vào payload công khai.

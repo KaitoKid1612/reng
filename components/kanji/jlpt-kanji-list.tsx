@@ -1,9 +1,8 @@
 import Link from "next/link";
 
-import { GroupSwitcher } from "@/components/self-study/group-switcher";
+import { KanjiDetails } from "@/components/kanji/kanji-details";
 import { JapaneseText } from "@/components/lessons/japanese-text";
-import { radicalForms } from "@/lib/jlpt-kanji";
-import { KANJI_RADICALS, phoneticFamilyOf } from "@/lib/kanji-data";
+import { GroupSwitcher } from "@/components/self-study/group-switcher";
 
 import type { JlptKanji, JlptKanjiLevelData } from "@/lib/jlpt-kanji";
 
@@ -12,26 +11,19 @@ interface JlptKanjiListProps {
   practiceHref: string;
   // The flashcards of the level, whose ratings start each character's review schedule.
   cardsHref: string;
+  learnHref: string;
 }
 
-// The note starts with the look-alike, which the card already shows large beside it.
-function withoutLeadingKanji(note: string, kanji: string) {
-  return note.startsWith(kanji) ? note.slice(kanji.length).trimStart() : note;
-}
-
-/** One kanji: readings, words, memory tip, its radical and the characters that share its sound. */
-// A card under its radical's own heading leaves the radical line out (`showRadical`): every card
-// of the group would repeat the heading above it.
-export function KanjiCard({
-  item,
-  showRadical = true,
-}: {
+interface KanjiCardProps {
   item: JlptKanji;
   showRadical?: boolean;
-}) {
-  const radical = KANJI_RADICALS.get(item.radical);
-  const family = phoneticFamilyOf(item.kanji);
-  const others = family?.members.filter((member) => member !== item.kanji) ?? [];
+}
+
+/**
+ * One kanji as a learner first meets it: the character, its Sino-Vietnamese name and meaning, its
+ * words and a memory tip. Readings, radical, look-alikes and papers wait behind "Xem thêm".
+ */
+export function KanjiCard({ item, showRadical = true }: KanjiCardProps) {
   return (
     <li className="kanji-card" id={`kanji-${item.kanji}`}>
       <div className="kanji-card-head">
@@ -39,39 +31,11 @@ export function KanjiCard({
           {item.kanji}
         </span>
         <div className="kanji-card-title">
-          <p className="kanji-han-viet">{item.hanViet}</p>
           <p className="kanji-meaning">{item.meaning}</p>
+          <p className="kanji-han-viet">{item.hanViet}</p>
         </div>
         {item.paper && <span className="kanji-paper-badge">Đã ra đề</span>}
       </div>
-      <dl className="kanji-readings">
-        <div>
-          <dt>Âm On</dt>
-          <dd lang="ja">{item.on.join("、") || "—"}</dd>
-        </div>
-        <div>
-          <dt>Âm Kun</dt>
-          <dd lang="ja">{item.kun.join("、") || "—"}</dd>
-        </div>
-      </dl>
-      {radical && showRadical && (
-        <p className="kanji-radical-line">
-          <span className="kanji-radical-label">Bộ</span>{" "}
-          <span lang="ja" className="kanji-radical-glyph">
-            {radicalForms(radical)}
-          </span>{" "}
-          {radical.name} ({radical.meaning})
-        </p>
-      )}
-      {family && (
-        <p className="kanji-radical-line">
-          <span className="kanji-radical-label">Cùng âm</span>{" "}
-          <span lang="ja" className="kanji-radical-glyph">
-            {others.join(" ")}
-          </span>{" "}
-          cùng đọc <span lang="ja">{family.reading}</span>
-        </p>
-      )}
       <ul className="kanji-words" aria-label={`Từ có chữ ${item.kanji}`}>
         {item.words.map((word) => (
           <li key={word.written}>
@@ -88,38 +52,16 @@ export function KanjiCard({
       <p className="kanji-tip">
         <strong>Mẹo nhớ:</strong> <JapaneseText text={item.tip} />
       </p>
-      {item.lookalikes && (
-        <div className="kanji-lookalikes">
-          <p>Dễ nhầm với:</p>
-          <ul>
-            {item.lookalikes.map((lookalike) => (
-              <li key={lookalike.kanji}>
-                <span lang="ja" className="kanji-lookalike-glyph">
-                  {lookalike.kanji}
-                </span>{" "}
-                <JapaneseText text={withoutLeadingKanji(lookalike.note, lookalike.kanji)} />
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-      {item.paper && (
-        <p className="kanji-paper">
-          Đề mẫu chính thức đã hỏi:{" "}
-          {item.paper.map((paper, index) => (
-            <span key={`${paper.year}-${paper.word}`}>
-              {index > 0 && ", "}
-              <span lang="ja">{paper.word}</span> ({paper.year})
-            </span>
-          ))}
-        </p>
-      )}
+      <details className="kanji-more">
+        <summary>Xem thêm: âm On・Kun, bộ, chữ dễ nhầm</summary>
+        <KanjiDetails item={item} showRadical={showRadical} />
+      </details>
     </li>
   );
 }
 
-// Every kanji of a level, group by group, each group with a link to practise just its words.
-export function JlptKanjiList({ data, practiceHref, cardsHref }: JlptKanjiListProps) {
+// Every kanji of a level, group by group, each group with links to learn, practise or review it.
+export function JlptKanjiList({ data, practiceHref, cardsHref, learnHref }: JlptKanjiListProps) {
   return (
     <>
       <GroupSwitcher
@@ -145,8 +87,11 @@ export function JlptKanjiList({ data, practiceHref, cardsHref }: JlptKanjiListPr
               <div className="kanji-group-head">
                 <h2 id={`${group.id}-title`}>{group.title}</h2>
                 <span className="kanji-count">{items.length} chữ</span>
+                <Link href={`${learnHref}?group=${group.id}`} className="kanji-group-learn">
+                  Học nhóm này
+                </Link>
                 <Link href={`${practiceHref}?group=${group.id}`} className="kanji-group-practice">
-                  Luyện nhóm này
+                  Luyện đề
                 </Link>
                 <Link href={`${cardsHref}?group=${group.id}`} className="kanji-group-cards">
                   Flashcard

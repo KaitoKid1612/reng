@@ -1,7 +1,6 @@
 import Link from "next/link";
 
 import { JlptKanjiList } from "@/components/kanji/jlpt-kanji-list";
-import { KanjiViewTabs } from "@/components/kanji/kanji-view-tabs";
 import { SubjectStudyNav } from "@/components/self-study/subject-study-nav";
 import { buttonVariants } from "@/components/ui/button";
 import { isKanjiLevel, KANJI_LEVEL_LABELS, KANJI_LEVELS } from "@/lib/jlpt-kanji";
@@ -52,21 +51,25 @@ export default async function JlptKanjiPage({ params }: JlptKanjiPageProps) {
         <div>
           <h1>Kanji {label} cho người Việt</h1>
           <p>
-            {data.items.length} chữ, {data.groups.length} nhóm. Nhớ âm Hán Việt là đoán được nghĩa,
-            nhiều chữ còn đoán được âm On (<span lang="ja">学</span> HỌC →{" "}
-            <span lang="ja">がく</span>):{" "}
-            <Link href="/jlpt-kanji/han-viet">xem quy luật đoán âm On</Link>.
+            {data.items.length} chữ, {data.groups.length} nhóm. Mỗi lượt học 5 chữ: xem nét viết,
+            nghĩa, mẹo nhớ, tập viết rồi làm bài kiểm tra nhanh; chữ đã học tự vào lịch ôn.
           </p>
         </div>
         <div className="button-row">
-          <Link href={`/jlpt-kanji/${level}/practice`} className={buttonVariants()}>
-            Luyện kanji {label}
+          <Link href={`/jlpt-kanji/${level}/learn`} className={buttonVariants()}>
+            Học chữ mới
           </Link>
           <Link
             href={`/jlpt-kanji/${level}/cards`}
             className={buttonVariants({ variant: "outline" })}
           >
             Flashcard
+          </Link>
+          <Link
+            href={`/jlpt-kanji/${level}/practice`}
+            className={buttonVariants({ variant: "outline" })}
+          >
+            Luyện dạng đề
           </Link>
         </div>
       </div>
@@ -81,15 +84,8 @@ export default async function JlptKanjiPage({ params }: JlptKanjiPageProps) {
           </Link>
         ))}
       </nav>
-      <KanjiViewTabs level={level} current="topic" />
-      {asked > 0 && (
-        <p className="kanji-note">
-          Thẻ <span className="kanji-paper-badge">Đã ra đề</span>: {asked} chữ hai đề mẫu chính thức
-          (2012, 2018) đã hỏi.
-        </p>
-      )}
       <details className="kanji-about">
-        <summary>Về danh sách này</summary>
+        <summary>Về danh sách này, tra theo bộ thủ</summary>
         <p>
           Từ 2010, JLPT không công bố danh sách kanji chính thức; đây là các chữ thường dạy cho{" "}
           {label}
@@ -98,11 +94,23 @@ export default async function JlptKanjiPage({ params }: JlptKanjiPageProps) {
           <span lang="ja">もんだい2</span> cho cách đọc, chọn kanji.
           {asked > 0 ? " Đề mẫu lấy từ jlpt.jp." : ""}
         </p>
+        {asked > 0 && (
+          <p>
+            Thẻ <span className="kanji-paper-badge">Đã ra đề</span>: {asked} chữ hai đề mẫu chính
+            thức (2012, 2018) đã hỏi.
+          </p>
+        )}
+        <p>
+          Muốn đào sâu: <Link href={`/jlpt-kanji/${level}/radicals`}>tra chữ theo bộ thủ</Link>,{" "}
+          <Link href="/jlpt-kanji/han-viet">đoán âm On từ âm Hán Việt</Link> (
+          <span lang="ja">学</span> HỌC → <span lang="ja">がく</span>).
+        </p>
       </details>
       <JlptKanjiList
         data={data}
         practiceHref={`/jlpt-kanji/${level}/practice`}
         cardsHref={`/jlpt-kanji/${level}/cards`}
+        learnHref={`/jlpt-kanji/${level}/learn`}
       />
     </>
   );

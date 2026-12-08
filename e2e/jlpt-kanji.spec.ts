@@ -3,7 +3,13 @@ import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 
 const n5 = JSON.parse(readFileSync("content/kanji/n5.json", "utf8")) as {
-  items: { kanji: string; group: string; words: { written: string; reading: string }[] }[];
+  items: {
+    kanji: string;
+    group: string;
+    hanViet: string;
+    meaning: string;
+    words: { written: string; reading: string }[];
+  }[];
 };
 // Written form → reading for the words of the N5 body group (口, 目, 耳, 手, 足).
 const readings = new Map(
@@ -39,7 +45,7 @@ test("learners find the N5 kanji from self-study, read a card and practise one g
     .click();
   await expect(page).toHaveURL(/#body$/);
   await expect(page.locator(".kanji-group:visible")).toHaveCount(1);
-  await page.locator("#body").getByRole("link", { name: "Luyện nhóm này" }).click();
+  await page.locator("#body").getByRole("link", { name: "Luyện đề" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Luyện kanji N5: Cơ thể");
   // The exam kinds start ticked; this run types the readings instead.
   await expect(
@@ -63,6 +69,67 @@ test("learners find the N5 kanji from self-study, read a card and practise one g
   await expect(page.locator(".result-score")).toContainText(`${readings.size}`);
 });
 
+test("a guest learns the N5 body kanji: stroke order, writing, then a quiz until all are right", async ({
+  page,
+}) => {
+  const body = n5.items.filter((item) => item.group === "body");
+  // The right option of each quiz question, from what the question shows.
+  const answers = new Map<string, string>();
+  for (const item of body) {
+    const name = item.hanViet.toLocaleUpperCase("vi");
+    answers.set(`Chữ này nghĩa là gì?|${item.kanji}`, `${name} – ${item.meaning}`);
+    answers.set(`Chữ nào đúng?|${name}`, item.kanji);
+    for (const word of item.words) {
+      answers.set(`Từ này đọc thế nào?|${word.written}`, word.reading);
+    }
+  }
+
+  await page.goto("/jlpt-kanji/n5#body");
+  await page.locator("#body").getByRole("link", { name: "Học nhóm này" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Học kanji N5: Cơ thể");
+  await expect(page.getByRole("img", { name: "Thứ tự viết chữ 口: 3 nét" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2 })).toContainText(body[0].meaning);
+
+  // Two strokes written in the square are counted against the character's three.
+  const pad = page.getByRole("img", { name: /^Ô tập viết chữ 口/ });
+  await pad.scrollIntoViewIfNeeded();
+  const box = await pad.boundingBox();
+  if (!box) {
+    throw new Error("The writing square has no size");
+  }
+  for (const y of [0.3, 0.7]) {
+    await page.mouse.move(box.x + box.width * 0.2, box.y + box.height * y);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width * 0.8, box.y + box.height * y, { steps: 5 });
+    await page.mouse.up();
+  }
+  await expect(page.getByText("Bạn viết 2/3 nét.")).toBeVisible();
+
+  for (let index = 1; index < body.length; index++) {
+    await page.getByRole("button", { name: "Chữ tiếp" }).click();
+  }
+  await page.getByRole("button", { name: "Làm bài kiểm tra" }).click();
+  for (let index = 0; index < body.length * 3; index++) {
+    const title = await page.locator(".kanji-learn-quiz .practice-title").innerText();
+    const prompt = await page
+      .locator(".kanji-learn-quiz")
+      .locator(".flashcard-front, .kanji-quiz-name")
+      .innerText();
+    const shown = `${title}|${prompt}`;
+    const answer = answers.get(shown);
+    expect(answer, shown).toBeTruthy();
+    await page.locator(".kanji-quiz-option").filter({ hasText: answer }).first().click();
+    await expect(page.locator(".answer-feedback")).toContainText("Đúng rồi!");
+    await page.keyboard.press("Enter");
+  }
+  await expect(page.getByRole("heading", { name: "Xong lượt 5 chữ" })).toBeFocused();
+  await expect(page.getByText("Bạn trả lời đúng hết ngay lần đầu.")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Đăng nhập" }).last()).toHaveAttribute(
+    "href",
+    "/sign-in?next=%2Fjlpt-kanji%2Fn5%2Flearn",
+  );
+});
+
 test("the kanji lists fit a phone and unknown levels are not found", async ({ page, request }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   for (const path of ["n5", "n4", "n3", "n5/radicals", "n4/radicals", "n3/radicals"]) {
@@ -72,7 +139,13 @@ test("the kanji lists fit a phone and unknown levels are not found", async ({ pa
       await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
     ).toBe(true);
   }
+  await page.goto("/jlpt-kanji/n3/learn");
+  await expect(page.locator(".kanji-study")).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(
+    true,
+  );
   expect((await request.get("/jlpt-kanji/n2")).status()).toBe(404);
+  expect((await request.get("/jlpt-kanji/n2/learn")).status()).toBe(404);
 });
 
 test("the exam kinds offer near-miss readings, and the Hán Việt rules are counted", async ({
@@ -86,7 +159,8 @@ test("the exam kinds offer near-miss readings, and the Hán Việt rules are cou
   expect(options.every((option) => /^[ぁ-ゖ]+$/u.test(option.trim()))).toBe(true);
 
   await page.goto("/jlpt-kanji/n5");
-  const rulesLink = page.getByRole("link", { name: "xem quy luật đoán âm On" });
+  await page.getByText("Về danh sách này, tra theo bộ thủ").click();
+  const rulesLink = page.getByRole("link", { name: "đoán âm On từ âm Hán Việt" });
   await expect(rulesLink).toHaveAttribute("href", "/jlpt-kanji/han-viet");
   await page.goto("/jlpt-kanji/han-viet");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Đoán âm On từ âm Hán Việt");
@@ -99,7 +173,8 @@ test("learners switch to the radical view, open one radical, see N5 kanji it sha
   page,
 }) => {
   await page.goto("/jlpt-kanji/n4");
-  await page.getByRole("link", { name: "Theo bộ", exact: true }).click();
+  await page.getByText("Về danh sách này, tra theo bộ thủ").click();
+  await page.getByRole("link", { name: "tra chữ theo bộ thủ" }).click();
   await page.waitForURL("**/jlpt-kanji/n4/radicals");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Kanji N4 theo bộ thủ");
   // The person radical leads at N4, with the N5 kanji that share it already learnt.

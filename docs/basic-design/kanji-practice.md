@@ -16,7 +16,7 @@ Học viên luyện chữ Hán của chính các từ đã học trong bài, gi�
 |---|---|---|
 | K1 | Luyện kanji theo bài cho học viên; giáo viên sinh câu kanji vào ngân hàng câu | **Đã triển khai 30/10/2026** |
 | K2 | Thẻ chữ Hán: âm Hán Việt, nghĩa, âm on/kun, từ ví dụ lấy từ các bài đã học; trang kanji theo bài Minna hoặc cấp N5/N4; ôn bằng thẻ SRS loại `kanji` | **Trang cấp N5/N4 đã triển khai 18/11/2026** ([mục dưới](#kanji-n5n4-theo-cấp--18112026)), dữ liệu Reng tự biên soạn; còn trang theo bài Minna và thẻ SRS `kanji` |
-| K3 | Thứ tự nét và tập viết tự đối chiếu | Chờ quyết định giấy phép |
+| K3 | Thứ tự nét và tập viết tự đối chiếu | **Đã triển khai 08/12/2026** trong trang Học chữ mới ([mục dưới](#học-chữ-mới-từng-lượt-thứ-tự-nét-và-tập-viết--08122026)), dữ liệu KanjiVG |
 
 ## Màn hình K1
 
@@ -64,7 +64,7 @@ Cùng màn hình và ba dạng câu phục vụ bài tiếng Trung. Từ vựng 
 
 - Lưu kết quả phiên tự luyện, thẻ SRS loại `kanji` (bảng `srs_cards` đã cho phép loại này; RPC ôn tập cần cho tạo thẻ kanji lần đầu và đưa vào hàng ôn) và hiển thị trong lịch sử học tập.
 - Dữ liệu chữ (K2): khuyến nghị giáo viên tự biên soạn âm Hán Việt và nghĩa tiếng Việt (KANJIDIC2 chủ yếu có nghĩa tiếng Anh); nếu dùng KANJIDIC2 cho âm on/kun thì phải duyệt giấy phép CC BY-SA, ghi công trên /sources theo [quy định dữ liệu mở](../10-risks-costs-and-licenses.md).
-- Thứ tự nét (K3): KanjiVG theo CC BY-SA 3.0, cần duyệt giấy phép; tập viết không chấm nét tự động.
+- Thứ tự nét (K3): KanjiVG theo CC BY-SA 3.0, chủ dự án chọn dùng ngày 08/12/2026, ghi công trên /sources; tập viết không chấm nét tự động.
 
 ## Kanji N5/N4 theo cấp — 18/11/2026
 
@@ -156,3 +156,41 @@ Cho nhóm ôn N3 kỳ 07/2027 ([BD N3](n3-course.md)). `/jlpt-kanji/n3` cùng c�
 - **Chưa đổi:** trang Đoán âm On từ âm Hán Việt và các tỉ lệ của nó vẫn tính trên N5+N4.
 
 Kiểm chứng ở [báo cáo](../testing/n3-foundation-2026-12-07.md#kanji-n3).
+
+## Học chữ mới từng lượt, thứ tự nét và tập viết — 08/12/2026
+
+Người dùng thấy học kanji trên Reng chán và khó theo: trang cấp giống một cuốn từ điển. Mở một nhóm là ra ngay cả lưới thẻ, mỗi thẻ có đủ âm On, âm Kun, bộ, chữ cùng âm, từ, mẹo, chữ dễ nhầm. Không có lộ trình, không xem được nét viết, không biết mình đã thuộc bao nhiêu chữ. Các app học kanji khác thì cho học vài chữ một lượt, từng chữ một, kiểm tra ngay rồi hẹn ôn. Người dùng chọn làm cả ba: **lộ trình học**, **thứ tự nét và tập viết** (KanjiVG), **làm gọn thẻ chữ**.
+
+| URL | Hành vi |
+|---|---|
+| `/jlpt-kanji/[level]/learn` | **Học chữ mới.** Mỗi lượt 5 chữ, lấy theo thứ tự nhóm chủ đề; học viên đã đăng nhập bỏ qua chữ đã có thẻ ôn (học ở đây hoặc chấm ở flashcard). Hàng ô chữ của lượt, bấm để nhảy giữa các chữ. Mỗi chữ một màn hình: hoạt hình viết từng nét kèm số nét (nút **Xem lại nét viết**), nghĩa (to), âm Hán Việt (một dòng), mẹo nhớ, các từ ví dụ có nút Nghe, ô **Tập viết**, rồi **Xem thêm** gập âm On・Kun, bộ, chữ cùng âm, chữ dễ nhầm, đề đã hỏi. Sau chữ cuối là **Kiểm tra nhanh**, rồi màn kết quả |
+| `?group=<nhóm>` | Chỉ học các chữ của nhóm đó; hàng nút nhóm như trang flashcard, nút đầu là **Theo thứ tự** |
+| `?from=<vị trí>` | Lượt bắt đầu từ vị trí đó trong thứ tự học. Nút **Học 5 chữ tiếp** dùng tham số này nên khách học tiếp được mà không cần lưu gì |
+| `/jlpt-kanji/[level]` | Nút chính **Học chữ mới**, sau đó **Flashcard**, **Luyện dạng đề**. Mỗi nhóm có **Học nhóm này** (nút chính), **Luyện đề**, **Flashcard**. Bỏ nút Theo chủ đề / Theo bộ; link **tra chữ theo bộ thủ** và **đoán âm On từ âm Hán Việt** nằm trong mục gập **Về danh sách này, tra theo bộ thủ**, cùng ghi chú thẻ Đã ra đề. Trang theo bộ (`/radicals`) giữ nguyên |
+| Thẻ chữ (trang cấp và trang theo bộ) | Chỉ hiện chữ, nghĩa (đậm), âm Hán Việt (nhỏ), từ ví dụ, mẹo nhớ, thẻ Đã ra đề. Phần còn lại vào **Xem thêm: âm On・Kun, bộ, chữ dễ nhầm** (`components/kanji/kanji-details.tsx`) |
+
+Kiểm tra nhanh (`lib/kanji-learning.ts`):
+
+- Mỗi chữ ba câu, theo ba vòng: **Chữ này nghĩa là gì?** (chữ → "HÁN VIỆT – nghĩa"), **Từ này đọc thế nào?** (một từ ví dụ, ưu tiên từ hai chữ trở lên; phương án sai là bẫy cách đọc như trang luyện), **Chữ nào đúng?** (âm Hán Việt và nghĩa → chữ; phương án sai ưu tiên chữ dễ nhầm, ví dụ 土 / 士 / 工 / 上). Thiếu phương án thì lấy của chữ khác trong lượt, rồi của cả cấp.
+- Bấm một phương án là chấm ngay, có âm báo đúng/sai; phím 1–4 chọn, Enter sang câu. Câu sai quay lại sau 3 câu, cho tới khi đúng.
+- Kết quả: từng chữ đúng ngay hay sai mấy lần. Học viên đã đăng nhập được lưu lịch ôn tự động: chấm lần đầu theo số lần sai (0 → Nhớ, 1 → Khó, từ 2 → Quên), qua `/api/reviews` loại `kanji` như flashcard, nên chữ yếu quay lại Ôn tập sớm hơn. Thẻ đã có lịch từ tab khác vẫn tính là đã học. Lưu lỗi thì hiện lý do và nút **Lưu lại** (giữ mã yêu cầu, không tính hai lần). Khách thấy lời mời đăng nhập.
+- Học hết thì trang báo đã học hết và dẫn tới Ôn tập, Flashcard.
+
+Thứ tự nét và tập viết:
+
+- Dữ liệu: `content/kanji/strokes.json`, đường nét từng chữ theo thứ tự viết, lấy từ KanjiVG bản r20260714 (CC BY-SA 3.0) bằng `npm run kanji:strokes -- --source <kanjivg-YYYYMMDD.xml.gz>`. Script chỉ đọc file bản phát hành đã tải và chỉ ghi file JSON này; chỉ lấy dạng chuẩn của chữ, bỏ các biến thể. Đủ 628 chữ N5–N3. File khoảng 0,5 MB nên chỉ đọc ở server (`lib/server/kanji-strokes.ts`): trang học chỉ gửi đường nét của 5 chữ trong lượt.
+- Hoạt hình: mỗi nét là một path `pathLength=1`, vẽ dần bằng `stroke-dashoffset`, nét sau chờ nét trước. Số nét đặt ở điểm đầu của nét. Khi bật giảm chuyển động (`prefers-reduced-motion`), các nét hiện ngay kèm số.
+- Ô tập viết: viết bằng ngón tay, bút hoặc chuột trên chữ mờ (tắt được). Có **Xoá nét cuối**, **Viết lại**, **So với chữ mẫu** (phủ chữ mẫu có số nét lên nét của học viên). Reng không chấm nét, chỉ đếm số nét so với chữ mẫu ("Bạn viết 2/3 nét").
+- Ghi công: trang /sources (KanjiVG, tác giả, bản, giấy phép, phần dữ liệu trích theo CC BY-SA 3.0) và dòng "Thứ tự nét: KanjiVG" cuối trang học.
+
+| Tình huống | Kết quả |
+|---|---|
+| Cấp khác n5/n4/n3 | 404 |
+| `group` không có | Học theo thứ tự của cả cấp |
+| `from` vượt quá hoặc phía sau đã học hết | Lượt quay về chữ chưa học đầu tiên; ở cuối danh sách, lượt chỉ có các chữ còn lại |
+| Học viên đã học hết cấp hoặc nhóm | Báo đã học hết, link Ôn tập và Flashcard |
+| Chữ không có đường nét | Hiện chữ trong ô viết, không có ô tập viết (dữ liệu hiện có đủ cả 628 chữ; test chặn nếu thiếu) |
+
+Không đổi: trang luyện theo dạng đề, flashcard, trang theo bộ, quy luật Hán Việt, dữ liệu chữ. Không cần migration: thẻ `kanji` và RPC đã có từ 07/12/2026.
+
+Kiểm chứng: [báo cáo](../testing/kanji-learn-2026-12-08.md).

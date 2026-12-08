@@ -86,8 +86,16 @@
 .kanji-group-head h2 {
   margin: 0;
 }
-.kanji-group-practice {
+.kanji-group-learn {
   margin-left: auto;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--surface);
+  font-weight: 600;
+  text-decoration: none;
+}
+.kanji-group-practice {
   font-weight: 600;
 }
 .kanji-group-cards {
@@ -135,14 +143,16 @@
 .kanji-card-title p {
   margin: 0;
 }
-.kanji-han-viet {
+/* The meaning leads; the Sino-Vietnamese name under it is a hint, not the first thing to learn. */
+.kanji-meaning {
   font-size: 18px;
   font-weight: 700;
+}
+.kanji-han-viet {
+  color: var(--muted);
+  font-size: 15px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-}
-.kanji-meaning {
-  color: var(--muted);
 }
 .kanji-paper-badge {
   flex: none;
@@ -211,6 +221,335 @@
 /* A short Japanese word inside a tip stays on one line (いっぷん, not いっぷ / ん). */
 .kanji-tip span[lang="ja"] {
   white-space: nowrap;
+}
+/* Readings, radical, look-alikes and papers wait behind "Xem thêm" (components/kanji/kanji-details.tsx). */
+.kanji-more summary {
+  color: var(--primary);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.kanji-details {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+/* Learning new kanji (app/jlpt-kanji/[level]/learn): a batch of study screens, then a quiz. */
+.kanji-learn-page {
+  max-width: 880px;
+  margin-inline: auto;
+}
+.kanji-learn-page > p {
+  margin: 0 0 12px;
+}
+.kanji-learn-page > p:last-child {
+  margin-top: 24px;
+}
+.kanji-learn-progress {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 16px;
+}
+.kanji-learn-progress progress {
+  width: 100%;
+}
+.kanji-learn-groups {
+  margin: 0 0 16px;
+}
+.kanji-learn-groups summary {
+  color: var(--primary);
+  font-weight: 600;
+  cursor: pointer;
+}
+.kanji-learn-groups .kanji-group-nav {
+  margin-top: 12px;
+}
+.kanji-learn-steps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+.kanji-learn-steps button {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--foreground);
+  font-family: var(--font-kana);
+  font-size: 24px;
+  cursor: pointer;
+}
+.kanji-learn-steps [aria-current="step"] button {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  font-weight: 700;
+}
+.kanji-learn-step-quiz {
+  color: var(--muted);
+  font-size: 15px;
+}
+.kanji-learn-nav {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin: 20px 0;
+}
+.kanji-study {
+  display: grid;
+  gap: 20px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.kanji-study-main {
+  display: grid;
+  grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.kanji-study-glyph {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 1px solid var(--grid);
+  font-family: var(--font-kana);
+  font-size: 140px;
+}
+.kanji-study-text {
+  display: grid;
+  gap: 12px;
+}
+.kanji-study-text h2 {
+  margin: 0;
+  font-size: 30px;
+}
+.kanji-study-han-viet {
+  margin: 0;
+  color: var(--muted);
+}
+.kanji-study-han-viet strong {
+  color: var(--foreground);
+  letter-spacing: 0.04em;
+}
+.kanji-study-words {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.kanji-study-words li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+.kanji-study-words .kanji-word {
+  font-size: 22px;
+}
+.kanji-study-words .kanji-word-reading {
+  white-space: nowrap;
+}
+.kanji-study-writing h3 {
+  margin: 0 0 8px;
+}
+
+/* Stroke order from KanjiVG: the outline, then each stroke drawn in turn (kanji-stroke-order.tsx).
+   A path has pathLength 1; its dash starts just before the path so no round cap shows early. */
+.kanji-stroke-order {
+  margin: 0;
+}
+.kanji-stroke-order svg,
+.kanji-writing-pad {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border: 1px solid var(--grid);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.kanji-stroke-order figcaption .button {
+  white-space: nowrap;
+}
+.kanji-stroke-order figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 15px;
+}
+.kanji-stroke-guide {
+  fill: none;
+  stroke: var(--grid);
+  stroke-width: 0.5;
+  stroke-dasharray: 2 2;
+}
+.kanji-stroke-outline path,
+.kanji-stroke-ink path,
+.kanji-stroke-model path {
+  fill: none;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.kanji-stroke-outline path {
+  stroke: var(--border);
+}
+.kanji-stroke-ink path {
+  stroke: var(--foreground);
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1.05;
+  animation: kanji-stroke 0.6s ease-in-out forwards;
+  animation-delay: calc(var(--stroke-index) * 0.7s + 0.3s);
+}
+@keyframes kanji-stroke {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kanji-stroke-ink path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+.kanji-stroke-numbers text {
+  fill: var(--primary);
+  font-family: var(--font-sans);
+  font-size: 8px;
+  font-weight: 700;
+}
+.kanji-stroke-model path {
+  stroke: var(--primary);
+  opacity: 0.7;
+}
+
+/* The writing square: the outline (SVG) under the learner's ink (canvas), the model on top. */
+.kanji-writing {
+  display: grid;
+  gap: 8px;
+  max-width: 360px;
+}
+.kanji-writing-pad {
+  position: relative;
+}
+.kanji-writing-pad > svg,
+.kanji-writing-pad > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.kanji-writing-pad canvas {
+  color: var(--foreground);
+  touch-action: none;
+  cursor: crosshair;
+}
+.kanji-writing-model {
+  pointer-events: none;
+}
+.kanji-writing p {
+  margin: 0;
+}
+.kanji-writing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* The quiz after a batch: options are buttons that answer at once. The character or word asked
+   is written large, in the handwriting-style font of the study screens. */
+.kanji-learn-quiz .flashcard-front {
+  font-family: var(--font-kana);
+  font-size: 64px;
+}
+.kanji-quiz-name {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.kanji-quiz-option {
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  font-size: 21px;
+}
+.kanji-quiz-option[data-kind="glyph"] span[lang="ja"] {
+  font-family: var(--font-kana);
+  font-size: 32px;
+}
+.kanji-quiz-option[aria-disabled="true"] {
+  cursor: default;
+}
+.kanji-quiz-option:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+.kanji-quiz-key {
+  flex: none;
+  width: 1.5em;
+  color: var(--muted);
+  font-size: 16px;
+  text-align: center;
+}
+.kanji-learn-result {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0;
+  padding: 0;
+  list-style: none;
+}
+.kanji-learn-result li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--correct);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.kanji-learn-result li[data-result="missed"] {
+  border-left-color: var(--attention);
+}
+.kanji-learn-result-glyph {
+  font-family: var(--font-kana);
+  font-size: 32px;
+}
+@media (max-width: 640px) {
+  .kanji-study {
+    padding: 14px;
+  }
+  .kanji-study-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .kanji-stroke-order {
+    max-width: 280px;
+    margin-inline: auto;
+  }
+  .kanji-learn-nav {
+    position: sticky;
+    bottom: 0;
+    margin: 12px -4px 0;
+    padding: 10px 4px;
+    background: var(--background);
+  }
+  .kanji-learn-nav .button {
+    flex: 1;
+  }
 }
 
 /* Hán Việt → on reading rules (app/jlpt-kanji/han-viet). */
