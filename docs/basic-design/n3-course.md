@@ -126,7 +126,7 @@ Một số mẫu N3 chưa có chỗ: 〜げ, 〜に反して, 〜かと思うと
 - **Điểm thi thử của cả lớp theo ba phần:** trang theo dõi lớp có mục Thi thử JLPT với số bạn dưới sàn ở từng phần và bảng từng học viên ([BD](exam-center.md#điểm-thi-thử-của-cả-lớp--07122026)). Dùng từ đợt thi thử hằng tháng để biết buổi online nên chữa phần nào.
 - **Thêm một cấp kanji chỉ cần một file.** `lib/kanji-data.ts` đọc các cấp theo thứ tự `KANJI_LEVELS`; từ ví dụ của mỗi cấp được dùng kanji của các cấp trước nó.
 
-Migration: `20261207090000_jlpt_n3`, `20261207090100_kanji_review_cards` (chưa áp dụng production). Kiểm chứng: [báo cáo](../testing/n3-foundation-2026-12-07.md).
+Migration: `20261207090000_jlpt_n3`, `20261207090100_kanji_review_cards` (đã áp dụng production 08/12/2026). Kiểm chứng: [báo cáo](../testing/n3-foundation-2026-12-07.md).
 
 ## Còn chờ
 
