@@ -156,14 +156,15 @@ export function countLiveChoices(
 // The questions the class should go over after a round: the ones most players missed (wrong or
 // unanswered), with the answer and the wrong option most of them picked. A player counts for a
 // question only once they were in the room: they answered it, or joined before its first answer
-// (for a question nobody answered, before the first answer to a later one). When the round was
-// finished while the last question's clock was still running, only those who answered it count.
+// (for a question nobody answered, before the first answer to a later one). The host ends a round
+// only from the lobby or after a reveal, when answers are closed, so a player present who did not
+// answer the last question missed it like any other.
 export function summarizeLiveMisses(
   questions: readonly LiveQuestion[],
   answers: readonly LiveTimedAnswer[],
   players: readonly Pick<LivePlayerRow, "userId" | "joinedAt">[],
   asked: number,
-  { limit = 3, lastCutShort = false }: { limit?: number; lastCutShort?: boolean } = {},
+  { limit = 3 }: { limit?: number } = {},
 ) {
   const askedQuestions = questions.slice(0, asked);
   const firstAnswerAt = askedQuestions.map((_, index) => {
@@ -177,11 +178,11 @@ export function summarizeLiveMisses(
       const mine = answers.filter((answer) => answer.questionIndex === index);
       const answeredBy = new Set(mine.map((answer) => answer.userId));
       const openedAt = firstAnswerAt.slice(index).find((time) => time !== null) ?? null;
-      const isCutShort = lastCutShort && index === asked - 1;
       const present = players.filter(
         (player) =>
           answeredBy.has(player.userId) ||
-          (!isCutShort && (openedAt === null || Date.parse(player.joinedAt) <= openedAt)),
+          openedAt === null ||
+          Date.parse(player.joinedAt) <= openedAt,
       ).length;
       const wrong = countLiveChoices(
         mine.filter((answer) => !answer.isCorrect),

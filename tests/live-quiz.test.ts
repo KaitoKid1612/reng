@@ -181,11 +181,4 @@ test("after a round the class sees the questions most players missed, worst firs
       { index: 1, missed: 2, present: 3 },
     ],
   );
-  // Finished while question 2 was still open: those who had not answered yet are not counted.
-  assert.deepEqual(
-    summarizeLiveMisses(questions, answers, players, 2, { lastCutShort: true }).map(
-      ({ index, missed, present }) => ({ index, missed, present }),
-    ),
-    [{ index: 1, missed: 1, present: 2 }],
-  );
 });

@@ -38,12 +38,11 @@ const quizRowSchema = z.object({
   phase: z.enum(LIVE_PHASES),
   current_index: z.number().int(),
   question_started_at: timestamp.nullable(),
-  finished_at: timestamp.nullable(),
   revision: z.number().int(),
 });
 type QuizRow = z.infer<typeof quizRowSchema>;
 const QUIZ_COLUMNS =
-  "id, class_id, lesson_id, teacher_id, questions, seconds_per_question, phase, current_index, question_started_at, finished_at, revision";
+  "id, class_id, lesson_id, teacher_id, questions, seconds_per_question, phase, current_index, question_started_at, revision";
 
 async function loadQuiz(quizId: string, teacherId?: string) {
   if (!z.uuid().safeParse(quizId).success) {
@@ -126,15 +125,6 @@ function timing(quiz: QuizRow) {
       quiz.phase === "question" || quiz.phase === "reveal" ? quiz.question_started_at : null,
     serverNow: new Date().toISOString(),
   };
-}
-
-// Whether the host finished the round while the last question's clock was still running.
-function finishedMidQuestion(quiz: QuizRow) {
-  if (!quiz.question_started_at || !quiz.finished_at) {
-    return false;
-  }
-  const closesAt = Date.parse(quiz.question_started_at) + quiz.seconds_per_question * 1000;
-  return Date.parse(quiz.finished_at) < closesAt;
 }
 
 // The question as phones and the shared screen show it; the key only once it is revealed.
@@ -259,11 +249,7 @@ export async function getLiveHostState(teacherId: string, quizId: string) {
       : [],
     asked: quiz.phase === "finished" ? asked : null,
     misses:
-      quiz.phase === "finished"
-        ? summarizeLiveMisses(quiz.questions, answers, players, asked, {
-            lastCutShort: finishedMidQuestion(quiz),
-          })
-        : [],
+      quiz.phase === "finished" ? summarizeLiveMisses(quiz.questions, answers, players, asked) : [],
   };
 }
 
