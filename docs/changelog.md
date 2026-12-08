@@ -4,6 +4,7 @@ Những thay đổi chính theo ngày, mới nhất ở trên. Báo cáo kiểm 
 
 ### 08/12/2026
 
+- **Lớp tự học:** trang lớp phía học viên có link **Giao bài cho mình** và **Quản lý lớp**, để chủ lớp đang học không phải tự tìm sang mục Giảng dạy.
 - **Bài làm không mất câu vừa gõ khi tải lại trang ngay lúc đang lưu:** trước đây trang mới có thể hiện bản lưu cũ hơn và báo "Có bản lưu mới hơn từ tab hoặc thiết bị khác". Nay trang tải lại bản mới nhất và giữ câu trả lời chưa kịp lưu (lỗi ghi ở [rà soát 26/11](testing/review-2026-11-26.md)).
 - **Sửa nhỏ sau rà soát đợt N3:** mục Câu cần chữa lại của thi đấu không còn tính bạn vào giữa chừng là chưa đúng các câu trước đó, hay bạn chưa kịp trả lời khi giáo viên kết thúc sớm. Ô số câu bài hằng ngày chỉ hiện mức "đủ đề" của cấp đang chọn (N3 84 câu chỉ hiện với cách chia N3). Mục Thi thử JLPT ở trang lớp ghi đúng điểm sàn từng phần của đề N5/N4 (38 và 19). Form thi thử ghi giờ đề thật N3 140 phút.
 

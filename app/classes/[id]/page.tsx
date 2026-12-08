@@ -154,6 +154,15 @@ export default async function ClassPage({ params }: ClassPageProps) {
           <h1>{view.classRow.name}</h1>
           <p>
             <Link href="/classes">Lớp của tôi</Link>
+            {/* Only its owner sees a self-study class, and they set its lessons and work. */}
+            {view.classRow.self_study && (
+              <>
+                {" · "}
+                <Link href={`/teach/classes/${view.classRow.id}/assign`}>Giao bài cho mình</Link>
+                {" · "}
+                <Link href={`/teach/classes/${view.classRow.id}`}>Quản lý lớp</Link>
+              </>
+            )}
           </p>
         </div>
         {hasDaily && (

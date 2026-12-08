@@ -259,6 +259,15 @@ test("a teacher studies in a self-study class, never as a learner of their own c
       name: /Luyện tập hằng ngày/,
     }),
   ).toBeVisible();
+  // The self-study class page leads back to where its owner assigns work to themselves.
+  await page.goto(`/classes/${selfStudyId}`);
+  await page.getByRole("link", { name: "Giao bài cho mình", exact: true }).click();
+  await page.waitForURL(`**/teach/classes/${selfStudyId}/assign`);
+  await page.goto(`/classes/${selfStudyId}`);
+  await expect(page.getByRole("link", { name: "Quản lý lớp", exact: true })).toHaveAttribute(
+    "href",
+    `/teach/classes/${selfStudyId}`,
+  );
   await page.goto("/teach");
   await expect(page.locator(".item-list li").filter({ hasText: SELF_STUDY_NAME })).toContainText(
     "lớp tự học của bạn",
