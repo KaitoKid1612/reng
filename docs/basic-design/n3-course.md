@@ -58,7 +58,7 @@ Việt vừa soạn vừa làm đề: để agent soạn và soát ngân hàng c
 
 ## Cấu trúc nội dung
 
-Bài mẫu tuần 1 theo chủ đề **Kế hoạch và thói quen học tập** có 12 từ, 4 mẫu ngữ pháp, 2 đoạn đọc, 12 câu luyện viết và 2 câu nghe chuyển tiếp dùng bản thu từ bộ ôn N4 do Reng biên soạn. Tạo bản nháp từ **Giảng dạy → Tạo bài mới → Ôn JLPT N3 theo tuần**, xuất bản và ghim cùng bài vào hai lớp. Trong giai đoạn thử luồng, ghim chính bài tuần 1 làm nguồn câu hằng ngày.
+Bài tuần 1 theo chủ đề **Kế hoạch và thói quen học tập** (bản đầy đủ từ 08/12/2026, làm mẫu cho bài 2–16) có 96 từ, 22 kanji, 8 mẫu ngữ pháp, 40 slide (3 bài đọc, 2 hội thoại), 43 câu luyện theo các もんだい của đề và 6 câu nghe: 2 câu chuyển tiếp dùng bản thu bộ ôn N4, 4 câu N3 (課題理解, ポイント理解, 概要理解, 即時応答) từ `content/listening/n3-units.json`. Tạo bản nháp từ **Giảng dạy → Tạo bài mới → Ôn JLPT N3 theo tuần**, xuất bản và ghim cùng bài vào hai lớp. Trong giai đoạn thử luồng, ghim chính bài tuần 1 làm nguồn câu hằng ngày.
 
 Ở lớp đã ghim bài 1, chọn **Giao bài → Kiểm tra → Dùng đề kiểm tra N3 tuần 1** để nạp 8 câu mới vào trình soạn đề riêng. Giáo viên có thể sửa câu, đặt hạn và công bố điểm sau hạn. Bài kiểm tra không xuất hiện trong bộ câu luyện của bài tuần.
 
@@ -78,6 +78,33 @@ content/jlpt/official/n3-*.json       Đề mẫu chính thức N3 khi người 
 Bài tuần dùng mã khóa `n3-unit` và số thứ tự 1–16. Câu hỏi mang thẻ hai chữ số `n3-unit-01`…`n3-unit-16` để Lộ trình khóa học tính sao độ thuộc bài, và thẻ dạng (`kanji-reading`, `long-reading`…) để bài hằng ngày và đề thi thử xếp theo もんだい.
 
 Ghim ngân hàng N3 làm nguồn bài hằng ngày ở cả hai lớp. Khi nguồn có thẻ bài tuần N3, bài hằng ngày chỉ lấy câu có đủ các bài gắn thẻ đã mở trong chính lớp đó, kể cả khi đang dùng chế độ Theo tỉ lệ. Câu không có thẻ bài tuần không vào bài hằng ngày từ nguồn này. Nếu ngân hàng đang ghim chưa có câu nào đủ điều kiện, hệ thống chờ đến khi có bài mở.
+
+## Khung 16 bài — 08/12/2026
+
+`content/n3-syllabus.json` chốt chủ đề, mẫu ngữ pháp, kanji, nhóm từ, dạng bài đọc và câu nghe của từng bài. Một agent soạn, một agent khác soát: bỏ 3 mẫu Minna II đã dạy (〜とおりに, 〜場合は, 〜たらいい), thay 5 mẫu ít gặp bằng mẫu N3 hay gặp (〜をきっかけに, 〜において, 〜ずにはいられない…) và 29 từ quá chuyên ngành. Tổng 124 mẫu (8 mỗi bài, bài 15–16 mỗi bài 6), không trùng 111 mẫu N4 của Reng; 336 kanji N3 mỗi chữ nằm đúng một bài (22 mỗi bài, bài 15–16 mỗi bài 14). `tests/n3-syllabus.test.ts` giữ hai điều này và kiểm bài tuần đã soạn dạy đủ mẫu của bài.
+
+Mỗi bài khoảng 100 từ, 8 mẫu, 22 kanji, 2–3 bài đọc ngắn, khoảng 45 câu luyện chia theo もんだい của đề và 4 câu nghe. Câu nghe N3 nằm trong `content/listening/n3-units.json` (audio Unreal Speech như bộ N4), rồi chép vào bài tuần.
+
+| Bài | Chủ đề | Mẫu ngữ pháp | Kanji |
+|---|---|---|---|
+| 1 | Kế hoạch và thói quen học tập | 〜たびに、〜うちに、〜ついでに、〜ことになっている、〜ないうちに、Vます＋直す、〜ことにしている、〜ぶり(に) | 22 |
+| 2 | Nhà ở và sinh hoạt | 〜まま、〜ところだった、〜最中に、Vます＋かける／かけの、Vます＋きる／きれない、〜おきに、〜ごとに、〜ところに／〜ところへ | 22 |
+| 3 | Mua sắm và tiền bạc | 〜わりに、〜にしては、〜かわりに、〜だけでなく、〜向け／〜向き、Vます＋たて、〜にとって、Vる／Vれる＋だけ | 22 |
+| 4 | Giao thông và đi lại | 〜たとたん(に)、〜によって／〜による、〜おかげで、〜せいで／〜せいか、〜ようとしない、〜から〜にかけて、〜に沿って、〜(よ)うとする | 22 |
+| 5 | Sức khỏe và bệnh viện | 〜気味、〜がち、〜っぽい、〜ないで済む／〜ずに済む、〜ことだ、〜ことはない、Vます＋っぱなし、〜べきだ／〜べきではない | 22 |
+| 6 | Công việc và nơi làm việc | 〜として、〜について、〜に関して／〜に関する、〜際(に)、〜上で、〜わけにはいかない、Vる＋しかない、〜てからでないと | 22 |
+| 7 | Du lịch và sự kiện | 〜をはじめ(として)、〜を中心に、〜といえば、〜てはじめて、〜はずだった、〜ばよかった／〜ば〜のに、〜ように (cầu mong)、〜ほど (mức độ) | 22 |
+| 8 | Sở thích và thời gian rảnh | 〜て以来、〜につれて、〜こそ、〜なんか、〜ものだ／〜たものだ、〜っけ、〜ほど〜はない、〜をきっかけに | 22 |
+| 9 | Giao tiếp và phép lịch sự | 〜(さ)せていただく、お〜いただく／ご〜いただく、お〜です、〜って、〜とか (nghe đồn)、〜ということだ、〜とのことだ、〜というのは | 22 |
+| 10 | Gia đình và các mối quan hệ | Vます＋合う、〜くせに、〜わけだ、〜わけではない、〜ふりをする、〜に対して、〜なんて、〜をこめて | 22 |
+| 11 | Công nghệ và internet | 〜てくる／〜ていく、〜とともに、〜にしたがって、〜に加えて、〜はもちろん、〜ばかりでなく、〜を通して／〜を通じて、〜うえ(に) | 22 |
+| 12 | Môi trường và thiên nhiên | 〜一方だ、〜おそれがある、〜に違いない、〜ため(に) (nguyên nhân)、〜ことから、〜に比べて、〜をもとに(して)、〜だらけ | 22 |
+| 13 | Tin tức và xã hội | 〜において／〜における、〜にもかかわらず、〜とは限らない、〜どころか、〜わけがない、〜一方(で)、〜にかわって／〜にかわり、〜ものの | 22 |
+| 14 | Cảm xúc và ý kiến | 〜てたまらない、〜てしょうがない／〜て仕方がない、〜てならない、〜からこそ、〜くらいなら、〜としたら／〜とすれば、〜さえ／〜さえ〜ば、〜ずにはいられない | 22 |
+| 15 | Quy định và thủ tục (ôn tập 1) | 〜以上(は)／〜からには、〜こと (chỉ thị)、〜にかかわらず、〜ても仕方がない、〜ないことはない、〜としても | 14 |
+| 16 | Tổng ôn và chiến lược thi | 〜というより、〜たって／〜だって、〜らしい (đúng chất)、〜に決まっている、〜もの／〜もん、〜からといって | 14 |
+
+Một số mẫu N3 chưa có chỗ: 〜げ, 〜に反して, 〜かと思うと, 〜っこない, 〜あまり, 〜にしても, 〜ことに (cảm xúc), 〜たところ, 〜次第. Thêm vào bài ôn hoặc ngân hàng câu khi cần.
 
 ## Phần nền N3 đã làm — 07/12/2026
 
@@ -103,7 +130,7 @@ Migration: `20261207090000_jlpt_n3`, `20261207090100_kanji_review_cards` (chưa 
 
 | Việc | Chờ gì |
 |---|---|
-| Soạn bài `n3-unit-02` trở đi | Soát bài mẫu tuần 1 và chốt thứ tự các chủ đề tiếp theo |
+| Soạn bài `n3-unit-02` trở đi | Việt duyệt slide bài 1 bản đầy đủ (thứ tự chủ đề đã chốt trong khung 16 bài) |
 | `/jlpt-vocab/n3` | `content/vocab/n3.json`; khi có file thì thêm `n3` vào `VOCAB_LEVELS` |
 | Đề mẫu N3 chính thức, đối chiếu số câu | Người dùng cung cấp đề, hoặc jlpt.jp hết bảo trì |
 | Audio câu nghe N3 | Chọn giữ Unreal Speech (gói miễn phí, hội thoại N3 dài hơn) hay chuyển Azure (cần khóa) |

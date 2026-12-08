@@ -3,6 +3,7 @@ import officialN4Listening from "@/content/listening/jlpt-official-n4-2018.json"
 import officialN5Listening2012 from "@/content/listening/jlpt-official-n5-2012.json";
 import officialN5Listening from "@/content/listening/jlpt-official-n5-2018.json";
 import minnaListening from "@/content/listening/minna-1-15.json";
+import n3UnitsListening from "@/content/listening/n3-units.json";
 import n4DailyListening from "@/content/listening/n4-daily.json";
 import n4MockListening from "@/content/listening/n4-viet-listening-mock-20.json";
 import n4ExamAdvancedListening from "@/content/listening/n4-reng-exam-advanced.json";
@@ -36,6 +37,7 @@ const BUNDLED_LISTENING_SETS = [
   officialN4Listening2012,
   n4Reference202607Listening,
   n5Test202407Listening,
+  n3UnitsListening,
 ].map((set) => parseListeningSet(set));
 
 // Whole tests whose listening plays clips cut from their own recording (lib/recorded-audio.ts).

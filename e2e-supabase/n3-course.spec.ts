@@ -51,7 +51,7 @@ test("N3 week one goes from a starter through flashcards, daily practice and a p
     await page.getByRole("button", { name: "Lưu", exact: true }).click();
     await expect(page.getByRole("button", { name: "Giao bài hôm nay ngay" })).toBeEnabled();
     await page.getByRole("button", { name: "Giao bài hôm nay ngay" }).click();
-    await expect(page.getByText("Đã giao bài luyện hôm nay (14 câu)")).toBeVisible();
+    await expect(page.getByText("Đã giao bài luyện hôm nay (20 câu)")).toBeVisible();
   }
 
   await page.goto(`/teach/classes/${teaching.classId}/assign`);
@@ -87,14 +87,15 @@ test("N3 week one goes from a starter through flashcards, daily practice and a p
   await expect(learner.getByRole("heading", { name: /Flashcard: N3 · Bài 1/ })).toBeVisible();
   await learner.getByRole("button", { name: "Lật thẻ", exact: true }).click();
   await learner.getByRole("button", { name: "Nhớ", exact: true }).click();
-  await expect(learner.getByText("Thẻ 2 / 12", { exact: true })).toBeVisible();
+  await expect(learner.getByText("Thẻ 2 / 96", { exact: true })).toBeVisible();
   await learner.goto(`/classes/${teaching.classId}`);
   await learner
     .getByRole("region", { name: "Bài tập cần làm" })
     .getByRole("link", { name: /Luyện tập hằng ngày/ })
     .click();
   await learner.getByRole("button", { name: "Bắt đầu làm bài", exact: true }).click();
-  await learner.getByRole("radio", { name: "かくにん", exact: true }).check();
+  // The day's 20 questions are drawn from the unit's 49, so answer whichever comes first.
+  await learner.getByRole("radio").first().check();
   await expect(learner.locator(".save-status")).toContainText("Đã lưu");
   await learner.getByRole("button", { name: "Nộp bài", exact: true }).click();
   await learner.getByRole("button", { name: "Xác nhận nộp", exact: true }).click();

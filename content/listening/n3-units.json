@@ -1,0 +1,106 @@
+{
+  "title": "Nghe hiểu – N3 theo bài",
+  "titleJa": "N3 聴解 単元別",
+  "summary": "Câu nghe N3 viết cho từng bài tuần, theo các dạng của đề thật: 課題理解, ポイント理解, 概要理解, 即時応答. Bài 1: 4 câu.",
+  "order": 101,
+  "courseId": "n3-unit",
+  "id": "n3-units-listening",
+  "audioVoice": "ja-JP-NanamiNeural",
+  "speakerVoices": {
+    "ナレーター": "unreal:Yuki",
+    "女": "unreal:Sakura",
+    "男": "unreal:Haruto",
+    "店員": "unreal:Rina",
+    "先生": "unreal:Rina",
+    "受付": "unreal:Rina",
+    "係員": "unreal:Rina",
+    "フロント": "unreal:Rina"
+  },
+  "content": {
+    "schemaVersion": 1,
+    "vocab": [],
+    "grammar": [],
+    "slides": [
+      {
+        "id": "intro",
+        "type": "title",
+        "jp": "N3 聴解 単元別",
+        "vi": "Nghe hiểu – N3 theo bài"
+      },
+      {
+        "id": "guide",
+        "type": "note",
+        "title": "Hướng dẫn",
+        "body": "Mỗi bài có câu nghe theo các dạng của đề N3. 課題理解 và ポイント理解: chọn một trong bốn đáp án in trên đề. 概要理解: bốn lựa chọn chỉ được đọc trong audio, chọn 1–4. 即時応答: ba câu đáp được đọc trong audio, chọn 1, 2 hoặc 3."
+      }
+    ],
+    "questions": [
+      {
+        "id": "n3-u01-l-01",
+        "prompt": "課題理解｜男の学生は来週の{授業|じゅぎょう}までに何をしなければなりませんか。",
+        "explain": "Cô giáo nói 「このクラスでは、発表する人が前の週の金曜日までに資料をメールで送ることになっています」: người thuyết trình phải gửi tài liệu qua email muộn nhất vào thứ Sáu của tuần trước buổi học, cô sẽ tự in. Vì vậy việc phải làm là gửi tài liệu cho cô qua email. Không cần tự in và phát tài liệu (こちらで{印刷|いんさつ}しておきます); luyện tập thì tự làm là được (自分でやれば{大丈夫|だいじょうぶ}); danh sách sách tham khảo đã có sẵn trong tài liệu (もう入れてあります).",
+        "points": 1,
+        "tags": ["n3-unit-01", "jlpt:n3", "listening-task"],
+        "audio": "c06f32f90f8244239d56194bd3206249",
+        "transcript": "ナレーター：大学で男の学生と先生が話しています。男の学生は来週の{授業|じゅぎょう}までに何をしなければなりませんか。男：先生、すみません。来週の発表のことで、ちょっと{伺|うかが}いたいんですが。先生：はい、何でしょう。男：発表の資料は、当日みんなに配ればいいですか。先生：いいえ、このクラスでは、発表する人が前の週の金曜日までに資料をメールで送ることになっています。こちらで{印刷|いんさつ}しておきますから。男：そうなんですか。じゃ、今週の金曜日までに送ります。あの、発表の{練習|れんしゅう}も、一度先生に見ていただいたほうがいいでしょうか。先生：{練習|れんしゅう}は自分でやれば{大丈夫|だいじょうぶ}ですよ。それより、参考にした本の名前を、資料の最後に書いておいてくださいね。男：あ、参考書のリストですね。それはもう入れてあります。先生：そうですか。じゃ、それで{大丈夫|だいじょうぶ}です。ナレーター：男の学生は来週の{授業|じゅぎょう}までに何をしなければなりませんか。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": [
+          "資料を{印刷|いんさつ}して配る",
+          "資料を先生にメールで送る",
+          "先生に発表の{練習|れんしゅう}を見てもらう",
+          "資料に参考書のリストを入れる"
+        ],
+        "answer": [1]
+      },
+      {
+        "id": "n3-u01-l-02",
+        "prompt": "ポイント理解｜男の人はどうして朝の勉強をやめましたか。",
+        "explain": "Anh ấy nói 「先月引っ越して、会社まで一時間半かかるようになったんですよ。六時十五分には家を出なきゃいけなくて」: chuyển nhà nên phải rời nhà lúc 6 giờ 15, buổi sáng không còn thời gian học. Dậy sớm thì đã quen nên không sao (起きるのはもう慣れたから、平気だった); công việc vẫn như cũ (前と同じくらい); học trên tàu là cách anh ấy làm sau khi bỏ học buổi sáng, không phải lý do.",
+        "points": 1,
+        "tags": ["n3-unit-01", "jlpt:n3", "listening-point"],
+        "audio": "b289dad81367becd32601311afec2aa0",
+        "transcript": "ナレーター：会社で女の人と男の人が話しています。男の人はどうして朝の勉強をやめましたか。女：田中さん、今も毎朝、英語の勉強を続けてるんですか。男：いや、それが、先月やめちゃったんです。女：え、どうしてですか。早起きがつらくなったとか？男：起きるのはもう慣れたから、平気だったんですけど……。女：じゃ、仕事が忙しくなったんですか。男：いえ、仕事は前と同じくらいです。実は、先月引っ越して、会社まで一時間半かかるようになったんですよ。六時十五分には家を出なきゃいけなくて、朝は勉強する時間がなくなっちゃって。女：ああ、それは大変ですね。男：ええ。だから今は、電車の中で単語の{練習|れんしゅう}をすることにしてるんです。ナレーター：男の人はどうして朝の勉強をやめましたか。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": [
+          "早く起きるのがつらかったから",
+          "仕事が忙しくなったから",
+          "家を出る時間が早くなったから",
+          "電車の中で勉強したかったから"
+        ],
+        "answer": [2]
+      },
+      {
+        "id": "n3-u01-l-03",
+        "prompt": "概要理解｜先生は何について話していますか。",
+        "explain": "Cô giáo nói viết nhiều lần thì mất thời gian, rồi hướng dẫn: nhìn sổ từ vựng xong thì che lại, thử nói nghĩa, đánh dấu từ chưa nói được và hôm sau bắt đầu từ những từ đó, để trong thời gian ngắn vẫn luyện được nhiều lần những từ khó nhớ. Ý chính là cách nhớ từ trong thời gian ngắn (đáp án 2). Bài có nhắc sổ từ vựng nhưng không nói cách làm sổ (1); cô cho rằng viết đi viết lại tốn thời gian, không nói về tầm quan trọng của việc viết (3); bài không nói đến từ hay ra trong bài kiểm tra (4).",
+        "points": 1,
+        "tags": ["n3-unit-01", "jlpt:n3", "listening-summary"],
+        "audio": "9390d9e18a0b7cb9845a343b258db965",
+        "transcript": "ナレーター：日本語学校で先生が話しています。先生：皆さん、新しい単語を覚えるとき、ノートに何回も書いていませんか。書くことも大切ですが、時間がかかりますよね。実は、覚えたかどうかは、思い出そうとしたときに分かるんです。ですから、{単語帳|たんごちょう}を見たら、すぐに{隠|かく}して、意味を言ってみてください。言えなかった単語にだけ、しるしをつけます。次の日は、しるしのついた単語から始めます。こうすれば、短い時間でも、覚えにくい単語を何度も{練習|れんしゅう}できます。ナレーター：先生は何について話していますか。ナレーター：１、{単語帳|たんごちょう}の作り方。２、単語を短い時間で覚える方法。３、毎日ノートに書いて{練習|れんしゅう}する大切さ。４、テストによく出る単語。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": ["1", "2", "3", "4"],
+        "answer": [1]
+      },
+      {
+        "id": "n3-u01-l-04",
+        "prompt": "即時応答｜文を聞いて、最もよい返事を１から３の中から一つえらんでください。",
+        "explain": "Người nói nhắc hạn nộp báo cáo là 5 giờ chiều mai và dặn đừng quên. Đáp hợp nhất: はい、忘れないうちに出しておきます (vâng, tôi sẽ nộp ngay kẻo quên). もう五時を過ぎましたね sai vì hạn là ngày mai, chưa qua; {締|し}め{切|き}りを{延|の}ばしておきますね là việc của người ra hạn, người được nhắc không thể tự gia hạn.",
+        "points": 1,
+        "tags": ["n3-unit-01", "jlpt:n3", "listening-response"],
+        "audio": "a39e0c626fece9aa2a6fbf779292b2c6",
+        "transcript": "男：田中さん、レポートの{締|し}め{切|き}り、あしたの五時ですよ。忘れないでくださいね。女：１、ええ、もう五時を過ぎましたね。２、はい、忘れないうちに出しておきます。３、じゃ、{締|し}め{切|き}りを{延|の}ばしておきますね。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": ["1", "2", "3"],
+        "answer": [1]
+      }
+    ]
+  }
+}

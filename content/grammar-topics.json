@@ -57,7 +57,9 @@
         ["minna-2-42:g4204"],
         ["n3-unit-01:each-time"],
         ["n3-unit-01:while-still"],
-        ["n3-unit-01:on-the-way"]
+        ["n3-unit-01:on-the-way"],
+        ["n3-unit-01:before-it-changes"],
+        ["n3-unit-01:after-interval"]
       ]
     },
     {
@@ -300,7 +302,8 @@
         ["minna-2-31:g3106", "n4-grammar-3:n4g-mada-te-inai"],
         ["minna-2-30:g3006"],
         ["minna-2-27:g2704"],
-        ["n4-grammar-8:n4g-hajimeru-owaru"]
+        ["n4-grammar-8:n4g-hajimeru-owaru"],
+        ["n3-unit-01:redo"]
       ]
     },
     {
@@ -342,7 +345,8 @@
         ["n4-grammar-2:n4g-koto-ni-suru"],
         ["n4-grammar-2:n4g-koto-ni-naru"],
         ["n3-unit-01:arrangement"],
-        ["minna-2-44:g4404"]
+        ["minna-2-44:g4404"],
+        ["n3-unit-01:personal-rule"]
       ]
     },
     {

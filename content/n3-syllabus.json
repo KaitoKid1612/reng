@@ -1,0 +1,2531 @@
+{
+  "level": "N3",
+  "units": [
+    {
+      "unit": 1,
+      "id": "n3-unit-01",
+      "topic": {
+        "vi": "Kế hoạch và thói quen học tập",
+        "ja": "学習の計画と習慣"
+      },
+      "situations": [
+        "lên lịch học cho cả tuần",
+        "nhận thông báo đổi lịch buổi học nhóm",
+        "nhắc nhau hạn nộp bài",
+        "giữ thói quen học mỗi sáng",
+        "hỏi bạn cách ôn tập hiệu quả"
+      ],
+      "grammar": [
+        {
+          "id": "each-time",
+          "pattern": "〜たびに",
+          "vi": "Mỗi khi … thì lại …",
+          "contrast": "〜とき (N4): chỉ một thời điểm, không nhấn mạnh sự lặp lại"
+        },
+        {
+          "id": "while-still",
+          "pattern": "〜うちに",
+          "vi": "Tranh thủ khi còn …",
+          "contrast": "〜あいだに (N4): trong khoảng thời gian, không có ý tranh thủ"
+        },
+        {
+          "id": "on-the-way",
+          "pattern": "〜ついでに",
+          "vi": "Nhân tiện …, làm thêm việc khác",
+          "contrast": "〜途中で: đang trên đường đi, chưa đến nơi"
+        },
+        {
+          "id": "arrangement",
+          "pattern": "〜ことになっている",
+          "vi": "Theo quy định hoặc lịch đã định",
+          "contrast": "〜ことになる (N4): việc vừa được quyết định"
+        },
+        {
+          "id": "before-it-changes",
+          "pattern": "〜ないうちに",
+          "vi": "Trước khi … (kẻo tình hình thay đổi)",
+          "contrast": "〜前に (N5): chỉ thứ tự trước sau"
+        },
+        {
+          "id": "redo",
+          "pattern": "Vます＋直す",
+          "vi": "Làm lại cho đúng hoặc tốt hơn"
+        },
+        {
+          "id": "personal-rule",
+          "pattern": "〜ことにしている",
+          "vi": "Tự đặt thành thói quen, nguyên tắc riêng",
+          "contrast": "〜ことになっている: quy định từ bên ngoài"
+        },
+        {
+          "id": "after-interval",
+          "pattern": "〜ぶり(に)",
+          "vi": "Sau (khoảng thời gian) … mới lại …",
+          "contrast": "久しぶり (N5): cố định; 〜ぶり gắn với số thời gian: 3年ぶりに"
+        }
+      ],
+      "kanji": [
+        "予",
+        "刻",
+        "変",
+        "定",
+        "慣",
+        "更",
+        "直",
+        "確",
+        "続",
+        "認",
+        "資",
+        "連",
+        "遅",
+        "次",
+        "番",
+        "初",
+        "最",
+        "期",
+        "調",
+        "解",
+        "忘",
+        "覚"
+      ],
+      "vocabThemes": [
+        {
+          "vi": "Lập kế hoạch và lịch trình",
+          "examples": [
+            "日課 (にっか)",
+            "計画的 (けいかくてき)",
+            "目標 (もくひょう)",
+            "期間 (きかん)",
+            "日程 (にってい)",
+            "優先 (ゆうせん)"
+          ]
+        },
+        {
+          "vi": "Thay đổi và xác nhận lịch",
+          "examples": [
+            "変更 (へんこう)",
+            "確認 (かくにん)",
+            "延期 (えんき)",
+            "取り消し (とりけし)",
+            "更新 (こうしん)",
+            "調整 (ちょうせい)"
+          ]
+        },
+        {
+          "vi": "Nộp bài và hạn chót",
+          "examples": [
+            "締め切り (しめきり)",
+            "提出 (ていしゅつ)",
+            "期限 (きげん)",
+            "課題 (かだい)",
+            "延長 (えんちょう)",
+            "下書き (したがき)"
+          ]
+        },
+        {
+          "vi": "Duy trì thói quen",
+          "examples": [
+            "継続 (けいぞく)",
+            "早起き (はやおき)",
+            "三日坊主 (みっかぼうず)",
+            "身につける (みにつける)",
+            "集中 (しゅうちゅう)",
+            "記録 (きろく)"
+          ]
+        },
+        {
+          "vi": "Phương pháp ôn tập",
+          "examples": [
+            "見直す (みなおす)",
+            "暗記 (あんき)",
+            "繰り返す (くりかえす)",
+            "要点 (ようてん)",
+            "単語帳 (たんごちょう)",
+            "理解 (りかい)"
+          ]
+        },
+        {
+          "vi": "Lớp học và tài liệu",
+          "examples": [
+            "資料 (しりょう)",
+            "単位 (たんい)",
+            "出席 (しゅっせき)",
+            "欠席 (けっせき)",
+            "参考書 (さんこうしょ)",
+            "学期 (がっき)"
+          ]
+        }
+      ],
+      "reading": [
+        "thông báo của nhóm học về đổi phòng và hạn gửi tài liệu",
+        "email giáo viên nhắc hạn nộp bài và cách nộp lại bản sửa",
+        "đoạn văn ngắn của người học kể cách giữ thói quen học mỗi sáng"
+      ],
+      "listening": [
+        "課題理解: sinh viên hỏi giáo viên cần làm gì trước buổi học tuần sau",
+        "ポイント理解: bạn kể vì sao bỏ dở kế hoạch học buổi sáng",
+        "即時応答: đáp lại lời nhắc hạn nộp báo cáo",
+        "概要理解: giáo viên nói cách ôn từ vựng trong thời gian ngắn"
+      ]
+    },
+    {
+      "unit": 2,
+      "id": "n3-unit-02",
+      "topic": {
+        "vi": "Nhà ở và sinh hoạt",
+        "ja": "住まいと暮らし"
+      },
+      "situations": [
+        "xem phòng và ký hợp đồng thuê nhà",
+        "đổ rác đúng ngày, đúng loại",
+        "báo hỏng vòi nước cho người quản lý",
+        "góp ý với hàng xóm về tiếng ồn",
+        "dọn dẹp và phơi đồ cuối tuần"
+      ],
+      "grammar": [
+        {
+          "id": "left-as-is",
+          "pattern": "〜まま",
+          "vi": "Để nguyên trạng thái …",
+          "contrast": "Vて／Vないで (N4): cách thức; まま nhấn mạnh trạng thái giữ nguyên, thường khác lệ thường"
+        },
+        {
+          "id": "nearly-happened",
+          "pattern": "〜ところだった",
+          "vi": "Suýt nữa thì …",
+          "contrast": "〜ところ (N4): sắp, đang, vừa mới"
+        },
+        {
+          "id": "in-the-middle-of",
+          "pattern": "〜最中に",
+          "vi": "Đúng lúc đang … thì (bị cắt ngang)",
+          "contrast": "〜ているところ (N4): chỉ đang làm, không nhấn mạnh việc bị cắt ngang"
+        },
+        {
+          "id": "half-done",
+          "pattern": "Vます＋かける／かけの",
+          "vi": "Đang làm dở, làm nửa chừng"
+        },
+        {
+          "id": "do-completely",
+          "pattern": "Vます＋きる／きれない",
+          "vi": "Làm hết, làm trọn / không thể … hết"
+        },
+        {
+          "id": "every-other",
+          "pattern": "〜おきに",
+          "vi": "Cách … một lần",
+          "contrast": "〜ごとに: cứ mỗi …"
+        },
+        {
+          "id": "every-each",
+          "pattern": "〜ごとに",
+          "vi": "Cứ mỗi …, theo từng …",
+          "contrast": "〜おきに: cách quãng"
+        },
+        {
+          "id": "just-when",
+          "pattern": "〜ところに／〜ところへ",
+          "vi": "Đúng lúc … thì (có người, việc khác đến)"
+        }
+      ],
+      "kanji": [
+        "米",
+        "活",
+        "具",
+        "酒",
+        "庭",
+        "宿",
+        "箱",
+        "宅",
+        "居",
+        "段",
+        "靴",
+        "杯",
+        "除",
+        "窓",
+        "暮",
+        "寝",
+        "掛",
+        "閉",
+        "置",
+        "側",
+        "横",
+        "部"
+      ],
+      "vocabThemes": [
+        {
+          "vi": "Thuê nhà và hợp đồng",
+          "examples": [
+            "家賃 (やちん)",
+            "敷金 (しききん)",
+            "礼金 (れいきん)",
+            "契約 (けいやく)",
+            "間取り (まどり)",
+            "不動産屋 (ふどうさんや)"
+          ]
+        },
+        {
+          "vi": "Thiết bị và chỗ chứa đồ",
+          "examples": [
+            "家電 (かでん)",
+            "収納 (しゅうのう)",
+            "物置 (ものおき)",
+            "蛇口 (じゃぐち)",
+            "洗面所 (せんめんじょ)",
+            "電球 (でんきゅう)"
+          ]
+        },
+        {
+          "vi": "Dọn dẹp và giặt giũ",
+          "examples": [
+            "整理 (せいり)",
+            "掃除機 (そうじき)",
+            "洗剤 (せんざい)",
+            "干す (ほす)",
+            "畳む (たたむ)",
+            "散らかる (ちらかる)"
+          ]
+        },
+        {
+          "vi": "Rác và quy định khu dân cư",
+          "examples": [
+            "燃えるごみ (もえるごみ)",
+            "粗大ごみ (そだいごみ)",
+            "分別 (ぶんべつ)",
+            "回収 (かいしゅう)",
+            "収集日 (しゅうしゅうび)",
+            "町内会 (ちょうないかい)"
+          ]
+        },
+        {
+          "vi": "Hàng xóm và người quản lý",
+          "examples": [
+            "隣人 (りんじん)",
+            "騒音 (そうおん)",
+            "苦情 (くじょう)",
+            "管理人 (かんりにん)",
+            "大家 (おおや)",
+            "共用 (きょうよう)"
+          ]
+        },
+        {
+          "vi": "Sự cố trong nhà",
+          "examples": [
+            "水漏れ (みずもれ)",
+            "停電 (ていでん)",
+            "修理 (しゅうり)",
+            "詰まる (つまる)",
+            "交換 (こうかん)",
+            "点検 (てんけん)"
+          ]
+        }
+      ],
+      "reading": [
+        "thông báo của ban quản lý về lịch thu rác và cách phân loại",
+        "bảng thông tin so sánh ba căn hộ cho thuê (情報検索)",
+        "tin nhắn của người thuê báo sự cố nước rò rỉ"
+      ],
+      "listening": [
+        "課題理解: người quản lý dặn người mới chuyển đến phải làm gì đầu tiên",
+        "ポイント理解: hàng xóm nói vì sao không bằng lòng",
+        "発話表現: nhờ người quản lý đến sửa vòi nước"
+      ]
+    },
+    {
+      "unit": 3,
+      "id": "n3-unit-03",
+      "topic": {
+        "vi": "Mua sắm và tiền bạc",
+        "ja": "買い物とお金"
+      },
+      "situations": [
+        "so sánh giá trước khi mua",
+        "trả góp và chuyển khoản",
+        "đổi trả hàng lỗi",
+        "mua hàng online và chờ giao",
+        "ghi sổ chi tiêu để tiết kiệm"
+      ],
+      "grammar": [
+        {
+          "id": "for-its",
+          "pattern": "〜わりに",
+          "vi": "So với … thì lại (khác mong đợi)",
+          "contrast": "〜にしては: dùng với một mức chuẩn cụ thể"
+        },
+        {
+          "id": "considering",
+          "pattern": "〜にしては",
+          "vi": "Với mức là … thì lại …",
+          "contrast": "〜わりに"
+        },
+        {
+          "id": "in-exchange",
+          "pattern": "〜かわりに",
+          "vi": "Thay cho …; bù lại …",
+          "contrast": "V1ないで、V2 (N4): không làm V1 mà làm V2"
+        },
+        {
+          "id": "not-only-dake",
+          "pattern": "〜だけでなく",
+          "vi": "Không chỉ … mà còn …",
+          "contrast": "〜ばかりでなく: trang trọng hơn"
+        },
+        {
+          "id": "intended-for",
+          "pattern": "〜向け／〜向き",
+          "vi": "Dành cho … / hợp với …"
+        },
+        {
+          "id": "freshly-made",
+          "pattern": "Vます＋たて",
+          "vi": "Vừa mới … xong, còn mới",
+          "contrast": "〜たばかり (N4): vừa mới xảy ra"
+        },
+        {
+          "id": "for-someone",
+          "pattern": "〜にとって",
+          "vi": "Đối với (ai), xét từ phía …",
+          "contrast": "〜に対して: hành động hướng tới đối tượng"
+        },
+        {
+          "id": "as-much-as-possible",
+          "pattern": "Vる／Vれる＋だけ",
+          "vi": "… hết mức có thể",
+          "contrast": "Nだけ (N4): chỉ …"
+        }
+      ],
+      "kanji": [
+        "支",
+        "客",
+        "費",
+        "値",
+        "払",
+        "財",
+        "余",
+        "済",
+        "割",
+        "単",
+        "種",
+        "類",
+        "幾",
+        "形",
+        "両",
+        "得",
+        "全",
+        "商",
+        "選",
+        "欲",
+        "等",
+        "限"
+      ],
+      "vocabThemes": [
+        {
+          "vi": "Giá cả và giảm giá",
+          "examples": [
+            "値上がり (ねあがり)",
+            "値下げ (ねさげ)",
+            "値引き (ねびき)",
+            "半額 (はんがく)",
+            "定価 (ていか)",
+            "税込み (ぜいこみ)"
+          ]
+        },
+        {
+          "vi": "Thanh toán",
+          "examples": [
+            "支払い (しはらい)",
+            "現金 (げんきん)",
+            "分割払い (ぶんかつばらい)",
+            "振り込み (ふりこみ)",
+            "残高 (ざんだか)",
+            "小銭 (こぜに)"
+          ]
+        },
+        {
+          "vi": "Hàng hóa và chất lượng",
+          "examples": [
+            "商品 (しょうひん)",
+            "品質 (ひんしつ)",
+            "在庫 (ざいこ)",
+            "品切れ (しなぎれ)",
+            "新品 (しんぴん)",
+            "中古 (ちゅうこ)"
+          ]
+        },
+        {
+          "vi": "Đổi trả và hỏi đáp",
+          "examples": [
+            "返品 (へんぴん)",
+            "返金 (へんきん)",
+            "保証書 (ほしょうしょ)",
+            "不良品 (ふりょうひん)",
+            "領収書 (りょうしゅうしょ)",
+            "問い合わせ (といあわせ)"
+          ]
+        },
+        {
+          "vi": "Tiết kiệm và chi tiêu",
+          "examples": [
+            "節約 (せつやく)",
+            "貯金 (ちょきん)",
+            "家計簿 (かけいぼ)",
+            "出費 (しゅっぴ)",
+            "無駄遣い (むだづかい)",
+            "生活費 (せいかつひ)"
+          ]
+        },
+        {
+          "vi": "Mua online và cửa hàng",
+          "examples": [
+            "通販 (つうはん)",
+            "送料 (そうりょう)",
+            "配送 (はいそう)",
+            "包装 (ほうそう)",
+            "会員 (かいいん)",
+            "限定 (げんてい)"
+          ]
+        }
+      ],
+      "reading": [
+        "tờ quảng cáo khuyến mãi của siêu thị kèm điều kiện áp dụng (情報検索)",
+        "email trả lời của cửa hàng online về việc đổi hàng lỗi",
+        "đoạn văn ngắn về cách một người dùng sổ chi tiêu để tiết kiệm"
+      ],
+      "listening": [
+        "課題理解: khách hỏi nhân viên cần mang gì để được đổi hàng",
+        "ポイント理解: hai người nói vì sao chọn mua máy cũ thay vì máy mới",
+        "即時応答: đáp lại câu hỏi của thu ngân về cách thanh toán"
+      ]
+    },
+    {
+      "unit": 4,
+      "id": "n3-unit-04",
+      "topic": {
+        "vi": "Giao thông và đi lại",
+        "ja": "交通と移動"
+      },
+      "situations": [
+        "tàu chậm vì sự cố buổi sáng",
+        "mua vé tháng và vé lượt",
+        "hỏi đường đến nơi chưa từng đến",
+        "kẹt xe trên đường cao tốc",
+        "tìm đồ bỏ quên trên tàu"
+      ],
+      "grammar": [
+        {
+          "id": "the-moment",
+          "pattern": "〜たとたん(に)",
+          "vi": "Vừa … thì lập tức (bất ngờ)",
+          "contrast": "〜たら (N4): không có ý bất ngờ, liền ngay"
+        },
+        {
+          "id": "depending-on",
+          "pattern": "〜によって／〜による",
+          "vi": "Tùy theo …; do …; bằng …",
+          "contrast": "Nによって Vられる (N4): chỉ người làm trong câu bị động"
+        },
+        {
+          "id": "thanks-to",
+          "pattern": "〜おかげで",
+          "vi": "Nhờ … mà (kết quả tốt)",
+          "contrast": "〜せいで: kết quả xấu"
+        },
+        {
+          "id": "because-of-bad",
+          "pattern": "〜せいで／〜せいか",
+          "vi": "Tại … mà (kết quả xấu) / có lẽ tại …",
+          "contrast": "〜おかげで"
+        },
+        {
+          "id": "refuse-to",
+          "pattern": "〜ようとしない",
+          "vi": "(Người khác) không chịu …, nhất định không …",
+          "contrast": "〜(よ)うとする: định, cố làm"
+        },
+        {
+          "id": "from-through",
+          "pattern": "〜から〜にかけて",
+          "vi": "Trong khoảng từ … đến … (không rõ ranh giới)",
+          "contrast": "〜から〜まで (N5): mốc rõ ràng"
+        },
+        {
+          "id": "along",
+          "pattern": "〜に沿って",
+          "vi": "Dọc theo …; theo đúng …"
+        },
+        {
+          "id": "about-to-try",
+          "pattern": "〜(よ)うとする",
+          "vi": "Định … thì …; cố …",
+          "contrast": "〜(よ)うと思う (N4): chỉ ý định"
+        }
+      ],
+      "kanji": [
+        "船",
+        "路",
+        "追",
+        "返",
+        "飛",
+        "渡",
+        "突",
+        "途",
+        "越",
+        "込",
+        "戻",
+        "到",
+        "速",
+        "過",
+        "号",
+        "降",
+        "落",
+        "押",
+        "席",
+        "座",
+        "列",
+        "向"
+      ],
+      "vocabThemes": [
+        {
+          "vi": "Tàu điện và giờ cao điểm",
+          "examples": [
+            "満員電車 (まんいんでんしゃ)",
+            "通勤 (つうきん)",
+            "始発 (しはつ)",
+            "各駅停車 (かくえきていしゃ)",
+            "快速 (かいそく)",
+            "終電 (しゅうでん)"
+          ]
+        },
+        {
+          "vi": "Chậm tàu và sự cố",
+          "examples": [
+            "遅延 (ちえん)",
+            "運休 (うんきゅう)",
+            "乗り遅れる (のりおくれる)",
+            "混雑 (こんざつ)",
+            "停車 (ていしゃ)",
+            "再開 (さいかい)"
+          ]
+        },
+        {
+          "vi": "Vé và cửa soát vé",
+          "examples": [
+            "定期券 (ていきけん)",
+            "片道 (かたみち)",
+            "乗車券 (じょうしゃけん)",
+            "運賃 (うんちん)",
+            "改札 (かいさつ)",
+            "乗り越し (のりこし)"
+          ]
+        },
+        {
+          "vi": "Đường xá và lái xe",
+          "examples": [
+            "渋滞 (じゅうたい)",
+            "横断歩道 (おうだんほどう)",
+            "歩道 (ほどう)",
+            "車線 (しゃせん)",
+            "通行止め (つうこうどめ)",
+            "一方通行 (いっぽうつうこう)"
+          ]
+        },
+        {
+          "vi": "Hỏi đường và phương hướng",
+          "examples": [
+            "道順 (みちじゅん)",
+            "方面 (ほうめん)",
+            "目印 (めじるし)",
+            "突き当たり (つきあたり)",
+            "曲がり角 (まがりかど)",
+            "向かい側 (むかいがわ)"
+          ]
+        },
+        {
+          "vi": "Đồ thất lạc",
+          "examples": [
+            "落とし物 (おとしもの)",
+            "窓口 (まどぐち)",
+            "網棚 (あみだな)",
+            "預かる (あずかる)",
+            "特徴 (とくちょう)",
+            "持ち主 (もちぬし)"
+          ]
+        }
+      ],
+      "reading": [
+        "thông báo của công ty đường sắt về tạm dừng chạy tàu và tuyến thay thế",
+        "bảng giờ tàu và giá vé để chọn chuyến phù hợp (情報検索)"
+      ],
+      "listening": [
+        "課題理解: nhân viên nhà ga hướng dẫn hành khách đi tuyến thay thế",
+        "概要理解: người nói chia sẻ cảm nghĩ về việc đi làm bằng xe đạp",
+        "発話表現: hỏi người bên cạnh xem tàu này có dừng ở ga mình cần không"
+      ]
+    },
+    {
+      "unit": 5,
+      "id": "n3-unit-05",
+      "topic": {
+        "vi": "Sức khỏe và bệnh viện",
+        "ja": "健康と病院"
+      },
+      "situations": [
+        "khám bệnh lần đầu ở phòng khám",
+        "đọc hướng dẫn dùng thuốc",
+        "xin nghỉ vì cảm",
+        "khuyên bạn ngủ đủ giấc",
+        "khám sức khỏe định kỳ ở công ty"
+      ],
+      "grammar": [
+        {
+          "id": "slightly",
+          "pattern": "〜気味",
+          "vi": "Hơi có vẻ … (thường là xấu)",
+          "contrast": "〜がち: hay bị, thường xuyên"
+        },
+        {
+          "id": "tend-to",
+          "pattern": "〜がち",
+          "vi": "Hay, dễ … (thường là xấu)",
+          "contrast": "Vます＋やすい (N4): dễ làm, mô tả khách quan"
+        },
+        {
+          "id": "ish",
+          "pattern": "〜っぽい",
+          "vi": "Có vẻ, hơi …; hay …",
+          "contrast": "〜らしい: đúng chất, ra dáng"
+        },
+        {
+          "id": "get-by-without",
+          "pattern": "〜ないで済む／〜ずに済む",
+          "vi": "Không phải … mà vẫn xong"
+        },
+        {
+          "id": "advice-koto",
+          "pattern": "〜ことだ",
+          "vi": "Tốt nhất là nên … (lời khuyên)",
+          "contrast": "〜べきだ: đạo lý, bổn phận"
+        },
+        {
+          "id": "no-need",
+          "pattern": "〜ことはない",
+          "vi": "Không cần phải …",
+          "contrast": "〜なくてもいい (N4)"
+        },
+        {
+          "id": "left-on",
+          "pattern": "Vます＋っぱなし",
+          "vi": "Để nguyên … (bỏ mặc, không làm tiếp); … suốt",
+          "contrast": "〜まま: trung tính, chỉ trạng thái giữ nguyên"
+        },
+        {
+          "id": "ought-to",
+          "pattern": "〜べきだ／〜べきではない",
+          "vi": "Nên / không nên (theo lẽ phải)",
+          "contrast": "〜ほうがいい (N4): lời khuyên nhẹ"
+        }
+      ],
+      "kanji": [
+        "命",
+        "指",
+        "息",
+        "歯",
+        "亡",
+        "治",
+        "吸",
+        "腹",
+        "痛",
+        "眠",
+        "背",
+        "髪",
+        "疲",
+        "苦",
+        "状",
+        "配",
+        "欠",
+        "険",
+        "常",
+        "熱",
+        "冷",
+        "危"
+      ],
+      "vocabThemes": [
+        {
+          "vi": "Triệu chứng",
+          "examples": [
+            "症状 (しょうじょう)",
+            "頭痛 (ずつう)",
+            "咳 (せき)",
+            "吐き気 (はきけ)",
+            "寒気 (さむけ)",
+            "鼻水 (はなみず)"
+          ]
+        },
+        {
+          "vi": "Đi khám",
+          "examples": [
+            "診察 (しんさつ)",
+            "受診 (じゅしん)",
+            "保険証 (ほけんしょう)",
+            "待合室 (まちあいしつ)",
+            "内科 (ないか)",
+            "検査 (けんさ)"
+          ]
+        },
+        {
+          "vi": "Thuốc và điều trị",
+          "examples": [
+            "薬局 (やっきょく)",
+            "飲み薬 (のみぐすり)",
+            "副作用 (ふくさよう)",
+            "治療 (ちりょう)",
+            "手術 (しゅじゅつ)",
+            "効く (きく)"
+          ]
+        },
+        {
+          "vi": "Thể trạng",
+          "examples": [
+            "体調 (たいちょう)",
+            "体重 (たいじゅう)",
+            "睡眠不足 (すいみんぶそく)",
+            "疲労 (ひろう)",
+            "回復 (かいふく)",
+            "体温 (たいおん)"
+          ]
+        },
+        {
+          "vi": "Chấn thương",
+          "examples": [
+            "骨折 (こっせつ)",
+            "火傷 (やけど)",
+            "包帯 (ほうたい)",
+            "救急車 (きゅうきゅうしゃ)",
+            "腫れる (はれる)",
+            "傷口 (きずぐち)"
+          ]
+        },
+        {
+          "vi": "Lối sống lành mạnh",
+          "examples": [
+            "栄養 (えいよう)",
+            "健康診断 (けんこうしんだん)",
+            "食生活 (しょくせいかつ)",
+            "筋肉 (きんにく)",
+            "適度 (てきど)",
+            "運動不足 (うんどうぶそく)"
+          ]
+        }
+      ],
+      "reading": [
+        "hướng dẫn trên túi thuốc: liều dùng và điều cần tránh",
+        "thông báo lịch khám sức khỏe định kỳ của công ty",
+        "bài viết ngắn của bác sĩ về thói quen ngủ"
+      ],
+      "listening": [
+        "課題理解: lễ tân phòng khám dặn bệnh nhân lần đầu cần làm gì",
+        "ポイント理解: người bệnh nói vì sao không uống thuốc đúng giờ",
+        "即時応答: đáp lại lời hỏi thăm sức khỏe của đồng nghiệp"
+      ]
+    },
+    {
+      "unit": 6,
+      "id": "n3-unit-06",
+      "topic": {
+        "vi": "Công việc và nơi làm việc",
+        "ja": "仕事と職場"
+      },
+      "situations": [
+        "phỏng vấn xin việc làm thêm",
+        "báo cáo tiến độ với cấp trên",
+        "xin nghỉ phép có lương",
+        "nhận việc mới được giao",
+        "làm thủ tục thanh toán chi phí"
+      ],
+      "grammar": [
+        {
+          "id": "in-role",
+          "pattern": "〜として",
+          "vi": "Với tư cách là …"
+        },
+        {
+          "id": "about-topic",
+          "pattern": "〜について",
+          "vi": "Về (chủ đề) …",
+          "contrast": "〜に関して: trang trọng hơn"
+        },
+        {
+          "id": "regarding",
+          "pattern": "〜に関して／〜に関する",
+          "vi": "Liên quan đến … (trang trọng)",
+          "contrast": "〜について"
+        },
+        {
+          "id": "on-occasion",
+          "pattern": "〜際(に)",
+          "vi": "Khi, vào dịp … (trang trọng)",
+          "contrast": "〜とき (N4)"
+        },
+        {
+          "id": "in-doing",
+          "pattern": "〜上で",
+          "vi": "Sau khi … rồi mới …; trong việc …"
+        },
+        {
+          "id": "cannot-afford",
+          "pattern": "〜わけにはいかない",
+          "vi": "Không thể … (vì trách nhiệm, hoàn cảnh)"
+        },
+        {
+          "id": "no-choice-but",
+          "pattern": "Vる＋しかない",
+          "vi": "Chỉ còn cách …",
+          "contrast": "Nしか〜ない (N4): chỉ có …"
+        },
+        {
+          "id": "not-until",
+          "pattern": "〜てからでないと",
+          "vi": "Nếu chưa … thì không thể …"
+        }
+      ],
+      "kanji": [
+        "務",
+        "任",
+        "責",
+        "職",
+        "勤",
+        "努",
+        "労",
+        "求",
+        "機",
+        "備",
+        "給",
+        "収",
+        "役",
+        "係",
+        "組",
+        "申",
+        "告",
+        "報",
+        "件",
+        "際",
+        "頼",
+        "与"
+      ],
+      "vocabThemes": [
+        {
+          "vi": "Việc văn phòng",
+          "examples": [
+            "休憩 (きゅうけい)",
+            "打ち合わせ (うちあわせ)",
+            "報告書 (ほうこくしょ)",
+            "企画 (きかく)",
+            "担当 (たんとう)",
+            "取引先 (とりひきさき)"
+          ]
+        },
+        {
+          "vi": "Tìm việc và phỏng vấn",
+          "examples": [
+            "求人 (きゅうじん)",
+            "応募 (おうぼ)",
+            "履歴書 (りれきしょ)",
+            "面接 (めんせつ)",
+            "採用 (さいよう)",
+            "正社員 (せいしゃいん)"
+          ]
+        },
+        {
+          "vi": "Lương và chế độ",
+          "examples": [
+            "時給 (じきゅう)",
+            "夜勤 (やきん)",
+            "有給休暇 (ゆうきゅうきゅうか)",
+            "手当 (てあて)",
+            "残業代 (ざんぎょうだい)",
+            "交通費 (こうつうひ)"
+          ]
+        },
+        {
+          "vi": "Trách nhiệm và đánh giá",
+          "examples": [
+            "責任 (せきにん)",
+            "任せる (まかせる)",
+            "評価 (ひょうか)",
+            "指示 (しじ)",
+            "成果 (せいか)",
+            "昇進 (しょうしん)"
+          ]
+        },
+        {
+          "vi": "Đồng nghiệp và cấp trên",
+          "examples": [
+            "上司 (じょうし)",
+            "部下 (ぶか)",
+            "同僚 (どうりょう)",
+            "新人 (しんじん)",
+            "退職 (たいしょく)",
+            "転勤 (てんきん)"
+          ]
+        },
+        {
+          "vi": "Đơn từ trong công ty",
+          "examples": [
+            "申請 (しんせい)",
+            "承認 (しょうにん)",
+            "早退 (そうたい)",
+            "経費 (けいひ)",
+            "精算 (せいさん)",
+            "期日 (きじつ)"
+          ]
+        }
+      ],
+      "reading": [
+        "tin tuyển dụng làm thêm với điều kiện và cách ứng tuyển (情報検索)",
+        "email cấp trên giao việc và hạn báo cáo",
+        "đoạn văn ngắn của nhân viên mới về điều học được tháng đầu"
+      ],
+      "listening": [
+        "課題理解: trưởng phòng dặn nhân viên chuẩn bị gì trước buổi họp",
+        "ポイント理解: đồng nghiệp nói lý do muốn đổi bộ phận",
+        "発話表現: xin cấp trên cho về sớm"
+      ]
+    },
+    {
+      "unit": 7,
+      "id": "n3-unit-07",
+      "topic": {
+        "vi": "Du lịch và sự kiện",
+        "ja": "旅行と行事"
+      },
+      "situations": [
+        "đặt phòng trọ cho chuyến đi hai ngày",
+        "xem lịch lễ hội pháo hoa",
+        "sự kiện bị hoãn vì mưa",
+        "kể lại chuyến đi cho đồng nghiệp",
+        "chọn quà lưu niệm"
+      ],
+      "grammar": [
+        {
+          "id": "starting-with",
+          "pattern": "〜をはじめ(として)",
+          "vi": "Tiêu biểu là …, không chỉ … mà cả (những cái khác)"
+        },
+        {
+          "id": "centered-on",
+          "pattern": "〜を中心に",
+          "vi": "Lấy … làm trung tâm"
+        },
+        {
+          "id": "speaking-of",
+          "pattern": "〜といえば",
+          "vi": "Nhắc đến … thì …"
+        },
+        {
+          "id": "only-after",
+          "pattern": "〜てはじめて",
+          "vi": "Phải đến khi … mới …"
+        },
+        {
+          "id": "was-supposed-to",
+          "pattern": "〜はずだった",
+          "vi": "Lẽ ra là … (nhưng thực tế khác)",
+          "contrast": "〜はずだ (N4): suy luận ở hiện tại"
+        },
+        {
+          "id": "should-have",
+          "pattern": "〜ばよかった／〜ば〜のに",
+          "vi": "Giá mà đã … (hối tiếc); giá mà … thì đã … (tiếc, trách nhẹ)"
+        },
+        {
+          "id": "hoping",
+          "pattern": "〜ように (cầu mong)",
+          "vi": "Mong sao …, cầu cho …",
+          "contrast": "〜ように (N4): để (mục đích)"
+        },
+        {
+          "id": "to-the-extent",
+          "pattern": "〜ほど (mức độ)",
+          "vi": "Đến mức …",
+          "contrast": "〜くらい (N4): đến mức, nhẹ và thân mật hơn"
+        }
+      ],
+      "kanji": [
+        "観",
+        "訪",
+        "迎",
+        "遊",
+        "散",
+        "景",
+        "原",
+        "園",
+        "晴",
+        "陽",
+        "登",
+        "泳",
+        "招",
+        "参",
+        "加",
+        "式",
+        "演",
+        "舞",
+        "末",
+        "願",
+        "晩",
+        "昨"
+      ],
+      "vocabThemes": [
+        {
+          "vi": "Lên kế hoạch chuyến đi",
+          "examples": [
+            "日帰り (ひがえり)",
+            "宿泊 (しゅくはく)",
+            "観光地 (かんこうち)",
+            "名所 (めいしょ)",
+            "団体 (だんたい)",
+            "個人旅行 (こじんりょこう)"
+          ]
+        },
+        {
+          "vi": "Nhà trọ và khách sạn",
+          "examples": [
+            "宿 (やど)",
+            "朝食付き (ちょうしょくつき)",
+            "和室 (わしつ)",
+            "満室 (まんしつ)",
+            "空室 (くうしつ)",
+            "送迎 (そうげい)"
+          ]
+        },
+        {
+          "vi": "Lễ hội và sự kiện",
+          "examples": [
+            "花火大会 (はなびたいかい)",
+            "行事 (ぎょうじ)",
+            "屋台 (やたい)",
+            "開催 (かいさい)",
+            "会場 (かいじょう)",
+            "入場料 (にゅうじょうりょう)"
+          ]
+        },
+        {
+          "vi": "Thời tiết ngày đi chơi",
+          "examples": [
+            "晴天 (せいてん)",
+            "雨天 (うてん)",
+            "曇り (くもり)",
+            "気温 (きおん)",
+            "日差し (ひざし)",
+            "紅葉 (こうよう)"
+          ]
+        },
+        {
+          "vi": "Cảnh đẹp",
+          "examples": [
+            "風景 (ふうけい)",
+            "山頂 (さんちょう)",
+            "海岸 (かいがん)",
+            "温泉 (おんせん)",
+            "展望台 (てんぼうだい)",
+            "散歩道 (さんぽみち)"
+          ]
+        },
+        {
+          "vi": "Kỷ niệm và quà",
+          "examples": [
+            "記念 (きねん)",
+            "土産物 (みやげもの)",
+            "名物 (めいぶつ)",
+            "旅先 (たびさき)",
+            "撮影 (さつえい)",
+            "絵はがき (えはがき)"
+          ]
+        }
+      ],
+      "reading": [
+        "thông báo lễ hội của thành phố: lịch, chỗ ngồi, xử lý khi trời mưa",
+        "bảng giá phòng của ba nhà trọ theo mùa (情報検索)",
+        "nhật ký du lịch ngắn kể lại một chuyến đi trong ngày"
+      ],
+      "listening": [
+        "課題理解: hướng dẫn viên dặn khách tập trung ở đâu, mấy giờ",
+        "概要理解: người nói kể cảm tưởng về lễ hội địa phương",
+        "即時応答: đáp lại lời mời đi xem pháo hoa"
+      ]
+    },
+    {
+      "unit": 8,
+      "id": "n3-unit-08",
+      "topic": {
+        "vi": "Sở thích và thời gian rảnh",
+        "ja": "趣味と余暇"
+      },
+      "situations": [
+        "đăng ký lớp học năng khiếu",
+        "xem thi đấu thể thao cùng bạn",
+        "nói về cuốn sách vừa đọc",
+        "nuôi thú cưng và chăm cây",
+        "tham gia câu lạc bộ cuối tuần"
+      ],
+      "grammar": [
+        {
+          "id": "ever-since",
+          "pattern": "〜て以来",
+          "vi": "Kể từ khi … (đến nay)",
+          "contrast": "〜てから (N5): chỉ thứ tự"
+        },
+        {
+          "id": "as-it-goes",
+          "pattern": "〜につれて",
+          "vi": "Cùng với …, … dần thay đổi theo",
+          "contrast": "〜ば〜ほど (N4)"
+        },
+        {
+          "id": "emphasis-koso",
+          "pattern": "〜こそ",
+          "vi": "Chính …, chính là … (nhấn mạnh)"
+        },
+        {
+          "id": "things-like-nanka",
+          "pattern": "〜なんか",
+          "vi": "… chẳng hạn; như … (xem nhẹ, khiêm tốn)",
+          "contrast": "〜なんて: thường kèm ngạc nhiên"
+        },
+        {
+          "id": "used-to-mono",
+          "pattern": "〜ものだ／〜たものだ",
+          "vi": "Lẽ thường là …; ngày xưa hay …"
+        },
+        {
+          "id": "recall-kke",
+          "pattern": "〜っけ",
+          "vi": "… nhỉ? (hỏi lại điều mình quên)"
+        },
+        {
+          "id": "nothing-as-much",
+          "pattern": "〜ほど〜はない",
+          "vi": "Không gì … bằng …",
+          "contrast": "AはBほど〜ない (N4): so sánh hai vật"
+        },
+        {
+          "id": "triggered-by",
+          "pattern": "〜をきっかけに",
+          "vi": "Nhân dịp …, từ … mà bắt đầu …"
+        }
+      ],
+      "kanji": [
+        "絵",
+        "球",
+        "打",
+        "投",
+        "勝",
+        "負",
+        "点",
+        "戦",
+        "敗",
+        "夢",
+        "術",
+        "美",
+        "曲",
+        "猫",
+        "昔",
+        "鳴",
+        "馬",
+        "争",
+        "歳",
+        "若",
+        "達",
+        "才"
+      ],
+      "vocabThemes": [
+        {
+          "vi": "Thể thao",
+          "examples": [
+            "選手 (せんしゅ)",
+            "優勝 (ゆうしょう)",
+            "決勝 (けっしょう)",
+            "得点 (とくてん)",
+            "引き分け (ひきわけ)",
+            "観戦 (かんせん)"
+          ]
+        },
+        {
+          "vi": "Âm nhạc và mỹ thuật",
+          "examples": [
+            "演奏 (えんそう)",
+            "楽器 (がっき)",
+            "作品 (さくひん)",
+            "展覧会 (てんらんかい)",
+            "絵画 (かいが)",
+            "作曲 (さっきょく)"
+          ]
+        },
+        {
+          "vi": "Sách và phim",
+          "examples": [
+            "作家 (さっか)",
+            "漫画家 (まんがか)",
+            "主人公 (しゅじんこう)",
+            "物語 (ものがたり)",
+            "感想 (かんそう)",
+            "夢中 (むちゅう)"
+          ]
+        },
+        {
+          "vi": "Học kỹ năng mới",
+          "examples": [
+            "上達 (じょうたつ)",
+            "才能 (さいのう)",
+            "初心者 (しょしんしゃ)",
+            "実力 (じつりょく)",
+            "習い事 (ならいごと)",
+            "挑戦 (ちょうせん)"
+          ]
+        },
+        {
+          "vi": "Thú cưng và cây cảnh",
+          "examples": [
+            "餌 (えさ)",
+            "鉢植え (はちうえ)",
+            "水やり (みずやり)",
+            "子猫 (こねこ)",
+            "種 (たね)",
+            "飼い主 (かいぬし)"
+          ]
+        },
+        {
+          "vi": "Câu lạc bộ và thời gian rảnh",
+          "examples": [
+            "部活 (ぶかつ)",
+            "仲間 (なかま)",
+            "参加者 (さんかしゃ)",
+            "休暇 (きゅうか)",
+            "休日 (きゅうじつ)",
+            "気分転換 (きぶんてんかん)"
+          ]
+        }
+      ],
+      "reading": [
+        "tờ chiêu sinh các lớp học năng khiếu ở nhà văn hóa (情報検索)",
+        "bài viết ngắn về một sở thích theo đuổi nhiều năm"
+      ],
+      "listening": [
+        "ポイント理解: hai người nói vì sao bỏ lớp guitar",
+        "概要理解: người nói giới thiệu câu lạc bộ đọc sách",
+        "即時応答: đáp lại khi bạn khen tranh mình vẽ"
+      ]
+    },
+    {
+      "unit": 9,
+      "id": "n3-unit-09",
+      "topic": {
+        "vi": "Giao tiếp và phép lịch sự",
+        "ja": "言葉づかいとマナー"
+      },
+      "situations": [
+        "nghe và nhắn lại điện thoại ở công ty",
+        "viết email lịch sự cho khách",
+        "xin lỗi và cảm ơn đúng cách",
+        "giữ phép lịch sự trên tàu",
+        "giải thích khi bị hiểu lầm"
+      ],
+      "grammar": [
+        {
+          "id": "humbly-do",
+          "pattern": "〜(さ)せていただく",
+          "vi": "Xin phép được … (khiêm nhường)",
+          "contrast": "〜させていただけませんか (N4): xin phép bằng câu hỏi"
+        },
+        {
+          "id": "receive-favour",
+          "pattern": "お〜いただく／ご〜いただく",
+          "vi": "Được (quý khách) … cho",
+          "contrast": "〜ていただく (N4)"
+        },
+        {
+          "id": "honorific-state",
+          "pattern": "お〜です",
+          "vi": "(Người trên) đang / sẽ … (kính ngữ)",
+          "contrast": "お〜になる (N4)"
+        },
+        {
+          "id": "casual-tte",
+          "pattern": "〜って",
+          "vi": "… là; nghe nói … (văn nói)",
+          "contrast": "〜と言っていた (N4)"
+        },
+        {
+          "id": "hearsay-toka",
+          "pattern": "〜とか (nghe đồn)",
+          "vi": "Nghe đâu là …",
+          "contrast": "〜とか〜とか (N4): liệt kê"
+        },
+        {
+          "id": "they-say",
+          "pattern": "〜ということだ",
+          "vi": "Nghe nói …; tức là …",
+          "contrast": "〜そうだ (N4): truyền đạt lại"
+        },
+        {
+          "id": "message-relay",
+          "pattern": "〜とのことだ",
+          "vi": "(Ai đó) nhắn rằng … (trang trọng)"
+        },
+        {
+          "id": "meaning-of",
+          "pattern": "〜というのは",
+          "vi": "Cái gọi là … nghĩa là …"
+        }
+      ],
+      "kanji": [
+        "礼",
+        "表",
+        "談",
+        "伝",
+        "放",
+        "辞",
+        "示",
+        "呼",
+        "頂",
+        "御",
+        "様",
+        "皆",
+        "君",
+        "他",
+        "失",
+        "誤",
+        "断",
+        "許",
+        "受",
+        "相",
+        "互",
+        "構"
+      ],
+      "vocabThemes": [
+        {
+          "vi": "Kính ngữ",
+          "examples": [
+            "敬語 (けいご)",
+            "尊敬語 (そんけいご)",
+            "謙譲語 (けんじょうご)",
+            "丁寧語 (ていねいご)",
+            "言葉遣い (ことばづかい)",
+            "目上 (めうえ)"
+          ]
+        },
+        {
+          "vi": "Điện thoại và nhắn lời",
+          "examples": [
+            "伝言 (でんごん)",
+            "折り返し (おりかえし)",
+            "留守番電話 (るすばんでんわ)",
+            "掛け直す (かけなおす)",
+            "不在 (ふざい)",
+            "用件 (ようけん)"
+          ]
+        },
+        {
+          "vi": "Email và thư",
+          "examples": [
+            "件名 (けんめい)",
+            "宛先 (あてさき)",
+            "返信 (へんしん)",
+            "添付 (てんぷ)",
+            "署名 (しょめい)",
+            "送信 (そうしん)"
+          ]
+        },
+        {
+          "vi": "Xin lỗi, cảm ơn, từ chối",
+          "examples": [
+            "お詫び (おわび)",
+            "感謝 (かんしゃ)",
+            "断り (ことわり)",
+            "言い訳 (いいわけ)",
+            "お礼 (おれい)",
+            "礼儀 (れいぎ)"
+          ]
+        },
+        {
+          "vi": "Ứng xử nơi công cộng",
+          "examples": [
+            "迷惑 (めいわく)",
+            "行列 (ぎょうれつ)",
+            "割り込む (わりこむ)",
+            "優先席 (ゆうせんせき)",
+            "通話 (つうわ)",
+            "大声 (おおごえ)"
+          ]
+        },
+        {
+          "vi": "Hiểu lầm và truyền đạt",
+          "examples": [
+            "誤解 (ごかい)",
+            "相手 (あいて)",
+            "表情 (ひょうじょう)",
+            "態度 (たいど)",
+            "話題 (わだい)",
+            "伝わる (つたわる)"
+          ]
+        }
+      ],
+      "reading": [
+        "email xin lỗi khách vì giao hàng chậm",
+        "giấy nhắn lại cuộc gọi để trên bàn đồng nghiệp",
+        "bài báo ngắn về phép lịch sự khi nói điện thoại trên tàu"
+      ],
+      "listening": [
+        "課題理解: nhân viên nghe lời nhắn qua điện thoại rồi phải làm gì",
+        "発話表現: xin phép ngồi vào ghế trống",
+        "即時応答: đáp lại lời cảm ơn của khách"
+      ]
+    },
+    {
+      "unit": 10,
+      "id": "n3-unit-10",
+      "topic": {
+        "vi": "Gia đình và các mối quan hệ",
+        "ja": "家族と人間関係"
+      },
+      "situations": [
+        "làm lành sau khi cãi nhau với bạn",
+        "chuyện chăm sóc ông bà",
+        "chia việc nhà giữa vợ chồng",
+        "kể về người bạn thân",
+        "góp ý cho đồng nghiệp trẻ"
+      ],
+      "grammar": [
+        {
+          "id": "each-other",
+          "pattern": "Vます＋合う",
+          "vi": "… lẫn nhau, cùng nhau …"
+        },
+        {
+          "id": "even-though-blame",
+          "pattern": "〜くせに",
+          "vi": "Vậy mà còn … (trách móc)",
+          "contrast": "〜のに (N4): bất mãn nhẹ hơn"
+        },
+        {
+          "id": "no-wonder",
+          "pattern": "〜わけだ",
+          "vi": "Thảo nào …, hèn chi …",
+          "contrast": "〜はずだ (N4): suy luận trước khi biết"
+        },
+        {
+          "id": "not-necessarily",
+          "pattern": "〜わけではない",
+          "vi": "Không hẳn là …"
+        },
+        {
+          "id": "pretend",
+          "pattern": "〜ふりをする",
+          "vi": "Giả vờ …"
+        },
+        {
+          "id": "toward",
+          "pattern": "〜に対して",
+          "vi": "Đối với, hướng tới …; trái lại …",
+          "contrast": "〜にとって: xét từ phía ai"
+        },
+        {
+          "id": "such-a-thing-nante",
+          "pattern": "〜なんて",
+          "vi": "… mà lại … (ngạc nhiên, coi nhẹ)",
+          "contrast": "〜なんか"
+        },
+        {
+          "id": "with-feeling",
+          "pattern": "〜をこめて",
+          "vi": "Gửi gắm (tình cảm) vào …"
+        }
+      ],
+      "kanji": [
+        "迷",
+        "老",
+        "性",
+        "夫",
+        "妻",
+        "婦",
+        "娘",
+        "婚",
+        "祖",
+        "彼",
+        "供",
+        "交",
+        "助",
+        "和",
+        "共",
+        "束",
+        "似",
+        "緒",
+        "愛",
+        "抱",
+        "信",
+        "守"
+      ],
+      "vocabThemes": [
+        {
+          "vi": "Gia đình",
+          "examples": [
+            "夫婦 (ふうふ)",
+            "親戚 (しんせき)",
+            "祖父母 (そふぼ)",
+            "長女 (ちょうじょ)",
+            "一人っ子 (ひとりっこ)",
+            "育児 (いくじ)"
+          ]
+        },
+        {
+          "vi": "Hẹn hò và hôn nhân",
+          "examples": [
+            "恋人 (こいびと)",
+            "交際 (こうさい)",
+            "婚約 (こんやく)",
+            "離婚 (りこん)",
+            "独身 (どくしん)",
+            "出会い (であい)"
+          ]
+        },
+        {
+          "vi": "Bạn bè",
+          "examples": [
+            "親友 (しんゆう)",
+            "幼なじみ (おさななじみ)",
+            "仲直り (なかなおり)",
+            "言い争い (いいあらそい)",
+            "付き合い (つきあい)",
+            "信頼 (しんらい)"
+          ]
+        },
+        {
+          "vi": "Giúp đỡ và quan tâm",
+          "examples": [
+            "助け合う (たすけあう)",
+            "支える (ささえる)",
+            "励ます (はげます)",
+            "協力 (きょうりょく)",
+            "頼る (たよる)",
+            "見守る (みまもる)"
+          ]
+        },
+        {
+          "vi": "Tính cách",
+          "examples": [
+            "性格 (せいかく)",
+            "素直 (すなお)",
+            "冷静 (れいせい)",
+            "頑固 (がんこ)",
+            "我慢強い (がまんづよい)",
+            "気が強い (きがつよい)"
+          ]
+        },
+        {
+          "vi": "Thế hệ và người già",
+          "examples": [
+            "高齢者 (こうれいしゃ)",
+            "介護 (かいご)",
+            "世代 (せだい)",
+            "老後 (ろうご)",
+            "若者 (わかもの)",
+            "年上 (としうえ)"
+          ]
+        }
+      ],
+      "reading": [
+        "thư tư vấn của độc giả về chuyện chia việc nhà",
+        "đoạn văn ngắn kể về một người bạn thời thơ ấu"
+      ],
+      "listening": [
+        "ポイント理解: vợ chồng nói vì sao chưa quyết định chuyển nhà",
+        "概要理解: người nói kể về quan hệ với mẹ chồng",
+        "即時応答: đáp lại khi bạn xin lỗi vì đến muộn"
+      ]
+    },
+    {
+      "unit": 11,
+      "id": "n3-unit-11",
+      "topic": {
+        "vi": "Công nghệ và internet",
+        "ja": "技術とインターネット"
+      },
+      "situations": [
+        "cài đặt ứng dụng mới",
+        "điện thoại bị lỗi phải khởi động lại",
+        "đề phòng lừa đảo qua mạng",
+        "đọc hướng dẫn sử dụng máy",
+        "trao đổi về AI trong công việc"
+      ],
+      "grammar": [
+        {
+          "id": "gradual-change",
+          "pattern": "〜てくる／〜ていく",
+          "vi": "Dần dần … (thay đổi theo thời gian)"
+        },
+        {
+          "id": "together-with",
+          "pattern": "〜とともに",
+          "vi": "Cùng với …; đồng thời …",
+          "contrast": "〜と一緒に (N5): cùng người khác làm"
+        },
+        {
+          "id": "in-accordance",
+          "pattern": "〜にしたがって",
+          "vi": "Theo …; càng … thì càng …",
+          "contrast": "〜につれて: chỉ thay đổi tự nhiên"
+        },
+        {
+          "id": "in-addition",
+          "pattern": "〜に加えて",
+          "vi": "Thêm vào …, ngoài … ra còn"
+        },
+        {
+          "id": "of-course",
+          "pattern": "〜はもちろん",
+          "vi": "… thì đương nhiên, ngay cả …"
+        },
+        {
+          "id": "not-only-bakari",
+          "pattern": "〜ばかりでなく",
+          "vi": "Không chỉ … mà còn … (văn viết)",
+          "contrast": "〜だけでなく"
+        },
+        {
+          "id": "through",
+          "pattern": "〜を通して／〜を通じて",
+          "vi": "Thông qua …; suốt …"
+        },
+        {
+          "id": "on-top-of",
+          "pattern": "〜うえ(に)",
+          "vi": "Không những … mà còn (cùng chiều)",
+          "contrast": "〜し (N4): liệt kê lý do"
+        }
+      ],
+      "kanji": [
+        "能",
+        "化",
+        "存",
+        "在",
+        "消",
+        "面",
+        "精",
+        "適",
+        "易",
+        "容",
+        "内",
+        "識",
+        "例",
+        "科",
+        "探",
+        "取",
+        "付",
+        "抜",
+        "利",
+        "雑",
+        "増",
+        "完"
+      ],
+      "vocabThemes": [
+        {
+          "vi": "Thao tác trên máy",
+          "examples": [
+            "保存 (ほぞん)",
+            "削除 (さくじょ)",
+            "入力 (にゅうりょく)",
+            "画面 (がめん)",
+            "設定 (せってい)",
+            "操作 (そうさ)"
+          ]
+        },
+        {
+          "vi": "Mạng và internet",
+          "examples": [
+            "検索 (けんさく)",
+            "接続 (せつぞく)",
+            "通信 (つうしん)",
+            "登録 (とうろく)",
+            "掲示板 (けいじばん)",
+            "投稿 (とうこう)"
+          ]
+        },
+        {
+          "vi": "Điện thoại thông minh",
+          "examples": [
+            "機能 (きのう)",
+            "充電 (じゅうでん)",
+            "着信 (ちゃくしん)",
+            "通知 (つうち)",
+            "機種 (きしゅ)",
+            "容量 (ようりょう)"
+          ]
+        },
+        {
+          "vi": "An toàn thông tin",
+          "examples": [
+            "個人情報 (こじんじょうほう)",
+            "暗証番号 (あんしょうばんごう)",
+            "流出 (りゅうしゅつ)",
+            "詐欺 (さぎ)",
+            "不正 (ふせい)",
+            "認証 (にんしょう)"
+          ]
+        },
+        {
+          "vi": "Khoa học và phát minh",
+          "examples": [
+            "発明 (はつめい)",
+            "開発 (かいはつ)",
+            "研究者 (けんきゅうしゃ)",
+            "技術者 (ぎじゅつしゃ)",
+            "実験 (じっけん)",
+            "人工知能 (じんこうちのう)"
+          ]
+        },
+        {
+          "vi": "Lỗi máy và sửa lỗi",
+          "examples": [
+            "不具合 (ふぐあい)",
+            "動作 (どうさ)",
+            "再起動 (さいきどう)",
+            "復旧 (ふっきゅう)",
+            "電源 (でんげん)",
+            "修正 (しゅうせい)"
+          ]
+        }
+      ],
+      "reading": [
+        "hướng dẫn sử dụng: các bước đổi mật khẩu",
+        "thông báo của ngân hàng cảnh báo email lừa đảo",
+        "bài ý kiến ngắn về trẻ em dùng điện thoại"
+      ],
+      "listening": [
+        "課題理解: nhân viên hỗ trợ hướng dẫn khách xử lý lỗi kết nối",
+        "ポイント理解: người nói vì sao chưa đổi điện thoại mới",
+        "概要理解: người nói bàn về làm việc từ xa"
+      ]
+    },
+    {
+      "unit": 12,
+      "id": "n3-unit-12",
+      "topic": {
+        "vi": "Môi trường và thiên nhiên",
+        "ja": "環境と自然"
+      },
+      "situations": [
+        "phân loại rác để tái chế",
+        "chuẩn bị đồ phòng thiên tai",
+        "tiết kiệm điện mùa hè",
+        "đọc tin dự báo nắng nóng",
+        "hoạt động dọn rác bờ sông"
+      ],
+      "grammar": [
+        {
+          "id": "keeps-getting",
+          "pattern": "〜一方だ",
+          "vi": "Ngày càng … (một chiều, thường xấu)"
+        },
+        {
+          "id": "risk-of",
+          "pattern": "〜おそれがある",
+          "vi": "Có nguy cơ … (trang trọng)",
+          "contrast": "〜かもしれない (N4): khả năng chung, văn nói"
+        },
+        {
+          "id": "must-be",
+          "pattern": "〜に違いない",
+          "vi": "Chắc chắn là …",
+          "contrast": "〜はずだ (N4): dựa trên căn cứ logic"
+        },
+        {
+          "id": "due-to",
+          "pattern": "〜ため(に) (nguyên nhân)",
+          "vi": "Do …, vì … (văn viết)",
+          "contrast": "〜ために (N4): để (mục đích)"
+        },
+        {
+          "id": "judging-from",
+          "pattern": "〜ことから",
+          "vi": "Từ việc … (mà suy ra, mà đặt tên)"
+        },
+        {
+          "id": "compared-with",
+          "pattern": "〜に比べて",
+          "vi": "So với …"
+        },
+        {
+          "id": "based-on",
+          "pattern": "〜をもとに(して)",
+          "vi": "Dựa trên …"
+        },
+        {
+          "id": "covered-in",
+          "pattern": "〜だらけ",
+          "vi": "Đầy …, toàn là (thứ không tốt)",
+          "contrast": "Nばかり (N4): toàn là"
+        }
+      ],
+      "kanji": [
+        "草",
+        "葉",
+        "流",
+        "煙",
+        "候",
+        "浮",
+        "吹",
+        "残",
+        "然",
+        "無",
+        "害",
+        "深",
+        "因",
+        "果",
+        "破",
+        "絶",
+        "積",
+        "程",
+        "平",
+        "差",
+        "静",
+        "未"
+      ],
+      "vocabThemes": [
+        {
+          "vi": "Thời tiết và khí hậu",
+          "examples": [
+            "気候 (きこう)",
+            "温暖化 (おんだんか)",
+            "異常気象 (いじょうきしょう)",
+            "猛暑 (もうしょ)",
+            "梅雨 (つゆ)",
+            "湿度 (しつど)"
+          ]
+        },
+        {
+          "vi": "Thiên tai và phòng chống",
+          "examples": [
+            "災害 (さいがい)",
+            "津波 (つなみ)",
+            "洪水 (こうずい)",
+            "避難 (ひなん)",
+            "被害 (ひがい)",
+            "防災 (ぼうさい)"
+          ]
+        },
+        {
+          "vi": "Rác thải và tái chế",
+          "examples": [
+            "資源 (しげん)",
+            "再利用 (さいりよう)",
+            "処理 (しょり)",
+            "減らす (へらす)",
+            "使い捨て (つかいすて)",
+            "生ごみ (なまごみ)"
+          ]
+        },
+        {
+          "vi": "Ô nhiễm",
+          "examples": [
+            "汚染 (おせん)",
+            "排気ガス (はいきガス)",
+            "煙 (けむり)",
+            "大気 (たいき)",
+            "環境 (かんきょう)",
+            "二酸化炭素 (にさんかたんそ)"
+          ]
+        },
+        {
+          "vi": "Sinh vật và rừng",
+          "examples": [
+            "生き物 (いきもの)",
+            "森林 (しんりん)",
+            "絶滅 (ぜつめつ)",
+            "野生 (やせい)",
+            "草花 (くさばな)",
+            "落ち葉 (おちば)"
+          ]
+        },
+        {
+          "vi": "Năng lượng",
+          "examples": [
+            "節電 (せつでん)",
+            "電力 (でんりょく)",
+            "太陽光 (たいようこう)",
+            "消費 (しょうひ)",
+            "燃料 (ねんりょう)",
+            "排出 (はいしゅつ)"
+          ]
+        }
+      ],
+      "reading": [
+        "thông báo của thành phố về nơi sơ tán và đồ cần chuẩn bị",
+        "biểu đồ và bảng lượng rác theo năm kèm câu hỏi (情報検索)",
+        "bài ý kiến ngắn về túi ni lông dùng một lần"
+      ],
+      "listening": [
+        "課題理解: nhân viên phường hướng dẫn chuẩn bị gì cho đợt diễn tập phòng cháy",
+        "ポイント理解: người nói vì sao lắp tấm pin mặt trời",
+        "概要理解: chuyên gia nói về thời tiết bất thường mùa hè"
+      ]
+    },
+    {
+      "unit": 13,
+      "id": "n3-unit-13",
+      "topic": {
+        "vi": "Tin tức và xã hội",
+        "ja": "ニュースと社会"
+      },
+      "situations": [
+        "nghe bản tin buổi tối",
+        "đọc kết quả khảo sát dân số",
+        "bàn về bầu cử địa phương",
+        "tin về vụ trộm trong khu phố",
+        "so sánh đời sống thành thị và nông thôn"
+      ],
+      "grammar": [
+        {
+          "id": "in-field",
+          "pattern": "〜において／〜における",
+          "vi": "Tại, trong (lĩnh vực, nơi chốn) … (văn viết)",
+          "contrast": "〜で (N5): văn nói"
+        },
+        {
+          "id": "despite",
+          "pattern": "〜にもかかわらず",
+          "vi": "Mặc dù … nhưng (trang trọng)",
+          "contrast": "〜のに (N4): kèm cảm xúc bất mãn"
+        },
+        {
+          "id": "not-always",
+          "pattern": "〜とは限らない",
+          "vi": "Không phải lúc nào cũng …, chưa chắc …"
+        },
+        {
+          "id": "far-from",
+          "pattern": "〜どころか",
+          "vi": "Đừng nói là …, ngược lại còn …"
+        },
+        {
+          "id": "no-way",
+          "pattern": "〜わけがない",
+          "vi": "Không có lý nào …",
+          "contrast": "〜はずがない (N4)"
+        },
+        {
+          "id": "on-the-other-hand",
+          "pattern": "〜一方(で)",
+          "vi": "Trong khi …, mặt khác …"
+        },
+        {
+          "id": "in-place-of",
+          "pattern": "〜にかわって／〜にかわり",
+          "vi": "Thay cho …, thay mặt …",
+          "contrast": "〜かわりに: đổi lại, bù lại"
+        },
+        {
+          "id": "although-mono",
+          "pattern": "〜ものの",
+          "vi": "Tuy … nhưng (văn viết)",
+          "contrast": "〜けれども (N5)"
+        }
+      ],
+      "kanji": [
+        "神",
+        "殺",
+        "法",
+        "政",
+        "官",
+        "察",
+        "警",
+        "犯",
+        "罪",
+        "制",
+        "権",
+        "規",
+        "盗",
+        "公",
+        "議",
+        "王",
+        "論",
+        "判",
+        "貧",
+        "富",
+        "逃",
+        "捕"
+      ],
+      "vocabThemes": [
+        {
+          "vi": "Chính trị và bầu cử",
+          "examples": [
+            "政党 (せいとう)",
+            "選挙 (せんきょ)",
+            "政府 (せいふ)",
+            "首相 (しゅしょう)",
+            "国会 (こっかい)",
+            "投票 (とうひょう)"
+          ]
+        },
+        {
+          "vi": "Tội phạm và pháp luật",
+          "examples": [
+            "犯人 (はんにん)",
+            "事件 (じけん)",
+            "逮捕 (たいほ)",
+            "盗難 (とうなん)",
+            "警察官 (けいさつかん)",
+            "裁判 (さいばん)"
+          ]
+        },
+        {
+          "vi": "Kinh tế",
+          "examples": [
+            "景気 (けいき)",
+            "物価 (ぶっか)",
+            "失業 (しつぎょう)",
+            "経済 (けいざい)",
+            "貿易 (ぼうえき)",
+            "円高 (えんだか)"
+          ]
+        },
+        {
+          "vi": "Dân số và xã hội",
+          "examples": [
+            "少子化 (しょうしか)",
+            "高齢化 (こうれいか)",
+            "子育て (こそだて)",
+            "都市 (とし)",
+            "地方 (ちほう)",
+            "人口 (じんこう)"
+          ]
+        },
+        {
+          "vi": "Báo chí",
+          "examples": [
+            "記事 (きじ)",
+            "報道 (ほうどう)",
+            "新聞社 (しんぶんしゃ)",
+            "見出し (みだし)",
+            "記者 (きしゃ)",
+            "国民 (こくみん)"
+          ]
+        },
+        {
+          "vi": "Số liệu và xu hướng",
+          "examples": [
+            "割合 (わりあい)",
+            "増加 (ぞうか)",
+            "減少 (げんしょう)",
+            "調査 (ちょうさ)",
+            "平均 (へいきん)",
+            "傾向 (けいこう)"
+          ]
+        }
+      ],
+      "reading": [
+        "bài báo ngắn về kết quả khảo sát giới trẻ",
+        "thông báo của cảnh sát khu vực về các vụ trộm xe đạp",
+        "bài ý kiến về chuyện chuyển về sống ở nông thôn"
+      ],
+      "listening": [
+        "ポイント理解: phát thanh viên nói nguyên nhân giá rau tăng",
+        "概要理解: người nói bàn về số trẻ em giảm",
+        "即時応答: đáp lại khi bạn kể tin tức vừa xem"
+      ]
+    },
+    {
+      "unit": 14,
+      "id": "n3-unit-14",
+      "topic": {
+        "vi": "Cảm xúc và ý kiến",
+        "ja": "気持ちと意見"
+      },
+      "situations": [
+        "nói cảm xúc khi thi trượt hay thi đỗ",
+        "nêu ý kiến trong cuộc họp",
+        "thuyết phục bạn đổi ý",
+        "viết cảm nghĩ sau sự kiện",
+        "tâm sự về ước mơ tương lai"
+      ],
+      "grammar": [
+        {
+          "id": "unbearably",
+          "pattern": "〜てたまらない",
+          "vi": "… không chịu nổi, vô cùng …"
+        },
+        {
+          "id": "extremely",
+          "pattern": "〜てしょうがない／〜て仕方がない",
+          "vi": "… hết sức, không sao chịu được (văn nói)",
+          "contrast": "〜てたまらない"
+        },
+        {
+          "id": "cannot-help-feeling",
+          "pattern": "〜てならない",
+          "vi": "Cứ thấy …, không ngăn được cảm giác"
+        },
+        {
+          "id": "precisely-because",
+          "pattern": "〜からこそ",
+          "vi": "Chính vì … nên …"
+        },
+        {
+          "id": "rather-than",
+          "pattern": "〜くらいなら",
+          "vi": "Nếu phải … thì thà … còn hơn"
+        },
+        {
+          "id": "supposing",
+          "pattern": "〜としたら／〜とすれば",
+          "vi": "Giả sử … thì …",
+          "contrast": "もし〜たら (N4)"
+        },
+        {
+          "id": "even-only",
+          "pattern": "〜さえ／〜さえ〜ば",
+          "vi": "Ngay cả …; chỉ cần … là …"
+        },
+        {
+          "id": "cannot-help-doing",
+          "pattern": "〜ずにはいられない",
+          "vi": "Không thể không …, không kìm được mà …",
+          "contrast": "〜てたまらない: cảm giác mạnh, không phải hành động"
+        }
+      ],
+      "kanji": [
+        "悲",
+        "感",
+        "福",
+        "情",
+        "望",
+        "幸",
+        "喜",
+        "笑",
+        "困",
+        "怒",
+        "怖",
+        "恐",
+        "恥",
+        "当",
+        "由",
+        "決",
+        "想",
+        "疑",
+        "念",
+        "偶",
+        "実",
+        "非"
+      ],
+      "vocabThemes": [
+        {
+          "vi": "Cảm xúc tích cực",
+          "examples": [
+            "喜び (よろこび)",
+            "幸福 (こうふく)",
+            "満足 (まんぞく)",
+            "感激 (かんげき)",
+            "期待 (きたい)",
+            "希望 (きぼう)"
+          ]
+        },
+        {
+          "vi": "Cảm xúc tiêu cực",
+          "examples": [
+            "悲しみ (かなしみ)",
+            "怒り (いかり)",
+            "不安 (ふあん)",
+            "恐怖 (きょうふ)",
+            "後悔 (こうかい)",
+            "悔しい (くやしい)"
+          ]
+        },
+        {
+          "vi": "Nêu ý kiến",
+          "examples": [
+            "主張 (しゅちょう)",
+            "立場 (たちば)",
+            "根拠 (こんきょ)",
+            "結論 (けつろん)",
+            "提案 (ていあん)",
+            "説得 (せっとく)"
+          ]
+        },
+        {
+          "vi": "Suy nghĩ và phán đoán",
+          "examples": [
+            "判断 (はんだん)",
+            "疑問 (ぎもん)",
+            "想像 (そうぞう)",
+            "信じる (しんじる)",
+            "迷う (まよう)",
+            "決心 (けっしん)"
+          ]
+        },
+        {
+          "vi": "Tâm trạng",
+          "examples": [
+            "落ち込む (おちこむ)",
+            "機嫌 (きげん)",
+            "緊張 (きんちょう)",
+            "気が楽 (きがらく)",
+            "気が重い (きがおもい)",
+            "照れる (てれる)"
+          ]
+        },
+        {
+          "vi": "Ước mơ và mong muốn",
+          "examples": [
+            "理想 (りそう)",
+            "憧れる (あこがれる)",
+            "目指す (めざす)",
+            "望む (のぞむ)",
+            "願う (ねがう)",
+            "実現 (じつげん)"
+          ]
+        }
+      ],
+      "reading": [
+        "bài ý kiến ngắn: có nên nói thật cảm xúc với cấp trên",
+        "thư cảm ơn sau khi được giúp đỡ",
+        "đoạn văn trung bình về một lần thất bại và điều rút ra"
+      ],
+      "listening": [
+        "ポイント理解: người nói vì sao lại thấy vui khi thua",
+        "概要理解: người nói nêu ý kiến về đồng phục học sinh",
+        "発話表現: an ủi bạn vừa thi trượt"
+      ]
+    },
+    {
+      "unit": 15,
+      "id": "n3-unit-15",
+      "topic": {
+        "vi": "Quy định và thủ tục (ôn tập 1)",
+        "ja": "規則と手続き（復習１）"
+      },
+      "situations": [
+        "làm thủ tục ở ủy ban quận",
+        "điền đơn đăng ký",
+        "đọc nội quy ký túc xá",
+        "gia hạn thẻ cư trú",
+        "hỏi điều kiện tham gia chương trình"
+      ],
+      "grammar": [
+        {
+          "id": "since-then-must",
+          "pattern": "〜以上(は)／〜からには",
+          "vi": "Một khi đã … thì phải …"
+        },
+        {
+          "id": "written-instruction",
+          "pattern": "〜こと (chỉ thị)",
+          "vi": "Phải … (trong nội quy, thông báo)"
+        },
+        {
+          "id": "regardless",
+          "pattern": "〜にかかわらず",
+          "vi": "Bất kể …, không phân biệt …"
+        },
+        {
+          "id": "cannot-be-helped",
+          "pattern": "〜ても仕方がない",
+          "vi": "Dù … cũng đành chịu, cũng là đương nhiên"
+        },
+        {
+          "id": "not-impossible",
+          "pattern": "〜ないことはない",
+          "vi": "Không phải là không …"
+        },
+        {
+          "id": "even-supposing",
+          "pattern": "〜としても",
+          "vi": "Dù giả sử … thì cũng …",
+          "contrast": "〜としたら: giả định, vế sau không đối lập"
+        }
+      ],
+      "kanji": ["違", "処", "局", "関", "必", "要", "約", "留", "退", "現", "満", "数", "位", "寄"],
+      "vocabThemes": [
+        {
+          "vi": "Thủ tục hành chính",
+          "examples": [
+            "手続き (てつづき)",
+            "役所 (やくしょ)",
+            "住民票 (じゅうみんひょう)",
+            "届け出 (とどけで)",
+            "在留 (ざいりゅう)",
+            "印鑑 (いんかん)"
+          ]
+        },
+        {
+          "vi": "Quy định và xử phạt",
+          "examples": [
+            "規定 (きてい)",
+            "違反 (いはん)",
+            "罰金 (ばっきん)",
+            "義務 (ぎむ)",
+            "条件 (じょうけん)",
+            "制限 (せいげん)"
+          ]
+        },
+        {
+          "vi": "Giấy tờ và mẫu đơn",
+          "examples": [
+            "用紙 (ようし)",
+            "必要事項 (ひつようじこう)",
+            "本人確認 (ほんにんかくにん)",
+            "有効期限 (ゆうこうきげん)",
+            "証明書 (しょうめいしょ)",
+            "写し (うつし)"
+          ]
+        },
+        {
+          "vi": "Từ hay gặp trong thông báo",
+          "examples": [
+            "対象 (たいしょう)",
+            "注意事項 (ちゅういじこう)",
+            "申込書 (もうしこみしょ)",
+            "先着順 (せんちゃくじゅん)",
+            "定員 (ていいん)",
+            "詳細 (しょうさい)"
+          ]
+        },
+        {
+          "vi": "Thời hạn và phạm vi",
+          "examples": [
+            "当日 (とうじつ)",
+            "原則 (げんそく)",
+            "以内 (いない)",
+            "以降 (いこう)",
+            "前日 (ぜんじつ)",
+            "不可 (ふか)"
+          ]
+        }
+      ],
+      "reading": [
+        "nội quy ký túc xá có các mục phải làm và bị cấm",
+        "bảng hướng dẫn giấy tờ cần mang theo từng loại thủ tục (情報検索)"
+      ],
+      "listening": [
+        "課題理解: nhân viên ủy ban nói người nước ngoài cần nộp gì để gia hạn",
+        "ポイント理解: người nói vì sao đơn bị trả lại",
+        "即時応答: đáp lại khi nhân viên nhờ ghi thêm số điện thoại"
+      ]
+    },
+    {
+      "unit": 16,
+      "id": "n3-unit-16",
+      "topic": {
+        "vi": "Tổng ôn và chiến lược thi",
+        "ja": "総復習と試験対策"
+      },
+      "situations": [
+        "chia thời gian làm từng phần đề",
+        "loại trừ đáp án khi đọc",
+        "nghe ý chính trong 概要理解",
+        "ôn câu sai trước ngày thi",
+        "chuẩn bị đồ mang theo hôm thi"
+      ],
+      "grammar": [
+        {
+          "id": "rather",
+          "pattern": "〜というより",
+          "vi": "Nói là … thì đúng hơn là …"
+        },
+        {
+          "id": "even-if-casual",
+          "pattern": "〜たって／〜だって",
+          "vi": "Dù có … (văn nói)",
+          "contrast": "〜ても (N4)"
+        },
+        {
+          "id": "typical-of",
+          "pattern": "〜らしい (đúng chất)",
+          "vi": "Đúng kiểu, ra dáng …",
+          "contrast": "〜らしい (N4): nghe đâu, có vẻ"
+        },
+        {
+          "id": "bound-to",
+          "pattern": "〜に決まっている",
+          "vi": "Chắc chắn là …, đương nhiên …"
+        },
+        {
+          "id": "casual-reason",
+          "pattern": "〜もの／〜もん",
+          "vi": "Vì … mà (giải thích, văn nói)"
+        },
+        {
+          "id": "just-because",
+          "pattern": "〜からといって",
+          "vi": "Không phải cứ vì … mà …",
+          "contrast": "〜とは限らない"
+        }
+      ],
+      "kanji": ["育", "格", "徒", "師", "倒", "折", "賛", "否", "成", "忙", "難", "優", "偉", "良"],
+      "vocabThemes": [
+        {
+          "vi": "Kỳ thi và giấy tờ dự thi",
+          "examples": [
+            "受験 (じゅけん)",
+            "受験票 (じゅけんひょう)",
+            "合否 (ごうひ)",
+            "筆記用具 (ひっきようぐ)",
+            "解答用紙 (かいとうようし)",
+            "配点 (はいてん)"
+          ]
+        },
+        {
+          "vi": "Chiến lược làm bài",
+          "examples": [
+            "時間配分 (じかんはいぶん)",
+            "設問 (せつもん)",
+            "選択肢 (せんたくし)",
+            "消去法 (しょうきょほう)",
+            "見当 (けんとう)",
+            "読み取る (よみとる)"
+          ]
+        },
+        {
+          "vi": "Từ nối và phó từ trong bài đọc",
+          "examples": [
+            "結局 (けっきょく)",
+            "実は (じつは)",
+            "必ずしも (かならずしも)",
+            "確か (たしか)",
+            "要するに (ようするに)",
+            "逆に (ぎゃくに)"
+          ]
+        },
+        {
+          "vi": "Từ trừu tượng hay gặp",
+          "examples": [
+            "状況 (じょうきょう)",
+            "影響 (えいきょう)",
+            "効果 (こうか)",
+            "原因 (げんいん)",
+            "結果 (けっか)",
+            "目的 (もくてき)"
+          ]
+        },
+        {
+          "vi": "Phó từ mức độ (文脈規定)",
+          "examples": [
+            "相当 (そうとう)",
+            "非常に (ひじょうに)",
+            "少なくとも (すくなくとも)",
+            "次第に (しだいに)",
+            "一層 (いっそう)",
+            "絶対に (ぜったいに)"
+          ]
+        }
+      ],
+      "reading": [
+        "thông báo của đơn vị tổ chức thi về giờ vào phòng và đồ được mang",
+        "bài đọc dài vừa (長文) gồm nhiều ý kiến về học ngoại ngữ, luyện tìm ý chính"
+      ],
+      "listening": [
+        "概要理解: giáo viên nói về cách ôn trong tuần cuối",
+        "発話表現: hỏi giám thị khi quên mang bút chì",
+        "即時応答: chuỗi câu đáp nhanh ôn lại kính ngữ và văn nói"
+      ]
+    }
+  ]
+}

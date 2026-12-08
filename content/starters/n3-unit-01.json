@@ -19,6 +19,126 @@
         "image": "/icons/vocab/calendar.svg"
       },
       {
+        "id": "word-13",
+        "jp": "にっか",
+        "kanji": "日課",
+        "romaji": "nikka",
+        "vi": "việc làm đều đặn mỗi ngày, nếp sinh hoạt hằng ngày",
+        "audio": null
+      },
+      {
+        "id": "word-14",
+        "jp": "けいかくてき",
+        "kanji": "計画的",
+        "romaji": "keikakuteki",
+        "vi": "có kế hoạch, theo kế hoạch (tính từ đuôi な)",
+        "audio": null
+      },
+      {
+        "id": "word-15",
+        "jp": "もくひょう",
+        "kanji": "目標",
+        "romaji": "mokuhyou",
+        "vi": "mục tiêu",
+        "audio": null
+      },
+      {
+        "id": "word-16",
+        "jp": "きかん",
+        "kanji": "期間",
+        "romaji": "kikan",
+        "vi": "khoảng thời gian, thời hạn (từ ngày … đến ngày …)",
+        "audio": null
+      },
+      {
+        "id": "word-17",
+        "jp": "にってい",
+        "kanji": "日程",
+        "romaji": "nittei",
+        "vi": "lịch trình theo ngày",
+        "audio": null
+      },
+      {
+        "id": "word-18",
+        "jp": "ゆうせん",
+        "kanji": "優先",
+        "romaji": "yuusen",
+        "vi": "sự ưu tiên; 優先する: ưu tiên làm trước",
+        "audio": null
+      },
+      {
+        "id": "word-19",
+        "jp": "じこく",
+        "kanji": "時刻",
+        "romaji": "jikoku",
+        "vi": "giờ, thời điểm cụ thể (giờ tàu chạy, giờ bắt đầu)",
+        "audio": null
+      },
+      {
+        "id": "word-20",
+        "jp": "よしゅう",
+        "kanji": "予習",
+        "romaji": "yoshuu",
+        "vi": "sự chuẩn bị bài trước khi học",
+        "audio": null
+      },
+      {
+        "id": "word-21",
+        "jp": "じかい",
+        "kanji": "次回",
+        "romaji": "jikai",
+        "vi": "lần tới, buổi sau",
+        "audio": null
+      },
+      {
+        "id": "word-22",
+        "jp": "さいしゅう",
+        "kanji": "最終",
+        "romaji": "saishuu",
+        "vi": "cuối cùng (最終日: ngày cuối cùng)",
+        "audio": null
+      },
+      {
+        "id": "word-23",
+        "jp": "てちょう",
+        "kanji": "手帳",
+        "romaji": "techou",
+        "vi": "sổ tay ghi lịch và việc cần làm",
+        "audio": null
+      },
+      {
+        "id": "word-24",
+        "jp": "きゅうけい",
+        "kanji": "休憩",
+        "romaji": "kyuukei",
+        "vi": "sự nghỉ giải lao",
+        "audio": null
+      },
+      {
+        "id": "word-25",
+        "jp": "くむ",
+        "kanji": "組む",
+        "romaji": "kumu",
+        "vi": "lập, sắp xếp (lịch, kế hoạch); ghép lại",
+        "audio": null
+      },
+      {
+        "id": "word-26",
+        "jp": "たっせい",
+        "kanji": "達成",
+        "romaji": "tassei",
+        "vi": "sự đạt được (mục tiêu); {目標|もくひょう}を{達成|たっせい}する",
+        "audio": null
+      },
+      {
+        "id": "word-27",
+        "jp": "きたい",
+        "kanji": "期待",
+        "romaji": "kitai",
+        "vi": "sự kỳ vọng, mong đợi",
+        "audio": null
+      },
+      {
         "id": "word-2",
         "jp": "へんこう",
         "kanji": "変更",
@@ -40,6 +160,237 @@
         "kanji": "連絡",
         "romaji": "renraku",
         "vi": "liên lạc, thông báo",
+        "audio": null
+      },
+      {
+        "id": "word-28",
+        "jp": "えんき",
+        "kanji": "延期",
+        "romaji": "enki",
+        "vi": "sự hoãn, dời sang ngày khác",
+        "audio": null
+      },
+      {
+        "id": "word-29",
+        "jp": "とりけし",
+        "kanji": "取り消し",
+        "romaji": "torikeshi",
+        "vi": "sự hủy bỏ (đặt chỗ, đăng ký); 取り消す: hủy",
+        "audio": null
+      },
+      {
+        "id": "word-30",
+        "jp": "こうしん",
+        "kanji": "更新",
+        "romaji": "koushin",
+        "vi": "cập nhật (thông tin); gia hạn (hợp đồng, thẻ)",
+        "audio": null
+      },
+      {
+        "id": "word-31",
+        "jp": "ちょうせい",
+        "kanji": "調整",
+        "romaji": "chousei",
+        "vi": "sự điều chỉnh, sắp xếp cho khớp (lịch, ý kiến)",
+        "audio": null
+      },
+      {
+        "id": "word-32",
+        "jp": "たしかめる",
+        "kanji": "確かめる",
+        "romaji": "tashikameru",
+        "vi": "kiểm tra lại cho chắc",
+        "audio": null
+      },
+      {
+        "id": "word-33",
+        "jp": "ちゅうし",
+        "kanji": "中止",
+        "romaji": "chuushi",
+        "vi": "sự hủy, ngừng hẳn (không tổ chức nữa)",
+        "audio": null
+      },
+      {
+        "id": "word-34",
+        "jp": "へんしん",
+        "kanji": "返信",
+        "romaji": "henshin",
+        "vi": "sự trả lời thư, tin nhắn",
+        "audio": null
+      },
+      {
+        "id": "word-35",
+        "jp": "りょうかい",
+        "kanji": "了解",
+        "romaji": "ryoukai",
+        "vi": "hiểu và đồng ý; (trả lời) Rõ rồi",
+        "audio": null
+      },
+      {
+        "id": "word-36",
+        "jp": "はやめに",
+        "kanji": "早めに",
+        "romaji": "hayameni",
+        "vi": "sớm hơn một chút so với dự định, sớm sớm",
+        "audio": null
+      },
+      {
+        "id": "word-37",
+        "jp": "せいかく",
+        "kanji": "正確",
+        "romaji": "seikaku",
+        "vi": "chính xác (tính từ đuôi な)",
+        "audio": null
+      },
+      {
+        "id": "word-38",
+        "jp": "とうじつ",
+        "kanji": "当日",
+        "romaji": "toujitsu",
+        "vi": "ngày hôm đó (ngày diễn ra sự việc)",
+        "audio": null
+      },
+      {
+        "id": "word-39",
+        "jp": "つうち",
+        "kanji": "通知",
+        "romaji": "tsuuchi",
+        "vi": "thông báo chính thức, giấy báo",
+        "audio": null
+      },
+      {
+        "id": "word-40",
+        "jp": "たしか",
+        "kanji": "確か",
+        "romaji": "tashika",
+        "vi": "chắc chắn (な); (phó từ) hình như, nếu tôi nhớ không nhầm",
+        "audio": null
+      },
+      {
+        "id": "word-8",
+        "jp": "ていしゅつ",
+        "kanji": "提出",
+        "romaji": "teishutsu",
+        "vi": "nộp tài liệu hoặc bài tập",
+        "audio": null
+      },
+      {
+        "id": "word-11",
+        "jp": "しめきり",
+        "kanji": "締め切り",
+        "romaji": "shimekiri",
+        "vi": "hạn chót",
+        "audio": null
+      },
+      {
+        "id": "word-41",
+        "jp": "きげん",
+        "kanji": "期限",
+        "romaji": "kigen",
+        "vi": "kỳ hạn, hạn cuối (đến ngày …)",
+        "audio": null
+      },
+      {
+        "id": "word-42",
+        "jp": "かだい",
+        "kanji": "課題",
+        "romaji": "kadai",
+        "vi": "bài tập được giao; vấn đề cần giải quyết",
+        "audio": null
+      },
+      {
+        "id": "word-43",
+        "jp": "えんちょう",
+        "kanji": "延長",
+        "romaji": "enchou",
+        "vi": "sự kéo dài, gia hạn (thời gian)",
+        "audio": null
+      },
+      {
+        "id": "word-44",
+        "jp": "したがき",
+        "kanji": "下書き",
+        "romaji": "shitagaki",
+        "vi": "bản nháp",
+        "audio": null
+      },
+      {
+        "id": "word-45",
+        "jp": "かきなおす",
+        "kanji": "書き直す",
+        "romaji": "kakinaosu",
+        "vi": "viết lại",
+        "audio": null
+      },
+      {
+        "id": "word-46",
+        "jp": "しゅうせい",
+        "kanji": "修正",
+        "romaji": "shuusei",
+        "vi": "sự sửa, chỉnh sửa (lỗi, nội dung)",
+        "audio": null
+      },
+      {
+        "id": "word-47",
+        "jp": "そうしん",
+        "kanji": "送信",
+        "romaji": "soushin",
+        "vi": "sự gửi đi (email, dữ liệu)",
+        "audio": null
+      },
+      {
+        "id": "word-48",
+        "jp": "はんい",
+        "kanji": "範囲",
+        "romaji": "han'i",
+        "vi": "phạm vi",
+        "audio": null
+      },
+      {
+        "id": "word-49",
+        "jp": "しあげる",
+        "kanji": "仕上げる",
+        "romaji": "shiageru",
+        "vi": "hoàn thiện, làm xong hẳn",
+        "audio": null
+      },
+      {
+        "id": "word-50",
+        "jp": "ぎりぎり",
+        "romaji": "girigiri",
+        "vi": "sát nút, vừa kịp",
+        "audio": null
+      },
+      {
+        "id": "word-51",
+        "jp": "もじすう",
+        "kanji": "文字数",
+        "romaji": "mojisuu",
+        "vi": "số chữ",
+        "audio": null
+      },
+      {
+        "id": "word-52",
+        "jp": "うけとる",
+        "kanji": "受け取る",
+        "romaji": "uketoru",
+        "vi": "nhận (đồ, giấy tờ được gửi đến)",
+        "audio": null
+      },
+      {
+        "id": "word-53",
+        "jp": "ちょくせつ",
+        "kanji": "直接",
+        "romaji": "chokusetsu",
+        "vi": "trực tiếp",
+        "audio": null
+      },
+      {
+        "id": "word-54",
+        "jp": "まえもって",
+        "kanji": "前もって",
+        "romaji": "maemotte",
+        "vi": "trước, sẵn từ trước",
         "audio": null
       },
       {
@@ -67,11 +418,233 @@
         "audio": null
       },
       {
-        "id": "word-8",
-        "jp": "ていしゅつ",
-        "kanji": "提出",
-        "romaji": "teishutsu",
-        "vi": "nộp tài liệu hoặc bài tập",
+        "id": "word-55",
+        "jp": "けいぞく",
+        "kanji": "継続",
+        "romaji": "keizoku",
+        "vi": "sự duy trì, tiếp tục; {継続|けいぞく}する",
+        "audio": null
+      },
+      {
+        "id": "word-56",
+        "jp": "はやおき",
+        "kanji": "早起き",
+        "romaji": "hayaoki",
+        "vi": "việc dậy sớm",
+        "audio": null
+      },
+      {
+        "id": "word-57",
+        "jp": "みっかぼうず",
+        "kanji": "三日坊主",
+        "romaji": "mikkabouzu",
+        "vi": "cả thèm chóng chán; việc bỏ dở sau vài ngày",
+        "audio": null
+      },
+      {
+        "id": "word-58",
+        "jp": "みにつける",
+        "kanji": "身につける",
+        "romaji": "minitsukeru",
+        "vi": "học được, tiếp thu thành của mình (kỹ năng, kiến thức)",
+        "audio": null
+      },
+      {
+        "id": "word-59",
+        "jp": "しゅうちゅう",
+        "kanji": "集中",
+        "romaji": "shuuchuu",
+        "vi": "sự tập trung; 〜に集中する",
+        "audio": null
+      },
+      {
+        "id": "word-60",
+        "jp": "なまける",
+        "kanji": "怠ける",
+        "romaji": "namakeru",
+        "vi": "lười, chểnh mảng",
+        "audio": null
+      },
+      {
+        "id": "word-61",
+        "jp": "やるき",
+        "kanji": "やる気",
+        "romaji": "yaruki",
+        "vi": "động lực, hứng làm",
+        "audio": null
+      },
+      {
+        "id": "word-62",
+        "jp": "どりょく",
+        "kanji": "努力",
+        "romaji": "doryoku",
+        "vi": "sự nỗ lực",
+        "audio": null
+      },
+      {
+        "id": "word-63",
+        "jp": "めざましどけい",
+        "kanji": "目覚まし時計",
+        "romaji": "mezamashidokei",
+        "vi": "đồng hồ báo thức",
+        "audio": null
+      },
+      {
+        "id": "word-64",
+        "jp": "よふかし",
+        "kanji": "夜更かし",
+        "romaji": "yofukashi",
+        "vi": "việc thức khuya",
+        "audio": null
+      },
+      {
+        "id": "word-65",
+        "jp": "きそくただしい",
+        "kanji": "規則正しい",
+        "romaji": "kisokutadashii",
+        "vi": "điều độ, đều đặn có nề nếp",
+        "audio": null
+      },
+      {
+        "id": "word-66",
+        "jp": "こつこつ",
+        "romaji": "kotsukotsu",
+        "vi": "chăm chỉ đều đặn từng chút một",
+        "audio": null
+      },
+      {
+        "id": "word-67",
+        "jp": "こうか",
+        "kanji": "効果",
+        "romaji": "kouka",
+        "vi": "hiệu quả, tác dụng",
+        "audio": null
+      },
+      {
+        "id": "word-12",
+        "jp": "みなおす",
+        "kanji": "見直す",
+        "romaji": "minaosu",
+        "vi": "xem lại, rà soát",
+        "audio": null
+      },
+      {
+        "id": "word-68",
+        "jp": "あんき",
+        "kanji": "暗記",
+        "romaji": "anki",
+        "vi": "sự học thuộc lòng",
+        "audio": null
+      },
+      {
+        "id": "word-69",
+        "jp": "くりかえす",
+        "kanji": "繰り返す",
+        "romaji": "kurikaesu",
+        "vi": "lặp đi lặp lại",
+        "audio": null
+      },
+      {
+        "id": "word-70",
+        "jp": "ようてん",
+        "kanji": "要点",
+        "romaji": "youten",
+        "vi": "ý chính, điểm quan trọng",
+        "audio": null
+      },
+      {
+        "id": "word-71",
+        "jp": "たんごちょう",
+        "kanji": "単語帳",
+        "romaji": "tangochou",
+        "vi": "sổ từ vựng",
+        "audio": null
+      },
+      {
+        "id": "word-72",
+        "jp": "りかい",
+        "kanji": "理解",
+        "romaji": "rikai",
+        "vi": "sự hiểu, lý giải; 理解する",
+        "audio": null
+      },
+      {
+        "id": "word-73",
+        "jp": "もんだいしゅう",
+        "kanji": "問題集",
+        "romaji": "mondaishuu",
+        "vi": "sách bài tập",
+        "audio": null
+      },
+      {
+        "id": "word-74",
+        "jp": "とく",
+        "kanji": "解く",
+        "romaji": "toku",
+        "vi": "giải (bài tập, câu hỏi)",
+        "audio": null
+      },
+      {
+        "id": "word-75",
+        "jp": "かいとう",
+        "kanji": "解答",
+        "romaji": "kaitou",
+        "vi": "lời giải, đáp án",
+        "audio": null
+      },
+      {
+        "id": "word-76",
+        "jp": "こたえあわせ",
+        "kanji": "答え合わせ",
+        "romaji": "kotaeawase",
+        "vi": "việc dò đáp án, chữa bài",
+        "audio": null
+      },
+      {
+        "id": "word-77",
+        "jp": "じゃくてん",
+        "kanji": "弱点",
+        "romaji": "jakuten",
+        "vi": "điểm yếu",
+        "audio": null
+      },
+      {
+        "id": "word-78",
+        "jp": "れいぶん",
+        "kanji": "例文",
+        "romaji": "reibun",
+        "vi": "câu ví dụ",
+        "audio": null
+      },
+      {
+        "id": "word-79",
+        "jp": "まとめる",
+        "romaji": "matomeru",
+        "vi": "tóm tắt, gom lại cho gọn",
+        "audio": null
+      },
+      {
+        "id": "word-80",
+        "jp": "せいり",
+        "kanji": "整理",
+        "romaji": "seiri",
+        "vi": "sự sắp xếp, hệ thống lại cho gọn",
+        "audio": null
+      },
+      {
+        "id": "word-81",
+        "jp": "きそ",
+        "kanji": "基礎",
+        "romaji": "kiso",
+        "vi": "cơ sở, nền tảng",
+        "audio": null
+      },
+      {
+        "id": "word-82",
+        "jp": "おうよう",
+        "kanji": "応用",
+        "romaji": "ouyou",
+        "vi": "sự ứng dụng, vận dụng",
         "audio": null
       },
       {
@@ -91,19 +664,115 @@
         "audio": null
       },
       {
-        "id": "word-11",
-        "jp": "しめきり",
-        "kanji": "締め切り",
-        "romaji": "shimekiri",
-        "vi": "hạn chót",
+        "id": "word-83",
+        "jp": "たんい",
+        "kanji": "単位",
+        "romaji": "tan'i",
+        "vi": "tín chỉ (ở trường); đơn vị",
         "audio": null
       },
       {
-        "id": "word-12",
-        "jp": "みなおす",
-        "kanji": "見直す",
-        "romaji": "minaosu",
-        "vi": "xem lại, rà soát",
+        "id": "word-84",
+        "jp": "しゅっせき",
+        "kanji": "出席",
+        "romaji": "shusseki",
+        "vi": "sự có mặt, tham dự",
+        "audio": null
+      },
+      {
+        "id": "word-85",
+        "jp": "けっせき",
+        "kanji": "欠席",
+        "romaji": "kesseki",
+        "vi": "sự vắng mặt",
+        "audio": null
+      },
+      {
+        "id": "word-86",
+        "jp": "さんこうしょ",
+        "kanji": "参考書",
+        "romaji": "sankousho",
+        "vi": "sách tham khảo",
+        "audio": null
+      },
+      {
+        "id": "word-87",
+        "jp": "がっき",
+        "kanji": "学期",
+        "romaji": "gakki",
+        "vi": "học kỳ",
+        "audio": null
+      },
+      {
+        "id": "word-88",
+        "jp": "こうぎ",
+        "kanji": "講義",
+        "romaji": "kougi",
+        "vi": "bài giảng (ở đại học)",
+        "audio": null
+      },
+      {
+        "id": "word-89",
+        "jp": "くばる",
+        "kanji": "配る",
+        "romaji": "kubaru",
+        "vi": "phát, phân phát",
+        "audio": null
+      },
+      {
+        "id": "word-90",
+        "jp": "はっぴょう",
+        "kanji": "発表",
+        "romaji": "happyou",
+        "vi": "sự thuyết trình; công bố",
+        "audio": null
+      },
+      {
+        "id": "word-91",
+        "jp": "たんとう",
+        "kanji": "担当",
+        "romaji": "tantou",
+        "vi": "sự phụ trách; người phụ trách",
+        "audio": null
+      },
+      {
+        "id": "word-92",
+        "jp": "じゅんばん",
+        "kanji": "順番",
+        "romaji": "junban",
+        "vi": "thứ tự, lượt",
+        "audio": null
+      },
+      {
+        "id": "word-93",
+        "jp": "とうばん",
+        "kanji": "当番",
+        "romaji": "touban",
+        "vi": "phiên trực, người trực",
+        "audio": null
+      },
+      {
+        "id": "word-94",
+        "jp": "いんさつ",
+        "kanji": "印刷",
+        "romaji": "insatsu",
+        "vi": "sự in ấn",
+        "audio": null
+      },
+      {
+        "id": "word-95",
+        "jp": "はなしあい",
+        "kanji": "話し合い",
+        "romaji": "hanashiai",
+        "vi": "cuộc bàn bạc, thảo luận",
+        "audio": null
+      },
+      {
+        "id": "word-96",
+        "jp": "べんきょうかい",
+        "kanji": "勉強会",
+        "romaji": "benkyoukai",
+        "vi": "buổi học nhóm",
         "audio": null
       }
     ],
@@ -112,11 +781,21 @@
         "id": "each-time",
         "pattern": "〜たびに",
         "vi": "Mỗi khi … thì lại …",
-        "explain": "V thể từ điển hoặc N + の + たびに. Hành động hoặc cảm nhận ở vế sau lặp lại mỗi lần sự việc ở vế trước xảy ra.",
+        "explain": "Cách nối: V thể từ điển + たびに; N + の + たびに, với N là sự việc lặp lại (試験、{授業|じゅぎょう}、旅行…). Nghĩa: lần nào việc ở vế trước xảy ra thì việc ở vế sau cũng xảy ra, thường là cảm xúc, thay đổi hoặc một thói quen. Khác 〜とき (N4): とき chỉ một thời điểm, có thể chỉ xảy ra một lần; たびに nhấn mạnh lần nào cũng vậy. Vì たびに đã mang nghĩa \"lần nào cũng\", không ghép thêm 毎〜: nói 朝起きるたびに, không nói 毎朝起きるたびに. Sắc thái hơi trang trọng hơn 〜と hay 〜とき, dùng được cả khi nói lẫn viết.",
         "examples": [
           {
-            "jp": "{授業|じゅぎょう}のたびに、分からなかった表現をノートに記録します。",
-            "vi": "Mỗi buổi học, tôi đều ghi lại những cách diễn đạt chưa hiểu vào sổ.",
+            "jp": "{授業|じゅぎょう}のたびに、分からなかった{表現|ひょうげん}をノートに{記録|きろく}しています。",
+            "vi": "Buổi học nào tôi cũng ghi vào vở những cách diễn đạt mình chưa hiểu.",
+            "audio": null
+          },
+          {
+            "jp": "この参考書を開くたびに、最初のページに書いた{目標|もくひょう}を読み直す。",
+            "vi": "Mỗi lần mở cuốn sách tham khảo này, tôi lại đọc lại mục tiêu đã viết ở trang đầu.",
+            "audio": null
+          },
+          {
+            "jp": "小テストのたびに、間違えた単語を{単語帳|たんごちょう}に書き足している。",
+            "vi": "Sau mỗi bài kiểm tra nhỏ, tôi lại ghi thêm những từ mình làm sai vào sổ từ vựng.",
             "audio": null
           }
         ]
@@ -124,12 +803,22 @@
       {
         "id": "while-still",
         "pattern": "〜うちに",
-        "vi": "Trong khi còn … thì tranh thủ …",
-        "explain": "Vている／Vない, động từ chỉ trạng thái (ある, いる, できる…), tính từ い, tính từ な + な, hoặc N + の, rồi thêm うちに. Trong bài này, dùng để tranh thủ làm việc gì trước khi hoàn cảnh thay đổi. Với động từ hành động ở thể từ điển (行く, 聞く…), うちに không mang nghĩa tranh thủ.",
+        "vi": "Tranh thủ khi còn …",
+        "explain": "Cách nối: động từ chỉ trạng thái ở thể từ điển (ある、いる、できる…) hoặc Vている + うちに; Aい + うちに; Aな + な + うちに; N + の + うちに. Nghĩa: tranh thủ làm khi trạng thái ở vế trước vẫn còn, vì sau đó sẽ khó làm hoặc không làm được nữa. Vế sau thường là ý chí hoặc lời khuyên: 〜よう、〜ておく、〜たほうがいい. Khác 〜あいだに (N4): あいだに chỉ một việc xảy ra trong khoảng thời gian có đầu có cuối, không có ý tranh thủ. Vている + うちに còn có nghĩa \"đang … thì bất giác …\": 本を読んでいるうちに{眠|ねむ}くなった. Dạng Vない + うちに học riêng ở mẫu 〜ないうちに. Dùng được cả khi nói lẫn viết.",
         "examples": [
           {
             "jp": "まだ時間があるうちに、来週の予定を確認しましょう。",
             "vi": "Tranh thủ lúc còn thời gian, mình kiểm tra lịch tuần tới nhé.",
+            "audio": null
+          },
+          {
+            "jp": "頭がすっきりしている朝のうちに、難しい{課題|かだい}を{片付|かたづ}けるようにしている。",
+            "vi": "Tôi cố gắng xử lý những bài tập khó vào buổi sáng, khi đầu óc còn tỉnh táo.",
+            "audio": null
+          },
+          {
+            "jp": "習ったばかりの{表現|ひょうげん}は、覚えているうちに例文を作ってみるといい。",
+            "vi": "Cách diễn đạt vừa học thì nên tranh thủ đặt câu ví dụ khi còn nhớ.",
             "audio": null
           }
         ]
@@ -137,12 +826,22 @@
       {
         "id": "on-the-way",
         "pattern": "〜ついでに",
-        "vi": "Nhân tiện làm thêm việc khác",
-        "explain": "V thể từ điển, Vた hoặc N + の + ついでに. Vế đầu là việc chính, vế sau là việc làm thêm cho tiện.",
+        "vi": "Nhân tiện …, làm thêm việc khác",
+        "explain": "Cách nối: V thể từ điển hoặc Vた + ついでに; N + の + ついでに, với N là danh từ chỉ hành động (買い物、{散歩|さんぽ}、{出張|しゅっちょう}…). Nghĩa: nhân dịp làm việc chính ở vế trước, làm thêm việc phụ ở vế sau cho tiện. ついでに cũng đứng được ở đầu câu: ついでに、これもお願い。 Khác 〜{途中|とちゅう}で: {途中|とちゅう}で chỉ chỗ hoặc lúc đang giữa đường, chưa đến nơi, và không có ý làm thêm việc phụ. Dùng nhiều trong hội thoại hằng ngày.",
         "examples": [
           {
             "jp": "図書館へ行くついでに、近くの店でノートを買います。",
-            "vi": "Nhân tiện đến thư viện, tôi sẽ mua sổ ở cửa hàng gần đó.",
+            "vi": "Nhân tiện đến thư viện, tôi sẽ mua vở ở cửa hàng gần đó.",
+            "audio": null
+          },
+          {
+            "jp": "先生に{課題|かだい}を出しに行ったついでに、次回の資料ももらってきた。",
+            "vi": "Nhân tiện đi nộp bài cho thầy, tôi lấy luôn tài liệu của buổi sau.",
+            "audio": null
+          },
+          {
+            "jp": "{散歩|さんぽ}のついでに、駅前の本屋で参考書を見てきた。",
+            "vi": "Nhân tiện đi dạo, tôi ghé hiệu sách trước ga xem sách tham khảo.",
             "audio": null
           }
         ]
@@ -151,11 +850,113 @@
         "id": "arrangement",
         "pattern": "〜ことになっている",
         "vi": "Theo quy định hoặc lịch đã định",
-        "explain": "V thể từ điển hoặc Vない + ことになっている. Mẫu này mô tả quy định hoặc sắp xếp đang có hiệu lực.",
+        "explain": "Cách nối: V thể từ điển hoặc Vない + ことになっている. Nghĩa: theo quy định, nội quy hoặc lịch đã được định sẵn, thường do trường, công ty hay nhóm quyết định, và đang có hiệu lực. Khác 〜ことになる (N4): ことになった báo một việc vừa được quyết định; ことになっている là trạng thái đã định từ trước. Khác 〜ことにしている: ことにしている là nguyên tắc tự mình đặt ra. Hay gặp trong thông báo, nội quy và khi giải thích quy định; dạng lịch sự là 〜ことになっております.",
         "examples": [
           {
-            "jp": "このクラスでは、毎週金曜日までにレポートを提出することになっています。",
+            "jp": "このクラスでは、毎週金曜日までにレポートを{提出|ていしゅつ}することになっています。",
             "vi": "Theo quy định của lớp này, mỗi tuần phải nộp báo cáo muộn nhất vào thứ Sáu.",
+            "audio": null
+          },
+          {
+            "jp": "欠席する場合は、前の日までに{担当|たんとう}の先生にメールで{連絡|れんらく}することになっている。",
+            "vi": "Theo quy định, nếu vắng mặt thì phải báo cho giáo viên phụ trách bằng email muộn nhất vào hôm trước.",
+            "audio": null
+          },
+          {
+            "jp": "来週の勉強会では、わたしが最初に発表することになっている。",
+            "vi": "Theo lịch đã định, ở buổi học nhóm tuần sau tôi là người thuyết trình đầu tiên.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "before-it-changes",
+        "pattern": "〜ないうちに",
+        "vi": "Trước khi … (kẻo tình hình thay đổi)",
+        "explain": "Cách nối: Vない + うちに. Nghĩa: làm ngay trước khi một việc không mong muốn xảy ra (quên mất, trời tối, đồ ăn nguội, hết hạn…), kẻo đến lúc đó thì đã muộn. ない ở đây không mang nghĩa phủ định: 忘れないうちに gần nghĩa với \"trước khi quên\". Khác 〜前に (N5): 前に chỉ thứ tự trước sau, trung tính; 〜ないうちに nhấn mạnh sự gấp gáp và nỗi lo tình hình sẽ thay đổi. Vế sau thường là ý chí hoặc lời khuyên. Dùng được cả khi nói lẫn viết.",
+        "examples": [
+          {
+            "jp": "忘れないうちに、今日習った{表現|ひょうげん}をノートにまとめておこう。",
+            "vi": "Tranh thủ ghi tóm tắt những cách diễn đạt học hôm nay vào vở trước khi quên.",
+            "audio": null
+          },
+          {
+            "jp": "暗くならないうちに、図書館から帰ろう。",
+            "vi": "Về từ thư viện thôi, kẻo trời tối.",
+            "audio": null
+          },
+          {
+            "jp": "やる気がなくならないうちに、明日からの計画を{手帳|てちょう}に書いてしまおう。",
+            "vi": "Viết luôn kế hoạch từ ngày mai vào sổ tay đi, kẻo hết hứng.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "redo",
+        "pattern": "Vます＋直す",
+        "vi": "Làm lại cho đúng hoặc tốt hơn",
+        "explain": "Cách nối: V thể ます bỏ ます + 直す (書き直す、解き直す、見直す…); cả cụm chia như động từ nhóm I: 書き直して、書き直した. Nghĩa: làm lại một lần nữa để sửa chỗ sai hoặc làm cho tốt hơn. Khác もう一度 + V: もう一度 chỉ lặp lại hành động, không nhất thiết có ý sửa; Vます + 直す luôn ngầm ý lần trước chưa đạt. やり直す là làm lại từ đầu. 見直す có thêm nghĩa \"rà soát lại\" và \"đánh giá lại theo hướng tốt hơn\". Dùng được cả khi nói lẫn viết.",
+        "examples": [
+          {
+            "jp": "先生に直してもらったところを確認して、レポートを書き直しました。",
+            "vi": "Tôi xem lại những chỗ thầy đã sửa rồi viết lại bản báo cáo.",
+            "audio": null
+          },
+          {
+            "jp": "{計算|けいさん}が合わないので、最初から解き直してみます。",
+            "vi": "Phép tính không khớp nên tôi sẽ thử giải lại từ đầu.",
+            "audio": null
+          },
+          {
+            "jp": "{三日坊主|みっかぼうず}で終わった計画を、もっと小さな{目標|もくひょう}で立て直した。",
+            "vi": "Tôi lập lại kế hoạch từng bỏ dở sau vài ngày, lần này với mục tiêu nhỏ hơn.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "personal-rule",
+        "pattern": "〜ことにしている",
+        "vi": "Tự đặt thành thói quen, nguyên tắc riêng",
+        "explain": "Cách nối: V thể từ điển hoặc Vない + ことにしている. Nghĩa: bản thân đã quyết định và đang giữ việc đó thành thói quen hoặc nguyên tắc riêng. Khác 〜ことになっている: quy định đến từ bên ngoài (trường, công ty, luật). Khác 〜ことにした: chỉ việc vừa quyết định, chưa nói đến việc đã duy trì. Thường dùng để nói về mình; nói về người khác thì thêm 〜そうだ hoặc 〜らしい. Trung tính, dùng được cả khi nói lẫn viết.",
+        "examples": [
+          {
+            "jp": "寝る前の三十分は、スマホを見ないことにしている。",
+            "vi": "Tôi đặt nguyên tắc không xem điện thoại trong 30 phút trước khi ngủ.",
+            "audio": null
+          },
+          {
+            "jp": "毎朝、ニュースを日本語で一本聞くことにしています。",
+            "vi": "Sáng nào tôi cũng nghe một bản tin bằng tiếng Nhật, đó là thói quen tôi tự đặt.",
+            "audio": null
+          },
+          {
+            "jp": "新しい単語は、その日のうちに例文を一つ作ることにしている。",
+            "vi": "Với từ mới, tôi có nguyên tắc đặt một câu ví dụ ngay trong ngày.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "after-interval",
+        "pattern": "〜ぶり(に)",
+        "vi": "Sau (khoảng thời gian) … mới lại …",
+        "explain": "Cách nối: số + đơn vị thời gian (時間、日、週間、か月、年) + ぶりに + V; hoặc + ぶりの + N (三年ぶりの{再会|さいかい}). Nghĩa: sau một khoảng thời gian, thường là khá dài, mới lại làm hoặc mới lại xảy ra; người nói thường kèm cảm xúc vui, ngạc nhiên hoặc hồi hộp. Khác {久|ひさ}しぶり (N5): {久|ひさ}しぶり là cách nói cố định, không nói rõ bao lâu; 〜ぶり gắn với con số cụ thể: 三年ぶりに. Không dùng cho khoảng thời gian ngắn, bình thường. Dùng được cả khi nói lẫn viết, hay gặp trong tin tức: 十年ぶりの大雪.",
+        "examples": [
+          {
+            "jp": "二週間ぶりに勉強会に出席したら、みんなの日本語が上手になっていて{驚|おどろ}いた。",
+            "vi": "Hai tuần mới đi học nhóm lại, tôi ngạc nhiên vì tiếng Nhật của mọi người đã giỏi lên.",
+            "audio": null
+          },
+          {
+            "jp": "半年ぶりの試験なので、少し{緊張|きんちょう}している。",
+            "vi": "Nửa năm rồi mới đi thi lại nên tôi hơi hồi hộp.",
+            "audio": null
+          },
+          {
+            "jp": "引っ越しで忙しかったので、三日ぶりに{単語帳|たんごちょう}を開いた。",
+            "vi": "Vì bận chuyển nhà nên ba ngày rồi tôi mới mở lại sổ từ vựng.",
             "audio": null
           }
         ]
@@ -169,26 +970,209 @@
         "vi": "Bài 1 · Kế hoạch và thói quen học tập"
       },
       {
-        "id": "schedule",
+        "id": "plan-1",
         "type": "vocab",
-        "refs": ["word-1", "word-2", "word-3", "word-4", "word-5", "word-6"]
+        "refs": [
+          "word-1",
+          "word-13",
+          "word-14",
+          "word-15",
+          "word-16",
+          "word-17",
+          "word-18",
+          "word-19"
+        ]
       },
       {
-        "id": "study",
+        "id": "plan-2",
         "type": "vocab",
-        "refs": ["word-7", "word-8", "word-9", "word-10", "word-11", "word-12"]
+        "refs": [
+          "word-20",
+          "word-21",
+          "word-22",
+          "word-23",
+          "word-24",
+          "word-25",
+          "word-26",
+          "word-27"
+        ]
+      },
+      {
+        "id": "change-1",
+        "type": "vocab",
+        "refs": [
+          "word-2",
+          "word-3",
+          "word-4",
+          "word-28",
+          "word-29",
+          "word-30",
+          "word-31",
+          "word-32"
+        ]
+      },
+      {
+        "id": "change-2",
+        "type": "vocab",
+        "refs": [
+          "word-33",
+          "word-34",
+          "word-35",
+          "word-36",
+          "word-37",
+          "word-38",
+          "word-39",
+          "word-40"
+        ]
+      },
+      {
+        "id": "deadline-1",
+        "type": "vocab",
+        "refs": [
+          "word-8",
+          "word-11",
+          "word-41",
+          "word-42",
+          "word-43",
+          "word-44",
+          "word-45",
+          "word-46"
+        ]
+      },
+      {
+        "id": "deadline-2",
+        "type": "vocab",
+        "refs": [
+          "word-47",
+          "word-48",
+          "word-49",
+          "word-50",
+          "word-51",
+          "word-52",
+          "word-53",
+          "word-54"
+        ]
+      },
+      {
+        "id": "habit-1",
+        "type": "vocab",
+        "refs": [
+          "word-5",
+          "word-6",
+          "word-7",
+          "word-55",
+          "word-56",
+          "word-57",
+          "word-58",
+          "word-59"
+        ]
+      },
+      {
+        "id": "habit-2",
+        "type": "vocab",
+        "refs": [
+          "word-60",
+          "word-61",
+          "word-62",
+          "word-63",
+          "word-64",
+          "word-65",
+          "word-66",
+          "word-67"
+        ]
+      },
+      {
+        "id": "review-1",
+        "type": "vocab",
+        "refs": [
+          "word-12",
+          "word-68",
+          "word-69",
+          "word-70",
+          "word-71",
+          "word-72",
+          "word-73",
+          "word-74"
+        ]
+      },
+      {
+        "id": "review-2",
+        "type": "vocab",
+        "refs": [
+          "word-75",
+          "word-76",
+          "word-77",
+          "word-78",
+          "word-79",
+          "word-80",
+          "word-81",
+          "word-82"
+        ]
+      },
+      {
+        "id": "class-1",
+        "type": "vocab",
+        "refs": [
+          "word-9",
+          "word-10",
+          "word-83",
+          "word-84",
+          "word-85",
+          "word-86",
+          "word-87",
+          "word-88"
+        ]
+      },
+      {
+        "id": "class-2",
+        "type": "vocab",
+        "refs": [
+          "word-89",
+          "word-90",
+          "word-91",
+          "word-92",
+          "word-93",
+          "word-94",
+          "word-95",
+          "word-96"
+        ]
       },
       {
         "id": "kanji",
         "type": "table",
-        "title": "Nhận mặt chữ qua từ",
+        "title": "Kanji của bài (1/2)",
         "columns": ["Chữ và âm Hán Việt", "Từ", "Cách đọc"],
         "rows": [
-          ["確 · Xác / 認 · Nhận", "確認", "かくにん"],
-          ["連 · Liên", "連絡", "れんらく"],
-          ["慣 · Quán", "習慣", "しゅうかん"],
-          ["続 · Tục", "続ける", "つづける"],
-          ["遅 · Trì", "遅刻", "ちこく"]
+          ["予 · Dự", "予定、予習", "よてい、よしゅう"],
+          ["刻 · Khắc", "遅刻、時刻", "ちこく、じこく"],
+          ["変 · Biến", "変更、変わる", "へんこう、かわる"],
+          ["定 · Định", "予定、決定", "よてい、けってい"],
+          ["慣 · Quán", "習慣、慣れる", "しゅうかん、なれる"],
+          ["更 · Canh", "更新、夜更かし", "こうしん、よふかし"],
+          ["直 · Trực", "見直す、直接", "みなおす、ちょくせつ"],
+          ["確 · Xác", "確認、確かめる", "かくにん、たしかめる"],
+          ["続 · Tục", "続ける、継続", "つづける、けいぞく"],
+          ["認 · Nhận", "確認、認める", "かくにん、みとめる"],
+          ["資 · Tư", "資料、資格", "しりょう、しかく"]
+        ]
+      },
+      {
+        "id": "kanji-2",
+        "type": "table",
+        "title": "Kanji của bài (2/2)",
+        "columns": ["Chữ và âm Hán Việt", "Từ", "Cách đọc"],
+        "rows": [
+          ["連 · Liên", "連絡、連続", "れんらく、れんぞく"],
+          ["遅 · Trì", "遅刻、遅れる", "ちこく、おくれる"],
+          ["次 · Thứ", "次回、次", "じかい、つぎ"],
+          ["番 · Phiên", "順番、当番", "じゅんばん、とうばん"],
+          ["初 · Sơ", "最初、初めて", "さいしょ、はじめて"],
+          ["最 · Tối", "最終、最近", "さいしゅう、さいきん"],
+          ["期 · Kỳ", "期間、期限、学期", "きかん、きげん、がっき"],
+          ["調 · Điều", "調整、調べる", "ちょうせい、しらべる"],
+          ["解 · Giải", "理解、解く、解答", "りかい、とく、かいとう"],
+          ["忘 · Vong", "忘れる、忘れ物", "わすれる、わすれもの"],
+          ["覚 · Giác", "覚える、目覚まし時計", "おぼえる、めざましどけい"]
         ]
       },
       {
@@ -197,9 +1181,21 @@
         "ref": "each-time"
       },
       {
+        "id": "example-each-time",
+        "type": "example",
+        "ref": "each-time",
+        "reveal": true
+      },
+      {
         "id": "slide-change",
         "type": "grammar",
         "ref": "while-still"
+      },
+      {
+        "id": "example",
+        "type": "example",
+        "ref": "while-still",
+        "reveal": true
       },
       {
         "id": "slide-choice",
@@ -207,21 +1203,123 @@
         "ref": "on-the-way"
       },
       {
+        "id": "example-on-the-way",
+        "type": "example",
+        "ref": "on-the-way",
+        "reveal": true
+      },
+      {
         "id": "slide-arrangement",
         "type": "grammar",
         "ref": "arrangement"
       },
       {
-        "id": "reading",
-        "type": "note",
-        "title": "Đọc để tìm điều thay đổi",
-        "body": "【勉強会のお知らせ】今週は教室が使えないため、木曜日の勉強会をオンラインで行います。開始はいつも通り午後七時です。資料は当日の正午までに共有します。参加できない人は水曜日までに連絡してください。\n\nGạch chân điều thay đổi, thông tin giữ nguyên và hạn cần phản hồi."
+        "id": "example-arrangement",
+        "type": "example",
+        "ref": "arrangement",
+        "reveal": true
       },
       {
-        "id": "example",
+        "id": "slide-before",
+        "type": "grammar",
+        "ref": "before-it-changes"
+      },
+      {
+        "id": "example-before",
         "type": "example",
-        "ref": "while-still",
+        "ref": "before-it-changes",
         "reveal": true
+      },
+      {
+        "id": "slide-redo",
+        "type": "grammar",
+        "ref": "redo"
+      },
+      {
+        "id": "example-redo",
+        "type": "example",
+        "ref": "redo",
+        "reveal": true
+      },
+      {
+        "id": "slide-rule",
+        "type": "grammar",
+        "ref": "personal-rule"
+      },
+      {
+        "id": "example-rule",
+        "type": "example",
+        "ref": "personal-rule",
+        "reveal": true
+      },
+      {
+        "id": "slide-interval",
+        "type": "grammar",
+        "ref": "after-interval"
+      },
+      {
+        "id": "example-interval",
+        "type": "example",
+        "ref": "after-interval",
+        "reveal": true
+      },
+      {
+        "id": "contrast",
+        "type": "table",
+        "title": "Phân biệt các mẫu dễ nhầm",
+        "columns": ["Mẫu", "Ý chính", "Ví dụ"],
+        "rows": [
+          ["〜たびに", "Lần nào … cũng …", "試験のたびに{緊張|きんちょう}する。"],
+          ["〜とき", "Một thời điểm, có thể chỉ một lần", "試験のとき、ペンを忘れた。"],
+          ["〜うちに", "Tranh thủ khi trạng thái còn", "明るいうちに帰ろう。"],
+          [
+            "〜あいだに",
+            "Trong khoảng thời gian, không có ý tranh thủ",
+            "{留守|るす}のあいだに{荷物|にもつ}が{届|とど}いた。"
+          ],
+          ["〜ないうちに", "Trước khi điều không muốn xảy ra", "暗くならないうちに帰ろう。"],
+          ["〜前に", "Chỉ thứ tự trước sau", "寝る前に{歯|は}を{磨|みが}く。"],
+          ["〜ついでに", "Nhân tiện việc chính, làm thêm việc phụ", "買い物のついでに銀行へ行く。"],
+          [
+            "〜{途中|とちゅう}で",
+            "Đang giữa đường, chưa đến nơi",
+            "学校へ行く{途中|とちゅう}で雨が降ってきた。"
+          ],
+          [
+            "〜ことになっている",
+            "Quy định, lịch do bên ngoài định sẵn",
+            "{寮|りょう}では十時までに帰ることになっている。"
+          ],
+          ["〜ことにしている", "Nguyên tắc tự đặt và đang giữ", "毎朝三十分走ることにしている。"],
+          [
+            "〜ことになった",
+            "Việc vừa được quyết định",
+            "来月から{大阪|おおさか}で働くことになった。"
+          ],
+          [
+            "〜ぶりに／{久|ひさ}しぶりに",
+            "Sau khoảng thời gian cụ thể / không nói rõ bao lâu",
+            "三年ぶりに国へ帰った。"
+          ]
+        ]
+      },
+      {
+        "id": "reading",
+        "type": "note",
+        "title": "Đọc thông báo: điều gì thay đổi?",
+        "body": "【勉強会のお知らせ】\n毎週木曜日の勉強会ですが、今週はいつもの２{階|かい}の教室が工事で使えないため、図書館３{階|がい}のグループ学習室で行います。開始時間は変わらず、午後７時です。\n発表する人は、これまでどおり、使う資料を前の日の正午までにメールで送ってください。こちらでまとめて{印刷|いんさつ}しておきます。\n参加できない人は、水曜日までに{連絡|れんらく}してください。\n\nGạch chân điều thay đổi, điều giữ nguyên, ai phải làm gì và trước hạn nào."
+      },
+      {
+        "id": "reading-email",
+        "type": "note",
+        "title": "Đọc email: hạn nộp và cách nộp lại",
+        "body": "{件名|けんめい}：{期末|きまつ}レポートの{提出|ていしゅつ}について\n\n{中級|ちゅうきゅう}クラスの皆さん\n\n先週お知らせしたとおり、{期末|きまつ}レポートの{締|し}め{切|き}りは12月15日（金）午後5時です。ファイルをメールに{添付|てんぷ}して、このアドレスに送ってください。\nもう{提出|ていしゅつ}した人も、{締|し}め{切|き}りまでなら何度でも出し直してかまいません。その場合は、ファイル名の最後に「{修正|しゅうせい}」と書いてください。最後に{届|とど}いたものを読みます。\n{締|し}め{切|き}りに間に合いそうにない人は、理由を書いて、13日（水）までに{連絡|れんらく}してください。\n\n山田\n\nTìm hạn nộp, cách nộp, cách nộp lại bản đã sửa và việc phải làm nếu không kịp hạn."
+      },
+      {
+        "id": "reading-column",
+        "type": "note",
+        "title": "Đọc bài viết ngắn: đổi cách học",
+        "body": "以前は{通勤|つうきん}中に新しい単語ばかり覚えていたが、{翌週|よくしゅう}にはほとんど忘れていた。そこで、新しい単語を一日に五つまでにし、その代わり前日に間違えた単語を見直すようにした。一か月後、短い記事なら辞書を見る回数が{減|へ}った。\n\nNgười viết gặp vấn đề gì, đã đổi cách học thế nào sau そこで, và kết quả ra sao?"
       },
       {
         "id": "dialogue",
@@ -232,12 +1330,75 @@
           {
             "speaker": "Mai",
             "jp": "このクラスでは、金曜日までに資料を確認することになっているよ。",
-            "vi": "Theo quy định của lớp, phải kiểm tra tài liệu muộn nhất vào thứ Sáu."
+            "vi": "Theo quy định của lớp, phải xem tài liệu muộn nhất vào thứ Sáu đấy."
           },
           {
             "speaker": "An",
             "jp": "じゃ、今時間があるうちに確認しておくね。",
             "vi": "Vậy mình tranh thủ xem ngay lúc đang có thời gian nhé."
+          },
+          {
+            "speaker": "Mai",
+            "jp": "ついでに、来週の発表の{順番|じゅんばん}も見ておいて。",
+            "vi": "Nhân tiện, xem luôn thứ tự thuyết trình tuần sau nhé."
+          },
+          {
+            "speaker": "An",
+            "jp": "あ、わたし三番目だ。下書き、まだ半分しか書いてない……。",
+            "vi": "Ôi, mình thứ ba. Bản nháp mới viết được một nửa…"
+          },
+          {
+            "speaker": "Mai",
+            "jp": "忘れないうちに、{締|し}め{切|き}りを{手帳|てちょう}に書いておいたら？",
+            "vi": "Hay cậu ghi hạn chót vào sổ tay luôn đi, kẻo quên?"
+          },
+          {
+            "speaker": "An",
+            "jp": "そうする。また{締|し}め{切|き}りぎりぎりになるのはいやだから。",
+            "vi": "Ừ, mình làm vậy. Mình không muốn lại sát hạn mới xong nữa."
+          }
+        ]
+      },
+      {
+        "id": "dialogue-review",
+        "type": "dialogue",
+        "title": "Hỏi bạn cách ôn từ vựng",
+        "reveal": false,
+        "lines": [
+          {
+            "speaker": "Linh",
+            "jp": "最近、単語が{全然|ぜんぜん}覚えられなくて……。何かコツある？",
+            "vi": "Dạo này mình chẳng nhớ nổi từ nào… Cậu có mẹo gì không?"
+          },
+          {
+            "speaker": "Sato",
+            "jp": "{僕|ぼく}は、新しい単語は寝る前に一回、次の朝にもう一回見ることにしてるよ。",
+            "vi": "Mình thì có nguyên tắc: từ mới xem một lần trước khi ngủ, sáng hôm sau xem lại một lần nữa."
+          },
+          {
+            "speaker": "Linh",
+            "jp": "朝も？大変じゃない？",
+            "vi": "Cả buổi sáng nữa à? Không mệt sao?"
+          },
+          {
+            "speaker": "Sato",
+            "jp": "五分だけだよ。それに、テストのたびに、間違えた単語を{単語帳|たんごちょう}に書き出してるんだ。",
+            "vi": "Chỉ năm phút thôi. Với lại, sau mỗi bài kiểm tra, mình ghi những từ làm sai vào sổ từ vựng."
+          },
+          {
+            "speaker": "Linh",
+            "jp": "なるほど。わたし、{単語帳|たんごちょう}を開くの、二週間ぶりかも。",
+            "vi": "Ra vậy. Mình chắc phải hai tuần rồi mới mở lại sổ từ vựng."
+          },
+          {
+            "speaker": "Sato",
+            "jp": "じゃ、今日から一緒にやろうよ。{三日坊主|みっかぼうず}にならないように、毎晩{連絡|れんらく}し合おう。",
+            "vi": "Vậy từ hôm nay mình cùng làm nhé. Để khỏi bỏ dở giữa chừng, tối nào mình cũng nhắn cho nhau."
+          },
+          {
+            "speaker": "Linh",
+            "jp": "いいね。やる気があるうちに始めよう！",
+            "vi": "Hay đấy. Tranh thủ lúc còn hứng thì bắt đầu thôi!"
           }
         ]
       },
@@ -247,151 +1408,543 @@
         "ref": "grammar-arrangement"
       },
       {
+        "id": "quiz-rule",
+        "type": "quiz",
+        "ref": "grammar-rule"
+      },
+      {
         "id": "listening",
         "type": "note",
-        "title": "Nghe chuyển tiếp từ N4",
-        "body": "Hai câu nghe ôn lại cách phân biệt thông tin ban đầu hoặc thường lệ với thông tin cuối cùng. Khi nghe, ghi lại cả hai trước khi chọn."
+        "title": "Nghe: phân biệt thông tin cũ và thông tin cuối cùng",
+        "body": "Hai câu nghe chuyển tiếp từ N4 luyện cách phân biệt thông tin ban đầu hoặc thường lệ với thông tin được chốt cuối cùng. Khi nghe, ghi lại cả hai trước khi chọn.\n\nỞ đề N3, {課題理解|かだいりかい} hỏi việc phải làm trước tiên hoặc tiếp theo; ポイント理解 hỏi lý do, cảm xúc; {概要理解|がいようりかい} hỏi ý chính và chỉ đọc lựa chọn trong audio; {即時応答|そくじおうとう} chọn câu đáp hợp nhất ngay sau một câu nói.",
+        "teacherNotes": "Bài có 6 câu nghe: 2 câu chuyển tiếp từ N4 và 4 câu N3 (課題理解, ポイント理解, 概要理解, 即時応答). Kịch bản và audio của 4 câu N3 ở content/listening/n3-units.json."
       }
     ],
     "questions": [
       {
         "id": "reading-kakunin",
         "type": "choice",
-        "prompt": "予定を確認しました。「確認」の読み方はどれですか。",
-        "options": ["かくねん", "かくにん", "がくにん", "こうにん"],
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "来週の予定が変わっていないか、もう一度[[確認]]してください。",
+        "options": ["かくねん", "かくにん", "がくにん", "かっくにん"],
         "answer": [1],
-        "explain": "確認 đọc là かくにん, nghĩa là xác nhận hoặc kiểm tra.",
+        "explain": "確認（かくにん）: xác nhận, kiểm tra lại. 確 đọc かく (không đục), 認 đọc にん. Câu: Hãy kiểm tra lại một lần nữa xem lịch tuần sau có thay đổi không. かくねん đọc nhầm にん thành ねん; がくにん thêm dấu đục vào 確; かっくにん thêm âm ngắt っ không có.",
         "points": 1,
         "tags": ["n3-unit-01", "jlpt:n3", "kanji-reading"]
       },
       {
         "id": "reading-keizoku",
         "type": "choice",
-        "prompt": "{練習|れんしゅう}を続けます。「続けます」の読み方はどれですか。",
-        "options": ["つづけます", "つつけます", "とどけます", "つなげます"],
-        "answer": [0],
-        "explain": "続ける đọc là つづける, nghĩa là duy trì hoặc tiếp tục.",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "毎日少しずつでも、{練習|れんしゅう}を[[続けて]]いくことが大切だ。",
+        "options": ["つずけて", "つつけて", "つづけて", "つづげて"],
+        "answer": [2],
+        "explain": "続ける（つづける）: tiếp tục, duy trì. Âm thứ hai viết là づ (つづく, つづける), không viết ず. Câu: Dù chỉ một chút mỗi ngày, việc duy trì luyện tập là quan trọng. つずけて viết sai ず thay cho づ; つつけて thiếu dấu đục; つづげて thêm dấu đục vào け.",
         "points": 1,
         "tags": ["n3-unit-01", "jlpt:n3", "kanji-reading"]
       },
       {
+        "id": "reading-chikoku",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "電車が止まってしまい、{授業|じゅぎょう}に[[遅刻]]した。",
+        "options": ["ちこく", "ちっこく", "じこく", "ちこう"],
+        "answer": [0],
+        "explain": "遅刻（ちこく）: đến muộn. 遅 đọc ち, 刻 đọc こく. Câu: Tàu điện dừng chạy nên tôi đã đến lớp muộn. ちっこく thêm âm ngắt っ; じこく là cách đọc của 時刻 (giờ), không phải 遅刻; ちこう đọc nhầm こく thành trường âm こう.",
+        "points": 1,
+        "tags": ["n3-unit-01", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "reading-yoshuu",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "{授業|じゅぎょう}の前に[[予習]]しておくと、先生の説明がよく分かる。",
+        "options": ["よしゅ", "よっしゅう", "よじゅう", "よしゅう"],
+        "answer": [3],
+        "explain": "予習（よしゅう）: chuẩn bị bài trước. 予 đọc よ, 習 đọc しゅう (trường âm). Câu: Nếu chuẩn bị bài trước giờ học thì sẽ hiểu rõ lời giảng của thầy cô. よしゅ thiếu trường âm; よっしゅう thêm âm ngắt っ; よじゅう thêm dấu đục vào しゅう.",
+        "points": 1,
+        "tags": ["n3-unit-01", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "reading-gakki",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "新しい[[学期]]が始まる前に、一年の{目標|もくひょう}を決めた。",
+        "options": ["がくき", "がっき", "かっき", "がき"],
+        "answer": [1],
+        "explain": "学期（がっき）: học kỳ. 学 (がく) đứng trước き nên く thành âm ngắt っ: がく＋き → がっき. Câu: Trước khi học kỳ mới bắt đầu, tôi đã đặt mục tiêu cho cả năm. がくき không biến âm; かっき mất dấu đục của 学; がき thiếu âm ngắt っ.",
+        "points": 1,
+        "tags": ["n3-unit-01", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "reading-jikai",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "[[次回]]の勉強会は、図書館の{会議室|かいぎしつ}で行います。",
+        "options": ["しかい", "つぎかい", "じかい", "じがい"],
+        "answer": [2],
+        "explain": "次回（じかい）: lần tới. 次 đọc âm On じ, 回 đọc かい. Câu: Buổi học nhóm lần tới sẽ tổ chức ở phòng họp của thư viện. しかい mất dấu đục (しかい là {司会|しかい}: dẫn chương trình); つぎかい ghép âm Kun つぎ với âm On かい, không có từ này; じがい thêm dấu đục vào かい.",
+        "points": 1,
+        "tags": ["n3-unit-01", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "write-shiryou",
+        "type": "choice",
+        "instruction": "問題２　＿＿＿のことばを漢字で書くとき、最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "会議で使う[[しりょう]]を、前の日までに{準備|じゅんび}しておく。",
+        "options": ["資料", "費料", "資科", "貸料"],
+        "answer": [0],
+        "explain": "しりょう = 資料: tài liệu. 資 (Tư: vốn) + 料 (Liệu). Câu: Chuẩn bị sẵn tài liệu dùng trong cuộc họp từ hôm trước. 費 (Phí) và 貸 (Thải: cho mượn) cũng có 貝 ở dưới nhưng phần trên khác 次; 科 (Khoa) có bộ 禾 bên trái, còn 料 có bộ 米.",
+        "points": 1,
+        "tags": ["n3-unit-01", "jlpt:n3", "orthography"]
+      },
+      {
+        "id": "write-henkou",
+        "type": "choice",
+        "instruction": "問題２　＿＿＿のことばを漢字で書くとき、最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "会議の時間を[[へんこう]]したいときは、早めに{連絡|れんらく}してください。",
+        "options": ["恋更", "変便", "恋便", "変更"],
+        "answer": [3],
+        "explain": "へんこう = 変更: thay đổi (lịch, nội dung đã định). Câu: Khi muốn đổi giờ họp, hãy báo sớm. 恋 (Luyến: yêu) cũng có 亦 ở trên nhưng dưới là 心, còn 変 dưới là 夂; 便 (Tiện) có thêm bộ 亻 bên trái 更.",
+        "points": 1,
+        "tags": ["n3-unit-01", "jlpt:n3", "orthography"]
+      },
+      {
+        "id": "write-wasureru",
+        "type": "choice",
+        "instruction": "問題２　＿＿＿のことばを漢字で書くとき、最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "大切な約束を[[わすれない]]ように、{手帳|てちょう}に書いておく。",
+        "options": ["忙れない", "念れない", "忘れない", "亡れない"],
+        "answer": [2],
+        "explain": "わすれる = 忘れる: quên. 忘 = 亡 ở trên + 心 ở dưới. Câu: Ghi vào sổ tay để không quên cuộc hẹn quan trọng. 忙 (いそがしい: bận) có 忄 bên trái; 念 (Niệm) trên là 今; 亡 (Vong: mất) thiếu 心.",
+        "points": 1,
+        "tags": ["n3-unit-01", "jlpt:n3", "orthography"]
+      },
+      {
+        "id": "write-saisho",
+        "type": "choice",
+        "instruction": "問題２　＿＿＿のことばを漢字で書くとき、最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "[[さいしょ]]は難しかったが、だんだん慣れてきた。",
+        "options": ["取初", "最初", "最礼", "取礼"],
+        "answer": [1],
+        "explain": "さいしょ = 最初: ban đầu, đầu tiên. 最 = 日 trên 取; 初 = 衤 + 刀. Câu: Lúc đầu thì khó nhưng dần dần tôi đã quen. 取 (とる: lấy) thiếu 日 trên đầu; 礼 (Lễ) bên trái là 礻 một chấm và bên phải là 乚, không phải 刀.",
+        "points": 1,
+        "tags": ["n3-unit-01", "jlpt:n3", "orthography"]
+      },
+      {
         "id": "word-henkou",
         "type": "choice",
-        "prompt": "急な雨で、集合場所を駅の中に（　）した。",
-        "options": ["記録", "確認", "変更", "提出"],
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "急な雨で、集合場所を駅の中に（　　）した。",
+        "options": ["{記録|きろく}", "確認", "変更", "{提出|ていしゅつ}"],
         "answer": [2],
-        "explain": "集合場所を変更する là thay đổi địa điểm tập trung.",
+        "explain": "変更（へんこう）: thay đổi điều đã định. 場所を〜に変更する = đổi địa điểm sang chỗ khác. Câu: Vì mưa bất chợt nên đã đổi chỗ tập trung vào trong nhà ga. {記録|きろく} (ghi chép) và 確認 (xác nhận) không đi với 〜に để chỉ chỗ mới; {提出|ていしゅつ} (nộp) không hợp với 集合場所.",
         "points": 1,
         "tags": ["n3-unit-01", "jlpt:n3", "contextual"]
       },
       {
+        "id": "word-enki",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "台風が近づいているため、明日の試験は来週に（　　）になった。",
+        "options": ["{延期|えんき}", "{延長|えんちょう}", "欠席", "{提出|ていしゅつ}"],
+        "answer": [0],
+        "explain": "{延期|えんき}（えんき）: hoãn sang ngày khác. 来週に{延期|えんき}になる = bị dời sang tuần sau. Câu: Vì bão đang đến gần nên kỳ thi ngày mai được hoãn sang tuần sau. {延長|えんちょう} là kéo dài thời gian đang diễn ra (会議を一時間{延長|えんちょう}する), không dời ngày; 欠席 (vắng mặt) là việc của người, không phải của kỳ thi; {提出|ていしゅつ} (nộp) không hợp nghĩa.",
+        "points": 1,
+        "tags": ["n3-unit-01", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "word-mikkabouzu",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "毎朝ジョギングをすると決めたが、{結局|けっきょく}（　　）で終わってしまった。",
+        "options": ["早起き", "{日課|にっか}", "習慣", "{三日坊主|みっかぼうず}"],
+        "answer": [3],
+        "explain": "{三日坊主|みっかぼうず}（みっかぼうず）: cả thèm chóng chán, bỏ dở sau vài ngày. {三日坊主|みっかぼうず}で終わる là cách nói cố định. Câu: Tôi đã quyết sáng nào cũng chạy bộ, nhưng rốt cuộc chỉ được vài hôm rồi bỏ. 早起き (dậy sớm), {日課|にっか} (việc làm mỗi ngày), 習慣 (thói quen) đều nói việc được duy trì, trái với 終わってしまった.",
+        "points": 1,
+        "tags": ["n3-unit-01", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "word-yuusen",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "試験まであと一か月なので、アルバイトより勉強を（　　）することにした。",
+        "options": ["集中", "優先", "{整理|せいり}", "期待"],
+        "answer": [1],
+        "explain": "優先（ゆうせん）: ưu tiên. AよりBを優先する = ưu tiên B hơn A. Câu: Chỉ còn một tháng nữa là thi nên tôi quyết định ưu tiên việc học hơn việc làm thêm. 集中 đi với に (勉強に集中する), không đi với を; {整理|せいり} (sắp xếp gọn) và 期待 (kỳ vọng) không hợp nghĩa với 勉強を và không dùng để so sánh hai việc bằng より như vậy.",
+        "points": 1,
+        "tags": ["n3-unit-01", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "word-minitsukeru",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "毎日少しずつ{練習|れんしゅう}して、正しい発音を（　　）たい。",
+        "options": ["{身|み}につけ", "{書|か}き{直|なお}し", "{受|う}け{取|と}り", "{組|く}み"],
+        "answer": [0],
+        "explain": "{身|み}につける（みにつける）: học được, biến thành kỹ năng của mình. 発音を{身|み}につける = luyện được cách phát âm. Câu: Tôi muốn luyện mỗi ngày một chút để có được cách phát âm đúng. 書き直す (viết lại) dùng cho bài viết; 受け取る (nhận) dùng cho đồ vật, giấy tờ; 組む (lập, ghép) dùng cho lịch hay nhóm.",
+        "points": 1,
+        "tags": ["n3-unit-01", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "word-kigen",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "申し込みの（　　）が過ぎてしまったので、今回の試験は受けられない。",
+        "options": ["時刻", "{日課|にっか}", "{範囲|はんい}", "期限"],
+        "answer": [3],
+        "explain": "期限（きげん）: hạn chót. 申し込みの期限が過ぎる = quá hạn đăng ký. Câu: Đã quá hạn đăng ký nên tôi không thể dự kỳ thi lần này. 時刻 là giờ cụ thể (発車時刻), không nói hạn đăng ký; {日課|にっか} (việc làm hằng ngày) và {範囲|はんい} (phạm vi) không đi với 過ぎる theo nghĩa này.",
+        "points": 1,
+        "tags": ["n3-unit-01", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "word-chousei",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "メンバー全員が参加できるように、勉強会の日程を（　　）した。",
+        "options": ["更新", "{記録|きろく}", "{調整|ちょうせい}", "理解"],
+        "answer": [2],
+        "explain": "{調整|ちょうせい}（ちょうせい）: điều chỉnh cho khớp. 日程を{調整|ちょうせい}する = sắp xếp lại lịch cho mọi người cùng được. Câu: Tôi đã điều chỉnh lịch buổi học nhóm để tất cả thành viên đều tham gia được. 更新 là cập nhật hoặc gia hạn ({情報|じょうほう}を更新する); {記録|きろく} là ghi lại việc đã xảy ra; 理解 là hiểu, không làm thay đổi lịch.",
+        "points": 1,
+        "tags": ["n3-unit-01", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "para-shimekiri",
+        "type": "choice",
+        "instruction": "問題４　＿＿＿に意味が最も近いものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "レポートの[[{締|し}め{切|き}り]]は明日の正午だ。",
+        "options": [
+          "レポートを出す最後の時間は明日の正午だ。",
+          "レポートを書き始める時間は明日の正午だ。",
+          "レポートが返される時間は明日の正午だ。",
+          "レポートについて話し合う時間は明日の正午だ。"
+        ],
+        "answer": [0],
+        "explain": "{締|し}め{切|き}り（しめきり）: hạn chót = 出す最後の時間 (thời điểm cuối cùng để nộp). Câu: Hạn nộp báo cáo là 12 giờ trưa mai. Thời điểm bắt đầu viết, lúc được trả bài hay lúc thảo luận đều không phải hạn chót.",
+        "points": 1,
+        "tags": ["n3-unit-01", "jlpt:n3", "paraphrase"]
+      },
+      {
+        "id": "para-torikeshi",
+        "type": "choice",
+        "instruction": "問題４　＿＿＿に意味が最も近いものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "ホテルの予約を[[取り消した]]。",
+        "options": ["変更した", "確認した", "キャンセルした", "{延長|えんちょう}した"],
+        "answer": [2],
+        "explain": "取り消す（とりけす）: hủy = キャンセルする. Câu: Tôi đã hủy đặt phòng khách sạn. 変更した là đổi (ngày, phòng) nhưng vẫn giữ đặt phòng; 確認した là kiểm tra lại; {延長|えんちょう}した là kéo dài thêm ngày ở.",
+        "points": 1,
+        "tags": ["n3-unit-01", "jlpt:n3", "paraphrase"]
+      },
+      {
+        "id": "para-kotsukotsu",
+        "type": "choice",
+        "instruction": "問題４　＿＿＿に意味が最も近いものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "兄は毎日[[こつこつ]]勉強している。",
+        "options": ["急いで", "楽しそうに", "夜遅くまで", "少しずつまじめに"],
+        "answer": [3],
+        "explain": "こつこつ: chăm chỉ đều đặn từng chút = 少しずつまじめに. Câu: Anh tôi ngày nào cũng chăm chỉ học từng chút một. 急いで (vội vàng), 楽しそうに (có vẻ vui) và 夜遅くまで (đến tận khuya) không mang nghĩa đều đặn, kiên trì.",
+        "points": 1,
+        "tags": ["n3-unit-01", "jlpt:n3", "paraphrase"]
+      },
+      {
+        "id": "para-namakeru",
+        "type": "choice",
+        "instruction": "問題４　＿＿＿に意味が最も近いものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "最近、日本語の勉強を[[{怠|なま}けて]]いる。",
+        "options": ["急いでしている", "まじめにしていない", "楽しんでいる", "人に教えている"],
+        "answer": [1],
+        "explain": "{怠|なま}ける（なまける）: lười, chểnh mảng = まじめにしていない (không làm nghiêm túc). Câu: Dạo này tôi lười học tiếng Nhật. 急いでしている (làm vội), 楽しんでいる (đang thích thú) và 人に教えている (dạy người khác) đều là đang làm, không phải lười.",
+        "points": 1,
+        "tags": ["n3-unit-01", "jlpt:n3", "paraphrase"]
+      },
+      {
         "id": "word-renraku",
         "type": "choice",
-        "prompt": "「連絡」の使い方として最もよいものはどれですか。",
+        "instruction": "問題５　つぎのことばの使い方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "{連絡|れんらく}",
         "options": [
-          "かばんの中を連絡してから、家を出ました。",
-          "忘れないように、宿題の{範囲|はんい}を{手帳|てちょう}に連絡しておきました。",
-          "走った{距離|きょり}を連絡に書きました。",
-          "遅れそうだったので、先生に連絡しました。"
+          "かばんの中を[[{連絡|れんらく}]]してから、家を出ました。",
+          "忘れないように、宿題の{範囲|はんい}を{手帳|てちょう}に[[{連絡|れんらく}]]しておきました。",
+          "走った{距離|きょり}を[[{連絡|れんらく}]]に書きました。",
+          "遅れそうだったので、先生に[[{連絡|れんらく}]]しました。"
         ],
         "answer": [3],
-        "explain": "連絡する là báo tin hoặc liên lạc với ai. Ở đây người nói báo cho giáo viên vì có thể đến muộn. Xem trong cặp là 確認, ghi vào sổ tay là メモ, ghi lại quãng đường là 記録.",
+        "explain": "{連絡|れんらく}（れんらく）する: báo tin, liên lạc với ai. Câu đúng: Vì có thể đến muộn nên tôi đã báo cho thầy giáo. Xem lại trong cặp là 確認する; ghi vào sổ tay là メモする hoặc 書く; ghi lại quãng đường đã chạy là {記録|きろく}.",
+        "points": 1,
+        "tags": ["n3-unit-01", "jlpt:n3", "usage"]
+      },
+      {
+        "id": "usage-enchou",
+        "type": "choice",
+        "instruction": "問題５　つぎのことばの使い方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "{延長|えんちょう}",
+        "options": [
+          "雨が降りそうなので、運動会を来週に[[{延長|えんちょう}]]した。",
+          "話し合いが終わらなかったので、会議室を使う時間を一時間[[{延長|えんちょう}]]した。",
+          "{髪|かみ}が長く[[{延長|えんちょう}]]したので、{美容院|びよういん}へ行った。",
+          "きのうより{気温|きおん}が五度[[{延長|えんちょう}]]した。"
+        ],
+        "answer": [1],
+        "explain": "{延長|えんちょう}（えんちょう）: kéo dài thêm thời gian đang có. Câu đúng: Cuộc thảo luận chưa xong nên chúng tôi gia hạn thời gian dùng phòng họp thêm một tiếng. Dời đại hội thể thao sang tuần sau là {延期|えんき}; tóc dài ra là {伸|の}びる; nhiệt độ tăng là 上がる.",
+        "points": 1,
+        "tags": ["n3-unit-01", "jlpt:n3", "usage"]
+      },
+      {
+        "id": "usage-minaosu",
+        "type": "choice",
+        "instruction": "問題５　つぎのことばの使い方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "見直す",
+        "options": [
+          "先生に出す前に、もう一度レポートを[[見直した]]。",
+          "なくしたかぎを部屋中[[見直した]]が、見つからなかった。",
+          "かぜをひいたので、薬を飲んで体を[[見直した]]。",
+          "暑かったので、窓を開けて部屋の空気を[[見直した]]。"
+        ],
+        "answer": [0],
+        "explain": "見直す（みなおす）: xem lại, rà soát để tìm chỗ sai. Câu đúng: Trước khi nộp, tôi đã xem lại bản báo cáo một lần nữa. Tìm chìa khóa bị mất là {探|さが}す; chữa khỏi cảm là {治|なお}す; thay không khí trong phòng là {入|い}れ{替|か}える.",
         "points": 1,
         "tags": ["n3-unit-01", "jlpt:n3", "usage"]
       },
       {
         "id": "grammar-habit",
         "type": "choice",
-        "prompt": "この写真を見る（　）、初めて日本語で発表した日のことを思い出す。",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "この写真を見る（　　）、初めて日本語で発表した日のことを思い出す。",
         "options": ["までに", "つもりで", "たびに", "ところへ"],
         "answer": [2],
-        "explain": "写真を見るたびに diễn tả mỗi lần nhìn ảnh đều nhớ lại chuyện hôm đó.",
+        "explain": "Câu: Mỗi lần nhìn tấm ảnh này, tôi lại nhớ đến ngày lần đầu thuyết trình bằng tiếng Nhật. V thể từ điển + たびに = lần nào cũng vậy. までに là hạn chót, không đi với việc lặp lại như 思い出す; つもりで là \"với ý định\", không hợp với việc tự nhiên nhớ ra; ところへ là \"đúng lúc đang … thì (ai đó đến)\", vế sau phải là một việc bất ngờ xảy đến.",
         "points": 1,
         "tags": ["n3-unit-01", "jlpt:n3", "grammar-form", "grammar:each-time"]
       },
       {
-        "id": "grammar-change",
+        "id": "grammar-while",
         "type": "choice",
-        "prompt": "覚えたことを忘れない（　）、ノートに書いておこう。",
-        "options": ["うちに", "たびに", "ところへ", "ついでに"],
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "頭がすっきりしている（　　）、難しい問題から解いておこう。",
+        "options": ["うちに", "たびに", "ついでに", "ばかりに"],
         "answer": [0],
-        "explain": "忘れないうちに là tranh thủ khi vẫn còn nhớ, trước khi quên.",
+        "explain": "Câu: Tranh thủ lúc đầu óc còn tỉnh táo, mình giải những bài khó trước đã. Vている + うちに = tranh thủ khi trạng thái còn. たびに cần một việc lặp lại, không đi với trạng thái すっきりしている; ついでに cần một việc chính (行く、買い物), không đi với trạng thái; ばかりに là \"chỉ vì … mà (kết quả xấu)\", vế sau không phải ý chí ておこう.",
         "points": 1,
         "tags": ["n3-unit-01", "jlpt:n3", "grammar-form", "grammar:while-still"]
       },
       {
         "id": "grammar-choice",
         "type": "choice",
-        "prompt": "{郵便局|ゆうびんきょく}へ行く（　）、{隣|となり}の店で今日使うノートも買ってきてください。",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "{郵便局|ゆうびんきょく}へ行く（　　）、{隣|となり}の店で今日使うノートも買ってきてください。",
         "options": ["かわりに", "ついでに", "たびに", "ばかりに"],
         "answer": [1],
-        "explain": "ついでに chỉ việc mua sổ được làm thêm nhân chuyến đến bưu điện. も cũng cho biết đây là việc thêm.",
+        "explain": "Câu: Nhân tiện đi bưu điện, mua giúp luôn cuốn vở dùng hôm nay ở cửa hàng bên cạnh nhé. ついでに: việc mua vở được làm thêm nhân chuyến đi bưu điện; も cũng cho biết đây là việc thêm. かわりに là \"thay vì\", tức không đi bưu điện nữa; たびに là mỗi lần, không hợp với một lời nhờ một lần; ばかりに là \"chỉ vì … mà\", dùng cho kết quả xấu.",
         "points": 1,
         "tags": ["n3-unit-01", "jlpt:n3", "grammar-form", "grammar:on-the-way"]
       },
       {
         "id": "grammar-arrangement",
         "type": "choice",
-        "prompt": "この教室では、{授業|じゅぎょう}中は{携帯|けいたい}の{電源|でんげん}を切る（　）。",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "この教室では、{授業|じゅぎょう}中は{携帯|けいたい}の{電源|でんげん}を切る（　　）。",
         "options": ["たびです", "ところでした", "ばかりです", "ことになっています"],
         "answer": [3],
-        "explain": "ことになっています nói về quy định đang áp dụng.",
+        "explain": "Câu: Ở lớp học này, quy định là phải tắt nguồn điện thoại trong giờ học. ことになっています nói về quy định đang áp dụng. たびです không đứng cuối câu như vậy; ところでした là \"suýt nữa thì / vừa định …\", nói về một lần trong quá khứ; ばかりです sau thể từ điển là \"chỉ còn việc … / ngày càng …\" (あとは出すばかりです), không nói được quy định.",
         "points": 1,
         "tags": ["n3-unit-01", "jlpt:n3", "grammar-form", "grammar:arrangement"]
       },
       {
-        "id": "read-notice-time",
+        "id": "grammar-change",
         "type": "choice",
-        "prompt": "今週の勉強会について、変わったことは何ですか。",
-        "options": ["開始時刻", "曜日", "{実施|じっし}方法", "資料の内容"],
-        "answer": [2],
-        "explain": "Hình thức đổi sang trực tuyến. Giờ bắt đầu vẫn như cũ.",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "覚えたことを忘れない（　　）、ノートに書いておこう。",
+        "options": ["うちに", "たびに", "ところへ", "ついでに"],
+        "answer": [0],
+        "explain": "Câu: Ghi lại vào vở trước khi quên những gì đã học. Vない + うちに = làm ngay kẻo tình hình thay đổi (ở đây là quên mất). 忘れないたびに không có nghĩa; ところへ cần một sự việc bất ngờ xảy đến ở vế sau; ついでに cần một việc chính, mà \"không quên\" không phải là việc mình đi làm.",
         "points": 1,
-        "tags": ["n3-unit-01", "jlpt:n3", "short-reading"],
-        "passage": "【勉強会のお知らせ】今週は教室が使えないため、木曜日の勉強会をオンラインで行います。開始はいつも通り午後七時です。資料は当日の正午までに共有します。参加できない人は水曜日までに連絡してください。"
+        "tags": ["n3-unit-01", "jlpt:n3", "grammar-form", "grammar:before-it-changes"]
       },
       {
-        "id": "read-notice-deadline",
+        "id": "grammar-redo",
         "type": "choice",
-        "prompt": "参加できない人はいつまでに連絡しますか。",
-        "options": ["水曜日", "木曜日の正午", "木曜日の午後七時", "金曜日"],
-        "answer": [0],
-        "explain": "水曜日までに連絡してください nghĩa là báo muộn nhất vào thứ Tư.",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "{計算|けいさん}が合わなかったので、最初から問題を解き（　　）みた。",
+        "options": ["合って", "忘れて", "直して", "終わって"],
+        "answer": [2],
+        "explain": "Câu: Phép tính không khớp nên tôi đã thử giải lại bài từ đầu. Vます + 直す = làm lại cho đúng: 解き直す. 解き合う là cùng nhau giải, câu không có người cùng làm; 解き忘れる là quên giải, trái với 最初から; 解き終わる là giải xong, không hợp với lý do phép tính sai và 最初から.",
         "points": 1,
-        "tags": ["n3-unit-01", "jlpt:n3", "short-reading"],
-        "passage": "【勉強会のお知らせ】今週は教室が使えないため、木曜日の勉強会をオンラインで行います。開始はいつも通り午後七時です。資料は当日の正午までに共有します。参加できない人は水曜日までに連絡してください。"
+        "tags": ["n3-unit-01", "jlpt:n3", "grammar-form", "grammar:redo"]
+      },
+      {
+        "id": "grammar-rule",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "目が疲れないように、毎晩十一時を過ぎたらスマホを見ない（　　）。自分で決めたルールだ。",
+        "options": ["ことになっている", "ことがある", "ことだ", "ことにしている"],
+        "answer": [3],
+        "explain": "Câu: Để mắt không mỏi, tối nào quá 11 giờ tôi cũng không xem điện thoại. Đó là quy tắc tôi tự đặt ra. ことにしている = nguyên tắc tự đặt và đang giữ; câu sau 自分で決めたルール xác nhận điều đó. ことになっている là quy định từ bên ngoài, trái với 自分で決めた; ことがある (thỉnh thoảng có khi) mâu thuẫn với 毎晩; ことだ là lời khuyên cho người khác.",
+        "points": 1,
+        "tags": ["n3-unit-01", "jlpt:n3", "grammar-form", "grammar:personal-rule"]
+      },
+      {
+        "id": "grammar-interval",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "病気でしばらく休んでいたので、三週間（　　）勉強会に出席した。",
+        "options": ["までに", "ぶりに", "うちに", "たびに"],
+        "answer": [1],
+        "explain": "Câu: Vì nghỉ ốm một thời gian nên ba tuần rồi tôi mới đi học nhóm lại. Số + thời gian + ぶりに = sau khoảng thời gian đó mới lại làm. 三週間までに cần một mốc hạn, không phải một khoảng; うちに sau danh từ cần の (三週間のうちに = trong vòng ba tuần) và không hợp nghĩa; たびに sau khoảng thời gian cần ごと (三週間ごとに).",
+        "points": 1,
+        "tags": ["n3-unit-01", "jlpt:n3", "grammar-form", "grammar:after-interval"]
+      },
+      {
+        "id": "comp-arrangement",
+        "type": "choice",
+        "instruction": "問題２　つぎの文の＿★＿に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "このクラスでは、{授業|じゅぎょう}が＿＿＿＿ ＿＿＿＿ ＿★＿ ＿＿＿＿ことになっている。",
+        "options": ["前に", "読んでおく", "資料を", "始まる"],
+        "answer": [2],
+        "explain": "Câu đúng: このクラスでは、{授業|じゅぎょう}が始まる前に資料を読んでおくことになっている。（Ở lớp này, quy định là phải đọc trước tài liệu trước khi giờ học bắt đầu.） Thứ tự: 始まる → 前に → 資料を → 読んでおく; ô ★ là 資料を. {授業|じゅぎょう}が chỉ nối được với 始まる, 前に phải đứng ngay sau 始まる, và 読んでおく phải đứng ngay trước ことになっている.",
+        "points": 1,
+        "tags": ["n3-unit-01", "jlpt:n3", "composition", "grammar:arrangement"]
+      },
+      {
+        "id": "comp-each-time",
+        "type": "choice",
+        "instruction": "問題２　つぎの文の＿★＿に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "この参考書は＿＿＿＿ ＿★＿ ＿＿＿＿ ＿＿＿＿がある。",
+        "options": ["たびに", "新しい", "発見", "読み直す"],
+        "answer": [0],
+        "explain": "Câu đúng: この参考書は読み直すたびに新しい発見がある。（Cuốn sách tham khảo này lần nào đọc lại cũng có điều mới để phát hiện.） Thứ tự: 読み直す → たびに → 新しい → 発見; ô ★ là たびに. たびに phải đứng sau động từ thể từ điển 読み直す, và 新しい bổ nghĩa cho 発見, cụm này đứng ngay trước がある.",
+        "points": 1,
+        "tags": ["n3-unit-01", "jlpt:n3", "composition", "grammar:each-time"]
+      },
+      {
+        "id": "comp-before",
+        "type": "choice",
+        "instruction": "問題２　つぎの文の＿★＿に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "先生が説明した{内容|ないよう}は、＿＿＿＿ ＿＿＿＿ ＿★＿ ＿＿＿＿。",
+        "options": ["うちに", "おこう", "忘れない", "見直して"],
+        "answer": [3],
+        "explain": "Câu đúng: 先生が説明した{内容|ないよう}は、忘れないうちに見直しておこう。（Những gì thầy đã giảng, mình xem lại ngay kẻo quên.） Thứ tự: 忘れない → うちに → 見直して → おこう; ô ★ là 見直して. 忘れない phải đứng trước うちに, và おこう chỉ nối được sau thể て 見直して, đứng cuối câu.",
+        "points": 1,
+        "tags": ["n3-unit-01", "jlpt:n3", "composition", "grammar:before-it-changes"]
+      },
+      {
+        "id": "comp-rule",
+        "type": "choice",
+        "instruction": "問題２　つぎの文の＿★＿に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "わたしは、寝る前の一時間は＿＿＿＿ ＿★＿ ＿＿＿＿ ＿＿＿＿。",
+        "options": ["ことに", "見ない", "スマホを", "している"],
+        "answer": [1],
+        "explain": "Câu đúng: わたしは、寝る前の一時間はスマホを見ないことにしている。（Tôi có nguyên tắc không xem điện thoại trong một tiếng trước khi ngủ.） Thứ tự: スマホを → 見ない → ことに → している; ô ★ là 見ない. スマホを là tân ngữ của 見ない, và ことに phải đứng sau động từ, trước している.",
+        "points": 1,
+        "tags": ["n3-unit-01", "jlpt:n3", "composition", "grammar:personal-rule"]
+      },
+      {
+        "id": "tg-sokode",
+        "type": "choice",
+        "instruction": "問題３　つぎの{文章|ぶんしょう}を読んで、{文章|ぶんしょう}全体の{内容|ないよう}を考えて、［　］の中に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "passage": "下の{文章|ぶんしょう}は、日本語を勉強している人が書いた作文です。\n\n小さなルール\nグエン・タン\n\n　わたしは何をやっても長く続かない。毎年一月に「今年こそ毎日二時間勉強する」と{目標|もくひょう}を立てるが、二月にはもう忘れている。いわゆる{三日坊主|みっかぼうず}だ。\n　［ 1 ］、今年は大きな{目標|もくひょう}を立てるのをやめて、「毎朝十分だけ{単語帳|たんごちょう}を見る」という小さなルールだけを決めた。十分なら、どんなに忙しい日でもできる。\n　始めてから三か月がたった。まだ一日も休んでいない。小さなことでも、毎日続けると自信になるのだと分かった。",
+        "prompt": "［ 1 ］",
+        "options": ["そこで", "それでも", "つまり", "たとえば"],
+        "answer": [0],
+        "explain": "Đoạn trước nêu vấn đề: người viết làm gì cũng không bền, năm nào cũng bỏ mục tiêu. Câu sau là cách giải quyết: năm nay bỏ mục tiêu lớn, chỉ đặt một quy tắc nhỏ. そこで (vì vậy nên, để giải quyết điều đó) nối vấn đề với cách đối phó. それでも là \"dù vậy vẫn\", cần một việc tiếp tục bất chấp vấn đề; つまり là \"tức là\", dùng để nói lại ý trước bằng cách khác; たとえば là đưa ví dụ cho ý trước.",
+        "points": 1,
+        "tags": ["n3-unit-01", "jlpt:n3", "text-grammar"]
+      },
+      {
+        "id": "read-notice-time",
+        "type": "choice",
+        "instruction": "問題４　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（日本語勉強会のメンバーに{届|とど}いたお知らせです。）\n\n【勉強会のお知らせ】\n毎週木曜日の勉強会ですが、今週はいつもの２{階|かい}の教室が工事で使えないため、図書館３{階|がい}のグループ学習室で行います。開始時間は変わらず、午後７時です。\n発表する人は、これまでどおり、使う資料を前の日の正午までにメールで送ってください。こちらでまとめて{印刷|いんさつ}しておきます。\n参加できない人は、水曜日までに{連絡|れんらく}してください。",
+        "prompt": "今週の勉強会について、いつもと変わったことは何か。",
+        "options": ["勉強会が始まる時刻", "勉強会をする曜日", "勉強会をする場所", "資料を送る方法"],
+        "answer": [2],
+        "explain": "「今週はいつもの２{階|かい}の教室が工事で使えないため、図書館３{階|がい}のグループ学習室で行います」→ chỉ địa điểm thay đổi. Ngày vẫn là thứ Năm như mọi tuần (毎週木曜日); giờ bắt đầu không đổi (開始時間は変わらず、午後７時); tài liệu vẫn gửi qua email như trước (これまでどおり).",
+        "points": 1,
+        "tags": ["n3-unit-01", "jlpt:n3", "short-reading"]
       },
       {
         "id": "read-habit-change",
         "type": "choice",
-        "prompt": "{筆者|ひっしゃ}は勉強の仕方をどう変えましたか。",
+        "instruction": "問題４　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（会社員のフンさんが書いた{文章|ぶんしょう}です。）\n\n以前は{通勤|つうきん}中に新しい単語ばかり覚えていたが、{翌週|よくしゅう}にはほとんど忘れていた。そこで、新しい単語を一日に五つまでにし、その代わり前日に間違えた単語を見直すようにした。一か月後、短い記事なら辞書を見る回数が{減|へ}った。",
+        "prompt": "{筆者|ひっしゃ}は勉強のしかたをどう変えたか。",
         "options": [
-          "毎日新しい単語を{十個|じゅっこ}覚えた。",
+          "毎日新しい単語を{十個|じゅっこ}覚えるようにした。",
           "前の日に間違えた単語も{復習|ふくしゅう}するようにした。",
-          "通勤中は記事だけを読むようにした。",
+          "{通勤|つうきん}中は記事だけを読むようにした。",
           "辞書を使わないことにした。"
         ],
         "answer": [1],
-        "explain": "Người viết giảm số từ mới xuống tối đa năm từ và xem lại những từ từng làm sai hôm trước.",
+        "explain": "「新しい単語を一日に五つまでにし、その代わり前日に間違えた単語を見直すようにした」→ người viết giảm từ mới xuống tối đa năm từ một ngày và ôn lại những từ làm sai hôm trước. Mười từ mỗi ngày trái với \"tối đa năm từ\"; bài không nói chỉ đọc báo khi đi làm; người viết vẫn dùng từ điển, chỉ là tra ít hơn (辞書を見る回数が{減|へ}った).",
         "points": 1,
-        "tags": ["n3-unit-01", "jlpt:n3", "short-reading"],
-        "passage": "以前は通勤中に新しい単語ばかり覚えていたが、{翌週|よくしゅう}にはほとんど忘れていた。そこで、新しい単語を一日に五つまでにし、その代わり前日に間違えた単語を見直すようにした。一か月後、短い記事なら辞書を見る回数が{減|へ}った。"
+        "tags": ["n3-unit-01", "jlpt:n3", "short-reading"]
       },
       {
-        "id": "read-habit-result",
+        "id": "read-email-resubmit",
         "type": "choice",
-        "prompt": "一か月後、何が変わりましたか。",
+        "instruction": "問題４　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（日本語クラスの学生に、先生から{届|とど}いたメールです。）\n\n{件名|けんめい}：{期末|きまつ}レポートの{提出|ていしゅつ}について\n\n{中級|ちゅうきゅう}クラスの皆さん\n\n先週お知らせしたとおり、{期末|きまつ}レポートの{締|し}め{切|き}りは12月15日（金）午後5時です。ファイルをメールに{添付|てんぷ}して、このアドレスに送ってください。\nもう{提出|ていしゅつ}した人も、{締|し}め{切|き}りまでなら何度でも出し直してかまいません。その場合は、ファイル名の最後に「{修正|しゅうせい}」と書いてください。最後に{届|とど}いたものを読みます。\n{締|し}め{切|き}りに間に合いそうにない人は、理由を書いて、13日（水）までに{連絡|れんらく}してください。\n\n山田",
+        "prompt": "すでにレポートを{提出|ていしゅつ}した人が{内容|ないよう}を直したい場合、どうしなければならないか。",
         "options": [
-          "記事をまったく読まなくなった。",
-          "新しい単語を増やした。",
-          "長い記事を辞書なしで読めた。",
-          "短い記事を読むとき、辞書を引く回数が{減|へ}った。"
+          "13日までに、理由を書いて先生に{連絡|れんらく}する。",
+          "先生に{連絡|れんらく}して、前に送ったレポートを消してもらう。",
+          "15日の午後5時が過ぎてから、直したレポートを送る。",
+          "15日の午後5時までに、ファイル名に「{修正|しゅうせい}」と書いて送り直す。"
         ],
         "answer": [3],
-        "explain": "Khi đọc bài ngắn, số lần tra từ điển giảm xuống.",
+        "explain": "「もう{提出|ていしゅつ}した人も、{締|し}め{切|き}りまでなら何度でも出し直してかまいません。その場合は、ファイル名の最後に『{修正|しゅうせい}』と書いてください」→ gửi lại trước hạn 5 giờ chiều ngày 15, cuối tên file ghi {修正|しゅうせい}. Báo trước ngày 13 kèm lý do là việc của người không kịp hạn; email không yêu cầu xóa bản cũ (thầy đọc bản đến sau cùng); gửi sau 5 giờ ngày 15 là quá hạn.",
         "points": 1,
-        "tags": ["n3-unit-01", "jlpt:n3", "short-reading"],
-        "passage": "以前は通勤中に新しい単語ばかり覚えていたが、{翌週|よくしゅう}にはほとんど忘れていた。そこで、新しい単語を一日に五つまでにし、その代わり前日に間違えた単語を見直すようにした。一か月後、短い記事なら辞書を見る回数が{減|へ}った。"
+        "tags": ["n3-unit-01", "jlpt:n3", "short-reading"]
+      },
+      {
+        "id": "read-morning-reason",
+        "type": "choice",
+        "instruction": "問題５　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（リンさんが書いた{文章|ぶんしょう}です。）\n\n朝の三十分\n\n　日本に来て二年になる。わたしは今、毎朝六時に起きて、三十分だけ日本語を勉強することにしている。\n　前は夜に勉強していた。しかし、仕事から帰ると疲れていて、教科書を開いてもすぐに{眠|ねむ}くなってしまう。予定どおりに進まない日が続いて、だんだん①[[自分がいやになった]]。\n　そんなとき、会社の{先輩|せんぱい}に「夜は疲れているんだから、頭がすっきりしている朝のうちにやったら？」と言われた。最初は早起きなんて無理だと思ったが、やってみると、朝は{誰|だれ}からも{連絡|れんらく}が来ないので集中しやすい。三十分でも、夜の一時間より多くのことが覚えられた。\n　もちろん、{寝坊|ねぼう}してできない日もある。前は一日休むと、そのままやめてしまっていた。今は、できなかった日は{手帳|てちょう}に「×」と書くだけにして、次の朝また始める。毎日{完璧|かんぺき}にやることより、やめないことのほうが大切だと思うからだ。",
+        "prompt": "①[[自分がいやになった]]のはなぜか。",
+        "options": [
+          "夜は疲れていて、予定どおりに勉強できない日が続いたから",
+          "{先輩|せんぱい}に、夜に勉強するのはよくないと言われたから",
+          "朝早く起きるのがつらくて、何度も{寝坊|ねぼう}したから",
+          "仕事が忙しくなって、教科書を開く時間がなくなったから"
+        ],
+        "answer": [0],
+        "explain": "Câu ngay trước ①: 「仕事から帰ると疲れていて、教科書を開いてもすぐに眠くなってしまう。予定どおりに進まない日が続いて」→ tối về mệt, học không theo kế hoạch được nhiều ngày liền. Lời khuyên của đàn anh đến sau (そんなとき); chuyện ngủ quên là sau khi đã đổi sang học buổi sáng; bài nói vẫn mở sách được nhưng buồn ngủ, không nói công việc bận hơn.",
+        "points": 1,
+        "tags": ["n3-unit-01", "jlpt:n3", "mid-reading"]
+      },
+      {
+        "id": "read-morning-main",
+        "type": "choice",
+        "instruction": "問題５　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（リンさんが書いた{文章|ぶんしょう}です。）\n\n朝の三十分\n\n　日本に来て二年になる。わたしは今、毎朝六時に起きて、三十分だけ日本語を勉強することにしている。\n　前は夜に勉強していた。しかし、仕事から帰ると疲れていて、教科書を開いてもすぐに{眠|ねむ}くなってしまう。予定どおりに進まない日が続いて、だんだん①[[自分がいやになった]]。\n　そんなとき、会社の{先輩|せんぱい}に「夜は疲れているんだから、頭がすっきりしている朝のうちにやったら？」と言われた。最初は早起きなんて無理だと思ったが、やってみると、朝は{誰|だれ}からも{連絡|れんらく}が来ないので集中しやすい。三十分でも、夜の一時間より多くのことが覚えられた。\n　もちろん、{寝坊|ねぼう}してできない日もある。前は一日休むと、そのままやめてしまっていた。今は、できなかった日は{手帳|てちょう}に「×」と書くだけにして、次の朝また始める。毎日{完璧|かんぺき}にやることより、やめないことのほうが大切だと思うからだ。",
+        "prompt": "この{文章|ぶんしょう}で{筆者|ひっしゃ}が一番言いたいことは何か。",
+        "options": [
+          "夜より朝のほうが、長い時間勉強することができる。",
+          "疲れている日は、無理をしないで勉強を休んだほうがいい。",
+          "毎日{完璧|かんぺき}にできなくても、やめないで続けることが大切だ。",
+          "勉強のしかたは、{先輩|せんぱい}に聞いて決めたほうがいい。"
+        ],
+        "answer": [2],
+        "explain": "Câu kết: 「毎日{完璧|かんぺき}にやることより、やめないことのほうが大切だと思うからだ」→ điều người viết muốn nói nhất là không bỏ cuộc quan trọng hơn làm hoàn hảo mỗi ngày. Bài nói buổi sáng 30 phút nhớ được nhiều hơn một tiếng buổi tối, không nói học được lâu hơn; bài không khuyên nghỉ học khi mệt; lời khuyên của đàn anh chỉ là một chi tiết, không phải ý chính.",
+        "points": 1,
+        "tags": ["n3-unit-01", "jlpt:n3", "mid-reading"]
+      },
+      {
+        "id": "read-room-booking",
+        "type": "choice",
+        "instruction": "問題７　つぎのページは、図書館のグループ学習室の{案内|あんない}である。これを読んで、下の質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "さくら{市立|しりつ}図書館　グループ学習室のご{案内|あんない}\n\n■ {利用|りよう}できる日と時間\n　火曜日〜日曜日　9:00〜20:00（月曜日は{休館日|きゅうかんび}です）\n■ 予約のしかた\n　{利用|りよう}する日の７日前から前の日まで、図書館のカウンターかホームページで予約できます。当日の予約はできません。\n■ {利用|りよう}時間\n　１回２時間までです。次の予約が入っていない場合は、１時間だけ{延長|えんちょう}できます。{延長|えんちょう}したいときは、{利用|りよう}時間が終わる前にカウンターに{申|もう}し出てください。\n■ 予約の取り消し\n　前の日の午後５時までに、カウンターかホームページで取り消してください。{連絡|れんらく}しないで{利用|りよう}しなかった場合は、その後１か月間、予約ができなくなります。\n■ その他\n　飲み物は、ふたのあるものだけ持ち込めます。食べ物は持ち込めません。",
+        "prompt": "マイさんは、今週の水曜日に、友達と学習室を３時間使いたいと思っている。今日は月曜日である。マイさんはどうすればいいか。",
+        "options": [
+          "今日図書館のカウンターへ行って、３時間で予約する。",
+          "今日ホームページで２時間予約して、水曜日に{利用|りよう}時間が終わる前にカウンターで{延長|えんちょう}を頼む。",
+          "水曜日に図書館へ行って、カウンターで３時間で予約する。",
+          "火曜日の午後５時までに、ホームページで３時間で予約する。"
+        ],
+        "answer": [1],
+        "explain": "Mỗi lần chỉ đặt tối đa 2 tiếng (１回２時間まで); muốn thêm thì xin gia hạn 1 tiếng ở quầy trước khi hết giờ, nếu không có người đặt tiếp. Hôm nay thứ Hai, thứ Tư còn hai ngày nữa nên đã đặt được (từ 7 ngày trước đến hôm trước); thư viện nghỉ thứ Hai nên chỉ đặt được qua trang web. Đặt 3 tiếng một lần là không được (cả phương án qua quầy hôm nay lẫn qua web trước 5 giờ thứ Ba); đặt ngay trong ngày thứ Tư cũng không được (当日の予約はできません).",
+        "points": 1,
+        "tags": ["n3-unit-01", "jlpt:n3", "info-search"]
       },
       {
         "id": "listen-bridge-1",
@@ -420,6 +1973,72 @@
         "responseType": "choice",
         "options": ["５時", "６時", "４時", "７時"],
         "answer": [0]
+      },
+      {
+        "id": "n3-u01-l-01",
+        "prompt": "課題理解｜男の学生は来週の{授業|じゅぎょう}までに何をしなければなりませんか。",
+        "explain": "Cô giáo nói 「このクラスでは、発表する人が前の週の金曜日までに資料をメールで送ることになっています」: người thuyết trình phải gửi tài liệu qua email muộn nhất vào thứ Sáu của tuần trước buổi học, cô sẽ tự in. Vì vậy việc phải làm là gửi tài liệu cho cô qua email. Không cần tự in và phát tài liệu (こちらで{印刷|いんさつ}しておきます); luyện tập thì tự làm là được (自分でやれば{大丈夫|だいじょうぶ}); danh sách sách tham khảo đã có sẵn trong tài liệu (もう入れてあります).",
+        "points": 1,
+        "tags": ["n3-unit-01", "jlpt:n3", "listening-task"],
+        "audio": "c06f32f90f8244239d56194bd3206249",
+        "transcript": "ナレーター：大学で男の学生と先生が話しています。男の学生は来週の{授業|じゅぎょう}までに何をしなければなりませんか。男：先生、すみません。来週の発表のことで、ちょっと{伺|うかが}いたいんですが。先生：はい、何でしょう。男：発表の資料は、当日みんなに配ればいいですか。先生：いいえ、このクラスでは、発表する人が前の週の金曜日までに資料をメールで送ることになっています。こちらで{印刷|いんさつ}しておきますから。男：そうなんですか。じゃ、今週の金曜日までに送ります。あの、発表の{練習|れんしゅう}も、一度先生に見ていただいたほうがいいでしょうか。先生：{練習|れんしゅう}は自分でやれば{大丈夫|だいじょうぶ}ですよ。それより、参考にした本の名前を、資料の最後に書いておいてくださいね。男：あ、参考書のリストですね。それはもう入れてあります。先生：そうですか。じゃ、それで{大丈夫|だいじょうぶ}です。ナレーター：男の学生は来週の{授業|じゅぎょう}までに何をしなければなりませんか。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": [
+          "資料を{印刷|いんさつ}して配る",
+          "資料を先生にメールで送る",
+          "先生に発表の{練習|れんしゅう}を見てもらう",
+          "資料に参考書のリストを入れる"
+        ],
+        "answer": [1]
+      },
+      {
+        "id": "n3-u01-l-02",
+        "prompt": "ポイント理解｜男の人はどうして朝の勉強をやめましたか。",
+        "explain": "Anh ấy nói 「先月引っ越して、会社まで一時間半かかるようになったんですよ。六時十五分には家を出なきゃいけなくて」: chuyển nhà nên phải rời nhà lúc 6 giờ 15, buổi sáng không còn thời gian học. Dậy sớm thì đã quen nên không sao (起きるのはもう慣れたから、平気だった); công việc vẫn như cũ (前と同じくらい); học trên tàu là cách anh ấy làm sau khi bỏ học buổi sáng, không phải lý do.",
+        "points": 1,
+        "tags": ["n3-unit-01", "jlpt:n3", "listening-point"],
+        "audio": "b289dad81367becd32601311afec2aa0",
+        "transcript": "ナレーター：会社で女の人と男の人が話しています。男の人はどうして朝の勉強をやめましたか。女：田中さん、今も毎朝、英語の勉強を続けてるんですか。男：いや、それが、先月やめちゃったんです。女：え、どうしてですか。早起きがつらくなったとか？男：起きるのはもう慣れたから、平気だったんですけど……。女：じゃ、仕事が忙しくなったんですか。男：いえ、仕事は前と同じくらいです。実は、先月引っ越して、会社まで一時間半かかるようになったんですよ。六時十五分には家を出なきゃいけなくて、朝は勉強する時間がなくなっちゃって。女：ああ、それは大変ですね。男：ええ。だから今は、電車の中で単語の{練習|れんしゅう}をすることにしてるんです。ナレーター：男の人はどうして朝の勉強をやめましたか。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": [
+          "早く起きるのがつらかったから",
+          "仕事が忙しくなったから",
+          "家を出る時間が早くなったから",
+          "電車の中で勉強したかったから"
+        ],
+        "answer": [2]
+      },
+      {
+        "id": "n3-u01-l-03",
+        "prompt": "概要理解｜先生は何について話していますか。",
+        "explain": "Cô giáo nói viết nhiều lần thì mất thời gian, rồi hướng dẫn: nhìn sổ từ vựng xong thì che lại, thử nói nghĩa, đánh dấu từ chưa nói được và hôm sau bắt đầu từ những từ đó, để trong thời gian ngắn vẫn luyện được nhiều lần những từ khó nhớ. Ý chính là cách nhớ từ trong thời gian ngắn (đáp án 2). Bài có nhắc sổ từ vựng nhưng không nói cách làm sổ (1); cô cho rằng viết đi viết lại tốn thời gian, không nói về tầm quan trọng của việc viết (3); bài không nói đến từ hay ra trong bài kiểm tra (4).",
+        "points": 1,
+        "tags": ["n3-unit-01", "jlpt:n3", "listening-summary"],
+        "audio": "9390d9e18a0b7cb9845a343b258db965",
+        "transcript": "ナレーター：日本語学校で先生が話しています。先生：皆さん、新しい単語を覚えるとき、ノートに何回も書いていませんか。書くことも大切ですが、時間がかかりますよね。実は、覚えたかどうかは、思い出そうとしたときに分かるんです。ですから、{単語帳|たんごちょう}を見たら、すぐに{隠|かく}して、意味を言ってみてください。言えなかった単語にだけ、しるしをつけます。次の日は、しるしのついた単語から始めます。こうすれば、短い時間でも、覚えにくい単語を何度も{練習|れんしゅう}できます。ナレーター：先生は何について話していますか。ナレーター：１、{単語帳|たんごちょう}の作り方。２、単語を短い時間で覚える方法。３、毎日ノートに書いて{練習|れんしゅう}する大切さ。４、テストによく出る単語。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": ["1", "2", "3", "4"],
+        "answer": [1]
+      },
+      {
+        "id": "n3-u01-l-04",
+        "prompt": "即時応答｜文を聞いて、最もよい返事を１から３の中から一つえらんでください。",
+        "explain": "Người nói nhắc hạn nộp báo cáo là 5 giờ chiều mai và dặn đừng quên. Đáp hợp nhất: はい、忘れないうちに出しておきます (vâng, tôi sẽ nộp ngay kẻo quên). もう五時を過ぎましたね sai vì hạn là ngày mai, chưa qua; {締|し}め{切|き}りを{延|の}ばしておきますね là việc của người ra hạn, người được nhắc không thể tự gia hạn.",
+        "points": 1,
+        "tags": ["n3-unit-01", "jlpt:n3", "listening-response"],
+        "audio": "a39e0c626fece9aa2a6fbf779292b2c6",
+        "transcript": "男：田中さん、レポートの{締|し}め{切|き}り、あしたの五時ですよ。忘れないでくださいね。女：１、ええ、もう五時を過ぎましたね。２、はい、忘れないうちに出しておきます。３、じゃ、{締|し}め{切|き}りを{延|の}ばしておきますね。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": ["1", "2", "3"],
+        "answer": [1]
       }
     ]
   }
