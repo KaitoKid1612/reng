@@ -61,6 +61,9 @@ interface InitialSync {
   status: SyncStatus;
   notice: string;
   shouldDiscardBackup: boolean;
+  // Drafts an earlier page sent on top of the restored backup without getting a reply. One may
+  // reach the server after this page was read; a conflict that returns it is then not a conflict.
+  unconfirmed: AttemptDraft[];
 }
 
 // Unsynced local answers based on the current server revision win; a backup based on an
@@ -75,12 +78,26 @@ function restoreDraft(options: DraftSyncOptions): InitialSync {
       status: "stale",
       notice: "Đang tải câu trả lời mới nhất…",
       shouldDiscardBackup: false,
+      unconfirmed: [],
     };
   }
   const backup = readLocalDraft(localDraftKey(options.userId, options.submissionId));
   const serverCopy = { draft: options.initialDraft, status: "saved" as const, notice: "" };
   if (!backup) {
-    return { ...serverCopy, shouldDiscardBackup: false };
+    return { ...serverCopy, shouldDiscardBackup: false, unconfirmed: [] };
+  }
+  // A backup based on a newer revision than the page means the page was read while this
+  // browser's last save was still being written (a reload right after typing): the old page
+  // kept running, got the save's reply and backed up on top of it. The page is fetched again
+  // and the backup kept, rather than dropping it for the older copy.
+  if (backup.baseRevision > options.initialRevision) {
+    return {
+      draft: options.initialDraft,
+      status: "stale",
+      notice: "Đang tải câu trả lời mới nhất…",
+      shouldDiscardBackup: false,
+      unconfirmed: [],
+    };
   }
   const isOwnLostSave = backup.unconfirmed.some((sent) =>
     isSameAttemptDraft(options.views, sent, options.initialDraft),
@@ -90,6 +107,7 @@ function restoreDraft(options: DraftSyncOptions): InitialSync {
       ...serverCopy,
       notice: "Bài làm đã được lưu mới hơn từ tab hoặc thiết bị khác. Đang dùng bản mới nhất.",
       shouldDiscardBackup: true,
+      unconfirmed: [],
     };
   }
   try {
@@ -98,9 +116,16 @@ function restoreDraft(options: DraftSyncOptions): InitialSync {
       status: "pending",
       notice: "Đã khôi phục câu trả lời chưa kịp lưu trên máy này.",
       shouldDiscardBackup: false,
+      unconfirmed: backup.unconfirmed.flatMap((sent) => {
+        try {
+          return [parseAttemptDraft(options.views, sent)];
+        } catch {
+          return [];
+        }
+      }),
     };
   } catch {
-    return { ...serverCopy, shouldDiscardBackup: true };
+    return { ...serverCopy, shouldDiscardBackup: true, unconfirmed: [] };
   }
 }
 
@@ -144,7 +169,11 @@ export function useDraftSync(options: DraftSyncOptions) {
   const savingRef = useRef<Promise<void> | null>(null);
   const timerRef = useRef<number | null>(null);
   const viewsRef = useRef(options.views);
-  const unconfirmedRef = useRef<{ draft: AttemptDraft; change: number }[]>([]);
+  // A restored earlier page's sends carry no change of this page (-1), so once one is recognized
+  // the restored answers are still sent on top of it.
+  const unconfirmedRef = useRef<{ draft: AttemptDraft; change: number }[]>(
+    initial.unconfirmed.map((draft) => ({ draft, change: -1 })),
+  );
 
   const updateStatus = useCallback((next: SyncStatus) => {
     statusRef.current = next;

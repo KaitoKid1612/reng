@@ -108,6 +108,10 @@ Migration 202610280003 thay publish_lesson bằng bản có `p_is_sample boolean
     - Next giữ trang cũ trong bộ nhớ Back dù đã lâu. `use-draft-sync.ts` nhớ phiên bản mỗi lượt đã lưu trong tab (`savedRevisions`).
     - Trang có phiên bản cũ hơn vào trạng thái `stale`: chặn lưu, hiện "Đang tải câu trả lời mới nhất…", gọi `router.refresh()`.
     - Runner có key theo phiên bản nên dựng lại trên bản mới.
+  - **Tải lại trang khi lần lưu còn đang gửi (sửa 08/12/2026):**
+    - Trang cũ vẫn chạy tới lúc trang mới thay chỗ. Nó có thể nhận trả lời của lần lưu và ghi bản dự phòng với phiên bản mới hơn phiên bản trang mới vừa đọc. Trước đây trang mới coi đó là bản của tab khác, bỏ bản dự phòng và hiện bản cũ, nên câu vừa gõ mất. Nay bản dự phòng có `baseRevision` lớn hơn phiên bản của trang thì trang vào `stale`, gọi `router.refresh()` và giữ bản dự phòng.
+    - Lần lưu của trang cũ cũng có thể ghi xong sau khi trang mới đọc. Trang mới khôi phục bản dự phòng cùng danh sách bản đã gửi mà chưa nhận trả lời (`unconfirmed`). Khi xung đột trả về đúng một bản trong danh sách, trang nhận phiên bản đó rồi lưu tiếp câu đã khôi phục, không báo "Có bản lưu mới hơn".
+    - Kiểm chứng: `e2e-supabase/minna-teaching.spec.ts` (tải lại ngay sau khi gõ). Trước khi sửa, bài này hỏng ổn định trên dev server chậm, kể cả trên mã 30/11.
   - **Ô nhập và hạn nộp:**
     - Enter đọc bản nháp qua `readDraft()`, nên "n" vừa hoàn tất được chấm.
     - `answer-input.tsx` bỏ qua Enter có `keyCode 229` (Safari kết thúc IME).
