@@ -214,7 +214,8 @@ export function JlptExamForm({ classId, lessons, defaultDueAt, defaultTitles }: 
             required
           />
           <p id="jlpt-minutes-hint" className="small muted">
-            Đề thật: N5 90 phút, N4 115 phút. Đồng hồ của mỗi học viên chạy từ lúc bấm Bắt đầu thi.
+            Đề thật: N5 90 phút, N4 115 phút, N3 140 phút. Đồng hồ của mỗi học viên chạy từ lúc bấm
+            Bắt đầu thi.
           </p>
         </div>
         <DateTimeField

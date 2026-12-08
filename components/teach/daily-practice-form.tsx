@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 
 import { dailyPracticeAction } from "@/app/actions/classes";
 import { ActionFeedback } from "@/components/teach/action-feedback";
@@ -42,8 +42,18 @@ export function DailyPracticeForm({
   lessons,
 }: DailyPracticeFormProps) {
   const [state, action, isPending] = useActionState(dailyPracticeAction, {});
+  // The size menu follows the layout picked but not yet saved, so a teacher can switch to an N3
+  // layout and pick its 84 in one save. The size picked stays listed while the layout changes.
+  const [picked, setPicked] = useState({ format, size, saved: `${format}:${size}` });
+  if (picked.saved !== `${format}:${size}`) {
+    setPicked({ format, size, saved: `${format}:${size}` });
+  }
   return (
-    <form action={action} className="form-card">
+    <form
+      action={action}
+      className="form-card"
+      onReset={() => setPicked({ format, size, saved: `${format}:${size}` })}
+    >
       <input type="hidden" name="classId" value={classId} />
       {/* React resets the form after saving; a select only takes a new default when it is
           remounted, so each key follows the saved value. */}
@@ -55,9 +65,15 @@ export function DailyPracticeForm({
             id="daily-practice-size"
             name="size"
             defaultValue={size ?? ""}
+            onChange={(event) =>
+              setPicked((current) => ({
+                ...current,
+                size: event.target.value ? Number(event.target.value) : null,
+              }))
+            }
           >
             <option value="">Tắt</option>
-            {dailyPracticeSizeOptions(size).map((count) => (
+            {dailyPracticeSizeOptions(picked.format, size, picked.size).map((count) => (
               <option key={count} value={count}>
                 {count} câu{fullTestNote(count)}
               </option>
@@ -66,7 +82,18 @@ export function DailyPracticeForm({
         </div>
         <div className="field">
           <label htmlFor="daily-practice-format">Cách chia câu</label>
-          <select key={format} id="daily-practice-format" name="format" defaultValue={format}>
+          <select
+            key={format}
+            id="daily-practice-format"
+            name="format"
+            defaultValue={format}
+            onChange={(event) => {
+              const next = DAILY_FORMATS.find((value) => value === event.target.value);
+              if (next) {
+                setPicked((current) => ({ ...current, format: next }));
+              }
+            }}
+          >
             {DAILY_FORMATS.map((value) => (
               <option key={value} value={value}>
                 {DAILY_FORMAT_LABELS[value]}

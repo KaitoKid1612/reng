@@ -2,6 +2,10 @@
 
 Những thay đổi chính theo ngày, mới nhất ở trên. Báo cáo kiểm thử và rà soát đầy đủ ở [mục lục tài liệu](README.md#báo-cáo-kiểm-thử-và-rà-soát).
 
+### 08/12/2026
+
+- **Sửa nhỏ sau rà soát đợt N3:** mục Câu cần chữa lại của thi đấu không còn tính bạn vào giữa chừng là chưa đúng các câu trước đó, hay bạn chưa kịp trả lời khi giáo viên kết thúc sớm. Ô số câu bài hằng ngày chỉ hiện mức "đủ đề" của cấp đang chọn (N3 84 câu chỉ hiện với cách chia N3). Mục Thi thử JLPT ở trang lớp ghi đúng điểm sàn từng phần của đề N5/N4 (38 và 19). Form thi thử ghi giờ đề thật N3 140 phút.
+
 ### 07/12/2026
 
 - **Rà soát N3:** sửa câu 6 đề kiểm tra tuần 1 (có hai đáp án), phương án không thể có và phương án vô nghĩa trong bài tuần 1, thêm furigana cho chữ ngoài danh sách N5–N3; sửa bộ thủ, âm đọc và ghi chú phân biệt của vài chữ kanji N3, thêm chữ 無 (336 chữ). Thi thử JLPT ở trang Giao bài mở ở cấp của bài nguồn (bài N3 → N3) ([kiểm chứng](testing/n3-review-2026-12-07.md)).

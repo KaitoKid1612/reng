@@ -86,6 +86,11 @@ export interface LiveAnswerRow {
   points: number;
 }
 
+// An answer with its time, which tells the misses summary when each question was open.
+export interface LiveTimedAnswer extends LiveAnswerRow {
+  answeredAt: string;
+}
+
 export interface LivePlayerRow {
   userId: string;
   name: string;
@@ -149,18 +154,35 @@ export function countLiveChoices(
 }
 
 // The questions the class should go over after a round: the ones most players missed (wrong or
-// unanswered), with the answer and the wrong option most of them picked.
+// unanswered), with the answer and the wrong option most of them picked. A player counts for a
+// question only once they were in the room: they answered it, or joined before its first answer
+// (for a question nobody answered, before the first answer to a later one). When the round was
+// finished while the last question's clock was still running, only those who answered it count.
 export function summarizeLiveMisses(
   questions: readonly LiveQuestion[],
-  answers: readonly LiveAnswerRow[],
-  playerCount: number,
+  answers: readonly LiveTimedAnswer[],
+  players: readonly Pick<LivePlayerRow, "userId" | "joinedAt">[],
   asked: number,
-  limit = 3,
+  { limit = 3, lastCutShort = false }: { limit?: number; lastCutShort?: boolean } = {},
 ) {
-  return questions
-    .slice(0, asked)
+  const askedQuestions = questions.slice(0, asked);
+  const firstAnswerAt = askedQuestions.map((_, index) => {
+    const times = answers
+      .filter((answer) => answer.questionIndex === index)
+      .map((answer) => Date.parse(answer.answeredAt));
+    return times.length > 0 ? Math.min(...times) : null;
+  });
+  return askedQuestions
     .map((question, index) => {
       const mine = answers.filter((answer) => answer.questionIndex === index);
+      const answeredBy = new Set(mine.map((answer) => answer.userId));
+      const openedAt = firstAnswerAt.slice(index).find((time) => time !== null) ?? null;
+      const isCutShort = lastCutShort && index === asked - 1;
+      const present = players.filter(
+        (player) =>
+          answeredBy.has(player.userId) ||
+          (!isCutShort && (openedAt === null || Date.parse(player.joinedAt) <= openedAt)),
+      ).length;
       const wrong = countLiveChoices(
         mine.filter((answer) => !answer.isCorrect),
         index,
@@ -172,7 +194,8 @@ export function summarizeLiveMisses(
         instruction: question.instruction ?? null,
         prompt: question.prompt,
         answer: question.options[question.answer] ?? "",
-        missed: playerCount - mine.filter((answer) => answer.isCorrect).length,
+        present,
+        missed: present - mine.filter((answer) => answer.isCorrect).length,
         commonWrong: most > 0 ? (question.options[wrong.indexOf(most)] ?? null) : null,
       };
     })

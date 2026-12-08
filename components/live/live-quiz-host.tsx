@@ -326,7 +326,7 @@ export function LiveQuizHost({ setup, quizId, onQuizIdChange, onClose }: LiveQui
         <p className="live-big">Kết quả</p>
         {state.standings.length ? <Standings rows={state.standings} /> : <p>Phòng đã đóng.</p>}
         {state.misses.length > 0 ? (
-          <Misses rows={state.misses} players={state.players.length} lang={state.lang} />
+          <Misses rows={state.misses} lang={state.lang} />
         ) : (
           Boolean(state.asked && state.players.length) && (
             <p className="live-all-right">Cả lớp trả lời đúng hết {state.asked} câu.</p>
@@ -374,15 +374,7 @@ function Standings({ rows }: { rows: LiveHostState["standings"] }) {
   );
 }
 
-function Misses({
-  rows,
-  players,
-  lang,
-}: {
-  rows: LiveHostState["misses"];
-  players: number;
-  lang: string;
-}) {
+function Misses({ rows, lang }: { rows: LiveHostState["misses"]; lang: string }) {
   return (
     <section className="live-misses" aria-labelledby="live-misses-title">
       <h3 id="live-misses-title">Câu cần chữa lại</h3>
@@ -390,7 +382,7 @@ function Misses({
         {rows.map((row) => (
           <li key={row.index}>
             <p className="live-miss-head">
-              Câu {row.index + 1} · {row.missed}/{players} bạn chưa đúng
+              Câu {row.index + 1} · {row.missed}/{row.present} bạn chưa đúng
             </p>
             <div lang={lang}>
               <LiveQuestionText instruction={row.instruction} prompt={row.prompt} />

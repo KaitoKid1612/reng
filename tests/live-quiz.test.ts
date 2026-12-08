@@ -110,13 +110,19 @@ test("after a round the class sees the questions most players missed, worst firs
     answer: 1,
     explain: "",
   }));
+  // Question n is answered during minute n.
   const row = (userId: string, questionIndex: number, choice: number) => ({
     userId,
     questionIndex,
     choice,
     isCorrect: choice === 1,
     points: choice === 1 ? 500 : 0,
+    answeredAt: `2026-12-08T09:0${questionIndex + 1}:10.000Z`,
   });
+  const players = ["u1", "u2", "u3"].map((userId) => ({
+    userId,
+    joinedAt: "2026-12-08T09:00:00.000Z",
+  }));
   const answers = [
     // Question 1: everyone right.
     row("u1", 0, 1),
@@ -132,7 +138,7 @@ test("after a round the class sees the questions most players missed, worst firs
     // Question 4 was never asked: the round finished early.
     row("u1", 3, 0),
   ];
-  const misses = summarizeLiveMisses(questions, answers, 3, 3);
+  const misses = summarizeLiveMisses(questions, answers, players, 3);
   assert.deepEqual(
     misses.map(({ index, missed, answer, commonWrong }) => ({
       index,
@@ -145,6 +151,41 @@ test("after a round the class sees the questions most players missed, worst firs
       { index: 1, missed: 2, answer: "を", commonWrong: "に" },
     ],
   );
-  assert.deepEqual(summarizeLiveMisses(questions, answers, 3, 0), []);
-  assert.equal(summarizeLiveMisses(questions, answers, 3, 3, 1).length, 1);
+  assert.deepEqual(summarizeLiveMisses(questions, answers, players, 0), []);
+  assert.equal(summarizeLiveMisses(questions, answers, players, 3, { limit: 1 }).length, 1);
+
+  // A player who joined during question 3 is not counted for the two before it, nor for
+  // question 3 itself once its first answer came before they joined.
+  const late = [...players, { userId: "u4", joinedAt: "2026-12-08T09:03:30.000Z" }];
+  assert.deepEqual(
+    summarizeLiveMisses(questions, answers, late, 3).map(({ index, missed, present }) => ({
+      index,
+      missed,
+      present,
+    })),
+    [
+      { index: 2, missed: 3, present: 3 },
+      { index: 1, missed: 2, present: 3 },
+    ],
+  );
+  // Answering counts a player in even when they joined after the first answer.
+  const lateAnswer = [...answers, row("u4", 2, 1)];
+  assert.deepEqual(
+    summarizeLiveMisses(questions, lateAnswer, late, 3).map(({ index, missed, present }) => ({
+      index,
+      missed,
+      present,
+    })),
+    [
+      { index: 2, missed: 3, present: 4 },
+      { index: 1, missed: 2, present: 3 },
+    ],
+  );
+  // Finished while question 2 was still open: those who had not answered yet are not counted.
+  assert.deepEqual(
+    summarizeLiveMisses(questions, answers, players, 2, { lastCutShort: true }).map(
+      ({ index, missed, present }) => ({ index, missed, present }),
+    ),
+    [{ index: 1, missed: 1, present: 2 }],
+  );
 });

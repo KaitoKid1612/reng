@@ -154,6 +154,7 @@ Codex rà lượt thi đấu cho buổi N3 và thấy bài N3 tuần 1 có 8 câ
 
 - **Test:** `tests/live-quiz.test.ts` thêm hai ca. Các mức câu không lặp (3 → [3], 8 → [5, 8], 10 → [5, 10], 12 → [5, 10, 12], 40 → [5, 10, 15]; nút "8 câu" gửi 10). Câu cần chữa lại: câu cả phòng đúng bị bỏ qua, người không trả lời tính là chưa đúng, câu chưa chiếu (kết thúc sớm) không tính, xếp câu nhiều người chưa đúng lên trước, phương án sai phổ biến nhất đúng. `npm run check` 603/603.
 - **E2E:** `e2e-supabase/teach-and-learn.spec.ts` kiểm màn kết thúc theo kết quả của học viên: đúng thì "Cả lớp trả lời đúng hết 1 câu.", sai thì mục "Câu cần chữa lại" có "Câu 1 · 1/1 bạn chưa đúng" và đáp án. Spec 5/5 đạt trên Supabase local (đã áp hai migration N3 ngày 07/12 bằng psql).
+- **Sửa 08/12/2026 sau rà soát trước khi đẩy:** bạn vào giữa chừng không còn bị tính chưa đúng các câu trước khi vào; kết thúc khi câu cuối còn giờ thì bạn chưa trả lời câu đó không bị tính; "x/y" lấy y theo số bạn có mặt ở câu. `tests/live-quiz.test.ts` thêm ba ca (vào muộn, vào muộn nhưng vẫn trả lời, kết thúc giữa câu). Ô số câu bài hằng ngày chỉ hiện mức đủ đề của cấp đang chọn (`tests/daily-practice.test.ts`).
 - **Giao diện:** chụp khung chọn ở 1440px và màn kết thúc ở 1440px và 760px với một câu sai ("Đáp án: だい · Nhiều bạn chọn: かい"); không tràn, không xuống dòng lạ. axe trên khung giáo viên ở màn kết thúc có mục mới: 0 lỗi ở nền sáng và nền tối.
 
 ## Mã QR trên slide — 18/11/2026

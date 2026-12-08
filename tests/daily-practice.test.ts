@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import {
+  dailyPracticeSizeOptions,
   dailySourceState,
   daysBefore,
   endOfVietnamDay,
@@ -15,6 +16,21 @@ import {
   selectDailyQuestionsWithListeningQuota,
   toVietnamDate,
 } from "../lib/daily-practice";
+
+test("the daily size menu offers a full test only with its own JLPT layout", () => {
+  const usual = [5, 7, 10, 15, 20, 30, 40, 60, 70];
+  assert.deepEqual(dailyPracticeSizeOptions("balanced", null), usual);
+  assert.deepEqual(dailyPracticeSizeOptions("jlpt-n5", null), [...usual.slice(0, 7), 53, 60, 70]);
+  assert.deepEqual(dailyPracticeSizeOptions("jlpt-n4", 20), [...usual.slice(0, 8), 67, 70]);
+  assert.deepEqual(dailyPracticeSizeOptions("jlpt-n3", null), [...usual, 84]);
+  // A size in use stays listed whatever the layout, so saving it unchanged keeps it.
+  assert.deepEqual(dailyPracticeSizeOptions("balanced", 84, 67), [
+    ...usual.slice(0, 8),
+    67,
+    70,
+    84,
+  ]);
+});
 
 test("a shared N3 bank accumulates only the units open in each class", () => {
   const now = new Date("2027-01-11T00:00:00Z");

@@ -1,7 +1,14 @@
 import { N3_UNIT_COURSE_ID, stageTag } from "@/lib/course-map";
-import { JLPT_PARTS, jlptFullDailySize, jlptPartOf, planJlptDailyParts } from "@/lib/jlpt-parts";
+import {
+  JLPT_PARTS,
+  dailyFormatLevel,
+  jlptFullDailySize,
+  jlptPartOf,
+  planJlptDailyParts,
+} from "@/lib/jlpt-parts";
 
 import type { JlptLevel, JlptSection } from "@/lib/jlpt";
+import type { DailyFormat } from "@/lib/jlpt-parts";
 
 // Daily practice runs on Vietnam calendar days (UTC+7, no daylight saving).
 const VIETNAM_OFFSET_MS = 7 * 60 * 60 * 1000;
@@ -14,19 +21,20 @@ const DAILY_PRACTICE_SIZES = [5, 7, 10, 15, 20, 30, 40, 60, 70] as const;
 export const MIN_DAILY_PRACTICE_SIZE = 3;
 export const MAX_DAILY_PRACTICE_SIZE = 90;
 
-// A JLPT-format class may take every language and reading question of one test each day.
-export const JLPT_FULL_DAILY_SIZES = [
-  jlptFullDailySize("N5"),
-  jlptFullDailySize("N4"),
-  jlptFullDailySize("N3"),
-];
-
-// The usual sizes plus the class's current one, so the menu never shows a different value
-// from the one in use, and saving it unchanged keeps it.
-export function dailyPracticeSizeOptions(current: number | null) {
-  const sizes = new Set<number>([...DAILY_PRACTICE_SIZES, ...JLPT_FULL_DAILY_SIZES]);
-  if (current !== null) {
-    sizes.add(current);
+// The usual sizes, the full daily set of the layout's JLPT level (every language and reading
+// question of one test) and the sizes in use, so the menu never shows a different value from the
+// one in use and saving it unchanged keeps it. A full size is offered only with its own layout:
+// 84 beside a lesson-proportion layout would read as a size like 60 or 70.
+export function dailyPracticeSizeOptions(format: DailyFormat, ...inUse: (number | null)[]) {
+  const sizes = new Set<number>(DAILY_PRACTICE_SIZES);
+  const level = dailyFormatLevel(format);
+  if (level) {
+    sizes.add(jlptFullDailySize(level));
+  }
+  for (const size of inUse) {
+    if (size !== null) {
+      sizes.add(size);
+    }
   }
   return [...sizes].sort((first, second) => first - second);
 }

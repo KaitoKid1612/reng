@@ -23,7 +23,7 @@ import {
 } from "@/lib/server/supabase";
 import { absoluteUrl } from "@/lib/site";
 
-import type { LiveAction, LiveAnswerRow, LivePhase, LivePlayerRow } from "@/lib/live-quiz";
+import type { LiveAction, LivePhase, LivePlayerRow, LiveTimedAnswer } from "@/lib/live-quiz";
 
 const timestamp = z.iso.datetime({ offset: true });
 const TOP_STANDINGS = 10;
@@ -38,11 +38,12 @@ const quizRowSchema = z.object({
   phase: z.enum(LIVE_PHASES),
   current_index: z.number().int(),
   question_started_at: timestamp.nullable(),
+  finished_at: timestamp.nullable(),
   revision: z.number().int(),
 });
 type QuizRow = z.infer<typeof quizRowSchema>;
 const QUIZ_COLUMNS =
-  "id, class_id, lesson_id, teacher_id, questions, seconds_per_question, phase, current_index, question_started_at, revision";
+  "id, class_id, lesson_id, teacher_id, questions, seconds_per_question, phase, current_index, question_started_at, finished_at, revision";
 
 async function loadQuiz(quizId: string, teacherId?: string) {
   if (!z.uuid().safeParse(quizId).success) {
@@ -80,12 +81,12 @@ async function loadPlayers(quizId: string): Promise<LivePlayerRow[]> {
   }));
 }
 
-async function loadAnswers(quizId: string): Promise<LiveAnswerRow[]> {
+async function loadAnswers(quizId: string): Promise<LiveTimedAnswer[]> {
   const rows = await selectEveryPage(
     (from, to) =>
       createServiceClient()
         .from("live_quiz_answers")
-        .select("user_id, question_index, choice, is_correct, points")
+        .select("user_id, question_index, choice, is_correct, points, answered_at")
         .eq("quiz_id", quizId)
         .order("question_index")
         .order("user_id")
@@ -96,6 +97,7 @@ async function loadAnswers(quizId: string): Promise<LiveAnswerRow[]> {
       choice: z.number().int(),
       is_correct: z.boolean(),
       points: z.number().int(),
+      answered_at: timestamp,
     }),
   );
   return rows.map((row) => ({
@@ -104,6 +106,7 @@ async function loadAnswers(quizId: string): Promise<LiveAnswerRow[]> {
     choice: row.choice,
     isCorrect: row.is_correct,
     points: row.points,
+    answeredAt: row.answered_at,
   }));
 }
 
@@ -123,6 +126,15 @@ function timing(quiz: QuizRow) {
       quiz.phase === "question" || quiz.phase === "reveal" ? quiz.question_started_at : null,
     serverNow: new Date().toISOString(),
   };
+}
+
+// Whether the host finished the round while the last question's clock was still running.
+function finishedMidQuestion(quiz: QuizRow) {
+  if (!quiz.question_started_at || !quiz.finished_at) {
+    return false;
+  }
+  const closesAt = Date.parse(quiz.question_started_at) + quiz.seconds_per_question * 1000;
+  return Date.parse(quiz.finished_at) < closesAt;
 }
 
 // The question as phones and the shared screen show it; the key only once it is revealed.
@@ -248,7 +260,9 @@ export async function getLiveHostState(teacherId: string, quizId: string) {
     asked: quiz.phase === "finished" ? asked : null,
     misses:
       quiz.phase === "finished"
-        ? summarizeLiveMisses(quiz.questions, answers, players.length, asked)
+        ? summarizeLiveMisses(quiz.questions, answers, players, asked, {
+            lastCutShort: finishedMidQuestion(quiz),
+          })
         : [],
   };
 }
