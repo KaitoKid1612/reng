@@ -48,8 +48,7 @@ export function ClassJlptSection({ classId, exams, members }: ClassJlptSectionPr
       </p>
       <p className="small muted">
         Điểm quy đổi từ tỉ lệ đúng của lượt nộp mới nhất, chỉ là ước tính; câu bỏ trống tính sai.
-        Mỗi phần cần từ {latest.lines[0]?.rule.min ?? 19} điểm trở lên (điểm sàn). Bạn yếu nhất xếp
-        trên cùng.
+        {describeFloors(latest.lines)} Bạn yếu nhất xếp trên cùng.
       </p>
       <div className="table-scroll">
         <table className="data-table">
@@ -159,4 +158,13 @@ export function ClassJlptSection({ classId, exams, members }: ClassJlptSectionPr
       )}
     </section>
   );
+}
+
+function describeFloors(lines: ClassExamSummary["lines"]): string {
+  const floors = new Set(lines.map((line) => line.rule.min));
+  if (floors.size === 1) {
+    return `Mỗi phần cần từ ${lines[0]?.rule.min ?? 19} điểm trở lên (điểm sàn).`;
+  }
+  const parts = lines.map((line) => `${line.rule.label} từ ${line.rule.min}`).join(", ");
+  return `Điểm sàn: ${parts}.`;
 }
