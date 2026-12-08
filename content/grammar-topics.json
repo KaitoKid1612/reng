@@ -59,7 +59,9 @@
         ["n3-unit-01:while-still"],
         ["n3-unit-01:on-the-way"],
         ["n3-unit-01:before-it-changes"],
-        ["n3-unit-01:after-interval"]
+        ["n3-unit-01:after-interval"],
+        ["n3-unit-02:every-other"],
+        ["n3-unit-02:every-each"]
       ]
     },
     {
@@ -79,7 +81,8 @@
         ["minna-1-17:g1705"],
         ["minna-2-26:g2606"],
         ["minna-2-27:g2706"],
-        ["minna-1-14:g1405"]
+        ["minna-1-14:g1405"],
+        ["n3-unit-03:for-someone"]
       ]
     },
     {
@@ -100,7 +103,9 @@
         ["minna-1-19:g1903", "n4-grammar-1:n4g-tari"],
         ["n4-grammar-8:n4g-kurai"],
         ["minna-1-09:g0904"],
-        ["minna-1-18:g1806"]
+        ["minna-1-18:g1806"],
+        ["n3-unit-03:not-only-dake"],
+        ["n3-unit-03:as-much-as-possible"]
       ]
     },
     {
@@ -132,7 +137,9 @@
         ["minna-2-44:g4401", "n4-grammar-8:n4g-sugiru"],
         ["minna-2-44:g4402", "n4-grammar-8:n4g-yasui-nikui"],
         ["minna-2-35:g3505", "n4-grammar-4:n4g-ba-hodo"],
-        ["n4-grammar-5:n4g-you-na-hiyu"]
+        ["n4-grammar-5:n4g-you-na-hiyu"],
+        ["n3-unit-03:for-its"],
+        ["n3-unit-03:considering"]
       ]
     },
     {
@@ -232,7 +239,10 @@
         ["n4-grammar-3:n4g-tokoro"],
         ["minna-2-46:g4603", "n4-grammar-3:n4g-ta-bakari"],
         ["minna-2-39:g3905"],
-        ["minna-2-43:g4303"]
+        ["minna-2-43:g4303"],
+        ["n3-unit-02:nearly-happened"],
+        ["n3-unit-02:in-the-middle-of"],
+        ["n3-unit-02:just-when"]
       ]
     },
     {
@@ -259,7 +269,8 @@
         ["minna-2-34:g3405", "n4-grammar-1:n4g-naide-kawari"],
         ["n4-grammar-1:n4g-zuni"],
         ["minna-2-34:g3401"],
-        ["minna-2-34:g3402"]
+        ["minna-2-34:g3402"],
+        ["n3-unit-03:in-exchange"]
       ]
     },
     {
@@ -303,7 +314,11 @@
         ["minna-2-30:g3006"],
         ["minna-2-27:g2704"],
         ["n4-grammar-8:n4g-hajimeru-owaru"],
-        ["n3-unit-01:redo"]
+        ["n3-unit-01:redo"],
+        ["n3-unit-03:freshly-made"],
+        ["n3-unit-02:left-as-is"],
+        ["n3-unit-02:half-done"],
+        ["n3-unit-02:do-completely"]
       ]
     },
     {
@@ -346,7 +361,8 @@
         ["n4-grammar-2:n4g-koto-ni-naru"],
         ["n3-unit-01:arrangement"],
         ["minna-2-44:g4404"],
-        ["n3-unit-01:personal-rule"]
+        ["n3-unit-01:personal-rule"],
+        ["n3-unit-03:intended-for"]
       ]
     },
     {

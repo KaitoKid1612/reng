@@ -21,12 +21,7 @@
     "vocab": [],
     "grammar": [],
     "slides": [
-      {
-        "id": "intro",
-        "type": "title",
-        "jp": "N3 聴解 単元別",
-        "vi": "Nghe hiểu – N3 theo bài"
-      },
+      { "id": "intro", "type": "title", "jp": "N3 聴解 単元別", "vi": "Nghe hiểu – N3 theo bài" },
       {
         "id": "guide",
         "type": "note",
@@ -100,6 +95,133 @@
         "responseType": "choice",
         "options": ["1", "2", "3"],
         "answer": [1]
+      },
+      {
+        "id": "n3-u02-l-01",
+        "prompt": "課題理解｜女の人はこのあと、まず何をしなければなりませんか。",
+        "explain": "Bác quản lý nói 「それより」 rồi dặn 「まずガス会社に電話して、今日中に来てもらってください」: việc phải làm trước tiên là gọi cho công ty gas, nếu không tối nay không tắm được. Tờ giấy về cách đổ rác thì đọc sau cũng được (あとでゆっくり読んでおいてください); chìa khóa hộp thư đã nhận ở văn phòng bất động sản rồi (不動産屋さんでもらいました); thùng các-tông thì đem ra vào ngày rác tái chế, lần tới là thứ Sáu tuần sau.",
+        "points": 1,
+        "tags": ["n3-unit-02", "jlpt:n3", "listening-task"],
+        "audio": "0c4549486cc27721579dd1adf3cbd196",
+        "transcript": "ナレーター：マンションで、{管理人|かんりにん}と、新しく引っ越してきた女の人が話しています。女の人はこのあと、まず何をしなければなりませんか。男：はじめまして。{管理人|かんりにん}の山田です。分からないことがあったら、何でも聞いてくださいね。女：ありがとうございます。あの、ごみはいつ出せばいいですか。男：ごみの種類ごとに曜日が決まっています。この紙に書いてありますから、あとでゆっくり読んでおいてください。女：はい。男：それから、{郵便受|ゆうびんう}けのかぎは、もう受け取りましたか。女：はい、不動産屋さんでもらいました。男：そうですか。引っ越しの段ボールは、{資源|しげん}ごみの日に出してくださいね。次は来週の金曜日です。女：分かりました。男：あ、それより、ガスはもう使えるようになっていますか。女：いえ、まだです。男：じゃ、まずガス会社に電話して、今日中に来てもらってください。そうしないと、今晩お{風呂|ふろ}に入れませんよ。女：あ、そうですね。すぐ電話します。ナレーター：女の人はこのあと、まず何をしなければなりませんか。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": [
+          "ごみの出し方の紙を読む",
+          "{郵便受|ゆうびんう}けのかぎを受け取る",
+          "段ボールをごみ置き場に出す",
+          "ガス会社に電話する"
+        ],
+        "answer": [3]
+      },
+      {
+        "id": "n3-u02-l-02",
+        "prompt": "ポイント理解｜女の人は、何が不満だと言っていますか。",
+        "explain": "Người phụ nữ nói 「{燃|も}えるごみの{袋|ふくろ}を、{収集日|しゅうしゅうび}の前の夜から、ドアの前に置いたままにしていますよね」: điều chị không bằng lòng là rác bị để trước cửa từ tối hôm trước, gây mùi và bị quạ bới. Tiếng đàn ghi-ta chỉ đến khoảng 9 giờ nên chị không thấy phiền (気になりません); chị không nói gì về cách phân loại rác hay xe đạp ngoài hành lang.",
+        "points": 1,
+        "tags": ["n3-unit-02", "jlpt:n3", "listening-point"],
+        "audio": "074754e391ecd99ec12b0def034fdac6",
+        "transcript": "ナレーター：アパートで、女の人と男の人が話しています。女の人は、何が不満だと言っていますか。女：すみません、{隣|となり}の部屋の者ですが、ちょっといいですか。男：あ、はい。もしかして、うるさかったですか。夜、ギターを{弾|ひ}いているので……。女：いえ、ギターは九時ごろまでですから、気になりません。それより、ごみのことなんです。男：ごみ、ですか。女：ええ。{燃|も}えるごみの{袋|ふくろ}を、{収集日|しゅうしゅうび}の前の夜から、ドアの前に置いたままにしていますよね。男：あ、朝早く出掛けるので、つい……。女：においもするし、カラスが来て{袋|ふくろ}を破ってしまうんです。ごみは、{収集日|しゅうしゅうび}の朝に、ごみ置き場に出していただけませんか。男：すみませんでした。これからは気をつけます。ナレーター：女の人は、何が不満だと言っていますか。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": [
+          "夜遅くまでギターの音がすること",
+          "ごみが前の日の夜からドアの前に出してあること",
+          "ごみの分け方が間違っていること",
+          "{廊下|ろうか}に自転車が置いてあること"
+        ],
+        "answer": [1]
+      },
+      {
+        "id": "n3-u02-l-03",
+        "prompt": "発話表現｜説明を聞いて、女の人が何と言うか、最もよいものを１から３の中から一つえらんでください。",
+        "explain": "Muốn nhờ bác quản lý đến xem vòi nước giúp mình thì dùng 〜ていただけませんか: {蛇口|じゃぐち}を見に来ていただけませんか (đáp án 1). 見に行ってもいいですか là xin phép chính mình đi xem; 見に来てあげましょうか là đề nghị mình đến xem giúp người kia, ngược vai.",
+        "points": 1,
+        "tags": ["n3-unit-02", "jlpt:n3", "listening-utterance"],
+        "audio": "770a2266b42def93193199e19d150220",
+        "transcript": "ナレーター：女の人の部屋の台所で、{蛇口|じゃぐち}から水が{漏|も}れています。女の人は{管理人|かんりにん}に電話して、{蛇口|じゃぐち}を見に来てもらいたいです。何と言いますか。女：１、すみません、{蛇口|じゃぐち}を見に来ていただけませんか。２、すみません、{蛇口|じゃぐち}を見に行ってもいいですか。３、すみません、{蛇口|じゃぐち}を見に来てあげましょうか。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": ["1", "2", "3"],
+        "answer": [0]
+      },
+      {
+        "id": "n3-u02-l-04",
+        "prompt": "即時応答｜文を聞いて、最もよい返事を１から３の中から一つえらんでください。",
+        "explain": "〜ところだった = suýt nữa: anh ấy suýt ra ngoài mà không khóa cửa, nhưng đã kịp nhận ra nên thực tế cửa vẫn được khóa. Đáp hợp nhất: 危なかったね。気がついてよかった (suýt nguy rồi, may mà nhận ra). Hỏi có bị lấy mất gì không là hiểu nhầm rằng anh ấy đã đi mà không khóa; làm chìa khóa mới là khi bị mất chìa, câu nói không nhắc đến việc mất chìa.",
+        "points": 1,
+        "tags": ["n3-unit-02", "jlpt:n3", "listening-response"],
+        "audio": "884fb813855dff0610eaf4b38c1a4306",
+        "transcript": "男：さっき、かぎをかけないまま出掛けるところだったよ。女：１、え、何か取られたの？２、危なかったね。気がついてよかった。３、じゃ、新しいかぎを作らなきゃね。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": ["1", "2", "3"],
+        "answer": [1]
+      },
+      {
+        "id": "n3-u03-l-01",
+        "prompt": "課題理解｜女の人は、あした何を持って来なければなりませんか。",
+        "explain": "Nhân viên nói đổi hàng cần biên lai (お{取|と}り{替|か}えにはレシートが必要なんです), còn phiếu bảo hành thì không cần vì hàng mới có phiếu mới ({保証|ほしょう}書は…けっこうです). Hộp cũng không cần (箱はこちらで用意しますので、いりません), và máy pha cà phê thì cửa hàng giữ lại từ hôm nay (今日お{預|あず}かりしておきます). Vì vậy ngày mai chỉ cần mang biên lai.",
+        "points": 1,
+        "tags": ["n3-unit-03", "jlpt:n3", "listening-task"],
+        "audio": "5c6ce10b9e7aa058e4fd598427f03434",
+        "transcript": "ナレーター：デパートで女の人と店員が話しています。女の人は、あした何を持って来なければなりませんか。女：すみません、先週ここで買ったコーヒーメーカーなんですが、スイッチを入れても動かないんです。これなんですけど。店員：申し{訳|わけ}ございません。新しいものとお取り{替|か}えいたします。レシートはお持ちですか。女：あ、家に置いてきてしまいました。{保証|ほしょう}書ならあるんですが。店員：申し{訳|わけ}ございませんが、お取り{替|か}えにはレシートが必要なんです。{保証|ほしょう}書は、新しい商品に新しいものがついていますので、そちらはけっこうです。女：そうですか。じゃ、あしたまた来ます。箱も持ってきたほうがいいですか。店員：いえ、箱はこちらで用意しますので、いりません。こちらの商品は、今日お{預|あず}かりしておきますね。女：わかりました。お願いします。ナレーター：女の人は、あした何を持って来なければなりませんか。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": ["{保証|ほしょう}書", "コーヒーメーカー", "レシート", "商品の箱"],
+        "answer": [2]
+      },
+      {
+        "id": "n3-u03-l-02",
+        "prompt": "ポイント理解｜男の学生はどうして中古のパソコンを買いましたか。",
+        "explain": "Anh ấy nói 「ほしかった{型|かた}が、もう新品では売ってないんだよ」: đời máy anh muốn không còn bán hàng mới nữa, mà anh rất thích bàn phím của nó. Giá chỉ rẻ hơn hàng mới khoảng 10.000 yên (そんなに変わらなかった), nên không phải vì rẻ hơn nhiều; bài không nói đồ cũ bền hơn; bảo hành một năm là lý do anh không lo, không phải lý do mua.",
+        "points": 1,
+        "tags": ["n3-unit-03", "jlpt:n3", "listening-point"],
+        "audio": "fe976cd8775bc7f49bae3d16bd73ac8f",
+        "transcript": "ナレーター：大学で男の学生と女の学生が話しています。男の学生はどうして中古のパソコンを買いましたか。女：あれ、パソコン、新しくしたの？男：うん。でも、これ、中古なんだ。女：へえ、中古にしては、きれいだね。やっぱり安かったから？男：いや、値段は新品とそんなに変わらなかったよ。一万円ぐらい安かっただけ。女：じゃ、どうして？男：ほしかった{型|かた}が、もう新品では売ってないんだよ。キーボードが打ちやすくて、どうしてもこれがよかったんだ。女：そうなんだ。でも、中古だと、すぐ{壊|こわ}れたりしない？男：店の{保証|ほしょう}が一年ついてるから、それは心配してないよ。ナレーター：男の学生はどうして中古のパソコンを買いましたか。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": [
+          "新品よりずっと安かったから",
+          "ほしい{型|かた}が新品では買えなかったから",
+          "中古のほうが{壊|こわ}れにくいから",
+          "店の{保証|ほしょう}が長かったから"
+        ],
+        "answer": [1]
+      },
+      {
+        "id": "n3-u03-l-03",
+        "prompt": "概要理解｜女の人は何について話していますか。",
+        "explain": "Người nói nhắc chuyện thấy chữ \"nửa giá\", \"giới hạn\" là mua cả thứ không định mua, rồi khuyên: trước khi ra khỏi nhà, xem tủ lạnh, ghi những thứ cần mua vào giấy và ở cửa hàng chỉ mua những thứ đó. Ý chính là quyết định trước những thứ sẽ mua (đáp án 3). Bài không chỉ cách tìm hàng rẻ (1); ngược lại, người nói cho rằng mua rẻ mà không dùng thì cũng là tiêu phí; xem tủ lạnh là để biết cần mua gì, không nói cách sắp xếp tủ lạnh (2); bài không nói đến sổ thu chi (4).",
+        "points": 1,
+        "tags": ["n3-unit-03", "jlpt:n3", "listening-summary"],
+        "audio": "b150f97eb37709ae4d89c943d025624e",
+        "transcript": "ナレーター：ラジオで女の人が話しています。女：皆さんは、スーパーで、買うつもりのなかった物まで買ってしまうことはありませんか。「{半額|はんがく}」や「限定」という言葉を見ると、つい買いたくなりますよね。でも、安く買えても、使わなければ{無駄遣|むだづか}いです。わたしがおすすめしたいのは、家を出る前に{冷蔵庫|れいぞうこ}の中を見て、買う物をメモに書いておくことです。そして、店ではメモにある物だけを買います。これだけで、一か月の食費がかなり変わりますよ。ナレーター：女の人は何について話していますか。ナレーター：１、安い商品を見つける方法。２、{冷蔵庫|れいぞうこ}の中を{整理|せいり}する方法。３、買い物の前に買う物を決めておくこと。４、{家計簿|かけいぼ}を毎日つける大切さ。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": ["1", "2", "3", "4"],
+        "answer": [2]
+      },
+      {
+        "id": "n3-u03-l-04",
+        "prompt": "即時応答｜文を聞いて、最もよい返事を１から３の中から一つえらんでください。",
+        "explain": "Nhân viên thu ngân hỏi khách có trả thẻ một lần không (お支払いは{一括|いっかつ}でよろしいですか). Đáp hợp nhất: いえ、三回に分けてお願いします (không, cho tôi chia ba lần). はい、全部で三千円です là câu của thu ngân báo tổng tiền, không phải câu của khách; いえ、{袋|ふくろ}はけっこうです trả lời chuyện túi, không trả lời cách thanh toán.",
+        "points": 1,
+        "tags": ["n3-unit-03", "jlpt:n3", "listening-response"],
+        "audio": "e8bfbaffc5af8b840329496c1a99a763",
+        "transcript": "店員：カードでのお支払いですね。{一括|いっかつ}でよろしいですか。男：１、はい、全部で三千円です。２、いえ、{袋|ふくろ}はけっこうです。３、いえ、三回に分けてお願いします。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": ["1", "2", "3"],
+        "answer": [2]
       }
     ]
   }

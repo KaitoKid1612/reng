@@ -65,6 +65,8 @@ import n4Tips5 from "@/content/starters/n4-tips-5.json";
 import n4Tips6 from "@/content/starters/n4-tips-6.json";
 import n4Tips7 from "@/content/starters/n4-tips-7.json";
 import n3Unit01 from "@/content/starters/n3-unit-01.json";
+import n3Unit02 from "@/content/starters/n3-unit-02.json";
+import n3Unit03 from "@/content/starters/n3-unit-03.json";
 import { N3_UNIT_COURSE_ID } from "@/lib/course-map";
 import { lessonDraftSchema } from "@/lib/lesson-schema";
 
@@ -481,6 +483,18 @@ export const STARTER_LESSONS: readonly StarterLesson[] = [
     course: "JLPT N3",
     buttonLabel: "Tạo bài N3 · 1 từ mẫu",
     draft: lessonDraftSchema.parse(n3Unit01),
+  },
+  {
+    id: "n3-unit-02",
+    course: "JLPT N3",
+    buttonLabel: "Tạo bài N3 · 2 từ mẫu",
+    draft: lessonDraftSchema.parse(n3Unit02),
+  },
+  {
+    id: "n3-unit-03",
+    course: "JLPT N3",
+    buttonLabel: "Tạo bài N3 · 3 từ mẫu",
+    draft: lessonDraftSchema.parse(n3Unit03),
   },
 ];
 

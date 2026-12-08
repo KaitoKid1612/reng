@@ -104,6 +104,8 @@ Mỗi bài khoảng 100 từ, 8 mẫu, 22 kanji, 2–3 bài đọc ngắn, kho�
 | 15 | Quy định và thủ tục (ôn tập 1) | 〜以上(は)／〜からには、〜こと (chỉ thị)、〜にかかわらず、〜ても仕方がない、〜ないことはない、〜としても | 14 |
 | 16 | Tổng ôn và chiến lược thi | 〜というより、〜たって／〜だって、〜らしい (đúng chất)、〜に決まっている、〜もの／〜もん、〜からといって | 14 |
 
+**Tiến độ soạn:** bài 1–3 xong ngày 08/12/2026 (mỗi bài 96 từ, 22 kanji, 8 mẫu, 41 slide, khoảng 46 câu luyện, 4 câu nghe N3; mỗi bài một agent soạn, một agent khác soát; slide đo ở 1280×720 không tràn). Quy ước furigana: mọi chữ ngoài danh sách kanji N5–N3 có furigana; chữ N3 của bài sau chỉ ghi khi người vừa xong N4 khó đọc (収納, 礼金, 光熱費…), từ quen như 便利, 必要, 参加 để trần; không bao giờ chỉ đáp án đúng có furigana. Nhãn phần nghe (課題理解｜…) không có furigana vì đề in nhận dạng phần theo nhãn trơn.
+
 Một số mẫu N3 chưa có chỗ: 〜げ, 〜に反して, 〜かと思うと, 〜っこない, 〜あまり, 〜にしても, 〜ことに (cảm xúc), 〜たところ, 〜次第. Thêm vào bài ôn hoặc ngân hàng câu khi cần.
 
 ## Phần nền N3 đã làm — 07/12/2026

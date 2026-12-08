@@ -1,0 +1,2114 @@
+{
+  "id": "n3-unit-02",
+  "title": "N3 · Bài 2 – Nhà ở và sinh hoạt",
+  "titleJa": "第２課　住まいと暮らし",
+  "summary": "Bài theo chủ đề nhà ở: thuê phòng, đổ rác đúng ngày và đúng loại, báo hỏng hóc cho người quản lý và giữ hòa khí với hàng xóm.",
+  "order": 2,
+  "courseId": "n3-unit",
+  "isSample": true,
+  "content": {
+    "schemaVersion": 1,
+    "vocab": [
+      {
+        "id": "word-1",
+        "jp": "やちん",
+        "kanji": "家賃",
+        "romaji": "yachin",
+        "vi": "tiền thuê nhà (trả hằng tháng)",
+        "audio": null,
+        "image": "/icons/vocab/house.svg"
+      },
+      {
+        "id": "word-2",
+        "jp": "しききん",
+        "kanji": "敷金",
+        "romaji": "shikikin",
+        "vi": "tiền đặt cọc khi thuê nhà (trả lại khi dọn đi, sau khi trừ phí sửa chữa)",
+        "audio": null
+      },
+      {
+        "id": "word-3",
+        "jp": "れいきん",
+        "kanji": "礼金",
+        "romaji": "reikin",
+        "vi": "tiền lễ trả cho chủ nhà khi ký hợp đồng (không được trả lại)",
+        "audio": null
+      },
+      {
+        "id": "word-4",
+        "jp": "けいやく",
+        "kanji": "契約",
+        "romaji": "keiyaku",
+        "vi": "hợp đồng; {契約|けいやく}する: ký hợp đồng",
+        "audio": null
+      },
+      {
+        "id": "word-5",
+        "jp": "まどり",
+        "kanji": "間取り",
+        "romaji": "madori",
+        "vi": "cách bố trí các phòng, sơ đồ căn hộ (1K, 2LDK…)",
+        "audio": null
+      },
+      {
+        "id": "word-6",
+        "jp": "ふどうさんや",
+        "kanji": "不動産屋",
+        "romaji": "fudousan'ya",
+        "vi": "văn phòng môi giới nhà đất",
+        "audio": null
+      },
+      {
+        "id": "word-7",
+        "jp": "ぶっけん",
+        "kanji": "物件",
+        "romaji": "bukken",
+        "vi": "căn nhà, căn hộ đang cho thuê hoặc rao bán",
+        "audio": null
+      },
+      {
+        "id": "word-8",
+        "jp": "ちんたい",
+        "kanji": "賃貸",
+        "romaji": "chintai",
+        "vi": "cho thuê, đi thuê (nhà); {賃貸|ちんたい}マンション: căn hộ cho thuê",
+        "audio": null
+      },
+      {
+        "id": "word-9",
+        "jp": "にゅうきょ",
+        "kanji": "入居",
+        "romaji": "nyuukyo",
+        "vi": "sự dọn vào ở; 入居する: dọn vào ở",
+        "audio": null
+      },
+      {
+        "id": "word-10",
+        "jp": "じゅうたく",
+        "kanji": "住宅",
+        "romaji": "juutaku",
+        "vi": "nhà ở",
+        "audio": null,
+        "image": "/icons/vocab/house.svg"
+      },
+      {
+        "id": "word-11",
+        "jp": "ないけん",
+        "kanji": "内見",
+        "romaji": "naiken",
+        "vi": "việc đi xem phòng trước khi thuê",
+        "audio": null
+      },
+      {
+        "id": "word-12",
+        "jp": "ひあたり",
+        "kanji": "日当たり",
+        "romaji": "hiatari",
+        "vi": "độ đón nắng (日当たりがいい: nhiều nắng)",
+        "audio": null
+      },
+      {
+        "id": "word-13",
+        "jp": "とほ",
+        "kanji": "徒歩",
+        "romaji": "toho",
+        "vi": "đi bộ (駅から徒歩５分: cách ga 5 phút đi bộ)",
+        "audio": null
+      },
+      {
+        "id": "word-14",
+        "jp": "かんりひ",
+        "kanji": "管理費",
+        "romaji": "kanrihi",
+        "vi": "phí quản lý tòa nhà, trả cùng tiền nhà hằng tháng",
+        "audio": null
+      },
+      {
+        "id": "word-15",
+        "jp": "ほしょうにん",
+        "kanji": "保証人",
+        "romaji": "hoshounin",
+        "vi": "người bảo lãnh",
+        "audio": null
+      },
+      {
+        "id": "word-16",
+        "jp": "ひとりぐらし",
+        "kanji": "一人暮らし",
+        "romaji": "hitorigurashi",
+        "vi": "sống một mình",
+        "audio": null
+      },
+      {
+        "id": "word-17",
+        "jp": "かでん",
+        "kanji": "家電",
+        "romaji": "kaden",
+        "vi": "đồ điện gia dụng",
+        "audio": null
+      },
+      {
+        "id": "word-18",
+        "jp": "しゅうのう",
+        "kanji": "収納",
+        "romaji": "shuunou",
+        "vi": "chỗ cất đồ; việc cất đồ",
+        "audio": null
+      },
+      {
+        "id": "word-19",
+        "jp": "ものおき",
+        "kanji": "物置",
+        "romaji": "monooki",
+        "vi": "nhà kho, kho chứa đồ",
+        "audio": null
+      },
+      {
+        "id": "word-20",
+        "jp": "じゃぐち",
+        "kanji": "蛇口",
+        "romaji": "jaguchi",
+        "vi": "vòi nước",
+        "audio": null,
+        "image": "/icons/vocab/droplet.svg"
+      },
+      {
+        "id": "word-21",
+        "jp": "せんめんじょ",
+        "kanji": "洗面所",
+        "romaji": "senmenjo",
+        "vi": "chỗ rửa mặt (thường nằm cạnh phòng tắm)",
+        "audio": null
+      },
+      {
+        "id": "word-22",
+        "jp": "でんきゅう",
+        "kanji": "電球",
+        "romaji": "denkyuu",
+        "vi": "bóng đèn",
+        "audio": null,
+        "image": "/icons/vocab/light-bulb.svg"
+      },
+      {
+        "id": "word-23",
+        "jp": "いま",
+        "kanji": "居間",
+        "romaji": "ima",
+        "vi": "phòng khách, phòng sinh hoạt chung của gia đình",
+        "audio": null,
+        "image": "/icons/vocab/couch-and-lamp.svg"
+      },
+      {
+        "id": "word-24",
+        "jp": "しんしつ",
+        "kanji": "寝室",
+        "romaji": "shinshitsu",
+        "vi": "phòng ngủ",
+        "audio": null,
+        "image": "/icons/vocab/bed.svg"
+      },
+      {
+        "id": "word-25",
+        "jp": "わしつ",
+        "kanji": "和室",
+        "romaji": "washitsu",
+        "vi": "phòng kiểu Nhật (trải chiếu tatami)",
+        "audio": null
+      },
+      {
+        "id": "word-26",
+        "jp": "よくしつ",
+        "kanji": "浴室",
+        "romaji": "yokushitsu",
+        "vi": "phòng tắm",
+        "audio": null,
+        "image": "/icons/vocab/bathtub.svg"
+      },
+      {
+        "id": "word-27",
+        "jp": "せつび",
+        "kanji": "設備",
+        "romaji": "setsubi",
+        "vi": "thiết bị, trang bị (của tòa nhà, căn phòng)",
+        "audio": null
+      },
+      {
+        "id": "word-28",
+        "jp": "しょうめい",
+        "kanji": "照明",
+        "romaji": "shoumei",
+        "vi": "đèn chiếu sáng, hệ thống chiếu sáng",
+        "audio": null
+      },
+      {
+        "id": "word-29",
+        "jp": "かんきせん",
+        "kanji": "換気扇",
+        "romaji": "kankisen",
+        "vi": "quạt thông gió",
+        "audio": null
+      },
+      {
+        "id": "word-30",
+        "jp": "くつばこ",
+        "kanji": "靴箱",
+        "romaji": "kutsubako",
+        "vi": "tủ giày (đặt ở lối vào)",
+        "audio": null,
+        "image": "/icons/vocab/mans-shoe.svg"
+      },
+      {
+        "id": "word-31",
+        "jp": "だんボール",
+        "kanji": "段ボール",
+        "romaji": "danbooru",
+        "vi": "thùng các-tông, bìa các-tông",
+        "audio": null,
+        "image": "/icons/vocab/package.svg"
+      },
+      {
+        "id": "word-32",
+        "jp": "コンセント",
+        "romaji": "konsento",
+        "vi": "ổ cắm điện",
+        "audio": null,
+        "image": "/icons/vocab/electric-plug.svg"
+      },
+      {
+        "id": "word-33",
+        "jp": "そうじき",
+        "kanji": "掃除機",
+        "romaji": "soujiki",
+        "vi": "máy hút bụi",
+        "audio": null
+      },
+      {
+        "id": "word-34",
+        "jp": "せんざい",
+        "kanji": "洗剤",
+        "romaji": "senzai",
+        "vi": "chất tẩy rửa (bột giặt, nước rửa chén…)",
+        "audio": null,
+        "image": "/icons/vocab/soap.svg"
+      },
+      {
+        "id": "word-35",
+        "jp": "ほす",
+        "kanji": "干す",
+        "romaji": "hosu",
+        "vi": "phơi (quần áo, chăn đệm)",
+        "audio": null
+      },
+      {
+        "id": "word-36",
+        "jp": "たたむ",
+        "kanji": "畳む",
+        "romaji": "tatamu",
+        "vi": "gấp (quần áo, chăn)",
+        "audio": null
+      },
+      {
+        "id": "word-37",
+        "jp": "ちらかる",
+        "kanji": "散らかる",
+        "romaji": "chirakaru",
+        "vi": "(đồ đạc) bừa bộn, vương vãi",
+        "audio": null
+      },
+      {
+        "id": "word-38",
+        "jp": "ちらかす",
+        "kanji": "散らかす",
+        "romaji": "chirakasu",
+        "vi": "bày bừa, làm bừa bộn",
+        "audio": null
+      },
+      {
+        "id": "word-39",
+        "jp": "せんたくもの",
+        "kanji": "洗濯物",
+        "romaji": "sentakumono",
+        "vi": "quần áo cần giặt hoặc vừa giặt xong",
+        "audio": null,
+        "image": "/icons/vocab/t-shirt.svg"
+      },
+      {
+        "id": "word-40",
+        "jp": "ふく",
+        "kanji": "拭く",
+        "romaji": "fuku",
+        "vi": "lau (bằng khăn, giẻ)",
+        "audio": null
+      },
+      {
+        "id": "word-41",
+        "jp": "みがく",
+        "kanji": "磨く",
+        "romaji": "migaku",
+        "vi": "chà cho sạch bóng, đánh bóng (歯を{磨|みが}く: đánh răng)",
+        "audio": null
+      },
+      {
+        "id": "word-42",
+        "jp": "ほこり",
+        "romaji": "hokori",
+        "vi": "bụi",
+        "audio": null
+      },
+      {
+        "id": "word-43",
+        "jp": "ぞうきん",
+        "kanji": "雑巾",
+        "romaji": "zoukin",
+        "vi": "giẻ lau",
+        "audio": null,
+        "image": "/icons/vocab/sponge.svg"
+      },
+      {
+        "id": "word-44",
+        "jp": "かわかす",
+        "kanji": "乾かす",
+        "romaji": "kawakasu",
+        "vi": "làm cho khô, phơi khô, sấy khô",
+        "audio": null
+      },
+      {
+        "id": "word-45",
+        "jp": "しまう",
+        "romaji": "shimau",
+        "vi": "cất vào chỗ, cất đi",
+        "audio": null
+      },
+      {
+        "id": "word-46",
+        "jp": "とりこむ",
+        "kanji": "取り込む",
+        "romaji": "torikomu",
+        "vi": "mang (đồ đang phơi) vào nhà, thu vào",
+        "audio": null
+      },
+      {
+        "id": "word-47",
+        "jp": "へやぼし",
+        "kanji": "部屋干し",
+        "romaji": "heyaboshi",
+        "vi": "việc phơi đồ trong nhà",
+        "audio": null
+      },
+      {
+        "id": "word-48",
+        "jp": "そうじどうぐ",
+        "kanji": "掃除道具",
+        "romaji": "soujidougu",
+        "vi": "dụng cụ dọn dẹp",
+        "audio": null,
+        "image": "/icons/vocab/broom.svg"
+      },
+      {
+        "id": "word-49",
+        "jp": "もえるごみ",
+        "kanji": "燃えるごみ",
+        "romaji": "moerugomi",
+        "vi": "rác cháy được (rác nhà bếp, giấy vụn…)",
+        "audio": null,
+        "image": "/icons/vocab/wastebasket.svg"
+      },
+      {
+        "id": "word-50",
+        "jp": "もえないごみ",
+        "kanji": "燃えないごみ",
+        "romaji": "moenaigomi",
+        "vi": "rác không cháy được (kim loại, thủy tinh, đồ gốm…)",
+        "audio": null
+      },
+      {
+        "id": "word-51",
+        "jp": "そだいごみ",
+        "kanji": "粗大ごみ",
+        "romaji": "sodaigomi",
+        "vi": "rác cỡ lớn (đồ đạc, xe đạp…), thường phải đăng ký và trả phí",
+        "audio": null
+      },
+      {
+        "id": "word-52",
+        "jp": "しげんごみ",
+        "kanji": "資源ごみ",
+        "romaji": "shigengomi",
+        "vi": "rác tái chế (lon, chai, giấy báo…)",
+        "audio": null,
+        "image": "/icons/vocab/recycling-symbol.svg"
+      },
+      {
+        "id": "word-53",
+        "jp": "なまごみ",
+        "kanji": "生ごみ",
+        "romaji": "namagomi",
+        "vi": "rác thực phẩm, rác nhà bếp",
+        "audio": null
+      },
+      {
+        "id": "word-54",
+        "jp": "かていごみ",
+        "kanji": "家庭ごみ",
+        "romaji": "kateigomi",
+        "vi": "rác sinh hoạt của các hộ gia đình",
+        "audio": null
+      },
+      {
+        "id": "word-55",
+        "jp": "ぶんべつ",
+        "kanji": "分別",
+        "romaji": "bunbetsu",
+        "vi": "sự phân loại (rác); 分別する: phân loại",
+        "audio": null,
+        "image": "/icons/vocab/recycling-symbol.svg"
+      },
+      {
+        "id": "word-56",
+        "jp": "かいしゅう",
+        "kanji": "回収",
+        "romaji": "kaishuu",
+        "vi": "sự thu gom, thu hồi",
+        "audio": null
+      },
+      {
+        "id": "word-57",
+        "jp": "しゅうしゅうび",
+        "kanji": "収集日",
+        "romaji": "shuushuubi",
+        "vi": "ngày thu gom (rác)",
+        "audio": null,
+        "image": "/icons/vocab/calendar.svg"
+      },
+      {
+        "id": "word-58",
+        "jp": "ごみおきば",
+        "kanji": "ごみ置き場",
+        "romaji": "gomiokiba",
+        "vi": "chỗ tập kết rác (của tòa nhà, khu phố)",
+        "audio": null
+      },
+      {
+        "id": "word-59",
+        "jp": "ちょうないかい",
+        "kanji": "町内会",
+        "romaji": "chounaikai",
+        "vi": "hội dân phố",
+        "audio": null
+      },
+      {
+        "id": "word-60",
+        "jp": "かいらんばん",
+        "kanji": "回覧板",
+        "romaji": "kairanban",
+        "vi": "bảng tin chuyền tay lần lượt giữa các hộ trong khu phố",
+        "audio": null
+      },
+      {
+        "id": "word-61",
+        "jp": "じゅうみん",
+        "kanji": "住民",
+        "romaji": "juumin",
+        "vi": "cư dân",
+        "audio": null
+      },
+      {
+        "id": "word-62",
+        "jp": "きまり",
+        "kanji": "決まり",
+        "romaji": "kimari",
+        "vi": "quy định, quy tắc đã định sẵn",
+        "audio": null
+      },
+      {
+        "id": "word-63",
+        "jp": "してい",
+        "kanji": "指定",
+        "romaji": "shitei",
+        "vi": "sự chỉ định; 指定の{袋|ふくろ}: túi (rác) theo quy định",
+        "audio": null
+      },
+      {
+        "id": "word-64",
+        "jp": "ゆうりょう",
+        "kanji": "有料",
+        "romaji": "yuuryou",
+        "vi": "có thu phí, mất tiền",
+        "audio": null
+      },
+      {
+        "id": "word-65",
+        "jp": "りんじん",
+        "kanji": "隣人",
+        "romaji": "rinjin",
+        "vi": "người hàng xóm (ở sát bên)",
+        "audio": null
+      },
+      {
+        "id": "word-66",
+        "jp": "そうおん",
+        "kanji": "騒音",
+        "romaji": "souon",
+        "vi": "tiếng ồn",
+        "audio": null,
+        "image": "/icons/vocab/loudspeaker.svg"
+      },
+      {
+        "id": "word-67",
+        "jp": "くじょう",
+        "kanji": "苦情",
+        "romaji": "kujou",
+        "vi": "lời phàn nàn, khiếu nại",
+        "audio": null
+      },
+      {
+        "id": "word-68",
+        "jp": "かんりにん",
+        "kanji": "管理人",
+        "romaji": "kanrinin",
+        "vi": "người quản lý (tòa nhà)",
+        "audio": null
+      },
+      {
+        "id": "word-69",
+        "jp": "おおや",
+        "kanji": "大家",
+        "romaji": "ooya",
+        "vi": "chủ nhà (người cho thuê)",
+        "audio": null
+      },
+      {
+        "id": "word-70",
+        "jp": "きょうよう",
+        "kanji": "共用",
+        "romaji": "kyouyou",
+        "vi": "dùng chung (共用部分: khu vực dùng chung)",
+        "audio": null
+      },
+      {
+        "id": "word-71",
+        "jp": "きんじょづきあい",
+        "kanji": "近所付き合い",
+        "romaji": "kinjozukiai",
+        "vi": "quan hệ qua lại với hàng xóm",
+        "audio": null
+      },
+      {
+        "id": "word-72",
+        "jp": "あしおと",
+        "kanji": "足音",
+        "romaji": "ashioto",
+        "vi": "tiếng bước chân",
+        "audio": null
+      },
+      {
+        "id": "word-73",
+        "jp": "めいわく",
+        "kanji": "迷惑",
+        "romaji": "meiwaku",
+        "vi": "sự phiền hà; {迷惑|めいわく}をかける: gây phiền cho người khác",
+        "audio": null
+      },
+      {
+        "id": "word-74",
+        "jp": "おたがいさま",
+        "kanji": "お互い様",
+        "romaji": "otagaisama",
+        "vi": "ai cũng như ai (nên thông cảm cho nhau)",
+        "audio": null
+      },
+      {
+        "id": "word-75",
+        "jp": "ろうか",
+        "kanji": "廊下",
+        "romaji": "rouka",
+        "vi": "hành lang",
+        "audio": null
+      },
+      {
+        "id": "word-76",
+        "jp": "ひびく",
+        "kanji": "響く",
+        "romaji": "hibiku",
+        "vi": "(âm thanh) vang, dội",
+        "audio": null
+      },
+      {
+        "id": "word-77",
+        "jp": "けいじばん",
+        "kanji": "掲示板",
+        "romaji": "keijiban",
+        "vi": "bảng thông báo",
+        "audio": null
+      },
+      {
+        "id": "word-78",
+        "jp": "せいかつおん",
+        "kanji": "生活音",
+        "romaji": "seikatsuon",
+        "vi": "tiếng động sinh hoạt (bước chân, máy giặt, đóng cửa…)",
+        "audio": null
+      },
+      {
+        "id": "word-79",
+        "jp": "あけしめ",
+        "kanji": "開け閉め",
+        "romaji": "akeshime",
+        "vi": "việc đóng mở (cửa, ngăn kéo)",
+        "audio": null,
+        "image": "/icons/vocab/door.svg"
+      },
+      {
+        "id": "word-80",
+        "jp": "たくはいびん",
+        "kanji": "宅配便",
+        "romaji": "takuhaibin",
+        "vi": "dịch vụ chuyển hàng tận nhà; kiện hàng gửi tận nhà",
+        "audio": null,
+        "image": "/icons/vocab/delivery-truck.svg"
+      },
+      {
+        "id": "word-81",
+        "jp": "みずもれ",
+        "kanji": "水漏れ",
+        "romaji": "mizumore",
+        "vi": "sự rò rỉ nước",
+        "audio": null,
+        "image": "/icons/vocab/droplet.svg"
+      },
+      {
+        "id": "word-82",
+        "jp": "ていでん",
+        "kanji": "停電",
+        "romaji": "teiden",
+        "vi": "mất điện",
+        "audio": null
+      },
+      {
+        "id": "word-83",
+        "jp": "しゅうり",
+        "kanji": "修理",
+        "romaji": "shuuri",
+        "vi": "sự sửa chữa; {修理|しゅうり}する: sửa",
+        "audio": null,
+        "image": "/icons/vocab/wrench.svg"
+      },
+      {
+        "id": "word-84",
+        "jp": "つまる",
+        "kanji": "詰まる",
+        "romaji": "tsumaru",
+        "vi": "bị tắc, bị nghẽn (ống nước, bồn cầu)",
+        "audio": null
+      },
+      {
+        "id": "word-85",
+        "jp": "こうかん",
+        "kanji": "交換",
+        "romaji": "koukan",
+        "vi": "sự thay (bằng cái mới); trao đổi",
+        "audio": null
+      },
+      {
+        "id": "word-86",
+        "jp": "てんけん",
+        "kanji": "点検",
+        "romaji": "tenken",
+        "vi": "sự kiểm tra (thiết bị) xem có chỗ hỏng không",
+        "audio": null
+      },
+      {
+        "id": "word-87",
+        "jp": "こしょう",
+        "kanji": "故障",
+        "romaji": "koshou",
+        "vi": "hỏng hóc (máy móc); {故障|こしょう}する: bị hỏng",
+        "audio": null
+      },
+      {
+        "id": "word-88",
+        "jp": "もれる",
+        "kanji": "漏れる",
+        "romaji": "moreru",
+        "vi": "(nước, khí, ánh sáng, âm thanh) rò ra, lọt ra",
+        "audio": null
+      },
+      {
+        "id": "word-89",
+        "jp": "だんすい",
+        "kanji": "断水",
+        "romaji": "dansui",
+        "vi": "cúp nước",
+        "audio": null
+      },
+      {
+        "id": "word-90",
+        "jp": "ぎょうしゃ",
+        "kanji": "業者",
+        "romaji": "gyousha",
+        "vi": "người hoặc công ty làm dịch vụ (sửa chữa, vận chuyển…)",
+        "audio": null,
+        "image": "/icons/vocab/toolbox.svg"
+      },
+      {
+        "id": "word-91",
+        "jp": "ゆるむ",
+        "kanji": "緩む",
+        "romaji": "yurumu",
+        "vi": "bị lỏng ra",
+        "audio": null
+      },
+      {
+        "id": "word-92",
+        "jp": "あまもり",
+        "kanji": "雨漏り",
+        "romaji": "amamori",
+        "vi": "dột (nước mưa rò qua mái)",
+        "audio": null
+      },
+      {
+        "id": "word-93",
+        "jp": "すいどう",
+        "kanji": "水道",
+        "romaji": "suidou",
+        "vi": "nước máy; hệ thống cấp nước",
+        "audio": null
+      },
+      {
+        "id": "word-94",
+        "jp": "たいおう",
+        "kanji": "対応",
+        "romaji": "taiou",
+        "vi": "sự xử lý, ứng phó; {対応|たいおう}する: xử lý",
+        "audio": null
+      },
+      {
+        "id": "word-95",
+        "jp": "たちあう",
+        "kanji": "立ち会う",
+        "romaji": "tachiau",
+        "vi": "có mặt, chứng kiến (khi sửa chữa, kiểm tra)",
+        "audio": null
+      },
+      {
+        "id": "word-96",
+        "jp": "はずれる",
+        "kanji": "外れる",
+        "romaji": "hazureru",
+        "vi": "bị tuột ra, rời ra; (dự đoán) trật",
+        "audio": null
+      }
+    ],
+    "grammar": [
+      {
+        "id": "left-as-is",
+        "pattern": "〜まま",
+        "vi": "Để nguyên trạng thái …, vẫn giữ nguyên …",
+        "explain": "Cách nối: Vた + まま; Vない + まま; Aい + まま; Aな + な + まま; N + の + まま; この／その + まま. Nghĩa: một trạng thái được giữ nguyên, và việc ở vế sau diễn ra trong trạng thái đó. Thường là trạng thái lẽ ra phải thay đổi mà không đổi, nên hay mang ý không bình thường hoặc đáng tiếc: 電気をつけたまま寝てしまった (để nguyên đèn sáng mà ngủ mất). Động từ trước まま thường là động từ tạo ra một trạng thái (つける、開ける、着る、座る…) ở thể た; không dùng thể từ điển cho nghĩa này. Khác Vて／Vないで (N4): {傘|かさ}を持って出掛ける chỉ cách làm một việc bình thường, còn まま nhấn mạnh trạng thái được để nguyên không đổi. Mẫu 〜たままになっている／〜たままにする: bị bỏ mặc, để mặc ở trạng thái đó (窓が開いたままになっている). Dùng được cả khi nói lẫn viết; khẩu ngữ đôi khi nói まんま.",
+        "examples": [
+          {
+            "jp": "エアコンをつけたまま寝ると、のどが痛くなることがある。",
+            "vi": "Ngủ mà để nguyên điều hòa bật thì có khi bị đau họng.",
+            "audio": null
+          },
+          {
+            "jp": "日本の家では、靴をはいたまま部屋に入ってはいけない。",
+            "vi": "Ở nhà của người Nhật, không được đi nguyên giày vào phòng.",
+            "audio": null
+          },
+          {
+            "jp": "引っ越しの段ボールが、開けないまま物置に置いてある。",
+            "vi": "Mấy thùng các-tông chuyển nhà vẫn để nguyên chưa mở trong nhà kho.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "nearly-happened",
+        "pattern": "〜ところだった",
+        "vi": "Suýt nữa thì …",
+        "explain": "Cách nối: V thể từ điển + ところだった. Nghĩa: một việc (thường là việc xấu) suýt nữa đã xảy ra, nhưng thực tế không xảy ra. Hay đi với もう少しで、危うく（あやうく）, hoặc với một vế giả định 〜たら／〜なかったら／〜ば: 教えてもらわなかったら、間違えるところだった. Người nói thường thấy nhẹ nhõm vì đã tránh được. Khác 〜ところだ (N4): Vるところだ (sắp làm), Vているところだ (đang làm), Vたところだ (vừa làm xong) đều nói về thời điểm hiện tại. Khi không có もう少しで, 危うく hay vế giả định, Vるところだった còn có thể chỉ \"lúc đó vừa định …\": ちょうど出掛けるところだった (lúc đó tôi vừa định ra ngoài); phân biệt nhờ ngữ cảnh. Dùng được cả khi nói lẫn viết.",
+        "examples": [
+          {
+            "jp": "もう少しで、今月の{家賃|やちん}を払うのを忘れるところだった。",
+            "vi": "Suýt nữa thì tôi quên trả tiền nhà tháng này.",
+            "audio": null
+          },
+          {
+            "jp": "{管理人|かんりにん}さんに言われなかったら、{資源|しげん}ごみを違う日に出すところだった。",
+            "vi": "Nếu bác quản lý không nhắc thì tôi suýt nữa đã đem rác tái chế ra sai ngày.",
+            "audio": null
+          },
+          {
+            "jp": "{危|あや}うく、かぎをかけないまま出掛けるところだった。",
+            "vi": "Suýt nữa tôi đã ra ngoài mà không khóa cửa.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "in-the-middle-of",
+        "pattern": "〜最中に",
+        "vi": "Đúng lúc đang … thì (bị cắt ngang)",
+        "explain": "Cách nối: Vている + 最中に; N + の + 最中に (食事、会議、引っ越し…). Nghĩa: đúng lúc một việc đang diễn ra thì một việc khác bất ngờ xảy ra, thường làm gián đoạn hoặc gây trở ngại. Vế sau thường là việc bất ngờ, ngoài ý muốn ({停電|ていでん}した、電話が鳴った、雨が降り出した), ít khi là việc người nói đã định sẵn. Đứng cuối câu dùng 最中だ: 今、引っ越しの最中だ (đang giữa lúc chuyển nhà). Vế trước phải là một việc có diễn tiến, kéo dài một lúc; không dùng với động từ chỉ trạng thái như 住んでいる、知っている. Khác 〜ているところ (N4): ているところ chỉ thời điểm đang làm, không nhấn mạnh việc bị cắt ngang. Sắc thái mạnh hơn 〜ているときに; dùng cả khi nói lẫn viết.",
+        "examples": [
+          {
+            "jp": "{掃除機|そうじき}をかけている最中に、{停電|ていでん}してしまった。",
+            "vi": "Đang hút bụi dở thì mất điện.",
+            "audio": null
+          },
+          {
+            "jp": "シャワーを{浴|あ}びている最中に、急にお{湯|ゆ}が出なくなった。",
+            "vi": "Đang tắm thì đột nhiên nước nóng không chảy nữa.",
+            "audio": null
+          },
+          {
+            "jp": "引っ越しの最中に、雨が降り出した。",
+            "vi": "Đang chuyển nhà thì trời đổ mưa.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "half-done",
+        "pattern": "Vます＋かける／かけの",
+        "vi": "Đang làm dở, làm nửa chừng",
+        "explain": "Cách nối: Vます + かける (chia như động từ nhóm 2: かけて、かけた); Vます + かけの + N; Vます + かけだ. Nghĩa 1: đã bắt đầu làm nhưng còn dở, chưa xong: 読みかけの本 (cuốn sách đang đọc dở), 飲みかけのお茶. Nghĩa 2: với động từ chỉ sự thay đổi xảy ra trong khoảnh khắc (切れる、消える、死ぬ、忘れる…), かける nghĩa là đã có dấu hiệu, sắp …: 電球が切れかけている (bóng đèn sắp cháy). Khác 〜途中で: 途中で chỉ khoảng giữa của một quá trình hoặc một đoạn đường; かけ nhấn mạnh việc đã bắt đầu mà còn dở hoặc chưa trọn. Ngược nghĩa với Vます＋きる (làm trọn đến hết). Dùng nhiều trong hội thoại hằng ngày.",
+        "examples": [
+          {
+            "jp": "飲みかけのペットボトルは、中を空にしてから{捨|す}ててください。",
+            "vi": "Chai nước đang uống dở thì hãy đổ hết bên trong ra rồi mới vứt.",
+            "audio": null
+          },
+          {
+            "jp": "{畳|たた}みかけの{洗濯物|せんたくもの}が、まだソファーの上に置いてある。",
+            "vi": "Quần áo đang gấp dở vẫn còn để trên ghế sofa.",
+            "audio": null
+          },
+          {
+            "jp": "洗面所の電球が切れかけているので、新しいのを買っておこう。",
+            "vi": "Bóng đèn ở chỗ rửa mặt sắp cháy rồi, phải mua sẵn cái mới thôi.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "do-completely",
+        "pattern": "Vます＋きる／きれない",
+        "vi": "Làm hết, làm trọn / không thể … hết",
+        "explain": "Cách nối: Vます + きる (chia như động từ nhóm 1: きって、きった、きらない); thể khả năng phủ định Vます + きれない. Nghĩa 1: làm đến hết, không còn gì: {洗剤|せんざい}を使いきる (dùng hết sạch), 一日で読みきる. Nghĩa 2: hoàn toàn, đến mức tận cùng: 疲れきる (mệt rã rời), 分かりきったこと (điều ai cũng biết rõ). きれない: không thể … hết vì quá nhiều: 一人では食べきれない、数えきれない. Khác Vます＋終わる (N4): 使い終わる chỉ là dùng xong một lần, đồ vẫn có thể còn; 使いきる là dùng đến hết. Dùng được cả khi nói lẫn viết.",
+        "examples": [
+          {
+            "jp": "{洗剤|せんざい}を使いきったので、帰りに新しいのを買ってきた。",
+            "vi": "Dùng hết sạch nước giặt rồi nên trên đường về tôi đã mua chai mới.",
+            "audio": null
+          },
+          {
+            "jp": "物が多すぎて、新しい部屋の{収納|しゅうのう}に入りきらない。",
+            "vi": "Đồ nhiều quá nên chỗ cất đồ của phòng mới không chứa hết.",
+            "audio": null
+          },
+          {
+            "jp": "一人暮らしだと、野菜を買っても食べきれないことが多い。",
+            "vi": "Sống một mình thì mua rau về nhiều khi ăn không hết.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "every-other",
+        "pattern": "〜おきに",
+        "vi": "Cách … một lần",
+        "explain": "Cách nối: số + đơn vị (日、週間、か月、メートル…) + おきに. Nghĩa: chừa ra một khoảng như vậy rồi lặp lại. Với ngày, tuần, tháng, おき tính phần bị bỏ qua ở giữa: 一日おき = cách một ngày (ngày 1, 3, 5…), tức 二日ごと; 一週間おき = hai tuần một lần. Với khoảng ngắn như phút, giờ, mét, おき thường chỉ khoảng cách giữa hai lần nên gần như bằng ごとに: 十分おきにバスが来る ≈ 十分ごとに. Khác 〜ごとに: ごとに nhấn mạnh mỗi đơn vị một lần (一日ごと = mỗi ngày), còn おきに nhấn mạnh khoảng trống ở giữa. Bổ nghĩa cho danh từ dùng おきの: 一日おきの当番. Dùng được cả khi nói lẫn viết.",
+        "examples": [
+          {
+            "jp": "庭の花には、一日おきに水をやっている。",
+            "vi": "Tôi tưới hoa ngoài vườn cách một ngày một lần.",
+            "audio": null
+          },
+          {
+            "jp": "このマンションでは、びんと{缶|かん}は一週間おきに{回収|かいしゅう}される。",
+            "vi": "Ở chung cư này, chai lọ và lon được thu gom hai tuần một lần.",
+            "audio": null
+          },
+          {
+            "jp": "{廊下|ろうか}には、五メートルおきに{照明|しょうめい}がついている。",
+            "vi": "Ngoài hành lang, cứ cách năm mét lại có một ngọn đèn.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "every-each",
+        "pattern": "〜ごとに",
+        "vi": "Cứ mỗi …, theo từng …",
+        "explain": "Cách nối: N + ごとに (số + đơn vị thời gian, hoặc danh từ chỉ từng phần như 部屋、家庭、種類); V thể từ điển + ごとに. Nghĩa 1: cứ mỗi đơn vị đó lại một lần, đều đặn: 二年ごとに{契約|けいやく}を更新する. Nghĩa 2: theo từng …, mỗi … một khác: 部屋ごとに{家賃|やちん}が違う (mỗi phòng một giá). Vる + ごとに gần nghĩa 〜たびに (mỗi lần … thì …): 雨が降るごとに{暖|あたた}かくなる. Khác 〜おきに: 一日ごとに = mỗi ngày, 一日おきに = cách một ngày. Bổ nghĩa cho danh từ dùng ごとの: 部屋ごとの{家賃|やちん}. Hơi trang trọng hơn 毎〜, hay gặp trong thông báo và quy định.",
+        "examples": [
+          {
+            "jp": "このアパートの{契約|けいやく}は、二年ごとに更新する。",
+            "vi": "Hợp đồng của căn hộ này cứ hai năm gia hạn một lần.",
+            "audio": null
+          },
+          {
+            "jp": "ごみは種類ごとに分けて、決められた日に出してください。",
+            "vi": "Hãy chia rác theo từng loại và đem ra đúng ngày quy định.",
+            "audio": null
+          },
+          {
+            "jp": "同じマンションでも、部屋ごとに{家賃|やちん}が違う。",
+            "vi": "Cùng một tòa chung cư nhưng mỗi phòng một giá thuê.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "just-when",
+        "pattern": "〜ところに／〜ところへ",
+        "vi": "Đúng lúc … thì (có người, việc khác đến)",
+        "explain": "Cách nối: Vる／Vている／Vた + ところに（ところへ）. Nghĩa: đúng lúc người nói đang ở một thời điểm nào đó (sắp làm, đang làm, vừa làm xong) thì có người đến hoặc có việc xảy đến, làm ảnh hưởng đến tình hình. Vế sau thường là động từ chỉ sự đến, sự xuất hiện (来る、帰ってくる、電話がかかってくる、通りかかる) và không phải việc người nói tự ý làm. ところへ nhấn mạnh hướng đi tới của người hoặc việc đến; trong phần lớn câu, ところに và ところへ thay cho nhau được. Việc đến có thể tốt hoặc xấu: 困っていたところに、助けが来た. Khác 〜最中に: 最中に nhấn mạnh một việc đang diễn ra bị cắt ngang; ところに／へ chỉ đúng thời điểm có người, có việc khác xen vào. Dùng được cả khi nói lẫn viết.",
+        "examples": [
+          {
+            "jp": "出掛けるところに、大家さんから電話がかかってきた。",
+            "vi": "Đúng lúc tôi sắp ra ngoài thì chủ nhà gọi điện tới.",
+            "audio": null
+          },
+          {
+            "jp": "部屋を{掃除|そうじ}しているところへ、友達が遊びに来た。",
+            "vi": "Đúng lúc đang dọn phòng thì bạn tôi đến chơi.",
+            "audio": null
+          },
+          {
+            "jp": "{蛇口|じゃぐち}が直らなくて困っていたところに、{管理人|かんりにん}さんが来てくれた。",
+            "vi": "Đang loay hoay vì vòi nước sửa mãi không được thì bác quản lý đến giúp.",
+            "audio": null
+          }
+        ]
+      }
+    ],
+    "slides": [
+      {
+        "id": "title",
+        "type": "title",
+        "jp": "{第|だい}２{課|か}　住まいと暮らし",
+        "vi": "Bài 2 · Nhà ở và sinh hoạt"
+      },
+      {
+        "id": "rent-1",
+        "type": "vocab",
+        "refs": ["word-1", "word-2", "word-3", "word-4", "word-5", "word-6", "word-7", "word-8"]
+      },
+      {
+        "id": "rent-2",
+        "type": "vocab",
+        "refs": [
+          "word-9",
+          "word-10",
+          "word-11",
+          "word-12",
+          "word-13",
+          "word-14",
+          "word-15",
+          "word-16"
+        ]
+      },
+      {
+        "id": "equipment-1",
+        "type": "vocab",
+        "refs": [
+          "word-17",
+          "word-18",
+          "word-19",
+          "word-20",
+          "word-21",
+          "word-22",
+          "word-23",
+          "word-24"
+        ]
+      },
+      {
+        "id": "equipment-2",
+        "type": "vocab",
+        "refs": [
+          "word-25",
+          "word-26",
+          "word-27",
+          "word-28",
+          "word-29",
+          "word-30",
+          "word-31",
+          "word-32"
+        ]
+      },
+      {
+        "id": "cleaning-1",
+        "type": "vocab",
+        "refs": [
+          "word-33",
+          "word-34",
+          "word-35",
+          "word-36",
+          "word-37",
+          "word-38",
+          "word-39",
+          "word-40"
+        ]
+      },
+      {
+        "id": "cleaning-2",
+        "type": "vocab",
+        "refs": [
+          "word-41",
+          "word-42",
+          "word-43",
+          "word-44",
+          "word-45",
+          "word-46",
+          "word-47",
+          "word-48"
+        ]
+      },
+      {
+        "id": "garbage-1",
+        "type": "vocab",
+        "refs": [
+          "word-49",
+          "word-50",
+          "word-51",
+          "word-52",
+          "word-53",
+          "word-54",
+          "word-55",
+          "word-56"
+        ]
+      },
+      {
+        "id": "garbage-2",
+        "type": "vocab",
+        "refs": [
+          "word-57",
+          "word-58",
+          "word-59",
+          "word-60",
+          "word-61",
+          "word-62",
+          "word-63",
+          "word-64"
+        ]
+      },
+      {
+        "id": "neighbors-1",
+        "type": "vocab",
+        "refs": [
+          "word-65",
+          "word-66",
+          "word-67",
+          "word-68",
+          "word-69",
+          "word-70",
+          "word-71",
+          "word-72"
+        ]
+      },
+      {
+        "id": "neighbors-2",
+        "type": "vocab",
+        "refs": [
+          "word-73",
+          "word-74",
+          "word-75",
+          "word-76",
+          "word-77",
+          "word-78",
+          "word-79",
+          "word-80"
+        ]
+      },
+      {
+        "id": "trouble-1",
+        "type": "vocab",
+        "refs": [
+          "word-81",
+          "word-82",
+          "word-83",
+          "word-84",
+          "word-85",
+          "word-86",
+          "word-87",
+          "word-88"
+        ]
+      },
+      {
+        "id": "trouble-2",
+        "type": "vocab",
+        "refs": [
+          "word-89",
+          "word-90",
+          "word-91",
+          "word-92",
+          "word-93",
+          "word-94",
+          "word-95",
+          "word-96"
+        ]
+      },
+      {
+        "id": "kanji",
+        "type": "table",
+        "title": "Kanji của bài (1/2)",
+        "columns": ["Chữ và âm Hán Việt", "Từ", "Cách đọc"],
+        "rows": [
+          ["米 · Mễ", "お米、新米", "おこめ、しんまい"],
+          ["活 · Hoạt", "生活、生活音", "せいかつ、せいかつおん"],
+          ["具 · Cụ", "家具、掃除道具", "かぐ、そうじどうぐ"],
+          ["酒 · Tửu", "お酒、居酒屋", "おさけ、いざかや"],
+          ["庭 · Đình", "庭、家庭ごみ", "にわ、かていごみ"],
+          ["宿 · Túc", "下宿、宿題", "げしゅく、しゅくだい"],
+          ["箱 · Tương", "靴箱、ごみ箱", "くつばこ、ごみばこ"],
+          ["宅 · Trạch", "住宅、宅配便", "じゅうたく、たくはいびん"],
+          ["居 · Cư", "入居、居間", "にゅうきょ、いま"],
+          ["段 · Đoạn", "段ボール、値段", "だんボール、ねだん"],
+          ["靴 · Ngoa", "靴、靴下", "くつ、くつした"]
+        ]
+      },
+      {
+        "id": "kanji-2",
+        "type": "table",
+        "title": "Kanji của bài (2/2)",
+        "columns": ["Chữ và âm Hán Việt", "Từ", "Cách đọc"],
+        "rows": [
+          ["杯 · Bôi", "一杯、精一杯", "いっぱい、せいいっぱい"],
+          ["除 · Trừ", "掃除機、除く", "そうじき、のぞく"],
+          ["窓 · Song", "窓、窓口", "まど、まどぐち"],
+          ["暮 · Mộ", "暮らす、一人暮らし", "くらす、ひとりぐらし"],
+          ["寝 · Tẩm", "寝室、昼寝", "しんしつ、ひるね"],
+          ["掛 · Quải", "掛ける、出掛ける", "かける、でかける"],
+          ["閉 · Bế", "閉める、開け閉め", "しめる、あけしめ"],
+          ["置 · Trí", "物置、ごみ置き場", "ものおき、ごみおきば"],
+          ["側 · Trắc", "北側、両側", "きたがわ、りょうがわ"],
+          ["横 · Hoành", "横、横断歩道", "よこ、おうだんほどう"],
+          ["部 · Bộ", "部屋干し、全部", "へやぼし、ぜんぶ"]
+        ]
+      },
+      {
+        "id": "slide-left-as-is",
+        "type": "grammar",
+        "ref": "left-as-is"
+      },
+      {
+        "id": "example-left-as-is",
+        "type": "example",
+        "ref": "left-as-is",
+        "reveal": true
+      },
+      {
+        "id": "slide-nearly-happened",
+        "type": "grammar",
+        "ref": "nearly-happened"
+      },
+      {
+        "id": "example-nearly-happened",
+        "type": "example",
+        "ref": "nearly-happened",
+        "reveal": true
+      },
+      {
+        "id": "slide-in-the-middle-of",
+        "type": "grammar",
+        "ref": "in-the-middle-of"
+      },
+      {
+        "id": "example-in-the-middle-of",
+        "type": "example",
+        "ref": "in-the-middle-of",
+        "reveal": true
+      },
+      {
+        "id": "slide-half-done",
+        "type": "grammar",
+        "ref": "half-done"
+      },
+      {
+        "id": "example-half-done",
+        "type": "example",
+        "ref": "half-done",
+        "reveal": true
+      },
+      {
+        "id": "slide-do-completely",
+        "type": "grammar",
+        "ref": "do-completely"
+      },
+      {
+        "id": "example-do-completely",
+        "type": "example",
+        "ref": "do-completely",
+        "reveal": true
+      },
+      {
+        "id": "slide-every-other",
+        "type": "grammar",
+        "ref": "every-other"
+      },
+      {
+        "id": "example-every-other",
+        "type": "example",
+        "ref": "every-other",
+        "reveal": true
+      },
+      {
+        "id": "slide-every-each",
+        "type": "grammar",
+        "ref": "every-each"
+      },
+      {
+        "id": "example-every-each",
+        "type": "example",
+        "ref": "every-each",
+        "reveal": true
+      },
+      {
+        "id": "slide-just-when",
+        "type": "grammar",
+        "ref": "just-when"
+      },
+      {
+        "id": "example-just-when",
+        "type": "example",
+        "ref": "just-when",
+        "reveal": true
+      },
+      {
+        "id": "contrast",
+        "type": "table",
+        "title": "Phân biệt các mẫu dễ nhầm",
+        "columns": ["Mẫu", "Ý chính", "Ví dụ"],
+        "rows": [
+          [
+            "〜まま",
+            "Giữ nguyên trạng thái, thường là trạng thái lẽ ra phải đổi",
+            "電気をつけたまま寝てしまった。"
+          ],
+          [
+            "〜て／〜ないで",
+            "Cách làm một việc, không nhấn mạnh trạng thái được giữ nguyên",
+            "{傘|かさ}を持って出掛けた。"
+          ],
+          ["〜ところだった", "Suýt nữa (thực tế không xảy ra)", "もう少しで遅れるところだった。"],
+          ["〜ところだ", "Sắp, đang, vừa mới (ở hiện tại)", "今から出掛けるところだ。"],
+          ["〜最中に", "Đang giữa một việc thì bị cắt ngang", "食事の最中に{停電|ていでん}した。"],
+          ["〜ところに／へ", "Đúng lúc đó có người, việc khác đến", "出掛けるところに客が来た。"],
+          ["Vます＋かける", "Đã bắt đầu nhưng còn dở; sắp …", "読みかけの本、切れかけた電球"],
+          ["Vます＋きる", "Làm đến hết, không còn gì", "{洗剤|せんざい}を使いきった。"],
+          [
+            "Vます＋終わる",
+            "Chỉ là làm xong một việc",
+            "{掃除機|そうじき}を使い終わったら、物置に戻す。"
+          ],
+          ["〜おきに", "Chừa khoảng trống: 一日おき = ngày 1, 3, 5…", "一日おきに水をやる。"],
+          ["〜ごとに", "Mỗi đơn vị một lần; theo từng …", "二年ごとに{契約|けいやく}を更新する。"],
+          ["〜たびに", "Mỗi lần A xảy ra thì B (bài 1)", "窓を開けるたびに、外の音が聞こえる。"]
+        ]
+      },
+      {
+        "id": "reading",
+        "type": "note",
+        "title": "Đọc thông báo: điều gì thay đổi?",
+        "body": "【{資源|しげん}ごみの{収集日|しゅうしゅうび}が変わります】\nさくらマンションの{皆様|みなさま}\n\n市の決まりが変わるため、４月から、{資源|しげん}ごみ（{缶|かん}・びん・ペットボトル）の{収集日|しゅうしゅうび}が変わります。\n・３月まで：毎週水曜日\n・４月から：一週間おきの金曜日（日にちは市のごみカレンダーで確認してください）\n{燃|も}えるごみ（火曜日・土曜日）と{燃|も}えないごみ（月に一回）の{収集日|しゅうしゅうび}は、これまでと同じです。\nごみを出す時間と場所も変わりません。{収集日|しゅうしゅうび}の朝８時までに、１{階|かい}のごみ置き場に出してください。前の日の夜には出さないでください。\n\n{管理人|かんりにん}\n\nGạch chân điều thay đổi, điều giữ nguyên như cũ, và giờ, chỗ phải để rác."
+      },
+      {
+        "id": "reading-rooms",
+        "type": "table",
+        "title": "Đọc bảng thông tin: さくら{不動産|ふどうさん}　おすすめの部屋（ひかり駅の近く）",
+        "columns": [
+          "Mục",
+          "ひまわりハイツ　１０２号室",
+          "グリーンコーポ　２０５号室",
+          "さくらマンション　３０１号室"
+        ],
+        "rows": [
+          ["{家賃|やちん}", "55,000円", "60,000円", "54,000円"],
+          ["{管理費|かんりひ}", "3,000円", "なし", "4,000円"],
+          ["{敷金|しききん}", "１か月", "１か月", "なし"],
+          ["{礼金|れいきん}", "１か月", "なし", "１か月"],
+          ["駅から", "{徒歩|とほ}８分", "{徒歩|とほ}１２分", "{徒歩|とほ}６分"],
+          ["{階|かい}・向き", "１{階|かい}・北向き", "２{階|かい}・南向き", "３{階|がい}・南向き"],
+          ["{洗濯機|せんたくき}置き場", "ベランダ", "室内", "室内"],
+          ["その他", "", "", "{楽器|がっき}は使えません"]
+        ]
+      },
+      {
+        "id": "reading-rooms-notes",
+        "type": "note",
+        "title": "Bảng thông tin (tiếp): lưu ý của công ty",
+        "body": "※{敷金|しききん}・{礼金|れいきん}の「１か月」は、{家賃|やちん}１か月分のことです。\n※{契約|けいやく}のときに、{敷金|しききん}・{礼金|れいきん}と、最初の月の{家賃|やちん}・{管理費|かんりひ}を払います。\n※{内見|ないけん}には予約が必要です。お電話でどうぞ。\n\nSo sánh ba căn theo tiền nhà cộng phí quản lý, khoảng cách tới ga, chỗ đặt máy giặt và số tiền phải trả khi ký hợp đồng."
+      },
+      {
+        "id": "reading-message",
+        "type": "note",
+        "title": "Đọc tin nhắn: báo rò nước cho người quản lý",
+        "body": "{管理人|かんりにん}様\n\n２０３号室のチャンです。\n今朝、洗面所の{蛇口|じゃぐち}の下から水が{漏|も}れているのに気がつきました。{床|ゆか}がぬれていたので、タオルで{拭|ふ}いて、部屋の水道の{元栓|もとせん}を閉めておきました。水は止まりましたが、{元栓|もとせん}を閉めたので、台所の水も使えません。\nお{手数|てすう}ですが、{修理|しゅうり}の業者さんに{連絡|れんらく}していただけないでしょうか。今日は夕方６時まで仕事で家にいませんが、明日は一日中家にいますので、何時でも{大丈夫|だいじょうぶ}です。\nよろしくお願いします。\n\nNgười viết đã tự làm gì, đang nhờ người quản lý làm gì, và khi nào thì có mặt ở nhà?"
+      },
+      {
+        "id": "dialogue",
+        "type": "dialogue",
+        "title": "Đi xem phòng cùng nhân viên bất động sản",
+        "reveal": false,
+        "lines": [
+          {
+            "speaker": "Tanaka",
+            "jp": "こちらが居間です。南側に大きな窓があるので、日当たりがいいんですよ。",
+            "vi": "Đây là phòng khách. Phía nam có cửa sổ lớn nên nhiều nắng lắm."
+          },
+          {
+            "speaker": "Nam",
+            "jp": "明るいですね。{収納|しゅうのう}はどのくらいありますか。",
+            "vi": "Sáng thật. Chỗ cất đồ có khoảng bao nhiêu ạ?"
+          },
+          {
+            "speaker": "Tanaka",
+            "jp": "寝室に押し入れが一つと、{玄関|げんかん}の横に靴箱があります。",
+            "vi": "Phòng ngủ có một tủ âm tường, cạnh lối vào có tủ giày."
+          },
+          {
+            "speaker": "Nam",
+            "jp": "このエアコンは、前に住んでいた人が付けて、そのまま置いていったものですか。",
+            "vi": "Cái điều hòa này là người ở trước lắp rồi để nguyên lại ạ?"
+          },
+          {
+            "speaker": "Tanaka",
+            "jp": "いいえ、部屋の{設備|せつび}です。{故障|こしょう}したときは、大家さんが{修理|しゅうり}してくれますよ。",
+            "vi": "Không, đó là thiết bị của phòng. Khi hỏng thì chủ nhà sẽ sửa cho anh."
+          },
+          {
+            "speaker": "Nam",
+            "jp": "{契約|けいやく}は何年ごとに更新するんですか。",
+            "vi": "Hợp đồng bao nhiêu năm thì gia hạn một lần ạ?"
+          },
+          {
+            "speaker": "Tanaka",
+            "jp": "二年ごとです。更新のときに、{家賃|やちん}一か月分の更新料がかかります。",
+            "vi": "Hai năm một lần. Khi gia hạn thì mất phí gia hạn bằng một tháng tiền nhà."
+          },
+          {
+            "speaker": "Nam",
+            "jp": "分かりました。もう一つの{物件|ぶっけん}も見てから決めてもいいですか。",
+            "vi": "Tôi hiểu rồi. Tôi xem thêm một căn nữa rồi mới quyết có được không ạ?"
+          }
+        ]
+      },
+      {
+        "id": "dialogue-repair",
+        "type": "dialogue",
+        "title": "Gọi điện báo vòi nước bị rò",
+        "reveal": false,
+        "lines": [
+          {
+            "speaker": "Hoa",
+            "jp": "もしもし、３０２号室のホアです。台所の{蛇口|じゃぐち}から水が{漏|も}れていて……。",
+            "vi": "A lô, tôi là Hoa phòng 302. Vòi nước trong bếp bị rò nước…"
+          },
+          {
+            "speaker": "Yamada",
+            "jp": "それは大変ですね。いつからですか。",
+            "vi": "Thế thì phiền quá. Từ lúc nào vậy chị?"
+          },
+          {
+            "speaker": "Hoa",
+            "jp": "今朝、料理をしている最中に気がつきました。もう少しで下の部屋まで水が{漏|も}れるところでした。",
+            "vi": "Sáng nay, đang nấu ăn thì tôi phát hiện ra. Suýt nữa thì nước đã rò xuống tận phòng dưới."
+          },
+          {
+            "speaker": "Yamada",
+            "jp": "水道の{元栓|もとせん}は閉めましたか。",
+            "vi": "Chị đã khóa van nước tổng chưa?"
+          },
+          {
+            "speaker": "Hoa",
+            "jp": "はい。でも、洗いかけのお{皿|さら}がまだたくさんあって……。",
+            "vi": "Rồi ạ. Nhưng bát đĩa đang rửa dở vẫn còn nhiều lắm…"
+          },
+          {
+            "speaker": "Yamada",
+            "jp": "すぐ業者に{連絡|れんらく}します。今日の午後、{修理|しゅうり}に立ち会っていただけますか。",
+            "vi": "Tôi sẽ gọi thợ ngay. Chiều nay chị có thể có mặt lúc họ sửa không?"
+          },
+          {
+            "speaker": "Hoa",
+            "jp": "二時までは家にいますが、そのあとは出掛ける予定なんです。",
+            "vi": "Tôi ở nhà đến 2 giờ, sau đó tôi có việc phải ra ngoài."
+          },
+          {
+            "speaker": "Yamada",
+            "jp": "じゃ、二時までに来てもらえるように頼んでみますね。",
+            "vi": "Vậy để tôi nhờ họ đến trước 2 giờ xem sao nhé."
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "type": "quiz",
+        "ref": "u02-grammar-nearly"
+      },
+      {
+        "id": "quiz-every-other",
+        "type": "quiz",
+        "ref": "u02-grammar-every-other"
+      },
+      {
+        "id": "listening",
+        "type": "note",
+        "title": "Nghe: việc làm trước tiên và lời nhờ lịch sự",
+        "body": "Ở {課題理解|かだいりかい}, người nói thường nhắc nhiều việc. Nghe kỹ các từ まず、先に、それより、今日中に để biết việc nào phải làm trước, và gạch đi những việc để sau (あとで), những việc đã làm rồi (もう〜ました).\n\nỞ ポイント理解, đọc câu hỏi trước. Lý do thật thường đến sau いえ、それより、実は; điều người kia đoán lúc đầu thường không phải đáp án.\n\nỞ 発話表現, nghe mô tả tình huống rồi chọn câu nói hợp vai: nhờ người khác làm cho mình dùng 〜ていただけませんか、〜てもらえませんか; xin phép mình làm dùng 〜てもいいですか; đề nghị làm giúp dùng 〜ましょうか. Ở {即時応答|そくじおうとう}, chú ý mẫu ngữ pháp trong câu nói, ví dụ 〜ところだった nghĩa là việc đó chưa xảy ra.",
+        "teacherNotes": "Bài có 4 câu nghe N3: 課題理解 (người quản lý dặn người mới chuyển đến), ポイント理解 (hàng xóm không bằng lòng chuyện để rác), 発話表現 (nhờ người quản lý đến xem vòi nước) và 即時応答 (〜ところだった). Kịch bản ở content/listening/n3-units.json, mã n3-u02-l-01…04."
+      }
+    ],
+    "questions": [
+      {
+        "id": "u02-reading-juutaku",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "駅の近くに、新しい[[住宅]]がたくさん建てられている。",
+        "options": ["じゅたく", "じゅうたく", "しゅうたく", "じゅうだく"],
+        "answer": [1],
+        "explain": "住宅（じゅうたく）: nhà ở. 住 đọc じゅう (trường âm), 宅 đọc たく. Câu: Gần ga đang có nhiều nhà ở mới được xây. じゅたく thiếu trường âm; しゅうたく mất dấu đục của 住; じゅうだく thêm dấu đục vào たく.",
+        "points": 1,
+        "tags": ["n3-unit-02", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u02-reading-nyuukyo",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "この部屋には、来月の一日から[[入居]]できます。",
+        "options": ["にゅきょ", "にゅうこ", "にゅうい", "にゅうきょ"],
+        "answer": [3],
+        "explain": "入居（にゅうきょ）: dọn vào ở. 入 đọc にゅう, 居 đọc âm On きょ. Câu: Có thể dọn vào phòng này từ ngày mùng 1 tháng sau. にゅきょ thiếu trường âm; にゅうこ đọc 居 theo phần 古 (こ) ở dưới chữ; にゅうい ghép âm Kun い (居る) vào âm On にゅう, không có từ này.",
+        "points": 1,
+        "tags": ["n3-unit-02", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u02-reading-shinshitsu",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "[[寝室]]は北側にあるので、夏でも{涼|すず}しい。",
+        "options": ["しんしつ", "ねしつ", "しんじつ", "じんしつ"],
+        "answer": [0],
+        "explain": "寝室（しんしつ）: phòng ngủ. 寝 đọc âm On しん, 室 đọc しつ. Câu: Phòng ngủ ở phía bắc nên mùa hè cũng mát. ねしつ ghép âm Kun ね (寝る) với âm On しつ; しんじつ thêm dấu đục vào しつ (しんじつ là {真実|しんじつ}: sự thật); じんしつ thêm dấu đục vào しん.",
+        "points": 1,
+        "tags": ["n3-unit-02", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u02-reading-monooki",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "使わない{扇風機|せんぷうき}は、冬の間[[物置]]にしまっておく。",
+        "options": ["ぶっち", "ものち", "ものおき", "もつおき"],
+        "answer": [2],
+        "explain": "物置（ものおき）: nhà kho. Cả hai chữ đọc âm Kun: 物 (もの) + 置 (おき, từ 置く). Câu: Quạt máy không dùng thì cất vào nhà kho suốt mùa đông. ぶっち đọc cả hai chữ theo âm On; ものち ghép âm Kun もの với âm On ち; もつおき đọc 物 là もつ như trong {荷物|にもつ}, không đúng ở từ này.",
+        "points": 1,
+        "tags": ["n3-unit-02", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u02-reading-kurasu",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "年を取った両親は、今も{田舎|いなか}で二人で[[暮らして]]いる。",
+        "options": ["ぐらして", "くらして", "こらして", "くろして"],
+        "answer": [1],
+        "explain": "暮らす（くらす）: sinh sống. Câu: Bố mẹ tôi đã có tuổi, giờ vẫn sống hai người ở quê. ぐらして thêm dấu đục: ぐらし chỉ xuất hiện khi đứng sau một từ khác, như 一人暮らし (ひとりぐらし); こらして và くろして đọc sai nguyên âm.",
+        "points": 1,
+        "tags": ["n3-unit-02", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u02-reading-shimaru",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "出掛ける前に、窓がちゃんと[[閉まって]]いるか確かめた。",
+        "options": ["しめって", "とじまって", "とまって", "しまって"],
+        "answer": [3],
+        "explain": "閉まる（しまる）: (cửa) đóng; tự động từ, cặp với 閉める (しめる: đóng). Câu: Trước khi ra ngoài, tôi đã kiểm tra xem cửa sổ đã đóng chắc chưa. しめって là cách đọc của {湿|しめ}って (bị ẩm), còn thể て của 閉める là しめて; とじまって ghép âm とじる (閉じる) với まる, không có từ này; とまって là 止まって (dừng lại).",
+        "points": 1,
+        "tags": ["n3-unit-02", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u02-write-madoguchi",
+        "type": "choice",
+        "instruction": "問題２　＿＿＿のことばを漢字で書くとき、最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "{家賃|やちん}の払い方については、不動産屋の[[まどぐち]]で聞いてください。",
+        "options": ["空口", "究口", "窓口", "突口"],
+        "answer": [2],
+        "explain": "まどぐち = 窓口: quầy giao dịch, quầy tiếp khách. 窓 = 穴 ở trên + 厶 và 心 ở dưới. Câu: Về cách trả tiền nhà, hãy hỏi ở quầy của văn phòng bất động sản. 空 (Không: bầu trời) dưới 穴 là 工; 究 (Cứu: nghiên cứu) dưới 穴 là 九; 突 (Đột: đột ngột) dưới 穴 là 大.",
+        "points": 1,
+        "tags": ["n3-unit-02", "jlpt:n3", "orthography"]
+      },
+      {
+        "id": "u02-write-kutsubako",
+        "type": "choice",
+        "instruction": "問題２　＿＿＿のことばを漢字で書くとき、最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "[[くつばこ]]がいっぱいで、もう入らない。",
+        "options": ["靴箱", "化箱", "靴相", "化相"],
+        "answer": [0],
+        "explain": "くつばこ = 靴箱: tủ giày. 靴 = 革 (da thuộc) + 化; 箱 = ⺮ (tre) ở trên + 相. Câu: Tủ giày đã đầy, không để thêm được nữa. 化 (Hóa: biến đổi) thiếu bộ 革 bên trái; 相 (Tương: lẫn nhau) thiếu bộ ⺮ trên đầu.",
+        "points": 1,
+        "tags": ["n3-unit-02", "jlpt:n3", "orthography"]
+      },
+      {
+        "id": "u02-write-kurashi",
+        "type": "choice",
+        "instruction": "問題２　＿＿＿のことばを漢字で書くとき、最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "日本での[[くらし]]にも、だいぶ慣れてきた。",
+        "options": ["墓らし", "幕らし", "募らし", "暮らし"],
+        "answer": [3],
+        "explain": "くらし = 暮らし: cuộc sống. 暮 = 莫 ở trên + 日 ở dưới (mặt trời lặn). Câu: Tôi đã khá quen với cuộc sống ở Nhật. Ba chữ còn lại cũng có 莫 ở trên nhưng phần dưới khác: 墓 (Mộ: ngôi mộ) dưới là 土; 幕 (Mạc: tấm màn) dưới là 巾; 募 (Mộ: chiêu mộ) dưới là 力.",
+        "points": 1,
+        "tags": ["n3-unit-02", "jlpt:n3", "orthography"]
+      },
+      {
+        "id": "u02-write-soujiki",
+        "type": "choice",
+        "instruction": "問題２　＿＿＿のことばを漢字で書くとき、最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "毎週土曜日に、部屋に[[そうじき]]をかけている。",
+        "options": ["掃徐機", "掃除機", "婦除機", "掃険機"],
+        "answer": [1],
+        "explain": "そうじき = 掃除機: máy hút bụi. 掃 có bộ 扌 (tay) bên trái; 除 có bộ 阝 bên trái và 余 bên phải. Câu: Thứ Bảy hằng tuần tôi hút bụi phòng. 徐 (Từ: chậm rãi) có bộ 彳 thay cho 阝; 婦 (Phụ: phụ nữ) có bộ 女 thay cho 扌; 険 (Hiểm) bên phải không phải 余.",
+        "points": 1,
+        "tags": ["n3-unit-02", "jlpt:n3", "orthography"]
+      },
+      {
+        "id": "u02-word-hiatari",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "この部屋は（　　）がいいので、冬でも昼間は{暖|あたた}かい。",
+        "options": ["日当たり", "間取り", "{照明|しょうめい}", "{収納|しゅうのう}"],
+        "answer": [0],
+        "explain": "日当たり（ひあたり）: độ đón nắng; 日当たりがいい = nhiều nắng. Câu: Phòng này nhiều nắng nên mùa đông ban ngày cũng ấm. 間取りがいい là các phòng bố trí hợp lý, không làm phòng ấm lên; {照明|しょうめい} (đèn) để chiếu sáng, không sưởi ấm, và 昼間は cho thấy lý do là ánh nắng ban ngày; {収納|しゅうのう} (chỗ cất đồ) không liên quan đến nhiệt độ.",
+        "points": 1,
+        "tags": ["n3-unit-02", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u02-word-shikikin",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "部屋を借りるときに払った（　　）は、出るときに{修理|しゅうり}代を引いて返してもらえる。",
+        "options": ["礼金", "{家賃|やちん}", "{敷金|しききん}", "{管理費|かんりひ}"],
+        "answer": [2],
+        "explain": "{敷金|しききん}（しききん）: tiền đặt cọc, được trả lại khi dọn đi sau khi trừ phí sửa chữa. Câu: Tiền đặt cọc trả lúc thuê phòng sẽ được hoàn lại khi dọn đi, sau khi trừ tiền sửa chữa. {礼金|れいきん} là tiền lễ cho chủ nhà, không được trả lại; {家賃|やちん} và {管理費|かんりひ} là tiền trả hằng tháng cho việc ở và quản lý, cũng không được trả lại.",
+        "points": 1,
+        "tags": ["n3-unit-02", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u02-word-bunbetsu",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "ごみは種類ごとに（　　）して、決められた日に出してください。",
+        "options": ["回収", "{交換|こうかん}", "{点検|てんけん}", "分別"],
+        "answer": [3],
+        "explain": "分別（ぶんべつ）: phân loại rác. Câu: Hãy phân loại rác theo từng loại rồi đem ra đúng ngày quy định. {回収|かいしゅう} (thu gom) là việc của bên đi thu, người dân không {回収|かいしゅう} rồi mới đem rác ra; {交換|こうかん} là thay, đổi cái khác; {点検|てんけん} là kiểm tra thiết bị, không làm với rác.",
+        "points": 1,
+        "tags": ["n3-unit-02", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u02-word-kujou",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "夜中に大きな音で音楽を聞いていたら、{隣|となり}の人から（　　）を言われた。",
+        "options": ["{迷惑|めいわく}", "{苦情|くじょう}", "{騒音|そうおん}", "{対応|たいおう}"],
+        "answer": [1],
+        "explain": "{苦情|くじょう}（くじょう）を言う: phàn nàn, khiếu nại. Câu: Nửa đêm tôi mở nhạc to thì bị hàng xóm phàn nàn. {迷惑|めいわく} đi với かける ({迷惑|めいわく}をかける: gây phiền), không nói {迷惑|めいわく}を言う; {騒音|そうおん} (tiếng ồn) là thứ mình gây ra, không phải lời người khác nói; {対応|たいおう} (xử lý) không đi với 言う theo nghĩa này.",
+        "points": 1,
+        "tags": ["n3-unit-02", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u02-word-kyouyou",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "マンションの{廊下|ろうか}やエレベーターは（　　）の場所なので、自分の物を置かないでください。",
+        "options": ["共用", "有料", "{賃貸|ちんたい}", "徒歩"],
+        "answer": [0],
+        "explain": "共用（きょうよう）: dùng chung. Câu: Hành lang và thang máy của chung cư là nơi dùng chung nên xin đừng để đồ của mình ở đó. 有料の場所 (chỗ mất phí) không phải lý do để cấm để đồ riêng; {賃貸|ちんたい} (cho thuê) nói về nhà, không nói về hành lang, thang máy; 徒歩 (đi bộ) không đi với の場所 theo nghĩa này.",
+        "points": 1,
+        "tags": ["n3-unit-02", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u02-word-hosu",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "天気がいいので、{洗濯物|せんたくもの}を外に（　　）から出掛けた。",
+        "options": ["{畳|たた}んで", "しまって", "{干|ほ}して", "取り込んで"],
+        "answer": [2],
+        "explain": "{干|ほ}す（ほす）: phơi. Câu: Trời đẹp nên tôi phơi quần áo ra ngoài rồi mới đi. {畳|たた}む là gấp, không làm \"ra ngoài\"; しまう là cất vào chỗ, trái với 外に; 取り込む là mang đồ đang phơi vào nhà, ngược với 外に.",
+        "points": 1,
+        "tags": ["n3-unit-02", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u02-word-koukan",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "電球が切れたので、新しいのに（　　）した。",
+        "options": ["{修理|しゅうり}", "{点検|てんけん}", "回収", "{交換|こうかん}"],
+        "answer": [3],
+        "explain": "{交換|こうかん}（こうかん）: thay. 〜に{交換|こうかん}する = thay bằng cái mới. Câu: Bóng đèn bị cháy nên tôi đã thay bóng mới. {修理|しゅうり} là sửa lại cái cũ, không nói 新しいのに{修理|しゅうり}する; {点検|てんけん} là kiểm tra; {回収|かいしゅう} là thu gom, đều không đi với 新しいのに.",
+        "points": 1,
+        "tags": ["n3-unit-02", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u02-para-shuunou",
+        "type": "choice",
+        "instruction": "問題４　＿＿＿に意味が最も近いものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "この部屋は[[{収納|しゅうのう}]]が少ない。",
+        "options": ["部屋の数", "物をしまう場所", "窓の数", "コンセントの数"],
+        "answer": [1],
+        "explain": "{収納|しゅうのう}（しゅうのう）: chỗ cất đồ = 物をしまう場所. Câu: Phòng này ít chỗ cất đồ. 部屋の数 (số phòng), 窓の数 (số cửa sổ) và コンセントの数 (số ổ cắm) đều không phải chỗ để cất đồ.",
+        "points": 1,
+        "tags": ["n3-unit-02", "jlpt:n3", "paraphrase"]
+      },
+      {
+        "id": "u02-para-sodaigomi",
+        "type": "choice",
+        "instruction": "問題４　＿＿＿に意味が最も近いものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "アパートの前に[[{粗大|そだい}ごみ]]が出してあった。",
+        "options": [
+          "台所から出る生ごみ",
+          "{缶|かん}やびんなどの{資源|しげん}ごみ",
+          "紙くずなどの小さいごみ",
+          "古い家具などの大きいごみ"
+        ],
+        "answer": [3],
+        "explain": "{粗大|そだい}ごみ（そだいごみ）: rác cỡ lớn = 古い家具などの大きいごみ (rác to như đồ đạc cũ). Câu: Trước khu nhà có ai đó để rác cỡ lớn. 生ごみ là rác nhà bếp; {資源|しげん}ごみ là rác tái chế như lon, chai; 紙くず là rác giấy nhỏ, đều không phải rác cỡ lớn.",
+        "points": 1,
+        "tags": ["n3-unit-02", "jlpt:n3", "paraphrase"]
+      },
+      {
+        "id": "u02-para-chirakaru",
+        "type": "choice",
+        "instruction": "問題４　＿＿＿に意味が最も近いものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "部屋が[[散らかって]]いる。",
+        "options": [
+          "物があちこちに置いてあって、きれいではない",
+          "物が少なくて、広く感じる",
+          "窓が小さくて、暗い",
+          "物は多いが、全部しまってある"
+        ],
+        "answer": [0],
+        "explain": "散らかる（ちらかる）: bừa bộn = 物があちこちに置いてあって、きれいではない (đồ để lung tung khắp nơi, không gọn). Câu: Căn phòng bừa bộn. Ít đồ, rộng rãi là ngược lại; phòng tối vì cửa sổ nhỏ không liên quan đến bừa bộn; đồ nhiều nhưng đã cất hết là phòng gọn gàng.",
+        "points": 1,
+        "tags": ["n3-unit-02", "jlpt:n3", "paraphrase"]
+      },
+      {
+        "id": "u02-para-tenken",
+        "type": "choice",
+        "instruction": "問題４　＿＿＿に意味が最も近いものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "来週の月曜日に、水道を[[{点検|てんけん}]]します。",
+        "options": [
+          "新しいものにかえます",
+          "止めます",
+          "悪いところがないか調べます",
+          "きれいに洗います"
+        ],
+        "answer": [2],
+        "explain": "{点検|てんけん}（てんけん）する: kiểm tra xem có chỗ hỏng không = 悪いところがないか調べる. Câu: Thứ Hai tuần sau sẽ kiểm tra đường nước. 新しいものにかえる là {交換|こうかん} (thay mới); 止める là cúp nước (断水); きれいに洗う là làm sạch, không phải kiểm tra.",
+        "points": 1,
+        "tags": ["n3-unit-02", "jlpt:n3", "paraphrase"]
+      },
+      {
+        "id": "u02-usage-kaishuu",
+        "type": "choice",
+        "instruction": "問題５　つぎのことばの使い方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "回収",
+        "options": [
+          "ベランダの{洗濯物|せんたくもの}を[[回収]]してから、窓を閉めた。",
+          "病気がやっと[[回収]]して、会社に行けるようになった。",
+          "読み終わった{雑誌|ざっし}や新聞は、市が月に一回[[回収]]している。",
+          "部屋が{汚|きたな}かったので、週末に[[回収]]した。"
+        ],
+        "answer": [2],
+        "explain": "{回収|かいしゅう}（かいしゅう）: thu gom, thu hồi. Câu đúng: Tạp chí và báo đã đọc xong thì thành phố thu gom mỗi tháng một lần. Mang đồ phơi vào nhà là 取り込む; khỏi bệnh là {回復|かいふく}する; dọn phòng bẩn là {掃除|そうじ}する.",
+        "points": 1,
+        "tags": ["n3-unit-02", "jlpt:n3", "usage"]
+      },
+      {
+        "id": "u02-usage-hibiku",
+        "type": "choice",
+        "instruction": "問題５　つぎのことばの使い方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "{響|ひび}く",
+        "options": [
+          "この建物は古いので、上の{階|かい}の足音がよく[[{響|ひび}く]]。",
+          "このシャツは小さすぎて、着ると[[{響|ひび}く]]。",
+          "雨にぬれて、靴の中まで水が[[{響|ひび}いた]]。",
+          "{隣|となり}の家の庭から、いいにおいが[[{響|ひび}いて]]きた。"
+        ],
+        "answer": [0],
+        "explain": "{響|ひび}く（ひびく）: (âm thanh) vang, dội sang chỗ khác. Câu đúng: Tòa nhà này cũ nên tiếng bước chân ở tầng trên vọng xuống rất rõ. Áo chật là きつい; nước thấm vào giày là しみる; mùi thơm bay sang là においがする (いいにおいがしてきた); {響|ひび}く chỉ dùng cho âm thanh, rung động.",
+        "points": 1,
+        "tags": ["n3-unit-02", "jlpt:n3", "usage"]
+      },
+      {
+        "id": "u02-usage-moreru",
+        "type": "choice",
+        "instruction": "問題５　つぎのことばの使い方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "{漏|も}れる",
+        "options": [
+          "出掛けるときに、{財布|さいふ}を家に[[{漏|も}れて]]きてしまった。",
+          "この店のパンはとても人気があって、昼前には[[{漏|も}れて]]しまう。",
+          "新しい部屋に引っ越して、生活が少し[[{漏|も}れた]]。",
+          "{天井|てんじょう}から水が[[{漏|も}れて]]きて、{床|ゆか}がぬれてしまった。"
+        ],
+        "answer": [3],
+        "explain": "{漏|も}れる（もれる）: (nước, khí, ánh sáng, âm thanh) rò ra, lọt ra ngoài. Câu đúng: Nước rỉ xuống từ trần nhà làm ướt sàn. Để quên ví ở nhà là 忘れてきた; bánh bán hết trước trưa là 売り切れる; cuộc sống thay đổi là 変わった.",
+        "points": 1,
+        "tags": ["n3-unit-02", "jlpt:n3", "usage"]
+      },
+      {
+        "id": "u02-usage-tachiau",
+        "type": "choice",
+        "instruction": "問題５　つぎのことばの使い方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "立ち会う",
+        "options": [
+          "駅で{偶然|ぐうぜん}、高校の友達に[[立ち会った]]。",
+          "水道の{修理|しゅうり}には、大家さんが[[立ち会う]]ことになった。",
+          "電車が{混|こ}んでいて座れなかったので、ずっと[[立ち会って]]いた。",
+          "二人は会議で意見が[[立ち会って]]、なかなか決まらなかった。"
+        ],
+        "answer": [1],
+        "explain": "立ち会う（たちあう）: có mặt để chứng kiến, theo dõi (việc sửa chữa, kiểm tra, ký kết). Câu đúng: Đã quyết định chủ nhà sẽ có mặt khi sửa đường nước. Tình cờ gặp bạn là 出会った hoặc 会った; đứng suốt trên tàu là 立っていた; ý kiến trái ngược nhau là ぶつかって hoặc 対立して.",
+        "points": 1,
+        "tags": ["n3-unit-02", "jlpt:n3", "usage"]
+      },
+      {
+        "id": "u02-grammar-left-as-is",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "窓を開けた（　　）出掛けてしまい、帰ったら{床|ゆか}が雨でぬれていた。",
+        "options": ["まま", "ところに", "ごとに", "最中に"],
+        "answer": [0],
+        "explain": "Câu: Tôi để nguyên cửa sổ mở mà đi ra ngoài, về đến nhà thì sàn đã ướt vì mưa. Vた + まま = giữ nguyên trạng thái đó mà làm việc khác. ところに cần vế sau là người hoặc việc từ bên ngoài đến đúng lúc đó, còn 出掛けてしまい là hành động của chính mình; ごとに nối với danh từ hoặc thể từ điển và nói việc lặp đều, không đi với Vた; 最中に cần Vている hoặc Nの, không đi với Vた.",
+        "points": 1,
+        "tags": ["n3-unit-02", "jlpt:n3", "grammar-form", "grammar:left-as-is"]
+      },
+      {
+        "id": "u02-grammar-nearly",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "{管理人|かんりにん}さんが教えてくれなかったら、{粗大|そだい}ごみを{普通|ふつう}のごみの日に出す（　　）。",
+        "options": ["ところだ", "ことになった", "ところだった", "ままだった"],
+        "answer": [2],
+        "explain": "Câu: Nếu bác quản lý không chỉ cho thì tôi suýt nữa đã đem rác cỡ lớn ra vào ngày rác thường. Vế giả định 〜なかったら + Vる + ところだった = suýt nữa (nhưng thực tế không xảy ra). ところだ (sắp làm) nói về hiện tại, không hợp với vế giả định về việc đã qua; ことになった là \"đã được quyết định\", nói việc có thật, mâu thuẫn với vế giả định; まま không đứng sau thể từ điển 出す.",
+        "points": 1,
+        "tags": ["n3-unit-02", "jlpt:n3", "grammar-form", "grammar:nearly-happened"]
+      },
+      {
+        "id": "u02-grammar-middle",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "シャワーを{浴|あ}びている（　　）、急にお{湯|ゆ}が出なくなった。",
+        "options": ["たびに", "最中に", "ごとに", "おきに"],
+        "answer": [1],
+        "explain": "Câu: Đang tắm thì đột nhiên nước nóng không chảy nữa. Vている + 最中に = đúng lúc đang làm thì bị việc bất ngờ cắt ngang. たびに nối với thể từ điển hoặc Nの và nói việc lặp lại, không đi với Vている; ごとに cũng không đi với Vている; おきに cần số + đơn vị (一日おきに).",
+        "points": 1,
+        "tags": ["n3-unit-02", "jlpt:n3", "grammar-form", "grammar:in-the-middle-of"]
+      },
+      {
+        "id": "u02-grammar-half-done",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "部屋の電球が切れ（　　）いて、ときどきちかちかする。",
+        "options": ["きって", "終わって", "直して", "かけて"],
+        "answer": [3],
+        "explain": "Câu: Bóng đèn trong phòng sắp cháy nên thỉnh thoảng nhấp nháy. 切れかける = bắt đầu có dấu hiệu cháy, sắp cháy. 切れきっている là đã cháy hẳn, khi đó đèn không còn nhấp nháy được nữa; 終わる không ghép với động từ biến đổi tức thời như 切れる; 切れ直す không có nghĩa.",
+        "points": 1,
+        "tags": ["n3-unit-02", "jlpt:n3", "grammar-form", "grammar:half-done"]
+      },
+      {
+        "id": "u02-grammar-completely",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "今使っている{洗剤|せんざい}を最後まで使い（　　）から、新しいのを開けてください。",
+        "options": ["きって", "かけて", "直して", "合って"],
+        "answer": [0],
+        "explain": "Câu: Hãy dùng hết chai nước giặt đang dùng rồi mới mở chai mới. Vます + きる = dùng đến hết, hợp với 最後まで. 使いかける là mới bắt đầu dùng, trái với 最後まで; 使い直す là dùng lại, không hợp nghĩa; 使い合う là dùng cho nhau, câu không có ai cùng dùng.",
+        "points": 1,
+        "tags": ["n3-unit-02", "jlpt:n3", "grammar-form", "grammar:do-completely"]
+      },
+      {
+        "id": "u02-grammar-every-other",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "この{植物|しょくぶつ}は水をやりすぎるとよくないので、一日（　　）水をやっている。",
+        "options": ["ぶりに", "までに", "おきに", "うちに"],
+        "answer": [2],
+        "explain": "Câu: Cây này tưới nhiều quá thì không tốt nên tôi tưới cách một ngày một lần. Số + đơn vị + おきに = cách quãng như vậy rồi lặp lại; lý do やりすぎるとよくない cho thấy cần chừa khoảng trống. ぶりに nói một lần làm lại sau một thời gian dài, không hợp với việc làm đều đặn やっている; までに chỉ hạn chót; うちに sau số lượng phải có の (一日のうちに: trong vòng một ngày) và không hợp nghĩa.",
+        "points": 1,
+        "tags": ["n3-unit-02", "jlpt:n3", "grammar-form", "grammar:every-other"]
+      },
+      {
+        "id": "u02-grammar-every-each",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "この{地域|ちいき}では、ごみを種類（　　）分けて出さなければならない。",
+        "options": ["おきに", "たびに", "ぶりに", "ごとに"],
+        "answer": [3],
+        "explain": "Câu: Ở khu vực này, phải chia rác theo từng loại rồi mới đem ra. N + ごとに = theo từng …. おきに cần số + đơn vị (一日おきに), không đi với 種類; たびに cần N + の và N phải là sự việc lặp lại (試験のたびに); ぶりに cần một khoảng thời gian (三年ぶりに).",
+        "points": 1,
+        "tags": ["n3-unit-02", "jlpt:n3", "grammar-form", "grammar:every-each"]
+      },
+      {
+        "id": "u02-grammar-just-when",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "ちょうど夕飯を作っている（　　）、{隣|となり}の人がお{土産|みやげ}を持って来てくれた。",
+        "options": ["ままに", "ところへ", "おきに", "たびに"],
+        "answer": [1],
+        "explain": "Câu: Đúng lúc tôi đang nấu cơm tối thì người hàng xóm mang quà đến cho. Vている + ところへ = đúng lúc đó có người đến. ままに không chỉ thời điểm: Vている＋まま chỉ nói một trạng thái được giữ nguyên (立っているまま), không nói \"đúng lúc đó có người đến\"; おきに cần số + đơn vị; たびに nối với thể từ điển hoặc Nの, không đi với Vている, và ちょうど cho thấy đây là một lần duy nhất.",
+        "points": 1,
+        "tags": ["n3-unit-02", "jlpt:n3", "grammar-form", "grammar:just-when"]
+      },
+      {
+        "id": "u02-comp-left-as-is",
+        "type": "choice",
+        "instruction": "問題２　つぎの文の＿★＿に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "日本の家では、靴を＿＿＿＿ ＿＿＿＿ ＿★＿ ＿＿＿＿いけません。",
+        "options": ["入っては", "はいた", "部屋に", "まま"],
+        "answer": [2],
+        "explain": "Câu đúng: 日本の家では、靴をはいたまま部屋に入ってはいけません。（Ở nhà người Nhật, không được đi nguyên giày vào phòng.） Thứ tự: はいた → まま → 部屋に → 入っては; ô ★ là 部屋に. 靴を là tân ngữ của はいた, まま đứng ngay sau Vた, và 入っては phải đứng ngay trước いけません.",
+        "points": 1,
+        "tags": ["n3-unit-02", "jlpt:n3", "composition", "grammar:left-as-is"]
+      },
+      {
+        "id": "u02-comp-nearly",
+        "type": "choice",
+        "instruction": "問題２　つぎの文の＿★＿に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "もう少しで、＿＿＿＿ ＿＿＿＿ ＿★＿ ＿＿＿＿ところだった。",
+        "options": ["忘れる", "{家賃|やちん}を", "払う", "のを"],
+        "answer": [3],
+        "explain": "Câu đúng: もう少しで、{家賃|やちん}を払うのを忘れるところだった。（Suýt nữa thì tôi quên trả tiền nhà.） Thứ tự: {家賃|やちん}を → 払う → のを → 忘れる; ô ★ là のを. {家賃|やちん}を là tân ngữ của 払う, の biến 払う thành danh từ làm tân ngữ của 忘れる, và ところだった cần thể từ điển 忘れる đứng ngay trước.",
+        "points": 1,
+        "tags": ["n3-unit-02", "jlpt:n3", "composition", "grammar:nearly-happened"]
+      },
+      {
+        "id": "u02-comp-completely",
+        "type": "choice",
+        "instruction": "問題２　つぎの文の＿★＿に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "実家から野菜を＿＿＿＿ ＿＿＿＿ ＿★＿ ＿＿＿＿ので、近所の人に分けた。",
+        "options": ["ほど", "もらった", "食べ", "きれない"],
+        "answer": [0],
+        "explain": "Câu đúng: 実家から野菜を食べきれないほどもらったので、近所の人に分けた。（Nhà gửi cho nhiều rau đến mức ăn không hết nên tôi chia cho hàng xóm.） Thứ tự: 食べ → きれない → ほど → もらった; ô ★ là ほど. 食べ (Vます) phải ghép ngay với きれない, ほど chỉ mức độ đứng sau cụm đó, và もらった đứng cuối trước ので.",
+        "points": 1,
+        "tags": ["n3-unit-02", "jlpt:n3", "composition", "grammar:do-completely"]
+      },
+      {
+        "id": "u02-comp-every-other",
+        "type": "choice",
+        "instruction": "問題２　つぎの文の＿★＿に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "庭の花に水を＿＿＿＿ ＿＿＿＿ ＿★＿ ＿＿＿＿。",
+        "options": ["ようにしている", "やる", "二日", "おきに"],
+        "answer": [1],
+        "explain": "Câu đúng: 庭の花に水を二日おきにやるようにしている。（Tôi cố giữ thói quen cứ bỏ qua hai ngày lại tưới hoa ngoài vườn một lần, tức ba ngày một lần: ngày 1, 4, 7…） Thứ tự: 二日 → おきに → やる → ようにしている; ô ★ là やる. おきに phải đứng ngay sau số + đơn vị 二日, động từ やる đứng trước ようにしている, và ようにしている kết thúc câu.",
+        "points": 1,
+        "tags": ["n3-unit-02", "jlpt:n3", "composition", "grammar:every-other"]
+      },
+      {
+        "id": "u02-tg-tokoroga",
+        "type": "choice",
+        "instruction": "問題３　つぎの{文章|ぶんしょう}を読んで、{文章|ぶんしょう}全体の{内容|ないよう}を考えて、［　］の中に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "passage": "下の{文章|ぶんしょう}は、日本語を勉強している人が書いた作文です。\n\n初めての一人暮らし\nファン・ミン\n\n　日本に来て、初めて一人暮らしを始めた。国では家族と住んでいて、料理も{洗濯|せんたく}も母がしてくれていたので、家事なんて{簡単|かんたん}だと思っていた。\n　［ 1 ］、実際に自分でやってみると、思っていたよりずっと大変だった。スーパーで野菜を買っても、一人では［ 2 ］、半分ぐらい{捨|す}ててしまう。{洗濯物|せんたくもの}も、気がつくと山のようにたまっている。\n　困って、同じアパートに住む{先輩|せんぱい}に相談すると、野菜は小さく切って{冷凍|れいとう}しておけばいいと教えてくれた。今では、買った野菜を最後まで使いきれるようになった。",
+        "prompt": "［ 1 ］",
+        "options": ["そのうえ", "ところが", "だから", "たとえば"],
+        "answer": [1],
+        "explain": "Câu trước: người viết nghĩ việc nhà đơn giản. Câu sau: làm thật thì vất vả hơn nhiều. ところが (vậy mà, thế nhưng) nối điều đã nghĩ với kết quả ngược lại một cách bất ngờ. そのうえ (hơn nữa) dùng để thêm một ý cùng chiều; だから (vì vậy) cần câu sau là hệ quả của câu trước, nhưng \"vất vả\" không phải hệ quả của \"nghĩ là đơn giản\"; たとえば dùng để đưa ví dụ cho ý trước.",
+        "points": 1,
+        "tags": ["n3-unit-02", "jlpt:n3", "text-grammar"]
+      },
+      {
+        "id": "u02-tg-kirenai",
+        "type": "choice",
+        "instruction": "問題３　つぎの{文章|ぶんしょう}を読んで、{文章|ぶんしょう}全体の{内容|ないよう}を考えて、［　］の中に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "passage": "下の{文章|ぶんしょう}は、日本語を勉強している人が書いた作文です。\n\n初めての一人暮らし\nファン・ミン\n\n　日本に来て、初めて一人暮らしを始めた。国では家族と住んでいて、料理も{洗濯|せんたく}も母がしてくれていたので、家事なんて{簡単|かんたん}だと思っていた。\n　［ 1 ］、実際に自分でやってみると、思っていたよりずっと大変だった。スーパーで野菜を買っても、一人では［ 2 ］、半分ぐらい{捨|す}ててしまう。{洗濯物|せんたくもの}も、気がつくと山のようにたまっている。\n　困って、同じアパートに住む{先輩|せんぱい}に相談すると、野菜は小さく切って{冷凍|れいとう}しておけばいいと教えてくれた。今では、買った野菜を最後まで使いきれるようになった。",
+        "prompt": "［ 2 ］",
+        "options": ["食べすぎて", "食べたまま", "食べきれなくて", "食べている最中に"],
+        "answer": [2],
+        "explain": "Câu: Mua rau ở siêu thị về nhưng một mình ăn không hết nên phải vứt đi khoảng một nửa. 食べきれなくて (không ăn hết được) giải thích vì sao phải {捨|す}ててしまう, và 一人では (một mình thì) nói lý do ăn không hết. 食べすぎて (ăn quá nhiều) mâu thuẫn với việc vứt bỏ một nửa; 食べたまま cần một việc tiếp diễn trong trạng thái đã ăn, không nối được với {捨|す}ててしまう; 食べている最中に không hợp với 一人では và việc vứt rau không phải là việc bất ngờ xen vào bữa ăn.",
+        "points": 1,
+        "tags": ["n3-unit-02", "jlpt:n3", "text-grammar"]
+      },
+      {
+        "id": "u02-read-notice-change",
+        "type": "choice",
+        "instruction": "問題４　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（マンションの{掲示板|けいじばん}にはってあるお知らせです。）\n\n【{資源|しげん}ごみの{収集日|しゅうしゅうび}が変わります】\nさくらマンションの{皆様|みなさま}\n\n市の決まりが変わるため、４月から、{資源|しげん}ごみ（{缶|かん}・びん・ペットボトル）の{収集日|しゅうしゅうび}が変わります。\n・３月まで：毎週水曜日\n・４月から：一週間おきの金曜日（日にちは市のごみカレンダーで確認してください）\n{燃|も}えるごみ（火曜日・土曜日）と{燃|も}えないごみ（月に一回）の{収集日|しゅうしゅうび}は、これまでと同じです。\nごみを出す時間と場所も変わりません。{収集日|しゅうしゅうび}の朝８時までに、１{階|かい}のごみ置き場に出してください。前の日の夜には出さないでください。\n\n{管理人|かんりにん}",
+        "prompt": "４月から変わることは何か。",
+        "options": [
+          "{資源|しげん}ごみの{収集日|しゅうしゅうび}",
+          "{燃|も}えるごみの{収集日|しゅうしゅうび}",
+          "ごみを出す時間",
+          "ごみを出す場所"
+        ],
+        "answer": [0],
+        "explain": "「４月から、{資源|しげん}ごみ（{缶|かん}・びん・ペットボトル）の{収集日|しゅうしゅうび}が変わります」→ chỉ ngày thu gom rác tái chế thay đổi (từ thứ Tư hằng tuần sang thứ Sáu, hai tuần một lần). Ngày thu rác cháy được vẫn như cũ (これまでと同じです); giờ và chỗ để rác cũng không đổi (ごみを出す時間と場所も変わりません).",
+        "points": 1,
+        "tags": ["n3-unit-02", "jlpt:n3", "short-reading"]
+      },
+      {
+        "id": "u02-read-message-request",
+        "type": "choice",
+        "instruction": "問題４　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（アパートに住むチャンさんが、{管理人|かんりにん}に送ったメッセージです。）\n\n{管理人|かんりにん}様\n\n２０３号室のチャンです。\n今朝、洗面所の{蛇口|じゃぐち}の下から水が{漏|も}れているのに気がつきました。{床|ゆか}がぬれていたので、タオルで{拭|ふ}いて、部屋の水道の{元栓|もとせん}を閉めておきました。水は止まりましたが、{元栓|もとせん}を閉めたので、台所の水も使えません。\nお{手数|てすう}ですが、{修理|しゅうり}の業者さんに{連絡|れんらく}していただけないでしょうか。今日は夕方６時まで仕事で家にいませんが、明日は一日中家にいますので、何時でも{大丈夫|だいじょうぶ}です。\nよろしくお願いします。",
+        "prompt": "チャンさんが{管理人|かんりにん}にお願いしていることは何か。",
+        "options": [
+          "今日、部屋に来て水{漏|も}れを見ること",
+          "部屋の水道の{元栓|もとせん}を閉めること",
+          "新しい{蛇口|じゃぐち}を買ってくること",
+          "{修理|しゅうり}の業者に{連絡|れんらく}すること"
+        ],
+        "answer": [3],
+        "explain": "「お{手数|てすう}ですが、{修理|しゅうり}の業者さんに{連絡|れんらく}していただけないでしょうか」→ chị Trang nhờ bác quản lý liên lạc với thợ sửa. Hôm nay chị đi làm đến 6 giờ chiều, không ở nhà (今日は夕方６時まで仕事で、家にいません), nên không nhờ đến xem hôm nay; van nước tổng chị đã tự khóa rồi ({元栓|もとせん}を閉めておきました); thư không nhắc đến việc mua vòi nước mới.",
+        "points": 1,
+        "tags": ["n3-unit-02", "jlpt:n3", "short-reading"]
+      },
+      {
+        "id": "u02-read-inspection-key",
+        "type": "choice",
+        "instruction": "問題４　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（マンションの入り口にはってあるお知らせです。）\n\n【水道{点検|てんけん}のお知らせ】\n５月２０日（火）１０時〜１６時に、全部の部屋で水道の{点検|てんけん}を行います。業者の人が部屋に入りますので、台所と洗面所の前に物を置かないようにしてください。\n当日家にいない方は、５月１６日（金）までに、部屋のかぎを{管理人室|かんりにんしつ}に{預|あず}けてください。{点検|てんけん}のときは、{管理人|かんりにん}が業者の人と一緒に部屋に入ります。\n当日家にいる方は、特に{連絡|れんらく}しなくてもかまいません。\n\n{管理人|かんりにん}",
+        "prompt": "５月２０日に、仕事で一日中家にいない人は、どうしなければならないか。",
+        "options": [
+          "２０日の朝、{管理人室|かんりにんしつ}に{連絡|れんらく}する。",
+          "{点検|てんけん}の日を変えてもらうように頼む。",
+          "１６日までに、かぎを{管理人室|かんりにんしつ}に持っていく。",
+          "業者の人に、かぎを{直接|ちょくせつ}渡す。"
+        ],
+        "answer": [2],
+        "explain": "「当日家にいない方は、５月１６日（金）までに、部屋のかぎを{管理人室|かんりにんしつ}に{預|あず}けてください」→ người vắng nhà phải mang chìa khóa đến phòng quản lý muộn nhất ngày 16. Thông báo không yêu cầu gọi báo vào sáng ngày 20 và không cho đổi ngày kiểm tra; chìa khóa gửi cho phòng quản lý, không đưa trực tiếp cho thợ, vì quản lý sẽ cùng thợ vào phòng.",
+        "points": 1,
+        "tags": ["n3-unit-02", "jlpt:n3", "short-reading"]
+      },
+      {
+        "id": "u02-read-noise-reason",
+        "type": "choice",
+        "instruction": "問題５　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（留学生のダンさんが書いた{文章|ぶんしょう}です。）\n\n音はお互い様\n\n　去年の春、駅から徒歩十分のアパートに引っ越した。{家賃|やちん}も安く、日当たりもいい部屋で、とても気に入っていた。\n　ところが、住み始めて一か月ほどたったころから、夜になると上の部屋の足音が聞こえるようになった。十一時を過ぎても音は続き、ベッドに入ってもなかなか眠れない。\n　{我慢|がまん}できなくなって、{管理人|かんりにん}さんに相談した。すると{管理人|かんりにん}さんは、「実は、上の部屋の方からも、あなたの部屋の音について相談があったんですよ」と言った。わたしは①[[びっくりした]]。わたしが夜遅くに{洗濯機|せんたくき}を回したり、ドアを強く開け閉めしたりする音が、上の部屋まで{響|ひび}いていたのだ。\n　その後、上の部屋の人とあいさつをして、お互いに気をつけることにした。わたしは夜十時を過ぎたら{洗濯機|せんたくき}を使わないようにし、上の人は部屋の中でスリッパをはくようになった。今では、ほとんど音は気にならない。\n　自分が出している音には、なかなか気がつかないものだ。{苦情|くじょう}を言う前に、自分の生活音も見直してみることが大切だと思う。",
+        "prompt": "①[[びっくりした]]のはなぜか。",
+        "options": [
+          "{管理人|かんりにん}さんが、上の部屋の人に注意してくれなかったから",
+          "自分の部屋の音も、上の部屋の人の{迷惑|めいわく}になっていたから",
+          "上の部屋の足音が、{管理人|かんりにん}さんにも聞こえていたから",
+          "上の部屋の人が、もう引っ越してしまっていたから"
+        ],
+        "answer": [1],
+        "explain": "Câu ngay sau ①: 「わたしが夜遅くに{洗濯機|せんたくき}を回したり、ドアを強く開け閉めしたりする音が、上の部屋まで{響|ひび}いていたのだ」→ người viết ngạc nhiên vì tiếng ồn từ phòng mình cũng làm phiền người phòng trên. Bài không nói bác quản lý từ chối nhắc nhở; bác quản lý không nghe thấy tiếng bước chân mà chỉ nhận được lời phàn nàn; người phòng trên vẫn ở đó (sau đó hai bên còn chào hỏi nhau).",
+        "points": 1,
+        "tags": ["n3-unit-02", "jlpt:n3", "mid-reading"]
+      },
+      {
+        "id": "u02-read-noise-main",
+        "type": "choice",
+        "instruction": "問題５　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（留学生のダンさんが書いた{文章|ぶんしょう}です。）\n\n音はお互い様\n\n　去年の春、駅から徒歩十分のアパートに引っ越した。{家賃|やちん}も安く、日当たりもいい部屋で、とても気に入っていた。\n　ところが、住み始めて一か月ほどたったころから、夜になると上の部屋の足音が聞こえるようになった。十一時を過ぎても音は続き、ベッドに入ってもなかなか眠れない。\n　{我慢|がまん}できなくなって、{管理人|かんりにん}さんに相談した。すると{管理人|かんりにん}さんは、「実は、上の部屋の方からも、あなたの部屋の音について相談があったんですよ」と言った。わたしは①[[びっくりした]]。わたしが夜遅くに{洗濯機|せんたくき}を回したり、ドアを強く開け閉めしたりする音が、上の部屋まで{響|ひび}いていたのだ。\n　その後、上の部屋の人とあいさつをして、お互いに気をつけることにした。わたしは夜十時を過ぎたら{洗濯機|せんたくき}を使わないようにし、上の人は部屋の中でスリッパをはくようになった。今では、ほとんど音は気にならない。\n　自分が出している音には、なかなか気がつかないものだ。{苦情|くじょう}を言う前に、自分の生活音も見直してみることが大切だと思う。",
+        "prompt": "この{文章|ぶんしょう}で{筆者|ひっしゃ}が一番言いたいことは何か。",
+        "options": [
+          "{苦情|くじょう}を言う前に、自分が出している音にも気をつけたほうがいい。",
+          "音が気になるときは、すぐに{管理人|かんりにん}に相談したほうがいい。",
+          "部屋を選ぶときは、{家賃|やちん}より静かさを大切にしたほうがいい。",
+          "夜十時を過ぎたら{洗濯機|せんたくき}を使ってはいけないという決まりがある。"
+        ],
+        "answer": [0],
+        "explain": "Câu kết: 「{苦情|くじょう}を言う前に、自分の生活音も見直してみることが大切だと思う」→ trước khi phàn nàn, hãy xem lại tiếng ồn mình gây ra. Người viết có hỏi bác quản lý nhưng đó chỉ là một chi tiết, không phải điều muốn nói; bài không so sánh tiền nhà với sự yên tĩnh; không dùng máy giặt sau 10 giờ tối là việc người viết tự đặt ra (使わないようにし), không phải quy định.",
+        "points": 1,
+        "tags": ["n3-unit-02", "jlpt:n3", "mid-reading"]
+      },
+      {
+        "id": "u02-read-rooms-choice",
+        "type": "choice",
+        "instruction": "問題７　つぎのページは、不動産屋のホームページにある部屋の情報である。これを読んで、下の質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "さくら不動産　おすすめの部屋（ひかり駅の近く）\n\n【ひまわりハイツ　１０２号室】\n・{家賃|やちん} 55,000円　{管理費|かんりひ} 3,000円\n・{敷金|しききん} １か月　{礼金|れいきん} １か月\n・駅から{徒歩|とほ}８分\n・１{階|かい}・北向き\n・{洗濯機|せんたくき}置き場：ベランダ\n\n【グリーンコーポ　２０５号室】\n・{家賃|やちん} 60,000円　{管理費|かんりひ} なし\n・{敷金|しききん} １か月　{礼金|れいきん} なし\n・駅から{徒歩|とほ}１２分\n・２{階|かい}・南向き\n・{洗濯機|せんたくき}置き場：室内\n\n【さくらマンション　３０１号室】\n・{家賃|やちん} 54,000円　{管理費|かんりひ} 4,000円\n・{敷金|しききん} なし　{礼金|れいきん} １か月\n・駅から{徒歩|とほ}６分\n・３{階|がい}・南向き\n・{洗濯機|せんたくき}置き場：室内\n・{楽器|がっき}は使えません\n\n※{敷金|しききん}・{礼金|れいきん}の「１か月」は、{家賃|やちん}１か月分のことです。\n※{契約|けいやく}のときに、{敷金|しききん}・{礼金|れいきん}と、最初の月の{家賃|やちん}・{管理費|かんりひ}を払います。\n※{内見|ないけん}には予約が必要です。お電話でどうぞ。",
+        "prompt": "ニャットさんは、駅から歩いて１０分以内で、{家賃|やちん}と{管理費|かんりひ}を合わせて月６万円以下の部屋を探している。{洗濯機|せんたくき}は部屋の中に置きたい。ニャットさんの{希望|きぼう}に合う部屋はどれか。",
+        "options": [
+          "ひまわりハイツ１０２号室",
+          "グリーンコーポ２０５号室",
+          "さくらマンション３０１号室",
+          "ひまわりハイツ１０２号室とさくらマンション３０１号室"
+        ],
+        "answer": [2],
+        "explain": "Xét ba điều kiện. Himawari 102: 8 phút đi bộ, 55.000 + 3.000 = 58.000 yên, nhưng chỗ đặt máy giặt ở ban công (ベランダ) → không hợp. Green Coop 205: 60.000 yên (vẫn trong mức 6 vạn) nhưng cách ga 12 phút → không hợp. Sakura 301: 6 phút, 54.000 + 4.000 = 58.000 yên, máy giặt đặt trong phòng (室内) → hợp. Chỉ có Sakura 301 thỏa cả ba điều kiện.",
+        "points": 1,
+        "tags": ["n3-unit-02", "jlpt:n3", "info-search"]
+      },
+      {
+        "id": "u02-read-rooms-money",
+        "type": "choice",
+        "instruction": "問題７　つぎのページは、不動産屋のホームページにある部屋の情報である。これを読んで、下の質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "さくら不動産　おすすめの部屋（ひかり駅の近く）\n\n【ひまわりハイツ　１０２号室】\n・{家賃|やちん} 55,000円　{管理費|かんりひ} 3,000円\n・{敷金|しききん} １か月　{礼金|れいきん} １か月\n・駅から{徒歩|とほ}８分\n・１{階|かい}・北向き\n・{洗濯機|せんたくき}置き場：ベランダ\n\n【グリーンコーポ　２０５号室】\n・{家賃|やちん} 60,000円　{管理費|かんりひ} なし\n・{敷金|しききん} １か月　{礼金|れいきん} なし\n・駅から{徒歩|とほ}１２分\n・２{階|かい}・南向き\n・{洗濯機|せんたくき}置き場：室内\n\n【さくらマンション　３０１号室】\n・{家賃|やちん} 54,000円　{管理費|かんりひ} 4,000円\n・{敷金|しききん} なし　{礼金|れいきん} １か月\n・駅から{徒歩|とほ}６分\n・３{階|がい}・南向き\n・{洗濯機|せんたくき}置き場：室内\n・{楽器|がっき}は使えません\n\n※{敷金|しききん}・{礼金|れいきん}の「１か月」は、{家賃|やちん}１か月分のことです。\n※{契約|けいやく}のときに、{敷金|しききん}・{礼金|れいきん}と、最初の月の{家賃|やちん}・{管理費|かんりひ}を払います。\n※{内見|ないけん}には予約が必要です。お電話でどうぞ。",
+        "prompt": "ホアさんは、ひまわりハイツ１０２号室を{契約|けいやく}することにした。{契約|けいやく}のときに払うお金は、全部でいくらか。",
+        "options": ["110,000円", "113,000円", "165,000円", "168,000円"],
+        "answer": [3],
+        "explain": "Khi ký hợp đồng phải trả tiền cọc, tiền lễ và tiền nhà cùng phí quản lý của tháng đầu ({契約|けいやく}のときに、{敷金|しききん}・{礼金|れいきん}と、最初の月の{家賃|やちん}・{管理費|かんりひ}を払います). Himawari 102: tiền cọc 55.000 + tiền lễ 55.000 + tiền nhà 55.000 + phí quản lý 3.000 = 168.000 yên. 110.000 chỉ gồm tiền cọc và tiền lễ; 113.000 quên tiền nhà tháng đầu; 165.000 quên phí quản lý.",
+        "points": 1,
+        "tags": ["n3-unit-02", "jlpt:n3", "info-search"]
+      },
+      {
+        "id": "n3-u02-l-01",
+        "prompt": "課題理解｜女の人はこのあと、まず何をしなければなりませんか。",
+        "explain": "Bác quản lý nói 「それより」 rồi dặn 「まずガス会社に電話して、今日中に来てもらってください」: việc phải làm trước tiên là gọi cho công ty gas, nếu không tối nay không tắm được. Tờ giấy về cách đổ rác thì đọc sau cũng được (あとでゆっくり読んでおいてください); chìa khóa hộp thư đã nhận ở văn phòng bất động sản rồi (不動産屋さんでもらいました); thùng các-tông thì đem ra vào ngày rác tái chế, lần tới là thứ Sáu tuần sau.",
+        "points": 1,
+        "tags": ["n3-unit-02", "jlpt:n3", "listening-task"],
+        "audio": "0c4549486cc27721579dd1adf3cbd196",
+        "transcript": "ナレーター：マンションで、{管理人|かんりにん}と、新しく引っ越してきた女の人が話しています。女の人はこのあと、まず何をしなければなりませんか。男：はじめまして。{管理人|かんりにん}の山田です。分からないことがあったら、何でも聞いてくださいね。女：ありがとうございます。あの、ごみはいつ出せばいいですか。男：ごみの種類ごとに曜日が決まっています。この紙に書いてありますから、あとでゆっくり読んでおいてください。女：はい。男：それから、{郵便受|ゆうびんう}けのかぎは、もう受け取りましたか。女：はい、不動産屋さんでもらいました。男：そうですか。引っ越しの段ボールは、{資源|しげん}ごみの日に出してくださいね。次は来週の金曜日です。女：分かりました。男：あ、それより、ガスはもう使えるようになっていますか。女：いえ、まだです。男：じゃ、まずガス会社に電話して、今日中に来てもらってください。そうしないと、今晩お{風呂|ふろ}に入れませんよ。女：あ、そうですね。すぐ電話します。ナレーター：女の人はこのあと、まず何をしなければなりませんか。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": [
+          "ごみの出し方の紙を読む",
+          "{郵便受|ゆうびんう}けのかぎを受け取る",
+          "段ボールをごみ置き場に出す",
+          "ガス会社に電話する"
+        ],
+        "answer": [3]
+      },
+      {
+        "id": "n3-u02-l-02",
+        "prompt": "ポイント理解｜女の人は、何が不満だと言っていますか。",
+        "explain": "Người phụ nữ nói 「{燃|も}えるごみの{袋|ふくろ}を、{収集日|しゅうしゅうび}の前の夜から、ドアの前に置いたままにしていますよね」: điều chị không bằng lòng là rác bị để trước cửa từ tối hôm trước, gây mùi và bị quạ bới. Tiếng đàn ghi-ta chỉ đến khoảng 9 giờ nên chị không thấy phiền (気になりません); chị không nói gì về cách phân loại rác hay xe đạp ngoài hành lang.",
+        "points": 1,
+        "tags": ["n3-unit-02", "jlpt:n3", "listening-point"],
+        "audio": "074754e391ecd99ec12b0def034fdac6",
+        "transcript": "ナレーター：アパートで、女の人と男の人が話しています。女の人は、何が不満だと言っていますか。女：すみません、{隣|となり}の部屋の者ですが、ちょっといいですか。男：あ、はい。もしかして、うるさかったですか。夜、ギターを{弾|ひ}いているので……。女：いえ、ギターは九時ごろまでですから、気になりません。それより、ごみのことなんです。男：ごみ、ですか。女：ええ。{燃|も}えるごみの{袋|ふくろ}を、{収集日|しゅうしゅうび}の前の夜から、ドアの前に置いたままにしていますよね。男：あ、朝早く出掛けるので、つい……。女：においもするし、カラスが来て{袋|ふくろ}を破ってしまうんです。ごみは、{収集日|しゅうしゅうび}の朝に、ごみ置き場に出していただけませんか。男：すみませんでした。これからは気をつけます。ナレーター：女の人は、何が不満だと言っていますか。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": [
+          "夜遅くまでギターの音がすること",
+          "ごみが前の日の夜からドアの前に出してあること",
+          "ごみの分け方が間違っていること",
+          "{廊下|ろうか}に自転車が置いてあること"
+        ],
+        "answer": [1]
+      },
+      {
+        "id": "n3-u02-l-03",
+        "prompt": "発話表現｜説明を聞いて、女の人が何と言うか、最もよいものを１から３の中から一つえらんでください。",
+        "explain": "Muốn nhờ bác quản lý đến xem vòi nước giúp mình thì dùng 〜ていただけませんか: {蛇口|じゃぐち}を見に来ていただけませんか (đáp án 1). 見に行ってもいいですか là xin phép chính mình đi xem; 見に来てあげましょうか là đề nghị mình đến xem giúp người kia, ngược vai.",
+        "points": 1,
+        "tags": ["n3-unit-02", "jlpt:n3", "listening-utterance"],
+        "audio": "770a2266b42def93193199e19d150220",
+        "transcript": "ナレーター：女の人の部屋の台所で、{蛇口|じゃぐち}から水が{漏|も}れています。女の人は{管理人|かんりにん}に電話して、{蛇口|じゃぐち}を見に来てもらいたいです。何と言いますか。女：１、すみません、{蛇口|じゃぐち}を見に来ていただけませんか。２、すみません、{蛇口|じゃぐち}を見に行ってもいいですか。３、すみません、{蛇口|じゃぐち}を見に来てあげましょうか。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": ["1", "2", "3"],
+        "answer": [0]
+      },
+      {
+        "id": "n3-u02-l-04",
+        "prompt": "即時応答｜文を聞いて、最もよい返事を１から３の中から一つえらんでください。",
+        "explain": "〜ところだった = suýt nữa: anh ấy suýt ra ngoài mà không khóa cửa, nhưng đã kịp nhận ra nên thực tế cửa vẫn được khóa. Đáp hợp nhất: 危なかったね。気がついてよかった (suýt nguy rồi, may mà nhận ra). Hỏi có bị lấy mất gì không là hiểu nhầm rằng anh ấy đã đi mà không khóa; làm chìa khóa mới là khi bị mất chìa, câu nói không nhắc đến việc mất chìa.",
+        "points": 1,
+        "tags": ["n3-unit-02", "jlpt:n3", "listening-response"],
+        "audio": "884fb813855dff0610eaf4b38c1a4306",
+        "transcript": "男：さっき、かぎをかけないまま出掛けるところだったよ。女：１、え、何か取られたの？２、危なかったね。気がついてよかった。３、じゃ、新しいかぎを作らなきゃね。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": ["1", "2", "3"],
+        "answer": [1]
+      }
+    ]
+  }
+}

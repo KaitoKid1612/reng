@@ -1,0 +1,2094 @@
+{
+  "id": "n3-unit-03",
+  "title": "N3 · Bài 3 – Mua sắm và tiền bạc",
+  "titleJa": "第３課　買い物とお金",
+  "summary": "So sánh giá, thanh toán, đổi trả hàng lỗi, mua online và ghi sổ thu chi; đọc tờ quảng cáo, email cửa hàng và luyện 8 mẫu từ 〜わりに đến Vれる＋だけ.",
+  "order": 3,
+  "courseId": "n3-unit",
+  "isSample": true,
+  "content": {
+    "schemaVersion": 1,
+    "vocab": [
+      {
+        "id": "word-1",
+        "jp": "ねあがり",
+        "kanji": "値上がり",
+        "romaji": "neagari",
+        "vi": "sự tăng giá (giá tự tăng lên); 値上がりする",
+        "audio": null
+      },
+      {
+        "id": "word-2",
+        "jp": "ねさげ",
+        "kanji": "値下げ",
+        "romaji": "nesage",
+        "vi": "sự hạ giá (người bán chủ động giảm); 値下げする",
+        "audio": null
+      },
+      {
+        "id": "word-3",
+        "jp": "ねびき",
+        "kanji": "値引き",
+        "romaji": "nebiki",
+        "vi": "sự bớt giá, trừ bớt tiền cho khách; 値引きする",
+        "audio": null
+      },
+      {
+        "id": "word-4",
+        "jp": "はんがく",
+        "kanji": "半額",
+        "romaji": "hangaku",
+        "vi": "nửa giá",
+        "audio": null
+      },
+      {
+        "id": "word-5",
+        "jp": "ていか",
+        "kanji": "定価",
+        "romaji": "teika",
+        "vi": "giá niêm yết, giá gốc",
+        "audio": null
+      },
+      {
+        "id": "word-6",
+        "jp": "ぜいこみ",
+        "kanji": "税込み",
+        "romaji": "zeikomi",
+        "vi": "đã gồm thuế",
+        "audio": null
+      },
+      {
+        "id": "word-7",
+        "jp": "ぜいぬき",
+        "kanji": "税抜き",
+        "romaji": "zeinuki",
+        "vi": "chưa gồm thuế",
+        "audio": null
+      },
+      {
+        "id": "word-8",
+        "jp": "しょうひぜい",
+        "kanji": "消費税",
+        "romaji": "shouhizei",
+        "vi": "thuế tiêu dùng (cộng vào giá khi mua hàng)",
+        "audio": null
+      },
+      {
+        "id": "word-9",
+        "jp": "ねあげ",
+        "kanji": "値上げ",
+        "romaji": "neage",
+        "vi": "sự tăng giá (người bán chủ động tăng); 値上げする",
+        "audio": null
+      },
+      {
+        "id": "word-10",
+        "jp": "ぶっか",
+        "kanji": "物価",
+        "romaji": "bukka",
+        "vi": "vật giá, mức giá cả nói chung",
+        "audio": null
+      },
+      {
+        "id": "word-11",
+        "jp": "おとく",
+        "kanji": "お得",
+        "romaji": "otoku",
+        "vi": "lợi, hời (tính từ đuôi な): お得なセット",
+        "audio": null
+      },
+      {
+        "id": "word-12",
+        "jp": "たんか",
+        "kanji": "単価",
+        "romaji": "tanka",
+        "vi": "đơn giá, giá của một đơn vị",
+        "audio": null
+      },
+      {
+        "id": "word-13",
+        "jp": "わりだか",
+        "kanji": "割高",
+        "romaji": "waridaka",
+        "vi": "đắt nếu so với lượng hoặc chất lượng (tính từ đuôi な)",
+        "audio": null
+      },
+      {
+        "id": "word-14",
+        "jp": "わりやす",
+        "kanji": "割安",
+        "romaji": "wariyasu",
+        "vi": "rẻ nếu so với lượng hoặc chất lượng (tính từ đuôi な)",
+        "audio": null
+      },
+      {
+        "id": "word-15",
+        "jp": "かくやす",
+        "kanji": "格安",
+        "romaji": "kakuyasu",
+        "vi": "giá rẻ hẳn so với bình thường",
+        "audio": null
+      },
+      {
+        "id": "word-16",
+        "jp": "とくばい",
+        "kanji": "特売",
+        "romaji": "tokubai",
+        "vi": "đợt bán giá đặc biệt, bán hạ giá",
+        "audio": null,
+        "image": "/icons/vocab/shopping-bags.svg"
+      },
+      {
+        "id": "word-17",
+        "jp": "しはらい",
+        "kanji": "支払い",
+        "romaji": "shiharai",
+        "vi": "sự thanh toán; 支払う: trả tiền",
+        "audio": null,
+        "image": "/icons/vocab/credit-card.svg"
+      },
+      {
+        "id": "word-18",
+        "jp": "げんきん",
+        "kanji": "現金",
+        "romaji": "genkin",
+        "vi": "tiền mặt",
+        "audio": null,
+        "image": "/icons/vocab/coin.svg"
+      },
+      {
+        "id": "word-19",
+        "jp": "ぶんかつばらい",
+        "kanji": "分割払い",
+        "romaji": "bunkatsubarai",
+        "vi": "trả góp, chia ra trả nhiều lần",
+        "audio": null
+      },
+      {
+        "id": "word-20",
+        "jp": "いっかつばらい",
+        "kanji": "一括払い",
+        "romaji": "ikkatsubarai",
+        "vi": "trả một lần toàn bộ",
+        "audio": null
+      },
+      {
+        "id": "word-21",
+        "jp": "ふりこみ",
+        "kanji": "振り込み",
+        "romaji": "furikomi",
+        "vi": "sự chuyển khoản; {振|ふ}り込む: chuyển khoản",
+        "audio": null,
+        "image": "/icons/vocab/bank.svg"
+      },
+      {
+        "id": "word-22",
+        "jp": "ざんだか",
+        "kanji": "残高",
+        "romaji": "zandaka",
+        "vi": "số dư (tài khoản, thẻ)",
+        "audio": null
+      },
+      {
+        "id": "word-23",
+        "jp": "こぜに",
+        "kanji": "小銭",
+        "romaji": "kozeni",
+        "vi": "tiền lẻ, tiền xu",
+        "audio": null
+      },
+      {
+        "id": "word-24",
+        "jp": "こうざ",
+        "kanji": "口座",
+        "romaji": "kouza",
+        "vi": "tài khoản ngân hàng",
+        "audio": null,
+        "image": "/icons/vocab/bank.svg"
+      },
+      {
+        "id": "word-25",
+        "jp": "ひきおとし",
+        "kanji": "引き落とし",
+        "romaji": "hikiotoshi",
+        "vi": "sự trừ tiền tự động từ tài khoản",
+        "audio": null
+      },
+      {
+        "id": "word-26",
+        "jp": "てすうりょう",
+        "kanji": "手数料",
+        "romaji": "tesuuryou",
+        "vi": "phí dịch vụ, phí thủ tục",
+        "audio": null
+      },
+      {
+        "id": "word-27",
+        "jp": "まえばらい",
+        "kanji": "前払い",
+        "romaji": "maebarai",
+        "vi": "sự trả tiền trước",
+        "audio": null
+      },
+      {
+        "id": "word-28",
+        "jp": "あとばらい",
+        "kanji": "後払い",
+        "romaji": "atobarai",
+        "vi": "sự trả tiền sau",
+        "audio": null
+      },
+      {
+        "id": "word-29",
+        "jp": "たてかえる",
+        "kanji": "立て替える",
+        "romaji": "tatekaeru",
+        "vi": "trả hộ trước (người kia trả lại sau)",
+        "audio": null
+      },
+      {
+        "id": "word-30",
+        "jp": "わりかん",
+        "kanji": "割り勘",
+        "romaji": "warikan",
+        "vi": "chia đều tiền, mỗi người trả phần của mình",
+        "audio": null
+      },
+      {
+        "id": "word-31",
+        "jp": "せいきゅうしょ",
+        "kanji": "請求書",
+        "romaji": "seikyuusho",
+        "vi": "giấy báo thanh toán, hóa đơn đòi tiền",
+        "audio": null
+      },
+      {
+        "id": "word-32",
+        "jp": "すませる",
+        "kanji": "済ませる",
+        "romaji": "sumaseru",
+        "vi": "làm cho xong (支払いを済ませる); xoay xở cho xong (昼ごはんをパンで済ませる)",
+        "audio": null
+      },
+      {
+        "id": "word-33",
+        "jp": "しょうひん",
+        "kanji": "商品",
+        "romaji": "shouhin",
+        "vi": "hàng hóa, sản phẩm bày bán",
+        "audio": null,
+        "image": "/icons/vocab/shopping-bags.svg"
+      },
+      {
+        "id": "word-34",
+        "jp": "ひんしつ",
+        "kanji": "品質",
+        "romaji": "hinshitsu",
+        "vi": "chất lượng (của hàng hóa)",
+        "audio": null
+      },
+      {
+        "id": "word-35",
+        "jp": "ざいこ",
+        "kanji": "在庫",
+        "romaji": "zaiko",
+        "vi": "hàng còn trong kho",
+        "audio": null
+      },
+      {
+        "id": "word-36",
+        "jp": "しなぎれ",
+        "kanji": "品切れ",
+        "romaji": "shinagire",
+        "vi": "hết hàng (cửa hàng không còn để bán)",
+        "audio": null
+      },
+      {
+        "id": "word-37",
+        "jp": "しんぴん",
+        "kanji": "新品",
+        "romaji": "shinpin",
+        "vi": "hàng mới, chưa ai dùng",
+        "audio": null
+      },
+      {
+        "id": "word-38",
+        "jp": "ちゅうこ",
+        "kanji": "中古",
+        "romaji": "chuuko",
+        "vi": "đồ cũ, hàng đã qua sử dụng",
+        "audio": null
+      },
+      {
+        "id": "word-39",
+        "jp": "せいひん",
+        "kanji": "製品",
+        "romaji": "seihin",
+        "vi": "sản phẩm (do nhà máy làm ra)",
+        "audio": null
+      },
+      {
+        "id": "word-40",
+        "jp": "うりきれ",
+        "kanji": "売り切れ",
+        "romaji": "urikire",
+        "vi": "bán hết sạch; 売り切れる",
+        "audio": null
+      },
+      {
+        "id": "word-41",
+        "jp": "ながもち",
+        "kanji": "長持ち",
+        "romaji": "nagamochi",
+        "vi": "bền, dùng được lâu; 長持ちする",
+        "audio": null
+      },
+      {
+        "id": "word-42",
+        "jp": "こうきゅう",
+        "kanji": "高級",
+        "romaji": "koukyuu",
+        "vi": "cao cấp, sang (tính từ đuôi な)",
+        "audio": null
+      },
+      {
+        "id": "word-43",
+        "jp": "みほん",
+        "kanji": "見本",
+        "romaji": "mihon",
+        "vi": "hàng mẫu",
+        "audio": null
+      },
+      {
+        "id": "word-44",
+        "jp": "そざい",
+        "kanji": "素材",
+        "romaji": "sozai",
+        "vi": "chất liệu, nguyên liệu",
+        "audio": null
+      },
+      {
+        "id": "word-45",
+        "jp": "きず",
+        "kanji": "傷",
+        "romaji": "kizu",
+        "vi": "vết xước; vết thương",
+        "audio": null
+      },
+      {
+        "id": "word-46",
+        "jp": "うれゆき",
+        "kanji": "売れ行き",
+        "romaji": "ureyuki",
+        "vi": "mức bán chạy của hàng (売れ行きがいい: bán chạy)",
+        "audio": null
+      },
+      {
+        "id": "word-47",
+        "jp": "かた",
+        "kanji": "型",
+        "romaji": "kata",
+        "vi": "kiểu, đời (máy): 新しい{型|かた}、古い{型|かた}",
+        "audio": null
+      },
+      {
+        "id": "word-48",
+        "jp": "ていばん",
+        "kanji": "定番",
+        "romaji": "teiban",
+        "vi": "món kinh điển, hàng lúc nào cũng có và bán đều",
+        "audio": null
+      },
+      {
+        "id": "word-49",
+        "jp": "へんぴん",
+        "kanji": "返品",
+        "romaji": "henpin",
+        "vi": "sự trả lại hàng; 返品する",
+        "audio": null
+      },
+      {
+        "id": "word-50",
+        "jp": "へんきん",
+        "kanji": "返金",
+        "romaji": "henkin",
+        "vi": "sự hoàn tiền; 返金する",
+        "audio": null
+      },
+      {
+        "id": "word-51",
+        "jp": "ほしょうしょ",
+        "kanji": "保証書",
+        "romaji": "hoshousho",
+        "vi": "phiếu bảo hành",
+        "audio": null
+      },
+      {
+        "id": "word-52",
+        "jp": "ふりょうひん",
+        "kanji": "不良品",
+        "romaji": "furyouhin",
+        "vi": "hàng lỗi",
+        "audio": null
+      },
+      {
+        "id": "word-53",
+        "jp": "りょうしゅうしょ",
+        "kanji": "領収書",
+        "romaji": "ryoushuusho",
+        "vi": "biên lai, hóa đơn xác nhận đã nhận tiền",
+        "audio": null,
+        "image": "/icons/vocab/receipt.svg"
+      },
+      {
+        "id": "word-54",
+        "jp": "といあわせ",
+        "kanji": "問い合わせ",
+        "romaji": "toiawase",
+        "vi": "sự liên hệ để hỏi; 問い合わせる",
+        "audio": null
+      },
+      {
+        "id": "word-55",
+        "jp": "とりかえる",
+        "kanji": "取り替える",
+        "romaji": "torikaeru",
+        "vi": "đổi (cái hỏng, cái cũ lấy cái khác)",
+        "audio": null
+      },
+      {
+        "id": "word-56",
+        "jp": "まどぐち",
+        "kanji": "窓口",
+        "romaji": "madoguchi",
+        "vi": "quầy tiếp nhận, quầy giao dịch",
+        "audio": null
+      },
+      {
+        "id": "word-57",
+        "jp": "たいおう",
+        "kanji": "対応",
+        "romaji": "taiou",
+        "vi": "sự xử lý, tiếp đón (khách, sự cố); {対応|たいおう}する",
+        "audio": null
+      },
+      {
+        "id": "word-58",
+        "jp": "こうにゅう",
+        "kanji": "購入",
+        "romaji": "kounyuu",
+        "vi": "sự mua (cách nói trang trọng); {購入|こうにゅう}する",
+        "audio": null
+      },
+      {
+        "id": "word-59",
+        "jp": "みしよう",
+        "kanji": "未使用",
+        "romaji": "mishiyou",
+        "vi": "chưa sử dụng",
+        "audio": null
+      },
+      {
+        "id": "word-60",
+        "jp": "ちゃくばらい",
+        "kanji": "着払い",
+        "romaji": "chakubarai",
+        "vi": "người nhận trả phí gửi khi nhận hàng",
+        "audio": null
+      },
+      {
+        "id": "word-61",
+        "jp": "へんそう",
+        "kanji": "返送",
+        "romaji": "hensou",
+        "vi": "sự gửi trả lại (qua bưu điện, công ty giao hàng)",
+        "audio": null
+      },
+      {
+        "id": "word-62",
+        "jp": "よごれ",
+        "kanji": "汚れ",
+        "romaji": "yogore",
+        "vi": "vết bẩn",
+        "audio": null
+      },
+      {
+        "id": "word-63",
+        "jp": "ぜんがく",
+        "kanji": "全額",
+        "romaji": "zengaku",
+        "vi": "toàn bộ số tiền",
+        "audio": null
+      },
+      {
+        "id": "word-64",
+        "jp": "ふぐあい",
+        "kanji": "不具合",
+        "romaji": "fuguai",
+        "vi": "trục trặc, lỗi (máy móc, phần mềm)",
+        "audio": null
+      },
+      {
+        "id": "word-65",
+        "jp": "せつやく",
+        "kanji": "節約",
+        "romaji": "setsuyaku",
+        "vi": "sự tiết kiệm (chi tiêu, điện nước); {節約|せつやく}する",
+        "audio": null
+      },
+      {
+        "id": "word-66",
+        "jp": "ちょきん",
+        "kanji": "貯金",
+        "romaji": "chokin",
+        "vi": "tiền để dành; việc để dành tiền; {貯金|ちょきん}する",
+        "audio": null
+      },
+      {
+        "id": "word-67",
+        "jp": "かけいぼ",
+        "kanji": "家計簿",
+        "romaji": "kakeibo",
+        "vi": "sổ ghi thu chi trong nhà",
+        "audio": null,
+        "image": "/icons/vocab/notebook.svg"
+      },
+      {
+        "id": "word-68",
+        "jp": "しゅっぴ",
+        "kanji": "出費",
+        "romaji": "shuppi",
+        "vi": "khoản chi, tiền phải bỏ ra",
+        "audio": null
+      },
+      {
+        "id": "word-69",
+        "jp": "むだづかい",
+        "kanji": "無駄遣い",
+        "romaji": "mudazukai",
+        "vi": "sự tiêu phí tiền vào thứ không cần",
+        "audio": null
+      },
+      {
+        "id": "word-70",
+        "jp": "せいかつひ",
+        "kanji": "生活費",
+        "romaji": "seikatsuhi",
+        "vi": "chi phí sinh hoạt",
+        "audio": null
+      },
+      {
+        "id": "word-71",
+        "jp": "しゅうにゅう",
+        "kanji": "収入",
+        "romaji": "shuunyuu",
+        "vi": "thu nhập",
+        "audio": null
+      },
+      {
+        "id": "word-72",
+        "jp": "ししゅつ",
+        "kanji": "支出",
+        "romaji": "shishutsu",
+        "vi": "khoản chi ra",
+        "audio": null
+      },
+      {
+        "id": "word-73",
+        "jp": "こうねつひ",
+        "kanji": "光熱費",
+        "romaji": "kounetsuhi",
+        "vi": "tiền điện, ga và nước",
+        "audio": null
+      },
+      {
+        "id": "word-74",
+        "jp": "しょくひ",
+        "kanji": "食費",
+        "romaji": "shokuhi",
+        "vi": "tiền ăn",
+        "audio": null
+      },
+      {
+        "id": "word-75",
+        "jp": "ためる",
+        "kanji": "貯める",
+        "romaji": "tameru",
+        "vi": "dành dụm (tiền)",
+        "audio": null
+      },
+      {
+        "id": "word-76",
+        "jp": "よさん",
+        "kanji": "予算",
+        "romaji": "yosan",
+        "vi": "ngân sách, số tiền định chi",
+        "audio": null
+      },
+      {
+        "id": "word-77",
+        "jp": "あかじ",
+        "kanji": "赤字",
+        "romaji": "akaji",
+        "vi": "thâm hụt, lỗ (chi nhiều hơn thu)",
+        "audio": null
+      },
+      {
+        "id": "word-78",
+        "jp": "こづかい",
+        "kanji": "小遣い",
+        "romaji": "kozukai",
+        "vi": "tiền tiêu vặt",
+        "audio": null
+      },
+      {
+        "id": "word-79",
+        "jp": "ぶつよく",
+        "kanji": "物欲",
+        "romaji": "butsuyoku",
+        "vi": "ham muốn mua sắm, muốn có đồ vật",
+        "audio": null
+      },
+      {
+        "id": "word-80",
+        "jp": "よぶん",
+        "kanji": "余分",
+        "romaji": "yobun",
+        "vi": "phần dư, thừa ra (余分な／余分の)",
+        "audio": null
+      },
+      {
+        "id": "word-81",
+        "jp": "つうはん",
+        "kanji": "通販",
+        "romaji": "tsuuhan",
+        "vi": "mua bán qua mạng hoặc qua catalog (viết tắt của {通信販売|つうしんはんばい})",
+        "audio": null
+      },
+      {
+        "id": "word-82",
+        "jp": "そうりょう",
+        "kanji": "送料",
+        "romaji": "souryou",
+        "vi": "phí gửi hàng, phí ship",
+        "audio": null
+      },
+      {
+        "id": "word-83",
+        "jp": "はいそう",
+        "kanji": "配送",
+        "romaji": "haisou",
+        "vi": "sự giao hàng đến địa chỉ",
+        "audio": null
+      },
+      {
+        "id": "word-84",
+        "jp": "ほうそう",
+        "kanji": "包装",
+        "romaji": "housou",
+        "vi": "sự gói hàng; giấy, hộp gói hàng; {包装|ほうそう}する",
+        "audio": null
+      },
+      {
+        "id": "word-85",
+        "jp": "かいいん",
+        "kanji": "会員",
+        "romaji": "kaiin",
+        "vi": "hội viên, thành viên",
+        "audio": null
+      },
+      {
+        "id": "word-86",
+        "jp": "げんてい",
+        "kanji": "限定",
+        "romaji": "gentei",
+        "vi": "giới hạn (số lượng, thời gian, đối tượng): 期間限定",
+        "audio": null
+      },
+      {
+        "id": "word-87",
+        "jp": "はっそう",
+        "kanji": "発送",
+        "romaji": "hassou",
+        "vi": "sự gửi hàng đi; 発送する",
+        "audio": null
+      },
+      {
+        "id": "word-88",
+        "jp": "とうちゃく",
+        "kanji": "到着",
+        "romaji": "touchaku",
+        "vi": "sự đến nơi; 到着する",
+        "audio": null
+      },
+      {
+        "id": "word-89",
+        "jp": "さいはいたつ",
+        "kanji": "再配達",
+        "romaji": "saihaitatsu",
+        "vi": "sự giao hàng lại lần nữa",
+        "audio": null
+      },
+      {
+        "id": "word-90",
+        "jp": "ふざい",
+        "kanji": "不在",
+        "romaji": "fuzai",
+        "vi": "vắng nhà, không có mặt",
+        "audio": null
+      },
+      {
+        "id": "word-91",
+        "jp": "とくてん",
+        "kanji": "特典",
+        "romaji": "tokuten",
+        "vi": "ưu đãi, quyền lợi kèm theo",
+        "audio": null
+      },
+      {
+        "id": "word-92",
+        "jp": "じょうれんきゃく",
+        "kanji": "常連客",
+        "romaji": "jourenkyaku",
+        "vi": "khách quen",
+        "audio": null
+      },
+      {
+        "id": "word-93",
+        "jp": "しょうてんがい",
+        "kanji": "商店街",
+        "romaji": "shoutengai",
+        "vi": "phố mua sắm, dãy phố nhiều cửa hàng",
+        "audio": null
+      },
+      {
+        "id": "word-94",
+        "jp": "しなぞろえ",
+        "kanji": "品揃え",
+        "romaji": "shinazoroe",
+        "vi": "độ phong phú của mặt hàng ({品揃|しなぞろ}えがいい)",
+        "audio": null
+      },
+      {
+        "id": "word-95",
+        "jp": "へいてん",
+        "kanji": "閉店",
+        "romaji": "heiten",
+        "vi": "sự đóng cửa (cuối ngày hoặc thôi kinh doanh)",
+        "audio": null
+      },
+      {
+        "id": "word-96",
+        "jp": "してい",
+        "kanji": "指定",
+        "romaji": "shitei",
+        "vi": "sự chỉ định, chọn sẵn: 日時を指定する",
+        "audio": null
+      }
+    ],
+    "grammar": [
+      {
+        "id": "for-its",
+        "pattern": "〜わりに",
+        "vi": "So với … thì lại (khác mong đợi)",
+        "explain": "Cách nối: V／Aい thể thường + わりに; Aな + な + わりに; N + の + わりに (値段のわりに、年のわりに). Nghĩa: từ vế trước người ta đoán một mức nào đó, nhưng thực tế ở vế sau cao hơn hoặc thấp hơn mức ấy. Vế trước thường là từ chỉ mức độ có thể nhiều hay ít: giá, tuổi, lượng, mức cố gắng (高い、安い、値段、よく勉強した…). Khác 〜にしては: にしては đi sau một tiền đề cụ thể (初めて、中古、千円), chủ yếu là danh từ hoặc động từ; わりに đi được cả sau tính từ (安いわりに). Vế sau là nhận xét, không dùng ý chí hay mệnh lệnh. わりには nhấn mạnh hơn. Dùng được cả khi nói lẫn viết; riêng わりに đứng một mình trước tính từ (わりに安い) là phó từ \"khá là\".",
+        "examples": [
+          {
+            "jp": "この店のラーメンは、値段のわりに{量|りょう}が多くて満足できる。",
+            "vi": "Mì ramen của quán này so với giá thì nhiều, ăn rất đã.",
+            "audio": null
+          },
+          {
+            "jp": "高かったわりに、このかばんはすぐに{壊|こわ}れてしまった。",
+            "vi": "Mua đắt thế mà cái túi này hỏng ngay.",
+            "audio": null
+          },
+          {
+            "jp": "兄は{給料|きゅうりょう}が少ないわりに、毎月きちんと{貯金|ちょきん}している。",
+            "vi": "Anh tôi lương không cao mà tháng nào cũng để dành đều đặn.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "considering",
+        "pattern": "〜にしては",
+        "vi": "Với mức là … thì lại …",
+        "explain": "Cách nối: N + にしては; V thể thường + にしては (初めて作ったにしては). Nghĩa: lấy một sự thật cụ thể làm chuẩn (là đồ cũ, là hàng giá một nghìn yên, là lần đầu…), rồi nói kết quả khác hẳn với điều thường thấy ở chuẩn đó; thường để khen hoặc tỏ ra ngạc nhiên, đôi khi để chê. Khác 〜わりに: わりに so với một mức độ (giá, tuổi, lượng) và đi được sau tính từ; にしては cần một tiền đề cụ thể, ít khi đi sau tính từ. Vế sau là nhận xét, không dùng ý chí hay mệnh lệnh. Dùng được cả khi nói lẫn viết.",
+        "examples": [
+          {
+            "jp": "中古にしては、このパソコンは{傷|きず}もなくてきれいだ。",
+            "vi": "Là đồ cũ mà cái máy tính này không có vết xước, trông vẫn đẹp.",
+            "audio": null
+          },
+          {
+            "jp": "千円にしては、なかなか品質のいいシャツですね。",
+            "vi": "Áo có một nghìn yên mà chất lượng khá tốt nhỉ.",
+            "audio": null
+          },
+          {
+            "jp": "初めて{家計簿|かけいぼ}をつけたにしては、よく書けている。",
+            "vi": "Lần đầu ghi sổ thu chi mà ghi khá tốt.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "in-exchange",
+        "pattern": "〜かわりに",
+        "vi": "Thay cho …; bù lại …",
+        "explain": "Cách nối: N + の + かわりに; V thể từ điển + かわりに; V／Aい thể thường, Aな + な, N + である + かわりに (nghĩa \"bù lại\": 安いかわりに、便利なかわりに). Viết bằng kanji là 代わりに. Có ba nghĩa: (1) thay vì, dùng cái khác thay cho: 現金のかわりにカードで払う; (2) thay mặt ai: 母のかわりに銀行へ行く; (3) bù lại, đổi lại: một điểm tốt đi kèm một điểm chưa tốt (安いかわりに時間がかかる), hoặc làm một việc để đáp lại (手伝ってもらったかわりに…). Khác V1ないで、V2 (N4): ないで chỉ nói \"không làm V1 mà làm V2\"; かわりに nhấn mạnh có sự thay thế hoặc trao đổi, và chỉ かわりに có nghĩa \"bù lại\". Dùng được cả khi nói lẫn viết.",
+        "examples": [
+          {
+            "jp": "母のかわりに、わたしが銀行で{振|ふ}り{込|こ}みをした。",
+            "vi": "Tôi ra ngân hàng chuyển khoản thay cho mẹ.",
+            "audio": null
+          },
+          {
+            "jp": "この{通販|つうはん}サイトは送料がかからないかわりに、{届|とど}くまで一週間かかる。",
+            "vi": "Trang mua hàng này miễn phí ship, bù lại phải một tuần hàng mới đến.",
+            "audio": null
+          },
+          {
+            "jp": "引っ越しを手伝ってもらったかわりに、友達に昼ごはんをごちそうした。",
+            "vi": "Để đáp lại việc bạn giúp chuyển nhà, tôi mời bạn bữa trưa.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "not-only-dake",
+        "pattern": "〜だけでなく",
+        "vi": "Không chỉ … mà còn …",
+        "explain": "Cách nối: N + だけでなく; V／Aい thể thường + だけでなく; Aな + な + だけでなく. Vế sau thường có も hoặc まで: 〜だけでなく、〜も. Nghĩa: ngoài điều ở vế trước còn có thêm điều ở vế sau; hai vế thường cùng chiều (cùng tốt hoặc cùng xấu). Khi nói thân mật dùng 〜だけじゃなくて. Khác Nだけ (N4): だけ là \"chỉ\", giới hạn trong một thứ; だけでなく là mở rộng thêm. Khác 〜ばかりでなく (bài 11): nghĩa gần như nhau, ばかりでなく trang trọng hơn và hay dùng khi viết.",
+        "examples": [
+          {
+            "jp": "この店は値段が安いだけでなく、{品揃|しなぞろ}えもいい。",
+            "vi": "Cửa hàng này không chỉ rẻ mà hàng hóa còn phong phú.",
+            "audio": null
+          },
+          {
+            "jp": "{通販|つうはん}は便利なだけでなく、ポイントがたまるのもうれしい。",
+            "vi": "Mua online không chỉ tiện mà còn được tích điểm, thật vui.",
+            "audio": null
+          },
+          {
+            "jp": "母は食費だけでなく、{光熱費|こうねつひ}も{家計簿|かけいぼ}につけている。",
+            "vi": "Mẹ tôi không chỉ ghi tiền ăn mà cả tiền điện nước vào sổ thu chi.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "intended-for",
+        "pattern": "〜向け／〜向き",
+        "vi": "Dành cho … / hợp với …",
+        "explain": "Cách nối: N + {向|む}け／{向|む}き; dùng như danh từ: 〜{向|む}けの N, 〜{向|む}けに V, 〜{向|む}けだ ({向|む}き cũng vậy). Nghĩa: {向|む}け là được làm ra nhắm vào đối tượng đó (子ども{向|む}けの本: sách viết cho trẻ em); {向|む}き là có tính chất hợp với đối tượng, dù lúc làm ra không nhất thiết nhắm vào họ (この本は大人{向|む}きだ: cuốn này hợp với người lớn). Vì vậy câu có 作られた、書かれた、売り出す (nói về mục đích lúc làm ra) thì dùng {向|む}け. Phủ định của {向|む}き thường là 〜には{向|む}かない. {向|む}き còn có nghĩa \"hướng\": 南{向|む}きの部屋. Hay gặp trong quảng cáo, mô tả sản phẩm; dùng được cả khi nói lẫn viết.",
+        "examples": [
+          {
+            "jp": "このスーパーでは、一人{暮|ぐ}らし{向|む}けに、野菜を小分けにして売っている。",
+            "vi": "Siêu thị này chia rau thành phần nhỏ để bán, dành cho người sống một mình.",
+            "audio": null
+          },
+          {
+            "jp": "このかばんは軽くて{丈夫|じょうぶ}なので、旅行{向|む}きだ。",
+            "vi": "Cái túi này nhẹ và bền nên hợp để đi du lịch.",
+            "audio": null
+          },
+          {
+            "jp": "この{通販|つうはん}サイトには、外国のお客さん{向|む}けのページもある。",
+            "vi": "Trang mua hàng này có cả trang dành cho khách nước ngoài.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "freshly-made",
+        "pattern": "Vます＋たて",
+        "vi": "Vừa mới … xong, còn mới",
+        "explain": "Cách nối: V thể ます bỏ ます + たて; dùng như danh từ: 〜たての N, 〜たてだ. Chỉ đi với một số động từ làm ra hoặc thay đổi trạng thái của vật, người: {焼|や}く、作る、できる、とれる、{炊|た}く、洗う、{塗|ぬ}る、生まれる、買う… ({焼|や}きたて、できたて、とれたて、買いたて). Nghĩa: vừa làm xong nên vật còn tươi, mới, nguyên trạng thái lúc đầu. Khác 〜たばかり (N4): たばかり đi với hầu hết động từ và nói thời gian trôi qua còn ngắn theo cảm nhận của người nói (日本に来たばかり); たて nhấn mạnh độ tươi mới của vật và không đi với các động từ như 行く、食べる、読む (không nói 食べたて). Hay dùng khi nói và trong quảng cáo đồ ăn.",
+        "examples": [
+          {
+            "jp": "駅前のパン屋では、朝七時から{焼|や}きたてのパンが買える。",
+            "vi": "Ở tiệm bánh trước ga, từ 7 giờ sáng đã mua được bánh mì vừa ra lò.",
+            "audio": null
+          },
+          {
+            "jp": "買いたての{靴|くつ}なのに、もう{傷|きず}がついてしまった。",
+            "vi": "Giày vừa mới mua mà đã bị xước rồi.",
+            "audio": null
+          },
+          {
+            "jp": "この店では、とれたての野菜を{農家|のうか}から{直接|ちょくせつ}仕入れている。",
+            "vi": "Cửa hàng này nhập rau vừa thu hoạch thẳng từ nhà nông.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "for-someone",
+        "pattern": "〜にとって",
+        "vi": "Đối với (ai), xét từ phía …",
+        "explain": "Cách nối: N + にとって (は／も); N + にとっての + N. N thường là người, nhóm người hoặc tổ chức. Nghĩa: đứng ở vị trí của N mà nhận xét; vế sau là đánh giá như 大切だ、ありがたい、大きな出費だ、問題だ. Khác 〜に対して (bài 10): に対して chỉ hành động hay thái độ hướng tới ai (客に対して{丁寧|ていねい}に話す); にとって không đi với vế sau là hành động, nên không nói 客にとって{丁寧|ていねい}に話す. Khác 〜について: について là \"về (chủ đề)\". Dùng được cả khi nói lẫn viết.",
+        "examples": [
+          {
+            "jp": "学生にとって、送料が無料なのはとてもありがたい。",
+            "vi": "Với sinh viên, miễn phí ship là điều rất đáng quý.",
+            "audio": null
+          },
+          {
+            "jp": "小さな店にとって、{常連客|じょうれんきゃく}は一番大切なお客さんだ。",
+            "vi": "Với một cửa hàng nhỏ, khách quen là những vị khách quý nhất.",
+            "audio": null
+          },
+          {
+            "jp": "一人{暮|ぐ}らしの学生にとって、{光熱費|こうねつひ}の値上がりは大きな問題だ。",
+            "vi": "Với sinh viên sống một mình, việc tiền điện, ga, nước tăng giá là vấn đề lớn.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "as-much-as-possible",
+        "pattern": "Vる／Vれる＋だけ",
+        "vi": "… hết mức có thể",
+        "explain": "Cách nối: V thể khả năng hoặc V thể từ điển + だけ + V, thường lặp lại cùng động từ (食べられるだけ食べる、持てるだけ持つ、入るだけ入れる); với tính từ: 好きなだけ、欲しいだけ. できるだけ là dạng quen thuộc nhất. Nghĩa: làm đến giới hạn có thể hoặc đến mức mình muốn. Khác Nだけ (N4): Nだけ là \"chỉ\". Chú ý: Vるだけだ ở cuối câu lại là \"chỉ việc …\" (あとは払うだけだ: chỉ còn trả tiền nữa thôi); nghĩa \"hết mức\" cần một động từ đứng sau だけ. Dùng được cả khi nói lẫn viết.",
+        "examples": [
+          {
+            "jp": "この{袋|ふくろ}に入るだけ野菜を入れて、五百円です。",
+            "vi": "Cho rau vào túi này được bao nhiêu thì cho, giá 500 yên.",
+            "audio": null
+          },
+          {
+            "jp": "食べ{放題|ほうだい}の店に行くと、つい食べられるだけ食べてしまう。",
+            "vi": "Cứ đến quán ăn thả ga là tôi lại ăn đến mức không ăn nổi nữa.",
+            "audio": null
+          },
+          {
+            "jp": "欲しいだけ買っていたら、お金はいくらあっても足りない。",
+            "vi": "Nếu muốn bao nhiêu mua bấy nhiêu thì bao nhiêu tiền cũng không đủ.",
+            "audio": null
+          }
+        ]
+      }
+    ],
+    "slides": [
+      {
+        "id": "title",
+        "type": "title",
+        "jp": "{第|だい}３{課|か}　買い物とお金",
+        "vi": "Bài 3 · Mua sắm và tiền bạc"
+      },
+      {
+        "id": "price-1",
+        "type": "vocab",
+        "refs": ["word-1", "word-2", "word-3", "word-4", "word-5", "word-6", "word-7", "word-8"]
+      },
+      {
+        "id": "price-2",
+        "type": "vocab",
+        "refs": [
+          "word-9",
+          "word-10",
+          "word-11",
+          "word-12",
+          "word-13",
+          "word-14",
+          "word-15",
+          "word-16"
+        ]
+      },
+      {
+        "id": "pay-1",
+        "type": "vocab",
+        "refs": [
+          "word-17",
+          "word-18",
+          "word-19",
+          "word-20",
+          "word-21",
+          "word-22",
+          "word-23",
+          "word-24"
+        ]
+      },
+      {
+        "id": "pay-2",
+        "type": "vocab",
+        "refs": [
+          "word-25",
+          "word-26",
+          "word-27",
+          "word-28",
+          "word-29",
+          "word-30",
+          "word-31",
+          "word-32"
+        ]
+      },
+      {
+        "id": "goods-1",
+        "type": "vocab",
+        "refs": [
+          "word-33",
+          "word-34",
+          "word-35",
+          "word-36",
+          "word-37",
+          "word-38",
+          "word-39",
+          "word-40"
+        ]
+      },
+      {
+        "id": "goods-2",
+        "type": "vocab",
+        "refs": [
+          "word-41",
+          "word-42",
+          "word-43",
+          "word-44",
+          "word-45",
+          "word-46",
+          "word-47",
+          "word-48"
+        ]
+      },
+      {
+        "id": "return-1",
+        "type": "vocab",
+        "refs": [
+          "word-49",
+          "word-50",
+          "word-51",
+          "word-52",
+          "word-53",
+          "word-54",
+          "word-55",
+          "word-56"
+        ]
+      },
+      {
+        "id": "return-2",
+        "type": "vocab",
+        "refs": [
+          "word-57",
+          "word-58",
+          "word-59",
+          "word-60",
+          "word-61",
+          "word-62",
+          "word-63",
+          "word-64"
+        ]
+      },
+      {
+        "id": "money-1",
+        "type": "vocab",
+        "refs": [
+          "word-65",
+          "word-66",
+          "word-67",
+          "word-68",
+          "word-69",
+          "word-70",
+          "word-71",
+          "word-72"
+        ]
+      },
+      {
+        "id": "money-2",
+        "type": "vocab",
+        "refs": [
+          "word-73",
+          "word-74",
+          "word-75",
+          "word-76",
+          "word-77",
+          "word-78",
+          "word-79",
+          "word-80"
+        ]
+      },
+      {
+        "id": "shop-1",
+        "type": "vocab",
+        "refs": [
+          "word-81",
+          "word-82",
+          "word-83",
+          "word-84",
+          "word-85",
+          "word-86",
+          "word-87",
+          "word-88"
+        ]
+      },
+      {
+        "id": "shop-2",
+        "type": "vocab",
+        "refs": [
+          "word-89",
+          "word-90",
+          "word-91",
+          "word-92",
+          "word-93",
+          "word-94",
+          "word-95",
+          "word-96"
+        ]
+      },
+      {
+        "id": "kanji",
+        "type": "table",
+        "title": "Kanji của bài (1/2)",
+        "columns": ["Chữ và âm Hán Việt", "Từ", "Cách đọc"],
+        "rows": [
+          ["支 · Chi", "支払い、支出", "しはらい、ししゅつ"],
+          ["客 · Khách", "常連客、お客さん", "じょうれんきゃく、おきゃくさん"],
+          ["費 · Phí", "出費、生活費、食費", "しゅっぴ、せいかつひ、しょくひ"],
+          ["値 · Trị", "値上がり、値引き", "ねあがり、ねびき"],
+          ["払 · Phất", "払う、分割払い", "はらう、ぶんかつばらい"],
+          ["財 · Tài", "財産、文化財", "ざいさん、ぶんかざい"],
+          ["余 · Dư", "余分、余る", "よぶん、あまる"],
+          ["済 · Tế", "済ませる、返済", "すませる、へんさい"],
+          ["割 · Cát", "割高、割安、割引", "わりだか、わりやす、わりびき"],
+          ["単 · Đơn", "単語、単位", "たんご、たんい"],
+          ["種 · Chủng", "種類、種", "しゅるい、たね"]
+        ]
+      },
+      {
+        "id": "kanji-2",
+        "type": "table",
+        "title": "Kanji của bài (2/2)",
+        "columns": ["Chữ và âm Hán Việt", "Từ", "Cách đọc"],
+        "rows": [
+          ["類 · Loại", "種類、書類", "しゅるい、しょるい"],
+          ["幾 · Kỷ", "幾ら、幾つ", "いくら、いくつ"],
+          ["形 · Hình", "形、人形", "かたち、にんぎょう"],
+          ["両 · Lưỡng", "両方、両親", "りょうほう、りょうしん"],
+          ["得 · Đắc", "お得、得意", "おとく、とくい"],
+          ["全 · Toàn", "全部、安全", "ぜんぶ、あんぜん"],
+          ["商 · Thương", "商品、商売", "しょうひん、しょうばい"],
+          ["選 · Tuyển", "選ぶ、選手", "えらぶ、せんしゅ"],
+          ["欲 · Dục", "物欲、欲しい", "ぶつよく、ほしい"],
+          ["等 · Đẳng", "平等、等しい", "びょうどう、ひとしい"],
+          ["限 · Hạn", "限定、限る", "げんてい、かぎる"]
+        ]
+      },
+      {
+        "id": "slide-for-its",
+        "type": "grammar",
+        "ref": "for-its"
+      },
+      {
+        "id": "example-for-its",
+        "type": "example",
+        "ref": "for-its",
+        "reveal": true
+      },
+      {
+        "id": "slide-considering",
+        "type": "grammar",
+        "ref": "considering"
+      },
+      {
+        "id": "example-considering",
+        "type": "example",
+        "ref": "considering",
+        "reveal": true
+      },
+      {
+        "id": "slide-in-exchange",
+        "type": "grammar",
+        "ref": "in-exchange"
+      },
+      {
+        "id": "example-in-exchange",
+        "type": "example",
+        "ref": "in-exchange",
+        "reveal": true
+      },
+      {
+        "id": "slide-not-only-dake",
+        "type": "grammar",
+        "ref": "not-only-dake"
+      },
+      {
+        "id": "example-not-only-dake",
+        "type": "example",
+        "ref": "not-only-dake",
+        "reveal": true
+      },
+      {
+        "id": "slide-intended-for",
+        "type": "grammar",
+        "ref": "intended-for"
+      },
+      {
+        "id": "example-intended-for",
+        "type": "example",
+        "ref": "intended-for",
+        "reveal": true
+      },
+      {
+        "id": "slide-freshly-made",
+        "type": "grammar",
+        "ref": "freshly-made"
+      },
+      {
+        "id": "example-freshly-made",
+        "type": "example",
+        "ref": "freshly-made",
+        "reveal": true
+      },
+      {
+        "id": "slide-for-someone",
+        "type": "grammar",
+        "ref": "for-someone"
+      },
+      {
+        "id": "example-for-someone",
+        "type": "example",
+        "ref": "for-someone",
+        "reveal": true
+      },
+      {
+        "id": "slide-as-much-as-possible",
+        "type": "grammar",
+        "ref": "as-much-as-possible"
+      },
+      {
+        "id": "example-as-much-as-possible",
+        "type": "example",
+        "ref": "as-much-as-possible",
+        "reveal": true
+      },
+      {
+        "id": "contrast",
+        "type": "table",
+        "title": "Phân biệt các mẫu dễ nhầm",
+        "columns": ["Mẫu", "Ý chính", "Ví dụ"],
+        "rows": [
+          [
+            "〜わりに",
+            "So với mức độ (giá, tuổi, lượng) thì khác mong đợi",
+            "値段のわりにおいしい。"
+          ],
+          [
+            "〜にしては",
+            "Với một tiền đề cụ thể thì khác điều thường thấy",
+            "初めてにしては上手だ。"
+          ],
+          ["〜かわりに", "Thay cho; bù lại, đổi lại", "安いかわりに、{届|とど}くのが遅い。"],
+          [
+            "V1ないで、V2",
+            "Không làm V1 mà làm V2, không có ý trao đổi",
+            "バスに乗らないで、歩いて帰った。"
+          ],
+          ["〜だけでなく〜も", "Không chỉ … mà còn …", "安いだけでなく、品質もいい。"],
+          ["Nだけ", "Chỉ (giới hạn trong một thứ)", "この店で使えるのは現金だけだ。"],
+          [
+            "〜向け／〜向き",
+            "Làm ra nhắm vào ai／hợp với ai, việc gì",
+            "子ども{向|む}けの本／旅行{向|む}きのかばん"
+          ],
+          ["Vます＋たて", "Vừa làm xong, vật còn tươi mới (ít động từ)", "{焼|や}きたてのパン"],
+          ["〜たばかり", "Vừa mới xảy ra (hầu hết động từ)", "日本に来たばかりだ。"],
+          ["〜にとって", "Nhận xét từ phía ai", "学生にとって、送料は大きな出費だ。"],
+          ["〜に対して", "Hành động, thái độ hướng tới ai", "客に対して{丁寧|ていねい}に話す。"],
+          [
+            "Vれる＋だけ＋V",
+            "Hết mức có thể (khác Vるだけだ: chỉ việc …)",
+            "持てるだけ持って帰る。"
+          ]
+        ]
+      },
+      {
+        "id": "reading-flyer",
+        "type": "note",
+        "title": "Đọc tờ quảng cáo: giá và điều kiện",
+        "body": "フレッシュマート駅前店　週末特売のお知らせ\n12月12日（土）・13日（日）の２日間\n\n■ 野菜・果物\n　キャベツ　１{個|こ}　198円 → 150円\n　りんご　５{個|こ}入り１{袋|ふくろ}　600円 → 480円\n■ パン\n　{焼|や}きたてパン　全品２割引（午前10時〜午後２時に{焼|や}いたものだけ）\n■ 会員の方へ\n　２日間、ポイント２{倍|ばい}\n　１回のお買い物が3,000円以上の会員の方に、エコバッグを１つさしあげます。"
+      },
+      {
+        "id": "reading-flyer-notes",
+        "type": "note",
+        "title": "Tờ quảng cáo (tiếp): 【ご注意】",
+        "body": "【ご注意】\n・{表示|ひょうじ}の値段は、すべて{税|ぜい}{込|こ}みです。\n・りんごは、お一人様２{袋|ふくろ}までです。\n・会員カードは、当日レジでお作りします。入会金・年会費はかかりません。\n・特売の商品は、なくなったら終わりです。\n\nTìm giá giảm của từng món, giới hạn số lượng, điều kiện được tặng túi và giá đã gồm thuế hay chưa."
+      },
+      {
+        "id": "reading-email",
+        "type": "note",
+        "title": "Đọc email: đổi hàng lỗi",
+        "body": "{件名|けんめい}：ご注文の商品について\n\nキム様\n\nこのたびはご{迷惑|めいわく}をおかけして、{申|もう}し{訳|わけ}ございません。\nお送りしたドライヤーは、新しい商品とお{取|と}り{替|か}えいたします。\nお{手数|てすう}ですが、{届|とど}いた商品を箱に入れて、12月20日までに着払いでお送りください。送料は{当店|とうてん}が払います。\n新しい商品は、お{返|かえ}しいただいた商品が{届|とど}いてから２日以内に発送します。\nなお、新しい商品には新しい{保証|ほしょう}書が入っていますので、お手元の{保証|ほしょう}書は送っていただかなくてもかまいません。\n\nネットショップ・みどり\n\nKhách phải làm gì, trước hạn nào, ai trả phí gửi, khi nào hàng mới được gửi và có cần gửi phiếu bảo hành không?"
+      },
+      {
+        "id": "reading-kakeibo",
+        "type": "note",
+        "title": "Đọc bài viết ngắn: ghi sổ thu chi",
+        "body": "{家計簿|かけいぼ}をつけ始めて半年になる。最初は使ったお金を全部書いていたが、{面倒|めんどう}になって三週間でやめてしまった。そこで、今は食費と{趣味|しゅみ}に使ったお金だけを書くことにしている。{家賃|やちん}や{光熱費|こうねつひ}は毎月ほとんど同じなので、書かなくても困らない。書くことが少なくなったので、今は毎晩続いている。\n\nLúc đầu người viết ghi sổ thế nào, đổi cách ghi ra sao sau そこで, và vì sao không cần ghi tiền nhà, tiền điện nước?"
+      },
+      {
+        "id": "dialogue",
+        "type": "dialogue",
+        "title": "So sánh giá trước khi mua",
+        "reveal": false,
+        "lines": [
+          {
+            "speaker": "Hoa",
+            "jp": "ねえ、このスピーカー、三千円だって。安いわりに、音がいいと思わない？",
+            "vi": "Này, cái loa này 3.000 yên đấy. Rẻ thế mà tiếng hay, cậu thấy không?"
+          },
+          {
+            "speaker": "Kenta",
+            "jp": "うん、三千円にしては、いい音だね。でも、ネットのほうが安いかもしれないよ。",
+            "vi": "Ừ, 3.000 yên mà tiếng hay thật. Nhưng trên mạng có khi rẻ hơn đấy."
+          },
+          {
+            "speaker": "Hoa",
+            "jp": "さっき調べたら、ネットだと二千五百円だった。ただ、送料が五百円かかるの。",
+            "vi": "Lúc nãy mình tra rồi, trên mạng 2.500 yên. Có điều mất 500 yên tiền ship."
+          },
+          {
+            "speaker": "Kenta",
+            "jp": "じゃ、合計すると同じだね。",
+            "vi": "Vậy cộng lại thì như nhau nhỉ."
+          },
+          {
+            "speaker": "Hoa",
+            "jp": "うん。それに、このお店だと、ポイントがつくだけでなく、{壊|こわ}れたときにすぐ見てもらえるし。",
+            "vi": "Ừ. Với lại mua ở cửa hàng này không chỉ được tích điểm mà hỏng còn được xem ngay."
+          },
+          {
+            "speaker": "Kenta",
+            "jp": "ネットで注文するかわりに、ここで買えば、今日から使えるしね。",
+            "vi": "Mà mua ở đây thay vì đặt trên mạng thì dùng được ngay từ hôm nay."
+          },
+          {
+            "speaker": "Hoa",
+            "jp": "よし、これにする。すみません、カードで払えますか。",
+            "vi": "Được, mình lấy cái này. Xin lỗi, tôi trả bằng thẻ được không ạ?"
+          },
+          {
+            "speaker": "店員",
+            "jp": "はい、お使いいただけます。お支払いは{一括|いっかつ}でよろしいですか。",
+            "vi": "Vâng, quý khách dùng được ạ. Quý khách trả một lần phải không ạ?"
+          }
+        ]
+      },
+      {
+        "id": "dialogue-kakeibo",
+        "type": "dialogue",
+        "title": "Tháng này lại thâm hụt",
+        "reveal": false,
+        "lines": [
+          {
+            "speaker": "Nam",
+            "jp": "今月も赤字だ……。{家計簿|かけいぼ}を見ると、食費が一番多いんだよね。",
+            "vi": "Tháng này lại thâm hụt… Xem sổ thu chi thì tiền ăn là nhiều nhất."
+          },
+          {
+            "speaker": "Yui",
+            "jp": "ナムさん、毎朝駅の店で{焼|や}きたてのパンを買ってるでしょう。",
+            "vi": "Anh Nam sáng nào cũng mua bánh mì mới ra lò ở tiệm ngoài ga còn gì."
+          },
+          {
+            "speaker": "Nam",
+            "jp": "うん。ぼくにとって、あれが一日の楽しみなんだ。",
+            "vi": "Ừ. Với anh, đó là niềm vui của cả ngày."
+          },
+          {
+            "speaker": "Yui",
+            "jp": "じゃ、パンはやめないで、お昼を作って持っていけば？",
+            "vi": "Vậy anh cứ giữ bánh mì, còn bữa trưa thì tự làm mang đi xem?"
+          },
+          {
+            "speaker": "Nam",
+            "jp": "お{弁当|べんとう}か。朝は時間がないけど、週に三回ならできるかも。",
+            "vi": "Cơm hộp à. Buổi sáng anh không có thời gian, nhưng tuần ba lần thì chắc được."
+          },
+          {
+            "speaker": "Yui",
+            "jp": "週末に、作れるだけ作って{冷凍|れいとう}しておくと楽だよ。",
+            "vi": "Cuối tuần làm được bao nhiêu thì làm rồi cấp đông, sẽ nhàn lắm."
+          },
+          {
+            "speaker": "Nam",
+            "jp": "なるほど。それで余ったお金は{貯金|ちょきん}しよう。",
+            "vi": "Ra vậy. Tiền dư ra nhờ thế thì anh sẽ để dành."
+          },
+          {
+            "speaker": "Yui",
+            "jp": "うん。来月は赤字にならないといいね。",
+            "vi": "Ừ. Mong tháng sau không bị thâm hụt nữa nhé."
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "type": "quiz",
+        "ref": "u03-grammar-for-its"
+      },
+      {
+        "id": "quiz-tate",
+        "type": "quiz",
+        "ref": "u03-grammar-tate"
+      },
+      {
+        "id": "listening",
+        "type": "note",
+        "title": "Nghe: điều kiện, lý do thật và ý chính",
+        "body": "Ở bài này, câu nghe xoay quanh mua sắm. Khi nghe chuyện đổi hàng, ghi lại thứ khách đã có, thứ không cần và thứ còn phải mang. Khi nghe lý do, phân biệt lý do thật với những điều người nói chỉ nhắc qua rồi phủ nhận (いや、…じゃなくて).\n\nỞ đề N3, {課題理解|かだいりかい} hỏi việc phải làm trước tiên hoặc tiếp theo; ポイント理解 hỏi lý do, cảm xúc; {概要理解|がいようりかい} hỏi ý chính và chỉ đọc lựa chọn trong audio; {即時応答|そくじおうとう} chọn câu đáp hợp nhất ngay sau một câu nói.",
+        "teacherNotes": "Bài có 4 câu nghe N3 (課題理解, ポイント理解, 概要理解, 即時応答). Kịch bản ở content/listening/n3-units.json; chép vào bài sau khi đã tạo audio."
+      }
+    ],
+    "questions": [
+      {
+        "id": "u03-reading-shiharai",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "レジでの[[支払い]]は、現金でもカードでもできます。",
+        "options": ["しばらい", "しはらい", "しっぱらい", "しほらい"],
+        "answer": [1],
+        "explain": "支払い（しはらい）: sự thanh toán. 支 đọc し, 払い đọc はらい và giữ nguyên không đục trong từ này. Câu: Ở quầy tính tiền có thể thanh toán bằng tiền mặt hoặc thẻ. しばらい thêm dấu đục (khác với 分割払い đọc ばらい); しっぱらい thêm âm ngắt っ; しほらい đọc nhầm は thành ほ.",
+        "points": 1,
+        "tags": ["n3-unit-03", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u03-reading-neagari",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "野菜が[[値上がり]]して、今月は食費が多くなった。",
+        "options": ["ねあかり", "ちあがり", "あたいあがり", "ねあがり"],
+        "answer": [3],
+        "explain": "値上がり（ねあがり）: sự tăng giá. 値 ở đây đọc âm Kun ね (như 値段), 上がり đọc あがり. Câu: Rau tăng giá nên tháng này tiền ăn nhiều hơn. ねあかり mất dấu đục của が; ちあがり dùng âm On ち của 値, không ghép với あがり; あたいあがり dùng âm Kun あたい (giá trị), không có từ này.",
+        "points": 1,
+        "tags": ["n3-unit-03", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u03-reading-shurui",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "この店は小さいが、パンの[[種類]]がとても多い。",
+        "options": ["しゅるい", "しゅうるい", "しゅれい", "じゅるい"],
+        "answer": [0],
+        "explain": "種類（しゅるい）: chủng loại, loại. 種 đọc しゅ (âm ngắn), 類 đọc るい. Câu: Cửa hàng này nhỏ nhưng có rất nhiều loại bánh mì. しゅうるい thêm trường âm; しゅれい đọc nhầm 類 thành れい; じゅるい thêm dấu đục vào しゅ.",
+        "points": 1,
+        "tags": ["n3-unit-03", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u03-reading-shouhin",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "[[商品]]が{届|とど}いたら、すぐに箱の中を確かめてください。",
+        "options": ["しょうびん", "しょひん", "しょうひん", "そうひん"],
+        "answer": [2],
+        "explain": "商品（しょうひん）: hàng hóa. 商 đọc しょう (trường âm), 品 đọc ひん (không đục). Câu: Khi hàng đến, hãy kiểm tra ngay bên trong hộp. しょうびん thêm dấu đục vào ひん; しょひん thiếu trường âm; そうひん đọc nhầm しょう thành そう.",
+        "points": 1,
+        "tags": ["n3-unit-03", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u03-reading-yobun",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "買い物に行くときは、[[余分]]なお金を持っていかないことにしている。",
+        "options": ["よぶん", "よふん", "よぼん", "あまぶん"],
+        "answer": [0],
+        "explain": "余分（よぶん）: phần dư, thừa ra. 余 đọc よ, 分 ở đây đọc ぶん (có dấu đục). Câu: Khi đi mua sắm, tôi có nguyên tắc không mang theo tiền thừa. よふん dùng cách đọc ふん của 分 (như 五分) nhưng không có dấu đục; よぼん đọc sai nguyên âm; あまぶん ghép âm Kun あま(る) với ぶん, không có từ này.",
+        "points": 1,
+        "tags": ["n3-unit-03", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u03-reading-gentei",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "この色のセーターは、ネットだけの[[限定]]商品です。",
+        "options": ["けんてい", "げんじょう", "かぎてい", "げんてい"],
+        "answer": [3],
+        "explain": "限定（げんてい）: giới hạn. 限 đọc げん (có dấu đục), 定 đọc てい. Câu: Áo len màu này là hàng chỉ bán trên mạng. けんてい mất dấu đục của げん; げんじょう đọc 定 thành じょう, cách đọc không dùng trong từ này; かぎてい ghép âm Kun かぎ(る) với てい, không có từ này.",
+        "points": 1,
+        "tags": ["n3-unit-03", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u03-write-waribiki",
+        "type": "choice",
+        "instruction": "問題２　＿＿＿のことばを漢字で書くとき、最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "会員カードを見せると、全部の商品が[[わりびき]]になります。",
+        "options": ["害引", "割弓", "割引", "害弓"],
+        "answer": [2],
+        "explain": "わりびき = 割引: giảm giá. 割 = 害 + 刂 (dao); 引 = 弓 + một nét dọc. Câu: Nếu xuất trình thẻ hội viên, mọi sản phẩm đều được giảm giá. 害 (Hại) thiếu bộ 刂 bên phải; 弓 (cung) thiếu nét dọc bên phải nên không phải 引.",
+        "points": 1,
+        "tags": ["n3-unit-03", "jlpt:n3", "orthography"]
+      },
+      {
+        "id": "u03-write-erabu",
+        "type": "choice",
+        "instruction": "問題２　＿＿＿のことばを漢字で書くとき、最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "プレゼントを[[えらぶ]]のに、一時間もかかってしまった。",
+        "options": ["選ぶ", "運ぶ", "遊ぶ", "送ぶ"],
+        "answer": [0],
+        "explain": "えらぶ = 選ぶ: chọn. Câu: Chọn quà mà mất đến một tiếng. Bốn chữ đều có bộ 辶. 運ぶ đọc はこぶ (chở, mang); 遊ぶ đọc あそぶ (chơi); 送 đọc おくる (gửi), không có cách viết 送ぶ.",
+        "points": 1,
+        "tags": ["n3-unit-03", "jlpt:n3", "orthography"]
+      },
+      {
+        "id": "u03-write-hiyou",
+        "type": "choice",
+        "instruction": "問題２　＿＿＿のことばを漢字で書くとき、最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "引っ越しの[[ひよう]]は、全部で十万円ぐらいかかった。",
+        "options": ["資用", "貸用", "費要", "費用"],
+        "answer": [3],
+        "explain": "ひよう = 費用: chi phí. 費 (Phí) = 弗 trên 貝; 用 (Dụng). Câu: Chi phí chuyển nhà tổng cộng mất khoảng 100.000 yên. 資 (Tư) và 貸 (Thải: cho mượn) cũng có 貝 ở dưới nhưng phần trên khác 弗; 要 (Yếu) đọc よう nhưng là chữ của 必要, không dùng trong ひよう.",
+        "points": 1,
+        "tags": ["n3-unit-03", "jlpt:n3", "orthography"]
+      },
+      {
+        "id": "u03-write-shishutsu",
+        "type": "choice",
+        "instruction": "問題２　＿＿＿のことばを漢字で書くとき、最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "今月は、[[ししゅつ]]が{収入|しゅうにゅう}より多くなってしまった。",
+        "options": ["友出", "支出", "支山", "友山"],
+        "answer": [1],
+        "explain": "ししゅつ = 支出: khoản chi ra. 支 (Chi) = 十 trên 又; 出 (Xuất). Câu: Tháng này khoản chi đã nhiều hơn thu nhập. 友 (Hữu: bạn) phía trên là ナ chứ không phải 十; 山 (Sơn: núi) chỉ là một phần của 出.",
+        "points": 1,
+        "tags": ["n3-unit-03", "jlpt:n3", "orthography"]
+      },
+      {
+        "id": "u03-word-shinagire",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "人気のゲームは発売日の朝に（　　）になって、買えなかった。",
+        "options": ["値下げ", "品切れ", "{返品|へんぴん}", "中古"],
+        "answer": [1],
+        "explain": "品切れ（しなぎれ）: hết hàng. 品切れになる = cửa hàng không còn để bán. Câu: Trò chơi đang hot hết hàng ngay sáng ngày phát hành nên tôi không mua được. 値下げ (hạ giá) thì càng dễ mua, không phải lý do không mua được; {返品|へんぴん} (trả hàng) là việc của người đã mua; 中古 (đồ cũ) không thể là tình trạng của hàng vừa phát hành sáng hôm đó.",
+        "points": 1,
+        "tags": ["n3-unit-03", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u03-word-kozeni",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "このバスでは{両替|りょうがえ}ができないので、（　　）を用意しておいたほうがいい。",
+        "options": [
+          "{残高|ざんだか}",
+          "{手数|てすう}料",
+          "{領収書|りょうしゅうしょ}",
+          "{小銭|こぜに}"
+        ],
+        "answer": [3],
+        "explain": "{小銭|こぜに}（こぜに）: tiền lẻ. Câu: Xe buýt này không đổi tiền được, nên chuẩn bị sẵn tiền lẻ thì hơn. {残高|ざんだか} (số dư) không \"chuẩn bị sẵn\" được; {手数|てすう}料 (phí dịch vụ) không liên quan việc không đổi được tiền; {領収書|りょうしゅうしょ} (biên lai) là giấy nhận sau khi trả tiền, không dùng để trả.",
+        "points": 1,
+        "tags": ["n3-unit-03", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u03-word-warikan",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "食事代は全部で八千円だったので、四人で（　　）にして、一人二千円ずつ払った。",
+        "options": ["割り{勘|かん}", "着払い", "値引き", "{半額|はんがく}"],
+        "answer": [0],
+        "explain": "割り{勘|かん}（わりかん）: chia đều tiền. 8.000 yên chia bốn người là 2.000 yên mỗi người. Câu: Tiền ăn tổng cộng 8.000 yên nên bốn người chia đều, mỗi người trả 2.000 yên. 着払い là trả phí gửi khi nhận hàng; 値引き (bớt giá) và {半額|はんがく} (nửa giá) thì tổng tiền phải ít hơn 8.000 yên, không khớp với \"8.000 yên chia bốn\".",
+        "points": 1,
+        "tags": ["n3-unit-03", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u03-word-setsuyaku",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "電気代を（　　）するために、使わない部屋の電気はすぐに消している。",
+        "options": ["{貯金|ちょきん}", "支出", "{節約|せつやく}", "{返済|へんさい}"],
+        "answer": [2],
+        "explain": "{節約|せつやく}（せつやく）: tiết kiệm (bớt chi tiêu). 電気代を{節約|せつやく}する. Câu: Để tiết kiệm tiền điện, tôi tắt ngay đèn ở phòng không dùng. {貯金|ちょきん} là để dành tiền, không nói 電気代を{貯金|ちょきん}する; 支出する là chi ra, ngược với việc tắt đèn; {返済|へんさい} là trả nợ, không hợp nghĩa.",
+        "points": 1,
+        "tags": ["n3-unit-03", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u03-word-zaiko",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "{申|もう}し{訳|わけ}ございません。その色は今（　　）がないので、お{届|とど}けまで二週間ほどかかります。",
+        "options": ["{定価|ていか}", "{予算|よさん}", "{特典|とくてん}", "{在庫|ざいこ}"],
+        "answer": [3],
+        "explain": "{在庫|ざいこ}（ざいこ）: hàng còn trong kho. {在庫|ざいこ}がない = trong kho hết hàng nên phải chờ nhập. Câu: Xin lỗi quý khách, màu đó hiện không còn hàng trong kho nên phải khoảng hai tuần mới giao được. {定価|ていか} (giá niêm yết) lúc nào cũng có; {予算|よさん} (ngân sách) là của người mua, không làm chậm việc giao hàng; {特典|とくてん} (ưu đãi) có hay không cũng không ảnh hưởng thời gian giao.",
+        "points": 1,
+        "tags": ["n3-unit-03", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u03-word-nagamochi",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "このかばんは少し高いが、{丈夫|じょうぶ}で（　　）するので、{結局|けっきょく}は安い買い物になる。",
+        "options": ["長持ち", "品切れ", "{無駄遣|むだづか}い", "値上がり"],
+        "answer": [0],
+        "explain": "長持ち（ながもち）する: bền, dùng được lâu. Câu: Cái túi này hơi đắt nhưng chắc và bền nên rốt cuộc lại là món mua rẻ. 品切れする không nói được về một cái túi đã mua; {無駄遣|むだづか}いする là tiêu phí, trái với \"rốt cuộc rẻ\"; 値上がりする là tăng giá, không giải thích được vì sao rốt cuộc lại rẻ.",
+        "points": 1,
+        "tags": ["n3-unit-03", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u03-word-fuzai",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "{荷物|にもつ}が来たとき（　　）だったので、{再|さい}配達をお願いした。",
+        "options": ["着払い", "不在", "品切れ", "限定"],
+        "answer": [1],
+        "explain": "{不在|ふざい}（ふざい）: vắng nhà. Câu: Khi hàng đến tôi vắng nhà nên đã nhờ giao lại. 着払い (người nhận trả phí) không phải lý do phải giao lại; 品切れ (hết hàng) thì hàng đã không được gửi đến; 限定 (giới hạn) không nói được về trạng thái của người nhận.",
+        "points": 1,
+        "tags": ["n3-unit-03", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u03-para-nebiki",
+        "type": "choice",
+        "instruction": "問題４　＿＿＿に意味が最も近いものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "店の人に、少し[[値引きして]]もらった。",
+        "options": ["高くして", "{取|と}り{替|か}えて", "安くして", "{包|つつ}んで"],
+        "answer": [2],
+        "explain": "値引き（ねびき）する: bớt giá = 安くする. Câu: Tôi được người bán bớt giá cho một chút. 高くする là ngược nghĩa; {取|と}り{替|か}える là đổi hàng khác; {包|つつ}む là gói lại, đều không phải bớt giá.",
+        "points": 1,
+        "tags": ["n3-unit-03", "jlpt:n3", "paraphrase"]
+      },
+      {
+        "id": "u03-para-mudazukai",
+        "type": "choice",
+        "instruction": "問題４　＿＿＿に意味が最も近いものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "今月は[[{無駄遣|むだづか}いしない]]ようにしている。",
+        "options": [
+          "人にお金を借りない",
+          "いらない物にお金を使わない",
+          "カードでお金を払わない",
+          "銀行からお金を出さない"
+        ],
+        "answer": [1],
+        "explain": "{無駄遣|むだづか}い（むだづかい）する: tiêu tiền vào thứ không cần = いらない物にお金を使う. Câu: Tháng này tôi cố không tiêu phí tiền. Không vay tiền người khác, không trả bằng thẻ và không rút tiền ngân hàng đều là chuyện khác, không phải \"không tiêu vào thứ không cần\".",
+        "points": 1,
+        "tags": ["n3-unit-03", "jlpt:n3", "paraphrase"]
+      },
+      {
+        "id": "u03-para-shinagire",
+        "type": "choice",
+        "instruction": "問題４　＿＿＿に意味が最も近いものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "そのシャツは、この店では[[品切れだ]]。",
+        "options": [
+          "値段がとても高い",
+          "品質があまりよくない",
+          "買う人がほとんどいない",
+          "全部売れて、もうない"
+        ],
+        "answer": [3],
+        "explain": "品切れ（しなぎれ）: hết hàng = 全部売れて、もうない (bán hết rồi, không còn nữa). Câu: Chiếc áo đó ở cửa hàng này đã hết hàng. Giá rất đắt, chất lượng không tốt hay hầu như không ai mua đều không có nghĩa là hết hàng; thậm chí \"không ai mua\" còn ngược với lý do thường gặp của 品切れ.",
+        "points": 1,
+        "tags": ["n3-unit-03", "jlpt:n3", "paraphrase"]
+      },
+      {
+        "id": "u03-para-chuuko",
+        "type": "choice",
+        "instruction": "問題４　＿＿＿に意味が最も近いものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "[[中古の]]パソコンを買った。",
+        "options": [
+          "だれかが前に使った",
+          "まだだれも使っていない",
+          "店で一番安い",
+          "外国で作られた"
+        ],
+        "answer": [0],
+        "explain": "中古（ちゅうこ）: đồ cũ, đã qua sử dụng = だれかが前に使った. Câu: Tôi đã mua một chiếc máy tính cũ. まだだれも使っていない là 新品 (hàng mới), ngược nghĩa; rẻ nhất cửa hàng hay sản xuất ở nước ngoài không phải nghĩa của 中古.",
+        "points": 1,
+        "tags": ["n3-unit-03", "jlpt:n3", "paraphrase"]
+      },
+      {
+        "id": "u03-usage-zandaka",
+        "type": "choice",
+        "instruction": "問題５　つぎのことばの使い方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "{残高|ざんだか}",
+        "options": [
+          "料理の[[{残高|ざんだか}]]は、明日のお{弁当|べんとう}にしよう。",
+          "テストの[[{残高|ざんだか}]]は八十点だった。",
+          "このシャツの[[{残高|ざんだか}]]は三千円です。",
+          "買い物の前に、カードの[[{残高|ざんだか}]]を確かめた。"
+        ],
+        "answer": [3],
+        "explain": "{残高|ざんだか}（ざんだか）: số dư (tiền còn lại trong tài khoản, thẻ). Câu đúng: Trước khi mua sắm, tôi kiểm tra số dư trong thẻ. Thức ăn còn thừa là {残|のこ}り; điểm bài kiểm tra là 点数; giá chiếc áo là 値段.",
+        "points": 1,
+        "tags": ["n3-unit-03", "jlpt:n3", "usage"]
+      },
+      {
+        "id": "u03-usage-sumaseru",
+        "type": "choice",
+        "instruction": "問題５　つぎのことばの使い方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "済ませる",
+        "options": [
+          "昼ごはんは、駅前の店で{簡単|かんたん}に[[済ませた]]。",
+          "長かった会議が、やっと[[済ませた]]。",
+          "{牛乳|ぎゅうにゅう}の期限が[[済ませて]]いたので、{捨|す}てた。",
+          "母に、夕方までに帰ると[[済ませた]]。"
+        ],
+        "answer": [0],
+        "explain": "済ませる（すませる）: làm cho xong, xoay xở cho xong (tha động từ, cần chủ thể làm và tân ngữ を). Câu đúng: Bữa trưa tôi ăn qua loa cho xong ở quán trước ga. Cuộc họp tự kết thúc thì dùng tự động từ 終わった (hoặc 済んだ); sữa quá hạn là 期限が切れていた; hứa với mẹ là 約束した hoặc 言った.",
+        "points": 1,
+        "tags": ["n3-unit-03", "jlpt:n3", "usage"]
+      },
+      {
+        "id": "u03-usage-housou",
+        "type": "choice",
+        "instruction": "問題５　つぎのことばの使い方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "{包装|ほうそう}",
+        "options": [
+          "寒いので、マフラーで首を[[{包装|ほうそう}]]した。",
+          "おにぎりを、のりで[[{包装|ほうそう}]]した。",
+          "プレゼントなので、きれいに[[{包装|ほうそう}]]してもらえますか。",
+          "赤ちゃんを、やわらかい{毛布|もうふ}で[[{包装|ほうそう}]]した。"
+        ],
+        "answer": [2],
+        "explain": "{包装|ほうそう}（ほうそう）する: gói hàng hóa (bằng giấy, hộp) khi bán hoặc tặng. Câu đúng: Vì là quà nên làm ơn gói đẹp giúp tôi. Quàng khăn quanh cổ là {巻|ま}く; bọc cơm nắm bằng rong biển là {巻|ま}く hoặc {包|つつ}む; quấn em bé trong chăn là {包|つつ}む (くるむ). {包装|ほうそう} chỉ dùng cho việc gói hàng.",
+        "points": 1,
+        "tags": ["n3-unit-03", "jlpt:n3", "usage"]
+      },
+      {
+        "id": "u03-usage-waridaka",
+        "type": "choice",
+        "instruction": "問題５　つぎのことばの使い方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "割高",
+        "options": [
+          "兄は、クラスのほかの学生より背が[[割高]]だ。",
+          "小さいパックは、大きいパックより[[割高]]だ。",
+          "熱が[[割高]]なので、病院へ行った。",
+          "この店は、ほかの店より店員の数が[[割高]]だ。"
+        ],
+        "answer": [1],
+        "explain": "割高（わりだか）: đắt nếu tính theo lượng hoặc chất lượng. Câu đúng: Gói nhỏ tính ra đắt hơn gói lớn. Người cao hơn là 背が高い; sốt cao là 熱が高い; số nhân viên nhiều hơn là 多い. 割高 chỉ nói về giá.",
+        "points": 1,
+        "tags": ["n3-unit-03", "jlpt:n3", "usage"]
+      },
+      {
+        "id": "u03-grammar-for-its",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "このレストランは、値段の（　　）{量|りょう}が少ないので、あまり行かない。",
+        "options": ["わりに", "かわりに", "ついでに", "だけでなく"],
+        "answer": [0],
+        "explain": "Câu: Nhà hàng này so với giá thì phần ăn ít nên tôi ít khi đến. N + の + わりに: so với mức giá thì lượng ít hơn mong đợi. 値段のかわりに (thay cho giá) không có nghĩa; 値段のついでに cần một việc chính để làm thêm việc phụ, mà giá không phải là việc; だけでなく không đi sau の (phải là 値段だけでなく), và cần も ở vế sau.",
+        "points": 1,
+        "tags": ["n3-unit-03", "jlpt:n3", "grammar-form", "grammar:for-its"]
+      },
+      {
+        "id": "u03-grammar-considering",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "このケーキ、初めて作った（　　）、とてもおいしくできたね。",
+        "options": ["かわりに", "ついでに", "にしては", "うちに"],
+        "answer": [2],
+        "explain": "Câu: Bánh này là lần đầu làm mà ngon thật đấy. V thể thường + にしては: lấy \"lần đầu\" làm chuẩn, kết quả tốt hơn điều thường thấy. かわりに (thay vì / bù lại) không hợp vì không có gì được thay hay bù; ついでに cần một việc chính để làm thêm việc phụ, còn \"ngon\" là kết quả chứ không phải việc làm thêm; うちに (trong lúc) không đi sau thể た (phải là Vる／Vている／Vない＋うちに).",
+        "points": 1,
+        "tags": ["n3-unit-03", "jlpt:n3", "grammar-form", "grammar:considering"]
+      },
+      {
+        "id": "u03-grammar-in-exchange",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "{財布|さいふ}を忘れてしまったので、現金の（　　）スマホで払った。",
+        "options": ["わりに", "かわりに", "うちに", "ついでに"],
+        "answer": [1],
+        "explain": "Câu: Tôi quên ví nên đã trả bằng điện thoại thay cho tiền mặt. N + の + かわりに = thay cho. 現金のわりに (so với tiền mặt thì…) không có nghĩa; N + のうちに là \"trong lúc còn là N\" (子どものうちに), nhưng đã quên ví thì không có tiền mặt, nên 現金のうちに không có nghĩa; 現金のついでに cần một việc chính đi kèm, mà ở đây không có.",
+        "points": 1,
+        "tags": ["n3-unit-03", "jlpt:n3", "grammar-form", "grammar:in-exchange"]
+      },
+      {
+        "id": "u03-grammar-not-only",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "この店は、野菜（　　）、肉や魚も安い。",
+        "options": ["のかわりに", "にとって", "のわりに", "だけでなく"],
+        "answer": [3],
+        "explain": "Câu: Cửa hàng này không chỉ rau mà cả thịt và cá cũng rẻ. N + だけでなく、〜も: thêm một điều cùng chiều; も ở vế sau là dấu hiệu. 野菜のかわりに (thay cho rau) mâu thuẫn với も; 野菜にとって (đối với rau) không có nghĩa vì vế sau không phải đánh giá từ phía rau; 野菜のわりに (so với rau) không có mức chuẩn nào để so.",
+        "points": 1,
+        "tags": ["n3-unit-03", "jlpt:n3", "grammar-form", "grammar:not-only-dake"]
+      },
+      {
+        "id": "u03-grammar-intended-for",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "これは子ども（　　）に作られた、安全なはさみです。",
+        "options": ["にとって", "のわりに", "向け", "のかわり"],
+        "answer": [2],
+        "explain": "Câu: Đây là chiếc kéo an toàn, được làm ra dành cho trẻ em. N + {向|む}けに + 作られた: làm ra nhắm vào đối tượng đó. にとってに và のわりにに đều không phải dạng đúng; 子どものかわりに作られた (được làm thay cho trẻ em) không có nghĩa.",
+        "points": 1,
+        "tags": ["n3-unit-03", "jlpt:n3", "grammar-form", "grammar:intended-for"]
+      },
+      {
+        "id": "u03-grammar-tate",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "この店では、毎朝{焼|や}き（　　）のパンを売っている。",
+        "options": ["たて", "ばかり", "ながら", "たい"],
+        "answer": [0],
+        "explain": "Câu: Cửa hàng này sáng nào cũng bán bánh mì vừa ra lò. Vます + たて + の + N: vừa làm xong, còn mới. ばかり phải đi sau thể た ({焼|や}いたばかりの), không đi sau thể ます; ながら nối hai hành động, không đứng trước の + N; たい (muốn) không thể làm định ngữ bằng の như vậy.",
+        "points": 1,
+        "tags": ["n3-unit-03", "jlpt:n3", "grammar-form", "grammar:freshly-made"]
+      },
+      {
+        "id": "u03-grammar-for-someone",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "日本に来たばかりの留学生（　　）、一番大きな出費は{家賃|やちん}だ。",
+        "options": ["に対して", "のかわりに", "{向|む}けに", "にとって"],
+        "answer": [3],
+        "explain": "Câu: Với du học sinh vừa sang Nhật, khoản chi lớn nhất là tiền nhà. N + にとって: xét từ phía người đó, vế sau là nhận xét. に対して cần vế sau là hành động hay thái độ hướng tới du học sinh, không phải một nhận xét về chi tiêu của họ; のかわりに (thay cho du học sinh) không có nghĩa; {向|む}けに cần động từ chỉ việc làm ra hoặc bán ({向|む}けに作る), không đi với 〜は{家賃|やちん}だ.",
+        "points": 1,
+        "tags": ["n3-unit-03", "jlpt:n3", "grammar-form", "grammar:for-someone"]
+      },
+      {
+        "id": "u03-grammar-dake",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "セールの日、母は持てる（　　）買って帰ってきた。",
+        "options": ["しか", "だけ", "ばかり", "ついでに"],
+        "answer": [1],
+        "explain": "Câu: Hôm giảm giá, mẹ tôi mua nhiều đến mức xách được bao nhiêu thì xách về. V thể khả năng + だけ + V: làm đến hết mức có thể. しか cần động từ phủ định ở sau (持てるしか買わなかった cũng không tự nhiên); 持てるばかり không có nghĩa \"hết mức\"; ついでに cần một việc chính, mà 持てる (có thể xách) không phải việc mình đi làm.",
+        "points": 1,
+        "tags": ["n3-unit-03", "jlpt:n3", "grammar-form", "grammar:as-much-as-possible"]
+      },
+      {
+        "id": "u03-comp-for-its",
+        "type": "choice",
+        "instruction": "問題２　つぎの文の＿★＿に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "このパソコンは＿＿＿＿ ＿＿＿＿ ＿★＿ ＿＿＿＿動いている。",
+        "options": ["問題なく", "わりに", "中古で", "安かった"],
+        "answer": [1],
+        "explain": "Câu đúng: このパソコンは中古で安かったわりに問題なく動いている。（Cái máy tính này là đồ cũ, mua rẻ thế mà vẫn chạy không có vấn đề gì.） Thứ tự: 中古で → 安かった → わりに → 問題なく; ô ★ là わりに. 中古で (là đồ cũ) nêu lý do cho 安かった; わりに phải đứng ngay sau thể thường 安かった; 問題なく bổ nghĩa cho 動いている nên đứng cuối.",
+        "points": 1,
+        "tags": ["n3-unit-03", "jlpt:n3", "composition", "grammar:for-its"]
+      },
+      {
+        "id": "u03-comp-in-exchange",
+        "type": "choice",
+        "instruction": "問題２　つぎの文の＿★＿に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "この{通販|つうはん}サイトは、＿＿＿＿ ＿＿＿＿ ＿★＿ ＿＿＿＿少し時間がかかる。",
+        "options": ["かわりに", "送料が", "かからない", "{届|とど}くまでに"],
+        "answer": [0],
+        "explain": "Câu đúng: この{通販|つうはん}サイトは、送料がかからないかわりに、{届|とど}くまでに少し時間がかかる。（Trang mua hàng này không mất phí ship, bù lại hàng đến hơi lâu.） Thứ tự: 送料が → かからない → かわりに → {届|とど}くまでに; ô ★ là かわりに. かわりに đi sau thể thường của động từ (かからない) với nghĩa \"bù lại\"; {届|とど}くまでに đứng ngay trước 少し時間がかかる.",
+        "points": 1,
+        "tags": ["n3-unit-03", "jlpt:n3", "composition", "grammar:in-exchange"]
+      },
+      {
+        "id": "u03-comp-intended-for",
+        "type": "choice",
+        "instruction": "問題２　つぎの文の＿★＿に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "この本は、＿＿＿＿ ＿＿＿＿ ＿★＿ ＿＿＿＿書かれている。",
+        "options": ["日本語を", "勉強している", "{向|む}けに", "外国人"],
+        "answer": [3],
+        "explain": "Câu đúng: この本は、日本語を勉強している外国人{向|む}けに書かれている。（Cuốn sách này được viết cho người nước ngoài đang học tiếng Nhật.） Thứ tự: 日本語を → 勉強している → 外国人 → {向|む}けに; ô ★ là 外国人. 日本語を là tân ngữ của 勉強している, cụm này bổ nghĩa cho 外国人, và {向|む}けに đứng ngay sau danh từ, trước 書かれている.",
+        "points": 1,
+        "tags": ["n3-unit-03", "jlpt:n3", "composition", "grammar:intended-for"]
+      },
+      {
+        "id": "u03-comp-for-someone",
+        "type": "choice",
+        "instruction": "問題２　つぎの文の＿★＿に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "わたし＿＿＿＿ ＿＿＿＿ ＿★＿ ＿＿＿＿は、毎日買うコーヒーだ。",
+        "options": ["にとって", "大きな", "一番", "{無駄遣|むだづか}い"],
+        "answer": [1],
+        "explain": "Câu đúng: わたしにとって一番大きな{無駄遣|むだづか}いは、毎日買うコーヒーだ。（Với tôi, khoản tiêu phí lớn nhất là ly cà phê mua mỗi ngày.） Thứ tự: にとって → 一番 → 大きな → {無駄遣|むだづか}い; ô ★ là 大きな. にとって đứng ngay sau わたし; 一番 bổ nghĩa cho 大きな, và 大きな bổ nghĩa cho {無駄遣|むだづか}い, danh từ này đứng ngay trước は.",
+        "points": 1,
+        "tags": ["n3-unit-03", "jlpt:n3", "composition", "grammar:for-someone"]
+      },
+      {
+        "id": "u03-tg-shikashi",
+        "type": "choice",
+        "instruction": "問題３　つぎの{文章|ぶんしょう}を読んで、{文章|ぶんしょう}全体の内容を考えて、［　］の中に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "passage": "下の{文章|ぶんしょう}は、留学生が書いた作文です。\n\nネットで買い物\nファン・ミン\n\n　わたしはよくネットで買い物をする。店に行かなくても夜中に家で注文できるし、値段もすぐに{比|くら}べられる。［ 1 ］、失敗したこともある。\n　先月、写真を見て気に入ったセーターを注文した。ところが、{届|とど}いたセーターは写真［ 2 ］色が暗くて、サイズも小さかった。{返品|へんぴん}しようと思ったが、セール品は{返品|へんぴん}できないと書いてあった。\n　それからは、注文する前に、商品の説明と{返品|へんぴん}のルールを必ず読むようにしている。",
+        "prompt": "［ 1 ］",
+        "options": ["だから", "しかし", "たとえば", "それに"],
+        "answer": [1],
+        "explain": "Câu trước nêu cái lợi của mua online (đặt hàng lúc nửa đêm, so giá ngay). Câu sau là điều ngược lại: cũng từng thất bại. しかし (nhưng) nối hai ý trái chiều. だから (vì vậy) biến cái lợi thành lý do của thất bại, sai logic; たとえば (ví dụ) phải đưa ví dụ cho ý trước, mà thất bại không phải ví dụ của cái lợi; それに (thêm nữa) thêm một ý cùng chiều, trong khi \"thất bại\" ngược chiều với các ưu điểm vừa nêu.",
+        "points": 1,
+        "tags": ["n3-unit-03", "jlpt:n3", "text-grammar"]
+      },
+      {
+        "id": "u03-tg-yori",
+        "type": "choice",
+        "instruction": "問題３　つぎの{文章|ぶんしょう}を読んで、{文章|ぶんしょう}全体の内容を考えて、［　］の中に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "passage": "下の{文章|ぶんしょう}は、留学生が書いた作文です。\n\nネットで買い物\nファン・ミン\n\n　わたしはよくネットで買い物をする。店に行かなくても夜中に家で注文できるし、値段もすぐに{比|くら}べられる。［ 1 ］、失敗したこともある。\n　先月、写真を見て気に入ったセーターを注文した。ところが、{届|とど}いたセーターは写真［ 2 ］色が暗くて、サイズも小さかった。{返品|へんぴん}しようと思ったが、セール品は{返品|へんぴん}できないと書いてあった。\n　それからは、注文する前に、商品の説明と{返品|へんぴん}のルールを必ず読むようにしている。",
+        "prompt": "［ 2 ］",
+        "options": ["ほど", "ばかり", "まで", "より"],
+        "answer": [3],
+        "explain": "Câu: Chiếc áo nhận được có màu tối hơn trong ảnh, cỡ cũng nhỏ. 写真より色が暗い = tối hơn so với ảnh. ほど cần vế phủ định (写真ほど明るくなかった); 写真ばかり (toàn là ảnh) và 写真まで (đến cả ảnh) không tạo được phép so sánh với 暗い.",
+        "points": 1,
+        "tags": ["n3-unit-03", "jlpt:n3", "text-grammar"]
+      },
+      {
+        "id": "u03-read-pointcard",
+        "type": "choice",
+        "instruction": "問題４　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（スーパーの入り口にあるお知らせです。）\n\nポイントカードをお使いのお客様へ\n\nいつもご利用いただき、ありがとうございます。\n１月１日から、ポイントのつき方が変わります。これまでは200円のお買い物で１ポイントでしたが、１月からは100円で１ポイントになります。\nポイントを使える期間は、これまでどおり、最後にお買い物をした日から１年です。また、１ポイントを１円として使えることも変わりません。",
+        "prompt": "１月から、何が変わるか。",
+        "options": [
+          "同じ買い物でも、もらえるポイントが多くなる。",
+          "ポイントを使える期間が長くなる。",
+          "１ポイントで使える{金額|きんがく}が高くなる。",
+          "ポイントカードを作るのにお金がかかるようになる。"
+        ],
+        "answer": [0],
+        "explain": "「これまでは200円のお買い物で１ポイントでしたが、１月からは100円で１ポイントになります」→ cùng số tiền mua hàng thì được gấp đôi điểm. Thời hạn dùng điểm vẫn như cũ (これまでどおり…１年); 1 điểm vẫn bằng 1 yên (変わりません); thông báo không nói gì đến phí làm thẻ.",
+        "points": 1,
+        "tags": ["n3-unit-03", "jlpt:n3", "short-reading"]
+      },
+      {
+        "id": "u03-read-kakeibo",
+        "type": "choice",
+        "instruction": "問題４　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（会社員のハンさんが書いた{文章|ぶんしょう}です。）\n\n{家計簿|かけいぼ}をつけ始めて半年になる。最初は使ったお金を全部書いていたが、{面倒|めんどう}になって三週間でやめてしまった。そこで、今は食費と{趣味|しゅみ}に使ったお金だけを書くことにしている。{家賃|やちん}や{光熱費|こうねつひ}は毎月ほとんど同じなので、書かなくても困らない。書くことが少なくなったので、今は毎晩続いている。",
+        "prompt": "ハンさんの今の{家計簿|かけいぼ}のつけ方について、正しいものはどれか。",
+        "options": [
+          "使ったお金を、全部書いている。",
+          "{家賃|やちん}と{光熱費|こうねつひ}だけを、毎月書いている。",
+          "食費と{趣味|しゅみ}に使ったお金だけを書いている。",
+          "三週間に一回、まとめて書いている。"
+        ],
+        "answer": [2],
+        "explain": "「今は食費と{趣味|しゅみ}に使ったお金だけを書くことにしている」→ bây giờ chỉ ghi tiền ăn và tiền cho sở thích. Ghi toàn bộ là cách làm lúc đầu, đã bỏ sau ba tuần; tiền nhà và điện nước thì không ghi vì tháng nào cũng gần như nhau; bây giờ ghi mỗi tối (毎晩続いている), còn \"ba tuần\" là lúc bỏ cuộc trước đây.",
+        "points": 1,
+        "tags": ["n3-unit-03", "jlpt:n3", "short-reading"]
+      },
+      {
+        "id": "u03-read-email-exchange",
+        "type": "choice",
+        "instruction": "問題４　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（インターネットで買ったドライヤーが動かないと問い合わせた人に、店から{届|とど}いたメールです。）\n\n{件名|けんめい}：ご注文の商品について\n\nキム様\n\nこのたびはご{迷惑|めいわく}をおかけして、{申|もう}し{訳|わけ}ございません。\nお送りしたドライヤーは、新しい商品とお{取|と}り{替|か}えいたします。\nお{手数|てすう}ですが、{届|とど}いた商品を箱に入れて、12月20日までに着払いでお送りください。送料は{当店|とうてん}が払います。\n新しい商品は、お{返|かえ}しいただいた商品が{届|とど}いてから２日以内に発送します。\nなお、新しい商品には新しい{保証|ほしょう}書が入っていますので、お手元の{保証|ほしょう}書は送っていただかなくてもかまいません。\n\nネットショップ・みどり",
+        "prompt": "キムさんは、これからどうしなければならないか。",
+        "options": [
+          "送料を払って、{届|とど}いた商品を店に送る。",
+          "新しい商品が{届|とど}いてから、前の商品を送る。",
+          "{届|とど}いた商品を、{保証|ほしょう}書といっしょに店に送る。",
+          "{届|とど}いた商品を箱に入れて、20日までに着払いで送る。"
+        ],
+        "answer": [3],
+        "explain": "「{届|とど}いた商品を箱に入れて、12月20日までに着払いでお送りください。送料は{当店|とうてん}が払います」→ cho hàng vào hộp, gửi trả theo hình thức người nhận trả phí trước ngày 20. Khách không phải trả phí gửi; cửa hàng chỉ gửi hàng mới sau khi nhận lại hàng cũ (お{返|かえ}しいただいた商品が{届|とど}いてから), nên không thể đợi hàng mới đến trước; phiếu bảo hành cũ không cần gửi (送っていただかなくてもかまいません).",
+        "points": 1,
+        "tags": ["n3-unit-03", "jlpt:n3", "short-reading"]
+      },
+      {
+        "id": "u03-read-cheap-reason",
+        "type": "choice",
+        "instruction": "問題５　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（会社員のチャンさんが書いた{文章|ぶんしょう}です。）\n\n安い物と長く使える物\n\n　日本に来たばかりのころ、わたしはとにかく安い物を選んでいた。百円ショップやセールで、必要かどうかよく考えずに、安いというだけで買っていた。\n　ところが、安く買ったかさは一か月で{壊|こわ}れ、セールで買ったくつは雨の日に水が入ってきた。{結局|けっきょく}、同じ物を何度も買い直すことになった。一年たって{家計簿|かけいぼ}を見直すと、①[[安い物に使ったお金の合計]]が、思っていたよりずっと多くて{驚|おどろ}いた。\n　それからは、買う前に「これを何年使うか」を考えるようにしている。毎日使うくつやかばんは、少し高くても品質のいい物を選ぶ。そのかわり、たまにしか使わない物は買わないで、友達に借りたり、中古で済ませたりする。\n　もちろん、値段が高ければ何でもいいというのではない。大切なのは値段ではなく、自分にとって本当に必要かどうかを考えてから買うことだと思う。",
+        "prompt": "①[[安い物に使ったお金の合計]]が多かったのはなぜか。",
+        "options": [
+          "百円ショップの物が、思っていたより高かったから",
+          "安く買った物がすぐに使えなくなって、何度も買い直したから",
+          "毎日使うくつやかばんに、高いお金を払ったから",
+          "{家計簿|かけいぼ}をつけていなかったので、使いすぎたから"
+        ],
+        "answer": [1],
+        "explain": "Ngay trước ①: 「安く買ったかさは一か月で{壊|こわ}れ、セールで買ったくつは雨の日に水が入ってきた。{結局|けっきょく}、同じ物を何度も買い直すことになった」→ đồ mua rẻ nhanh hỏng nên phải mua lại nhiều lần. Bài không nói đồ ở cửa hàng 100 yên đắt hơn dự tính; việc chọn giày, túi chất lượng tốt là chuyện sau đó (それからは); người viết có ghi sổ thu chi, vì nhờ xem lại sổ mới biết tổng tiền.",
+        "points": 1,
+        "tags": ["n3-unit-03", "jlpt:n3", "mid-reading"]
+      },
+      {
+        "id": "u03-read-cheap-main",
+        "type": "choice",
+        "instruction": "問題５　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（会社員のチャンさんが書いた{文章|ぶんしょう}です。）\n\n安い物と長く使える物\n\n　日本に来たばかりのころ、わたしはとにかく安い物を選んでいた。百円ショップやセールで、必要かどうかよく考えずに、安いというだけで買っていた。\n　ところが、安く買ったかさは一か月で{壊|こわ}れ、セールで買ったくつは雨の日に水が入ってきた。{結局|けっきょく}、同じ物を何度も買い直すことになった。一年たって{家計簿|かけいぼ}を見直すと、①[[安い物に使ったお金の合計]]が、思っていたよりずっと多くて{驚|おどろ}いた。\n　それからは、買う前に「これを何年使うか」を考えるようにしている。毎日使うくつやかばんは、少し高くても品質のいい物を選ぶ。そのかわり、たまにしか使わない物は買わないで、友達に借りたり、中古で済ませたりする。\n　もちろん、値段が高ければ何でもいいというのではない。大切なのは値段ではなく、自分にとって本当に必要かどうかを考えてから買うことだと思う。",
+        "prompt": "この{文章|ぶんしょう}で{筆者|ひっしゃ}が一番言いたいことは何か。",
+        "options": [
+          "品質のいい物を選ぶために、なるべく高い物を買ったほうがいい。",
+          "あまり使わない物は、安い物を選んで買ったほうがいい。",
+          "物を買う前に、自分に本当に必要かどうかをよく考えたほうがいい。",
+          "中古の物はすぐに{壊|こわ}れるので、買わないほうがいい。"
+        ],
+        "answer": [2],
+        "explain": "Câu kết: 「大切なのは値段ではなく、自分にとって本当に必要かどうかを考えてから買うことだと思う」→ điều quan trọng là nghĩ xem mình có thật sự cần không rồi mới mua. Người viết nói rõ không phải cứ đắt là tốt (値段が高ければ何でもいいというのではない); đồ ít dùng thì không mua mà đi mượn hoặc dùng đồ cũ, không phải mua đồ rẻ; người viết vẫn dùng đồ cũ (中古で済ませたりする), không khuyên tránh.",
+        "points": 1,
+        "tags": ["n3-unit-03", "jlpt:n3", "mid-reading"]
+      },
+      {
+        "id": "u03-read-flyer-total",
+        "type": "choice",
+        "instruction": "問題７　つぎのページは、スーパーのチラシである。これを読んで、下の質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "フレッシュマート駅前店　週末特売のお知らせ\n12月12日（土）・13日（日）の２日間\n\n■ 野菜・果物\n　キャベツ　１{個|こ}　198円 → 150円\n　りんご　５{個|こ}入り１{袋|ふくろ}　600円 → 480円\n■ パン\n　{焼|や}きたてパン　全品２割引（午前10時〜午後２時に{焼|や}いたものだけ）\n■ 会員の方へ\n　２日間、ポイント２{倍|ばい}\n　１回のお買い物が3,000円以上の会員の方に、エコバッグを１つさしあげます。\n\n【ご注意】\n・{表示|ひょうじ}の値段は、すべて{税|ぜい}{込|こ}みです。\n・りんごは、お一人様２{袋|ふくろ}までです。\n・会員カードは、当日レジでお作りします。入会金・年会費はかかりません。\n・特売の商品は、なくなったら終わりです。",
+        "prompt": "リンさんは、13日にキャベツを２{個|こ}と、りんごを２{袋|ふくろ}買う。全部でいくら払うか。",
+        "options": ["1,596円", "1,386円", "1,260円", "1,110円"],
+        "answer": [2],
+        "explain": "Hai ngày 12–13 là ngày giảm giá: bắp cải 150 yên × 2 = 300 yên; táo 480 yên × 2 túi = 960 yên; tổng 300 + 960 = 1.260 yên. Táo được mua tối đa 2 túi nên 2 túi là được. 1.596 yên là giá thường (198 × 2 + 600 × 2 = 396 + 1.200); 1.386 yên là cộng thêm 10% thuế (1.260 × 1,1), nhưng giá ghi trên tờ quảng cáo đã gồm thuế (すべて{税|ぜい}{込|こ}み); 1.110 yên là chỉ tính 1 bắp cải (150 + 960).",
+        "points": 1,
+        "tags": ["n3-unit-03", "jlpt:n3", "info-search"]
+      },
+      {
+        "id": "u03-read-flyer-bag",
+        "type": "choice",
+        "instruction": "問題７　つぎのページは、スーパーのチラシである。これを読んで、下の質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "フレッシュマート駅前店　週末特売のお知らせ\n12月12日（土）・13日（日）の２日間\n\n■ 野菜・果物\n　キャベツ　１{個|こ}　198円 → 150円\n　りんご　５{個|こ}入り１{袋|ふくろ}　600円 → 480円\n■ パン\n　{焼|や}きたてパン　全品２割引（午前10時〜午後２時に{焼|や}いたものだけ）\n■ 会員の方へ\n　２日間、ポイント２{倍|ばい}\n　１回のお買い物が3,000円以上の会員の方に、エコバッグを１つさしあげます。\n\n【ご注意】\n・{表示|ひょうじ}の値段は、すべて{税|ぜい}{込|こ}みです。\n・りんごは、お一人様２{袋|ふくろ}までです。\n・会員カードは、当日レジでお作りします。入会金・年会費はかかりません。\n・特売の商品は、なくなったら終わりです。",
+        "prompt": "マイさんは会員カードを持っていない。12日に2,500円、13日に3,500円の買い物をするつもりだ。エコバッグをもらうためには、どうすればいいか。",
+        "options": [
+          "13日に、レジで会員カードを作ってもらってから、3,500円の買い物をする。",
+          "12日と13日の買い物を合わせて、3,000円以上にする。",
+          "会員カードを作らないで、13日に3,500円の買い物をする。",
+          "12日に、レジで会員カードを作ってもらってから、2,500円の買い物をする。"
+        ],
+        "answer": [0],
+        "explain": "Túi được tặng cho hội viên có một lần mua từ 3.000 yên (１回のお買い物が3,000円以上の会員の方); thẻ hội viên làm được ngay tại quầy tính tiền trong ngày, không mất phí. Vậy Mai làm thẻ rồi mua 3.500 yên ngày 13. Cộng hai ngày lại không được vì phải là một lần mua; không làm thẻ thì không phải hội viên; ngày 12 chỉ mua 2.500 yên, chưa đủ 3.000 yên.",
+        "points": 1,
+        "tags": ["n3-unit-03", "jlpt:n3", "info-search"]
+      },
+      {
+        "id": "n3-u03-l-01",
+        "prompt": "課題理解｜女の人は、あした何を持って来なければなりませんか。",
+        "explain": "Nhân viên nói đổi hàng cần biên lai (お{取|と}り{替|か}えにはレシートが必要なんです), còn phiếu bảo hành thì không cần vì hàng mới có phiếu mới ({保証|ほしょう}書は…けっこうです). Hộp cũng không cần (箱はこちらで用意しますので、いりません), và máy pha cà phê thì cửa hàng giữ lại từ hôm nay (今日お{預|あず}かりしておきます). Vì vậy ngày mai chỉ cần mang biên lai.",
+        "points": 1,
+        "tags": ["n3-unit-03", "jlpt:n3", "listening-task"],
+        "audio": "5c6ce10b9e7aa058e4fd598427f03434",
+        "transcript": "ナレーター：デパートで女の人と店員が話しています。女の人は、あした何を持って来なければなりませんか。女：すみません、先週ここで買ったコーヒーメーカーなんですが、スイッチを入れても動かないんです。これなんですけど。店員：申し{訳|わけ}ございません。新しいものとお取り{替|か}えいたします。レシートはお持ちですか。女：あ、家に置いてきてしまいました。{保証|ほしょう}書ならあるんですが。店員：申し{訳|わけ}ございませんが、お取り{替|か}えにはレシートが必要なんです。{保証|ほしょう}書は、新しい商品に新しいものがついていますので、そちらはけっこうです。女：そうですか。じゃ、あしたまた来ます。箱も持ってきたほうがいいですか。店員：いえ、箱はこちらで用意しますので、いりません。こちらの商品は、今日お{預|あず}かりしておきますね。女：わかりました。お願いします。ナレーター：女の人は、あした何を持って来なければなりませんか。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": ["{保証|ほしょう}書", "コーヒーメーカー", "レシート", "商品の箱"],
+        "answer": [2]
+      },
+      {
+        "id": "n3-u03-l-02",
+        "prompt": "ポイント理解｜男の学生はどうして中古のパソコンを買いましたか。",
+        "explain": "Anh ấy nói 「ほしかった{型|かた}が、もう新品では売ってないんだよ」: đời máy anh muốn không còn bán hàng mới nữa, mà anh rất thích bàn phím của nó. Giá chỉ rẻ hơn hàng mới khoảng 10.000 yên (そんなに変わらなかった), nên không phải vì rẻ hơn nhiều; bài không nói đồ cũ bền hơn; bảo hành một năm là lý do anh không lo, không phải lý do mua.",
+        "points": 1,
+        "tags": ["n3-unit-03", "jlpt:n3", "listening-point"],
+        "audio": "fe976cd8775bc7f49bae3d16bd73ac8f",
+        "transcript": "ナレーター：大学で男の学生と女の学生が話しています。男の学生はどうして中古のパソコンを買いましたか。女：あれ、パソコン、新しくしたの？男：うん。でも、これ、中古なんだ。女：へえ、中古にしては、きれいだね。やっぱり安かったから？男：いや、値段は新品とそんなに変わらなかったよ。一万円ぐらい安かっただけ。女：じゃ、どうして？男：ほしかった{型|かた}が、もう新品では売ってないんだよ。キーボードが打ちやすくて、どうしてもこれがよかったんだ。女：そうなんだ。でも、中古だと、すぐ{壊|こわ}れたりしない？男：店の{保証|ほしょう}が一年ついてるから、それは心配してないよ。ナレーター：男の学生はどうして中古のパソコンを買いましたか。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": [
+          "新品よりずっと安かったから",
+          "ほしい{型|かた}が新品では買えなかったから",
+          "中古のほうが{壊|こわ}れにくいから",
+          "店の{保証|ほしょう}が長かったから"
+        ],
+        "answer": [1]
+      },
+      {
+        "id": "n3-u03-l-03",
+        "prompt": "概要理解｜女の人は何について話していますか。",
+        "explain": "Người nói nhắc chuyện thấy chữ \"nửa giá\", \"giới hạn\" là mua cả thứ không định mua, rồi khuyên: trước khi ra khỏi nhà, xem tủ lạnh, ghi những thứ cần mua vào giấy và ở cửa hàng chỉ mua những thứ đó. Ý chính là quyết định trước những thứ sẽ mua (đáp án 3). Bài không chỉ cách tìm hàng rẻ (1); ngược lại, người nói cho rằng mua rẻ mà không dùng thì cũng là tiêu phí; xem tủ lạnh là để biết cần mua gì, không nói cách sắp xếp tủ lạnh (2); bài không nói đến sổ thu chi (4).",
+        "points": 1,
+        "tags": ["n3-unit-03", "jlpt:n3", "listening-summary"],
+        "audio": "b150f97eb37709ae4d89c943d025624e",
+        "transcript": "ナレーター：ラジオで女の人が話しています。女：皆さんは、スーパーで、買うつもりのなかった物まで買ってしまうことはありませんか。「{半額|はんがく}」や「限定」という言葉を見ると、つい買いたくなりますよね。でも、安く買えても、使わなければ{無駄遣|むだづか}いです。わたしがおすすめしたいのは、家を出る前に{冷蔵庫|れいぞうこ}の中を見て、買う物をメモに書いておくことです。そして、店ではメモにある物だけを買います。これだけで、一か月の食費がかなり変わりますよ。ナレーター：女の人は何について話していますか。ナレーター：１、安い商品を見つける方法。２、{冷蔵庫|れいぞうこ}の中を{整理|せいり}する方法。３、買い物の前に買う物を決めておくこと。４、{家計簿|かけいぼ}を毎日つける大切さ。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": ["1", "2", "3", "4"],
+        "answer": [2]
+      },
+      {
+        "id": "n3-u03-l-04",
+        "prompt": "即時応答｜文を聞いて、最もよい返事を１から３の中から一つえらんでください。",
+        "explain": "Nhân viên thu ngân hỏi khách có trả thẻ một lần không (お支払いは{一括|いっかつ}でよろしいですか). Đáp hợp nhất: いえ、三回に分けてお願いします (không, cho tôi chia ba lần). はい、全部で三千円です là câu của thu ngân báo tổng tiền, không phải câu của khách; いえ、{袋|ふくろ}はけっこうです trả lời chuyện túi, không trả lời cách thanh toán.",
+        "points": 1,
+        "tags": ["n3-unit-03", "jlpt:n3", "listening-response"],
+        "audio": "e8bfbaffc5af8b840329496c1a99a763",
+        "transcript": "店員：カードでのお支払いですね。{一括|いっかつ}でよろしいですか。男：１、はい、全部で三千円です。２、いえ、{袋|ふくろ}はけっこうです。３、いえ、三回に分けてお願いします。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": ["1", "2", "3"],
+        "answer": [2]
+      }
+    ]
+  }
+}
