@@ -226,6 +226,12 @@ export function KanjiLearnSession({
             Ôn tập
           </Link>
         )}
+        <Link
+          href={`/jlpt-kanji/${level}/build`}
+          className={buttonVariants({ variant: "outline" })}
+        >
+          Chơi ghép chữ
+        </Link>
         <Link href={listHref} className={buttonVariants({ variant: "outline" })}>
           Về danh sách chữ
         </Link>

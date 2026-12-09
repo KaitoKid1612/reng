@@ -28,7 +28,8 @@ export default function SourcesPage() {
       </p>
       {/* KanjiVG's CC BY-SA 3.0 asks for credit and a link to its site wherever the data is used. */}
       <p>
-        Thứ tự nét, hoạt hình nét viết và chữ mẫu trong ô tập viết dùng dữ liệu{" "}
+        Thứ tự nét, hoạt hình nét viết, chữ mẫu và cách chấm nét trong ô tập viết, cùng các bộ của
+        trò Ghép chữ dùng dữ liệu{" "}
         <a href="https://kanjivg.tagaini.net" rel="noopener">
           KanjiVG
         </a>{" "}
@@ -36,8 +37,9 @@ export default function SourcesPage() {
         <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener">
           Creative Commons BY-SA 3.0
         </a>
-        . Reng chỉ lấy đường nét và thứ tự nét của các chữ N5–N3; phần dữ liệu nét trích ra (file{" "}
-        <code>content/kanji/strokes.json</code>) cũng theo giấy phép CC BY-SA 3.0.
+        . Reng chỉ lấy đường nét, thứ tự nét và các bộ phận của các chữ N5–N3; phần dữ liệu trích ra
+        (file <code>content/kanji/strokes.json</code> và <code>content/kanji/parts.json</code>) cũng
+        theo giấy phép CC BY-SA 3.0.
       </p>
       <h2>Từ vựng N4</h2>
       <p>

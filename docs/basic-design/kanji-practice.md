@@ -216,3 +216,13 @@ Cách chấm: nét của học viên bỏ các điểm cách nhau dưới 2 đơ
 
 Bỏ chọn **Chấm từng nét** để viết tự do như cũ (đếm số nét, So với chữ mẫu). Ô chữ mờ vẫn tắt được; khi tắt, học viên vẫn phải viết gần đúng vị trí trong ô vì Reng chấm theo vị trí. Kết quả chấm không lưu, chỉ dùng trong lượt viết.
 
+
+### Trò ghép chữ
+
+| Đường dẫn | Nội dung |
+|---|---|
+| `/jlpt-kanji/[level]/build` | Mỗi ván 10 chữ ngẫu nhiên của cấp (`?group=` chỉ lấy một nhóm). Mỗi câu hiện **ÂM HÁN VIỆT – nghĩa** và 6 mảnh: các bộ phận của chữ (bộ dùng hai lần như 木 trong 林 có hai mảnh) và bộ của chữ khác cùng cấp mà chữ này không dùng. Dưới mảnh ghi tên bộ thủ (亻 Nhân) hoặc âm Hán Việt nếu mảnh là một chữ trong danh sách (白 Bạch). Chọn mảnh rồi bấm **Ghép**: đúng thì chữ hiện ra, mỗi bộ một màu trùng màu mảnh và ô ghép, kèm mẹo nhớ; mảnh sai viền đỏ, rung và tự bỏ chọn, "Chưa đúng: X không có trong chữ này"; chọn đúng nhưng thiếu thì "còn thiếu n mảnh". Sai 2 lần thì có **Xem đáp án**. Hết ván: số chữ ghép đúng ngay, 1–3 sao (cùng luật với ô tập viết), **Chơi ván mới**, **Học chữ mới**. Phím 1–6 chọn mảnh, Enter để ghép hoặc sang câu tiếp |
+| `/jlpt-kanji/[level]` | Nút **Ghép chữ** cạnh Luyện dạng đề |
+| Màn kết quả Học chữ mới | Nút **Chơi ghép chữ** |
+
+Dữ liệu: `content/kanji/parts.json` (do `npm run kanji:strokes` sinh cùng `strokes.json`, cùng bản KanjiVG) ghi các bộ phận cấp ngoài cùng của chữ và nét thuộc mỗi bộ. Chỉ giữ chữ tách gọn thành 2–4 bộ, mọi nét nằm trong một bộ có tên, và tên bộ là ký tự font tiếng Nhật nào cũng hiển thị (bỏ ký tự mở rộng hiếm như 𠂊, 㐬 và mã riêng của KanjiVG). Có 425/628 chữ chơi được: N5 46/105 (chữ N5 phần lớn chỉ có một bộ như 日 人), N4 131, N3 248. Vì nhiều nhóm N5 chỉ có 1–2 chữ ghép được, các nhóm không có link Ghép chữ riêng. Không lưu kết quả.

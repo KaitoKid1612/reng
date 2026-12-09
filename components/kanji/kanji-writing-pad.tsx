@@ -6,6 +6,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { StrokeNumbers } from "@/components/kanji/kanji-stroke-order";
 import { Button } from "@/components/ui/button";
 import { gradeStroke, modelStrokes } from "@/lib/kanji-stroke-grading";
+import { starsFor } from "@/lib/kanji-learning";
 import { KANJI_STROKE_GRID, strokeStart } from "@/lib/kanji-strokes";
 
 import type { Point, StrokeGrade } from "@/lib/kanji-stroke-grading";
@@ -76,15 +77,6 @@ function missMessage(grade: StrokeGrade, due: number) {
     return `Đó là nét ${grade.stroke + 1}. Giờ cần viết nét ${due}, ${where}.`;
   }
   return `Nét ${due} chưa khớp. Thử lại, ${where}.`;
-}
-
-// Stars for a finished character: every stroke right the first time; one stroke or under a third
-// of them missed first; more than that.
-function starsFor(firstTry: number, total: number) {
-  if (firstTry === total) {
-    return 3;
-  }
-  return total - firstTry <= 1 || firstTry / total >= 0.7 ? 2 : 1;
 }
 
 /**

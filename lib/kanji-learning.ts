@@ -66,7 +66,8 @@ export interface LearnQuestion {
   answerIndex: number;
 }
 
-function shuffle<T>(items: readonly T[], random: () => number) {
+/** The items in a random order (Fisher–Yates), with `random` passed in so tests can fix it. */
+export function shuffle<T>(items: readonly T[], random: () => number) {
   const result = [...items];
   for (let index = result.length - 1; index > 0; index--) {
     const other = Math.floor(random() * (index + 1));
@@ -228,4 +229,15 @@ export function learnedRating(misses: number): ReviewRating {
     return 3;
   }
   return misses === 1 ? 2 : 1;
+}
+
+/**
+ * Stars for a finished exercise (a character written, a game played): three when every item was
+ * right the first time, two when at most one was missed or 70% were right first, else one.
+ */
+export function starsFor(firstTry: number, total: number) {
+  if (firstTry >= total) {
+    return 3;
+  }
+  return total - firstTry <= 1 || firstTry / total >= 0.7 ? 2 : 1;
 }

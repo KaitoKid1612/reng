@@ -7,6 +7,14 @@ import { pathPoints } from "../lib/kanji-stroke-grading";
 const strokesFile = JSON.parse(readFileSync("content/kanji/strokes.json", "utf8")) as {
   strokes: Record<string, string[]>;
 };
+const partsFile = JSON.parse(readFileSync("content/kanji/parts.json", "utf8")) as {
+  parts: Record<string, { part: string }[]>;
+};
+const n4Items = JSON.parse(readFileSync("content/kanji/n4.json", "utf8")).items as {
+  kanji: string;
+  hanViet: string;
+  meaning: string;
+}[];
 const n5 = JSON.parse(readFileSync("content/kanji/n5.json", "utf8")) as {
   items: {
     kanji: string;
@@ -257,4 +265,48 @@ test("a guest turns the N4 kanji flashcards of one group from the kanji page", a
 
   await page.goto("/jlpt-kanji/n9/cards");
   await expect(page.getByRole("heading", { level: 1 })).not.toHaveText(/Flashcard kanji/);
+});
+
+test("a guest builds N4 kanji from their parts: a wrong tile is marked, a right build is drawn", async ({
+  page,
+}) => {
+  await page.goto("/jlpt-kanji/n4");
+  await page.getByRole("link", { name: "Ghép chữ", exact: true }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Ghép chữ N4: cả cấp");
+  const tiles = page.locator(".kanji-build-tile");
+  for (let round = 0; round < 10; round++) {
+    await expect(page.locator(".question-meta").first()).toContainText(`Câu ${round + 1}/10`);
+    const prompt = await page.locator(".kanji-build-prompt strong").innerText();
+    const item = n4Items.find(
+      (entry) => `${entry.hanViet.toLocaleUpperCase("vi")} – ${entry.meaning}` === prompt,
+    );
+    const answer = (item && partsFile.parts[item.kanji]?.map((part) => part.part)) ?? [];
+    expect(answer.length).toBeGreaterThan(1);
+    const shown = await page.locator(".kanji-build-tile-part").allInnerTexts();
+    if (round === 0) {
+      // A tile that is not in the character is marked and taken back.
+      const decoy = shown.findIndex((part) => !answer.includes(part));
+      await tiles.nth(decoy).click();
+      await page.getByRole("button", { name: "Ghép", exact: true }).click();
+      await expect(page.getByRole("status")).toHaveText(
+        `Chưa đúng: ${shown[decoy]} không có trong chữ này.`,
+      );
+      await expect(tiles.nth(decoy)).toHaveAttribute("aria-pressed", "false");
+    }
+    const used: number[] = [];
+    for (const part of answer) {
+      const tile = shown.findIndex((value, index) => value === part && !used.includes(index));
+      used.push(tile);
+      await tiles.nth(tile).click();
+    }
+    await page.keyboard.press("Enter");
+    await expect(page.getByRole("status")).toContainText(`Đúng rồi! ${item?.kanji} =`);
+    await expect(page.getByRole("img", { name: `Chữ ${item?.kanji}` })).toBeVisible();
+    await page.getByRole("button", { name: round === 9 ? "Xem kết quả" : "Câu tiếp" }).click();
+  }
+  await expect(page.getByRole("heading", { name: "Ghép xong 10 chữ" })).toBeFocused();
+  await expect(page.getByText("Đúng ngay từ lần đầu 9/10 chữ.")).toBeVisible();
+  await expect(page.getByRole("img", { name: "2 trên 3 sao" })).toBeVisible();
+  await page.getByRole("button", { name: "Chơi ván mới" }).click();
+  await expect(page.locator(".question-meta").first()).toContainText("Câu 1/10");
 });

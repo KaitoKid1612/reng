@@ -902,3 +902,210 @@
     font-size: 80px;
   }
 }
+
+/* The "ghép chữ" game (components/kanji/kanji-build-game.tsx). Each part of the answer has a
+   colour, shared by its tile, its slot in the pan and its strokes in the built character. */
+.kanji-build {
+  --part-0: #2b6cb0;
+  --part-1: #c05621;
+  --part-2: #2f855a;
+  --part-3: #8e44ad;
+  display: grid;
+  gap: 12px;
+}
+:root[data-theme="dark"] .kanji-build {
+  --part-0: #8ec5ff;
+  --part-1: #f6ad7b;
+  --part-2: #8fdcaa;
+  --part-3: #d6a7f0;
+}
+.kanji-build-progress {
+  width: 100%;
+  accent-color: var(--primary);
+}
+.kanji-build-board {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  text-align: center;
+}
+.kanji-build-prompt {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+}
+.kanji-build-prompt strong {
+  font-size: 22px;
+}
+.kanji-build-pan {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 96px;
+  font-size: 24px;
+  color: var(--muted);
+}
+.kanji-build-slot-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.kanji-build-slot {
+  display: inline-grid;
+  place-items: center;
+  min-width: 64px;
+  height: 64px;
+  padding: 0 6px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 40px;
+  animation: kanji-build-drop 0.2s ease-out;
+}
+.kanji-build-unknown {
+  border-style: dashed;
+  color: var(--muted);
+}
+.kanji-build-result {
+  width: 88px;
+  height: 88px;
+  animation: kanji-finish 0.5s ease-out;
+}
+.kanji-build-result path {
+  fill: none;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@keyframes kanji-build-drop {
+  from {
+    transform: translateY(-8px);
+    opacity: 0;
+  }
+}
+.kanji-build-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.kanji-build-tile {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  width: 100%;
+  padding: 10px 4px 8px;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--foreground);
+  cursor: pointer;
+  transition:
+    transform 0.1s ease-out,
+    border-color 0.1s;
+}
+.kanji-build-tile:hover:not(:disabled) {
+  border-color: var(--primary);
+}
+.kanji-build-tile:active:not(:disabled) {
+  transform: scale(0.96);
+}
+.kanji-build-tile:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+.kanji-build-tile[aria-pressed="true"] {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+.kanji-build-tile[data-wrong="true"] {
+  border-color: var(--wrong);
+  animation: kanji-build-shake 0.3s ease-in-out;
+}
+.kanji-build-tile:disabled {
+  cursor: default;
+}
+.kanji-build-tile:disabled:not([data-part]) {
+  opacity: 0.55;
+}
+.kanji-build-tile-key {
+  position: absolute;
+  top: 4px;
+  left: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.kanji-build-tile-part {
+  font-size: 40px;
+  line-height: 1.2;
+}
+.kanji-build-tile-name {
+  min-height: 1.3em;
+  font-size: 13px;
+  color: var(--muted);
+}
+@keyframes kanji-build-shake {
+  25% {
+    transform: translateX(-4px);
+  }
+  75% {
+    transform: translateX(4px);
+  }
+}
+/* An answer part: its tile, slot and strokes take its colour. */
+.kanji-build [data-part="0"] {
+  --part: var(--part-0);
+}
+.kanji-build [data-part="1"] {
+  --part: var(--part-1);
+}
+.kanji-build [data-part="2"] {
+  --part: var(--part-2);
+}
+.kanji-build [data-part="3"] {
+  --part: var(--part-3);
+}
+.kanji-build-tile[data-part],
+.kanji-build-slot[data-part] {
+  border-color: var(--part);
+  color: var(--part);
+}
+.kanji-build-tile[data-part] {
+  background: var(--surface);
+}
+.kanji-build-result path {
+  stroke: var(--part, var(--foreground));
+}
+.kanji-build-message {
+  min-height: 1.5em;
+  margin: 0;
+  font-weight: 600;
+}
+.kanji-build-message[data-tone="miss"] {
+  color: var(--wrong);
+}
+.kanji-build-tip {
+  margin: 0;
+}
+.kanji-build-done .kanji-writing-stars {
+  margin: 0 0 16px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .kanji-build-slot,
+  .kanji-build-result,
+  .kanji-build-tile[data-wrong="true"] {
+    animation: none;
+  }
+  .kanji-build-tile {
+    transition: none;
+  }
+}

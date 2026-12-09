@@ -6,13 +6,16 @@ import { gunzipSync } from "node:zlib";
 import { format, resolveConfig } from "prettier";
 
 import { KANJI_LEVELS } from "../lib/jlpt-kanji";
+import { extractKanjiVgParts, parseKanjiParts } from "../lib/kanji-parts";
 import { extractKanjiVgStrokes, parseKanjiStrokes } from "../lib/kanji-strokes";
 
 // Writes content/kanji/strokes.json, the stroke order of every kanji in content/kanji/<level>.json,
-// from a KanjiVG XML release (kanjivg-<date>.xml.gz from github.com/KanjiVG/kanjivg/releases).
-// It reads the release file given and writes only that JSON file; it downloads nothing.
+// and content/kanji/parts.json, the parts of those that split cleanly, from a KanjiVG XML release
+// (kanjivg-<date>.xml.gz from github.com/KanjiVG/kanjivg/releases). It reads the release file
+// given and writes only those two JSON files; it downloads nothing.
 //   npm run kanji:strokes -- --source ~/Downloads/kanjivg-20260714.xml.gz
 const OUTPUT = "content/kanji/strokes.json";
+const PARTS_OUTPUT = "content/kanji/parts.json";
 
 async function main() {
   const { values } = parseArgs({ options: { source: { type: "string" } } });
@@ -32,22 +35,27 @@ async function main() {
     );
     characters.push(...data.items.map((item) => item.kanji));
   }
-  const file = parseKanjiStrokes({
-    source: {
-      name: "KanjiVG",
-      release: `r${release}`,
-      url: "https://kanjivg.tagaini.net",
-      license: "CC BY-SA 3.0",
-    },
-    strokes: extractKanjiVgStrokes(xml, characters),
-  });
-  const outputPath = resolve(OUTPUT);
-  const formatted = await format(JSON.stringify(file, null, 2), {
+  const source = {
+    name: "KanjiVG",
+    release: `r${release}`,
+    url: "https://kanjivg.tagaini.net",
+    license: "CC BY-SA 3.0",
+  } as const;
+  const file = parseKanjiStrokes({ source, strokes: extractKanjiVgStrokes(xml, characters) });
+  await writeJson(OUTPUT, file);
+  console.log(`${OUTPUT}: ${characters.length} kanji from KanjiVG r${release}`);
+  const parts = parseKanjiParts({ source, parts: extractKanjiVgParts(xml, characters) });
+  await writeJson(PARTS_OUTPUT, parts);
+  console.log(`${PARTS_OUTPUT}: ${Object.keys(parts.parts).length} kanji split into parts`);
+}
+
+async function writeJson(path: string, value: unknown) {
+  const outputPath = resolve(path);
+  const formatted = await format(JSON.stringify(value, null, 2), {
     ...(await resolveConfig(outputPath)),
     filepath: outputPath,
   });
   await writeFile(outputPath, formatted);
-  console.log(`${OUTPUT}: ${characters.length} kanji from KanjiVG r${release}`);
 }
 
 main().catch((error: unknown) => {

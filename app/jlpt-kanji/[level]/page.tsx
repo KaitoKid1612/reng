@@ -71,6 +71,12 @@ export default async function JlptKanjiPage({ params }: JlptKanjiPageProps) {
           >
             Luyện dạng đề
           </Link>
+          <Link
+            href={`/jlpt-kanji/${level}/build`}
+            className={buttonVariants({ variant: "outline" })}
+          >
+            Ghép chữ
+          </Link>
         </div>
       </div>
       <nav className="kanji-level-switch" aria-label="Cấp độ">
