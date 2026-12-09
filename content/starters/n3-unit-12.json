@@ -1,0 +1,2167 @@
+{
+  "id": "n3-unit-12",
+  "title": "N3 · Bài 12 – Môi trường và thiên nhiên",
+  "titleJa": "第１２課　環境と自然",
+  "summary": "Phân loại rác để tái chế, chuẩn bị túi đồ phòng thiên tai, đọc thông báo nơi sơ tán và bảng lượng rác, tiết kiệm điện mùa hè, nghe bản tin nắng nóng và bàn về túi ni lông; luyện 8 mẫu từ 〜一方だ đến 〜だらけ.",
+  "order": 12,
+  "courseId": "n3-unit",
+  "isSample": true,
+  "content": {
+    "schemaVersion": 1,
+    "vocab": [
+      {
+        "id": "word-1",
+        "jp": "きこう",
+        "kanji": "気候",
+        "romaji": "kikou",
+        "vi": "khí hậu (thời tiết chung của một vùng trong nhiều năm); 気候が{穏|おだ}やかだ: khí hậu ôn hòa",
+        "audio": null
+      },
+      {
+        "id": "word-2",
+        "jp": "おんだんか",
+        "kanji": "温暖化",
+        "romaji": "ondanka",
+        "vi": "sự nóng lên; 地球{温暖化|おんだんか}: trái đất nóng lên",
+        "image": "/icons/vocab/globe-showing-asia-australia.svg",
+        "audio": null
+      },
+      {
+        "id": "word-3",
+        "jp": "いじょうきしょう",
+        "kanji": "異常気象",
+        "romaji": "ijoukishou",
+        "vi": "thời tiết bất thường, cực đoan (nắng nóng, mưa lớn khác hẳn mọi năm)",
+        "audio": null
+      },
+      {
+        "id": "word-4",
+        "jp": "もうしょ",
+        "kanji": "猛暑",
+        "romaji": "mousho",
+        "vi": "nắng nóng gay gắt; {猛暑|もうしょ}が続く",
+        "image": "/icons/vocab/hot-face.svg",
+        "audio": null
+      },
+      {
+        "id": "word-5",
+        "jp": "もうしょび",
+        "kanji": "猛暑日",
+        "romaji": "moushobi",
+        "vi": "ngày nắng nóng gay gắt: nhiệt độ cao nhất từ 35°C trở lên (30°C trở lên là 真夏日)",
+        "audio": null
+      },
+      {
+        "id": "word-6",
+        "jp": "つゆあけ",
+        "kanji": "梅雨明け",
+        "romaji": "tsuyuake",
+        "vi": "hết mùa mưa ({梅雨|つゆ}); {梅雨|つゆ}明けする: mùa mưa kết thúc, bắt đầu mùa hè thật sự",
+        "audio": null
+      },
+      {
+        "id": "word-7",
+        "jp": "しつど",
+        "kanji": "湿度",
+        "romaji": "shitsudo",
+        "vi": "độ ẩm; {湿度|しつど}が高い: độ ẩm cao, oi",
+        "audio": null
+      },
+      {
+        "id": "word-8",
+        "jp": "ねっちゅうしょう",
+        "kanji": "熱中症",
+        "romaji": "necchuushou",
+        "vi": "say nắng, sốc nhiệt; {熱中症|ねっちゅうしょう}になる、{熱中症|ねっちゅうしょう}を{防|ふせ}ぐ",
+        "audio": null
+      },
+      {
+        "id": "word-9",
+        "jp": "てんこう",
+        "kanji": "天候",
+        "romaji": "tenkou",
+        "vi": "thời tiết (trong một khoảng thời gian, cách nói trang trọng); 悪天候: thời tiết xấu",
+        "audio": null
+      },
+      {
+        "id": "word-10",
+        "jp": "へいねん",
+        "kanji": "平年",
+        "romaji": "heinen",
+        "vi": "mức trung bình của nhiều năm (khi nói về thời tiết); 平年より暑い: nóng hơn mọi năm",
+        "audio": null
+      },
+      {
+        "id": "word-11",
+        "jp": "さいこうきおん",
+        "kanji": "最高気温",
+        "romaji": "saikoukion",
+        "vi": "nhiệt độ cao nhất (trong ngày). Ngược nghĩa: 最低{気温|きおん}",
+        "audio": null
+      },
+      {
+        "id": "word-12",
+        "jp": "ちゅういほう",
+        "kanji": "注意報",
+        "romaji": "chuuihou",
+        "vi": "bản tin lưu ý (cảnh báo mức nhẹ); 大雨注意報",
+        "audio": null
+      },
+      {
+        "id": "word-13",
+        "jp": "けいほう",
+        "kanji": "警報",
+        "romaji": "keihou",
+        "vi": "bản tin cảnh báo (mức nặng hơn 注意報); 大雨警報が出る",
+        "audio": null
+      },
+      {
+        "id": "word-14",
+        "jp": "かんだんさ",
+        "kanji": "寒暖差",
+        "romaji": "kandansa",
+        "vi": "chênh lệch nóng lạnh (giữa sáng và trưa, giữa các ngày); {寒暖差|かんだんさ}が大きい",
+        "audio": null
+      },
+      {
+        "id": "word-15",
+        "jp": "かんそう",
+        "kanji": "乾燥",
+        "romaji": "kansou",
+        "vi": "sự khô, hanh khô; 空気が{乾燥|かんそう}する",
+        "audio": null
+      },
+      {
+        "id": "word-16",
+        "jp": "きしょうちょう",
+        "kanji": "気象庁",
+        "romaji": "kishouchou",
+        "vi": "Cục Khí tượng Nhật Bản (cơ quan ra dự báo, cảnh báo thời tiết)",
+        "audio": null
+      },
+      {
+        "id": "word-17",
+        "jp": "さいがい",
+        "kanji": "災害",
+        "romaji": "saigai",
+        "vi": "thiên tai, thảm họa; 自然{災害|さいがい}、{災害|さいがい}が起きる",
+        "audio": null
+      },
+      {
+        "id": "word-18",
+        "jp": "つなみ",
+        "kanji": "津波",
+        "romaji": "tsunami",
+        "vi": "sóng thần; {津波|つなみ}が来る、{津波|つなみ}警報",
+        "image": "/icons/vocab/water-wave.svg",
+        "audio": null
+      },
+      {
+        "id": "word-19",
+        "jp": "こうずい",
+        "kanji": "洪水",
+        "romaji": "kouzui",
+        "vi": "lũ lụt; {洪水|こうずい}が起きる",
+        "audio": null
+      },
+      {
+        "id": "word-20",
+        "jp": "ひなん",
+        "kanji": "避難",
+        "romaji": "hinan",
+        "vi": "sự sơ tán, lánh nạn; {避難|ひなん}する、{避難|ひなん}指示: lệnh sơ tán",
+        "audio": null
+      },
+      {
+        "id": "word-21",
+        "jp": "ひなんじょ",
+        "kanji": "避難所",
+        "romaji": "hinanjo",
+        "vi": "nơi sơ tán, nơi ở tạm khi có thiên tai (thường là trường học, nhà văn hóa)",
+        "audio": null
+      },
+      {
+        "id": "word-22",
+        "jp": "ぼうさい",
+        "kanji": "防災",
+        "romaji": "bousai",
+        "vi": "phòng chống thiên tai; {防災|ぼうさい}{訓練|くんれん}、{防災|ぼうさい}グッズ",
+        "audio": null
+      },
+      {
+        "id": "word-23",
+        "jp": "ひさいち",
+        "kanji": "被災地",
+        "romaji": "hisaichi",
+        "vi": "vùng bị thiên tai; {被災|ひさい}する: bị thiên tai",
+        "audio": null
+      },
+      {
+        "id": "word-24",
+        "jp": "ゆれ",
+        "kanji": "揺れ",
+        "romaji": "yure",
+        "vi": "sự rung lắc (khi động đất); {揺|ゆ}れる: rung, lắc. 大きな{揺|ゆ}れ",
+        "audio": null
+      },
+      {
+        "id": "word-25",
+        "jp": "しんすい",
+        "kanji": "浸水",
+        "romaji": "shinsui",
+        "vi": "sự ngập nước (nhà, đường); {浸水|しんすい}する",
+        "audio": null
+      },
+      {
+        "id": "word-26",
+        "jp": "どしゃくずれ",
+        "kanji": "土砂崩れ",
+        "romaji": "doshakuzure",
+        "vi": "sạt lở đất",
+        "audio": null
+      },
+      {
+        "id": "word-27",
+        "jp": "ひじょうしょく",
+        "kanji": "非常食",
+        "romaji": "hijoushoku",
+        "vi": "đồ ăn dự trữ khi khẩn cấp (đồ hộp, bánh quy khô…)",
+        "image": "/icons/vocab/canned-food.svg",
+        "audio": null
+      },
+      {
+        "id": "word-28",
+        "jp": "かいちゅうでんとう",
+        "kanji": "懐中電灯",
+        "romaji": "kaichuudentou",
+        "vi": "đèn pin",
+        "image": "/icons/vocab/flashlight.svg",
+        "audio": null
+      },
+      {
+        "id": "word-29",
+        "jp": "そなえる",
+        "kanji": "備える",
+        "romaji": "sonaeru",
+        "vi": "chuẩn bị sẵn, phòng bị; {災害|さいがい}に備える",
+        "audio": null
+      },
+      {
+        "id": "word-30",
+        "jp": "くんれん",
+        "kanji": "訓練",
+        "romaji": "kunren",
+        "vi": "sự huấn luyện, diễn tập; {避難|ひなん}{訓練|くんれん}、{防災|ぼうさい}{訓練|くんれん}",
+        "audio": null
+      },
+      {
+        "id": "word-31",
+        "jp": "ぶじ",
+        "kanji": "無事",
+        "romaji": "buji",
+        "vi": "bình an vô sự; 無事に{避難|ひなん}する、家族は全員無事だった",
+        "audio": null
+      },
+      {
+        "id": "word-32",
+        "jp": "しょうかき",
+        "kanji": "消火器",
+        "romaji": "shoukaki",
+        "vi": "bình chữa cháy; {消火器|しょうかき}を使う",
+        "audio": null
+      },
+      {
+        "id": "word-33",
+        "jp": "しげん",
+        "kanji": "資源",
+        "romaji": "shigen",
+        "vi": "tài nguyên; {資源|しげん}ごみ: rác tái chế được (chai, lon, giấy…)",
+        "image": "/icons/vocab/recycling-symbol.svg",
+        "audio": null
+      },
+      {
+        "id": "word-34",
+        "jp": "さいりよう",
+        "kanji": "再利用",
+        "romaji": "sairiyou",
+        "vi": "sự tái sử dụng; {再利用|さいりよう}する",
+        "audio": null
+      },
+      {
+        "id": "word-35",
+        "jp": "しょり",
+        "kanji": "処理",
+        "romaji": "shori",
+        "vi": "sự xử lý; ごみを{処理|しょり}する、ごみ{処理|しょり}場",
+        "audio": null
+      },
+      {
+        "id": "word-36",
+        "jp": "へらす",
+        "kanji": "減らす",
+        "romaji": "herasu",
+        "vi": "làm giảm, cắt giảm (tha động từ). {減|へ}る: giảm (tự động từ)",
+        "audio": null
+      },
+      {
+        "id": "word-37",
+        "jp": "つかいすて",
+        "kanji": "使い捨て",
+        "romaji": "tsukaisute",
+        "vi": "dùng một lần rồi bỏ; 使い{捨|す}てのスプーン",
+        "audio": null
+      },
+      {
+        "id": "word-38",
+        "jp": "かねんごみ",
+        "kanji": "可燃ごみ",
+        "romaji": "kanengomi",
+        "vi": "rác cháy được (cách gọi khác của {燃|も}えるごみ)",
+        "audio": null
+      },
+      {
+        "id": "word-39",
+        "jp": "ふねんごみ",
+        "kanji": "不燃ごみ",
+        "romaji": "funengomi",
+        "vi": "rác không cháy được (kim loại nhỏ, thủy tinh vỡ…)",
+        "audio": null
+      },
+      {
+        "id": "word-40",
+        "jp": "あきかん",
+        "kanji": "空き缶",
+        "romaji": "akikan",
+        "vi": "lon rỗng",
+        "audio": null
+      },
+      {
+        "id": "word-41",
+        "jp": "レジぶくろ",
+        "kanji": "レジ袋",
+        "romaji": "rejibukuro",
+        "vi": "túi ni lông ở quầy thu ngân; từ 1/7/2020 các cửa hàng ở Nhật phải thu tiền túi này",
+        "image": "/icons/vocab/shopping-bags.svg",
+        "audio": null
+      },
+      {
+        "id": "word-42",
+        "jp": "つめかえ",
+        "kanji": "詰め替え",
+        "romaji": "tsumekae",
+        "vi": "loại để đổ thêm vào chai cũ (dầu gội, nước rửa bát); {詰|つ}め{替|か}え用",
+        "audio": null
+      },
+      {
+        "id": "word-43",
+        "jp": "こし",
+        "kanji": "古紙",
+        "romaji": "koshi",
+        "vi": "giấy cũ (báo, tạp chí, thùng giấy) để tái chế",
+        "audio": null
+      },
+      {
+        "id": "word-44",
+        "jp": "たべのこし",
+        "kanji": "食べ残し",
+        "romaji": "tabenokoshi",
+        "vi": "đồ ăn thừa (ăn không hết); 食べ残しを{減|へ}らす",
+        "audio": null
+      },
+      {
+        "id": "word-45",
+        "jp": "しょくひんロス",
+        "kanji": "食品ロス",
+        "romaji": "shokuhinrosu",
+        "vi": "lãng phí thực phẩm: đồ ăn còn ăn được mà bị bỏ đi",
+        "audio": null
+      },
+      {
+        "id": "word-46",
+        "jp": "ゆうりょうか",
+        "kanji": "有料化",
+        "romaji": "yuuryouka",
+        "vi": "việc chuyển sang thu phí; ごみ{袋|ふくろ}の有料化",
+        "audio": null
+      },
+      {
+        "id": "word-47",
+        "jp": "マイバッグ",
+        "romaji": "maibaggu",
+        "vi": "túi mua sắm mang theo (túi riêng, dùng nhiều lần)",
+        "audio": null
+      },
+      {
+        "id": "word-48",
+        "jp": "ペットボトル",
+        "romaji": "pettobotoru",
+        "vi": "chai nhựa (PET); キャップとラベルを外して出す",
+        "audio": null
+      },
+      {
+        "id": "word-49",
+        "jp": "おせん",
+        "kanji": "汚染",
+        "romaji": "osen",
+        "vi": "sự ô nhiễm; 大気{汚染|おせん}、水が{汚染|おせん}される",
+        "audio": null
+      },
+      {
+        "id": "word-50",
+        "jp": "はいきガス",
+        "kanji": "排気ガス",
+        "romaji": "haikigasu",
+        "vi": "khí thải (của xe, máy móc)",
+        "audio": null
+      },
+      {
+        "id": "word-51",
+        "jp": "けむり",
+        "kanji": "煙",
+        "romaji": "kemuri",
+        "vi": "khói; 工場の煙、たばこの煙",
+        "audio": null
+      },
+      {
+        "id": "word-52",
+        "jp": "たいき",
+        "kanji": "大気",
+        "romaji": "taiki",
+        "vi": "không khí (bao quanh trái đất), khí quyển; 大気{汚染|おせん}",
+        "audio": null
+      },
+      {
+        "id": "word-53",
+        "jp": "かんきょう",
+        "kanji": "環境",
+        "romaji": "kankyou",
+        "vi": "môi trường; {環境|かんきょう}にやさしい: thân thiện với môi trường",
+        "audio": null
+      },
+      {
+        "id": "word-54",
+        "jp": "にさんかたんそ",
+        "kanji": "二酸化炭素",
+        "romaji": "nisankatanso",
+        "vi": "khí CO2 (các-bô-níc); {二酸化炭素|にさんかたんそ}を{減|へ}らす",
+        "audio": null
+      },
+      {
+        "id": "word-55",
+        "jp": "こうがい",
+        "kanji": "公害",
+        "romaji": "kougai",
+        "vi": "ô nhiễm môi trường do con người gây ra (khói nhà máy, nước thải, tiếng ồn)",
+        "audio": null
+      },
+      {
+        "id": "word-56",
+        "jp": "ゆうがい",
+        "kanji": "有害",
+        "romaji": "yuugai",
+        "vi": "có hại; 有害な物質. Ngược nghĩa: 無害",
+        "audio": null
+      },
+      {
+        "id": "word-57",
+        "jp": "よごす",
+        "kanji": "汚す",
+        "romaji": "yogosu",
+        "vi": "làm bẩn (tha động từ); 川を{汚|よご}す. {汚|よご}れる: bị bẩn",
+        "audio": null
+      },
+      {
+        "id": "word-58",
+        "jp": "にごる",
+        "kanji": "濁る",
+        "romaji": "nigoru",
+        "vi": "(nước) đục; 川の水が{濁|にご}る",
+        "audio": null
+      },
+      {
+        "id": "word-59",
+        "jp": "はいすい",
+        "kanji": "排水",
+        "romaji": "haisui",
+        "vi": "nước thải; sự thoát nước; 工場の{排水|はいすい}",
+        "audio": null
+      },
+      {
+        "id": "word-60",
+        "jp": "はかい",
+        "kanji": "破壊",
+        "romaji": "hakai",
+        "vi": "sự phá hủy; 自然を{破壊|はかい}する、{環境|かんきょう}{破壊|はかい}",
+        "audio": null
+      },
+      {
+        "id": "word-61",
+        "jp": "あっか",
+        "kanji": "悪化",
+        "romaji": "akka",
+        "vi": "sự xấu đi, trở nên tệ hơn; {環境|かんきょう}が悪化する",
+        "audio": null
+      },
+      {
+        "id": "word-62",
+        "jp": "しんこく",
+        "kanji": "深刻",
+        "romaji": "shinkoku",
+        "vi": "nghiêm trọng; 深刻な問題",
+        "audio": null
+      },
+      {
+        "id": "word-63",
+        "jp": "ながれこむ",
+        "kanji": "流れ込む",
+        "romaji": "nagarekomu",
+        "vi": "chảy vào; 雨水が川に流れ込む",
+        "audio": null
+      },
+      {
+        "id": "word-64",
+        "jp": "うかぶ",
+        "kanji": "浮かぶ",
+        "romaji": "ukabu",
+        "vi": "nổi (trên mặt nước); hiện lên (ý nghĩ); ごみが海に浮かんでいる",
+        "audio": null
+      },
+      {
+        "id": "word-65",
+        "jp": "いきもの",
+        "kanji": "生き物",
+        "romaji": "ikimono",
+        "vi": "sinh vật, động vật nói chung; 川の生き物",
+        "audio": null
+      },
+      {
+        "id": "word-66",
+        "jp": "しんりん",
+        "kanji": "森林",
+        "romaji": "shinrin",
+        "vi": "rừng; 森林を守る",
+        "image": "/icons/vocab/deciduous-tree.svg",
+        "audio": null
+      },
+      {
+        "id": "word-67",
+        "jp": "ぜつめつ",
+        "kanji": "絶滅",
+        "romaji": "zetsumetsu",
+        "vi": "sự tuyệt chủng; {絶滅|ぜつめつ}する、{絶滅|ぜつめつ}しそうな動物",
+        "audio": null
+      },
+      {
+        "id": "word-68",
+        "jp": "やせい",
+        "kanji": "野生",
+        "romaji": "yasei",
+        "vi": "hoang dã; 野生の動物",
+        "audio": null
+      },
+      {
+        "id": "word-69",
+        "jp": "くさばな",
+        "kanji": "草花",
+        "romaji": "kusabana",
+        "vi": "hoa cỏ, các loại cây hoa nhỏ",
+        "audio": null
+      },
+      {
+        "id": "word-70",
+        "jp": "おちば",
+        "kanji": "落ち葉",
+        "romaji": "ochiba",
+        "vi": "lá rụng; 落ち葉を集める",
+        "image": "/icons/vocab/leaf-fluttering-in-wind.svg",
+        "audio": null
+      },
+      {
+        "id": "word-71",
+        "jp": "しょくぶつ",
+        "kanji": "植物",
+        "romaji": "shokubutsu",
+        "vi": "thực vật, cây cỏ; {植物|しょくぶつ}を育てる",
+        "audio": null
+      },
+      {
+        "id": "word-72",
+        "jp": "こんちゅう",
+        "kanji": "昆虫",
+        "romaji": "konchuu",
+        "vi": "côn trùng (cách nói khoa học của {虫|むし})",
+        "audio": null
+      },
+      {
+        "id": "word-73",
+        "jp": "ほご",
+        "kanji": "保護",
+        "romaji": "hogo",
+        "vi": "sự bảo vệ, bảo tồn; 自然{保護|ほご}、野生の鳥を{保護|ほご}する",
+        "audio": null
+      },
+      {
+        "id": "word-74",
+        "jp": "てんねん",
+        "kanji": "天然",
+        "romaji": "tennen",
+        "vi": "tự nhiên, không do người làm ra; 天然の魚 (cá đánh bắt tự nhiên, không nuôi)",
+        "audio": null
+      },
+      {
+        "id": "word-75",
+        "jp": "そうげん",
+        "kanji": "草原",
+        "romaji": "sougen",
+        "vi": "thảo nguyên, đồng cỏ",
+        "audio": null
+      },
+      {
+        "id": "word-76",
+        "jp": "はえる",
+        "kanji": "生える",
+        "romaji": "haeru",
+        "vi": "(cỏ, cây, lông, răng) mọc lên; 草が生える",
+        "audio": null
+      },
+      {
+        "id": "word-77",
+        "jp": "くさとり",
+        "kanji": "草取り",
+        "romaji": "kusatori",
+        "vi": "việc nhổ cỏ dại; 庭の草取り",
+        "audio": null
+      },
+      {
+        "id": "word-78",
+        "jp": "くま",
+        "kanji": "熊",
+        "romaji": "kuma",
+        "vi": "con gấu; {熊|くま}が出る: gấu xuất hiện (gần nhà dân)",
+        "audio": null
+      },
+      {
+        "id": "word-79",
+        "jp": "むれ",
+        "kanji": "群れ",
+        "romaji": "mure",
+        "vi": "đàn, bầy; 鳥の{群|む}れ",
+        "audio": null
+      },
+      {
+        "id": "word-80",
+        "jp": "す",
+        "kanji": "巣",
+        "romaji": "su",
+        "vi": "tổ (chim, ong, kiến); 鳥が{巣|す}を作る",
+        "audio": null
+      },
+      {
+        "id": "word-81",
+        "jp": "せつでん",
+        "kanji": "節電",
+        "romaji": "setsuden",
+        "vi": "sự tiết kiệm điện; {節電|せつでん}する",
+        "audio": null
+      },
+      {
+        "id": "word-82",
+        "jp": "でんりょく",
+        "kanji": "電力",
+        "romaji": "denryoku",
+        "vi": "điện năng, điện lực; 電力が足りない、電力会社",
+        "audio": null
+      },
+      {
+        "id": "word-83",
+        "jp": "たいようこう",
+        "kanji": "太陽光",
+        "romaji": "taiyoukou",
+        "vi": "ánh sáng mặt trời; 太陽光パネル: tấm pin mặt trời、太陽光発電",
+        "image": "/icons/vocab/sun.svg",
+        "audio": null
+      },
+      {
+        "id": "word-84",
+        "jp": "しょうひ",
+        "kanji": "消費",
+        "romaji": "shouhi",
+        "vi": "sự tiêu thụ, tiêu dùng; 電気を消費する、消費者",
+        "audio": null
+      },
+      {
+        "id": "word-85",
+        "jp": "ねんりょう",
+        "kanji": "燃料",
+        "romaji": "nenryou",
+        "vi": "nhiên liệu (xăng, dầu, khí đốt)",
+        "audio": null
+      },
+      {
+        "id": "word-86",
+        "jp": "はいしゅつ",
+        "kanji": "排出",
+        "romaji": "haishutsu",
+        "vi": "sự thải ra; {二酸化炭素|にさんかたんそ}を{排出|はいしゅつ}する、{排出|はいしゅつ}{量|りょう}",
+        "audio": null
+      },
+      {
+        "id": "word-87",
+        "jp": "しょうエネ",
+        "kanji": "省エネ",
+        "romaji": "shouene",
+        "vi": "tiết kiệm năng lượng; {省|しょう}エネのエアコン",
+        "audio": null
+      },
+      {
+        "id": "word-88",
+        "jp": "はつでん",
+        "kanji": "発電",
+        "romaji": "hatsuden",
+        "vi": "sự phát điện; 発電する、発電所",
+        "audio": null
+      },
+      {
+        "id": "word-89",
+        "jp": "でんきだい",
+        "kanji": "電気代",
+        "romaji": "denkidai",
+        "vi": "tiền điện; 電気代が上がる",
+        "audio": null
+      },
+      {
+        "id": "word-90",
+        "jp": "せんぷうき",
+        "kanji": "扇風機",
+        "romaji": "senpuuki",
+        "vi": "quạt điện",
+        "audio": null
+      },
+      {
+        "id": "word-91",
+        "jp": "せきゆ",
+        "kanji": "石油",
+        "romaji": "sekiyu",
+        "vi": "dầu mỏ; dầu hỏa (để sưởi)",
+        "audio": null
+      },
+      {
+        "id": "word-92",
+        "jp": "ふうりょく",
+        "kanji": "風力",
+        "romaji": "fuuryoku",
+        "vi": "sức gió; 風力発電: điện gió",
+        "audio": null
+      },
+      {
+        "id": "word-93",
+        "jp": "むだ",
+        "kanji": "無駄",
+        "romaji": "muda",
+        "vi": "lãng phí, vô ích; 電気を{無駄|むだ}にする、{無駄|むだ}な時間",
+        "audio": null
+      },
+      {
+        "id": "word-94",
+        "jp": "ちくでんち",
+        "kanji": "蓄電池",
+        "romaji": "chikudenchi",
+        "vi": "bộ lưu điện, pin tích điện (để dùng khi mất điện, ban đêm)",
+        "audio": null
+      },
+      {
+        "id": "word-95",
+        "jp": "こうりつ",
+        "kanji": "効率",
+        "romaji": "kouritsu",
+        "vi": "hiệu suất; {効率|こうりつ}がいい、{効率|こうりつ}よく",
+        "audio": null
+      },
+      {
+        "id": "word-96",
+        "jp": "ひよけ",
+        "kanji": "日よけ",
+        "romaji": "hiyoke",
+        "vi": "vật che nắng (mành, rèm ngoài cửa sổ); 日よけをつける",
+        "audio": null
+      }
+    ],
+    "grammar": [
+      {
+        "id": "keeps-getting",
+        "pattern": "〜一方だ",
+        "vi": "Ngày càng … (thay đổi theo một chiều, thường là xấu)",
+        "explain": "Cách nối: Vる + 一方だ (増える一方だ、悪くなる一方だ). Đọc là いっぽうだ. Nghĩa: một thay đổi cứ tiếp diễn theo một chiều, không dừng lại, không quay ngược; phần lớn là chiều xấu, đáng lo (ごみが増える一方だ、森林が{減|へ}る一方だ). Chỉ đi với động từ chỉ thay đổi (増える、{減|へ}る、上がる、下がる、〜くなる、〜になる、進む); không đi với động từ hành động hay trạng thái (食べる一方だ、ある一方だ là sai). Khác 〜てくる／〜ていく (bài 11): てくる／ていく chỉ thay đổi dần dần một cách trung tính, tốt xấu đều dùng; 一方だ nhấn \"cứ thế mãi\" và thường kèm sự lo lắng. Gần nghĩa Vる + ばかりだ (悪くなるばかりだ). Chú ý: 〜一方(で) (trong khi, mặt khác) là mẫu khác. Dùng cả khi nói lẫn viết, hơi cứng.",
+        "examples": [
+          {
+            "jp": "{温暖化|おんだんか}が進んで、夏の暑さは{厳|きび}しくなる一方だ。",
+            "vi": "Trái đất nóng lên, cái nóng mùa hè ngày càng gay gắt.",
+            "audio": null
+          },
+          {
+            "jp": "観光客が増えて、この{島|しま}の海のごみは増える一方だ。",
+            "vi": "Khách du lịch tăng lên nên rác ở biển của hòn đảo này cứ nhiều thêm mãi.",
+            "audio": null
+          },
+          {
+            "jp": "エアコンを使う時間が長くなって、電気代は上がる一方だ。",
+            "vi": "Thời gian dùng điều hòa dài ra nên tiền điện cứ tăng lên mãi.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "risk-of",
+        "pattern": "〜おそれがある",
+        "vi": "Có nguy cơ … (trang trọng)",
+        "explain": "Cách nối: Vる + おそれがある (あふれるおそれがある); N + の + おそれがある ({津波|つなみ}のおそれがある); cũng gặp Vない + おそれがある (間に合わないおそれがある). Nghĩa: có khả năng một điều xấu sẽ xảy ra. Chỉ dùng cho điều xấu, điều đáng lo; không nói 晴れるおそれがある. Rất hay gặp trong dự báo thời tiết, tin tức, thông báo, hướng dẫn an toàn. Khác 〜かもしれない (N4): かもしれない chỉ khả năng nói chung, tốt hay xấu đều được (明日は晴れるかもしれない), dùng hằng ngày; おそれがある trang trọng, khách quan, chỉ cho nguy cơ. Không dùng cho việc người nói định làm theo ý mình (明日わたしは会社を休むおそれがある là sai; nói 休むかもしれない). Văn viết, trang trọng.",
+        "examples": [
+          {
+            "jp": "大雨が続いているため、{土砂崩|どしゃくず}れが起きるおそれがある。",
+            "vi": "Vì mưa lớn kéo dài nên có nguy cơ xảy ra sạt lở đất.",
+            "audio": null
+          },
+          {
+            "jp": "この{地域|ちいき}では、{地震|じしん}のあとに{津波|つなみ}のおそれがあります。",
+            "vi": "Ở khu vực này, sau động đất có nguy cơ sóng thần.",
+            "audio": null
+          },
+          {
+            "jp": "このまま{温暖化|おんだんか}が進むと、多くの生き物が{絶滅|ぜつめつ}するおそれがある。",
+            "vi": "Nếu trái đất cứ tiếp tục nóng lên, nhiều sinh vật có nguy cơ tuyệt chủng.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "must-be",
+        "pattern": "〜に違いない",
+        "vi": "Chắc chắn là …",
+        "explain": "Cách nối: thể thường + に違いない; với danh từ và tính từ đuôi な thì bỏ だ: 雨に違いない、静かに違いない; 降るに違いない、降ったに違いない、暑いに違いない. Đọc là にちがいない. Nghĩa: người nói tin chắc rằng điều đó đúng; niềm tin này có thể đến từ cảm giác, trực giác, không cần căn cứ rõ ràng. Khác 〜はずだ (N4): はずだ là suy luận logic từ căn cứ khách quan như lịch trình, quy tắc, tính toán (飛行機は三時に着いたから、もう家にいるはずだ); に違いない nghiêng về cảm nhận chủ quan, mạnh mẽ của người nói. Hơi cứng, hay gặp trong văn viết, tiểu thuyết; khi nói chuyện thường dùng きっと〜と思う／〜だろう.",
+        "examples": [
+          {
+            "jp": "空が急に暗くなってきた。もうすぐ夕立が来るに違いない。",
+            "vi": "Trời bỗng tối sầm lại. Chắc chắn sắp có mưa rào.",
+            "audio": null
+          },
+          {
+            "jp": "川の水がこんなに{濁|にご}っているのは、昨日の大雨のせいに違いない。",
+            "vi": "Nước sông đục thế này, chắc chắn là do trận mưa lớn hôm qua.",
+            "audio": null
+          },
+          {
+            "jp": "{畑|はたけ}の野菜が食べられている。夜の間に野生の動物が来たに違いない。",
+            "vi": "Rau ngoài ruộng bị ăn mất. Chắc chắn đêm qua có thú hoang đến.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "due-to",
+        "pattern": "〜ため(に)（原因）",
+        "vi": "Do …, vì … (văn viết)",
+        "explain": "Cách nối: Vる／Vた + ため(に) (降ったため); Aい + ため (暑いため); Aな + な + ため (危険なため); N + の + ため (大雨のため). Nghĩa: nêu nguyên nhân dẫn đến một kết quả, kết quả thường là sự việc đã xảy ra hay tình trạng khách quan (大雨のため、電車が止まった). Rất hay gặp trong tin tức, thông báo (工事のため、通れません). Vế sau thường không phải lời nhờ, mệnh lệnh, lời rủ; muốn nhờ thì dùng ので (雨なので、{傘|かさ}を持っていってください). Khác ために chỉ mục đích (N4): mục đích đi với động từ ý chí ở thể từ điển và chủ ngữ hai vế giống nhau (電気代を{減|へ}らすために、{扇風機|せんぷうき}を使う); nguyên nhân thì đi được với Vた, tính từ, động từ không ý chí (雨が降ったため、試合が中止になった). Khác から／ので: hai từ này dùng khi nói hằng ngày; ため cứng, khách quan.",
+        "examples": [
+          {
+            "jp": "大雨のため、今日は一部の電車が止まっている。",
+            "vi": "Do mưa lớn, hôm nay một số tuyến tàu đang ngừng chạy.",
+            "audio": null
+          },
+          {
+            "jp": "今年の夏は{気温|きおん}が高かったため、{熱中症|ねっちゅうしょう}で病院に運ばれた人が多かった。",
+            "vi": "Vì mùa hè năm nay nhiệt độ cao nên nhiều người bị đưa vào viện do say nắng.",
+            "audio": null
+          },
+          {
+            "jp": "台風が近づいているため、明日の花火大会は中止します。",
+            "vi": "Do bão đang đến gần, lễ hội pháo hoa ngày mai sẽ bị hủy.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "judging-from",
+        "pattern": "〜ことから",
+        "vi": "Từ việc … (mà suy ra, mà đặt tên)",
+        "explain": "Cách nối: thể thường + ことから: Vる／Vた／Vている + ことから; Aい + ことから; Aな + な／である + ことから; N + である + ことから. Có hai nghĩa. (1) Lấy một sự việc quan sát được làm căn cứ để suy ra kết luận; vế sau hay là 〜と分かる、〜と考えられる、〜ようだ (道がぬれていることから、夜に雨が降ったと分かる). (2) Nói lý do, nguồn gốc của một tên gọi; vế sau là 〜と呼ばれる、〜と名付けられた. Khác から／ので: から nêu lý do nói chung; ことから nhấn rằng đó là dấu hiệu, căn cứ khách quan, không dùng cho lý do của hành động có chủ ý (疲れたことから、早く寝た là không tự nhiên). Văn viết, giải thích, bài báo.",
+        "examples": [
+          {
+            "jp": "道路がぬれていることから、夜の間に雨が降ったと分かる。",
+            "vi": "Từ việc mặt đường ướt, có thể biết là đêm qua trời mưa.",
+            "audio": null
+          },
+          {
+            "jp": "鳴き声が「カッコー」と聞こえることから、この鳥はカッコウと呼ばれている。",
+            "vi": "Vì tiếng kêu nghe như \"cúc cu\" nên loài chim này được gọi là kakkou (chim cu cu).",
+            "audio": null
+          },
+          {
+            "jp": "川に魚が戻ってきたことから、水がきれいになったと考えられる。",
+            "vi": "Từ việc cá đã quay lại sông, có thể cho rằng nước đã sạch hơn.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "compared-with",
+        "pattern": "〜に比べて",
+        "vi": "So với …",
+        "explain": "Cách nối: N + に{比|くら}べて (去年に{比|くら}べて); V thể thường + の + に{比|くら}べて (歩くのに{比|くら}べて). Đọc là にくらべて; cũng nói 〜に{比|くら}べると、〜と{比|くら}べて. Nghĩa: lấy N làm chuẩn để nói A khác N thế nào (nhiều hơn, ít hơn, nóng hơn…): 今年の夏は去年に{比|くら}べて暑い. Hay dùng khi nói về số liệu, thay đổi theo thời gian (十年前に{比|くら}べて、{猛暑日|もうしょび}が増えた). Khác より (N5): より là cách so sánh đơn giản, dùng hằng ngày (AはBより暑い); に{比|くら}べて trang trọng hơn, hay đứng đầu câu như một khung so sánh, và vế sau cần thể hiện sự khác biệt (多い、少ない、増えた…), không dùng để so sánh rằng hai thứ giống nhau. Dùng cả khi nói lẫn viết, nhất là trong báo cáo, tin tức.",
+        "examples": [
+          {
+            "jp": "今年の{梅雨|つゆ}は、平年に{比|くら}べて雨が少なかった。",
+            "vi": "Mùa mưa năm nay mưa ít hơn so với mọi năm.",
+            "audio": null
+          },
+          {
+            "jp": "東京では、五十年前に{比|くら}べて{猛暑日|もうしょび}がずいぶん増えた。",
+            "vi": "Ở Tokyo, số ngày nắng nóng gay gắt đã tăng nhiều so với năm mươi năm trước.",
+            "audio": null
+          },
+          {
+            "jp": "LEDの電球は、古い電球に{比|くら}べて、使う電気がずっと少ない。",
+            "vi": "Bóng đèn LED tốn điện ít hơn nhiều so với bóng đèn kiểu cũ.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "based-on",
+        "pattern": "〜をもとに(して)",
+        "vi": "Dựa trên …",
+        "explain": "Cách nối: N + をもとに(して) + V (データをもとに予想する); N + をもとにした + N (事実をもとにした映画). Nghĩa: lấy N làm tư liệu, chất liệu, căn cứ để làm ra hay quyết định một thứ khác; vế sau thường là động từ tạo ra, phán đoán: 作る、書く、決める、予想する、考える. Khác 〜によって: によって chỉ phương tiện, nguyên nhân hay \"tùy theo\"; をもとに nhấn N là nguồn gốc, nền tảng của sản phẩm. Khác 〜を中心に (bài 7): を中心に là lấy N làm trọng tâm. Gần nghĩa 〜に{基|もと}づいて (N2), nhưng に{基|もと}づいて nhấn việc làm đúng theo căn cứ, quy định. Dùng nhiều trong văn viết, báo cáo, cả khi nói lịch sự.",
+        "examples": [
+          {
+            "jp": "{気象庁|きしょうちょう}は、過去のデータをもとに、今年の夏の天気を予想している。",
+            "vi": "Cục Khí tượng dự báo thời tiết mùa hè năm nay dựa trên dữ liệu trước đây.",
+            "audio": null
+          },
+          {
+            "jp": "この小説は、作者が子どものころに経験した大きな{地震|じしん}をもとに書かれた。",
+            "vi": "Cuốn tiểu thuyết này được viết dựa trên trận động đất lớn mà tác giả trải qua hồi nhỏ.",
+            "audio": null
+          },
+          {
+            "jp": "市は、住民の意見をもとにして、ごみの出し方のルールを決めた。",
+            "vi": "Thành phố đã quyết định quy tắc đổ rác dựa trên ý kiến của người dân.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "covered-in",
+        "pattern": "〜だらけ",
+        "vi": "Đầy …, toàn là … (thứ không tốt)",
+        "explain": "Cách nối: N + だらけ (ごみだらけ、{泥|どろ}だらけ、間違いだらけ); dùng như danh từ: ごみだらけだ、ごみだらけの公園、ごみだらけになる. Nghĩa: có quá nhiều một thứ không tốt, đến mức thấy khó chịu; hoặc bị phủ đầy bề mặt ({泥|どろ}だらけの靴、{傷|きず}だらけの手). Hầu như chỉ dùng cho thứ tiêu cực; không nói 花だらけの庭 khi muốn khen. Khác Nばかり (N4): ばかり là \"toàn là\" một cách trung tính, dùng được cả cho điều tốt (おいしい物ばかり), và còn đi sau động từ (遊んでばかりいる); だらけ chỉ đi sau danh từ và thường mang ý chê. Hay dùng khi nói và trong văn viết thông thường; trang trọng hơn thì nói 〜がたくさんある、〜で{汚|よご}れている.",
+        "examples": [
+          {
+            "jp": "{久|ひさ}しぶりに物置を開けたら、中はほこりだらけだった。",
+            "vi": "Lâu lắm mới mở nhà kho, bên trong toàn là bụi.",
+            "audio": null
+          },
+          {
+            "jp": "雨の中で草取りをしたので、靴が{泥|どろ}だらけだ。",
+            "vi": "Vì nhổ cỏ dưới trời mưa nên giày tôi lấm đầy bùn.",
+            "audio": null
+          },
+          {
+            "jp": "昔はごみだらけだったこの川も、今は魚が泳ぐほどきれいになった。",
+            "vi": "Con sông ngày xưa đầy rác này, giờ đã sạch đến mức cá bơi được.",
+            "audio": null
+          }
+        ]
+      }
+    ],
+    "slides": [
+      {
+        "id": "title",
+        "type": "title",
+        "jp": "{第|だい}１２{課|か}　{環境|かんきょう}と自然",
+        "vi": "Bài 12 · Môi trường và thiên nhiên"
+      },
+      {
+        "id": "weather-1",
+        "type": "vocab",
+        "refs": ["word-1", "word-2", "word-3", "word-4", "word-5", "word-6", "word-7", "word-8"]
+      },
+      {
+        "id": "weather-2",
+        "type": "vocab",
+        "refs": [
+          "word-9",
+          "word-10",
+          "word-11",
+          "word-12",
+          "word-13",
+          "word-14",
+          "word-15",
+          "word-16"
+        ]
+      },
+      {
+        "id": "disaster-1",
+        "type": "vocab",
+        "refs": [
+          "word-17",
+          "word-18",
+          "word-19",
+          "word-20",
+          "word-21",
+          "word-22",
+          "word-23",
+          "word-24"
+        ]
+      },
+      {
+        "id": "disaster-2",
+        "type": "vocab",
+        "refs": [
+          "word-25",
+          "word-26",
+          "word-27",
+          "word-28",
+          "word-29",
+          "word-30",
+          "word-31",
+          "word-32"
+        ]
+      },
+      {
+        "id": "recycle-1",
+        "type": "vocab",
+        "refs": [
+          "word-33",
+          "word-34",
+          "word-35",
+          "word-36",
+          "word-37",
+          "word-38",
+          "word-39",
+          "word-40"
+        ]
+      },
+      {
+        "id": "recycle-2",
+        "type": "vocab",
+        "refs": [
+          "word-41",
+          "word-42",
+          "word-43",
+          "word-44",
+          "word-45",
+          "word-46",
+          "word-47",
+          "word-48"
+        ]
+      },
+      {
+        "id": "pollution-1",
+        "type": "vocab",
+        "refs": [
+          "word-49",
+          "word-50",
+          "word-51",
+          "word-52",
+          "word-53",
+          "word-54",
+          "word-55",
+          "word-56"
+        ]
+      },
+      {
+        "id": "pollution-2",
+        "type": "vocab",
+        "refs": [
+          "word-57",
+          "word-58",
+          "word-59",
+          "word-60",
+          "word-61",
+          "word-62",
+          "word-63",
+          "word-64"
+        ]
+      },
+      {
+        "id": "nature-1",
+        "type": "vocab",
+        "refs": [
+          "word-65",
+          "word-66",
+          "word-67",
+          "word-68",
+          "word-69",
+          "word-70",
+          "word-71",
+          "word-72"
+        ]
+      },
+      {
+        "id": "nature-2",
+        "type": "vocab",
+        "refs": [
+          "word-73",
+          "word-74",
+          "word-75",
+          "word-76",
+          "word-77",
+          "word-78",
+          "word-79",
+          "word-80"
+        ]
+      },
+      {
+        "id": "energy-1",
+        "type": "vocab",
+        "refs": [
+          "word-81",
+          "word-82",
+          "word-83",
+          "word-84",
+          "word-85",
+          "word-86",
+          "word-87",
+          "word-88"
+        ]
+      },
+      {
+        "id": "energy-2",
+        "type": "vocab",
+        "refs": [
+          "word-89",
+          "word-90",
+          "word-91",
+          "word-92",
+          "word-93",
+          "word-94",
+          "word-95",
+          "word-96"
+        ]
+      },
+      {
+        "id": "kanji",
+        "type": "table",
+        "title": "Kanji của bài (1/2)",
+        "columns": ["Chữ và âm Hán Việt", "Từ", "Cách đọc"],
+        "rows": [
+          ["草 · Thảo", "草、草花、草原", "くさ、くさばな、そうげん"],
+          ["葉 · Diệp", "葉、落ち葉、言葉", "は、おちば、ことば"],
+          ["流 · Lưu", "流れる、流す、流れ込む", "ながれる、ながす、ながれこむ"],
+          ["煙 · Yên", "煙、煙い", "けむり、けむい"],
+          ["候 · Hậu", "気候、天候", "きこう、てんこう"],
+          ["浮 · Phù", "浮く、浮かぶ", "うく、うかぶ"],
+          ["吹 · Xuy", "吹く、吹雪", "ふく、ふぶき"],
+          ["残 · Tàn", "残る、残す、食べ残し", "のこる、のこす、たべのこし"],
+          ["然 · Nhiên", "自然、天然、全然", "しぜん、てんねん、ぜんぜん"],
+          ["無 · Vô", "無事、無理、無料", "ぶじ、むり、むりょう"],
+          ["害 · Hại", "公害、有害、水害", "こうがい、ゆうがい、すいがい"]
+        ]
+      },
+      {
+        "id": "kanji-2",
+        "type": "table",
+        "title": "Kanji của bài (2/2)",
+        "columns": ["Chữ và âm Hán Việt", "Từ", "Cách đọc"],
+        "rows": [
+          ["深 · Thâm", "深い、深刻", "ふかい、しんこく"],
+          ["因 · Nhân", "原因", "げんいん"],
+          ["果 · Quả", "果物、成果、果たす", "くだもの、せいか、はたす"],
+          ["破 · Phá", "破る、破れる、破産", "やぶる、やぶれる、はさん"],
+          ["絶 · Tuyệt", "絶対、絶えず", "ぜったい、たえず"],
+          ["積 · Tích", "積む、積もる", "つむ、つもる"],
+          ["程 · Trình", "程度", "ていど"],
+          ["平 · Bình", "平年、平和", "へいねん、へいわ"],
+          ["差 · Sai", "差、時差、交差点", "さ、じさ、こうさてん"],
+          ["静 · Tĩnh", "静か、冷静", "しずか、れいせい"],
+          ["未 · Vị", "未来、未満", "みらい、みまん"]
+        ]
+      },
+      {
+        "id": "slide-keeps-getting",
+        "type": "grammar",
+        "ref": "keeps-getting"
+      },
+      {
+        "id": "example-keeps-getting",
+        "type": "example",
+        "ref": "keeps-getting",
+        "reveal": true
+      },
+      {
+        "id": "slide-risk-of",
+        "type": "grammar",
+        "ref": "risk-of"
+      },
+      {
+        "id": "example-risk-of",
+        "type": "example",
+        "ref": "risk-of",
+        "reveal": true
+      },
+      {
+        "id": "slide-must-be",
+        "type": "grammar",
+        "ref": "must-be"
+      },
+      {
+        "id": "example-must-be",
+        "type": "example",
+        "ref": "must-be",
+        "reveal": true
+      },
+      {
+        "id": "slide-due-to",
+        "type": "grammar",
+        "ref": "due-to"
+      },
+      {
+        "id": "example-due-to",
+        "type": "example",
+        "ref": "due-to",
+        "reveal": true
+      },
+      {
+        "id": "slide-judging-from",
+        "type": "grammar",
+        "ref": "judging-from"
+      },
+      {
+        "id": "example-judging-from",
+        "type": "example",
+        "ref": "judging-from",
+        "reveal": true
+      },
+      {
+        "id": "slide-compared-with",
+        "type": "grammar",
+        "ref": "compared-with"
+      },
+      {
+        "id": "example-compared-with",
+        "type": "example",
+        "ref": "compared-with",
+        "reveal": true
+      },
+      {
+        "id": "slide-based-on",
+        "type": "grammar",
+        "ref": "based-on"
+      },
+      {
+        "id": "example-based-on",
+        "type": "example",
+        "ref": "based-on",
+        "reveal": true
+      },
+      {
+        "id": "slide-covered-in",
+        "type": "grammar",
+        "ref": "covered-in"
+      },
+      {
+        "id": "example-covered-in",
+        "type": "example",
+        "ref": "covered-in",
+        "reveal": true
+      },
+      {
+        "id": "contrast",
+        "type": "table",
+        "title": "Phân biệt các mẫu dễ nhầm",
+        "columns": ["Mẫu", "Ý chính", "Ví dụ"],
+        "rows": [
+          [
+            "〜一方だ",
+            "Thay đổi cứ tiếp diễn một chiều, thường xấu; chỉ đi với động từ chỉ thay đổi",
+            "ごみが増える一方だ。"
+          ],
+          [
+            "〜てくる／〜ていく",
+            "Thay đổi dần dần, trung tính (tốt, xấu đều được)",
+            "町がきれいになってきた。"
+          ],
+          [
+            "〜おそれがある",
+            "Nguy cơ xảy ra điều xấu; trang trọng (tin tức, thông báo)",
+            "{土砂崩|どしゃくず}れのおそれがある。"
+          ],
+          [
+            "〜かもしれない",
+            "Khả năng nói chung, tốt hay xấu đều được; văn nói",
+            "あしたは晴れるかもしれない。"
+          ],
+          [
+            "〜に違いない",
+            "Người nói tin chắc, có thể chỉ từ cảm giác",
+            "部屋が暗い。もう寝たに違いない。"
+          ],
+          [
+            "〜はずだ",
+            "Suy luận logic từ căn cứ (lịch, quy tắc, tính toán)",
+            "{荷物|にもつ}は今日{届|とど}くはずだ。"
+          ],
+          [
+            "〜ため(に)（原因）",
+            "Nguyên nhân; văn viết; vế sau là sự việc, không nhờ vả",
+            "大雨のため、電車が止まった。"
+          ],
+          [
+            "〜ために（{目的|もくてき}）",
+            "Mục đích; động từ ý chí ở thể từ điển",
+            "電気代を{減|へ}らすために、{扇風機|せんぷうき}を使う。"
+          ],
+          [
+            "〜ことから",
+            "Căn cứ để suy ra; nguồn gốc tên gọi",
+            "道がぬれていることから、雨が降ったと分かる。"
+          ],
+          [
+            "〜に{比|くら}べて／〜より",
+            "Lấy N làm chuẩn so sánh (trang trọng) ／ so sánh đơn giản",
+            "去年に{比|くら}べて暑い／去年より暑い。"
+          ],
+          [
+            "〜をもとに",
+            "Lấy N làm tư liệu, căn cứ để làm ra, phán đoán",
+            "データをもとに予想する。"
+          ],
+          [
+            "〜だらけ／Nばかり",
+            "Đầy thứ không tốt, chỉ sau N ／ toàn là, trung tính",
+            "{泥|どろ}だらけの靴／野菜ばかりの料理"
+          ]
+        ]
+      },
+      {
+        "id": "reading-evac",
+        "type": "note",
+        "title": "Đọc thông báo của thành phố: nơi sơ tán và đồ cần chuẩn bị",
+        "body": "【{災害|さいがい}に備えて、{避難所|ひなんじょ}を確かめましょう】\n　大きな{地震|じしん}や大雨のときは、市内の小学校と中学校が{避難所|ひなんじょ}になります。家から一番近い{避難所|ひなんじょ}と、そこまでの安全な道を、家族で確かめておいてください。\n　川の近くや低い土地に住んでいる方は、大雨のときに家が{浸水|しんすい}するおそれがあります。市から「{避難|ひなん}指示」が出たら、すぐに{避難|ひなん}してください。\n＜{非常|ひじょう}持ち出し{袋|ふくろ}に入れておくもの＞\n水、{非常食|ひじょうしょく}、{懐中電灯|かいちゅうでんとう}、ふだん飲んでいる薬、スマホの{充電器|じゅうでんき}\n※水（１人１日３リットル）と食べ物は、少なくとも３日分を用意しておきましょう。\n※{避難所|ひなんじょ}の場所は、これまでどおり市のホームページで確かめられます。今年からは、市の{防災|ぼうさい}アプリでも見られるようになりました。\n\nKhi nào phải sơ tán ngay? Túi đồ khẩn cấp cần có gì, nước và đồ ăn chuẩn bị bao nhiêu? Năm nay có gì mới, điều gì vẫn như cũ?"
+      },
+      {
+        "id": "reading-gomi",
+        "type": "table",
+        "title": "Đọc bảng số liệu: lượng rác của みどり市 theo từng năm",
+        "columns": [
+          "年度",
+          "{燃|も}やすごみ（トン）",
+          "{資源|しげん}ごみ（トン）",
+          "{粗大|そだい}ごみ（トン）",
+          "合計（トン）",
+          "１人１日あたり"
+        ],
+        "rows": [
+          ["２０２２年度", "２６，１６０", "５，９００", "９００", "３２，９６０", "９１２グラム"],
+          ["２０２３年度", "２５，４１０", "５，９５０", "９５０", "３２，３１０", "８９７グラム"],
+          [
+            "２０２４年度",
+            "２４，６５０",
+            "６，１００",
+            "１，０００",
+            "３１，７５０",
+            "８８４グラム"
+          ],
+          [
+            "２０２５年度",
+            "２３，９９０",
+            "６，１５０",
+            "１，０５０",
+            "３１，１９０",
+            "８７１グラム"
+          ],
+          [
+            "２０２６年度",
+            "２３，４２０",
+            "６，２５０",
+            "１，１００",
+            "３０，７７０",
+            "８６２グラム"
+          ]
+        ]
+      },
+      {
+        "id": "reading-gomi-notes",
+        "type": "note",
+        "title": "Bảng số liệu (tiếp): mục tiêu và quy tắc mới",
+        "body": "・市の{目標|もくひょう}：２０２８年度までに、１人１日あたりのごみの{量|りょう}を８５０グラム以下にすること。\n・{燃|も}やすごみの約４割は生ごみです。生ごみは、水をよく切ってから出してください。\n・２０２７年１０月から、プラスチック{製品|せいひん}（おもちゃ、ハンガー、バケツなど）は、{燃|も}やすごみではなく、{資源|しげん}ごみとして出してください。\n・{資源|しげん}ごみの収集日は、これまでどおり毎週水曜日です。\n・長さが５０センチ以上のものは{粗大|そだい}ごみです。電話かインターネットで申し込んでください（有料）。\n\nLoại rác nào giảm, loại nào tăng qua các năm? Năm 2026 còn cách mục tiêu bao nhiêu gam? Từ tháng 10/2027, đồ nhựa bỏ vào ngày nào, điều gì vẫn giữ nguyên?"
+      },
+      {
+        "id": "reading-bags",
+        "type": "note",
+        "title": "Đọc ý kiến bạn đọc: túi ni lông và túi mua sắm riêng",
+        "body": "レジ{袋|ぶくろ}とマイバッグ　大学生（２０歳）\n　２０２０年にレジ{袋|ぶくろ}が有料になってから、わたしもマイバッグを持ち歩くようになった。初めは面倒だったが、今では忘れることはほとんどない。\n　ただ、最近気になっていることがある。マイバッグを何{枚|まい}も買って、ほとんど使わないまま家に置いている人が少なくないのだ。{布|ぬの}のバッグは、作るときにレジ{袋|ぶくろ}よりずっと多くの{資源|しげん}を使う。そのため、何十回も使わなければ、かえって{環境|かんきょう}への{負担|ふたん}が大きくなると言われている。\n　大切なのは、レジ{袋|ぶくろ}を使わないことそのものではなく、一つの物を長く使うことだと思う。わたしは、高校生のときに母にもらったバッグを、破れるまで使い続けるつもりだ。\n\nTừ năm 2020 điều gì thay đổi? Người viết lo ngại điều gì về túi mua sắm riêng? Theo người viết, điều gì mới thật sự quan trọng?"
+      },
+      {
+        "id": "dialogue",
+        "type": "dialogue",
+        "title": "Hỏi hàng xóm cách phân loại rác",
+        "reveal": false,
+        "lines": [
+          {
+            "speaker": "Minh",
+            "jp": "山本さん、すみません。このペットボトル、どの日に出せばいいですか。",
+            "vi": "Bác Yamamoto ơi, cho cháu hỏi. Chai nhựa này thì bỏ vào ngày nào ạ?"
+          },
+          {
+            "speaker": "山本",
+            "jp": "ペットボトルは{資源|しげん}ごみだから、水曜日ね。キャップとラベルを外して、中を軽く洗ってから出してね。",
+            "vi": "Chai nhựa là rác tài nguyên nên bỏ vào thứ Tư. Cháu tháo nắp và nhãn ra, tráng qua bên trong rồi hãy bỏ nhé."
+          },
+          {
+            "speaker": "Minh",
+            "jp": "キャップも外すんですか。",
+            "vi": "Cả nắp cũng phải tháo ạ?"
+          },
+          {
+            "speaker": "山本",
+            "jp": "そう。キャップとラベルはプラスチックだから、別に出すの。{混|ま}ざっていると、リサイクルしにくくなるんだって。",
+            "vi": "Ừ. Nắp và nhãn là nhựa nên bỏ riêng. Nghe nói lẫn vào nhau thì khó tái chế lắm."
+          },
+          {
+            "speaker": "Minh",
+            "jp": "そうなんですね。ベトナムに{比|くら}べて、日本はごみの分け方が{細|こま}かくて、まだよく間違えてしまいます。",
+            "vi": "Ra vậy ạ. So với Việt Nam, ở Nhật cách phân loại rác chi tiết quá, cháu vẫn hay nhầm."
+          },
+          {
+            "speaker": "山本",
+            "jp": "最初はみんなそうよ。この前、ごみ置き場がカラスに{荒|あ}らされて、生ごみだらけになっていたの。{袋|ふくろ}はしっかり閉めてね。",
+            "vi": "Lúc đầu ai cũng vậy mà. Hôm trước chỗ để rác bị quạ bới, rác thực phẩm vương vãi khắp nơi. Cháu nhớ buộc chặt túi nhé."
+          },
+          {
+            "speaker": "Minh",
+            "jp": "はい。それと、ごみを出すのは朝ですよね。",
+            "vi": "Vâng ạ. Còn nữa, bỏ rác là vào buổi sáng phải không ạ?"
+          },
+          {
+            "speaker": "山本",
+            "jp": "ええ、朝八時までにね。前の晩に出すと、またカラスに{荒|あ}らされるおそれがあるから。",
+            "vi": "Ừ, trước 8 giờ sáng. Bỏ từ tối hôm trước thì lại có nguy cơ bị quạ bới đấy."
+          }
+        ]
+      },
+      {
+        "id": "dialogue-bousai",
+        "type": "dialogue",
+        "title": "Chuẩn bị túi đồ phòng thiên tai",
+        "reveal": false,
+        "lines": [
+          {
+            "speaker": "Aoi",
+            "jp": "ランさん、{非常|ひじょう}持ち出し{袋|ふくろ}って、もう用意してある？",
+            "vi": "Lan ơi, cậu đã chuẩn bị túi đồ khẩn cấp chưa?"
+          },
+          {
+            "speaker": "Lan",
+            "jp": "ううん、まだ。ベトナムでは{地震|じしん}がほとんどないから、何を入れたらいいか分からなくて。",
+            "vi": "Chưa. Ở Việt Nam hầu như không có động đất nên tớ chẳng biết cho gì vào."
+          },
+          {
+            "speaker": "Aoi",
+            "jp": "まずは水と{非常食|ひじょうしょく}かな。水は一人一日三リットルぐらい必要なんだって。",
+            "vi": "Trước hết chắc là nước và đồ ăn dự trữ. Nghe nói mỗi người một ngày cần khoảng ba lít nước."
+          },
+          {
+            "speaker": "Lan",
+            "jp": "三日分だと、九リットルか。けっこう重いね。",
+            "vi": "Ba ngày thì chín lít à. Nặng phết nhỉ."
+          },
+          {
+            "speaker": "Aoi",
+            "jp": "だから、持ち出し{袋|ふくろ}には少しだけ入れて、残りは家に置いておくといいよ。それから、{懐中電灯|かいちゅうでんとう}と電池、薬、スマホの{充電器|じゅうでんき}も。",
+            "vi": "Vì thế cho một ít vào túi thôi, phần còn lại để ở nhà là được. Thêm đèn pin, pin, thuốc và cục sạc điện thoại nữa."
+          },
+          {
+            "speaker": "Lan",
+            "jp": "{避難所|ひなんじょ}の場所も確かめておかなきゃ。うちのアパートは川のすぐそばだから、大雨のときは{浸水|しんすい}するおそれがあるし。",
+            "vi": "Phải xem trước nơi sơ tán ở đâu nữa. Nhà tớ sát ngay bờ sông, mưa lớn có nguy cơ bị ngập."
+          },
+          {
+            "speaker": "Aoi",
+            "jp": "市の{防災|ぼうさい}アプリで調べられるよ。ハザードマップも見られるから、入れておくといいよ。",
+            "vi": "Tra được bằng ứng dụng phòng chống thiên tai của thành phố đấy. Xem được cả bản đồ nguy cơ nên cài sẵn đi."
+          },
+          {
+            "speaker": "Lan",
+            "jp": "ありがとう。今週末、さっそく{準備|じゅんび}するね。",
+            "vi": "Cảm ơn cậu. Cuối tuần này tớ sẽ chuẩn bị ngay."
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "type": "quiz",
+        "ref": "u12-grammar-due-to"
+      },
+      {
+        "id": "quiz-must-be",
+        "type": "quiz",
+        "ref": "u12-grammar-must-be"
+      },
+      {
+        "id": "listening",
+        "type": "note",
+        "title": "Nghe: việc phải làm trước, lý do thật, ý chính của chuyên gia và câu đáp lại",
+        "body": "Ở bài này, câu nghe xoay quanh buổi diễn tập phòng chống thiên tai, tấm pin mặt trời, mùa hè nóng bất thường và con sông đã sạch hơn. Khi nghe hướng dẫn chuẩn bị, gạch đi những thứ không cần làm (申し込みは要りません／こちらでお貸しします／会場でお配りします) rồi giữ lại việc có hạn chót (前の日までに…). Khi nghe lý do, chú ý những câu phủ nhận (それがいちばんの理由じゃないの／それだけだったら決められなかった) và chờ câu bắt đầu bằng 実は….\n\nỞ đề N3, {課題理解|かだいりかい} hỏi việc phải làm; ポイント理解 hỏi lý do, cảm xúc; {概要理解|がいようりかい} hỏi ý chính, nên nghe hết rồi mới chọn (chú ý しかし… và 〜必要があると思います); {即時応答|そくじおうとう} nghe một câu ngắn rồi chọn câu đáp hợp nhất: khi bạn khen điều gì đã tốt lên (前に{比|くら}べて…), hãy đồng tình và nói thêm một dấu hiệu.",
+        "teacherNotes": "Bài có 4 câu nghe N3 (課題理解, ポイント理解, 概要理解, 即時応答). Kịch bản ở content/listening/n3-units.json; chép vào bài sau khi đã tạo audio."
+      }
+    ],
+    "questions": [
+      {
+        "id": "u12-reading-kemuri",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "工場の[[煙]]が、風で町のほうへ流れてきた。",
+        "options": ["けもり", "けむり", "ほのお", "かすみ"],
+        "answer": [1],
+        "explain": "煙（けむり）: khói. Câu: Khói của nhà máy bị gió thổi bay về phía thị trấn. けもり sai một âm (む chứ không phải も); ほのお là {炎|ほのお} (ngọn lửa); かすみ là {霞|かすみ} (sương mù mỏng). Hai chữ đó không viết là 煙.",
+        "points": 1,
+        "tags": ["n3-unit-12", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u12-reading-shinkoku",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "海のプラスチックごみの問題は、{年々|ねんねん}[[深刻]]になっている。",
+        "options": ["しんごく", "じんこく", "ふかこく", "しんこく"],
+        "answer": [3],
+        "explain": "深刻（しんこく）: nghiêm trọng. 深 đọc âm On しん, 刻 đọc こく. Câu: Vấn đề rác nhựa ngoài biển ngày càng nghiêm trọng qua từng năm. しんごく thêm dấu đục ở こく; じんこく thêm dấu đục ở しん (じんこう là 人口, từ khác); ふかこく ghép âm Kun ふかい của 深, không có từ này.",
+        "points": 1,
+        "tags": ["n3-unit-12", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u12-reading-zetsumetsu",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "このレストランでは、[[天然]]の魚だけを使っています。",
+        "options": ["てんねん", "てんぜん", "でんねん", "てんなん"],
+        "answer": [0],
+        "explain": "天然（てんねん）: tự nhiên, không do người nuôi trồng; 天然の魚: cá đánh bắt tự nhiên. Câu: Nhà hàng này chỉ dùng cá tự nhiên. 然 có hai âm: ぜん (自然、全然) và ねん (天然). てんぜん dùng nhầm âm ぜん của 自然; でんねん thêm dấu đục ở てん; てんなん đọc sai 然.",
+        "points": 1,
+        "tags": ["n3-unit-12", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u12-reading-teido",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "ごみ{拾|ひろ}いは、一時間[[程度]]で終わる予定です。",
+        "options": ["ていと", "ほどど", "ていど", "てど"],
+        "answer": [2],
+        "explain": "程度（ていど）: khoảng, mức độ; 一時間程度: khoảng một tiếng. 程 đọc âm On てい, 度 đọc ど. Câu: Buổi nhặt rác dự kiến kết thúc trong khoảng một tiếng. ていと thiếu dấu đục; ほどど ghép âm Kun ほど của 程, không có từ này; てど thiếu い.",
+        "points": 1,
+        "tags": ["n3-unit-12", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u12-reading-ukabu",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "海の上に、ペットボトルや{袋|ふくろ}がたくさん[[浮かんで]]いた。",
+        "options": ["ふかんで", "うかんで", "しずんで", "うごんで"],
+        "answer": [1],
+        "explain": "浮かぶ（うかぶ）: nổi → 浮かんで. Câu: Trên mặt biển có rất nhiều chai nhựa và túi nổi lềnh bềnh. ふかんで đọc nhầm âm On ふ của 浮 vào âm Kun; しずんで là {沈|しず}んで (chìm), nghĩa ngược lại và là chữ khác; うごんで không có từ này (động từ うごく chia thành うごいて).",
+        "points": 1,
+        "tags": ["n3-unit-12", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u12-reading-mirai",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "子どもたちの[[未来]]のために、きれいな海を残したい。",
+        "options": ["びらい", "みれい", "まらい", "みらい"],
+        "answer": [3],
+        "explain": "未来（みらい）: tương lai. 未 đọc み, 来 đọc らい. Câu: Tôi muốn giữ lại biển sạch cho tương lai của bọn trẻ. びらい đọc sai 未 thành び; みれい đọc sai 来; まらい cũng đọc sai 未. Chú ý đừng nhầm 未 (nét ngang trên ngắn) với 末 (まつ: cuối, nét ngang trên dài).",
+        "points": 1,
+        "tags": ["n3-unit-12", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u12-write-kusa",
+        "type": "choice",
+        "instruction": "問題２　＿＿＿のことばを漢字で書くとき、最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "日曜日に、家族で庭の[[くさ]]を取った。",
+        "options": ["草", "早", "茶", "菜"],
+        "answer": [0],
+        "explain": "くさ = 草: cỏ. 草 = bộ 艹 + 早. Câu: Chủ nhật, cả nhà tôi nhổ cỏ trong vườn. 早 (はやい) là phần dưới của 草 nhưng không có bộ 艹; 茶 (ちゃ: trà) và 菜 (な: rau) cũng có bộ 艹 nhưng không đọc くさ.",
+        "points": 1,
+        "tags": ["n3-unit-12", "jlpt:n3", "orthography"]
+      },
+      {
+        "id": "u12-write-tsumoru",
+        "type": "choice",
+        "instruction": "問題２　＿＿＿のことばを漢字で書くとき、最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "雪が五十センチも[[つもって]]、電車が止まった。",
+        "options": ["責もって", "績もって", "積もって", "漬もって"],
+        "answer": [2],
+        "explain": "つもる = 積もる: (tuyết, bụi) phủ dày, chất đống. 積 = bộ 禾 + 責. Câu: Tuyết phủ dày tới năm mươi xăng-ti-mét nên tàu ngừng chạy. 責 (Trách: trách nhiệm) là phần bên phải của 積 nhưng không có bộ 禾; 績 (Tích: thành tích) có bộ 糸; 漬 (つける: muối dưa) có bộ 氵. Không chữ nào đọc つもる.",
+        "points": 1,
+        "tags": ["n3-unit-12", "jlpt:n3", "orthography"]
+      },
+      {
+        "id": "u12-write-fuku",
+        "type": "choice",
+        "instruction": "問題２　＿＿＿のことばを漢字で書くとき、最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "朝から、北の強い風が[[ふいて]]いる。",
+        "options": ["次いて", "欠いて", "炊いて", "吹いて"],
+        "answer": [3],
+        "explain": "ふく = 吹く: (gió) thổi. 吹 = bộ 口 + 欠. Câu: Từ sáng gió bắc thổi mạnh. 次 (つぎ) có hai chấm bên trái; 欠 (かく: thiếu) là phần bên phải của 吹 nhưng thiếu bộ 口; 炊 (たく: nấu cơm) có bộ 火. Không chữ nào đọc ふく.",
+        "points": 1,
+        "tags": ["n3-unit-12", "jlpt:n3", "orthography"]
+      },
+      {
+        "id": "u12-write-genin",
+        "type": "choice",
+        "instruction": "問題２　＿＿＿のことばを漢字で書くとき、最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "川の魚が{減|へ}った[[げんいん]]を調べている。",
+        "options": ["原困", "原因", "源因", "原恩"],
+        "answer": [1],
+        "explain": "げんいん = 原因: nguyên nhân. 因 = 囗 + 大. Câu: Người ta đang tìm hiểu nguyên nhân cá trong sông giảm đi. 困 (こまる) có 木 trong 囗; 恩 (おん: ơn) có thêm bộ 心 ở dưới; 源 (げん: nguồn) có bộ 氵, đọc げん nhưng 源因 không phải là từ.",
+        "points": 1,
+        "tags": ["n3-unit-12", "jlpt:n3", "orthography"]
+      },
+      {
+        "id": "u12-word-shitsudo",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "今日は{気温|きおん}はそれほど高くないが、（　　）が高いので、とても{蒸|む}し暑く感じる。",
+        "options": ["天候", "{寒暖差|かんだんさ}", "{湿度|しつど}", "{乾燥|かんそう}"],
+        "answer": [2],
+        "explain": "{湿度|しつど}: độ ẩm; {湿度|しつど}が高い thì thấy oi bức ({蒸|む}し暑い). Câu: Hôm nay nhiệt độ không cao lắm nhưng độ ẩm cao nên thấy rất oi. 天候 (thời tiết) không nói là 高い; {寒暖差|かんだんさ} (chênh lệch nóng lạnh) nói là 大きい chứ không nói 高い, và không làm thấy oi; {乾燥|かんそう} (hanh khô) là ngược với oi bức.",
+        "points": 1,
+        "tags": ["n3-unit-12", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u12-word-hinanjo",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "{地震|じしん}で家に住めなくなった人たちは、近くの小学校の（　　）で生活している。",
+        "options": [
+          "{避難所|ひなんじょ}",
+          "{被災地|ひさいち}",
+          "{訓練|くんれん}",
+          "{防災|ぼうさい}"
+        ],
+        "answer": [0],
+        "explain": "{避難所|ひなんじょ}: nơi sơ tán, nơi ở tạm khi có thiên tai, thường là trường học. Câu: Những người không thể ở nhà vì động đất đang sống tạm ở nơi sơ tán tại trường tiểu học gần đó. {被災地|ひさいち} là cả vùng bị thiên tai, không phải một chỗ trong trường (小学校の{被災地|ひさいち} không thành nghĩa); {訓練|くんれん} (diễn tập) và {防災|ぼうさい} (phòng chống thiên tai) là hoạt động, không phải nơi để sống.",
+        "points": 1,
+        "tags": ["n3-unit-12", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u12-word-sonaeru",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "大きな{地震|じしん}に（　　）、家具が倒れないように{壁|かべ}に留めておいた。",
+        "options": ["{避難|ひなん}して", "{浸水|しんすい}して", "{処理|しょり}して", "備えて"],
+        "answer": [3],
+        "explain": "備える（そなえる）: phòng bị trước; N に備えて: để phòng N. Câu: Để phòng động đất lớn, tôi đã cố định đồ đạc vào tường cho khỏi đổ. {避難|ひなん}する là đi lánh nạn ({避難所|ひなんじょ}に{避難|ひなん}する), không nói {地震|じしん}に{避難|ひなん}する; {浸水|しんすい}する là bị ngập nước; {処理|しょり}する là xử lý (ごみを{処理|しょり}する). Ba từ này không nối được với {地震|じしん}に và không hợp với việc cố định đồ đạc.",
+        "points": 1,
+        "tags": ["n3-unit-12", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u12-word-tsukaisute",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "コンビニで（　　）のスプーンをもらわないように、自分のスプーンを持ち歩いている。",
+        "options": ["{詰|つ}め{替|か}え", "使い{捨|す}て", "{再利用|さいりよう}", "食べ残し"],
+        "answer": [1],
+        "explain": "使い{捨|す}て（つかいすて）: dùng một lần rồi bỏ. Câu: Tôi mang theo thìa của mình để khỏi phải lấy thìa dùng một lần ở cửa hàng tiện lợi. {詰|つ}め{替|か}え là loại đổ thêm vào chai cũ (dầu gội…), không nói về thìa; {再利用|さいりよう} (tái sử dụng) trái nghĩa, mang thìa riêng chính là để tái sử dụng; 食べ残し là đồ ăn thừa.",
+        "points": 1,
+        "tags": ["n3-unit-12", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u12-word-nigoru",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "大雨のあと、川の水が茶色く（　　）いた。",
+        "options": ["浮かんで", "生えて", "{濁|にご}って", "{汚|よご}して"],
+        "answer": [2],
+        "explain": "{濁|にご}る（にごる）: (nước) đục. Sau mưa lớn, đất cát trôi xuống nên nước sông đục màu nâu. Câu: Sau trận mưa lớn, nước sông đục ngầu màu nâu. 浮かぶ là nổi trên mặt nước, chủ ngữ phải là vật nổi chứ không phải chính 川の水; 生える là cỏ cây mọc; {汚|よご}す là tha động từ, cần tân ngữ với を (川を{汚|よご}す), mà ở đây 川の水が là chủ ngữ.",
+        "points": 1,
+        "tags": ["n3-unit-12", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u12-word-setsuden",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "電力が足りなくなるおそれがあるので、使わない電気を消して、（　　）に{協力|きょうりょく}してください。",
+        "options": ["{節電|せつでん}", "発電", "消費", "{排出|はいしゅつ}"],
+        "answer": [0],
+        "explain": "{節電|せつでん}: tiết kiệm điện. Tắt đèn không dùng là để tiết kiệm điện. Câu: Vì có nguy cơ thiếu điện, xin hãy tắt điện không dùng đến để hợp tác tiết kiệm điện. 発電 (phát điện) là việc của nhà máy điện, tắt đèn không phải là phát điện; 消費 (tiêu thụ) ngược nghĩa, tắt đèn là để giảm tiêu thụ; {排出|はいしゅつ} (thải ra) dùng cho khí, nước thải.",
+        "points": 1,
+        "tags": ["n3-unit-12", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u12-word-yasei",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "この山には、（　　）の{熊|くま}がすんでいるので、一人で入らないでください。",
+        "options": ["天然", "{保護|ほご}", "草原", "野生"],
+        "answer": [3],
+        "explain": "野生（やせい）: hoang dã; 野生の{熊|くま}: gấu hoang. Câu: Trên núi này có gấu hoang sinh sống, xin đừng vào núi một mình. 天然 dùng cho vật liệu, cá đánh bắt tự nhiên (天然の魚), không nói 天然の{熊|くま}; {保護|ほご}の{熊|くま} không phải cách nói (phải là {保護|ほご}された{熊|くま}: gấu được cứu hộ, mà gấu được cứu hộ thì không làm người ta phải tránh núi); 草原の{熊|くま} là gấu ở đồng cỏ, không hợp với この山には.",
+        "points": 1,
+        "tags": ["n3-unit-12", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u12-para-shinkoku",
+        "type": "choice",
+        "instruction": "問題４　＿＿＿に意味が最も近いものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "雨が少なく、水不足はこの{地域|ちいき}にとって[[深刻な問題だ]]。",
+        "options": [
+          "新しく起きた問題だ",
+          "とても大きくて心配な問題だ",
+          "すぐに解決できる問題だ",
+          "昔からある問題だ"
+        ],
+        "answer": [1],
+        "explain": "深刻（しんこく）な問題: vấn đề nghiêm trọng = とても大きくて心配な問題. Câu: Vì ít mưa nên thiếu nước là vấn đề nghiêm trọng đối với khu vực này. 新しく起きた (mới xảy ra), 昔からある (có từ xưa) nói về thời gian; すぐに解決できる (giải quyết được ngay) là ngược nghĩa.",
+        "points": 1,
+        "tags": ["n3-unit-12", "jlpt:n3", "paraphrase"]
+      },
+      {
+        "id": "u12-para-buji",
+        "type": "choice",
+        "instruction": "問題４　＿＿＿に意味が最も近いものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "大きな{地震|じしん}だったが、家族は全員[[無事だった]]。",
+        "options": [
+          "けがなどをしなかった",
+          "家にいなかった",
+          "{避難所|ひなんじょ}に行った",
+          "すぐに{連絡|れんらく}してきた"
+        ],
+        "answer": [0],
+        "explain": "無事（ぶじ）だ: bình an, không bị thương hay gặp chuyện gì = けがなどをしなかった. Câu: Tuy là trận động đất lớn nhưng cả nhà tôi đều bình an. Không ở nhà, đi đến nơi sơ tán, gọi điện ngay đều là những việc có thể xảy ra nhưng không có nghĩa là bình an.",
+        "points": 1,
+        "tags": ["n3-unit-12", "jlpt:n3", "paraphrase"]
+      },
+      {
+        "id": "u12-para-kandansa",
+        "type": "choice",
+        "instruction": "問題４　＿＿＿に意味が最も近いものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "春は[[{寒暖差|かんだんさ}が大きい]]ので、{服装|ふくそう}に気をつけてください。",
+        "options": [
+          "雨がよく降る",
+          "風が強い日が多い",
+          "空気が{乾燥|かんそう}している",
+          "{暖|あたた}かい時間と寒い時間の差が大きい"
+        ],
+        "answer": [3],
+        "explain": "{寒暖差|かんだんさ}が大きい: chênh lệch nóng lạnh lớn = {暖|あたた}かい時間と寒い時間の差が大きい. Câu: Mùa xuân chênh lệch nóng lạnh lớn nên hãy chú ý cách ăn mặc. Mưa nhiều, gió mạnh, không khí khô đều là những đặc điểm thời tiết khác, không nói về chênh lệch nhiệt độ.",
+        "points": 1,
+        "tags": ["n3-unit-12", "jlpt:n3", "paraphrase"]
+      },
+      {
+        "id": "u12-para-akka",
+        "type": "choice",
+        "instruction": "問題４　＿＿＿に意味が最も近いものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "車が増えて、この町の大気{汚染|おせん}は[[悪化した]]。",
+        "options": [
+          "少しよくなった",
+          "あまり変わらなかった",
+          "前よりひどくなった",
+          "問題にならなくなった"
+        ],
+        "answer": [2],
+        "explain": "悪化（あっか）する: trở nên tệ hơn = 前よりひどくなった. Câu: Xe cộ tăng lên nên ô nhiễm không khí ở thị trấn này đã tệ hơn. Ba lựa chọn còn lại nói ô nhiễm tốt lên hoặc không đổi, ngược với 悪化.",
+        "points": 1,
+        "tags": ["n3-unit-12", "jlpt:n3", "paraphrase"]
+      },
+      {
+        "id": "u12-usage-shori",
+        "type": "choice",
+        "instruction": "問題５　つぎのことばの使い方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "{処理|しょり}",
+        "options": [
+          "友達の{誕生日|たんじょうび}を、みんなで[[{処理|しょり}]]した。",
+          "駅まで歩いて、十分ぐらい[[{処理|しょり}]]した。",
+          "町で集めたごみは、工場で{燃|も}やして[[{処理|しょり}]]している。",
+          "この花は、とてもいいにおいが[[{処理|しょり}]]する。"
+        ],
+        "answer": [2],
+        "explain": "{処理|しょり}: xử lý (rác, công việc, dữ liệu). Câu đúng: Rác thu gom trong thị trấn được đốt ở nhà máy để xử lý. Mừng sinh nhật bạn là {誕生日|たんじょうび}を{祝|いわ}った; đi bộ mất khoảng mười phút là 十分ぐらいかかった; hoa có mùi thơm là いいにおいがする.",
+        "points": 1,
+        "tags": ["n3-unit-12", "jlpt:n3", "usage"]
+      },
+      {
+        "id": "u12-usage-sonaeru",
+        "type": "choice",
+        "instruction": "問題５　つぎのことばの使い方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "備える",
+        "options": [
+          "疲れたので、ソファに[[備えて]]少し休んだ。",
+          "台風に[[備えて]]、水と食べ物を買っておいた。",
+          "駅で友達に[[備えて]]、一緒に帰った。",
+          "この店は、来月から値段を[[備える]]そうだ。"
+        ],
+        "answer": [1],
+        "explain": "備える（そなえる）: phòng bị trước cho một việc sắp tới. Câu đúng: Để phòng bão, tôi đã mua sẵn nước và đồ ăn. Nằm nghỉ trên ghế sofa là ソファに横になって; gặp bạn ở ga là 友達に会って; cửa hàng tăng giá là 値段を上げる.",
+        "points": 1,
+        "tags": ["n3-unit-12", "jlpt:n3", "usage"]
+      },
+      {
+        "id": "u12-usage-muda",
+        "type": "choice",
+        "instruction": "問題５　つぎのことばの使い方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "{無駄|むだ}",
+        "options": [
+          "だれもいない部屋の電気をつけておくのは、[[{無駄|むだ}]]だ。",
+          "この料理はとても[[{無駄|むだ}]]なので、もっと食べたい。",
+          "[[{無駄|むだ}]]な天気で、{洗濯物|せんたくもの}がよく{乾|かわ}いた。",
+          "この薬は[[{無駄|むだ}]]で、飲んだらすぐに熱が下がった。"
+        ],
+        "answer": [0],
+        "explain": "{無駄|むだ}: lãng phí, vô ích. Câu đúng: Để đèn sáng trong phòng không có ai là lãng phí. Món ăn ngon nên muốn ăn thêm là おいしいので; trời đẹp nên quần áo khô là いい天気で; thuốc uống vào hạ sốt ngay là thuốc {効|き}く (có hiệu quả), trái nghĩa với {無駄|むだ}.",
+        "points": 1,
+        "tags": ["n3-unit-12", "jlpt:n3", "usage"]
+      },
+      {
+        "id": "u12-usage-ukabu",
+        "type": "choice",
+        "instruction": "問題５　つぎのことばの使い方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "浮かぶ",
+        "options": [
+          "エレベーターで、十{階|かい}まで[[浮かんだ]]。",
+          "朝六時に、家を[[浮かんで]]駅へ向かった。",
+          "野菜の値段が[[浮かんで]]、あまり買えなくなった。",
+          "{湖|みずうみ}に、小さな船がいくつも[[浮かんで]]いる。"
+        ],
+        "answer": [3],
+        "explain": "浮かぶ（うかぶ）: nổi trên mặt nước, trôi lơ lửng; (ý nghĩ) hiện ra. Câu đúng: Trên hồ có mấy chiếc thuyền nhỏ đang nổi. Đi thang máy lên tầng mười là 十{階|かい}まで上がった; rời nhà lúc sáu giờ là 家を出て; giá rau tăng là 値段が上がって.",
+        "points": 1,
+        "tags": ["n3-unit-12", "jlpt:n3", "usage"]
+      },
+      {
+        "id": "u12-grammar-keeps-getting",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "山の食べ物が少なくなって、町に出てくる{熊|くま}の数は増える（　　）。",
+        "options": ["つもりだ", "ことにしている", "一方だ", "べきだ"],
+        "answer": [2],
+        "explain": "Câu: Thức ăn trên núi ít đi nên số gấu xuống tận thị trấn cứ tăng lên mãi. Vる + 一方だ: thay đổi cứ tiếp diễn theo một chiều (ở đây là chiều đáng lo). つもりだ (định làm) và ことにしている (đặt thành thói quen) là ý chí của con người, mà chủ ngữ {熊|くま}の数 (số gấu) không có ý định hay thói quen; べきだ (nên) là lời khuyên, không ai cho rằng số gấu \"nên tăng\", trong khi câu đang tả một thay đổi đang diễn ra.",
+        "points": 1,
+        "tags": ["n3-unit-12", "jlpt:n3", "grammar-form", "grammar:keeps-getting"]
+      },
+      {
+        "id": "u12-grammar-risk-of",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "この{橋|はし}はとても古いので、大きな{地震|じしん}が来たら{壊|こわ}れる（　　）。",
+        "options": ["にすぎない", "おそれがある", "ようにしている", "ことにしている"],
+        "answer": [1],
+        "explain": "Câu: Cây cầu này rất cũ nên nếu có động đất lớn thì có nguy cơ bị sập. Vる + おそれがある: có nguy cơ xảy ra điều xấu. にすぎない (chẳng qua chỉ là) dùng để hạ thấp mức độ, không hợp với một nguy hiểm đáng lo; ようにしている và ことにしている là cố gắng, thói quen do con người tự chọn, cây cầu không thể \"cố gắng bị sập\".",
+        "points": 1,
+        "tags": ["n3-unit-12", "jlpt:n3", "grammar-form", "grammar:risk-of"]
+      },
+      {
+        "id": "u12-grammar-must-be",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "朝起きたら、窓の外が真っ白だった。夜の間に雪が積もった（　　）。",
+        "options": ["つもりだ", "ことにしている", "ようにしている", "に違いない"],
+        "answer": [3],
+        "explain": "Câu: Sáng dậy thấy bên ngoài cửa sổ trắng xóa. Chắc chắn đêm qua tuyết đã phủ dày. Thể thường + に違いない: người nói tin chắc dựa trên điều vừa thấy. つもりだ (định), ことにしている (thói quen tự đặt ra), ようにしている (cố gắng làm) đều là ý chí của người, mà chủ ngữ là 雪 (tuyết), nên không có nghĩa.",
+        "points": 1,
+        "tags": ["n3-unit-12", "jlpt:n3", "grammar-form", "grammar:must-be"]
+      },
+      {
+        "id": "u12-grammar-due-to",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "強い風の（　　）、今日の川のごみ{拾|ひろ}いは中止になりました。",
+        "options": ["ため", "かわりに", "くせに", "わりに"],
+        "answer": [0],
+        "explain": "Câu: Do gió mạnh, buổi nhặt rác bờ sông hôm nay đã bị hủy. N の + ため: nguyên nhân (văn thông báo). かわりに (thay cho, bù lại) cần một thứ được thay thế, gió mạnh không thay cho việc hủy; くせに (vậy mà, trách móc) cần người bị trách làm chủ ngữ; わりに (so với … thì) dùng khi kết quả khác với dự đoán, mà gió mạnh nên hủy là điều đương nhiên.",
+        "points": 1,
+        "tags": ["n3-unit-12", "jlpt:n3", "grammar-form", "grammar:due-to"]
+      },
+      {
+        "id": "u12-grammar-judging-from",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "この{辺|あた}りでは{貝|かい}の{化石|かせき}がたくさん見つかる（　　）、昔は海だったと考えられている。",
+        "options": ["ことなく", "かわりに", "ことから", "とおりに"],
+        "answer": [2],
+        "explain": "Câu: Từ việc tìm thấy nhiều hóa thạch vỏ sò ở vùng này, người ta cho rằng ngày xưa đây là biển. Thể thường + ことから: lấy một sự việc làm căn cứ để suy ra (〜と考えられている). ことなく (mà không …) cho nghĩa \"không tìm thấy\", ngược với {化石|かせき}がたくさん; かわりに (thay vào đó) không có gì để thay; とおりに (đúng như) cần một kế hoạch hay lời chỉ dẫn để làm theo.",
+        "points": 1,
+        "tags": ["n3-unit-12", "jlpt:n3", "grammar-form", "grammar:judging-from"]
+      },
+      {
+        "id": "u12-grammar-compared-with",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "この町の夏は、三十年前（　　）ずいぶん暑くなった。",
+        "options": ["をもとに", "にくらべて", "にしたがって", "を通して"],
+        "answer": [1],
+        "explain": "Câu: Mùa hè ở thị trấn này đã nóng hơn nhiều so với ba mươi năm trước. N + にくらべて (に{比|くら}べて): lấy N làm chuẩn so sánh, vế sau nói sự khác biệt (暑くなった). をもとに cần một tư liệu để làm ra thứ gì (データをもとに予想する); にしたがって cần chỉ dẫn hay một thay đổi song song; を通して với thời gian là \"suốt cả\" một khoảng (一年を通して), \"suốt ba mươi năm trước\" không có nghĩa.",
+        "points": 1,
+        "tags": ["n3-unit-12", "jlpt:n3", "grammar-form", "grammar:compared-with"]
+      },
+      {
+        "id": "u12-grammar-based-on",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "この本は、{被災地|ひさいち}で暮らす人たちから聞いた話（　　）書かれている。",
+        "options": ["にくらべて", "をこめて", "に加えて", "をもとに"],
+        "answer": [3],
+        "explain": "Câu: Cuốn sách này được viết dựa trên những câu chuyện nghe từ người dân sống ở vùng bị thiên tai. N + をもとに + 書く: lấy N làm tư liệu để viết. に{比|くら}べて cần nói ra sự khác biệt; をこめて (bài 10) đi với tình cảm (気持ちをこめて), không đi với 話; に加えて (ngoài … ra) phải nêu thêm thứ thứ hai, câu này không có.",
+        "points": 1,
+        "tags": ["n3-unit-12", "jlpt:n3", "grammar-form", "grammar:based-on"]
+      },
+      {
+        "id": "u12-grammar-covered-in",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "台風のあと、道は折れた{枝|えだ}や落ち葉（　　）になった。",
+        "options": ["だらけ", "がち", "向け", "気味"],
+        "answer": [0],
+        "explain": "Câu: Sau cơn bão, con đường ngập đầy cành gãy và lá rụng. N + だらけ: đầy một thứ không tốt. がち (hay bị, 病気がち) và 気味 (hơi có vẻ, かぜ気味) nói về khuynh hướng, trạng thái của người, không đi với {枝|えだ}や落ち葉; 向け (dành cho, 子ども向け) chỉ đối tượng của sản phẩm, \"con đường dành cho lá rụng\" không có nghĩa.",
+        "points": 1,
+        "tags": ["n3-unit-12", "jlpt:n3", "grammar-form", "grammar:covered-in"]
+      },
+      {
+        "id": "u12-comp-keeps-getting",
+        "type": "choice",
+        "instruction": "問題２　つぎの文の＿★＿に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "駅前の開発が進んで、＿＿＿＿ ＿＿＿＿ ＿★＿ ＿＿＿＿。",
+        "options": ["公園の", "{緑|みどり}が", "{減|へ}る", "一方だ"],
+        "answer": [2],
+        "explain": "Câu đúng: 駅前の開発が進んで、公園の{緑|みどり}が{減|へ}る一方だ。（Khu trước ga phát triển, cây xanh trong công viên cứ giảm mãi.） Thứ tự: 公園の → {緑|みどり}が → {減|へ}る → 一方だ; ô ★ là {減|へ}る. 公園の bổ nghĩa cho {緑|みどり}, {緑|みどり}が là chủ ngữ của {減|へ}る, và 一方だ đi sau thể từ điển {減|へ}る ở cuối câu.",
+        "points": 1,
+        "tags": ["n3-unit-12", "jlpt:n3", "composition", "grammar:keeps-getting"]
+      },
+      {
+        "id": "u12-comp-risk-of",
+        "type": "choice",
+        "instruction": "問題２　つぎの文の＿★＿に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "大雨が＿＿＿＿ ＿＿＿＿ ＿★＿ ＿＿＿＿あります。",
+        "options": ["続くと", "あふれる", "川が", "おそれが"],
+        "answer": [1],
+        "explain": "Câu đúng: 大雨が続くと川があふれるおそれがあります。（Nếu mưa lớn kéo dài thì sông có nguy cơ tràn bờ.） Thứ tự: 続くと → 川が → あふれる → おそれが; ô ★ là あふれる. 大雨が là chủ ngữ của 続く, 川が là chủ ngữ của あふれる, Vる + おそれがある, và あります ở cuối nối với おそれが.",
+        "points": 1,
+        "tags": ["n3-unit-12", "jlpt:n3", "composition", "grammar:risk-of"]
+      },
+      {
+        "id": "u12-comp-based-on",
+        "type": "choice",
+        "instruction": "問題２　つぎの文の＿★＿に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "この映画は、＿＿＿＿ ＿＿＿＿ ＿★＿ ＿＿＿＿作られた。",
+        "options": ["出来事を", "実際に", "起きた", "もとにして"],
+        "answer": [0],
+        "explain": "Câu đúng: この映画は、実際に起きた出来事をもとにして作られた。（Bộ phim này được làm dựa trên một sự việc có thật.） Thứ tự: 実際に → 起きた → 出来事を → もとにして; ô ★ là 出来事を. 実際に bổ nghĩa cho 起きた, 起きた bổ nghĩa cho 出来事 (できごと: sự việc), và N を + もとにして + 作られた.",
+        "points": 1,
+        "tags": ["n3-unit-12", "jlpt:n3", "composition", "grammar:based-on"]
+      },
+      {
+        "id": "u12-comp-compared-with",
+        "type": "choice",
+        "instruction": "問題２　つぎの文の＿★＿に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "このエアコンは、十年前の＿＿＿＿ ＿＿＿＿ ＿★＿ ＿＿＿＿。",
+        "options": ["物に", "{比|くら}べて", "安い", "電気代が"],
+        "answer": [3],
+        "explain": "Câu đúng: このエアコンは、十年前の物に{比|くら}べて電気代が安い。（Chiếc điều hòa này tốn ít tiền điện hơn so với loại của mười năm trước.） Thứ tự: 物に → {比|くら}べて → 電気代が → 安い; ô ★ là 電気代が. 十年前の phải đi ngay trước danh từ 物, N に + {比|くら}べて, và câu kết thúc bằng tính từ 安い với chủ ngữ 電気代が.",
+        "points": 1,
+        "tags": ["n3-unit-12", "jlpt:n3", "composition", "grammar:compared-with"]
+      },
+      {
+        "id": "u12-tg-tokoroga",
+        "type": "choice",
+        "instruction": "問題３　つぎの{文章|ぶんしょう}を読んで、{文章|ぶんしょう}全体の内容を考えて、［　］の中に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "passage": "下の{文章|ぶんしょう}は、留学生が書いた作文です。\n\n川のごみ{拾|ひろ}い\nチャン・ミン・アン\n\n　先月の日曜日、町内会の人たちと一緒に、近くの川の{河原|かわら}でごみ{拾|ひろ}いをした。{河原|かわら}は、遠くから見るときれいだった。［ 1 ］、近くで見ると、草の間にペットボトルやお{菓子|かし}の{袋|ふくろ}がたくさん落ちていた。\n　町内会の田中さんによると、こうしたごみは雨で流されて海まで行き、魚や鳥が食べてしまう［ 2 ］そうだ。二時間で集めたごみは、大きな{袋|ふくろ}二十{個|こ}分にもなった。これからは、自分のごみは必ず持ち帰ろうと思う。",
+        "prompt": "［ 1 ］",
+        "options": ["そのうえ", "ところが", "たとえば", "それで"],
+        "answer": [1],
+        "explain": "Trước chỗ trống: nhìn từ xa bờ sông trông sạch. Sau chỗ trống: nhìn gần thì giữa đám cỏ có rất nhiều chai nhựa, túi bánh kẹo. Hai ý trái ngược với điều mong đợi nên dùng ところが (thế nhưng). そのうえ (thêm vào đó) nối hai ý cùng chiều; たとえば (ví dụ) phải đưa ví dụ cho ý trước; それで (vì vậy) nối nguyên nhân với kết quả, mà trông sạch không phải là lý do của việc có nhiều rác.",
+        "points": 1,
+        "tags": ["n3-unit-12", "jlpt:n3", "text-grammar"]
+      },
+      {
+        "id": "u12-tg-osore",
+        "type": "choice",
+        "instruction": "問題３　つぎの{文章|ぶんしょう}を読んで、{文章|ぶんしょう}全体の内容を考えて、［　］の中に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "passage": "下の{文章|ぶんしょう}は、留学生が書いた作文です。\n\n川のごみ{拾|ひろ}い\nチャン・ミン・アン\n\n　先月の日曜日、町内会の人たちと一緒に、近くの川の{河原|かわら}でごみ{拾|ひろ}いをした。{河原|かわら}は、遠くから見るときれいだった。［ 1 ］、近くで見ると、草の間にペットボトルやお{菓子|かし}の{袋|ふくろ}がたくさん落ちていた。\n　町内会の田中さんによると、こうしたごみは雨で流されて海まで行き、魚や鳥が食べてしまう［ 2 ］そうだ。二時間で集めたごみは、大きな{袋|ふくろ}二十{個|こ}分にもなった。これからは、自分のごみは必ず持ち帰ろうと思う。",
+        "prompt": "［ 2 ］",
+        "options": ["ことになっている", "わけにはいかない", "おそれがある", "ようにしている"],
+        "answer": [2],
+        "explain": "Câu: Theo lời anh Tanaka trong hội khu phố, rác như vậy bị nước mưa cuốn ra tận biển, và có nguy cơ cá, chim ăn phải. Vる + おそれがある: nguy cơ xảy ra điều xấu, rất hợp với lời cảnh báo. ことになっている là quy định, kế hoạch (cá chim \"theo quy định sẽ ăn rác\" là vô nghĩa); わけにはいかない (không thể làm vì lý do xã hội, tâm lý) và ようにしている (cố gắng làm) là ý chí của người, không dùng cho cá, chim.",
+        "points": 1,
+        "tags": ["n3-unit-12", "jlpt:n3", "text-grammar"]
+      },
+      {
+        "id": "u12-read-evac",
+        "type": "choice",
+        "instruction": "問題４　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（みどり市の{広報誌|こうほうし}にあるお知らせです。）\n\n【{災害|さいがい}に備えて、{避難所|ひなんじょ}を確かめましょう】\n　大きな{地震|じしん}や大雨のときは、市内の小学校と中学校が{避難所|ひなんじょ}になります。家から一番近い{避難所|ひなんじょ}と、そこまでの安全な道を、家族で確かめておいてください。\n　川の近くや低い土地に住んでいる方は、大雨のときに家が{浸水|しんすい}するおそれがあります。市から「{避難|ひなん}指示」が出たら、すぐに{避難|ひなん}してください。\n＜{非常|ひじょう}持ち出し{袋|ふくろ}に入れておくもの＞\n水、{非常食|ひじょうしょく}、{懐中電灯|かいちゅうでんとう}、ふだん飲んでいる薬、スマホの{充電器|じゅうでんき}\n※水（１人１日３リットル）と食べ物は、少なくとも３日分を用意しておきましょう。\n※{避難所|ひなんじょ}の場所は、これまでどおり市のホームページで確かめられます。今年からは、市の{防災|ぼうさい}アプリでも見られるようになりました。",
+        "prompt": "このお知らせによると、今年から変わったことは何か。",
+        "options": [
+          "{避難所|ひなんじょ}の場所が、市のホームページでは見られなくなった。",
+          "市内の小学校と中学校が、新しく{避難所|ひなんじょ}になった。",
+          "水と食べ物を、３日分用意しなければならなくなった。",
+          "{避難所|ひなんじょ}の場所が、市の{防災|ぼうさい}アプリでも見られるようになった。"
+        ],
+        "answer": [3],
+        "explain": "「今年からは、市の{防災|ぼうさい}アプリでも見られるようになりました」→ điều mới năm nay là xem được nơi sơ tán trên ứng dụng phòng chống thiên tai của thành phố. Trang web vẫn xem được như trước (これまでどおり市のホームページで確かめられます); bài không nói các trường mới được chọn làm nơi sơ tán; chuẩn bị nước và đồ ăn ít nhất 3 ngày là lời khuyên, không phải điều mới thay đổi.",
+        "points": 1,
+        "tags": ["n3-unit-12", "jlpt:n3", "short-reading"]
+      },
+      {
+        "id": "u12-read-bags",
+        "type": "choice",
+        "instruction": "問題４　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（新聞の「読者の声」のページにある意見です。）\n\nレジ{袋|ぶくろ}とマイバッグ　大学生（２０歳）\n　２０２０年にレジ{袋|ぶくろ}が有料になってから、わたしもマイバッグを持ち歩くようになった。初めは面倒だったが、今では忘れることはほとんどない。\n　ただ、最近気になっていることがある。マイバッグを何{枚|まい}も買って、ほとんど使わないまま家に置いている人が少なくないのだ。{布|ぬの}のバッグは、作るときにレジ{袋|ぶくろ}よりずっと多くの{資源|しげん}を使う。そのため、何十回も使わなければ、かえって{環境|かんきょう}への{負担|ふたん}が大きくなると言われている。\n　大切なのは、レジ{袋|ぶくろ}を使わないことそのものではなく、一つの物を長く使うことだと思う。わたしは、高校生のときに母にもらったバッグを、破れるまで使い続けるつもりだ。",
+        "prompt": "この人の考えに最も近いものはどれか。",
+        "options": [
+          "一つの物を長く使い続けることが、{環境|かんきょう}のために大切だ。",
+          "レジ{袋|ぶくろ}を使わないことが、{環境|かんきょう}のために一番大切だ。",
+          "マイバッグは{環境|かんきょう}に悪いので、レジ{袋|ぶくろ}を使ったほうがいい。",
+          "マイバッグを何{枚|まい}も持っていれば、忘れたときも困らない。"
+        ],
+        "answer": [0],
+        "explain": "Câu cuối: 「大切なのは、レジ{袋|ぶくろ}を使わないことそのものではなく、一つの物を長く使うことだと思う」. Người viết nói rõ bỏ túi ni lông tự nó không phải điều quan trọng nhất; người viết không khuyên dùng lại túi ni lông, chỉ nói túi vải phải dùng hàng chục lần mới tốt cho môi trường; mua nhiều túi rồi để không chính là điều người viết lo ngại.",
+        "points": 1,
+        "tags": ["n3-unit-12", "jlpt:n3", "short-reading"]
+      },
+      {
+        "id": "u12-read-heat",
+        "type": "choice",
+        "instruction": "問題４　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（テレビのニュースの一部です。）\n\n　{気象庁|きしょうちょう}によりますと、あすは関東から{九州|きゅうしゅう}の広い{範囲|はんい}で晴れて{気温|きおん}が上がり、{各地|かくち}で最高{気温|きおん}が３５度以上の{猛暑日|もうしょび}になる見込みです。また、{湿度|しつど}も高いため、{熱中症|ねっちゅうしょう}の危険が非常に高いとして、多くの{地域|ちいき}に{熱中症|ねっちゅうしょう}{警戒|けいかい}アラートが出ています。\n　外での運動はできるだけ{避|さ}け、のどが{渇|かわ}いていなくても、こまめに水分をとってください。夜も{気温|きおん}があまり下がらないおそれがありますので、寝るときもエアコンを使うようにしましょう。なお、あさってからは雲が多くなりますが、暑さは来週まで続く見込みです。",
+        "prompt": "このニュースによると、あすはどうすればいいか。",
+        "options": [
+          "朝の{涼|すず}しいうちに、外で運動をする。",
+          "夜は{気温|きおん}が下がるので、エアコンを消して寝る。",
+          "のどが{渇|かわ}く前から、こまめに水分をとる。",
+          "あさってから{涼|すず}しくなるので、それまで外出しない。"
+        ],
+        "answer": [2],
+        "explain": "「のどが{渇|かわ}いていなくても、こまめに水分をとってください」→ uống nước thường xuyên dù chưa khát. Bản tin khuyên tránh vận động ngoài trời hết mức có thể, không nói buổi sáng thì được; ban đêm nhiệt độ có nguy cơ không hạ nên khi ngủ cũng nên bật điều hòa; từ ngày kia trời nhiều mây hơn nhưng nắng nóng còn kéo dài đến tuần sau, không mát đi.",
+        "points": 1,
+        "tags": ["n3-unit-12", "jlpt:n3", "short-reading"]
+      },
+      {
+        "id": "u12-read-curtain-result",
+        "type": "choice",
+        "instruction": "問題５　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（ベトナム{出身|しゅっしん}の会社員、フンさんが書いた{文章|ぶんしょう}です。）\n\n{緑|みどり}のカーテン\n\n　去年の夏、わたしの部屋は西日が強く当たるため、夕方になると、とても暑くなった。一日中エアコンをつけていたので、八月の電気代は、その前の年に{比|くら}べて五千円も高くなってしまった。\n　そこで今年は、大家さんの{許可|きょか}をもらって、ベランダで「{緑|みどり}のカーテン」を作ってみた。ゴーヤという{植物|しょくぶつ}を育てて、窓の外を葉でおおうのだ。ゴーヤはベトナムでもよく食べる野菜で、わたしには親しみがあった。五月に種をまくと、七月には窓の大部分が葉でいっぱいになった。葉が日差しをさえぎってくれるので、部屋の中が前よりずっと{涼|すず}しい。エアコンをつける時間が{減|へ}り、八月の電気代は去年より三千円安くなった。\n　ただ、いいことばかりではなかった。葉の間に{虫|むし}がたくさん集まるし、秋には{枯|か}れた葉やつるを{片付|かたづ}けなければならない。それでも、毎朝水をやりながら、葉が増えていくのを見るのは楽しかった。夏の終わりにはゴーヤもたくさんとれて、近所の人に配った。\n　①[[{節電|せつでん}は{我慢|がまん}することだと思っていたが、そうではなかった]]。これからも、楽しみながら続けられる方法を探していきたい。",
+        "prompt": "{緑|みどり}のカーテンを作って、どうなったか。",
+        "options": [
+          "エアコンをまったく使わなくなり、電気代が五千円安くなった。",
+          "部屋が{涼|すず}しくなり、八月の電気代が去年より三千円安くなった。",
+          "葉の間に{虫|むし}が集まらなくなり、ベランダがきれいになった。",
+          "ゴーヤがたくさんとれたので、野菜を買うお金が三千円{減|へ}った。"
+        ],
+        "answer": [1],
+        "explain": "「部屋の中が前よりずっと{涼|すず}しい。エアコンをつける時間が{減|へ}り、八月の電気代は去年より三千円安くなった」. Anh Hùng chỉ dùng điều hòa ít đi chứ không bỏ hẳn; năm nghìn yên là số tiền điện tháng tám năm ngoái tăng so với năm trước nữa; côn trùng lại kéo đến nhiều hơn ({虫|むし}がたくさん集まる); khổ qua thu hoạch được đem cho hàng xóm, bài không nói tiết kiệm tiền rau.",
+        "points": 1,
+        "tags": ["n3-unit-12", "jlpt:n3", "mid-reading"]
+      },
+      {
+        "id": "u12-read-curtain-main",
+        "type": "choice",
+        "instruction": "問題５　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（ベトナム{出身|しゅっしん}の会社員、フンさんが書いた{文章|ぶんしょう}です。）\n\n{緑|みどり}のカーテン\n\n　去年の夏、わたしの部屋は西日が強く当たるため、夕方になると、とても暑くなった。一日中エアコンをつけていたので、八月の電気代は、その前の年に{比|くら}べて五千円も高くなってしまった。\n　そこで今年は、大家さんの{許可|きょか}をもらって、ベランダで「{緑|みどり}のカーテン」を作ってみた。ゴーヤという{植物|しょくぶつ}を育てて、窓の外を葉でおおうのだ。ゴーヤはベトナムでもよく食べる野菜で、わたしには親しみがあった。五月に種をまくと、七月には窓の大部分が葉でいっぱいになった。葉が日差しをさえぎってくれるので、部屋の中が前よりずっと{涼|すず}しい。エアコンをつける時間が{減|へ}り、八月の電気代は去年より三千円安くなった。\n　ただ、いいことばかりではなかった。葉の間に{虫|むし}がたくさん集まるし、秋には{枯|か}れた葉やつるを{片付|かたづ}けなければならない。それでも、毎朝水をやりながら、葉が増えていくのを見るのは楽しかった。夏の終わりにはゴーヤもたくさんとれて、近所の人に配った。\n　①[[{節電|せつでん}は{我慢|がまん}することだと思っていたが、そうではなかった]]。これからも、楽しみながら続けられる方法を探していきたい。",
+        "prompt": "①{節電|せつでん}は{我慢|がまん}することだと思っていたが、そうではなかったとあるが、{筆者|ひっしゃ}はどうしてそう思ったのか。",
+        "options": [
+          "暑くても、エアコンを使わないで{我慢|がまん}できるようになったから。",
+          "大家さんが、電気代の一部を払ってくれたから。",
+          "{節電|せつでん}をしても、電気代はあまり変わらなかったから。",
+          "{緑|みどり}のカーテンで、楽しみながら{節電|せつでん}することができたから。"
+        ],
+        "answer": [3],
+        "explain": "Trước ①, anh Hùng kể mỗi sáng tưới nước, nhìn lá mọc thêm thấy vui, cuối hè còn thu hoạch khổ qua, mà tiền điện vẫn giảm; câu sau ① là 「楽しみながら続けられる方法を探していきたい」. Vậy anh nhận ra tiết kiệm điện cũng có thể vui. Anh không nói chịu nóng không bật điều hòa (chỉ bật ít đi); chủ nhà chỉ cho phép làm rèm cây, không trả tiền điện; tiền điện đã giảm ba nghìn yên chứ không phải không đổi.",
+        "points": 1,
+        "tags": ["n3-unit-12", "jlpt:n3", "mid-reading"]
+      },
+      {
+        "id": "u12-read-gomi-target",
+        "type": "choice",
+        "instruction": "問題７　つぎのページは、市のごみの{量|りょう}についてのお知らせである。これを読んで、下の質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "みどり市のごみの{量|りょう}（２０２７年７月　みどり市{環境課|かんきょうか}）\n■ ２０２２年度：{燃|も}やすごみ２６，１６０トン、{資源|しげん}ごみ５，９００トン、{粗大|そだい}ごみ９００トン、合計３２，９６０トン（１人１日あたり９１２グラム）\n■ ２０２３年度：{燃|も}やすごみ２５，４１０トン、{資源|しげん}ごみ５，９５０トン、{粗大|そだい}ごみ９５０トン、合計３２，３１０トン（１人１日あたり８９７グラム）\n■ ２０２４年度：{燃|も}やすごみ２４，６５０トン、{資源|しげん}ごみ６，１００トン、{粗大|そだい}ごみ１，０００トン、合計３１，７５０トン（１人１日あたり８８４グラム）\n■ ２０２５年度：{燃|も}やすごみ２３，９９０トン、{資源|しげん}ごみ６，１５０トン、{粗大|そだい}ごみ１，０５０トン、合計３１，１９０トン（１人１日あたり８７１グラム）\n■ ２０２６年度：{燃|も}やすごみ２３，４２０トン、{資源|しげん}ごみ６，２５０トン、{粗大|そだい}ごみ１，１００トン、合計３０，７７０トン（１人１日あたり８６２グラム）\n\n・市の{目標|もくひょう}：２０２８年度までに、１人１日あたりのごみの{量|りょう}を８５０グラム以下にすること。\n・{燃|も}やすごみの約４割は生ごみです。生ごみは、水をよく切ってから出してください。\n・２０２７年１０月から、プラスチック{製品|せいひん}（おもちゃ、ハンガー、バケツなど）は、{燃|も}やすごみではなく、{資源|しげん}ごみとして出してください。\n・{資源|しげん}ごみの収集日は、これまでどおり毎週水曜日です。\n・長さが５０センチ以上のものは{粗大|そだい}ごみです。電話かインターネットで申し込んでください（有料）。",
+        "prompt": "２０２６年度の数字をもとに考えると、市の{目標|もくひょう}を達成するためには、１人１日あたりのごみの{量|りょう}を、あと何グラム{減|へ}らす必要があるか。",
+        "options": ["１２グラム", "２１グラム", "５０グラム", "６２グラム"],
+        "answer": [0],
+        "explain": "Năm 2026 mỗi người mỗi ngày thải 862 gam rác; mục tiêu là 850 gam trở xuống: 862 − 850 = 12 gam. 21 gam là con số của năm 2025 (871 − 850); 50 gam là lượng đã giảm từ năm 2022 đến 2026 (912 − 862); 62 gam là tính từ năm 2022 (912 − 850).",
+        "points": 1,
+        "tags": ["n3-unit-12", "jlpt:n3", "info-search"]
+      },
+      {
+        "id": "u12-read-gomi-toy",
+        "type": "choice",
+        "instruction": "問題７　つぎのページは、市のごみの{量|りょう}についてのお知らせである。これを読んで、下の質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "みどり市のごみの{量|りょう}（２０２７年７月　みどり市{環境課|かんきょうか}）\n■ ２０２２年度：{燃|も}やすごみ２６，１６０トン、{資源|しげん}ごみ５，９００トン、{粗大|そだい}ごみ９００トン、合計３２，９６０トン（１人１日あたり９１２グラム）\n■ ２０２３年度：{燃|も}やすごみ２５，４１０トン、{資源|しげん}ごみ５，９５０トン、{粗大|そだい}ごみ９５０トン、合計３２，３１０トン（１人１日あたり８９７グラム）\n■ ２０２４年度：{燃|も}やすごみ２４，６５０トン、{資源|しげん}ごみ６，１００トン、{粗大|そだい}ごみ１，０００トン、合計３１，７５０トン（１人１日あたり８８４グラム）\n■ ２０２５年度：{燃|も}やすごみ２３，９９０トン、{資源|しげん}ごみ６，１５０トン、{粗大|そだい}ごみ１，０５０トン、合計３１，１９０トン（１人１日あたり８７１グラム）\n■ ２０２６年度：{燃|も}やすごみ２３，４２０トン、{資源|しげん}ごみ６，２５０トン、{粗大|そだい}ごみ１，１００トン、合計３０，７７０トン（１人１日あたり８６２グラム）\n\n・市の{目標|もくひょう}：２０２８年度までに、１人１日あたりのごみの{量|りょう}を８５０グラム以下にすること。\n・{燃|も}やすごみの約４割は生ごみです。生ごみは、水をよく切ってから出してください。\n・２０２７年１０月から、プラスチック{製品|せいひん}（おもちゃ、ハンガー、バケツなど）は、{燃|も}やすごみではなく、{資源|しげん}ごみとして出してください。\n・{資源|しげん}ごみの収集日は、これまでどおり毎週水曜日です。\n・長さが５０センチ以上のものは{粗大|そだい}ごみです。電話かインターネットで申し込んでください（有料）。",
+        "prompt": "みどり市に住むミンさんは、２０２７年１１月に、子どもが使わなくなったプラスチックのおもちゃ（長さ３０センチ）を{捨|す}てたい。どうすればいいか。",
+        "options": [
+          "{燃|も}やすごみの日に、{燃|も}やすごみとして出す。",
+          "電話かインターネットで、{粗大|そだい}ごみとして申し込む。",
+          "水曜日に、{資源|しげん}ごみとして出す。",
+          "水曜日に、生ごみと一緒に出す。"
+        ],
+        "answer": [2],
+        "explain": "Từ tháng 10/2027, đồ nhựa như đồ chơi phải bỏ là rác tài nguyên ({資源|しげん}ごみ), không bỏ là rác cháy được nữa; rác tài nguyên vẫn thu vào thứ Tư hằng tuần như trước. Tháng 11/2027 đã áp dụng quy tắc mới nên không bỏ vào ngày rác cháy được; đồ chơi dài 30 cm, chưa đến 50 cm nên không phải rác cỡ lớn; rác thực phẩm (生ごみ) thuộc loại rác cháy được, không bỏ chung với đồ nhựa.",
+        "points": 1,
+        "tags": ["n3-unit-12", "jlpt:n3", "info-search"]
+      },
+      {
+        "id": "n3-u12-l-01",
+        "prompt": "課題理解｜男の人は、{訓練|くんれん}の前の日までに、何をしなければなりませんか。",
+        "explain": "Không cần đăng ký trước (申し込みは要りません), mũ bảo hiểm và găng tay được cho mượn tại chỗ (こちらでお貸しします), đồ uống cũng được phát ở hội trường nên không phải chuẩn bị. Vì có phần ăn thử đồ ăn dự trữ, người bị dị ứng phải báo cho phường qua email trước ngày diễn tập một ngày (前の日までに、メールで知らせてください); con anh ấy dị ứng trứng. Vì vậy việc phải làm là gửi email báo dị ứng của con (đáp án 1).",
+        "points": 1,
+        "tags": ["n3-unit-12", "jlpt:n3", "listening-task"],
+        "audio": "41c707b3eefaddfceac632d6437356ed",
+        "transcript": "ナレーター：男の人が、区役所に電話をしています。男の人は、{訓練|くんれん}の前の日までに、何をしなければなりませんか。男：もしもし、来月の{防災|ぼうさい}{訓練|くんれん}に、家族で参加したいんですが、申し込みはどうすればいいですか。係員：お電話ありがとうございます。申し込みは要りません。当日、みどり公園に{直接|ちょくせつ}来てください。男：ヘルメットは、自分で用意したほうがいいですか。係員：いいえ、ヘルメットと{軍手|ぐんて}は、こちらでお貸しします。動きやすい服と靴で来てください。それから、{訓練|くんれん}の最後に{非常食|ひじょうしょく}の試食がありますので、食べ物のアレルギーがある方は、前の日までに、区役所にメールで知らせてください。男：あ、うちの子は{卵|たまご}のアレルギーがあるんです。係員：では、メールでお知らせください。{卵|たまご}を使っていない物をご用意します。男：分かりました。飲み物は持っていったほうがいいですか。係員：お水は会場でお配りしますので、{大丈夫|だいじょうぶ}ですよ。ナレーター：男の人は、{訓練|くんれん}の前の日までに、何をしなければなりませんか。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": [
+          "子どものアレルギーをメールで知らせる",
+          "{訓練|くんれん}に参加する人数を申し込む",
+          "ヘルメットと{軍手|ぐんて}を買う",
+          "家族の飲み物を用意する"
+        ],
+        "answer": [0]
+      },
+      {
+        "id": "n3-u12-l-02",
+        "prompt": "ポイント理解｜女の人が、家に太陽光パネルをつけたいちばんの理由は何ですか。",
+        "explain": "Tiền điện có giảm một chút nhưng chị nói đó không phải lý do lớn nhất (それがいちばんの理由じゃないの); môi trường thì đương nhiên có nghĩ đến, nhưng chỉ vậy thì chị không quyết được vì lắp đặt rất tốn tiền; tiền hỗ trợ của thành phố chị chỉ biết sau khi đã quyết định. Lý do thật: năm ngoái bão làm mất điện ba ngày, tủ lạnh không chạy, điện thoại không sạc được; có tấm pin mặt trời và bộ lưu điện thì lúc mất điện vẫn dùng được điện. Đáp án 4.",
+        "points": 1,
+        "tags": ["n3-unit-12", "jlpt:n3", "listening-point"],
+        "audio": "195386d7f52804c819758fa0a96474e9",
+        "transcript": "ナレーター：男の人と女の人が話しています。女の人が、家に太陽光パネルをつけたいちばんの理由は何ですか。男：山田さんの家、{屋根|やね}に太陽光パネルをつけたんだって？女：うん、先月ね。男：やっぱり電気代が安くなるから？女：うーん、確かに少しは安くなったけど、それがいちばんの理由じゃないの。男：じゃ、{環境|かんきょう}のため？女：もちろん、それも考えたよ。でも、それだけだったら決められなかったと思う。つけるのに、かなりお金がかかるから。実はね、去年の台風で、三日も{停電|ていでん}したでしょう。{冷蔵庫|れいぞうこ}も使えないし、スマホも{充電|じゅうでん}できなくて、本当に困ったの。パネルと{蓄電池|ちくでんち}があれば、{停電|ていでん}のときでも電気が使えるから。男：なるほどね。市からお金も出るんでしょう？女：それは、決めたあとで知ったの。ナレーター：女の人が、家に太陽光パネルをつけたいちばんの理由は何ですか。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": [
+          "電気代を安くしたいから",
+          "{環境|かんきょう}のためになるから",
+          "市からお金がもらえるから",
+          "{停電|ていでん}のときにも電気を使いたいから"
+        ],
+        "answer": [3]
+      },
+      {
+        "id": "n3-u12-l-03",
+        "prompt": "概要理解｜{専門家|せんもんか}は、夏の暑さについて、どう考えていますか。",
+        "explain": "Chuyên gia nói vài năm gần đây mùa hè nóng kỷ lục liên tiếp, ngày trên 35 độ không còn hiếm, và ông cho rằng từ nay cái nóng như vậy sẽ là chuyện mỗi năm, không phải bất thường. Vì vậy, thay vì chỉ cẩn thận vào hôm nóng, cần thay đổi cả cách sống: giờ làm việc, giờ hoạt động ngoài trời, cách làm nhà. Đáp án 2. Ông nói không nên nghĩ năm sau sẽ mát hơn (1); ông nhắc người cao tuổi dễ bị say nắng nhưng nói người trẻ cũng phải cẩn thận (3); ông dặn ngày nóng đừng cố chịu mà hãy bật điều hòa (エアコンを{我慢|がまん}しないで使ってください), ngược với (4).",
+        "points": 1,
+        "tags": ["n3-unit-12", "jlpt:n3", "listening-summary"],
+        "audio": "b9abebc0ed85d0d9977e0f9d05991cad",
+        "transcript": "ナレーター：ラジオで、天気の{専門家|せんもんか}が話しています。男：ここ数年、日本では、{記録的|きろくてき}に暑い夏が続いています。最高{気温|きおん}が三十五度以上になる{猛暑日|もうしょび}も、{珍|めずら}しくなくなりました。「今年は特別に暑かったから、来年はきっと{涼|すず}しくなるだろう」と考える方もいるかもしれません。しかし、{温暖化|おんだんか}が進んでいることを考えると、こうした暑さは、もう{異常|いじょう}なことではなく、毎年のことになると考えたほうがいいでしょう。{熱中症|ねっちゅうしょう}は、お年寄りがなりやすいと言われますが、若い人も安心はできません。暑い日は、エアコンを{我慢|がまん}しないで使ってください。暑い日だけ気をつけるのではなく、仕事の時間や外で活動する時間、家の作り方など、暑い夏があることを{前提|ぜんてい}に、生活そのものを変えていく必要があると思います。ナレーター：{専門家|せんもんか}は、夏の暑さについて、どう考えていますか。ナレーター：１、今年の夏が特別だっただけで、来年は{涼|すず}しくなる。２、毎年のことだと考えて、生活の仕方を変えるべきだ。３、{熱中症|ねっちゅうしょう}に気をつけなければならないのは、お年寄りだけだ。４、エアコンはなるべく使わないで、暑さに慣れたほうがいい。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": ["1", "2", "3", "4"],
+        "answer": [1]
+      },
+      {
+        "id": "n3-u12-l-04",
+        "prompt": "即時応答｜文を聞いて、最もよい返事を１から３の中から一つえらんでください。",
+        "explain": "Người nói nhận xét con sông đã sạch hơn nhiều so với trước (前に{比|くら}べて、ずいぶんきれいになった). Đáp hợp nhất là 3: ほんとだね。魚もまた泳いでるよ (đúng thật, cá lại bơi rồi kìa), đồng ý và nêu thêm dấu hiệu nước sạch. 前はこんなにきれいだったんだね hiểu nhầm rằng trước kia mới sạch; じゃあ、ごみを{拾|ひろ}いに行かなきゃ là phản ứng khi sông bẩn, không hợp với lời khen sông đã sạch.",
+        "points": 1,
+        "tags": ["n3-unit-12", "jlpt:n3", "listening-response"],
+        "audio": "ff5a6df3bbb8d6d66fbf657f9e164108",
+        "transcript": "女：この川、前に{比|くら}べて、ずいぶんきれいになったね。男：１、うん、前はこんなにきれいだったんだね。２、じゃあ、ごみを{拾|ひろ}いに行かなきゃ。３、ほんとだね。魚もまた泳いでるよ。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": ["1", "2", "3"],
+        "answer": [2]
+      }
+    ]
+  }
+}

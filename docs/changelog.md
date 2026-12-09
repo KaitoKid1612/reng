@@ -4,6 +4,7 @@ Những thay đổi chính theo ngày, mới nhất ở trên. Báo cáo kiểm 
 
 ### 09/12/2026
 
+- **N3 bài 12–14:** "Môi trường và thiên nhiên", "Tin tức và xã hội" và "Cảm xúc và ý kiến", cùng cỡ với bài 6–11. Giáo viên tạo từ **Tạo bài N3 · 12/13/14 từ mẫu**.
 - **N3 bài 9–11:** "Giao tiếp và phép lịch sự", "Gia đình và các mối quan hệ" và "Công nghệ và internet", cùng cỡ với bài 6–8 (40–42 slide). Giáo viên tạo từ **Tạo bài N3 · 9/10/11 từ mẫu**.
 - **N3 bài 6–8:** "Công việc và nơi làm việc", "Du lịch và sự kiện" và "Sở thích và thời gian rảnh", cùng cỡ với bài 2–5 (96 từ, 22 kanji, 8 mẫu, 41 slide, 46 câu luyện, 4 câu nghe có audio). Giáo viên tạo từ **Tạo bài N3 · 6/7/8 từ mẫu**.
 

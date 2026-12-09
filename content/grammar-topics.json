@@ -90,7 +90,10 @@
         ["n3-unit-10:each-other"],
         ["n3-unit-10:toward"],
         ["n3-unit-10:with-feeling"],
-        ["n3-unit-11:through"]
+        ["n3-unit-11:through"],
+        ["n3-unit-12:based-on"],
+        ["n3-unit-13:in-field"],
+        ["n3-unit-13:in-place-of"]
       ]
     },
     {
@@ -120,7 +123,10 @@
         ["n3-unit-10:such-a-thing-nante"],
         ["n3-unit-11:in-addition"],
         ["n3-unit-11:of-course"],
-        ["n3-unit-11:not-only-bakari"]
+        ["n3-unit-11:not-only-bakari"],
+        ["n3-unit-12:covered-in"],
+        ["n3-unit-13:far-from"],
+        ["n3-unit-14:even-only"]
       ]
     },
     {
@@ -159,7 +165,9 @@
         ["n3-unit-05:tend-to"],
         ["n3-unit-08:nothing-as-much"],
         ["n3-unit-07:to-the-extent"],
-        ["n3-unit-10:pretend"]
+        ["n3-unit-10:pretend"],
+        ["n3-unit-12:compared-with"],
+        ["n3-unit-14:rather-than"]
       ]
     },
     {
@@ -193,7 +201,10 @@
         ["minna-1-13:g1303"],
         ["n4-grammar-2:n4g-te-hoshii"],
         ["n4-grammar-2:n4g-tagaru"],
-        ["n3-unit-07:hoping"]
+        ["n3-unit-07:hoping"],
+        ["n3-unit-14:unbearably"],
+        ["n3-unit-14:extremely"],
+        ["n3-unit-14:cannot-help-feeling"]
       ]
     },
     {
@@ -239,7 +250,8 @@
         ["n3-unit-05:get-by-without"],
         ["n3-unit-05:no-need"],
         ["n3-unit-06:cannot-afford"],
-        ["n3-unit-06:no-choice-but"]
+        ["n3-unit-06:no-choice-but"],
+        ["n3-unit-14:cannot-help-doing"]
       ]
     },
     {
@@ -308,7 +320,12 @@
         ["n3-unit-04:because-of-bad"],
         ["n3-unit-08:triggered-by"],
         ["n3-unit-10:even-though-blame"],
-        ["n3-unit-11:on-top-of"]
+        ["n3-unit-11:on-top-of"],
+        ["n3-unit-12:due-to"],
+        ["n3-unit-13:despite"],
+        ["n3-unit-13:on-the-other-hand"],
+        ["n3-unit-13:although-mono"],
+        ["n3-unit-14:precisely-because"]
       ]
     },
     {
@@ -362,7 +379,8 @@
         ["n3-unit-08:as-it-goes"],
         ["n3-unit-11:gradual-change"],
         ["n3-unit-11:together-with"],
-        ["n3-unit-11:in-accordance"]
+        ["n3-unit-11:in-accordance"],
+        ["n3-unit-12:keeps-getting"]
       ]
     },
     {
@@ -384,7 +402,8 @@
         ["minna-2-45:g4501"],
         ["minna-2-45:g4502"],
         ["n3-unit-06:not-until"],
-        ["n3-unit-07:should-have"]
+        ["n3-unit-07:should-have"],
+        ["n3-unit-14:supposing"]
       ]
     },
     {
@@ -433,7 +452,12 @@
         ["n3-unit-05:ish"],
         ["n3-unit-07:was-supposed-to"],
         ["n3-unit-10:no-wonder"],
-        ["n3-unit-10:not-necessarily"]
+        ["n3-unit-10:not-necessarily"],
+        ["n3-unit-12:risk-of"],
+        ["n3-unit-12:must-be"],
+        ["n3-unit-12:judging-from"],
+        ["n3-unit-13:not-always"],
+        ["n3-unit-13:no-way"]
       ]
     },
     {

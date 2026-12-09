@@ -1,0 +1,2122 @@
+{
+  "id": "n3-unit-13",
+  "title": "N3 · Bài 13 – Tin tức và xã hội",
+  "titleJa": "第１３課　ニュースと社会",
+  "summary": "Nghe bản tin, đọc kết quả khảo sát giới trẻ và thông báo của cảnh sát về trộm xe đạp, bàn về bầu cử địa phương và chuyện chuyển về sống ở nông thôn; luyện 8 mẫu từ 〜において đến 〜ものの.",
+  "order": 13,
+  "courseId": "n3-unit",
+  "isSample": true,
+  "content": {
+    "schemaVersion": 1,
+    "vocab": [
+      {
+        "id": "word-1",
+        "jp": "せいとう",
+        "kanji": "政党",
+        "romaji": "seitou",
+        "vi": "đảng chính trị; {政党|せいとう}に入る: vào đảng",
+        "audio": null
+      },
+      {
+        "id": "word-2",
+        "jp": "せんきょ",
+        "kanji": "選挙",
+        "romaji": "senkyo",
+        "vi": "cuộc bầu cử; {選挙|せんきょ}に行く: đi bầu, 市長{選挙|せんきょ}: bầu thị trưởng",
+        "audio": null
+      },
+      {
+        "id": "word-3",
+        "jp": "せいふ",
+        "kanji": "政府",
+        "romaji": "seifu",
+        "vi": "chính phủ; 日本{政府|せいふ}",
+        "audio": null
+      },
+      {
+        "id": "word-4",
+        "jp": "しゅしょう",
+        "kanji": "首相",
+        "romaji": "shushou",
+        "vi": "thủ tướng (Nhật Bản); còn gọi là {総理大臣|そうりだいじん}",
+        "audio": null
+      },
+      {
+        "id": "word-5",
+        "jp": "こっかい",
+        "kanji": "国会",
+        "romaji": "kokkai",
+        "vi": "Quốc hội (Nhật); 国会で話し合う",
+        "image": "/icons/vocab/classical-building.svg",
+        "audio": null
+      },
+      {
+        "id": "word-6",
+        "jp": "とうひょう",
+        "kanji": "投票",
+        "romaji": "touhyou",
+        "vi": "sự bỏ phiếu; {投票|とうひょう}する、{投票所|とうひょうじょ}: điểm bỏ phiếu",
+        "audio": null
+      },
+      {
+        "id": "word-7",
+        "jp": "せいじか",
+        "kanji": "政治家",
+        "romaji": "seijika",
+        "vi": "chính trị gia",
+        "audio": null
+      },
+      {
+        "id": "word-8",
+        "jp": "ぎいん",
+        "kanji": "議員",
+        "romaji": "giin",
+        "vi": "nghị sĩ, đại biểu (quốc hội, hội đồng); 国会議員、市議会議員",
+        "audio": null
+      },
+      {
+        "id": "word-9",
+        "jp": "こうほしゃ",
+        "kanji": "候補者",
+        "romaji": "kouhosha",
+        "vi": "ứng cử viên; {選挙|せんきょ}に{立候補|りっこうほ}する: ra ứng cử",
+        "audio": null
+      },
+      {
+        "id": "word-10",
+        "jp": "とうせん",
+        "kanji": "当選",
+        "romaji": "tousen",
+        "vi": "sự trúng cử; trúng thưởng; {選挙|せんきょ}で当選する. Ngược nghĩa: 落選（らくせん）",
+        "audio": null
+      },
+      {
+        "id": "word-11",
+        "jp": "えんぜつ",
+        "kanji": "演説",
+        "romaji": "enzetsu",
+        "vi": "bài diễn thuyết, phát biểu trước đông người; 駅前で演説する",
+        "audio": null
+      },
+      {
+        "id": "word-12",
+        "jp": "せいさく",
+        "kanji": "政策",
+        "romaji": "seisaku",
+        "vi": "chính sách; 子育ての{政策|せいさく}、経済{政策|せいさく}",
+        "audio": null
+      },
+      {
+        "id": "word-13",
+        "jp": "ゆうけんしゃ",
+        "kanji": "有権者",
+        "romaji": "yuukensha",
+        "vi": "cử tri, người có quyền bầu cử (ở Nhật: từ 18 tuổi)",
+        "audio": null
+      },
+      {
+        "id": "word-14",
+        "jp": "しちょう",
+        "kanji": "市長",
+        "romaji": "shichou",
+        "vi": "thị trưởng; 市長{選挙|せんきょ}",
+        "audio": null
+      },
+      {
+        "id": "word-15",
+        "jp": "よとう",
+        "kanji": "与党",
+        "romaji": "yotou",
+        "vi": "đảng cầm quyền",
+        "audio": null
+      },
+      {
+        "id": "word-16",
+        "jp": "やとう",
+        "kanji": "野党",
+        "romaji": "yatou",
+        "vi": "đảng đối lập",
+        "audio": null
+      },
+      {
+        "id": "word-17",
+        "jp": "はんにん",
+        "kanji": "犯人",
+        "romaji": "hannin",
+        "vi": "thủ phạm, kẻ gây án; 犯人が捕まる",
+        "audio": null
+      },
+      {
+        "id": "word-18",
+        "jp": "じけん",
+        "kanji": "事件",
+        "romaji": "jiken",
+        "vi": "vụ việc, vụ án; 事件が起きる. Khác {事故|じこ} (tai nạn)",
+        "audio": null
+      },
+      {
+        "id": "word-19",
+        "jp": "たいほ",
+        "kanji": "逮捕",
+        "romaji": "taiho",
+        "vi": "sự bắt giữ (của cảnh sát); 犯人を{逮捕|たいほ}する、{逮捕|たいほ}される",
+        "audio": null
+      },
+      {
+        "id": "word-20",
+        "jp": "とうなん",
+        "kanji": "盗難",
+        "romaji": "tounan",
+        "vi": "sự mất trộm, vụ trộm; 自転車の盗難、盗難にあう: bị mất trộm",
+        "audio": null
+      },
+      {
+        "id": "word-21",
+        "jp": "けいさつかん",
+        "kanji": "警察官",
+        "romaji": "keisatsukan",
+        "vi": "cảnh sát viên (nói thân mật: おまわりさん)",
+        "image": "/icons/vocab/police-officer.svg",
+        "audio": null
+      },
+      {
+        "id": "word-22",
+        "jp": "さいばん",
+        "kanji": "裁判",
+        "romaji": "saiban",
+        "vi": "phiên tòa, việc xét xử; {裁判所|さいばんしょ}: tòa án",
+        "audio": null
+      },
+      {
+        "id": "word-23",
+        "jp": "はんざい",
+        "kanji": "犯罪",
+        "romaji": "hanzai",
+        "vi": "tội phạm (hành vi phạm tội); 犯罪が{減|へ}る、犯罪を{防|ふせ}ぐ",
+        "audio": null
+      },
+      {
+        "id": "word-24",
+        "jp": "にげる",
+        "kanji": "逃げる",
+        "romaji": "nigeru",
+        "vi": "bỏ chạy, chạy trốn; 犯人が逃げた",
+        "audio": null
+      },
+      {
+        "id": "word-25",
+        "jp": "つかまる",
+        "kanji": "捕まる",
+        "romaji": "tsukamaru",
+        "vi": "bị bắt; 犯人が捕まった. Tha động từ: 捕まえる (bắt)",
+        "audio": null
+      },
+      {
+        "id": "word-26",
+        "jp": "どろぼう",
+        "kanji": "泥棒",
+        "romaji": "dorobou",
+        "vi": "kẻ trộm; {泥棒|どろぼう}に入られる: bị trộm vào nhà",
+        "audio": null
+      },
+      {
+        "id": "word-27",
+        "jp": "あきす",
+        "kanji": "空き巣",
+        "romaji": "akisu",
+        "vi": "trộm đột nhập lúc nhà vắng chủ; {空|あ}き{巣|す}に入られる",
+        "audio": null
+      },
+      {
+        "id": "word-28",
+        "jp": "ようぎしゃ",
+        "kanji": "容疑者",
+        "romaji": "yougisha",
+        "vi": "nghi phạm (người bị tình nghi, chưa xét xử)",
+        "audio": null
+      },
+      {
+        "id": "word-29",
+        "jp": "ぼうはん",
+        "kanji": "防犯",
+        "romaji": "bouhan",
+        "vi": "phòng chống tội phạm; {防犯|ぼうはん}カメラ、自転車の{防犯登録|ぼうはんとうろく}",
+        "audio": null
+      },
+      {
+        "id": "word-30",
+        "jp": "つうほう",
+        "kanji": "通報",
+        "romaji": "tsuuhou",
+        "vi": "sự báo (cho cảnh sát, cứu hỏa); 警察に通報する",
+        "audio": null
+      },
+      {
+        "id": "word-31",
+        "jp": "ばっきん",
+        "kanji": "罰金",
+        "romaji": "bakkin",
+        "vi": "tiền phạt; {罰金|ばっきん}を払う",
+        "audio": null
+      },
+      {
+        "id": "word-32",
+        "jp": "パトカー",
+        "romaji": "patokaa",
+        "vi": "xe tuần tra của cảnh sát",
+        "image": "/icons/vocab/police-car.svg",
+        "audio": null
+      },
+      {
+        "id": "word-33",
+        "jp": "けいき",
+        "kanji": "景気",
+        "romaji": "keiki",
+        "vi": "tình hình kinh tế, sự làm ăn; 景気がいい／悪い、景気が{回復|かいふく}する",
+        "audio": null
+      },
+      {
+        "id": "word-34",
+        "jp": "しつぎょう",
+        "kanji": "失業",
+        "romaji": "shitsugyou",
+        "vi": "sự thất nghiệp; 失業する、失業者",
+        "audio": null
+      },
+      {
+        "id": "word-35",
+        "jp": "けいざい",
+        "kanji": "経済",
+        "romaji": "keizai",
+        "vi": "kinh tế; 経済が成長する",
+        "audio": null
+      },
+      {
+        "id": "word-36",
+        "jp": "ぼうえき",
+        "kanji": "貿易",
+        "romaji": "boueki",
+        "vi": "mậu dịch, thương mại quốc tế; {貿易|ぼうえき}会社",
+        "audio": null
+      },
+      {
+        "id": "word-37",
+        "jp": "えんだか",
+        "kanji": "円高",
+        "romaji": "endaka",
+        "vi": "đồng yên tăng giá (so với ngoại tệ)",
+        "image": "/icons/vocab/yen-banknote.svg",
+        "audio": null
+      },
+      {
+        "id": "word-38",
+        "jp": "えんやす",
+        "kanji": "円安",
+        "romaji": "en'yasu",
+        "vi": "đồng yên mất giá; 円安になると、{輸入品|ゆにゅうひん}が高くなる",
+        "audio": null
+      },
+      {
+        "id": "word-39",
+        "jp": "ふけいき",
+        "kanji": "不景気",
+        "romaji": "fukeiki",
+        "vi": "kinh tế suy thoái, làm ăn ế ẩm",
+        "audio": null
+      },
+      {
+        "id": "word-40",
+        "jp": "きぎょう",
+        "kanji": "企業",
+        "romaji": "kigyou",
+        "vi": "doanh nghiệp; 大{企業|きぎょう}、中小{企業|きぎょう}",
+        "audio": null
+      },
+      {
+        "id": "word-41",
+        "jp": "とうさん",
+        "kanji": "倒産",
+        "romaji": "tousan",
+        "vi": "sự phá sản (của công ty); 会社が{倒産|とうさん}する",
+        "audio": null
+      },
+      {
+        "id": "word-42",
+        "jp": "さんぎょう",
+        "kanji": "産業",
+        "romaji": "sangyou",
+        "vi": "ngành công nghiệp, ngành nghề; 自動車産業、観光産業",
+        "audio": null
+      },
+      {
+        "id": "word-43",
+        "jp": "せいさん",
+        "kanji": "生産",
+        "romaji": "seisan",
+        "vi": "sự sản xuất; 生産する、{生産量|せいさんりょう}. Đồng âm với {精算|せいさん} (tính lại tiền vé)",
+        "audio": null
+      },
+      {
+        "id": "word-44",
+        "jp": "かかく",
+        "kanji": "価格",
+        "romaji": "kakaku",
+        "vi": "giá cả (văn viết, báo chí); 野菜の{価格|かかく}が上がる",
+        "audio": null
+      },
+      {
+        "id": "word-45",
+        "jp": "かくさ",
+        "kanji": "格差",
+        "romaji": "kakusa",
+        "vi": "sự chênh lệch, khoảng cách (giàu nghèo, vùng miền); 収入の{格差|かくさ}",
+        "audio": null
+      },
+      {
+        "id": "word-46",
+        "jp": "まずしい",
+        "kanji": "貧しい",
+        "romaji": "mazushii",
+        "vi": "nghèo, nghèo khó",
+        "audio": null
+      },
+      {
+        "id": "word-47",
+        "jp": "ゆたか",
+        "kanji": "豊か",
+        "romaji": "yutaka",
+        "vi": "giàu có, sung túc, phong phú; {豊|ゆた}かな生活、自然が{豊|ゆた}かだ",
+        "audio": null
+      },
+      {
+        "id": "word-48",
+        "jp": "こよう",
+        "kanji": "雇用",
+        "romaji": "koyou",
+        "vi": "việc tuyển dụng, việc làm (văn báo chí); {雇用|こよう}を増やす",
+        "audio": null
+      },
+      {
+        "id": "word-49",
+        "jp": "こそだて",
+        "kanji": "子育て",
+        "romaji": "kosodate",
+        "vi": "việc nuôi dạy con; 子育てをする、子育て中",
+        "image": "/icons/vocab/baby.svg",
+        "audio": null
+      },
+      {
+        "id": "word-50",
+        "jp": "とし",
+        "kanji": "都市",
+        "romaji": "toshi",
+        "vi": "đô thị, thành phố; 大都市",
+        "image": "/icons/vocab/cityscape.svg",
+        "audio": null
+      },
+      {
+        "id": "word-51",
+        "jp": "ちほう",
+        "kanji": "地方",
+        "romaji": "chihou",
+        "vi": "địa phương, vùng tỉnh lẻ (ngoài các thành phố lớn); vùng (東北地方)",
+        "audio": null
+      },
+      {
+        "id": "word-52",
+        "jp": "じんこう",
+        "kanji": "人口",
+        "romaji": "jinkou",
+        "vi": "dân số; 人口が増える／{減|へ}る、人口が多い",
+        "audio": null
+      },
+      {
+        "id": "word-53",
+        "jp": "かそか",
+        "kanji": "過疎化",
+        "romaji": "kasoka",
+        "vi": "tình trạng dân cư thưa dần (người trẻ bỏ đi, làng vắng người)",
+        "audio": null
+      },
+      {
+        "id": "word-54",
+        "jp": "いじゅう",
+        "kanji": "移住",
+        "romaji": "ijuu",
+        "vi": "sự chuyển đến sống lâu dài (ở nơi khác, nước khác); 地方に{移住|いじゅう}する",
+        "audio": null
+      },
+      {
+        "id": "word-55",
+        "jp": "しゅっしょうりつ",
+        "kanji": "出生率",
+        "romaji": "shusshouritsu",
+        "vi": "tỉ lệ sinh; cũng đọc しゅっせいりつ",
+        "audio": null
+      },
+      {
+        "id": "word-56",
+        "jp": "ほいくえん",
+        "kanji": "保育園",
+        "romaji": "hoikuen",
+        "vi": "nhà trẻ (gửi trẻ khi bố mẹ đi làm)",
+        "audio": null
+      },
+      {
+        "id": "word-57",
+        "jp": "ひとでぶそく",
+        "kanji": "人手不足",
+        "romaji": "hitodebusoku",
+        "vi": "sự thiếu nhân lực, thiếu người làm",
+        "audio": null
+      },
+      {
+        "id": "word-58",
+        "jp": "ろうどう",
+        "kanji": "労働",
+        "romaji": "roudou",
+        "vi": "lao động; 労働時間、労働者",
+        "audio": null
+      },
+      {
+        "id": "word-59",
+        "jp": "せいど",
+        "kanji": "制度",
+        "romaji": "seido",
+        "vi": "chế độ, hệ thống quy định; 新しい制度ができる",
+        "audio": null
+      },
+      {
+        "id": "word-60",
+        "jp": "けんり",
+        "kanji": "権利",
+        "romaji": "kenri",
+        "vi": "quyền, quyền lợi; {投票|とうひょう}する{権利|けんり}",
+        "audio": null
+      },
+      {
+        "id": "word-61",
+        "jp": "ふくし",
+        "kanji": "福祉",
+        "romaji": "fukushi",
+        "vi": "phúc lợi xã hội; {福祉|ふくし}の仕事、社会{福祉|ふくし}",
+        "audio": null
+      },
+      {
+        "id": "word-62",
+        "jp": "ちあん",
+        "kanji": "治安",
+        "romaji": "chian",
+        "vi": "an ninh trật tự; 治安がいい／悪い",
+        "audio": null
+      },
+      {
+        "id": "word-63",
+        "jp": "ちいき",
+        "kanji": "地域",
+        "romaji": "chiiki",
+        "vi": "khu vực, vùng; {地域|ちいき}の住民",
+        "audio": null
+      },
+      {
+        "id": "word-64",
+        "jp": "ひんこん",
+        "kanji": "貧困",
+        "romaji": "hinkon",
+        "vi": "sự nghèo đói, nghèo khổ (văn viết); 子どもの貧困",
+        "audio": null
+      },
+      {
+        "id": "word-65",
+        "jp": "きじ",
+        "kanji": "記事",
+        "romaji": "kiji",
+        "vi": "bài báo; 新聞の記事、記事を書く",
+        "audio": null
+      },
+      {
+        "id": "word-66",
+        "jp": "ほうどう",
+        "kanji": "報道",
+        "romaji": "houdou",
+        "vi": "sự đưa tin (của báo chí, truyền hình); 報道する、報道番組",
+        "audio": null
+      },
+      {
+        "id": "word-67",
+        "jp": "しんぶんしゃ",
+        "kanji": "新聞社",
+        "romaji": "shinbunsha",
+        "vi": "tòa soạn báo, công ty báo",
+        "image": "/icons/vocab/newspaper.svg",
+        "audio": null
+      },
+      {
+        "id": "word-68",
+        "jp": "みだし",
+        "kanji": "見出し",
+        "romaji": "midashi",
+        "vi": "tiêu đề, dòng tít (bài báo)",
+        "audio": null
+      },
+      {
+        "id": "word-69",
+        "jp": "きしゃ",
+        "kanji": "記者",
+        "romaji": "kisha",
+        "vi": "phóng viên, nhà báo",
+        "audio": null
+      },
+      {
+        "id": "word-70",
+        "jp": "こくみん",
+        "kanji": "国民",
+        "romaji": "kokumin",
+        "vi": "nhân dân, quốc dân (người dân của một nước)",
+        "audio": null
+      },
+      {
+        "id": "word-71",
+        "jp": "そくほう",
+        "kanji": "速報",
+        "romaji": "sokuhou",
+        "vi": "tin nhanh, tin nóng; ニュース速報",
+        "audio": null
+      },
+      {
+        "id": "word-72",
+        "jp": "しゅざい",
+        "kanji": "取材",
+        "romaji": "shuzai",
+        "vi": "sự lấy tin, phỏng vấn để viết bài; {取材|しゅざい}する、{取材|しゅざい}を受ける",
+        "audio": null
+      },
+      {
+        "id": "word-73",
+        "jp": "きしゃかいけん",
+        "kanji": "記者会見",
+        "romaji": "kishakaiken",
+        "vi": "cuộc họp báo; 記者会見を開く",
+        "audio": null
+      },
+      {
+        "id": "word-74",
+        "jp": "よろん",
+        "kanji": "世論",
+        "romaji": "yoron",
+        "vi": "dư luận, ý kiến công chúng; {世論調査|よろんちょうさ}: thăm dò dư luận. Cũng đọc せろん",
+        "audio": null
+      },
+      {
+        "id": "word-75",
+        "jp": "どくしゃ",
+        "kanji": "読者",
+        "romaji": "dokusha",
+        "vi": "độc giả, người đọc",
+        "audio": null
+      },
+      {
+        "id": "word-76",
+        "jp": "しちょうしゃ",
+        "kanji": "視聴者",
+        "romaji": "shichousha",
+        "vi": "khán giả (xem truyền hình)",
+        "audio": null
+      },
+      {
+        "id": "word-77",
+        "jp": "げんば",
+        "kanji": "現場",
+        "romaji": "genba",
+        "vi": "hiện trường; công trường; 事件の現場",
+        "audio": null
+      },
+      {
+        "id": "word-78",
+        "jp": "なまちゅうけい",
+        "kanji": "生中継",
+        "romaji": "namachuukei",
+        "vi": "truyền hình trực tiếp; 現場から{生中継|なまちゅうけい}する",
+        "audio": null
+      },
+      {
+        "id": "word-79",
+        "jp": "じじつ",
+        "kanji": "事実",
+        "romaji": "jijitsu",
+        "vi": "sự thật, sự việc có thật; 事実を伝える",
+        "audio": null
+      },
+      {
+        "id": "word-80",
+        "jp": "こうひょう",
+        "kanji": "公表",
+        "romaji": "kouhyou",
+        "vi": "sự công bố (chính thức); {結果|けっか}を公表する",
+        "audio": null
+      },
+      {
+        "id": "word-81",
+        "jp": "わりあい",
+        "kanji": "割合",
+        "romaji": "wariai",
+        "vi": "tỉ lệ; 若者の割合が高い",
+        "audio": null
+      },
+      {
+        "id": "word-82",
+        "jp": "ぞうか",
+        "kanji": "増加",
+        "romaji": "zouka",
+        "vi": "sự gia tăng; 増加する. Ngược nghĩa: {減少|げんしょう}",
+        "image": "/icons/vocab/chart-increasing.svg",
+        "audio": null
+      },
+      {
+        "id": "word-83",
+        "jp": "げんしょう",
+        "kanji": "減少",
+        "romaji": "genshou",
+        "vi": "sự giảm đi; 人口が{減少|げんしょう}する",
+        "image": "/icons/vocab/chart-decreasing.svg",
+        "audio": null
+      },
+      {
+        "id": "word-84",
+        "jp": "ちょうさ",
+        "kanji": "調査",
+        "romaji": "chousa",
+        "vi": "cuộc điều tra, khảo sát; {調査|ちょうさ}する、{調査|ちょうさ}の{結果|けっか}",
+        "audio": null
+      },
+      {
+        "id": "word-85",
+        "jp": "へいきん",
+        "kanji": "平均",
+        "romaji": "heikin",
+        "vi": "trung bình; {平均年齢|へいきんねんれい}、{平均|へいきん}すると",
+        "audio": null
+      },
+      {
+        "id": "word-86",
+        "jp": "けいこう",
+        "kanji": "傾向",
+        "romaji": "keikou",
+        "vi": "xu hướng, khuynh hướng; 〜{傾向|けいこう}がある",
+        "audio": null
+      },
+      {
+        "id": "word-87",
+        "jp": "とうけい",
+        "kanji": "統計",
+        "romaji": "toukei",
+        "vi": "thống kê; 国の{統計|とうけい}によると",
+        "audio": null
+      },
+      {
+        "id": "word-88",
+        "jp": "たいしょう",
+        "kanji": "対象",
+        "romaji": "taishou",
+        "vi": "đối tượng; 二十代を{対象|たいしょう}にした{調査|ちょうさ}",
+        "audio": null
+      },
+      {
+        "id": "word-89",
+        "jp": "かいとう",
+        "kanji": "回答",
+        "romaji": "kaitou",
+        "vi": "câu trả lời (khảo sát, câu hỏi chính thức); 回答する、回答者. Khác 解答 (lời giải bài tập)",
+        "audio": null
+      },
+      {
+        "id": "word-90",
+        "jp": "はんすう",
+        "kanji": "半数",
+        "romaji": "hansuu",
+        "vi": "một nửa (số người, số lượng)",
+        "audio": null
+      },
+      {
+        "id": "word-91",
+        "jp": "かはんすう",
+        "kanji": "過半数",
+        "romaji": "kahansuu",
+        "vi": "quá nửa, đa số (hơn 50%)",
+        "audio": null
+      },
+      {
+        "id": "word-92",
+        "jp": "きゅうぞう",
+        "kanji": "急増",
+        "romaji": "kyuuzou",
+        "vi": "sự tăng vọt; 急増する",
+        "audio": null
+      },
+      {
+        "id": "word-93",
+        "jp": "よこばい",
+        "kanji": "横ばい",
+        "romaji": "yokobai",
+        "vi": "đi ngang, không tăng không giảm (số liệu, giá)",
+        "audio": null
+      },
+      {
+        "id": "word-94",
+        "jp": "うわまわる",
+        "kanji": "上回る",
+        "romaji": "uwamawaru",
+        "vi": "vượt quá, cao hơn (một con số); 去年を上回る",
+        "audio": null
+      },
+      {
+        "id": "word-95",
+        "jp": "したまわる",
+        "kanji": "下回る",
+        "romaji": "shitamawaru",
+        "vi": "thấp hơn, dưới (một con số); {平均|へいきん}を下回る",
+        "audio": null
+      },
+      {
+        "id": "word-96",
+        "jp": "ぜんねん",
+        "kanji": "前年",
+        "romaji": "zennen",
+        "vi": "năm trước (so với năm được nói đến); 前年より５％増えた",
+        "audio": null
+      }
+    ],
+    "grammar": [
+      {
+        "id": "in-field",
+        "pattern": "〜において／〜における",
+        "vi": "Tại, trong (nơi chốn, lĩnh vực, thời điểm) … (văn viết)",
+        "explain": "Cách nối: N + において (会場において、現代社会において); N + における + N (日本における子育て). Nghĩa: chỉ nơi chốn, lĩnh vực, thời điểm hay tình huống mà sự việc diễn ra; において đứng trước động từ hoặc cả mệnh đề, における đứng trước danh từ để bổ nghĩa cho danh từ đó. Văn rất trang trọng, hay gặp trong báo, thông báo, bài phát biểu, luận văn. Khác 〜で (N5): で dùng trong mọi lời nói hằng ngày (教室で勉強する); において chỉ dùng trong văn trang trọng, và không dùng cho việc nhỏ hằng ngày (không nói 家において朝ご飯を食べる). Khác 〜に (chỉ chỗ tồn tại): ある、いる dùng に, không dùng において.",
+        "examples": [
+          {
+            "jp": "今回の市長{選挙|せんきょ}において、二十代の{投票率|とうひょうりつ}が前回より上がった。",
+            "vi": "Trong cuộc bầu cử thị trưởng lần này, tỉ lệ đi bầu của người ở độ tuổi hai mươi đã tăng so với lần trước.",
+            "audio": null
+          },
+          {
+            "jp": "記者会見は、市役所の大会議室において行われます。",
+            "vi": "Cuộc họp báo sẽ được tổ chức tại phòng họp lớn của tòa thị chính.",
+            "audio": null
+          },
+          {
+            "jp": "この記事は、現代社会における子育ての問題について書いている。",
+            "vi": "Bài báo này viết về những vấn đề nuôi dạy con trong xã hội hiện đại.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "despite",
+        "pattern": "〜にもかかわらず",
+        "vi": "Mặc dù … nhưng (trang trọng)",
+        "explain": "Cách nối: thể thông thường + にもかかわらず (注意しているにもかかわらず、反対したにもかかわらず); N và tính từ な nối trực tiếp hoặc thêm である (雨にもかかわらず、不便であるにもかかわらず). Nghĩa: dù có sự việc A, vẫn xảy ra kết quả B trái với điều người ta nghĩ. Trang trọng, hay dùng trong báo, bản tin, thông báo. Khác 〜のに (N4): のに dùng nhiều khi nói, mang cảm xúc bất mãn, tiếc nuối của người nói, có thể đứng cuối câu (せっかく来たのに。); にもかかわらず khách quan hơn, không đứng cuối câu. Cả hai đều không đi với vế sau là mệnh lệnh, lời nhờ, ý chí của người nói. Đừng nhầm với 〜にかかわらず (không phân biệt, bài 15).",
+        "examples": [
+          {
+            "jp": "反対する声が多かったにもかかわらず、市は駅前に新しい道路を作ることを決めた。",
+            "vi": "Mặc dù có nhiều ý kiến phản đối, thành phố vẫn quyết định làm con đường mới trước ga.",
+            "audio": null
+          },
+          {
+            "jp": "{防犯|ぼうはん}カメラがあるにもかかわらず、その店ではまた盗難があった。",
+            "vi": "Mặc dù có camera an ninh, cửa hàng đó lại bị trộm lần nữa.",
+            "audio": null
+          },
+          {
+            "jp": "{平日|へいじつ}の夜であるにもかかわらず、会場は市民でいっぱいだった。",
+            "vi": "Dù là tối ngày thường, hội trường vẫn chật kín người dân.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "not-always",
+        "pattern": "〜とは限らない",
+        "vi": "Không phải lúc nào cũng …, chưa chắc …",
+        "explain": "Cách nối: thể thông thường + とは限らない (正しいとは限らない、本当だとは限らない; N và tính từ な có thể bỏ だ: 本当とは限らない). Hay đi với いつも、必ずしも、だれでも、〜からといって. Nghĩa: điều mà ai cũng nghĩ là đúng thì vẫn có trường hợp ngoại lệ. Khác 〜わけではない (bài 10): わけではない phủ định một kết luận người nghe có thể rút ra ({嫌|きら}いなわけではない: không phải là ghét); とは限らない nhấn mạnh có khả năng ngoại lệ, có trường hợp không như vậy (高い店がおいしいとは限らない). Dùng được cả khi nói lẫn khi viết.",
+        "examples": [
+          {
+            "jp": "ネットのニュースに書いてあることが、いつも事実だとは限らない。",
+            "vi": "Những gì viết trên tin tức mạng chưa chắc lúc nào cũng là sự thật.",
+            "audio": null
+          },
+          {
+            "jp": "都会に住めば、だれでも便利で幸せな生活ができるとは限らない。",
+            "vi": "Sống ở thành phố thì chưa chắc ai cũng có cuộc sống tiện lợi và hạnh phúc.",
+            "audio": null
+          },
+          {
+            "jp": "人気がある政治家が、必ずしもいい{政策|せいさく}を作るとは限らない。",
+            "vi": "Chính trị gia được yêu thích chưa chắc đã làm ra chính sách tốt.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "far-from",
+        "pattern": "〜どころか",
+        "vi": "Đừng nói là …, ngược lại còn …",
+        "explain": "Cách nối: N + どころか ({貯金|ちょきん}どころか); thể thông thường của động từ, tính từ い + どころか (よくなるどころか); tính từ な bỏ だ (静かどころか). Có hai cách dùng. (1) Phủ định A, rồi nói B là sự thật trái ngược hẳn: 景気はよくなるどころか、悪くなった. (2) Phủ định cả mức thấp hơn để nhấn mạnh: {貯金|ちょきん}どころか、毎月の生活費も足りない (đừng nói tiết kiệm, đến tiền sinh hoạt cũng không đủ). Vế sau thường có も、さえ、まで hoặc {逆|ぎゃく}に、かえって. Mang cảm giác ngạc nhiên, bất mãn của người nói. Khác 〜ばかりでなく (bài 11): ばかりでなく cộng thêm B cùng chiều với A (A đúng, B cũng đúng); どころか phủ định A.",
+        "examples": [
+          {
+            "jp": "新しい制度ができても、生活は楽になるどころか、前より苦しくなった。",
+            "vi": "Có chế độ mới rồi mà cuộc sống đừng nói là dễ thở hơn, còn khó khăn hơn trước.",
+            "audio": null
+          },
+          {
+            "jp": "犯人は{謝|あやま}るどころか、警察官に大声で{文句|もんく}を言ったそうだ。",
+            "vi": "Nghe nói tên thủ phạm đừng nói là xin lỗi, còn lớn tiếng cãi lại cảnh sát.",
+            "audio": null
+          },
+          {
+            "jp": "あの村には、スーパーどころか、コンビニも{一軒|いっけん}もない。",
+            "vi": "Ở ngôi làng đó, đừng nói siêu thị, đến một cửa hàng tiện lợi cũng không có.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "no-way",
+        "pattern": "〜わけがない",
+        "vi": "Không có lý nào …, làm gì có chuyện …",
+        "explain": "Cách nối: thể thông thường + わけがない; tính từ な + な ({簡単|かんたん}なわけがない), N + の／である (うそのわけがない、子どもであるわけがない). Khi nói thân mật: わけない. Nghĩa: người nói phủ định mạnh, tin chắc rằng chuyện đó hoàn toàn không thể xảy ra. Khác 〜はずがない (N4): はずがない dựa trên căn cứ, lý lẽ để suy ra ({鍵|かぎ}をかけたから、開いているはずがない); わけがない mang nhiều cảm xúc chủ quan hơn, hay dùng khi nói. Trong nhiều câu hai mẫu thay cho nhau được. Cũng dùng cho chính mình khi muốn phủ nhận mạnh một nghi ngờ: わたしがそんなことを言うわけがない.",
+        "examples": [
+          {
+            "jp": "あんなに真面目な山田さんが、人の物を盗むわけがない。",
+            "vi": "Anh Yamada nghiêm túc như thế thì không có lý nào lại lấy trộm đồ của người khác.",
+            "audio": null
+          },
+          {
+            "jp": "一か月で人口が{二倍|にばい}になるわけがない。この記事の数字はおかしいよ。",
+            "vi": "Làm gì có chuyện dân số tăng gấp đôi trong một tháng. Con số trong bài báo này lạ lắm.",
+            "audio": null
+          },
+          {
+            "jp": "毎日残業している父が、{平日|へいじつ}の昼の番組を見ているわけがない。",
+            "vi": "Bố tôi ngày nào cũng làm thêm giờ, không có lý nào lại xem chương trình buổi trưa ngày thường.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "on-the-other-hand",
+        "pattern": "〜一方(で)",
+        "vi": "Trong khi …, mặt khác …",
+        "explain": "Cách nối: thể thông thường + 一方(で) (増えている一方で); tính từ な + な／である (便利な一方で), N + である (都市である一方で). Cũng đứng đầu câu: 一方、…. Nghĩa: đặt hai mặt, hai sự việc đối lập cạnh nhau để so sánh (ở chỗ này thì A, ở chỗ khác thì B; mặt tốt là A, mặt xấu là B). Văn viết, hay gặp trong báo, báo cáo số liệu; khi nói thường dùng 〜けど／〜が. Khác 〜のに: 一方で chỉ so sánh hai mặt một cách khách quan, không mang ý bất mãn. Đừng nhầm với 〜一方だ (cứ ngày càng …, chỉ đi một chiều; bài 12): 一方だ đứng ở cuối câu, còn 一方(で) nối hai vế.",
+        "examples": [
+          {
+            "jp": "都市の人口が増えている一方で、地方では{減|へ}っている町や村が多い。",
+            "vi": "Trong khi dân số đô thị đang tăng, ở địa phương có nhiều thị trấn, làng mạc đang giảm dân số.",
+            "audio": null
+          },
+          {
+            "jp": "円安は、外国に物を売る{企業|きぎょう}にはうれしい一方、{輸入品|ゆにゅうひん}の値段が上がる原因にもなる。",
+            "vi": "Đồng yên yếu là tin vui với các doanh nghiệp bán hàng ra nước ngoài, nhưng mặt khác cũng là nguyên nhân làm giá hàng nhập khẩu tăng.",
+            "audio": null
+          },
+          {
+            "jp": "ネットのニュースは速くて便利な一方で、間違った情報も多い。",
+            "vi": "Tin tức trên mạng nhanh và tiện, nhưng mặt khác cũng có nhiều thông tin sai.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "in-place-of",
+        "pattern": "〜にかわって／〜にかわり",
+        "vi": "Thay cho …, thay mặt …",
+        "explain": "Cách nối: N + にかわって／にかわり (市長にかわって、手紙にかわり). Viết bằng chữ Hán: 〜に代わって. Có hai nghĩa. (1) Làm việc gì đó thay mặt người vốn phải làm: 社長にかわって、部長があいさつする; lịch sự hơn: 〜にかわりまして. (2) Cái mới thay thế cái cũ: 手紙にかわって、メールが使われるようになった. にかわり trang trọng hơn, dùng trong văn viết. Khác 〜かわりに (bài 3): Vる／Vた + かわりに nghĩa là \"bù lại, đổi lại\" (手伝うかわりに、お昼をおごって); N + のかわりに cũng có nghĩa \"thay cho\" và dùng nhiều khi nói; にかわって cứng hơn, hay gặp trong tin tức, thông báo.",
+        "examples": [
+          {
+            "jp": "けがをした市長にかわって、{副|ふく}市長が記者会見を開いた。",
+            "vi": "Phó thị trưởng thay mặt thị trưởng bị thương đã tổ chức họp báo.",
+            "audio": null
+          },
+          {
+            "jp": "最近は、新聞にかわって、スマホでニュースを読む人が増えている。",
+            "vi": "Gần đây, ngày càng nhiều người đọc tin tức bằng điện thoại thay cho báo giấy.",
+            "audio": null
+          },
+          {
+            "jp": "本日は、{出張|しゅっちょう}中の部長にかわりまして、わたくしがご説明いたします。",
+            "vi": "Hôm nay, tôi xin thay mặt trưởng phòng đang đi công tác để trình bày.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "although-mono",
+        "pattern": "〜ものの",
+        "vi": "Tuy … nhưng (văn viết)",
+        "explain": "Cách nối: thể thông thường + ものの (決めたものの、安いものの); tính từ な + な／である (便利なものの), N + である (学生であるものの). Nghĩa: thừa nhận sự việc A là thật, nhưng điều tiếp theo lại không như mong đợi. Vế sau thường là kết quả không suôn sẻ, nỗi lo, hay việc chưa làm được; không dùng cho mệnh lệnh, lời nhờ, lời rủ, ý chí. Hay đi với 〜たものの (買ったものの、まだ一度も使っていない). Văn viết, trang trọng. Khác 〜けれども／〜けど (N5): けれども dùng rộng rãi khi nói, vế sau có thể là lời nhờ hay ý chí (高いけど、買おう); ものの thì không. Gần nghĩa 〜にもかかわらず, nhưng ものの nhẹ hơn, không có sắc thái \"trái hẳn với dự đoán\".",
+        "examples": [
+          {
+            "jp": "景気は少しずつよくなっているものの、給料はなかなか上がらない。",
+            "vi": "Tuy kinh tế đang tốt lên dần, nhưng lương mãi vẫn không tăng.",
+            "audio": null
+          },
+          {
+            "jp": "地方に{移住|いじゅう}することを決めたものの、向こうで仕事が見つかるか不安だ。",
+            "vi": "Tuy đã quyết định chuyển về sống ở địa phương, tôi vẫn lo không biết bên đó có tìm được việc không.",
+            "audio": null
+          },
+          {
+            "jp": "{選挙|せんきょ}に行こうと思ったものの、{結局|けっきょく}、雨で行かなかった。",
+            "vi": "Tuy đã định đi bầu, nhưng rốt cuộc trời mưa nên tôi không đi.",
+            "audio": null
+          }
+        ]
+      }
+    ],
+    "slides": [
+      {
+        "id": "title",
+        "type": "title",
+        "jp": "{第|だい}１３{課|か}　ニュースと{社会|しゃかい}",
+        "vi": "Bài 13 · Tin tức và xã hội"
+      },
+      {
+        "id": "politics-1",
+        "type": "vocab",
+        "refs": ["word-1", "word-2", "word-3", "word-4", "word-5", "word-6", "word-7", "word-8"]
+      },
+      {
+        "id": "politics-2",
+        "type": "vocab",
+        "refs": [
+          "word-9",
+          "word-10",
+          "word-11",
+          "word-12",
+          "word-13",
+          "word-14",
+          "word-15",
+          "word-16"
+        ]
+      },
+      {
+        "id": "crime-1",
+        "type": "vocab",
+        "refs": [
+          "word-17",
+          "word-18",
+          "word-19",
+          "word-20",
+          "word-21",
+          "word-22",
+          "word-23",
+          "word-24"
+        ]
+      },
+      {
+        "id": "crime-2",
+        "type": "vocab",
+        "refs": [
+          "word-25",
+          "word-26",
+          "word-27",
+          "word-28",
+          "word-29",
+          "word-30",
+          "word-31",
+          "word-32"
+        ]
+      },
+      {
+        "id": "economy-1",
+        "type": "vocab",
+        "refs": [
+          "word-33",
+          "word-34",
+          "word-35",
+          "word-36",
+          "word-37",
+          "word-38",
+          "word-39",
+          "word-40"
+        ]
+      },
+      {
+        "id": "economy-2",
+        "type": "vocab",
+        "refs": [
+          "word-41",
+          "word-42",
+          "word-43",
+          "word-44",
+          "word-45",
+          "word-46",
+          "word-47",
+          "word-48"
+        ]
+      },
+      {
+        "id": "society-1",
+        "type": "vocab",
+        "refs": [
+          "word-49",
+          "word-50",
+          "word-51",
+          "word-52",
+          "word-53",
+          "word-54",
+          "word-55",
+          "word-56"
+        ]
+      },
+      {
+        "id": "society-2",
+        "type": "vocab",
+        "refs": [
+          "word-57",
+          "word-58",
+          "word-59",
+          "word-60",
+          "word-61",
+          "word-62",
+          "word-63",
+          "word-64"
+        ]
+      },
+      {
+        "id": "media-1",
+        "type": "vocab",
+        "refs": [
+          "word-65",
+          "word-66",
+          "word-67",
+          "word-68",
+          "word-69",
+          "word-70",
+          "word-71",
+          "word-72"
+        ]
+      },
+      {
+        "id": "media-2",
+        "type": "vocab",
+        "refs": [
+          "word-73",
+          "word-74",
+          "word-75",
+          "word-76",
+          "word-77",
+          "word-78",
+          "word-79",
+          "word-80"
+        ]
+      },
+      {
+        "id": "data-1",
+        "type": "vocab",
+        "refs": [
+          "word-81",
+          "word-82",
+          "word-83",
+          "word-84",
+          "word-85",
+          "word-86",
+          "word-87",
+          "word-88"
+        ]
+      },
+      {
+        "id": "data-2",
+        "type": "vocab",
+        "refs": [
+          "word-89",
+          "word-90",
+          "word-91",
+          "word-92",
+          "word-93",
+          "word-94",
+          "word-95",
+          "word-96"
+        ]
+      },
+      {
+        "id": "kanji",
+        "type": "table",
+        "title": "Kanji của bài (1/2)",
+        "columns": ["Chữ và âm Hán Việt", "Từ", "Cách đọc"],
+        "rows": [
+          ["神 · Thần", "神様、神社", "かみさま、じんじゃ"],
+          ["殺 · Sát", "殺す、殺人", "ころす、さつじん"],
+          ["法 · Pháp", "方法、文法", "ほうほう、ぶんぽう"],
+          ["政 · Chính", "政治、政治家", "せいじ、せいじか"],
+          ["官 · Quan", "警察官、警官", "けいさつかん、けいかん"],
+          ["察 · Sát", "警察、観察", "けいさつ、かんさつ"],
+          ["警 · Cảnh", "警察、警告", "けいさつ、けいこく"],
+          ["犯 · Phạm", "犯人、犯罪", "はんにん、はんざい"],
+          ["罪 · Tội", "犯罪、罪", "はんざい、つみ"],
+          ["制 · Chế", "制度、制服", "せいど、せいふく"],
+          ["権 · Quyền", "権利、有権者", "けんり、ゆうけんしゃ"]
+        ]
+      },
+      {
+        "id": "kanji-2",
+        "type": "table",
+        "title": "Kanji của bài (2/2)",
+        "columns": ["Chữ và âm Hán Việt", "Từ", "Cách đọc"],
+        "rows": [
+          ["規 · Quy", "規定、新規", "きてい、しんき"],
+          ["盗 · Đạo", "盗む、盗難", "ぬすむ、とうなん"],
+          ["公 · Công", "公表、公共、公園", "こうひょう、こうきょう、こうえん"],
+          ["議 · Nghị", "議員、議論、会議", "ぎいん、ぎろん、かいぎ"],
+          ["王 · Vương", "王様、女王", "おうさま、じょおう"],
+          ["論 · Luận", "議論、論文", "ぎろん、ろんぶん"],
+          ["判 · Phán", "判子、判定", "はんこ、はんてい"],
+          ["貧 · Bần", "貧しい、貧富", "まずしい、ひんぷ"],
+          ["富 · Phú", "貧富、富", "ひんぷ、とみ"],
+          ["逃 · Đào", "逃げる、見逃す", "にげる、みのがす"],
+          ["捕 · Bộ", "捕まる、捕まえる", "つかまる、つかまえる"]
+        ]
+      },
+      {
+        "id": "slide-in-field",
+        "type": "grammar",
+        "ref": "in-field"
+      },
+      {
+        "id": "example-in-field",
+        "type": "example",
+        "ref": "in-field",
+        "reveal": true
+      },
+      {
+        "id": "slide-despite",
+        "type": "grammar",
+        "ref": "despite"
+      },
+      {
+        "id": "example-despite",
+        "type": "example",
+        "ref": "despite",
+        "reveal": true
+      },
+      {
+        "id": "slide-not-always",
+        "type": "grammar",
+        "ref": "not-always"
+      },
+      {
+        "id": "example-not-always",
+        "type": "example",
+        "ref": "not-always",
+        "reveal": true
+      },
+      {
+        "id": "slide-far-from",
+        "type": "grammar",
+        "ref": "far-from"
+      },
+      {
+        "id": "example-far-from",
+        "type": "example",
+        "ref": "far-from",
+        "reveal": true
+      },
+      {
+        "id": "slide-no-way",
+        "type": "grammar",
+        "ref": "no-way"
+      },
+      {
+        "id": "example-no-way",
+        "type": "example",
+        "ref": "no-way",
+        "reveal": true
+      },
+      {
+        "id": "slide-on-the-other-hand",
+        "type": "grammar",
+        "ref": "on-the-other-hand"
+      },
+      {
+        "id": "example-on-the-other-hand",
+        "type": "example",
+        "ref": "on-the-other-hand",
+        "reveal": true
+      },
+      {
+        "id": "slide-in-place-of",
+        "type": "grammar",
+        "ref": "in-place-of"
+      },
+      {
+        "id": "example-in-place-of",
+        "type": "example",
+        "ref": "in-place-of",
+        "reveal": true
+      },
+      {
+        "id": "slide-although-mono",
+        "type": "grammar",
+        "ref": "although-mono"
+      },
+      {
+        "id": "example-although-mono",
+        "type": "example",
+        "ref": "although-mono",
+        "reveal": true
+      },
+      {
+        "id": "contrast",
+        "type": "table",
+        "title": "Phân biệt các mẫu dễ nhầm",
+        "columns": ["Mẫu", "Ý chính", "Ví dụ"],
+        "rows": [
+          [
+            "〜において／〜における",
+            "Tại, trong (văn viết, trang trọng); における + N",
+            "{選挙|せんきょ}において…／日本における子育て"
+          ],
+          ["〜で", "Tại, ở (mọi tình huống, văn nói)", "駅前で演説する。"],
+          [
+            "〜にもかかわらず",
+            "Dù A, B vẫn xảy ra trái dự đoán; khách quan, trang trọng",
+            "雨にもかかわらず、人が多かった。"
+          ],
+          [
+            "〜のに",
+            "Dù A mà lại B; kèm bất mãn, tiếc nuối; đứng cuối câu được",
+            "雨なのに、出かけたの？"
+          ],
+          [
+            "〜ものの",
+            "Tuy A là thật, nhưng B không như mong đợi; vế sau không là lời nhờ, ý chí",
+            "決めたものの、まだ不安だ。"
+          ],
+          [
+            "〜けれども／〜けど",
+            "Tuy … nhưng; vế sau dùng được ý chí, lời nhờ",
+            "高いけど、買おう。"
+          ],
+          [
+            "〜とは限らない",
+            "Chưa chắc; có trường hợp ngoại lệ",
+            "記事がいつも正しいとは限らない。"
+          ],
+          [
+            "〜わけではない",
+            "Không phải là …; phủ định một kết luận (bài 10)",
+            "{嫌|きら}いなわけではない。"
+          ],
+          [
+            "〜わけがない／〜はずがない",
+            "Chắc chắn không; わけがない: cảm xúc, はずがない: theo căn cứ",
+            "彼が盗むわけがない。"
+          ],
+          [
+            "〜どころか／〜ばかりでなく",
+            "Phủ định A, B còn trái ngược／A đúng, thêm B cùng chiều (bài 11)",
+            "{減|へ}るどころか増えた／安いばかりでなく、近い。"
+          ],
+          [
+            "〜一方(で)／〜一方だ",
+            "Hai mặt đối lập, nối hai vế／cứ ngày càng …, cuối câu (bài 12)",
+            "都市は増える一方で、村は{減|へ}る／{物価|ぶっか}は上がる一方だ。"
+          ],
+          [
+            "〜にかわって／〜かわりに",
+            "Thay cho, thay mặt／Vる＋かわりに: bù lại, đổi lại (bài 3)",
+            "市長にかわって話す／手伝うかわりに、おごってもらう。"
+          ]
+        ]
+      },
+      {
+        "id": "reading-survey",
+        "type": "note",
+        "title": "Đọc bài báo: khảo sát giới trẻ và tin tức",
+        "body": "【若者のニュース、８割がスマホで】\n　かえで市は、市内に住む１８歳から２９歳の男女１，０００人を{対象|たいしょう}にニュースについての{調査|ちょうさ}を行い、その{結果|けっか}を公表した。\n　ふだんニュースを何で見るかという質問に、「スマホ」と答えた人は８１％で、前回（２０２１年）の{調査|ちょうさ}を１２ポイント上回った。一方で、「テレビ」は３５％、「新聞」は６％だった（答えはいくつ選んでもよい）。\n　また、「見出しだけ読んで、記事は読まないことが多い」と答えた人は、過半数の５４％だった。ただし、「ニュースを毎日見る」と答えた人の割合は、約７割で、前回とほとんど変わらなかった。\n　市の{担当者|たんとうしゃ}は「見出しだけでは、事実が正しく伝わるとは限らない。記事を最後まで読んでほしい」と話している。\n\nKhảo sát hỏi ai, bao nhiêu người? Con số nào tăng, con số nào gần như không đổi? Người phụ trách của thành phố mong điều gì?"
+      },
+      {
+        "id": "reading-bicycle",
+        "type": "note",
+        "title": "Đọc thông báo của cảnh sát: trộm xe đạp",
+        "body": "【自転車の盗難が増えています】\n　かえで駅の{周|まわ}りで、自転車の盗難が増えています。今年１月から１０月までに７８件あり、前年の同じ時期より２１件増加しました。盗まれた自転車の約６割は、{鍵|かぎ}がかかっていませんでした。\n・短い時間でも、必ず{鍵|かぎ}をかけましょう。{鍵|かぎ}を二つつけると、さらに安全です。\n・自転車は、決められた{駐輪場|ちゅうりんじょう}にとめましょう。\n・盗難にあったときは、すぐに交番か{警察署|けいさつしょ}に{届|とど}けてください。そのとき、{防犯登録|ぼうはんとうろく}の番号が必要です。\n※駅前の{駐輪場|ちゅうりんじょう}の料金と利用時間は、これまでと変わりません。\n\nTrộm xe đạp tăng ở đâu, tăng bao nhiêu? Cảnh sát khuyên làm gì? Bị mất xe thì làm gì, cần gì? Điều gì không thay đổi?"
+      },
+      {
+        "id": "reading-country",
+        "type": "note",
+        "title": "Đọc ý kiến bạn đọc: chuyển về sống ở địa phương",
+        "body": "地方に住んでみて　会社員（３４歳）\n　三年前、東京から山のある小さな町に{移住|いじゅう}した。仕事はほとんど家でパソコンを使ってしているので、どこに住んでもできる。\n　{家賃|やちん}は東京の半分ほどで、野菜も安い。近所の人が、{畑|はたけ}でとれた野菜を分けてくれることもある。一方で、車がないと買い物にも行けないし、病院も遠い。冬は雪が多く、思っていたより大変だった。\n　地方の生活は不便なものの、わたしは今の暮らしがとても気に入っている。ただ、だれにでも合うとは限らない。{移住|いじゅう}を考えている人には、まず短い期間住んでみることをすすめたい。\n\nNgười viết chuyển đến đâu, vì sao làm được? Cuộc sống ở đó có điểm tốt, điểm khó nào? Người viết khuyên điều gì?"
+      },
+      {
+        "id": "dialogue",
+        "type": "dialogue",
+        "title": "Trộm vào nhà trong khu phố",
+        "reveal": false,
+        "lines": [
+          {
+            "speaker": "田中",
+            "jp": "ミンさん、聞いた？　昨日の昼、{三丁目|さんちょうめ}の家に{空|あ}き{巣|す}が入ったんだって。",
+            "vi": "Minh ơi, nghe chưa? Nghe nói trưa hôm qua có trộm vào một nhà ở khu phố số 3 lúc nhà vắng người."
+          },
+          {
+            "speaker": "Minh",
+            "jp": "えっ、本当ですか。うちのすぐ近くじゃないですか。",
+            "vi": "Ơ, thật ạ? Thế là ngay gần nhà cháu còn gì."
+          },
+          {
+            "speaker": "田中",
+            "jp": "うん。窓の{鍵|かぎ}が開いていた家に入ったらしいよ。犯人はまだ捕まっていないんだって。",
+            "vi": "Ừ. Hình như nó vào nhà để cửa sổ không khóa. Nghe nói thủ phạm vẫn chưa bị bắt."
+          },
+          {
+            "speaker": "Minh",
+            "jp": "怖いですね。この{辺|へん}は治安がいいから、安全だと思っていたんですけど。",
+            "vi": "Sợ thật. Cháu cứ nghĩ quanh đây an ninh tốt nên an toàn."
+          },
+          {
+            "speaker": "田中",
+            "jp": "治安がいい町でも、事件が起きないとは限らないからね。",
+            "vi": "Thị trấn an ninh tốt cũng chưa chắc là không xảy ra chuyện đâu."
+          },
+          {
+            "speaker": "Minh",
+            "jp": "そうですね。これからは、出かけるときは、短い時間でも窓の{鍵|かぎ}をかけるようにします。",
+            "vi": "Đúng vậy ạ. Từ giờ ra ngoài dù chỉ một lát cháu cũng sẽ khóa cửa sổ."
+          },
+          {
+            "speaker": "田中",
+            "jp": "それがいいよ。それから、家の{周|まわ}りで{怪|あや}しい人を見たら、すぐ警察に通報してね。",
+            "vi": "Thế là tốt. Còn nữa, nếu thấy người khả nghi quanh nhà thì báo ngay cho cảnh sát nhé."
+          },
+          {
+            "speaker": "Minh",
+            "jp": "はい。今夜、ルームメイトにも話しておきます。",
+            "vi": "Vâng. Tối nay cháu sẽ kể cho cả bạn cùng phòng nữa."
+          }
+        ]
+      },
+      {
+        "id": "dialogue-election",
+        "type": "dialogue",
+        "title": "Bầu cử thị trưởng Chủ nhật này",
+        "reveal": false,
+        "lines": [
+          {
+            "speaker": "佐藤",
+            "jp": "今度の日曜日は市長{選挙|せんきょ}だね。わたしは当日用事があるから、期日前{投票|とうひょう}に行ってきたよ。",
+            "vi": "Chủ nhật này là bầu thị trưởng nhỉ. Hôm đó tôi có việc nên đã đi bỏ phiếu sớm rồi."
+          },
+          {
+            "speaker": "Lan",
+            "jp": "期日前{投票|とうひょう}って何ですか。",
+            "vi": "\"Bỏ phiếu sớm\" là gì ạ?"
+          },
+          {
+            "speaker": "佐藤",
+            "jp": "{投票|とうひょう}日の前に{投票|とうひょう}できる制度だよ。市役所などで、仕事の帰りにもできるんだ。",
+            "vi": "Là chế độ cho phép bỏ phiếu trước ngày bầu cử. Có thể làm ở tòa thị chính chẳng hạn, cả lúc đi làm về cũng được."
+          },
+          {
+            "speaker": "Lan",
+            "jp": "便利ですね。でも、わたしは外国人なので、{投票|とうひょう}できないんです。",
+            "vi": "Tiện nhỉ. Nhưng em là người nước ngoài nên không bỏ phiếu được ạ."
+          },
+          {
+            "speaker": "佐藤",
+            "jp": "そうか。日本では、日本の{国籍|こくせき}がある人しか{投票|とうひょう}できないからね。",
+            "vi": "À phải. Ở Nhật chỉ người có quốc tịch Nhật mới được bỏ phiếu mà."
+          },
+          {
+            "speaker": "Lan",
+            "jp": "ええ。でも、市の{政策|せいさく}はわたしの生活にも関係があるので、ニュースはよく見ていますよ。",
+            "vi": "Vâng. Nhưng chính sách của thành phố cũng liên quan đến cuộc sống của em, nên em vẫn hay xem tin tức."
+          },
+          {
+            "speaker": "佐藤",
+            "jp": "へえ、えらいね。どの{候補者|こうほしゃ}の話が分かりやすかった？",
+            "vi": "Ồ, giỏi thế. Ứng cử viên nào nói dễ hiểu?"
+          },
+          {
+            "speaker": "Lan",
+            "jp": "駅前で二人の演説を聞いたんですが、どちらも「{保育園|ほいくえん}を増やす」と言っていました。本当にできるかどうかは分かりませんけど。",
+            "vi": "Em có nghe hai người diễn thuyết ở trước ga, cả hai đều nói \"sẽ tăng thêm nhà trẻ\". Có làm được thật không thì em không biết."
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "type": "quiz",
+        "ref": "u13-grammar-despite"
+      },
+      {
+        "id": "quiz-on-the-other-hand",
+        "type": "quiz",
+        "ref": "u13-grammar-on-the-other-hand"
+      },
+      {
+        "id": "listening",
+        "type": "note",
+        "title": "Nghe: lý do trong bản tin, ý chính của người nói, đáp lời và việc làm trước",
+        "body": "Ở bài này, câu nghe xoay quanh bản tin về giá rau, lời nhờ của thầy hiệu trưởng khi trẻ em ít đi, tin tức bạn bè kể lại và việc báo mất xe đạp ở đồn cảnh sát. Khi nghe bản tin hỏi lý do, gạch đi những lý do bị phủ nhận (それほど大きくない／ほとんど変わっていない), rồi chờ câu いちばんの原因は…. Khi nghe người nói dài, chú ý chỗ đổi hướng: その一方で…、そこで…、お願いがあります.\n\nỞ đề N3, ポイント理解 hỏi lý do, nguyên nhân; {概要理解|がいようりかい} hỏi người nói đang nói về điều gì, nên nghe hết rồi mới chọn; {即時応答|そくじおうとう} chọn câu đáp ngay hợp với lời người kia (ngạc nhiên khi nghe tin: え、〜のに？); {課題理解|かだいりかい} hỏi việc phải làm trước tiên: chia việc đã làm rồi (もう〜ました), việc làm ngay (まず…) và việc để sau (あとで〜ても{大丈夫|だいじょうぶ}です).",
+        "teacherNotes": "Bài có 4 câu nghe N3 (ポイント理解, 概要理解, 即時応答, 課題理解). Kịch bản ở content/listening/n3-units.json; chép vào bài sau khi đã tạo audio."
+      }
+    ],
+    "questions": [
+      {
+        "id": "u13-reading-keisatsu",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "事件の現場に、[[警察]]の車が何台も来ていた。",
+        "options": ["けいさい", "けいさつ", "げいさつ", "けいざつ"],
+        "answer": [1],
+        "explain": "警察（けいさつ）: cảnh sát. 警 đọc けい, 察 đọc さつ. Câu: Ở hiện trường vụ án có mấy chiếc xe cảnh sát đến. けいさい đọc sai 察 (けいさい là {掲載|けいさい}: đăng báo, chữ khác); げいさつ thêm dấu đục ở けい; けいざつ thêm dấu đục ở さつ.",
+        "points": 1,
+        "tags": ["n3-unit-13", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u13-reading-hanzai",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "この町では、[[犯罪]]の数が{年々|ねんねん}{減|へ}っている。",
+        "options": ["ばんざい", "はんさい", "ほんざい", "はんざい"],
+        "answer": [3],
+        "explain": "犯罪（はんざい）: tội phạm (hành vi phạm tội). 犯 đọc はん, 罪 đọc ざい (có dấu đục). Câu: Ở thị trấn này, số vụ phạm tội giảm đi theo từng năm. ばんざい là tiếng hô \"vạn tuế\", không phải cách đọc của 犯罪; はんさい thiếu dấu đục; ほんざい đọc sai 犯.",
+        "points": 1,
+        "tags": ["n3-unit-13", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u13-reading-nusumu",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "駅の前にとめておいた自転車が[[盗まれた]]。",
+        "options": ["ぬすまれた", "つつまれた", "のぞまれた", "はさまれた"],
+        "answer": [0],
+        "explain": "盗む（ぬすむ）: lấy trộm → bị động 盗まれる. Câu: Chiếc xe đạp tôi để trước nhà ga đã bị lấy trộm. つつまれた là {包|つつ}まれた (được gói); のぞまれた là 望まれた (được mong muốn); はさまれた là {挟|はさ}まれた (bị kẹp). Không chữ nào viết là 盗.",
+        "points": 1,
+        "tags": ["n3-unit-13", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u13-reading-giron",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "新しい制度について、国会で[[議論]]が続いている。",
+        "options": ["ぎろう", "きろん", "ぎろん", "ぎりん"],
+        "answer": [2],
+        "explain": "議論（ぎろん）: sự tranh luận, thảo luận. 議 đọc ぎ (có dấu đục, như 会議), 論 đọc ろん. Câu: Ở Quốc hội, cuộc tranh luận về chế độ mới vẫn đang tiếp tục. ぎろう đọc sai 論; きろん thiếu dấu đục ở ぎ; ぎりん đọc sai 論.",
+        "points": 1,
+        "tags": ["n3-unit-13", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u13-reading-mazushii",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "市は、[[貧しい]]家庭の子どもが大学に行けるように、お金を出している。",
+        "options": ["とぼしい", "まずしい", "あやしい", "けわしい"],
+        "answer": [1],
+        "explain": "貧しい（まずしい）: nghèo. Câu: Thành phố bỏ tiền ra để trẻ em nhà nghèo có thể học đại học. とぼしい là {乏|とぼ}しい (thiếu thốn, nghèo nàn về một thứ gì); あやしい là {怪|あや}しい (đáng ngờ); けわしい là 険しい (dốc, hiểm trở). Ba từ này viết bằng chữ khác, không viết là 貧しい.",
+        "points": 1,
+        "tags": ["n3-unit-13", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u13-reading-nigeru",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "犯人は、車で北の方へ[[逃げた]]らしい。",
+        "options": ["さげた", "なげた", "まげた", "にげた"],
+        "answer": [3],
+        "explain": "逃げる（にげる）: bỏ chạy, chạy trốn → 逃げた. Câu: Nghe nói thủ phạm đã chạy trốn bằng ô tô về phía bắc. さげた là 下げた (hạ xuống); なげた là 投げた (ném); まげた là 曲げた (bẻ cong). Không chữ nào viết là 逃.",
+        "points": 1,
+        "tags": ["n3-unit-13", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u13-write-seiji",
+        "type": "choice",
+        "instruction": "問題２　＿＿＿のことばを漢字で書くとき、最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "若い人にも、もっと[[せいじ]]に関心を持ってほしい。",
+        "options": ["正治", "政地", "政治", "制治"],
+        "answer": [2],
+        "explain": "せいじ = 政治: chính trị. 政 (Chính) có bộ 攵 bên phải; 治 (Trị) có bộ 氵. Câu: Tôi mong người trẻ cũng quan tâm hơn đến chính trị. 正 (Chính: đúng) và 制 (Chế: chế độ) cũng đọc せい nhưng không ghép với 治 thành từ này; 地 (Địa) đọc ち／じ nhưng 政地 không phải là từ.",
+        "points": 1,
+        "tags": ["n3-unit-13", "jlpt:n3", "orthography"]
+      },
+      {
+        "id": "u13-write-kenri",
+        "type": "choice",
+        "instruction": "問題２　＿＿＿のことばを漢字で書くとき、最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "十八歳以上の国民には、{選挙|せんきょ}で{投票|とうひょう}する[[けんり]]がある。",
+        "options": ["権利", "検利", "権理", "険利"],
+        "answer": [0],
+        "explain": "けんり = {権利|けんり}: quyền, quyền lợi. 権 (Quyền) có bộ 木; 利 (Lợi) như trong 便利. Câu: Công dân từ mười tám tuổi trở lên có quyền bỏ phiếu trong bầu cử. {検|けん} (Kiểm: kiểm tra) cũng có bộ 木 và đọc けん nhưng nghĩa khác; 険 (Hiểm: 危険) có bộ 阝; 理 (Lý) đọc り nhưng 権理 không phải là từ.",
+        "points": 1,
+        "tags": ["n3-unit-13", "jlpt:n3", "orthography"]
+      },
+      {
+        "id": "u13-write-tsukamaru",
+        "type": "choice",
+        "instruction": "問題２　＿＿＿のことばを漢字で書くとき、最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "事件から三日後に、犯人が[[つかまった]]。",
+        "options": ["補まった", "浦まった", "舗まった", "捕まった"],
+        "answer": [3],
+        "explain": "つかまる = 捕まる: bị bắt. 捕 (Bộ: bắt) có bộ 扌 (tay). Câu: Ba ngày sau vụ án, thủ phạm đã bị bắt. 補 (Bổ: bổ sung, {候補|こうほ}) có bộ 衤; 浦 (Phố: bến, vịnh) có bộ 氵; 舗 (Phố: cửa hàng, {店舗|てんぽ}) có bộ 舎. Ba chữ này có cùng phần 甫 nhưng không đọc つかまる.",
+        "points": 1,
+        "tags": ["n3-unit-13", "jlpt:n3", "orthography"]
+      },
+      {
+        "id": "u13-write-seido",
+        "type": "choice",
+        "instruction": "問題２　＿＿＿のことばを漢字で書くとき、最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "来年から、子育てを助ける新しい[[せいど]]が始まる。",
+        "options": ["製度", "制度", "政度", "正度"],
+        "answer": [1],
+        "explain": "せいど = 制度: chế độ. 制 (Chế) + 度 (Độ). Câu: Từ năm sau sẽ bắt đầu một chế độ mới hỗ trợ nuôi dạy con. 製 (Chế: chế tạo, {製品|せいひん}) có thêm 衣 ở dưới; 政 (Chính) và 正 (Chính) cũng đọc せい nhưng không ghép với 度 thành từ.",
+        "points": 1,
+        "tags": ["n3-unit-13", "jlpt:n3", "orthography"]
+      },
+      {
+        "id": "u13-word-seisaku",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "{選挙|せんきょ}の前に、それぞれの{政党|せいとう}の（　　）をよく読んで、どこに{投票|とうひょう}するか決めた。",
+        "options": ["{政策|せいさく}", "{候補者|こうほしゃ}", "議員", "有権者"],
+        "answer": [0],
+        "explain": "{政策|せいさく}: chính sách. 〜をよく読んで: đọc kỹ thứ có thể đọc được, và dùng để chọn đảng mà bỏ phiếu. Câu: Trước bầu cử, tôi đọc kỹ chính sách của từng đảng rồi quyết định bỏ phiếu cho đảng nào. {候補者|こうほしゃ} (ứng cử viên), 議員 (nghị sĩ), 有権者 (cử tri) đều là người, không \"đọc\" được (muốn tìm hiểu ứng cử viên thì nói {候補者|こうほしゃ}について調べる).",
+        "points": 1,
+        "tags": ["n3-unit-13", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u13-word-tsuuhou",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "{怪|あや}しい人を見かけたら、すぐに警察に（　　）してください。",
+        "options": ["{逮捕|たいほ}", "{取材|しゅざい}", "通報", "{防犯|ぼうはん}"],
+        "answer": [2],
+        "explain": "通報（つうほう）する: báo tin cho cảnh sát. 警察に通報する. Câu: Nếu thấy người khả nghi, hãy báo ngay cho cảnh sát. {逮捕|たいほ}する là việc của cảnh sát, đi với を (犯人を{逮捕|たいほ}する), người dân không \"bắt giữ cảnh sát\"; {取材|しゅざい}する là việc phóng viên đi lấy tin, không phải việc người dân làm khi thấy người đáng ngờ; {防犯|ぼうはん} không dùng thành động từ {防犯|ぼうはん}する.",
+        "points": 1,
+        "tags": ["n3-unit-13", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u13-word-tousan",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "不景気で会社が（　　）して、多くの社員が仕事を失った。",
+        "options": ["生産", "{倒産|とうさん}", "{雇用|こよう}", "{貿易|ぼうえき}"],
+        "answer": [1],
+        "explain": "{倒産|とうさん}: phá sản. Câu: Do kinh tế suy thoái, công ty phá sản và nhiều nhân viên mất việc. Nguyên nhân 不景気 và kết quả 仕事を失った cho thấy công ty đã đóng cửa. 生産する (sản xuất) không làm mất việc; {雇用|こよう}する là thuê người làm, ngược nghĩa với mất việc; {貿易|ぼうえき}する là buôn bán với nước ngoài, không giải thích việc mất việc.",
+        "points": 1,
+        "tags": ["n3-unit-13", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u13-word-kasoka",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "この村では、若者が仕事を求めて都市へ出ていくので、（　　）が進んでいる。",
+        "options": ["治安", "{地域|ちいき}", "{権利|けんり}", "{過疎化|かそか}"],
+        "answer": [3],
+        "explain": "{過疎化|かそか}: tình trạng dân cư thưa dần. 〜が進む: một quá trình đang diễn ra. Câu: Ở làng này, người trẻ bỏ ra thành phố tìm việc nên dân cư ngày càng thưa. 治安 (an ninh) dùng với いい／悪い, không \"tiến triển\" vì người trẻ đi đi; {地域|ちいき} (khu vực) và {権利|けんり} (quyền) không phải là quá trình nên không đi với 進んでいる ở đây.",
+        "points": 1,
+        "tags": ["n3-unit-13", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u13-word-midashi",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "新聞の（　　）だけ読んで、記事の内容までは読まない人も多い。",
+        "options": ["見出し", "記者", "読者", "現場"],
+        "answer": [0],
+        "explain": "見出し（みだし）: tiêu đề bài báo. Câu: Có nhiều người chỉ đọc tiêu đề trên báo mà không đọc đến nội dung bài. 記者 (phóng viên) và 読者 (độc giả) là người, không \"đọc\" được; 現場 (hiện trường) là nơi xảy ra sự việc, không phải phần của tờ báo.",
+        "points": 1,
+        "tags": ["n3-unit-13", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u13-word-kaitou",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "アンケートに（　　）した人の半数以上が、ニュースをスマホで見ていると答えた。",
+        "options": ["公表", "{統計|とうけい}", "回答", "{対象|たいしょう}"],
+        "answer": [2],
+        "explain": "回答（かいとう）する: trả lời (câu hỏi khảo sát). アンケートに回答する. Câu: Hơn một nửa số người trả lời phiếu khảo sát cho biết họ xem tin tức bằng điện thoại. 公表する là công bố (việc của cơ quan làm khảo sát, đi với を); {統計|とうけい} (thống kê) không dùng thành động từ ở đây; {対象|たいしょう} phải nói {対象|たいしょう}にする và không đi với アンケートに.",
+        "points": 1,
+        "tags": ["n3-unit-13", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u13-word-uwamawaru",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "今年は天気のいい日が多かったので、観光客の数が去年を大きく（　　）。",
+        "options": ["上達した", "上回った", "取り消した", "見逃した"],
+        "answer": [1],
+        "explain": "上回る（うわまわる）: vượt quá (một con số). 去年を上回る: cao hơn năm ngoái. Câu: Năm nay nhiều ngày đẹp trời nên số khách du lịch đã vượt xa năm ngoái. 上達する là tiến bộ (kỹ năng), không đi với 去年を; 取り消す là hủy (đặt chỗ, thao tác); 見逃す là bỏ lỡ, bỏ qua. Ba từ này không nói về con số tăng.",
+        "points": 1,
+        "tags": ["n3-unit-13", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u13-para-chian",
+        "type": "choice",
+        "instruction": "問題４　＿＿＿に意味が最も近いものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "わたしが住んでいる町は、[[治安がいい]]。",
+        "options": [
+          "店や病院が多い",
+          "{家賃|やちん}が安い",
+          "自然がたくさんある",
+          "事件や犯罪が少ない"
+        ],
+        "answer": [3],
+        "explain": "治安（ちあん）がいい: an ninh tốt, ít trộm cướp = 事件や犯罪が少ない. Câu: Thị trấn tôi đang sống có an ninh tốt. Nhiều cửa hàng, bệnh viện là tiện lợi; tiền thuê rẻ là chuyện giá cả; nhiều thiên nhiên là môi trường. Không cái nào nói về an toàn.",
+        "points": 1,
+        "tags": ["n3-unit-13", "jlpt:n3", "paraphrase"]
+      },
+      {
+        "id": "u13-para-kyuuzou",
+        "type": "choice",
+        "instruction": "問題４　＿＿＿に意味が最も近いものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "駅前で、自転車の[[盗難が急増している]]。",
+        "options": [
+          "盗まれる自転車が急に増えている",
+          "盗まれる自転車が少しずつ{減|へ}っている",
+          "自転車を{捨|す}てていく人が増えている",
+          "自転車をとめる場所が足りなくなっている"
+        ],
+        "answer": [0],
+        "explain": "盗難（とうなん）: vụ trộm; 急増（きゅうぞう）する: tăng vọt. 盗難が急増している = 盗まれる自転車が急に増えている. Câu: Ở trước ga, số vụ trộm xe đạp đang tăng vọt. 少しずつ{減|へ}っている ngược nghĩa; vứt bỏ xe đạp và thiếu chỗ để xe là chuyện khác, không phải trộm.",
+        "points": 1,
+        "tags": ["n3-unit-13", "jlpt:n3", "paraphrase"]
+      },
+      {
+        "id": "u13-para-kaiken",
+        "type": "choice",
+        "instruction": "問題４　＿＿＿に意味が最も近いものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "市長は、[[記者会見を開いて]]、新しい計画を説明した。",
+        "options": [
+          "新聞に自分で記事を書いて",
+          "市民に手紙を送って",
+          "記者たちを集めて話をして",
+          "議員と二人だけで話し合って"
+        ],
+        "answer": [2],
+        "explain": "記者会見（きしゃかいけん）を開く: tổ chức họp báo = mời các phóng viên đến để nói chuyện, trả lời câu hỏi. Câu: Thị trưởng mở cuộc họp báo để giải thích kế hoạch mới. Tự viết bài báo, gửi thư cho người dân, nói chuyện riêng với một nghị sĩ đều không phải là họp báo.",
+        "points": 1,
+        "tags": ["n3-unit-13", "jlpt:n3", "paraphrase"]
+      },
+      {
+        "id": "u13-para-kahansuu",
+        "type": "choice",
+        "instruction": "問題４　＿＿＿に意味が最も近いものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "この{調査|ちょうさ}では、[[回答者の過半数が]]「{将来|しょうらい}は地方に住みたい」と答えた。",
+        "options": [
+          "答えた人のちょうど半分が",
+          "答えた人の半分より多くが",
+          "答えた人の三分の一が",
+          "答えた人のうち、ほんの少しが"
+        ],
+        "answer": [1],
+        "explain": "過半数（かはんすう）: quá nửa, hơn 50%; 回答者: người trả lời. 回答者の過半数が = 答えた人の半分より多くが. Câu: Trong khảo sát này, hơn một nửa số người trả lời nói \"sau này muốn sống ở địa phương\". ちょうど半分 là đúng 50%, chưa phải \"quá nửa\" (đó là 半数); 三分の一 và ほんの少し đều ít hơn một nửa.",
+        "points": 1,
+        "tags": ["n3-unit-13", "jlpt:n3", "paraphrase"]
+      },
+      {
+        "id": "u13-usage-keikou",
+        "type": "choice",
+        "instruction": "問題５　つぎのことばの使い方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "{傾向|けいこう}",
+        "options": [
+          "この道をまっすぐ行って、二つ目の[[{傾向|けいこう}]]を右に曲がってください。",
+          "兄は、毎朝走る[[{傾向|けいこう}]]を、もう十年も続けている。",
+          "来週の会議の[[{傾向|けいこう}]]を、メールで送ってください。",
+          "最近は、初めて{結婚|けっこん}する{年齢|ねんれい}が上がる[[{傾向|けいこう}]]がある。"
+        ],
+        "answer": [3],
+        "explain": "{傾向|けいこう}: xu hướng. Câu đúng: Gần đây có xu hướng tuổi kết hôn lần đầu tăng lên. Rẽ ở góc đường là {角|かど}; thói quen chạy mỗi sáng là 習慣; lịch hay chương trình cuộc họp là 予定.",
+        "points": 1,
+        "tags": ["n3-unit-13", "jlpt:n3", "usage"]
+      },
+      {
+        "id": "u13-usage-taiho",
+        "type": "choice",
+        "instruction": "問題５　つぎのことばの使い方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "{逮捕|たいほ}",
+        "options": [
+          "警察は、店のお金を盗んだ男を[[{逮捕|たいほ}]]した。",
+          "公園で迷子の犬を[[{逮捕|たいほ}]]して、{飼|か}い{主|ぬし}に返した。",
+          "走ってくるバスに手を上げて、[[{逮捕|たいほ}]]した。",
+          "川で大きな魚を[[{逮捕|たいほ}]]して、家族で食べた。"
+        ],
+        "answer": [0],
+        "explain": "{逮捕|たいほ}: cảnh sát bắt giữ người phạm tội. Câu đúng: Cảnh sát đã bắt người đàn ông lấy trộm tiền của cửa hàng. Bắt con chó đi lạc là 捕まえる hoặc {保護|ほご}する; vẫy xe buýt thì dùng 止める, không có chuyện \"bắt giữ\" xe; bắt cá là {釣|つ}る hoặc 捕る.",
+        "points": 1,
+        "tags": ["n3-unit-13", "jlpt:n3", "usage"]
+      },
+      {
+        "id": "u13-usage-yutaka",
+        "type": "choice",
+        "instruction": "問題５　つぎのことばの使い方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "{豊|ゆた}か",
+        "options": [
+          "{荷物|にもつ}が[[{豊|ゆた}か]]で、一人では持てない。",
+          "昨日は[[{豊|ゆた}か]]に眠れたので、今朝は気分がいい。",
+          "この地方は自然が[[{豊|ゆた}か]]で、おいしい米や野菜がとれる。",
+          "この部屋は[[{豊|ゆた}か]]なので、十人でも入れる。"
+        ],
+        "answer": [2],
+        "explain": "{豊|ゆた}か（ゆたか）: giàu có, phong phú. 自然が{豊|ゆた}か: thiên nhiên phong phú. Câu đúng: Vùng này thiên nhiên phong phú, trồng được gạo và rau ngon. Hành lý nặng, nhiều là 重い／多い; ngủ say là ぐっすり眠る; phòng rộng là 広い.",
+        "points": 1,
+        "tags": ["n3-unit-13", "jlpt:n3", "usage"]
+      },
+      {
+        "id": "u13-usage-kouhyou",
+        "type": "choice",
+        "instruction": "問題５　つぎのことばの使い方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "公表",
+        "options": [
+          "電車の中では、大きな声で[[公表]]しないでください。",
+          "市は、アンケートの答えをまとめて、来月[[公表]]する予定だ。",
+          "部屋が暗いので、カーテンを[[公表]]した。",
+          "先週借りた本を、図書館に[[公表]]した。"
+        ],
+        "answer": [1],
+        "explain": "公表（こうひょう）: công bố chính thức cho mọi người biết. Câu đúng: Thành phố dự định tổng hợp câu trả lời phiếu khảo sát và công bố vào tháng sau. Nói chuyện to trên tàu là 話す; kéo rèm ra là カーテンを開ける; trả sách thư viện là 返す.",
+        "points": 1,
+        "tags": ["n3-unit-13", "jlpt:n3", "usage"]
+      },
+      {
+        "id": "u13-grammar-in-field",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "来月、市民ホール（　　）、子育てについての{講演会|こうえんかい}が開かれる。",
+        "options": ["にかわって", "どころか", "において", "にもかかわらず"],
+        "answer": [2],
+        "explain": "N + において: tại (nơi chốn, văn trang trọng). Câu: Tháng sau, buổi nói chuyện về nuôi dạy con sẽ được tổ chức tại hội trường thành phố. 市民ホールにかわって nghĩa là \"thay cho hội trường\", nhưng câu không có nơi nào khác thay vào; どころか cần một vế phủ định A rồi nói B trái ngược, ở đây không có; にもかかわらず (mặc dù) cần hai sự việc trái ngược, câu chỉ nói một sự kiện.",
+        "points": 1,
+        "tags": ["n3-unit-13", "jlpt:n3", "grammar-form", "grammar:in-field"]
+      },
+      {
+        "id": "u13-grammar-despite",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "朝から大雨だった（　　）、{投票所|とうひょうじょ}には多くの人が来ていた。",
+        "options": ["にもかかわらず", "どころか", "とは限らず", "わけがなく"],
+        "answer": [0],
+        "explain": "Thể thông thường + にもかかわらず: mặc dù A, B vẫn xảy ra trái với dự đoán. Mưa to thì người ta nghĩ sẽ ít người đi bầu, nhưng thực tế nhiều người đến. Câu: Mặc dù mưa to từ sáng, điểm bỏ phiếu vẫn có nhiều người đến. どころか phủ định A (đừng nói là mưa to), nhưng mưa to là sự thật; とは限らず (chưa chắc là mưa to) và わけがなく (không có lý nào mưa to) cũng phủ định một việc đã thật sự xảy ra.",
+        "points": 1,
+        "tags": ["n3-unit-13", "jlpt:n3", "grammar-form", "grammar:despite"]
+      },
+      {
+        "id": "u13-grammar-not-always",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "有名な大学を出たからといって、いい仕事が見つかる（　　）。",
+        "options": ["に違いない", "ことになる", "ようになる", "とは限らない"],
+        "answer": [3],
+        "explain": "〜からといって、〜とは限らない: chỉ vì A thì chưa chắc đã B. Câu: Chỉ vì tốt nghiệp trường đại học nổi tiếng thì chưa chắc đã tìm được việc tốt. に違いない (chắc chắn là) khẳng định chắc chắn sẽ tìm được việc, ngược với からといって; ことになる (sẽ dẫn đến) và ようになる (trở nên) cũng là câu khẳng định, mà からといって đòi hỏi vế sau phủ định một kết luận dễ rút ra.",
+        "points": 1,
+        "tags": ["n3-unit-13", "jlpt:n3", "grammar-form", "grammar:not-always"]
+      },
+      {
+        "id": "u13-grammar-far-from",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "新しい道路ができたが、{渋滞|じゅうたい}は{減|へ}る（　　）、前よりひどくなった。",
+        "options": ["一方で", "どころか", "ものの", "にかわって"],
+        "answer": [1],
+        "explain": "Vる + どころか: đừng nói là A, ngược lại còn B. Câu: Có đường mới rồi nhưng tắc đường đừng nói là giảm, còn tệ hơn trước. 一方で đặt hai sự việc cùng có thật cạnh nhau, nhưng \"tắc đường giảm\" không xảy ra; ものの (tuy A nhưng) cũng thừa nhận A là thật; にかわって đi sau danh từ và nghĩa là \"thay cho\", không nối với động từ {減|へ}る.",
+        "points": 1,
+        "tags": ["n3-unit-13", "jlpt:n3", "grammar-form", "grammar:far-from"]
+      },
+      {
+        "id": "u13-grammar-no-way",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "この小さな町で、一晩に百台も自転車が盗まれる（　　）。その記事の数字は、何かの間違いだろう。",
+        "options": ["わけだ", "ことになっている", "わけがない", "ようにしている"],
+        "answer": [2],
+        "explain": "Thể thông thường + わけがない: không có lý nào …. Câu sau nói con số trong bài báo chắc là nhầm, nên người nói phủ định mạnh. Câu: Ở thị trấn nhỏ này, không có lý nào một đêm lại có tới một trăm chiếc xe đạp bị trộm. Con số trong bài báo đó chắc là nhầm gì đó. わけだ (thảo nào, hèn chi) công nhận việc đó là đương nhiên, mâu thuẫn với câu sau; ことになっている là việc đã được quy định, sắp xếp; ようにしている là cố gắng làm thành thói quen. Hai mẫu sau không hợp với việc bị trộm.",
+        "points": 1,
+        "tags": ["n3-unit-13", "jlpt:n3", "grammar-form", "grammar:no-way"]
+      },
+      {
+        "id": "u13-grammar-on-the-other-hand",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "SNSのおかげで、だれでも{簡単|かんたん}に情報を伝えられるようになった（　　）、間違った情報も広がりやすくなった。",
+        "options": ["どころか", "わけがなく", "にかわって", "一方で"],
+        "answer": [3],
+        "explain": "Thể thông thường + 一方で: mặt khác, trong khi …; đặt mặt tốt và mặt xấu cạnh nhau. Câu: Nhờ mạng xã hội, ai cũng dễ dàng truyền tải thông tin, nhưng mặt khác thông tin sai cũng dễ lan rộng hơn. どころか và わけがなく đều phủ định vế trước, nhưng vế trước là sự thật (おかげで); にかわって đi sau danh từ, không đi sau động từ ようになった.",
+        "points": 1,
+        "tags": ["n3-unit-13", "jlpt:n3", "grammar-form", "grammar:on-the-other-hand"]
+      },
+      {
+        "id": "u13-grammar-in-place-of",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "病気で休んでいる部長（　　）、{課長|かちょう}が会議に出た。",
+        "options": ["にかわって", "において", "どころか", "とは限らず"],
+        "answer": [0],
+        "explain": "N + にかわって: thay cho, thay mặt. Câu: Trưởng phòng ốm nghỉ, nên phó phòng đã đi họp thay. 部長において (tại trưởng phòng) không có nghĩa vì 部長 không phải nơi chốn; どころか cần phủ định A rồi nói B trái ngược hoặc mạnh hơn; とは限らず (chưa chắc là trưởng phòng) không hợp với câu kể việc đã xảy ra.",
+        "points": 1,
+        "tags": ["n3-unit-13", "jlpt:n3", "grammar-form", "grammar:in-place-of"]
+      },
+      {
+        "id": "u13-grammar-although-mono",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "駅の近くに新しい図書館ができた（　　）、開いている時間が短いので、利用者はあまり多くない。",
+        "options": ["どころか", "ものの", "にかわって", "とは限らず"],
+        "answer": [1],
+        "explain": "Vた + ものの: tuy A (là sự thật) nhưng kết quả không như mong đợi. Câu: Tuy gần ga đã có thư viện mới, nhưng giờ mở cửa ngắn nên không nhiều người dùng. どころか phủ định A, nhưng thư viện mới đã thật sự được xây; にかわって phải đi sau danh từ; とは限らず (chưa chắc đã xây) mâu thuẫn với việc thư viện đã có.",
+        "points": 1,
+        "tags": ["n3-unit-13", "jlpt:n3", "grammar-form", "grammar:although-mono"]
+      },
+      {
+        "id": "u13-comp-despite",
+        "type": "choice",
+        "instruction": "問題２　つぎの文の＿★＿に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "市が何度も＿＿＿＿ ＿＿＿＿ ＿★＿ ＿＿＿＿、駅前にとめたままの自転車は{減|へ}らない。",
+        "options": ["注意を", "呼びかけて", "にもかかわらず", "いる"],
+        "answer": [3],
+        "explain": "Câu đúng: 市が何度も注意を呼びかけているにもかかわらず、駅前にとめたままの自転車は{減|へ}らない。（Mặc dù thành phố đã nhiều lần kêu gọi chú ý, số xe đạp bỏ lại trước ga vẫn không giảm.） Thứ tự: 注意を → 呼びかけて → いる → にもかかわらず; ô ★ là いる. 注意を là tân ngữ của 呼びかける, 呼びかけて＋いる tạo thành thể tiếp diễn, và にもかかわらず đi sau thể thông thường いる.",
+        "points": 1,
+        "tags": ["n3-unit-13", "jlpt:n3", "composition", "grammar:despite"]
+      },
+      {
+        "id": "u13-comp-not-always",
+        "type": "choice",
+        "instruction": "問題２　つぎの文の＿★＿に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "演説が＿★＿ ＿＿＿＿ ＿＿＿＿ ＿＿＿＿限らない。",
+        "options": ["上手な", "{候補者|こうほしゃ}が", "いい政治家だ", "とは"],
+        "answer": [0],
+        "explain": "Câu đúng: 演説が上手な{候補者|こうほしゃ}がいい政治家だとは限らない。（Ứng cử viên diễn thuyết giỏi chưa chắc đã là chính trị gia tốt.） Thứ tự: 上手な → {候補者|こうほしゃ}が → いい政治家だ → とは; ô ★ là 上手な. 演説が上手な bổ nghĩa cho {候補者|こうほしゃ}, {候補者|こうほしゃ}が là chủ ngữ, và いい政治家だ＋とは nối với 限らない ở cuối câu.",
+        "points": 1,
+        "tags": ["n3-unit-13", "jlpt:n3", "composition", "grammar:not-always"]
+      },
+      {
+        "id": "u13-comp-far-from",
+        "type": "choice",
+        "instruction": "問題２　つぎの文の＿★＿に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "観光に力を入れても、＿＿＿＿ ＿★＿ ＿＿＿＿ ＿＿＿＿、{減|へ}り続けている。",
+        "options": ["町の", "増える", "人口は", "どころか"],
+        "answer": [2],
+        "explain": "Câu đúng: 観光に力を入れても、町の人口は増えるどころか、{減|へ}り続けている。（Dù đã đẩy mạnh du lịch, dân số thị trấn đừng nói là tăng, còn tiếp tục giảm.） Thứ tự: 町の → 人口は → 増える → どころか; ô ★ là 人口は. 町の bổ nghĩa cho 人口, 人口は là chủ đề, どころか đi sau thể từ điển 増える và đối lập với {減|へ}り続けている.",
+        "points": 1,
+        "tags": ["n3-unit-13", "jlpt:n3", "composition", "grammar:far-from"]
+      },
+      {
+        "id": "u13-comp-although-mono",
+        "type": "choice",
+        "instruction": "問題２　つぎの文の＿★＿に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "＿＿＿＿ ＿＿＿＿ ＿＿＿＿ ＿★＿、申し込みの方法が分かりにくいという声が多い。",
+        "options": ["子育てを", "できたものの", "助ける", "制度が"],
+        "answer": [1],
+        "explain": "Câu đúng: 子育てを助ける制度ができたものの、申し込みの方法が分かりにくいという声が多い。（Tuy đã có chế độ hỗ trợ nuôi dạy con, nhưng nhiều người phàn nàn cách đăng ký khó hiểu.） Thứ tự: 子育てを → 助ける → 制度が → できたものの; ô ★ là できたものの. 子育てを là tân ngữ của 助ける, 子育てを助ける bổ nghĩa cho 制度, 制度が là chủ ngữ của できた, và ものの đi sau thể た.",
+        "points": 1,
+        "tags": ["n3-unit-13", "jlpt:n3", "composition", "grammar:although-mono"]
+      },
+      {
+        "id": "u13-tg-sonotame",
+        "type": "choice",
+        "instruction": "問題３　つぎの{文章|ぶんしょう}を読んで、{文章|ぶんしょう}全体の内容を考えて、［　］の中に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "passage": "下の{文章|ぶんしょう}は、ハノイで日本語を勉強している学生が書いた作文です。\n\n都市と村\nグエン・ヴァン・ナム\n\n　わたしのふるさとは、ハノイから車で三時間ほどの小さな村だ。村には大きな店も工場もなく、若者の多くは仕事を求めて都市へ出ていく。［ 1 ］、今、村に住んでいるのは、お{年寄|としよ}りと子どもが中心だ。\n　わたしが今住んでいるハノイは、仕事も店も多くて便利である。［ 2 ］、空気が悪く、朝と夕方は道がいつも込んでいる。都市にも村にも、よいところと悪いところがあると思う。",
+        "prompt": "［ 1 ］",
+        "options": ["それでも", "ところで", "たとえば", "そのため"],
+        "answer": [3],
+        "explain": "Trước chỗ trống là nguyên nhân: làng không có cửa hàng lớn hay nhà máy, nhiều người trẻ ra thành phố tìm việc. Sau chỗ trống là kết quả: người ở lại làng chủ yếu là người già và trẻ em. Nguyên nhân → kết quả nên dùng そのため (vì thế). それでも (dù vậy) nối hai ý trái ngược; ところで dùng để đổi sang chuyện khác; たとえば phải đưa ví dụ cho ý trước, mà câu sau là kết quả chứ không phải ví dụ.",
+        "points": 1,
+        "tags": ["n3-unit-13", "jlpt:n3", "text-grammar"]
+      },
+      {
+        "id": "u13-tg-ippou",
+        "type": "choice",
+        "instruction": "問題３　つぎの{文章|ぶんしょう}を読んで、{文章|ぶんしょう}全体の内容を考えて、［　］の中に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "passage": "下の{文章|ぶんしょう}は、ハノイで日本語を勉強している学生が書いた作文です。\n\n都市と村\nグエン・ヴァン・ナム\n\n　わたしのふるさとは、ハノイから車で三時間ほどの小さな村だ。村には大きな店も工場もなく、若者の多くは仕事を求めて都市へ出ていく。［ 1 ］、今、村に住んでいるのは、お{年寄|としよ}りと子どもが中心だ。\n　わたしが今住んでいるハノイは、仕事も店も多くて便利である。［ 2 ］、空気が悪く、朝と夕方は道がいつも込んでいる。都市にも村にも、よいところと悪いところがあると思う。",
+        "prompt": "［ 2 ］",
+        "options": ["その一方で", "そのうえ", "そればかりか", "それなら"],
+        "answer": [0],
+        "explain": "Trước chỗ trống là mặt tốt của Hà Nội (nhiều việc làm, nhiều cửa hàng, tiện lợi); sau chỗ trống là mặt xấu (không khí ô nhiễm, đường luôn đông). Câu cuối nói \"cả thành phố và làng đều có mặt tốt, mặt xấu\", nên cần từ đặt hai mặt đối lập cạnh nhau: その一方で (mặt khác). そのうえ và そればかりか thêm một ý cùng chiều với ý trước (đã tốt lại còn tốt hơn), không nối mặt tốt với mặt xấu; それなら (nếu thế thì) dùng để đáp lại lời người khác.",
+        "points": 1,
+        "tags": ["n3-unit-13", "jlpt:n3", "text-grammar", "grammar:on-the-other-hand"]
+      },
+      {
+        "id": "u13-read-survey",
+        "type": "choice",
+        "instruction": "問題４　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（新聞の記事です。）\n\n【若者のニュース、８割がスマホで】\n　かえで市は、市内に住む１８歳から２９歳の男女１，０００人を{対象|たいしょう}にニュースについての{調査|ちょうさ}を行い、その{結果|けっか}を公表した。\n　ふだんニュースを何で見るかという質問に、「スマホ」と答えた人は８１％で、前回（２０２１年）の{調査|ちょうさ}を１２ポイント上回った。一方で、「テレビ」は３５％、「新聞」は６％だった（答えはいくつ選んでもよい）。\n　また、「見出しだけ読んで、記事は読まないことが多い」と答えた人は、過半数の５４％だった。ただし、「ニュースを毎日見る」と答えた人の割合は、約７割で、前回とほとんど変わらなかった。\n　市の{担当者|たんとうしゃ}は「見出しだけでは、事実が正しく伝わるとは限らない。記事を最後まで読んでほしい」と話している。",
+        "prompt": "この記事の内容と合っているものはどれか。",
+        "options": [
+          "スマホでニュースを見る若者は、前回より１２ポイント{減|へ}った。",
+          "若者の過半数が、新聞でニュースを読んでいる。",
+          "ニュースを毎日見る若者の割合は、前回の{調査|ちょうさ}とあまり変わらなかった。",
+          "見出しだけ読む若者は、全体の半数より少なかった。"
+        ],
+        "answer": [2],
+        "explain": "「『ニュースを毎日見る』と答えた人の割合は、約７割で、前回とほとんど変わらなかった」→ đáp án đúng. Người xem tin bằng điện thoại là 81%, tăng 12 điểm so với lần trước (上回った), không phải giảm; người đọc báo giấy chỉ có 6%, không phải quá nửa; người chỉ đọc tiêu đề là 54%, tức là hơn một nửa (過半数).",
+        "points": 1,
+        "tags": ["n3-unit-13", "jlpt:n3", "short-reading"]
+      },
+      {
+        "id": "u13-read-bicycle",
+        "type": "choice",
+        "instruction": "問題４　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（かえで{警察署|けいさつしょ}のお知らせです。）\n\n【自転車の盗難が増えています】\n　かえで駅の{周|まわ}りで、自転車の盗難が増えています。今年１月から１０月までに７８件あり、前年の同じ時期より２１件増加しました。盗まれた自転車の約６割は、{鍵|かぎ}がかかっていませんでした。\n・短い時間でも、必ず{鍵|かぎ}をかけましょう。{鍵|かぎ}を二つつけると、さらに安全です。\n・自転車は、決められた{駐輪場|ちゅうりんじょう}にとめましょう。\n・盗難にあったときは、すぐに交番か{警察署|けいさつしょ}に{届|とど}けてください。そのとき、{防犯登録|ぼうはんとうろく}の番号が必要です。\n※駅前の{駐輪場|ちゅうりんじょう}の料金と利用時間は、これまでと変わりません。",
+        "prompt": "このお知らせによると、自転車を盗まれたら、どうすればいいか。",
+        "options": [
+          "駅前の{駐輪場|ちゅうりんじょう}の受付に、すぐ知らせる。",
+          "{防犯登録|ぼうはんとうろく}の番号を伝えて、交番か{警察署|けいさつしょ}に{届|とど}ける。",
+          "{鍵|かぎ}を二つつけた自転車を、新しく買う。",
+          "{警察署|けいさつしょ}に行って、新しく{防犯登録|ぼうはんとうろく}をする。"
+        ],
+        "answer": [1],
+        "explain": "「盗難にあったときは、すぐに交番か{警察署|けいさつしょ}に{届|とど}けてください。そのとき、{防犯登録|ぼうはんとうろく}の番号が必要です」→ báo cho đồn cảnh sát và cho biết số đăng ký chống trộm. Thông báo không bảo báo cho bãi gửi xe; gắn hai khóa là lời khuyên để phòng trộm, không phải việc làm sau khi bị trộm; số đăng ký chống trộm là số đã có từ trước, cần dùng khi báo mất, không phải đi đăng ký mới.",
+        "points": 1,
+        "tags": ["n3-unit-13", "jlpt:n3", "short-reading"]
+      },
+      {
+        "id": "u13-read-country",
+        "type": "choice",
+        "instruction": "問題４　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（新聞の「読者の声」のページにある意見です。）\n\n地方に住んでみて　会社員（３４歳）\n　三年前、東京から山のある小さな町に{移住|いじゅう}した。仕事はほとんど家でパソコンを使ってしているので、どこに住んでもできる。\n　{家賃|やちん}は東京の半分ほどで、野菜も安い。近所の人が、{畑|はたけ}でとれた野菜を分けてくれることもある。一方で、車がないと買い物にも行けないし、病院も遠い。冬は雪が多く、思っていたより大変だった。\n　地方の生活は不便なものの、わたしは今の暮らしがとても気に入っている。ただ、だれにでも合うとは限らない。{移住|いじゅう}を考えている人には、まず短い期間住んでみることをすすめたい。",
+        "prompt": "この人の考えに最も近いものはどれか。",
+        "options": [
+          "地方に{移住|いじゅう}すれば、だれでも楽しく暮らせる。",
+          "東京の生活のほうが、今の生活より楽だったので、東京に戻りたい。",
+          "{移住|いじゅう}する前に、地方の生活について本でよく調べるべきだ。",
+          "地方の生活には不便なところもあるが、自分には合っている。"
+        ],
+        "answer": [3],
+        "explain": "「地方の生活は不便なものの、わたしは今の暮らしがとても気に入っている」→ có chỗ bất tiện nhưng hợp với mình. Người viết nói rõ 「だれにでも合うとは限らない」, nên không phải ai chuyển về cũng sống vui; người viết thích cuộc sống hiện tại, không muốn quay lại Tokyo; lời khuyên là 「まず短い期間住んでみること」 (thử sống một thời gian ngắn), không phải đọc sách tìm hiểu.",
+        "points": 1,
+        "tags": ["n3-unit-13", "jlpt:n3", "short-reading"]
+      },
+      {
+        "id": "u13-read-headline-why",
+        "type": "choice",
+        "instruction": "問題５　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（ベトナム{出身|しゅっしん}の会社員、フンさんが書いた{文章|ぶんしょう}です。）\n\n見出しだけで信じない\n\n　わたしは毎朝、電車の中でスマホのニュースを読んでいる。日本に来たばかりのころは、日本語の記事は難しくて、見出ししか分からなかった。それでも毎日読み続けるうちに、少しずつ記事の内容も分かるようになった。\n　去年の秋、SNSで「かえで市、来年から市バスが無料に」という見出しを見つけた。わたしは毎日バスで通勤しているので、とてもうれしくなって、すぐに友達にも知らせた。ところが、記事を最後まで読んでみると、無料になるのは７５歳以上の市民だけだった。わたしは①[[あわてて友達にもう一度{連絡|れんらく}した]]。\n　この経験から、見出しは短くて分かりやすい一方で、内容を全部伝えているとは限らないことを学んだ。それからは、見出しだけで信じないで、記事を最後まで読むようにしている。また、大切なニュースは、新聞社のサイトやテレビのニュースなど、二つ以上のところで確かめるようにしている。",
+        "prompt": "①あわてて友達にもう一度{連絡|れんらく}したとあるが、なぜか。",
+        "options": [
+          "前に知らせた内容が、記事に書いてあることと違っていたから。",
+          "友達が、まだその見出しを見ていなかったから。",
+          "バスが無料になるのが、来年から今年に変わったから。",
+          "友達から、記事の内容について質問されたから。"
+        ],
+        "answer": [0],
+        "explain": "Ngay trước ①: đọc hết bài báo thì mới biết chỉ người từ 75 tuổi trở lên mới được đi miễn phí, trong khi anh đã báo cho bạn là xe buýt sẽ miễn phí. Vì điều đã báo khác với nội dung bài báo nên anh vội liên lạc lại. Bài không nói bạn chưa xem tiêu đề; thời điểm miễn phí vẫn là năm sau; bài không nói bạn hỏi gì.",
+        "points": 1,
+        "tags": ["n3-unit-13", "jlpt:n3", "mid-reading"]
+      },
+      {
+        "id": "u13-read-headline-main",
+        "type": "choice",
+        "instruction": "問題５　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（ベトナム{出身|しゅっしん}の会社員、フンさんが書いた{文章|ぶんしょう}です。）\n\n見出しだけで信じない\n\n　わたしは毎朝、電車の中でスマホのニュースを読んでいる。日本に来たばかりのころは、日本語の記事は難しくて、見出ししか分からなかった。それでも毎日読み続けるうちに、少しずつ記事の内容も分かるようになった。\n　去年の秋、SNSで「かえで市、来年から市バスが無料に」という見出しを見つけた。わたしは毎日バスで通勤しているので、とてもうれしくなって、すぐに友達にも知らせた。ところが、記事を最後まで読んでみると、無料になるのは７５歳以上の市民だけだった。わたしは①[[あわてて友達にもう一度{連絡|れんらく}した]]。\n　この経験から、見出しは短くて分かりやすい一方で、内容を全部伝えているとは限らないことを学んだ。それからは、見出しだけで信じないで、記事を最後まで読むようにしている。また、大切なニュースは、新聞社のサイトやテレビのニュースなど、二つ以上のところで確かめるようにしている。",
+        "prompt": "フンさんは、今、ニュースを読むときにどうしているか。",
+        "options": [
+          "SNSのニュースは間違いが多いので、もう読まないようにしている。",
+          "たくさんのニュースを知るために、見出しだけを速く読んでいる。",
+          "見出しだけで信じないで、記事を最後まで読み、ほかのところでも確かめる。",
+          "分からない記事は、友達に内容を聞いてから読むようにしている。"
+        ],
+        "answer": [2],
+        "explain": "Đoạn cuối: 「見出しだけで信じないで、記事を最後まで読むようにしている」 và 「大切なニュースは…二つ以上のところで確かめるようにしている」. Bài không nói anh thôi đọc tin trên mạng xã hội; chỉ đọc tiêu đề chính là việc anh đã bỏ; bài không nói anh hỏi bạn trước khi đọc.",
+        "points": 1,
+        "tags": ["n3-unit-13", "jlpt:n3", "mid-reading"]
+      },
+      {
+        "id": "u13-read-vote-yamamoto",
+        "type": "choice",
+        "instruction": "問題７　つぎのページは、かえで市の{選挙|せんきょ}のお知らせである。これを読んで、下の質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "かえで市長{選挙|せんきょ}　期日前{投票|とうひょう}のお知らせ\n{投票|とうひょう}日：２０２７年４月２５日（日）午前７時〜午後８時（{入場券|にゅうじょうけん}に書いてある{投票所|とうひょうじょ}で）\n{投票|とうひょう}日に用事がある方は、下の期日前{投票所|とうひょうじょ}で、{投票|とうひょう}日の前に{投票|とうひょう}できます。\n■ 市役所１{階|かい}：４月１９日（月）〜２４日（土）　午前８時３０分〜午後８時\n■ 北市民センター：４月２２日（木）〜２４日（土）　午前９時３０分〜午後７時\n■ かえで駅前ビル３{階|がい}：４月２１日（水）〜２３日（金）　午前１１時〜午後８時\n\n・期日前{投票|とうひょう}は、上の三か所のどこでもできます。\n・{投票所入場券|とうひょうじょにゅうじょうけん}を持ってきてください。{入場券|にゅうじょうけん}をなくした場合も、受付で名前と住所を言えば{投票|とうひょう}できます。\n・{投票|とうひょう}できるのは、１８歳以上で、３か月以上かえで市に住んでいる方です。",
+        "prompt": "山本さんは、４月２４日（土）の朝から２５日（日）の夜まで、旅行で市の外にいる予定だ。{平日|へいじつ}は毎日午後７時まで、かえで駅の近くの会社で働いている。山本さんが{投票|とうひょう}できるのはどれか。",
+        "options": [
+          "４月２２日（木）の午後７時半に、北市民センターで{投票|とうひょう}する。",
+          "４月２０日（火）の午後７時半に、かえで駅前ビルで{投票|とうひょう}する。",
+          "４月２５日（日）の午前７時に、{入場券|にゅうじょうけん}に書いてある{投票所|とうひょうじょ}で{投票|とうひょう}する。",
+          "４月２１日（水）の午後７時半に、かえで駅前ビルで{投票|とうひょう}する。"
+        ],
+        "answer": [3],
+        "explain": "Anh Yamamoto đi du lịch xa thành phố từ sáng ngày 24 đến tối ngày 25, nên chỉ có thể đi bầu sớm vào buổi tối ngày thường, sau 7 giờ. Ngày 21 (thứ Tư) điểm ở tòa nhà trước ga Kaede mở đến 8 giờ tối → 7 giờ rưỡi bỏ phiếu được. Trung tâm Bắc chỉ mở đến 7 giờ tối; tòa nhà trước ga chỉ mở từ ngày 21, ngày 20 chưa mở; 7 giờ sáng ngày 25 anh ấy đang đi du lịch, không ở thành phố.",
+        "points": 1,
+        "tags": ["n3-unit-13", "jlpt:n3", "info-search"]
+      },
+      {
+        "id": "u13-read-vote-lost",
+        "type": "choice",
+        "instruction": "問題７　つぎのページは、かえで市の{選挙|せんきょ}のお知らせである。これを読んで、下の質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "かえで市長{選挙|せんきょ}　期日前{投票|とうひょう}のお知らせ\n{投票|とうひょう}日：２０２７年４月２５日（日）午前７時〜午後８時（{入場券|にゅうじょうけん}に書いてある{投票所|とうひょうじょ}で）\n{投票|とうひょう}日に用事がある方は、下の期日前{投票所|とうひょうじょ}で、{投票|とうひょう}日の前に{投票|とうひょう}できます。\n■ 市役所１{階|かい}：４月１９日（月）〜２４日（土）　午前８時３０分〜午後８時\n■ 北市民センター：４月２２日（木）〜２４日（土）　午前９時３０分〜午後７時\n■ かえで駅前ビル３{階|がい}：４月２１日（水）〜２３日（金）　午前１１時〜午後８時\n\n・期日前{投票|とうひょう}は、上の三か所のどこでもできます。\n・{投票所入場券|とうひょうじょにゅうじょうけん}を持ってきてください。{入場券|にゅうじょうけん}をなくした場合も、受付で名前と住所を言えば{投票|とうひょう}できます。\n・{投票|とうひょう}できるのは、１８歳以上で、３か月以上かえで市に住んでいる方です。",
+        "prompt": "田中さんは、{投票所入場券|とうひょうじょにゅうじょうけん}をなくしてしまった。４月２４日（土）の午前１０時ごろに、期日前{投票|とうひょう}をしたい。田中さんは、どうすればいいか。",
+        "options": [
+          "かえで駅前ビルに行って、受付で名前と住所を言う。",
+          "市役所か北市民センターに行って、受付で名前と住所を言う。",
+          "{入場券|にゅうじょうけん}がないと{投票|とうひょう}できないので、２５日に{投票所|とうひょうじょ}で新しい{入場券|にゅうじょうけん}をもらう。",
+          "{入場券|にゅうじょうけん}がないと{投票|とうひょう}できないので、先に市役所で{入場券|にゅうじょうけん}をもう一度もらう。"
+        ],
+        "answer": [1],
+        "explain": "Ngày 24 (thứ Bảy), lúc 10 giờ sáng, tòa thị chính (8:30–20:00) và trung tâm Bắc (9:30–19:00) đều mở. Mất phiếu vẫn bỏ phiếu được nếu nói tên và địa chỉ ở quầy tiếp nhận (受付で名前と住所を言えば{投票|とうひょう}できます). Tòa nhà trước ga chỉ mở đến ngày 23; hai đáp án còn lại sai vì không có phiếu vẫn bỏ phiếu được, không cần xin phiếu mới.",
+        "points": 1,
+        "tags": ["n3-unit-13", "jlpt:n3", "info-search"]
+      },
+      {
+        "id": "n3-u13-l-01",
+        "prompt": "ポイント理解｜アナウンサーは、野菜の値段が上がっているいちばんの理由は何だと言っていますか。",
+        "explain": "Phát thanh viên nói: có người cho rằng do giá xăng dầu để chở hàng tăng, nhưng ảnh hưởng đó không lớn (それほど大きくない); số người mua rau cũng gần như không đổi (ほとんど変わっていない). Nguyên nhân lớn nhất là tháng trước mưa kéo dài, ít nắng nên rau lớn chậm và lượng rau đưa ra thị trường giảm (いちばんの原因は…). Đáp án 1. Bài không nói về chuyện người trồng rau giảm.",
+        "points": 1,
+        "tags": ["n3-unit-13", "jlpt:n3", "listening-point"],
+        "audio": "fd8dc570ead7015511d8855c08d4a2c8",
+        "transcript": "ナレーター：テレビで、アナウンサーが話しています。アナウンサーは、野菜の値段が上がっているいちばんの理由は何だと言っていますか。女：今月に入って、キャベツやレタスなどの野菜の値段が上がっています。かえで市のスーパーでは、キャベツ{一個|いっこ}の値段が、去年の同じ時期の{二倍|にばい}近くになりました。野菜を運ぶトラックのガソリン代が上がったからだという声もありますが、その{影響|えいきょう}はそれほど大きくないということです。また、野菜を買う人の数も、去年とほとんど変わっていません。いちばんの原因は、先月の長い雨です。雨の日が続いて、太陽の光が足りず、野菜がなかなか大きくならなかったため、{市場|しじょう}に出る{量|りょう}が大きく{減|へ}りました。値段が下がるのは、来月の半ばごろになりそうだということです。ナレーター：アナウンサーは、野菜の値段が上がっているいちばんの理由は何だと言っていますか。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": [
+          "雨の日が続いて、野菜が育たなかったから",
+          "野菜を運ぶお金が高くなったから",
+          "野菜を作る人が{減|へ}ったから",
+          "野菜を買う人が増えたから"
+        ],
+        "answer": [0]
+      },
+      {
+        "id": "n3-u13-l-02",
+        "prompt": "概要理解｜校長先生は、何について話していますか。",
+        "explain": "Thầy hiệu trưởng nói số học sinh giảm từ khoảng 300 xuống 42 em; trường nhỏ có điểm tốt (thầy cô để ý từng em) nhưng cũng có cái khó (không đủ người để chơi thể thao đồng đội, không có nhiều bạn). Cuối cùng thầy nhờ người dân trong thị trấn cùng tham gia hoạt động của trường, cùng nhau nuôi dạy trẻ (町の皆さんにお願いがあります…). Ý chính: điều thầy muốn nhờ người dân trong lúc trẻ em ít đi (đáp án 3). Thầy không giải thích nguyên nhân trẻ em giảm (1); không nói chuyện gộp trường (2); không so sánh với trường ở thành phố (4).",
+        "points": 1,
+        "tags": ["n3-unit-13", "jlpt:n3", "listening-summary"],
+        "audio": "1e5d487e74bf1218575d66a541b3a475",
+        "transcript": "ナレーター：町の集まりで、小学校の校長先生が話しています。先生：皆さん、こんばんは。わたしたちの小学校には、三十年前、三百人ぐらいの子どもがいました。それが今では、四十二人です。子どもが少ないと、先生が一人一人をよく見ることができます。その一方で、サッカーや野球のチームが作れなかったり、友達が少なかったりして、子どもたちがさびしい思いをすることもあります。そこで、町の皆さんにお願いがあります。学校の行事や、{放課後|ほうかご}の活動に、ぜひ参加していただけないでしょうか。昔の遊びを教えていただくだけでも、子どもたちは喜びます。子どもの数は少なくなりましたが、町全体で子どもたちを育てていきたいと思っています。ナレーター：校長先生は、何について話していますか。ナレーター：１、子どもの数が{減|へ}った原因。２、学校を一つにする理由。３、町の人にお願いしたいこと。４、都市の学校と町の学校の違い。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": ["1", "2", "3", "4"],
+        "answer": [2]
+      },
+      {
+        "id": "n3-u13-l-03",
+        "prompt": "即時応答｜文を聞いて、最もよい返事を１から３の中から一つえらんでください。",
+        "explain": "Bạn kể vừa xem tin: tiệm bánh mì trước ga sẽ đóng cửa vào cuối tháng sau. Đáp hợp nhất: え、いつも{混|こ}んでいるのに？ (Ơ, lúc nào cũng đông khách mà?) — bày tỏ ngạc nhiên. Câu 2 hiểu nhầm là tiệm mới mở; câu 3 hiểu nhầm là từ tháng sau mới đến được, trong khi tháng sau tiệm đóng cửa.",
+        "points": 1,
+        "tags": ["n3-unit-13", "jlpt:n3", "listening-response"],
+        "audio": "b5f66f834ff9b175243cf838ce15508f",
+        "transcript": "女：ねえ、さっきのニュース見た？　駅前のパン屋さん、来月の末で閉店するんだって。男：１、え、いつも{混|こ}んでいるのに？２、へえ、新しい店ができるなんて楽しみだね。３、うん、じゃ、来月から行けるね。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": ["1", "2", "3"],
+        "answer": [0]
+      },
+      {
+        "id": "n3-u13-l-04",
+        "prompt": "課題理解｜女の人は、このあとまず何をしますか。",
+        "explain": "Chị ấy đã tìm quanh bãi gửi xe rồi ({駐輪場|ちゅうりんじょう}の{周|まわ}りは、もう全部探しました). Cảnh sát bảo trước hết điền những chỗ điền được vào tờ đơn báo mất (まず、この紙に…書いてください); số đăng ký chống trộm thì về nhà xem giấy rồi gọi điện báo sau cũng được (あとで電話で…{大丈夫|だいじょうぶ}です); không cần gọi cho cửa hàng bán xe. Vì vậy việc đầu tiên là viết vào tờ giấy.",
+        "points": 1,
+        "tags": ["n3-unit-13", "jlpt:n3", "listening-task"],
+        "audio": "0a991b86dff9fac2868912cc57aaeaab",
+        "transcript": "ナレーター：交番で、女の人が警察官と話しています。女の人は、このあとまず何をしますか。女：すみません、自転車を盗まれたみたいなんです。今朝、駅の{駐輪場|ちゅうりんじょう}にとめておいたんですが、さっき戻ったら、なくなっていて。男：それは困りましたね。{駐輪場|ちゅうりんじょう}の{周|まわ}りは探してみましたか。女：はい、もう全部探しました。男：分かりました。では、盗難の{届|とど}けを出しましょう。{防犯登録|ぼうはんとうろく}の番号は分かりますか。女：番号は、家にある紙に書いてあると思うんですが……。自転車を買ったお店に電話して、聞いてみましょうか。男：その必要はありませんよ。まず、この紙に、名前と住所と、自転車の色や{特徴|とくちょう}を書いてください。番号は、家に帰って確かめてから、あとで電話で教えていただければ{大丈夫|だいじょうぶ}です。女：分かりました。ナレーター：女の人は、このあとまず何をしますか。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": [
+          "{駐輪場|ちゅうりんじょう}の{周|まわ}りを探す",
+          "紙に名前や自転車の{特徴|とくちょう}を書く",
+          "家に帰って{防犯登録|ぼうはんとうろく}の番号を調べる",
+          "自転車を買った店に電話する"
+        ],
+        "answer": [1]
+      }
+    ]
+  }
+}

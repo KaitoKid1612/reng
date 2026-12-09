@@ -1,0 +1,2119 @@
+{
+  "id": "n3-unit-14",
+  "title": "N3 · Bài 14 – Cảm xúc và ý kiến",
+  "titleJa": "第１４課　気持ちと意見",
+  "summary": "Nói cảm xúc khi thi trượt hay thi đỗ, nêu ý kiến với cấp trên, thuyết phục bạn đừng bỏ ước mơ, viết thư cảm ơn và cảm nghĩ sau sự kiện; luyện 8 mẫu từ 〜てたまらない đến 〜ずにはいられない.",
+  "order": 14,
+  "courseId": "n3-unit",
+  "isSample": true,
+  "content": {
+    "schemaVersion": 1,
+    "vocab": [
+      {
+        "id": "word-1",
+        "jp": "よろこび",
+        "kanji": "喜び",
+        "romaji": "yorokobi",
+        "vi": "niềm vui, nỗi mừng; 合格の喜び. Động từ: 喜ぶ (N4)",
+        "image": "/icons/vocab/beaming-face-with-smiling-eyes.svg",
+        "audio": null
+      },
+      {
+        "id": "word-2",
+        "jp": "こうふく",
+        "kanji": "幸福",
+        "romaji": "koufuku",
+        "vi": "hạnh phúc (cách nói trang trọng, văn viết của 幸せ); 幸福な人生",
+        "audio": null
+      },
+      {
+        "id": "word-3",
+        "jp": "まんぞく",
+        "kanji": "満足",
+        "romaji": "manzoku",
+        "vi": "sự hài lòng, thỏa mãn; {結果|けっか}に満足する、満足な答え",
+        "audio": null
+      },
+      {
+        "id": "word-4",
+        "jp": "かんげき",
+        "kanji": "感激",
+        "romaji": "kangeki",
+        "vi": "sự xúc động mạnh, cảm kích (vì vui, vì được đối xử tốt); {感激|かんげき}する",
+        "audio": null
+      },
+      {
+        "id": "word-5",
+        "jp": "きぼう",
+        "kanji": "希望",
+        "romaji": "kibou",
+        "vi": "hy vọng; nguyện vọng; {希望|きぼう}を持つ、{第|だい}一{希望|きぼう}",
+        "audio": null
+      },
+      {
+        "id": "word-6",
+        "jp": "こううん",
+        "kanji": "幸運",
+        "romaji": "kouun",
+        "vi": "vận may, may mắn; 幸運な出会い",
+        "audio": null
+      },
+      {
+        "id": "word-7",
+        "jp": "おおよろこび",
+        "kanji": "大喜び",
+        "romaji": "ooyorokobi",
+        "vi": "sự mừng rỡ, vui mừng khôn xiết; 子どもたちは大喜びだった",
+        "audio": null
+      },
+      {
+        "id": "word-8",
+        "jp": "えがお",
+        "kanji": "笑顔",
+        "romaji": "egao",
+        "vi": "khuôn mặt tươi cười, nụ cười; 笑顔で話す",
+        "audio": null
+      },
+      {
+        "id": "word-9",
+        "jp": "ほっとする",
+        "romaji": "hotto suru",
+        "vi": "thở phào nhẹ nhõm, yên tâm; 無事だと聞いて、ほっとした",
+        "image": "/icons/vocab/relieved-face.svg",
+        "audio": null
+      },
+      {
+        "id": "word-10",
+        "jp": "ほこり",
+        "kanji": "誇り",
+        "romaji": "hokori",
+        "vi": "niềm tự hào, lòng tự trọng; 仕事に{誇|ほこ}りを持つ. Đồng âm với ほこり (bụi)",
+        "audio": null
+      },
+      {
+        "id": "word-11",
+        "jp": "わくわくする",
+        "romaji": "wakuwaku suru",
+        "vi": "háo hức, hồi hộp vì mong chờ điều vui; 旅行の前の日はわくわくする",
+        "audio": null
+      },
+      {
+        "id": "word-12",
+        "jp": "さいわい",
+        "kanji": "幸い",
+        "romaji": "saiwai",
+        "vi": "may mắn; 幸い(に): may mà, may là; 幸い、けがはなかった",
+        "audio": null
+      },
+      {
+        "id": "word-13",
+        "jp": "こころづよい",
+        "kanji": "心強い",
+        "romaji": "kokorozuyoi",
+        "vi": "yên tâm, vững dạ (vì có người, có điều giúp mình); あなたがいてくれると心強い",
+        "audio": null
+      },
+      {
+        "id": "word-14",
+        "jp": "いきがい",
+        "kanji": "生きがい",
+        "romaji": "ikigai",
+        "vi": "lẽ sống, niềm vui sống; 仕事が生きがいだ",
+        "audio": null
+      },
+      {
+        "id": "word-15",
+        "jp": "かんしん",
+        "kanji": "感心",
+        "romaji": "kanshin",
+        "vi": "sự khâm phục, thán phục (hành động, thái độ của người khác); 感心する. Khác 関心 (quan tâm)",
+        "audio": null
+      },
+      {
+        "id": "word-16",
+        "jp": "じまん",
+        "kanji": "自慢",
+        "romaji": "jiman",
+        "vi": "sự tự hào, khoe khoang; {自慢|じまん}の息子、{自慢|じまん}する: khoe",
+        "audio": null
+      },
+      {
+        "id": "word-17",
+        "jp": "かなしみ",
+        "kanji": "悲しみ",
+        "romaji": "kanashimi",
+        "vi": "nỗi buồn, nỗi đau buồn; 深い悲しみ",
+        "audio": null
+      },
+      {
+        "id": "word-18",
+        "jp": "いかり",
+        "kanji": "怒り",
+        "romaji": "ikari",
+        "vi": "cơn giận, sự phẫn nộ; 怒りを感じる. Động từ: 怒る (おこる)",
+        "image": "/icons/vocab/angry-face.svg",
+        "audio": null
+      },
+      {
+        "id": "word-19",
+        "jp": "ふあん",
+        "kanji": "不安",
+        "romaji": "fuan",
+        "vi": "sự bất an, lo lắng; 不安な気持ち、{将来|しょうらい}が不安だ",
+        "image": "/icons/vocab/worried-face.svg",
+        "audio": null
+      },
+      {
+        "id": "word-20",
+        "jp": "きょうふ",
+        "kanji": "恐怖",
+        "romaji": "kyoufu",
+        "vi": "nỗi sợ hãi, khiếp sợ; 恐怖を感じる",
+        "image": "/icons/vocab/fearful-face.svg",
+        "audio": null
+      },
+      {
+        "id": "word-21",
+        "jp": "こうかい",
+        "kanji": "後悔",
+        "romaji": "koukai",
+        "vi": "sự hối hận; {後悔|こうかい}する. Đồng âm với 公開 (công khai)",
+        "audio": null
+      },
+      {
+        "id": "word-22",
+        "jp": "くやしい",
+        "kanji": "悔しい",
+        "romaji": "kuyashii",
+        "vi": "cay cú, tiếc hùi hụi (vì thua, vì làm không được); 試合に負けて{悔|くや}しい",
+        "audio": null
+      },
+      {
+        "id": "word-23",
+        "jp": "しつぼう",
+        "kanji": "失望",
+        "romaji": "shitsubou",
+        "vi": "sự thất vọng (văn viết; nói thường: がっかりする); {結果|けっか}に失望する",
+        "audio": null
+      },
+      {
+        "id": "word-24",
+        "jp": "はじ",
+        "kanji": "恥",
+        "romaji": "haji",
+        "vi": "sự xấu hổ, điều nhục nhã; 恥をかく: bị bẽ mặt",
+        "audio": null
+      },
+      {
+        "id": "word-25",
+        "jp": "おそろしい",
+        "kanji": "恐ろしい",
+        "romaji": "osoroshii",
+        "vi": "đáng sợ, khủng khiếp (mạnh hơn 怖い); 恐ろしい{事故|じこ}",
+        "audio": null
+      },
+      {
+        "id": "word-26",
+        "jp": "いらいらする",
+        "romaji": "iraira suru",
+        "vi": "bực bội, sốt ruột; 電車が来なくて、いらいらする",
+        "audio": null
+      },
+      {
+        "id": "word-27",
+        "jp": "はらがたつ",
+        "kanji": "腹が立つ",
+        "romaji": "hara ga tatsu",
+        "vi": "nổi giận, bực mình (cảm giác của mình); 失礼な言い方に腹が立つ",
+        "audio": null
+      },
+      {
+        "id": "word-28",
+        "jp": "ひめい",
+        "kanji": "悲鳴",
+        "romaji": "himei",
+        "vi": "tiếng thét, tiếng kêu (vì sợ, vì đau); 悲鳴を上げる",
+        "audio": null
+      },
+      {
+        "id": "word-29",
+        "jp": "こわがる",
+        "kanji": "怖がる",
+        "romaji": "kowagaru",
+        "vi": "(người khác) sợ, tỏ ra sợ; 子どもが犬を怖がる",
+        "audio": null
+      },
+      {
+        "id": "word-30",
+        "jp": "ショック",
+        "romaji": "shokku",
+        "vi": "cú sốc, sự choáng váng; ショックを受ける",
+        "audio": null
+      },
+      {
+        "id": "word-31",
+        "jp": "ふまん",
+        "kanji": "不満",
+        "romaji": "fuman",
+        "vi": "sự bất mãn, không hài lòng; 給料に不満がある",
+        "audio": null
+      },
+      {
+        "id": "word-32",
+        "jp": "うらやましい",
+        "romaji": "urayamashii",
+        "vi": "ghen tị, thèm muốn (điều người khác có); 留学できる友達がうらやましい",
+        "audio": null
+      },
+      {
+        "id": "word-33",
+        "jp": "しゅちょう",
+        "kanji": "主張",
+        "romaji": "shuchou",
+        "vi": "sự khẳng định, chủ trương (ý kiến mình bảo vệ); {主張|しゅちょう}する",
+        "audio": null
+      },
+      {
+        "id": "word-34",
+        "jp": "たちば",
+        "kanji": "立場",
+        "romaji": "tachiba",
+        "vi": "lập trường, vị trí, hoàn cảnh; 相手の立場に立って考える",
+        "audio": null
+      },
+      {
+        "id": "word-35",
+        "jp": "こんきょ",
+        "kanji": "根拠",
+        "romaji": "konkyo",
+        "vi": "căn cứ, cơ sở (cho một ý kiến); {根拠|こんきょ}を示す、{根拠|こんきょ}がない",
+        "audio": null
+      },
+      {
+        "id": "word-36",
+        "jp": "けつろん",
+        "kanji": "結論",
+        "romaji": "ketsuron",
+        "vi": "kết luận; {結論|けつろん}を出す、{結論|けつろん}から言うと",
+        "audio": null
+      },
+      {
+        "id": "word-37",
+        "jp": "ていあん",
+        "kanji": "提案",
+        "romaji": "teian",
+        "vi": "sự đề xuất, đề nghị (ý tưởng, kế hoạch); {提案|ていあん}する",
+        "image": "/icons/vocab/light-bulb.svg",
+        "audio": null
+      },
+      {
+        "id": "word-38",
+        "jp": "せっとく",
+        "kanji": "説得",
+        "romaji": "settoku",
+        "vi": "sự thuyết phục; 親を説得する",
+        "audio": null
+      },
+      {
+        "id": "word-39",
+        "jp": "はんろん",
+        "kanji": "反論",
+        "romaji": "hanron",
+        "vi": "sự phản bác (bằng lý lẽ); 反論する",
+        "audio": null
+      },
+      {
+        "id": "word-40",
+        "jp": "のべる",
+        "kanji": "述べる",
+        "romaji": "noberu",
+        "vi": "trình bày, nêu ra (ý kiến, lý do; văn trang trọng); 意見を{述|の}べる",
+        "audio": null
+      },
+      {
+        "id": "word-41",
+        "jp": "してき",
+        "kanji": "指摘",
+        "romaji": "shiteki",
+        "vi": "sự chỉ ra (lỗi, vấn đề); 間違いを{指摘|してき}する",
+        "audio": null
+      },
+      {
+        "id": "word-42",
+        "jp": "はつげん",
+        "kanji": "発言",
+        "romaji": "hatsugen",
+        "vi": "sự phát biểu (trong cuộc họp, trước nhiều người); 発言する",
+        "audio": null
+      },
+      {
+        "id": "word-43",
+        "jp": "ぎろん",
+        "kanji": "議論",
+        "romaji": "giron",
+        "vi": "sự tranh luận, thảo luận; 議論する、議論が続く",
+        "audio": null
+      },
+      {
+        "id": "word-44",
+        "jp": "たすうけつ",
+        "kanji": "多数決",
+        "romaji": "tasuuketsu",
+        "vi": "biểu quyết theo đa số; 多数決で決める",
+        "audio": null
+      },
+      {
+        "id": "word-45",
+        "jp": "だきょう",
+        "kanji": "妥協",
+        "romaji": "dakyou",
+        "vi": "sự thỏa hiệp, nhượng bộ; {妥協|だきょう}する、{妥協|だきょう}しない",
+        "image": "/icons/vocab/handshake.svg",
+        "audio": null
+      },
+      {
+        "id": "word-46",
+        "jp": "いちりある",
+        "kanji": "一理ある",
+        "romaji": "ichiri aru",
+        "vi": "có phần đúng, có lý một phần; 君の意見にも一理ある",
+        "audio": null
+      },
+      {
+        "id": "word-47",
+        "jp": "どうい",
+        "kanji": "同意",
+        "romaji": "doui",
+        "vi": "sự đồng ý, tán thành; 同意する、同意を得る",
+        "audio": null
+      },
+      {
+        "id": "word-48",
+        "jp": "まえむき",
+        "kanji": "前向き",
+        "romaji": "maemuki",
+        "vi": "tích cực, hướng về phía trước; 前向きに考える、前向きに{検討|けんとう}する",
+        "audio": null
+      },
+      {
+        "id": "word-49",
+        "jp": "はんだん",
+        "kanji": "判断",
+        "romaji": "handan",
+        "vi": "sự phán đoán, đánh giá để quyết định; 判断する、判断が正しい",
+        "audio": null
+      },
+      {
+        "id": "word-50",
+        "jp": "ぎもん",
+        "kanji": "疑問",
+        "romaji": "gimon",
+        "vi": "nghi vấn, thắc mắc; 疑問に思う、疑問がある",
+        "audio": null
+      },
+      {
+        "id": "word-51",
+        "jp": "そうぞう",
+        "kanji": "想像",
+        "romaji": "souzou",
+        "vi": "sự tưởng tượng; {想像|そうぞう}する、{想像|そうぞう}がつかない. Đồng âm với {創造|そうぞう} (sáng tạo)",
+        "audio": null
+      },
+      {
+        "id": "word-52",
+        "jp": "しんじる",
+        "kanji": "信じる",
+        "romaji": "shinjiru",
+        "vi": "tin, tin tưởng; 自分を信じる、うわさを信じる",
+        "audio": null
+      },
+      {
+        "id": "word-53",
+        "jp": "けっしん",
+        "kanji": "決心",
+        "romaji": "kesshin",
+        "vi": "sự quyết tâm (quyết định trong lòng); 留学しようと決心する",
+        "audio": null
+      },
+      {
+        "id": "word-54",
+        "jp": "うたがう",
+        "kanji": "疑う",
+        "romaji": "utagau",
+        "vi": "nghi ngờ; 本当かどうか疑う. Danh từ: 疑い",
+        "audio": null
+      },
+      {
+        "id": "word-55",
+        "jp": "よそう",
+        "kanji": "予想",
+        "romaji": "yosou",
+        "vi": "sự dự đoán; 予想する、予想どおり、予想外",
+        "audio": null
+      },
+      {
+        "id": "word-56",
+        "jp": "おもいこむ",
+        "kanji": "思い込む",
+        "romaji": "omoikomu",
+        "vi": "đinh ninh, tin chắc (thường là sai); 自分が悪いと思い込む",
+        "audio": null
+      },
+      {
+        "id": "word-57",
+        "jp": "かんがえなおす",
+        "kanji": "考え直す",
+        "romaji": "kangaenaosu",
+        "vi": "nghĩ lại, xem xét lại (rồi đổi ý); もう一度考え直してください",
+        "audio": null
+      },
+      {
+        "id": "word-58",
+        "jp": "ぐうぜん",
+        "kanji": "偶然",
+        "romaji": "guuzen",
+        "vi": "tình cờ, ngẫu nhiên; 駅で偶然会った",
+        "audio": null
+      },
+      {
+        "id": "word-59",
+        "jp": "しんじつ",
+        "kanji": "真実",
+        "romaji": "shinjitsu",
+        "vi": "sự thật, chân tướng (thường nói về điều bị che giấu); 真実を知りたい",
+        "audio": null
+      },
+      {
+        "id": "word-60",
+        "jp": "かくしん",
+        "kanji": "確信",
+        "romaji": "kakushin",
+        "vi": "sự tin chắc, tin tưởng chắc chắn; {成功|せいこう}を確信する",
+        "audio": null
+      },
+      {
+        "id": "word-61",
+        "jp": "けつだん",
+        "kanji": "決断",
+        "romaji": "ketsudan",
+        "vi": "sự quyết đoán, quyết định dứt khoát (việc lớn, khó); 決断する、決断が早い",
+        "audio": null
+      },
+      {
+        "id": "word-62",
+        "jp": "きのせい",
+        "kanji": "気のせい",
+        "romaji": "ki no sei",
+        "vi": "do mình tưởng tượng ra, chỉ là cảm giác; 気のせいかもしれない",
+        "audio": null
+      },
+      {
+        "id": "word-63",
+        "jp": "ためらう",
+        "romaji": "tamerau",
+        "vi": "do dự, ngần ngại (chưa dám làm); 本当のことを言うのをためらう",
+        "audio": null
+      },
+      {
+        "id": "word-64",
+        "jp": "おもいきって",
+        "kanji": "思い切って",
+        "romaji": "omoikitte",
+        "vi": "mạnh dạn, liều (làm việc mình đã ngần ngại); 思い切って告白した",
+        "audio": null
+      },
+      {
+        "id": "word-65",
+        "jp": "おちこむ",
+        "kanji": "落ち込む",
+        "romaji": "ochikomu",
+        "vi": "buồn chán, suy sụp tinh thần; 試験に落ちて落ち込む",
+        "image": "/icons/vocab/downcast-face-with-sweat.svg",
+        "audio": null
+      },
+      {
+        "id": "word-66",
+        "jp": "きげん",
+        "kanji": "機嫌",
+        "romaji": "kigen",
+        "vi": "tâm trạng, sắc mặt (vui hay không); {機嫌|きげん}がいい／悪い",
+        "audio": null
+      },
+      {
+        "id": "word-67",
+        "jp": "きんちょう",
+        "kanji": "緊張",
+        "romaji": "kinchou",
+        "vi": "sự căng thẳng, hồi hộp; {面接|めんせつ}で{緊張|きんちょう}する",
+        "audio": null
+      },
+      {
+        "id": "word-68",
+        "jp": "きがらく",
+        "kanji": "気が楽",
+        "romaji": "ki ga raku",
+        "vi": "nhẹ lòng, thoải mái (không còn lo); 話したら気が楽になった",
+        "audio": null
+      },
+      {
+        "id": "word-69",
+        "jp": "きがおもい",
+        "kanji": "気が重い",
+        "romaji": "ki ga omoi",
+        "vi": "nặng lòng, ngại (vì phải làm việc không muốn); 明日の発表を考えると気が重い",
+        "audio": null
+      },
+      {
+        "id": "word-70",
+        "jp": "てれる",
+        "kanji": "照れる",
+        "romaji": "tereru",
+        "vi": "ngượng, thẹn (khi được khen, được chú ý); ほめられて{照|て}れる",
+        "image": "/icons/vocab/flushed-face.svg",
+        "audio": null
+      },
+      {
+        "id": "word-71",
+        "jp": "かんじょう",
+        "kanji": "感情",
+        "romaji": "kanjou",
+        "vi": "cảm xúc, tình cảm; 感情を表す、感情{的|てき}になる",
+        "audio": null
+      },
+      {
+        "id": "word-72",
+        "jp": "おちつく",
+        "kanji": "落ち着く",
+        "romaji": "ochitsuku",
+        "vi": "bình tĩnh lại, ổn định; 落ち着いて話す、気持ちが落ち着く",
+        "audio": null
+      },
+      {
+        "id": "word-73",
+        "jp": "ふきげん",
+        "kanji": "不機嫌",
+        "romaji": "fukigen",
+        "vi": "cáu kỉnh, không vui (nhìn thấy rõ); 朝から{不機嫌|ふきげん}だ",
+        "audio": null
+      },
+      {
+        "id": "word-74",
+        "jp": "なきだす",
+        "kanji": "泣き出す",
+        "romaji": "nakidasu",
+        "vi": "òa khóc, bật khóc; 急に{泣|な}き出す",
+        "audio": null
+      },
+      {
+        "id": "word-75",
+        "jp": "なみだ",
+        "kanji": "涙",
+        "romaji": "namida",
+        "vi": "nước mắt; {涙|なみだ}が出る、{涙|なみだ}を流す",
+        "image": "/icons/vocab/crying-face.svg",
+        "audio": null
+      },
+      {
+        "id": "word-76",
+        "jp": "ためいき",
+        "kanji": "ため息",
+        "romaji": "tameiki",
+        "vi": "tiếng thở dài; ため息をつく",
+        "audio": null
+      },
+      {
+        "id": "word-77",
+        "jp": "きがはれる",
+        "kanji": "気が晴れる",
+        "romaji": "ki ga hareru",
+        "vi": "lòng nhẹ nhõm, hết u uất; 友達と話して気が晴れた",
+        "audio": null
+      },
+      {
+        "id": "word-78",
+        "jp": "きがすむ",
+        "kanji": "気が済む",
+        "romaji": "ki ga sumu",
+        "vi": "thấy thỏa lòng, yên lòng (sau khi làm đến cùng); 気が済むまで{練習|れんしゅう}する",
+        "audio": null
+      },
+      {
+        "id": "word-79",
+        "jp": "わらいだす",
+        "kanji": "笑い出す",
+        "romaji": "waraidasu",
+        "vi": "phá lên cười, bật cười; みんなが一度に笑い出した",
+        "audio": null
+      },
+      {
+        "id": "word-80",
+        "jp": "たちなおる",
+        "kanji": "立ち直る",
+        "romaji": "tachinaoru",
+        "vi": "vực dậy, lấy lại tinh thần (sau thất bại, cú sốc); 失敗から立ち直る",
+        "audio": null
+      },
+      {
+        "id": "word-81",
+        "jp": "りそう",
+        "kanji": "理想",
+        "romaji": "risou",
+        "vi": "lý tưởng; 理想の仕事、理想が高い. Ngược nghĩa: 現実 (hiện thực)",
+        "audio": null
+      },
+      {
+        "id": "word-82",
+        "jp": "あこがれる",
+        "kanji": "憧れる",
+        "romaji": "akogareru",
+        "vi": "ngưỡng mộ, mơ ước (được như ai, được đến đâu); {先輩|せんぱい}に{憧|あこが}れる. Danh từ: {憧|あこが}れ",
+        "audio": null
+      },
+      {
+        "id": "word-83",
+        "jp": "めざす",
+        "kanji": "目指す",
+        "romaji": "mezasu",
+        "vi": "nhắm tới, hướng tới (mục tiêu); 合格を目指す",
+        "audio": null
+      },
+      {
+        "id": "word-84",
+        "jp": "のぞむ",
+        "kanji": "望む",
+        "romaji": "nozomu",
+        "vi": "mong muốn, kỳ vọng (văn viết hơn 〜たい); 平和を望む",
+        "audio": null
+      },
+      {
+        "id": "word-85",
+        "jp": "ねがう",
+        "kanji": "願う",
+        "romaji": "negau",
+        "vi": "cầu mong, mong ước; 家族の{健康|けんこう}を願う",
+        "audio": null
+      },
+      {
+        "id": "word-86",
+        "jp": "じつげん",
+        "kanji": "実現",
+        "romaji": "jitsugen",
+        "vi": "sự thực hiện, biến thành hiện thực; 夢が実現する、夢を実現する",
+        "audio": null
+      },
+      {
+        "id": "word-87",
+        "jp": "ねがい",
+        "kanji": "願い",
+        "romaji": "negai",
+        "vi": "điều ước, mong ước; 願いがかなう",
+        "audio": null
+      },
+      {
+        "id": "word-88",
+        "jp": "かなう",
+        "kanji": "叶う",
+        "romaji": "kanau",
+        "vi": "(ước mơ, mong ước) thành hiện thực; 夢が{叶|かな}う (tự động từ). 夢を{叶|かな}える (tha động từ)",
+        "audio": null
+      },
+      {
+        "id": "word-89",
+        "jp": "あきらめる",
+        "kanji": "諦める",
+        "romaji": "akirameru",
+        "vi": "từ bỏ, bỏ cuộc; 夢を{諦|あきら}める",
+        "audio": null
+      },
+      {
+        "id": "word-90",
+        "jp": "しぼう",
+        "kanji": "志望",
+        "romaji": "shibou",
+        "vi": "nguyện vọng (trường, công ty muốn vào); {第|だい}一{志望|しぼう}、{志望|しぼう}の理由",
+        "audio": null
+      },
+      {
+        "id": "word-91",
+        "jp": "ゆめみる",
+        "kanji": "夢見る",
+        "romaji": "yumemiru",
+        "vi": "mơ ước, mơ mộng; 歌手になる日を夢見る",
+        "audio": null
+      },
+      {
+        "id": "word-92",
+        "jp": "みのる",
+        "kanji": "実る",
+        "romaji": "minoru",
+        "vi": "(cây) ra quả; (nỗ lực) đơm hoa kết trái; 努力が実る",
+        "audio": null
+      },
+      {
+        "id": "word-93",
+        "jp": "いだく",
+        "kanji": "抱く",
+        "romaji": "idaku",
+        "vi": "ôm ấp, nuôi (ước mơ, cảm xúc; văn viết); 夢を抱く. Nghĩa \"ôm\" đọc là だく",
+        "audio": null
+      },
+      {
+        "id": "word-94",
+        "jp": "はたす",
+        "kanji": "果たす",
+        "romaji": "hatasu",
+        "vi": "hoàn thành, làm tròn (vai trò, lời hứa, mục đích); 約束を果たす、{目的|もくてき}を果たす",
+        "audio": null
+      },
+      {
+        "id": "word-95",
+        "jp": "ほんき",
+        "kanji": "本気",
+        "romaji": "honki",
+        "vi": "sự nghiêm túc, thật lòng; 本気で考える、本気になる",
+        "audio": null
+      },
+      {
+        "id": "word-96",
+        "jp": "けつい",
+        "kanji": "決意",
+        "romaji": "ketsui",
+        "vi": "sự quyết tâm (ý chí mạnh, hay nói ra); 決意を新たにする. Gần 決心; 決断 là chọn dứt khoát",
+        "audio": null
+      }
+    ],
+    "grammar": [
+      {
+        "id": "unbearably",
+        "pattern": "〜てたまらない",
+        "vi": "… không chịu nổi, vô cùng …",
+        "explain": "Cách nối: Aい → Aくて (うれしくて、痛くて); Naな → Naで (心配で、不安で); Vたい → Vたくて (会いたくて); một số động từ chỉ cảm giác ở thể て (のどが{渇|かわ}いて). + たまらない. Nghĩa: cảm xúc hay cảm giác cơ thể mạnh đến mức không chịu nổi (たまる: chịu đựng được). Chỉ đi với từ chỉ cảm xúc, cảm giác, mong muốn: うれしい、悲しい、さびしい、心配、{悔|くや}しい、暑い、痛い、眠い、Vたい. Không dùng với từ chỉ đánh giá khách quan (この部屋は広くてたまらない là sai). Chủ ngữ là người nói (hoặc người nghe trong câu hỏi); nói về người khác thì thêm らしい、ようだ、そうだ: 弟は{寂|さび}しくてたまらないようだ. Khác 〜てしょうがない: nghĩa gần như nhau, たまらない nhấn mức độ \"quá sức chịu đựng\", しょうがない thân mật hơn. Khác 〜ずにはいられない: たまらない nói cảm xúc, không nói hành động. Dùng khi nói và viết thân mật; trong văn bản trang trọng ít dùng.",
+        "examples": [
+          {
+            "jp": "{第|だい}一{志望|しぼう}の大学に合格して、うれしくてたまらない。",
+            "vi": "Đỗ vào trường đại học nguyện vọng một, tôi vui không tả xiết.",
+            "audio": null
+          },
+          {
+            "jp": "一人で日本に来たばかりのころは、家族に会いたくてたまらなかった。",
+            "vi": "Hồi mới một mình sang Nhật, tôi nhớ gia đình đến mức không chịu nổi.",
+            "audio": null
+          },
+          {
+            "jp": "明日の{結果|けっか}が心配でたまらなくて、昨夜はよく眠れなかった。",
+            "vi": "Lo cho kết quả ngày mai quá nên đêm qua tôi không ngủ được.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "extremely",
+        "pattern": "〜てしょうがない／〜て仕方がない",
+        "vi": "… hết sức, không sao chịu được (văn nói)",
+        "explain": "Cách nối giống 〜てたまらない: Aくて、Naで、Vたくて、Vて + しょうがない／仕方がない (うれしくてしょうがない、気になって仕方がない). Nghĩa: cảm xúc, cảm giác cứ tràn ra, mình không làm gì được (しかたがない: không còn cách nào). しょうがない là dạng nói của 仕方がない; khi nói hay rút gọn thành 〜て仕方ない. Chủ ngữ là người nói; nói về người khác thì thêm らしい、ようだ. So với 〜てたまらない: nghĩa gần như nhau và thường thay được cho nhau; điểm khác là しょうがない thân mật hơn, và đi tự nhiên với động từ tự phát như 気になる、思える、笑える (気になってしょうがない、笑えてしょうがない), còn たまらない nhấn cảm giác mạnh, khó chịu đựng. Chú ý: しょうがない đứng một mình (もう決まったことだから、しょうがない) nghĩa là \"đành chịu\", không phải mẫu này. しょうがない dùng khi nói với bạn bè, người thân; 〜て仕方がない dùng được cả trong bài cảm nghĩ, nhật ký; văn bản trang trọng thì tránh cả hai.",
+        "examples": [
+          {
+            "jp": "{面接|めんせつ}の{結果|けっか}が気になってしょうがない。",
+            "vi": "Tôi cứ thấp thỏm về kết quả phỏng vấn, không yên được.",
+            "audio": null
+          },
+          {
+            "jp": "試合に負けたことが{悔|くや}しくて仕方がない。",
+            "vi": "Thua trận làm tôi cay cú không sao chịu được.",
+            "audio": null
+          },
+          {
+            "jp": "このドラマ、最後の場面が悲しくて、{涙|なみだ}が出てしょうがなかった。",
+            "vi": "Bộ phim này cảnh cuối buồn quá, nước mắt cứ chảy ra không ngừng.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "cannot-help-feeling",
+        "pattern": "〜てならない",
+        "vi": "Cứ thấy …, không ngăn được cảm giác",
+        "explain": "Cách nối: Aくて、Naで、Vて + ならない (残念でならない、心配でならない). Hay đi với động từ tự phát chỉ suy nghĩ, cảm giác tự nảy ra: 思える → 思えてならない, 気がする → 気がしてならない, 感じられる → 感じられてならない. Nghĩa: một cảm xúc, ý nghĩ tự nhiên trào lên, mình muốn kìm cũng không kìm được. Chủ ngữ là người nói; nói về người khác thì thêm ようだ、らしい. So với 〜てたまらない／〜てしょうがない: てならない cứng hơn, hay gặp trong văn viết, bài phát biểu, và nhấn tính tự phát của cảm giác; たまらない ít đi với 思える、気がする (nói 思えてたまらない là không tự nhiên). Ít dùng cho cảm giác cơ thể như 痛い、眠い; khi đó dùng たまらない hay しょうがない tự nhiên hơn. Đừng nhầm với 〜てはならない (không được làm, cấm): 忘れてはならない.",
+        "examples": [
+          {
+            "jp": "あの時、本当のことを言わなかったのが、今でも残念でならない。",
+            "vi": "Đến bây giờ tôi vẫn thấy tiếc mãi vì lúc đó đã không nói thật.",
+            "audio": null
+          },
+          {
+            "jp": "彼女は何か{悩|なや}みを{隠|かく}しているような気がしてならない。",
+            "vi": "Tôi cứ có cảm giác cô ấy đang giấu một nỗi lo nào đó.",
+            "audio": null
+          },
+          {
+            "jp": "一人暮らしの母の体が、心配でならない。",
+            "vi": "Tôi lo cho sức khỏe của mẹ đang sống một mình, không sao yên được.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "precisely-because",
+        "pattern": "〜からこそ",
+        "vi": "Chính vì … nên …",
+        "explain": "Cách nối: thể thường + からこそ (好きだからこそ、失敗したからこそ、大切な人だからこそ). Nghĩa: nhấn mạnh rằng đây chính là lý do thật, lý do quan trọng nhất, thường trái với điều người nghe nghĩ (\"không phải dù … mà chính vì …\"). Cuối câu hay có のだ／んです. So với から: から chỉ nêu lý do bình thường; からこそ chọn một lý do và nhấn mạnh nó. Vì vậy không dùng からこそ cho lý do đơn giản, khách quan, nhất là khi kết quả xấu (雨が降ったからこそ電車が遅れた là không tự nhiên; dùng から hay ので). So với Nこそ (bài 8: chính … mới …): こそ nhấn một danh từ, からこそ nhấn một lý do. Vế sau có thể là nhận định, ý định hay lời khuyên (大事な試験だからこそ、早く寝なさい). Dùng được khi nói lẫn khi viết.",
+        "examples": [
+          {
+            "jp": "君のことを大切に思っているからこそ、{厳|きび}しいことを言うんだよ。",
+            "vi": "Chính vì quý em nên anh mới nói những điều nghiêm khắc như vậy.",
+            "audio": null
+          },
+          {
+            "jp": "一度失敗したからこそ、ほかの人の気持ちが分かるようになった。",
+            "vi": "Chính vì từng thất bại một lần nên tôi mới hiểu được cảm xúc của người khác.",
+            "audio": null
+          },
+          {
+            "jp": "苦しい時期があったからこそ、今の幸せがあるのだと思う。",
+            "vi": "Tôi nghĩ chính vì đã có quãng thời gian khó khăn nên mới có hạnh phúc bây giờ.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "rather-than",
+        "pattern": "〜くらいなら",
+        "vi": "Nếu phải … thì thà … còn hơn",
+        "explain": "Cách nối: Vる + くらいなら／ぐらいなら ({謝|あやま}るくらいなら、{我慢|がまん}するぐらいなら). Vế sau là điều người nói thấy còn tốt hơn: 〜ほうがいい、〜ほうがましだ (còn đỡ hơn), 〜ほうを選ぶ, hoặc lời khuyên 〜なさい、〜たら? Nghĩa: người nói rất ghét việc ở vế trước, nên thà chọn việc ở vế sau dù việc đó cũng không hay. Vế trước thường là một hành động người nói cho là tệ nhất. So với 〜より〜ほうがいい (N4): より chỉ so sánh trung tính, không có cảm giác ghét bỏ; くらいなら mang cảm xúc mạnh. So với なら (N4): なら chỉ là điều kiện. Thường dùng khi nói ý kiến, cảm xúc của mình hay khuyên người khác; hay gặp trong văn nói.",
+        "examples": [
+          {
+            "jp": "{嫌|いや}な仕事を毎日{我慢|がまん}して続けるくらいなら、思い切って転職したほうがいい。",
+            "vi": "Nếu phải ngày nào cũng cố chịu một công việc mình ghét thì thà mạnh dạn chuyển việc còn hơn.",
+            "audio": null
+          },
+          {
+            "jp": "後で{後悔|こうかい}するくらいなら、今、本当の気持ちを伝えなさい。",
+            "vi": "Nếu để sau này hối hận thì bây giờ hãy nói ra cảm xúc thật đi.",
+            "audio": null
+          },
+          {
+            "jp": "あの人に頭を下げるくらいなら、一人でやったほうがましだ。",
+            "vi": "Phải cúi đầu trước người đó thì thà tự làm một mình còn hơn.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "supposing",
+        "pattern": "〜としたら／〜とすれば",
+        "vi": "Giả sử … thì …",
+        "explain": "Cách nối: thể thường + としたら／とすれば; danh từ và tính từ đuôi な thêm だ (本当だとしたら、学生だとすれば). Nghĩa: giả sử điều này là thật, hoặc giả định một tình huống (thường khó xảy ra), rồi nêu suy đoán, ý định hay câu hỏi: 生まれ変わるとしたら、何になりたい？ Cũng dùng để giả định dựa trên thông tin vừa nghe: その話が本当だとすれば、大変なことだ. Vế sau thường là phán đoán (〜だろう、〜はずだ), mong muốn, câu hỏi; ít dùng cho nhờ vả, mệnh lệnh. So với もし〜たら (N4): たら còn dùng cho việc chắc chắn xảy ra theo thứ tự thời gian (駅に着いたら電話して) và cho điều kiện có thật, còn としたら chỉ là giả định, không dùng theo nghĩa \"khi … xong thì\". Hay đi với もし: もし一{億|おく}円あるとしたら. とすれば hơi cứng, mang tính suy luận hơn としたら.",
+        "examples": [
+          {
+            "jp": "もし一つだけ願いが{叶|かな}うとしたら、何をお願いしますか。",
+            "vi": "Giả sử chỉ một điều ước thành hiện thực thì bạn sẽ ước điều gì?",
+            "audio": null
+          },
+          {
+            "jp": "彼の話が事実だとすれば、私たちは大きな誤解をしていたことになる。",
+            "vi": "Nếu câu chuyện của anh ấy là thật thì chúng ta đã hiểu lầm lớn.",
+            "audio": null
+          },
+          {
+            "jp": "会議で反対意見を言うとしたら、どんな{根拠|こんきょ}が必要だろう。",
+            "vi": "Giả sử nêu ý kiến phản đối trong cuộc họp thì cần căn cứ như thế nào nhỉ?",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "even-only",
+        "pattern": "〜さえ／〜さえ〜ば",
+        "vi": "Ngay cả …; chỉ cần … là …",
+        "explain": "(1) N + さえ: ngay cả, đến cả; đưa ra một ví dụ cực đoan để nói những thứ khác càng như vậy: 漢字どころか、ひらがなさえ書けない. Với chủ ngữ hay dùng でさえ (先生でさえ分からない); với trợ từ khác thì đặt sau trợ từ: 親にさえ言えない. (2) さえ〜ば: chỉ cần một điều kiện tối thiểu là đủ: N + さえ + Vば／Aければ (時間さえあれば); Vます + さえすれば ({謝|あやま}りさえすれば); Vて + さえいれば (笑ってさえいれば); Aく + さえあれば (安くさえあれば); N／Na + でさえあれば ({健康|けんこう}でさえあれば). So với も: も chỉ là \"cũng\", さえ nhấn mức cực đoan, bất ngờ, hay đi với câu phủ định hay tiêu cực. So với まで: まで \"đến cả\" thêm một thứ vào danh sách, hay đi với câu khẳng định (家族まで来た). So với だけ: だけ giới hạn \"chỉ\", không mang nghĩa điều kiện như さえ〜ば. Dùng khi nói và viết.",
+        "examples": [
+          {
+            "jp": "{緊張|きんちょう}して、自分の名前さえうまく言えなかった。",
+            "vi": "Tôi căng thẳng đến mức ngay cả tên mình cũng không nói nên lời.",
+            "audio": null
+          },
+          {
+            "jp": "{健康|けんこう}でさえあれば、ほかには何も望まない。",
+            "vi": "Chỉ cần khỏe mạnh là tôi không mong gì khác nữa.",
+            "audio": null
+          },
+          {
+            "jp": "あと一回{謝|あやま}りさえすれば、彼女も許してくれるはずだ。",
+            "vi": "Chỉ cần xin lỗi thêm một lần là chắc chắn cô ấy sẽ tha thứ.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "cannot-help-doing",
+        "pattern": "〜ずにはいられない",
+        "vi": "Không thể không …, không kìm được mà …",
+        "explain": "Cách nối: Vない (bỏ ない) + ずにはいられない (笑わずには、言わずには); する → せずにはいられない; くる → こずにはいられない. Nghĩa: thấy một điều gì đó nên không kìm được mà làm một hành động, dù có muốn nhịn (笑う、{泣|な}く、言う、買う、心配する、{感謝|かんしゃ}する、思う). Vế trước là hành động, khác 〜てたまらない／〜てならない là cảm xúc, cảm giác: 悲しくてたまらない (buồn không chịu nổi) nhưng {泣|な}かずにはいられない (không kìm được nước mắt). Chủ ngữ là người nói; nói về người khác thì thêm ようだ、らしい. Khác 〜ざるを得ない (N2): ざるを得ない là buộc phải làm vì hoàn cảnh, không phải do cảm xúc. Dạng nói: 〜ないではいられない. ずにはいられない hơi cứng, hay gặp trong văn viết, cảm nghĩ.",
+        "examples": [
+          {
+            "jp": "友達の失敗の話があまりにおかしくて、笑わずにはいられなかった。",
+            "vi": "Chuyện thất bại của bạn buồn cười quá, tôi không nhịn cười được.",
+            "audio": null
+          },
+          {
+            "jp": "困っている人を見ると、声をかけずにはいられない。",
+            "vi": "Thấy ai gặp khó khăn là tôi không thể không hỏi han.",
+            "audio": null
+          },
+          {
+            "jp": "あの映画のラストシーンには、だれでも感動せずにはいられないだろう。",
+            "vi": "Cảnh cuối bộ phim đó chắc ai xem cũng không thể không xúc động.",
+            "audio": null
+          }
+        ]
+      }
+    ],
+    "slides": [
+      {
+        "id": "title",
+        "type": "title",
+        "jp": "{第|だい}１４{課|か}　気持ちと意見",
+        "vi": "Bài 14 · Cảm xúc và ý kiến"
+      },
+      {
+        "id": "positive-1",
+        "type": "vocab",
+        "refs": ["word-1", "word-2", "word-3", "word-4", "word-5", "word-6", "word-7", "word-8"]
+      },
+      {
+        "id": "positive-2",
+        "type": "vocab",
+        "refs": [
+          "word-9",
+          "word-10",
+          "word-11",
+          "word-12",
+          "word-13",
+          "word-14",
+          "word-15",
+          "word-16"
+        ]
+      },
+      {
+        "id": "negative-1",
+        "type": "vocab",
+        "refs": [
+          "word-17",
+          "word-18",
+          "word-19",
+          "word-20",
+          "word-21",
+          "word-22",
+          "word-23",
+          "word-24"
+        ]
+      },
+      {
+        "id": "negative-2",
+        "type": "vocab",
+        "refs": [
+          "word-25",
+          "word-26",
+          "word-27",
+          "word-28",
+          "word-29",
+          "word-30",
+          "word-31",
+          "word-32"
+        ]
+      },
+      {
+        "id": "opinion-1",
+        "type": "vocab",
+        "refs": [
+          "word-33",
+          "word-34",
+          "word-35",
+          "word-36",
+          "word-37",
+          "word-38",
+          "word-39",
+          "word-40"
+        ]
+      },
+      {
+        "id": "opinion-2",
+        "type": "vocab",
+        "refs": [
+          "word-41",
+          "word-42",
+          "word-43",
+          "word-44",
+          "word-45",
+          "word-46",
+          "word-47",
+          "word-48"
+        ]
+      },
+      {
+        "id": "judgment-1",
+        "type": "vocab",
+        "refs": [
+          "word-49",
+          "word-50",
+          "word-51",
+          "word-52",
+          "word-53",
+          "word-54",
+          "word-55",
+          "word-56"
+        ]
+      },
+      {
+        "id": "judgment-2",
+        "type": "vocab",
+        "refs": [
+          "word-57",
+          "word-58",
+          "word-59",
+          "word-60",
+          "word-61",
+          "word-62",
+          "word-63",
+          "word-64"
+        ]
+      },
+      {
+        "id": "mood-1",
+        "type": "vocab",
+        "refs": [
+          "word-65",
+          "word-66",
+          "word-67",
+          "word-68",
+          "word-69",
+          "word-70",
+          "word-71",
+          "word-72"
+        ]
+      },
+      {
+        "id": "mood-2",
+        "type": "vocab",
+        "refs": [
+          "word-73",
+          "word-74",
+          "word-75",
+          "word-76",
+          "word-77",
+          "word-78",
+          "word-79",
+          "word-80"
+        ]
+      },
+      {
+        "id": "dream-1",
+        "type": "vocab",
+        "refs": [
+          "word-81",
+          "word-82",
+          "word-83",
+          "word-84",
+          "word-85",
+          "word-86",
+          "word-87",
+          "word-88"
+        ]
+      },
+      {
+        "id": "dream-2",
+        "type": "vocab",
+        "refs": [
+          "word-89",
+          "word-90",
+          "word-91",
+          "word-92",
+          "word-93",
+          "word-94",
+          "word-95",
+          "word-96"
+        ]
+      },
+      {
+        "id": "kanji",
+        "type": "table",
+        "title": "Kanji của bài (1/2)",
+        "columns": ["Chữ và âm Hán Việt", "Từ", "Cách đọc"],
+        "rows": [
+          ["悲 · Bi", "悲しい、悲しみ、悲鳴", "かなしい、かなしみ、ひめい"],
+          ["感 · Cảm", "感じる、感情、感想", "かんじる、かんじょう、かんそう"],
+          ["福 · Phúc", "幸福、福引き", "こうふく、ふくびき"],
+          ["情 · Tình", "感情、表情、情報", "かんじょう、ひょうじょう、じょうほう"],
+          ["望 · Vọng", "望む、望み、失望", "のぞむ、のぞみ、しつぼう"],
+          ["幸 · Hạnh", "幸せ、幸い、幸運", "しあわせ、さいわい、こううん"],
+          ["喜 · Hỷ", "喜ぶ、喜び、大喜び", "よろこぶ、よろこび、おおよろこび"],
+          ["笑 · Tiếu", "笑う、笑顔、笑い出す", "わらう、えがお、わらいだす"],
+          ["困 · Khốn", "困る、困難", "こまる、こんなん"],
+          ["怒 · Nộ", "怒る、怒り", "おこる、いかり"],
+          ["怖 · Bố", "怖い、怖がる、恐怖", "こわい、こわがる、きょうふ"]
+        ]
+      },
+      {
+        "id": "kanji-2",
+        "type": "table",
+        "title": "Kanji của bài (2/2)",
+        "columns": ["Chữ và âm Hán Việt", "Từ", "Cách đọc"],
+        "rows": [
+          ["恐 · Khủng", "恐ろしい、恐れる、恐怖", "おそろしい、おそれる、きょうふ"],
+          ["恥 · Sỉ", "恥ずかしい、恥", "はずかしい、はじ"],
+          ["当 · Đương", "本当、当たる、当然", "ほんとう、あたる、とうぜん"],
+          ["由 · Do", "理由、自由", "りゆう、じゆう"],
+          ["決 · Quyết", "決める、決心、決して", "きめる、けっしん、けっして"],
+          ["想 · Tưởng", "予想、感想、理想", "よそう、かんそう、りそう"],
+          ["疑 · Nghi", "疑う、疑問", "うたがう、ぎもん"],
+          ["念 · Niệm", "残念、記念、念のため", "ざんねん、きねん、ねんのため"],
+          ["偶 · Ngẫu", "偶然、偶数", "ぐうぜん、ぐうすう"],
+          ["実 · Thực", "実は、事実、実現、実る", "じつは、じじつ、じつげん、みのる"],
+          ["非 · Phi", "非常に、非常口", "ひじょうに、ひじょうぐち"]
+        ]
+      },
+      {
+        "id": "slide-unbearably",
+        "type": "grammar",
+        "ref": "unbearably"
+      },
+      {
+        "id": "example-unbearably",
+        "type": "example",
+        "ref": "unbearably",
+        "reveal": true
+      },
+      {
+        "id": "slide-extremely",
+        "type": "grammar",
+        "ref": "extremely"
+      },
+      {
+        "id": "example-extremely",
+        "type": "example",
+        "ref": "extremely",
+        "reveal": true
+      },
+      {
+        "id": "slide-cannot-help-feeling",
+        "type": "grammar",
+        "ref": "cannot-help-feeling"
+      },
+      {
+        "id": "example-cannot-help-feeling",
+        "type": "example",
+        "ref": "cannot-help-feeling",
+        "reveal": true
+      },
+      {
+        "id": "slide-precisely-because",
+        "type": "grammar",
+        "ref": "precisely-because"
+      },
+      {
+        "id": "example-precisely-because",
+        "type": "example",
+        "ref": "precisely-because",
+        "reveal": true
+      },
+      {
+        "id": "slide-rather-than",
+        "type": "grammar",
+        "ref": "rather-than"
+      },
+      {
+        "id": "example-rather-than",
+        "type": "example",
+        "ref": "rather-than",
+        "reveal": true
+      },
+      {
+        "id": "slide-supposing",
+        "type": "grammar",
+        "ref": "supposing"
+      },
+      {
+        "id": "example-supposing",
+        "type": "example",
+        "ref": "supposing",
+        "reveal": true
+      },
+      {
+        "id": "slide-even-only",
+        "type": "grammar",
+        "ref": "even-only"
+      },
+      {
+        "id": "example-even-only",
+        "type": "example",
+        "ref": "even-only",
+        "reveal": true
+      },
+      {
+        "id": "slide-cannot-help-doing",
+        "type": "grammar",
+        "ref": "cannot-help-doing"
+      },
+      {
+        "id": "example-cannot-help-doing",
+        "type": "example",
+        "ref": "cannot-help-doing",
+        "reveal": true
+      },
+      {
+        "id": "contrast",
+        "type": "table",
+        "title": "Phân biệt các mẫu dễ nhầm",
+        "columns": ["Mẫu", "Ý chính", "Chủ ngữ, sắc thái", "Ví dụ"],
+        "rows": [
+          [
+            "〜てたまらない",
+            "Cảm xúc, cảm giác mạnh, không chịu nổi",
+            "Ngôi thứ nhất; thân mật, trung tính; ít đi với 思える",
+            "会いたくてたまらない。"
+          ],
+          [
+            "〜てしょうがない／〜て仕方がない",
+            "Cảm xúc cứ trào ra, không làm gì được",
+            "Ngôi thứ nhất; văn nói; đi được với 気になる、思える",
+            "気になってしょうがない。"
+          ],
+          [
+            "〜てならない",
+            "Cảm giác, ý nghĩ tự nảy ra, không kìm được",
+            "Ngôi thứ nhất; cứng, văn viết; hay đi với 思える、気がする",
+            "うそのような気がしてならない。"
+          ],
+          [
+            "〜ずにはいられない",
+            "Không kìm được mà làm một hành động",
+            "Ngôi thứ nhất; vế trước là hành động ({泣|な}く、言う、笑う)",
+            "{泣|な}かずにはいられなかった。"
+          ],
+          [
+            "〜からこそ",
+            "Chính vì … (nhấn lý do quan trọng, thường trái dự đoán)",
+            "Không dùng cho lý do khách quan đơn giản",
+            "好きだからこそ、{厳|きび}しく言う。"
+          ],
+          ["〜から／〜ので", "Lý do bình thường", "Dùng cho mọi lý do", "雨だから、行かない。"],
+          [
+            "〜くらいなら",
+            "Nếu phải … thì thà … còn hơn",
+            "Người nói rất ghét việc ở vế trước",
+            "頭を下げるくらいなら、一人でやる。"
+          ],
+          [
+            "〜より〜ほうがいい",
+            "So sánh trung tính",
+            "Không có cảm xúc ghét bỏ",
+            "バスより電車のほうがいい。"
+          ],
+          [
+            "〜としたら／〜とすれば",
+            "Giả sử (là thật) thì …",
+            "Vế sau: phán đoán, ý định, câu hỏi",
+            "本当だとしたら、大変だ。"
+          ],
+          [
+            "もし〜たら",
+            "Điều kiện; cả việc chắc xảy ra theo thứ tự",
+            "Vế sau dùng được nhờ vả, mệnh lệnh",
+            "駅に着いたら、電話して。"
+          ],
+          [
+            "〜さえ／〜でさえ",
+            "Ngay cả … (ví dụ cực đoan)",
+            "Hay đi với câu phủ định, tiêu cực",
+            "名前さえ書けない。"
+          ],
+          [
+            "〜さえ〜ば",
+            "Chỉ cần … là đủ (điều kiện tối thiểu)",
+            "Nさえ＋Vば; Vますさえすれば",
+            "時間さえあれば、行ける。"
+          ]
+        ]
+      },
+      {
+        "id": "reading-boss",
+        "type": "note",
+        "title": "Đọc ý kiến bạn đọc: có nên nói thật cảm xúc với cấp trên",
+        "body": "{上司|じょうし}に本当の気持ちを言うべきか　会社員（３４歳）\n　若いころのわたしは、{上司|じょうし}に何を言われても「はい」と答えていた。反対の意見を言えば、生意気だと思われるのが怖かったからだ。しかし、無理な仕事を引き受け続けた{結果|けっか}、体をこわしてしまった。\n　今は、できないことは「できません」と伝え、その理由と、代わりの{案|あん}も{述|の}べるようにしている。不満をそのままぶつけるのではない。相手の立場も考えて、落ち着いて話すのだ。仕事の{量|りょう}は前と変わらないが、{上司|じょうし}との関係はむしろよくなった。本当の気持ちを伝えるからこそ、信頼が生まれるのだと思う。\n\nHồi trẻ người viết làm gì, vì sao, kết quả ra sao? Bây giờ người viết nói chuyện với cấp trên thế nào? Điều gì thay đổi, điều gì vẫn như cũ?"
+      },
+      {
+        "id": "reading-thanks",
+        "type": "note",
+        "title": "Đọc thư cảm ơn: gửi cửa hàng trưởng sau khi được giúp đỡ",
+        "body": "中村店長\n　先日は、本当にありがとうございました。\n　母が入院して、急に国へ帰ることになったとき、店長は「お店のことは心配しなくていいから、早く帰りなさい」と言って、二週間も休ませてくださいました。わたしの代わりに働いてくださった皆さんにも、心から{感謝|かんしゃ}しています。\n　おかげさまで、母の手術は無事に終わり、先週{退院|たいいん}しました。今は家で、前と同じように生活しています。\n　来週の月曜日から、またお店で働けます。休んだ分も、精一杯がんばります。\n　まずはお礼まで。\nリン\n\nLinh cảm ơn ai, vì việc gì? Mẹ Linh bây giờ thế nào? Từ khi nào Linh đi làm lại?"
+      },
+      {
+        "id": "reading-failure",
+        "type": "note",
+        "title": "Đọc bài viết: lần thất bại lớn đầu tiên và bài học",
+        "body": "初めての大きな失敗\n　入社二年目の春、わたしは初めて新商品の発表会を任された。うれしくてたまらなかったが、「失敗したら恥ずかしい」という気持ちも強かった。それで、だれにも相談せずに、一人で{準備|じゅんび}を進めた。\n　ところが、発表会の三日前、会場の予約を一日間違えていたことが分かった。{先輩|せんぱい}たちが急いでほかの会場を探してくれて、発表会は何とかできたが、お客様には遠い場所まで来ていただくことになってしまった。\n　①あの日のことを思い出すと、今でも顔が熱くなる。けれども、あの失敗をしたからこそ、分かったことがある。一人で全部やろうとするより、早めに人に相談したほうが、ずっといい仕事ができるということだ。今は、困ったときは、小さなことでもすぐ{周|まわ}りに相談するようにしている。\n\nVì sao người viết chuẩn bị một mình? Chuyện gì đã xảy ra, ai giúp? Câu ① nói cảm xúc gì? Người viết rút ra điều gì, bây giờ làm thế nào?"
+      },
+      {
+        "id": "dialogue",
+        "type": "dialogue",
+        "title": "Thi trượt: an ủi bạn",
+        "reveal": false,
+        "lines": [
+          {
+            "speaker": "Minh",
+            "jp": "{結果|けっか}、見た？……落ちちゃった。あと二点さえあれば、合格だったのに。",
+            "vi": "Cậu xem kết quả chưa? … Tớ trượt rồi. Chỉ cần thêm hai điểm nữa thôi là đỗ."
+          },
+          {
+            "speaker": "Yui",
+            "jp": "そうなんだ……。あんなにがんばってたのに、{悔|くや}しいね。",
+            "vi": "Vậy à… Cố gắng nhiều như thế mà, cay thật nhỉ."
+          },
+          {
+            "speaker": "Minh",
+            "jp": "{悔|くや}しくてしょうがないよ。もう日本語の勉強なんかやめたい。",
+            "vi": "Cay không chịu được. Tớ chẳng muốn học tiếng Nhật nữa."
+          },
+          {
+            "speaker": "Yui",
+            "jp": "そんなこと言わないで。あと二点ってことは、もう少しで合格だったってことでしょう？",
+            "vi": "Đừng nói thế. Thiếu hai điểm nghĩa là suýt nữa thì đỗ rồi còn gì?"
+          },
+          {
+            "speaker": "Minh",
+            "jp": "それはそうだけど……。家族に何て言えばいいか、考えると気が重いよ。",
+            "vi": "Thì đúng là vậy, nhưng… Nghĩ đến chuyện nói với gia đình thế nào là tớ thấy nặng lòng."
+          },
+          {
+            "speaker": "Yui",
+            "jp": "{一生懸命|いっしょうけんめい}やったんだから、ご家族もきっと分かってくれるよ。ここでやめたら、もったいないよ。もう一回だけ{挑戦|ちょうせん}してみたら？",
+            "vi": "Cậu đã cố hết sức, chắc chắn gia đình sẽ hiểu. Bỏ ở đây thì phí lắm. Thử thêm một lần nữa xem?"
+          },
+          {
+            "speaker": "Minh",
+            "jp": "……そうだね。次は{聴解|ちょうかい}をもっと{練習|れんしゅう}して、七月にもう一度受けてみる。",
+            "vi": "… Ừ nhỉ. Lần tới tớ sẽ luyện nghe nhiều hơn rồi thi lại vào tháng bảy."
+          },
+          {
+            "speaker": "Yui",
+            "jp": "その意気だよ。わたしでよければ、{練習|れんしゅう}に付き合うから。",
+            "vi": "Phải thế chứ. Nếu cậu không chê thì tớ sẽ luyện cùng cậu."
+          }
+        ]
+      },
+      {
+        "id": "dialogue-persuade",
+        "type": "dialogue",
+        "title": "Thuyết phục bạn đừng bỏ ước mơ",
+        "reveal": false,
+        "lines": [
+          {
+            "speaker": "Aoi",
+            "jp": "わたし、{通訳|つうやく}になるのは{諦|あきら}めて、地元の会社に{就職|しゅうしょく}しようと思うんだ。",
+            "vi": "Tớ định từ bỏ ước mơ làm phiên dịch, vào làm ở một công ty ở quê."
+          },
+          {
+            "speaker": "Lan",
+            "jp": "え、どうして？　子どものころからの夢だって言ってたじゃない。",
+            "vi": "Hả, sao thế? Cậu từng bảo đó là ước mơ từ hồi bé mà."
+          },
+          {
+            "speaker": "Aoi",
+            "jp": "試験に二回落ちたし、才能がないのかなって。親も心配してるし。",
+            "vi": "Thi trượt hai lần rồi, tớ nghĩ chắc mình không có năng khiếu. Bố mẹ cũng lo."
+          },
+          {
+            "speaker": "Lan",
+            "jp": "二回落ちたからこそ、自分の弱いところがよく分かったんじゃない？",
+            "vi": "Chính vì trượt hai lần nên cậu mới biết rõ điểm yếu của mình, phải không?"
+          },
+          {
+            "speaker": "Aoi",
+            "jp": "そうかもしれないけど……。もしまた落ちたとしたら、もう立ち直れない気がする。",
+            "vi": "Có thể là vậy, nhưng… Giả sử lại trượt nữa thì tớ có cảm giác sẽ không gượng dậy nổi."
+          },
+          {
+            "speaker": "Lan",
+            "jp": "{諦|あきら}めて、あとでずっと{後悔|こうかい}するくらいなら、あと一年だけ本気でやってみたら？　ご両親にも、その決意をちゃんと話せば、分かってくれると思うよ。",
+            "vi": "Nếu bỏ cuộc rồi sau này hối hận mãi thì thà nghiêm túc thử thêm một năm nữa xem sao? Cứ nói rõ quyết tâm đó với bố mẹ, tớ nghĩ họ sẽ hiểu."
+          },
+          {
+            "speaker": "Aoi",
+            "jp": "……あと一年か。そうだね。もう一度、両親と話してみる。",
+            "vi": "… Thêm một năm à. Ừ nhỉ. Tớ sẽ nói chuyện lại với bố mẹ."
+          },
+          {
+            "speaker": "Lan",
+            "jp": "うん。{応援|おうえん}してるよ。",
+            "vi": "Ừ. Tớ luôn ủng hộ cậu."
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "type": "quiz",
+        "ref": "u14-grammar-precisely-because"
+      },
+      {
+        "id": "quiz-cannot-help-doing",
+        "type": "quiz",
+        "ref": "u14-grammar-cannot-help-doing"
+      },
+      {
+        "id": "listening",
+        "type": "note",
+        "title": "Nghe: lý do thật, ý kiến của người nói, lời động viên và lời đáp",
+        "body": "Ở bài này, câu nghe xoay quanh một trận đấu bị thua mà vẫn vui, ý kiến về đồng phục học sinh, lời động viên bạn thi trượt và lời khuyên trong công việc. Khi nghe lý do, gạch đi những lý do người nói phủ nhận (いや、…／それは…だけ), rồi chờ câu bắt đầu bằng 実は…. Khi nghe ý kiến, đừng chọn ngay sau phần điểm tốt: chờ ただ…、ですから… mới biết kết luận.\n\nỞ đề N3, ポイント理解 hỏi lý do, cảm xúc; {概要|がいよう}理解 hỏi ý kiến chung, nên nghe hết rồi mới chọn; 発話表現 chọn câu hợp với tình huống: động viên bạn thì vừa chia sẻ (残念だったね) vừa khích lệ (次はきっと…); {即時応答|そくじおうとう} cần nghe đúng nghĩa của động từ nhiều nghĩa như 出す (nộp, đưa ra) và 出る (tham dự).",
+        "teacherNotes": "Bài có 4 câu nghe N3 (ポイント理解, 概要理解, 発話表現, 即時応答). Kịch bản ở content/listening/n3-units.json; chép vào bài sau khi đã tạo audio."
+      }
+    ],
+    "questions": [
+      {
+        "id": "u14-reading-kanjou",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "兄は、自分の[[感情]]をあまり顔に出さない。",
+        "options": ["かんじょ", "かんじょう", "がんじょう", "かんせい"],
+        "answer": [1],
+        "explain": "感情（かんじょう）: cảm xúc. 感 đọc かん, 情 đọc じょう (trường âm). Câu: Anh trai tôi ít khi để lộ cảm xúc ra mặt. かんじょ thiếu trường âm; がんじょう thêm dấu đục ở かん (がんじょう là {頑丈|がんじょう}: chắc chắn, từ khác); かんせい là cách đọc của 感性 (sự nhạy cảm) hay 完成, không phải 感情.",
+        "points": 1,
+        "tags": ["n3-unit-14", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u14-reading-koufuku",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "家族がみんな元気でいることが、わたしにとっていちばんの[[幸福]]だ。",
+        "options": ["こうふく", "こうぶく", "こふく", "しあわふく"],
+        "answer": [0],
+        "explain": "幸福（こうふく）: hạnh phúc. 幸 đọc âm On こう, 福 đọc ふく. Câu: Đối với tôi, cả nhà đều khỏe mạnh là hạnh phúc lớn nhất. こうぶく thêm dấu đục ở ふく; こふく thiếu trường âm; しあわふく ghép âm Kun của 幸 (幸せ) với ふく, không có từ này.",
+        "points": 1,
+        "tags": ["n3-unit-14", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u14-reading-kyoufu",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "高い所に立つと、[[恐怖]]で足が動かなくなる。",
+        "options": ["きょうふ", "きょふ", "こうふ", "きょうぶ"],
+        "answer": [0],
+        "explain": "恐怖（きょうふ）: nỗi sợ hãi. 恐 đọc きょう (trường âm), 怖 đọc ふ. Câu: Hễ đứng ở chỗ cao là tôi sợ đến mức chân không nhúc nhích được. きょふ thiếu trường âm; こうふ đọc sai 恐; きょうぶ thêm dấu đục ở ふ.",
+        "points": 1,
+        "tags": ["n3-unit-14", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u14-reading-gimon",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "説明を聞いても、まだいくつか[[疑問]]が残っている。",
+        "options": ["きもん", "ぎむん", "ぎもん", "ぎもう"],
+        "answer": [2],
+        "explain": "疑問（ぎもん）: thắc mắc, nghi vấn. 疑 đọc ぎ (có dấu đục), 問 đọc もん. Câu: Dù đã nghe giải thích, tôi vẫn còn vài điều thắc mắc. きもん thiếu dấu đục; ぎむん và ぎもう đọc sai 問 (問題 cũng đọc もんだい).",
+        "points": 1,
+        "tags": ["n3-unit-14", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u14-reading-guuzen",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "駅のホームで、[[偶然]]高校時代の友達に会った。",
+        "options": ["ぐぜん", "ぐうぜん", "ぐうせん", "こうぜん"],
+        "answer": [1],
+        "explain": "偶然（ぐうぜん）: tình cờ. 偶 đọc ぐう (trường âm), 然 đọc ぜん như trong 自然 (しぜん). Câu: Tôi tình cờ gặp bạn thời cấp ba trên sân ga. ぐぜん thiếu trường âm; ぐうせん thiếu dấu đục ở ぜん; こうぜん đọc sai 偶.",
+        "points": 1,
+        "tags": ["n3-unit-14", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u14-reading-kanashimu",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "長年{飼|か}っていた犬が死んで、家族はみんな[[悲しんだ]]。",
+        "options": ["くるしんだ", "たのしんだ", "おしんだ", "かなしんだ"],
+        "answer": [3],
+        "explain": "悲しむ（かなしむ）: đau buồn → 悲しんだ. Câu: Con chó nuôi nhiều năm chết đi, cả nhà ai cũng đau buồn. くるしんだ là 苦しんだ (đau khổ, vật vã); たのしんだ là 楽しんだ (tận hưởng); おしんだ là {惜|お}しんだ (tiếc). Không chữ nào viết là 悲.",
+        "points": 1,
+        "tags": ["n3-unit-14", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u14-write-riyuu",
+        "type": "choice",
+        "instruction": "問題２　＿＿＿のことばを漢字で書くとき、最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "会社を休んだ[[りゆう]]を、{上司|じょうし}に説明した。",
+        "options": ["理由", "理油", "理申", "利由"],
+        "answer": [0],
+        "explain": "りゆう = 理由: lý do. 由 (Do) có nét dọc nhô lên trên, giống 田 nhưng khác. Câu: Tôi đã giải thích với cấp trên lý do nghỉ làm. 油 (Du: dầu, あぶら) có bộ 氵; 申 (Thân: trình bày, もうす) có nét dọc xuyên cả trên lẫn dưới; 利 (Lợi) cũng đọc り nhưng 利由 không phải là từ.",
+        "points": 1,
+        "tags": ["n3-unit-14", "jlpt:n3", "orthography"]
+      },
+      {
+        "id": "u14-write-kansou",
+        "type": "choice",
+        "instruction": "問題２　＿＿＿のことばを漢字で書くとき、最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "映画を見たあとで、[[かんそう]]を書いてください。",
+        "options": ["感相", "感送", "感想", "惑想"],
+        "answer": [2],
+        "explain": "かんそう = 感想: cảm tưởng, cảm nghĩ. 想 = 相 + 心 (nghĩ trong lòng). Câu: Xem phim xong hãy viết cảm nghĩ. 相 (Tương) thiếu bộ 心 ở dưới; 送 (Tống: gửi) cũng đọc そう nhưng nghĩa khác; 惑 (Hoặc: bối rối, {迷惑|めいわく}) có bộ 心 nhưng không đọc かん.",
+        "points": 1,
+        "tags": ["n3-unit-14", "jlpt:n3", "orthography"]
+      },
+      {
+        "id": "u14-write-warau",
+        "type": "choice",
+        "instruction": "問題２　＿＿＿のことばを漢字で書くとき、最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "子どもたちが、楽しそうに[[わらって]]いる。",
+        "options": ["咲って", "笑って", "怒って", "喜って"],
+        "answer": [1],
+        "explain": "わらう = 笑う: cười. 笑 = bộ trúc ⺮ + 夭. Câu: Bọn trẻ đang cười đùa vui vẻ. 咲 (Tiếu) cũng có nghĩa gốc là cười nhưng tiếng Nhật đọc さく (hoa nở); 怒 là おこる (giận); 喜 là よろこぶ (vui mừng), 喜って không phải là cách viết đúng.",
+        "points": 1,
+        "tags": ["n3-unit-14", "jlpt:n3", "orthography"]
+      },
+      {
+        "id": "u14-write-komaru",
+        "type": "choice",
+        "instruction": "問題２　＿＿＿のことばを漢字で書くとき、最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "道が分からなくて[[こまって]]いたら、知らない人が教えてくれた。",
+        "options": ["困って", "因って", "囲って", "固って"],
+        "answer": [0],
+        "explain": "こまる = 困る: khó xử, gặp rắc rối. 困 = 囗 + 木 (cây bị bao vây). Câu: Đang khốn đốn vì không biết đường thì có người lạ chỉ cho. 因 (Nhân: nguyên nhân, 原因) có 大 bên trong; 囲 (Vi: bao quanh, かこむ) có 井; 固 (Cố: cứng, かたい) có 古. Cả bốn chữ đều có khung 囗.",
+        "points": 1,
+        "tags": ["n3-unit-14", "jlpt:n3", "orthography"]
+      },
+      {
+        "id": "u14-word-himei",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "暗い部屋で急に{肩|かた}をたたかれて、思わず（　　）を上げた。",
+        "options": ["{涙|なみだ}", "怒り", "悲鳴", "ため息"],
+        "answer": [2],
+        "explain": "悲鳴（ひめい）を上げる: hét lên (vì sợ, vì đau). Câu: Trong phòng tối bị vỗ vai bất ngờ, tôi bất giác hét lên. {涙|なみだ} đi với 流す、出る; ため息 đi với つく; 怒り đi với 感じる、おさえる. Không từ nào đi với 上げる và hợp với cảm giác giật mình.",
+        "points": 1,
+        "tags": ["n3-unit-14", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u14-word-tereru",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "みんなの前で先生にほめられて、彼は少し（　　）笑った。",
+        "options": ["{照|て}れて", "落ち込んで", "怖がって", "{悔|くや}しがって"],
+        "answer": [0],
+        "explain": "{照|て}れる: ngượng, thẹn khi được khen. Câu: Được thầy khen trước mọi người, cậu ấy hơi ngượng ngùng cười. 落ち込む (buồn chán), {悔|くや}しがる (tỏ ra cay cú) và 怖がる (sợ) đều không phải cảm xúc của người được khen, và không đi với 少し…笑った.",
+        "points": 1,
+        "tags": ["n3-unit-14", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u14-word-kigaomoi",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "明日は、苦手な{先輩|せんぱい}と二人で{出張|しゅっちょう}しなければならないので、（　　）。",
+        "options": ["気が楽だ", "気が晴れる", "心強い", "気が重い"],
+        "answer": [3],
+        "explain": "気が重い: nặng lòng, ngại vì phải làm việc mình không muốn. Câu: Ngày mai phải đi công tác hai người với đàn anh mình ngại tiếp xúc, nên tôi thấy nặng lòng. 気が楽だ (nhẹ lòng), 気が晴れる (lòng nhẹ nhõm), 心強い (vững dạ vì có người bên cạnh) đều là cảm giác tốt, trái với 苦手な{先輩|せんぱい}.",
+        "points": 1,
+        "tags": ["n3-unit-14", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u14-word-konkyo",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "彼の意見には（　　）がなかったので、だれも賛成しなかった。",
+        "options": ["{感激|かんげき}", "{根拠|こんきょ}", "幸運", "{後悔|こうかい}"],
+        "answer": [1],
+        "explain": "{根拠|こんきょ}: căn cứ, cơ sở. Một ý kiến không có căn cứ thì không ai tán thành. Câu: Ý kiến của anh ấy không có căn cứ nên không ai đồng ý. {感激|かんげき} (xúc động) và {後悔|こうかい} (hối hận) là cảm xúc của người, không phải thứ một ý kiến \"có\" hay \"không có\"; 幸運 (vận may) không phải thứ một ý kiến có hay không có.",
+        "points": 1,
+        "tags": ["n3-unit-14", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u14-word-omoikomu",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "彼女は自分がみんなに{嫌|きら}われていると（　　）いるが、本当はみんな彼女のことが好きだ。",
+        "options": ["感心して", "{後悔|こうかい}して", "思い込んで", "説得して"],
+        "answer": [2],
+        "explain": "思い込む: đinh ninh, tin chắc (mà thật ra sai). Vế sau 本当は… cho thấy suy nghĩ đó sai. Câu: Cô ấy cứ đinh ninh là mọi người ghét mình, nhưng thật ra ai cũng quý cô ấy. 感心する (khâm phục), {後悔|こうかい}する (hối hận) và 説得する (thuyết phục ai đó) đều không đi với 〜と để nói một suy nghĩ của mình.",
+        "points": 1,
+        "tags": ["n3-unit-14", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u14-word-guuzen",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "旅行先のホテルで、（　　）同じ会社の人に会って、とても{驚|おどろ}いた。",
+        "options": ["偶然", "決して", "思い切って", "本気で"],
+        "answer": [0],
+        "explain": "偶然（ぐうぜん）: tình cờ. Gặp người cùng công ty ở khách sạn nơi đi du lịch là việc không hẹn trước, nên mới ngạc nhiên. Câu: Ở khách sạn nơi đi du lịch, tôi tình cờ gặp người cùng công ty, rất bất ngờ. 決して phải đi với phủ định (決して〜ない); 思い切って (mạnh dạn) và 本気で (nghiêm túc) chỉ hành động có chủ ý, không hợp với một cuộc gặp bất ngờ.",
+        "points": 1,
+        "tags": ["n3-unit-14", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u14-word-settoku",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "留学に反対していた両親を（　　）するのに、半年もかかった。",
+        "options": ["同意", "{妥協|だきょう}", "{提案|ていあん}", "説得"],
+        "answer": [3],
+        "explain": "説得（せっとく）する: thuyết phục; 人を説得する. Câu: Tôi mất đến nửa năm để thuyết phục bố mẹ vốn phản đối việc du học. 同意する đi với に (両親に同意する: đồng ý với bố mẹ), không đi với を chỉ người; {妥協|だきょう}する đi với と (両親と{妥協|だきょう}する); {提案|ていあん}する cần nội dung đề xuất làm tân ngữ, không phải người (両親に{提案|ていあん}する).",
+        "points": 1,
+        "tags": ["n3-unit-14", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u14-para-hotto",
+        "type": "choice",
+        "instruction": "問題４　＿＿＿に意味が最も近いものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "手術が無事に終わったと聞いて、[[ほっとした]]。",
+        "options": ["がっかりした", "安心した", "びっくりした", "腹が立った"],
+        "answer": [1],
+        "explain": "ほっとする: thở phào nhẹ nhõm = 安心する. Câu: Nghe tin ca mổ đã kết thúc suôn sẻ, tôi thở phào. がっかりする (thất vọng), びっくりする (giật mình), 腹が立つ (bực mình) không hợp với một tin tốt và không có nghĩa \"yên tâm\".",
+        "points": 1,
+        "tags": ["n3-unit-14", "jlpt:n3", "paraphrase"]
+      },
+      {
+        "id": "u14-para-ichiri",
+        "type": "choice",
+        "instruction": "問題４　＿＿＿に意味が最も近いものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "わたしは反対だが、彼の意見にも[[一理ある]]と思う。",
+        "options": [
+          "正しいところがある",
+          "間違いが多い",
+          "{根拠|こんきょ}がまったくない",
+          "ほかの意見と同じだ"
+        ],
+        "answer": [0],
+        "explain": "一理（いちり）ある: có phần đúng = 正しいところがある. Câu: Tôi phản đối, nhưng tôi nghĩ ý kiến của anh ấy cũng có phần đúng. も trong 彼の意見にも và vế 反対だが cho thấy người nói thừa nhận một phần. 間違いが多い và {根拠|こんきょ}がまったくない nói ngược lại; ほかの意見と同じだ (giống ý kiến khác) không nói về đúng hay sai.",
+        "points": 1,
+        "tags": ["n3-unit-14", "jlpt:n3", "paraphrase"]
+      },
+      {
+        "id": "u14-para-kigen",
+        "type": "choice",
+        "instruction": "問題４　＿＿＿に意味が最も近いものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "部長は、今朝から[[{機嫌|きげん}が悪い]]。",
+        "options": [
+          "体の調子がよくない",
+          "都合が悪い",
+          "{不機嫌|ふきげん}だ",
+          "{緊張|きんちょう}している"
+        ],
+        "answer": [2],
+        "explain": "{機嫌|きげん}が悪い: tâm trạng không vui, cáu kỉnh = {不機嫌|ふきげん}だ. Câu: Trưởng phòng từ sáng đã cáu kỉnh. 体の調子がよくない nói về sức khỏe; 都合が悪い là bận, không tiện; {緊張|きんちょう}している là đang căng thẳng, hồi hộp, không phải đang cáu. Không cái nào có nghĩa là cáu kỉnh.",
+        "points": 1,
+        "tags": ["n3-unit-14", "jlpt:n3", "paraphrase"]
+      },
+      {
+        "id": "u14-para-minoru",
+        "type": "choice",
+        "instruction": "問題４　＿＿＿に意味が最も近いものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "三年間の努力が[[実って]]、ついに試験に合格した。",
+        "options": ["足りなくて", "{無駄|むだ}になって", "始まって", "よい{結果|けっか}になって"],
+        "answer": [3],
+        "explain": "努力が実る（みのる）: nỗ lực đơm hoa kết trái = よい{結果|けっか}になる. Câu: Nỗ lực ba năm đã có kết quả, cuối cùng tôi đã thi đỗ. 足りない (không đủ) và {無駄|むだ}になる (thành công cốc) trái với ついに合格した; 努力が始まる không hợp với 三年間 đã qua.",
+        "points": 1,
+        "tags": ["n3-unit-14", "jlpt:n3", "paraphrase"]
+      },
+      {
+        "id": "u14-usage-handan",
+        "type": "choice",
+        "instruction": "問題５　つぎのことばの使い方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "判断",
+        "options": [
+          "どちらの{案|あん}がいいか、資料を読まないと[[判断]]できない。",
+          "昨日の夜、とても怖い夢を[[判断]]した。",
+          "毎朝、駅まで歩いて会社に[[判断]]している。",
+          "友達の{誕生日|たんじょうび}に、きれいな花を[[判断]]した。"
+        ],
+        "answer": [0],
+        "explain": "判断（はんだん）: phán đoán, đánh giá để quyết định. Câu đúng: Phương án nào tốt hơn thì không đọc tài liệu sẽ không phán đoán được. Nằm mơ là 夢を見た; đi làm là 会社に通っている; tặng hoa là 花を{贈|おく}った／あげた.",
+        "points": 1,
+        "tags": ["n3-unit-14", "jlpt:n3", "usage"]
+      },
+      {
+        "id": "u14-usage-ochikomu",
+        "type": "choice",
+        "instruction": "問題５　つぎのことばの使い方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "落ち込む",
+        "options": [
+          "電車の中に、{財布|さいふ}を[[落ち込んで]]しまった。",
+          "試合に負けて、彼はしばらく[[落ち込んで]]いた。",
+          "雨がたくさん[[落ち込んで]]、川の水が増えた。",
+          "毎朝、コーヒーを[[落ち込んで]]から仕事を始める。"
+        ],
+        "answer": [1],
+        "explain": "落ち込む: buồn chán, suy sụp tinh thần. Câu đúng: Thua trận, anh ấy suy sụp một thời gian. Đánh rơi ví là {財布|さいふ}を落として; mưa nhiều là 雨がたくさん降って; pha cà phê là コーヒーを入れて. 落ち込む là tự động từ, không đi với を.",
+        "points": 1,
+        "tags": ["n3-unit-14", "jlpt:n3", "usage"]
+      },
+      {
+        "id": "u14-usage-akogareru",
+        "type": "choice",
+        "instruction": "問題５　つぎのことばの使い方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "{憧|あこが}れる",
+        "options": [
+          "明日の天気が悪くならないか、[[{憧|あこが}れて]]いる。",
+          "先生に、昨日の宿題を[[{憧|あこが}れた]]。",
+          "電車が止まって、会議に[[{憧|あこが}れて]]しまった。",
+          "子どものころから、パイロットという仕事に[[{憧|あこが}れて]]いた。"
+        ],
+        "answer": [3],
+        "explain": "{憧|あこが}れる: ngưỡng mộ, mơ ước được như ai, được làm gì; Nに{憧|あこが}れる. Câu đúng: Từ hồi nhỏ tôi đã mơ ước làm phi công. Lo thời tiết là 心配している; nộp bài tập là 宿題を出した; trễ họp là 会議に遅れてしまった.",
+        "points": 1,
+        "tags": ["n3-unit-14", "jlpt:n3", "usage"]
+      },
+      {
+        "id": "u14-usage-hatasu",
+        "type": "choice",
+        "instruction": "問題５　つぎのことばの使い方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "果たす",
+        "options": [
+          "疲れたので、ソファーで少し[[果たした]]。",
+          "家に{財布|さいふ}を[[果たして]]きてしまった。",
+          "彼はリーダーとしての役割を、最後までしっかり[[果たした]]。",
+          "雨で、明日の試合が[[果たされた]]。"
+        ],
+        "answer": [2],
+        "explain": "果たす（はたす）: hoàn thành, làm tròn (vai trò, trách nhiệm, lời hứa). Câu đúng: Anh ấy đã làm tròn vai trò trưởng nhóm cho đến cuối. Nghỉ một chút là 少し休んだ; quên ví ở nhà là {財布|さいふ}を忘れてきた; trận đấu bị hủy là 試合が中止になった.",
+        "points": 1,
+        "tags": ["n3-unit-14", "jlpt:n3", "usage"]
+      },
+      {
+        "id": "u14-grammar-unbearably",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "妹は、新しい学校でまだ友達ができなくて、さびしくて（　　）。",
+        "options": [
+          "たまらないつもりだ",
+          "たまらないらしい",
+          "たまらないことにした",
+          "たまらないところだ"
+        ],
+        "answer": [1],
+        "explain": "Câu: Em gái tôi ở trường mới vẫn chưa có bạn, hình như buồn không chịu nổi. 〜てたまらない nói cảm xúc của chính người nói; khi chủ ngữ là người khác (妹は) thì phải thêm らしい／ようだ／そうだ. つもりだ (dự định) và ことにした (đã quyết định) dùng cho hành động có chủ ý, mà nỗi buồn tự đến, không ai \"định\" hay \"quyết định\" buồn; ところだ (đang lúc, sắp) không nối với tính từ cảm xúc như thế này.",
+        "points": 1,
+        "tags": ["n3-unit-14", "jlpt:n3", "grammar-form", "grammar:unbearably"]
+      },
+      {
+        "id": "u14-grammar-extremely",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "初めて一人で外国へ行ったとき、言葉が全然通じなくて、（　　）。",
+        "options": [
+          "不安でしょうがなかった",
+          "不安なはずがなかった",
+          "不安になったことがない",
+          "不安にならずにすんだ"
+        ],
+        "answer": [0],
+        "explain": "Câu: Lần đầu tiên một mình ra nước ngoài, tôi hoàn toàn không nói chuyện được với ai, nên lo lắng không sao chịu được. Naで + しょうがない: cảm xúc tràn ra không làm gì được; 通じなくて là nguyên nhân dẫn đến nỗi lo. はずがなかった (không thể nào lo) trái với nguyên nhân vừa nêu; ことがない (chưa từng lo) mâu thuẫn với とき chỉ một lần cụ thể trong quá khứ; ずにすんだ (may mà không phải lo) cần một lý do tốt, còn \"hoàn toàn không nói được\" lại là lý do để lo.",
+        "points": 1,
+        "tags": ["n3-unit-14", "jlpt:n3", "grammar-form", "grammar:extremely"]
+      },
+      {
+        "id": "u14-grammar-cannot-help-feeling",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "母に冷たいことを言ってしまった。あのとき、もっと優しくすればよかったと思えて（　　）。",
+        "options": ["みる", "はならない", "ならない", "あげる"],
+        "answer": [2],
+        "explain": "Câu: Tôi lỡ nói lời lạnh lùng với mẹ. Tôi cứ nghĩ mãi, giá lúc đó dịu dàng hơn thì tốt biết mấy. 思える là động từ tự phát (ý nghĩ tự nảy ra), đi tự nhiên với 〜てならない: không kìm được cảm giác đó. 〜てはならない (không được, cấm) trông gần giống nhưng là lời cấm đoán (思えてはならない: không được nghĩ…), không hợp với câu kể nỗi ân hận của chính mình. 〜てみる (làm thử) và 〜てあげる (làm cho ai) cần hành động có chủ ý, mà một ý nghĩ tự nảy ra thì không thể \"làm thử\" hay \"làm cho người khác\".",
+        "points": 1,
+        "tags": ["n3-unit-14", "jlpt:n3", "grammar-form", "grammar:cannot-help-feeling"]
+      },
+      {
+        "id": "u14-grammar-precisely-because",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "{厳|きび}しいことを言うのは、あなたが{嫌|きら}いだからではない。大切に思っている（　　）言うのだ。",
+        "options": ["からといって", "くせに", "わりに", "からこそ"],
+        "answer": [3],
+        "explain": "Câu: Tôi nói lời nghiêm khắc không phải vì ghét em. Chính vì quý em nên tôi mới nói. 〜からこそ nhấn mạnh lý do thật, đối lập với lý do bị phủ định ở câu trước ({嫌|きら}いだからではない). からといって (chỉ vì … mà) phải đi với vế sau phủ định như 〜わけではない; くせに (bài 10) dùng để trách người khác, không dùng cho hành động của chính mình; わりに (so với … thì) cần một sự chênh lệch với dự đoán, không nêu lý do.",
+        "points": 1,
+        "tags": ["n3-unit-14", "jlpt:n3", "grammar-form", "grammar:precisely-because"]
+      },
+      {
+        "id": "u14-grammar-rather-than",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "満員電車で一時間も立っている（　　）、三十分早く起きて、すいている電車で座って行くほうがいい。",
+        "options": ["うちに", "くらいなら", "ついでに", "ばかりか"],
+        "answer": [1],
+        "explain": "Câu: Nếu phải đứng suốt một tiếng trên tàu chật cứng thì thà dậy sớm ba mươi phút, đi tàu vắng có chỗ ngồi còn hơn. Vる + くらいなら + 〜ほうがいい: người nói rất ghét việc ở vế trước nên thà chọn cách khác. うちに (trong lúc đang …) nói về thời điểm, không thể vừa đứng trên tàu vừa dậy sớm; ついでに (nhân tiện) cần hai việc làm cùng một chuyến; ばかりか (không những … mà còn) nối hai việc cùng chiều, không nối hai lựa chọn để so sánh.",
+        "points": 1,
+        "tags": ["n3-unit-14", "jlpt:n3", "grammar-form", "grammar:rather-than"]
+      },
+      {
+        "id": "u14-grammar-supposing",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "もし{宝|たから}くじで一{億|おく}円当たった（　　）、何に使いますか。",
+        "options": ["ところ", "とたん", "としたら", "からこそ"],
+        "answer": [2],
+        "explain": "Câu: Giả sử trúng xổ số một trăm triệu yên thì bạn sẽ dùng vào việc gì? もし + 〜としたら: giả định một chuyện chưa xảy ra rồi hỏi ý định. 〜たところ kể một việc đã làm và kết quả có thật trong quá khứ, không đi với もし; 〜たとたん (vừa … thì ngay lập tức) kể việc xảy ra bất ngờ, cũng không đi với もし và câu hỏi ý định; からこそ nhấn mạnh một lý do có thật, mâu thuẫn với もし (giả sử).",
+        "points": 1,
+        "tags": ["n3-unit-14", "jlpt:n3", "grammar-form", "grammar:supposing"]
+      },
+      {
+        "id": "u14-grammar-even-only",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "時間（　　）あれば、もっと日本のあちこちを旅行したいのだが。",
+        "options": ["しか", "こそ", "ばかり", "さえ"],
+        "answer": [3],
+        "explain": "Câu: Giá mà chỉ cần có thời gian thì tôi muốn đi du lịch nhiều nơi ở Nhật hơn nữa. Nさえ〜ば: chỉ cần một điều kiện là đủ. しか luôn đi với phủ định (時間しかない); こそ (chính … mới) nhấn một danh từ trong câu khẳng định, không đặt trong vế điều kiện ば; ばかり (toàn là) không dùng để nêu điều kiện tối thiểu.",
+        "points": 1,
+        "tags": ["n3-unit-14", "jlpt:n3", "grammar-form", "grammar:even-only"]
+      },
+      {
+        "id": "u14-grammar-cannot-help-doing",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "ドラマの続きが気になって、夜遅かったが、最後まで見（　　）。",
+        "options": ["ずにはいられなかった", "ずにすんだ", "ないことにした", "ないほうがよかった"],
+        "answer": [0],
+        "explain": "Câu: Tò mò muốn biết diễn biến tiếp theo của bộ phim nên dù đã khuya tôi vẫn không kìm được mà xem đến hết. Vない + ずにはいられない: không kìm được mà làm. 夜遅かったが cho thấy việc xem trái với điều nên làm, và 気になって là lý do của sự không kìm được. ずにすんだ (may mà không phải xem) không hợp với 気になって; ないことにした (quyết định không xem) trái với 気になって và không cần が; ないほうがよかった (giá đừng xem thì hơn) là lời hối tiếc, không đi với 気になって làm lý do và cũng không cần が.",
+        "points": 1,
+        "tags": ["n3-unit-14", "jlpt:n3", "grammar-form", "grammar:cannot-help-doing"]
+      },
+      {
+        "id": "u14-comp-precisely-because",
+        "type": "choice",
+        "instruction": "問題２　つぎの文の＿★＿に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "どうしても＿＿＿＿ ＿＿＿＿ ＿★＿ ＿＿＿＿、毎日つらい{練習|れんしゅう}を続けられるのだ。",
+        "options": ["ある", "実現したい", "夢が", "からこそ"],
+        "answer": [0],
+        "explain": "Câu đúng: どうしても実現したい夢があるからこそ、毎日つらい{練習|れんしゅう}を続けられるのだ。（Chính vì có một ước mơ nhất định phải thực hiện nên tôi mới tiếp tục luyện tập vất vả mỗi ngày được.） Thứ tự: 実現したい → 夢が → ある → からこそ; ô ★ là ある. どうしても bổ nghĩa cho 実現したい, mệnh đề này bổ nghĩa cho 夢, 夢がある là lý do, からこそ đi sau thể thường.",
+        "points": 1,
+        "tags": ["n3-unit-14", "jlpt:n3", "composition", "grammar:precisely-because"]
+      },
+      {
+        "id": "u14-comp-rather-than",
+        "type": "choice",
+        "instruction": "問題２　つぎの文の＿★＿に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "＿＿＿＿ ＿＿＿＿ ＿★＿ ＿＿＿＿、新しいのを買ったほうが安い。",
+        "options": ["パソコンを", "古い", "くらいなら", "直してもらう"],
+        "answer": [3],
+        "explain": "Câu đúng: 古いパソコンを直してもらうくらいなら、新しいのを買ったほうが安い。（Nếu phải nhờ sửa cái máy tính cũ thì mua cái mới còn rẻ hơn.） Thứ tự: 古い → パソコンを → 直してもらう → くらいなら; ô ★ là 直してもらう. 古い bổ nghĩa cho パソコン, パソコンを là tân ngữ của 直してもらう, くらいなら đi sau thể từ điển.",
+        "points": 1,
+        "tags": ["n3-unit-14", "jlpt:n3", "composition", "grammar:rather-than"]
+      },
+      {
+        "id": "u14-comp-supposing",
+        "type": "choice",
+        "instruction": "問題２　つぎの文の＿★＿に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "＿＿＿＿ ＿＿＿＿ ＿★＿ ＿＿＿＿、どんな仕事をしてみたいですか。",
+        "options": ["としたら", "生まれ変わる", "ことができる", "もう一度"],
+        "answer": [2],
+        "explain": "Câu đúng: もう一度生まれ変わることができるとしたら、どんな仕事をしてみたいですか。（Giả sử được sinh ra thêm một lần nữa, bạn muốn thử làm công việc gì?） Thứ tự: もう一度 → 生まれ変わる → ことができる → としたら; ô ★ là ことができる. もう一度 bổ nghĩa cho 生まれ変わる, Vる + ことができる, rồi としたら đi sau thể thường.",
+        "points": 1,
+        "tags": ["n3-unit-14", "jlpt:n3", "composition", "grammar:supposing"]
+      },
+      {
+        "id": "u14-comp-cannot-help-doing",
+        "type": "choice",
+        "instruction": "問題２　つぎの文の＿★＿に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "彼の＿＿＿＿ ＿＿＿＿ ＿★＿ ＿＿＿＿いられなかった。",
+        "options": ["話し方が", "おもしろくて", "笑わずには", "先生をまねした"],
+        "answer": [1],
+        "explain": "Câu đúng: 彼の先生をまねした話し方がおもしろくて笑わずにはいられなかった。（Cách nói chuyện nhại theo thầy giáo của cậu ấy buồn cười quá, tôi không nhịn cười được.） Thứ tự: 先生をまねした → 話し方が → おもしろくて → 笑わずには; ô ★ là おもしろくて. 先生をまねした bổ nghĩa cho 話し方, 話し方がおもしろくて là lý do, và 笑わずには nối với いられなかった ở cuối câu.",
+        "points": 1,
+        "tags": ["n3-unit-14", "jlpt:n3", "composition", "grammar:cannot-help-doing"]
+      },
+      {
+        "id": "u14-tg-daga",
+        "type": "choice",
+        "instruction": "問題３　つぎの{文章|ぶんしょう}を読んで、{文章|ぶんしょう}全体の内容を考えて、［　］の中に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "passage": "下の{文章|ぶんしょう}は、留学生が書いた作文です。\n\n{将来|しょうらい}の夢\nグエン・ヴァン・ミン\n\n　わたしの夢は、ベトナムで日本語の先生になることだ。高校生のとき、日本のアニメが好きで日本語の勉強を始めたが、文法が難しくて、何度もやめようと思った。［ 1 ］、そのたびに先生が「ミンさんならできる」と{励|はげ}ましてくれた。あの先生がいなかったら、わたしは日本語を続けていなかっただろう。\n　今は日本の大学で勉強している。もちろん、大変なこともたくさんある。しかし、大変［ 2 ］、できるようになったときの喜びも大きいのだと思う。いつか、わたしもあの先生のように、学生の夢を{応援|おうえん}できる先生になりたい。",
+        "prompt": "［ 1 ］",
+        "options": ["そのうえ", "だが", "なぜなら", "たとえば"],
+        "answer": [1],
+        "explain": "Trước chỗ trống: ngữ pháp khó nên nhiều lần muốn bỏ học. Sau chỗ trống: mỗi lần như vậy thầy cô lại động viên \"Minh thì làm được\". Hai ý trái chiều (muốn bỏ ↔ được động viên tiếp tục) nên dùng だが (nhưng). そのうえ (thêm vào đó) nối hai ý cùng chiều; なぜなら (bởi vì) cần cuối câu có 〜からだ để nêu lý do; たとえば (ví dụ) phải đưa ví dụ cho ý trước.",
+        "points": 1,
+        "tags": ["n3-unit-14", "jlpt:n3", "text-grammar"]
+      },
+      {
+        "id": "u14-tg-karakoso",
+        "type": "choice",
+        "instruction": "問題３　つぎの{文章|ぶんしょう}を読んで、{文章|ぶんしょう}全体の内容を考えて、［　］の中に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "passage": "下の{文章|ぶんしょう}は、留学生が書いた作文です。\n\n{将来|しょうらい}の夢\nグエン・ヴァン・ミン\n\n　わたしの夢は、ベトナムで日本語の先生になることだ。高校生のとき、日本のアニメが好きで日本語の勉強を始めたが、文法が難しくて、何度もやめようと思った。［ 1 ］、そのたびに先生が「ミンさんならできる」と{励|はげ}ましてくれた。あの先生がいなかったら、わたしは日本語を続けていなかっただろう。\n　今は日本の大学で勉強している。もちろん、大変なこともたくさんある。しかし、大変［ 2 ］、できるようになったときの喜びも大きいのだと思う。いつか、わたしもあの先生のように、学生の夢を{応援|おうえん}できる先生になりたい。",
+        "prompt": "［ 2 ］",
+        "options": ["なばかりか", "なせいで", "なくらいなら", "だからこそ"],
+        "answer": [3],
+        "explain": "Câu: Nhưng tôi nghĩ chính vì vất vả nên niềm vui khi làm được cũng lớn. 大変だからこそ: nhấn mạnh lý do (vất vả) dẫn đến niềm vui lớn; cuối câu 〜のだと思う hợp với cách nhấn lý do này. 大変なばかりか (không những vất vả mà còn …) phải nối hai điều cùng chiều, mà vất vả và niềm vui ngược chiều; 大変なせいで (tại vất vả mà) dùng cho kết quả xấu, mà niềm vui là kết quả tốt; 大変なくらいなら (nếu phải vất vả thì thà …) cần vế sau là lựa chọn khác như 〜ほうがいい.",
+        "points": 1,
+        "tags": ["n3-unit-14", "jlpt:n3", "text-grammar"]
+      },
+      {
+        "id": "u14-read-boss",
+        "type": "choice",
+        "instruction": "問題４　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（新聞の「読者の声」のページにある意見です。）\n\n{上司|じょうし}に本当の気持ちを言うべきか　会社員（３４歳）\n　若いころのわたしは、{上司|じょうし}に何を言われても「はい」と答えていた。反対の意見を言えば、生意気だと思われるのが怖かったからだ。しかし、無理な仕事を引き受け続けた{結果|けっか}、体をこわしてしまった。\n　今は、できないことは「できません」と伝え、その理由と、代わりの{案|あん}も{述|の}べるようにしている。不満をそのままぶつけるのではない。相手の立場も考えて、落ち着いて話すのだ。仕事の{量|りょう}は前と変わらないが、{上司|じょうし}との関係はむしろよくなった。本当の気持ちを伝えるからこそ、信頼が生まれるのだと思う。",
+        "prompt": "この人の考えに最も近いものはどれか。",
+        "options": [
+          "{上司|じょうし}には、相手の立場も考えながら、自分の気持ちと理由を伝えたほうがいい。",
+          "{上司|じょうし}に反対すると生意気だと思われるので、何も言わないほうがいい。",
+          "不満があるときは、すぐに{上司|じょうし}にそのまま言うべきだ。",
+          "体をこわさないように、{上司|じょうし}に仕事を{減|へ}らしてもらうべきだ。"
+        ],
+        "answer": [0],
+        "explain": "Người viết bây giờ nói rõ việc không làm được kèm lý do và phương án thay thế, 「相手の立場も考えて、落ち着いて話す」, và kết luận 「本当の気持ちを伝えるからこそ、信頼が生まれる」. Im lặng vì sợ bị cho là hỗn là cách làm hồi trẻ, đã dẫn đến hỏng sức khỏe; bài nói rõ 「不満をそのままぶつけるのではない」; lượng công việc vẫn như trước (前と変わらない), người viết không nói phải nhờ giảm việc.",
+        "points": 1,
+        "tags": ["n3-unit-14", "jlpt:n3", "short-reading"]
+      },
+      {
+        "id": "u14-read-thanks",
+        "type": "choice",
+        "instruction": "問題４　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（留学生のリンさんが、アルバイト先の店長に書いた手紙です。）\n\n中村店長\n　先日は、本当にありがとうございました。\n　母が入院して、急に国へ帰ることになったとき、店長は「お店のことは心配しなくていいから、早く帰りなさい」と言って、二週間も休ませてくださいました。わたしの代わりに働いてくださった皆さんにも、心から{感謝|かんしゃ}しています。\n　おかげさまで、母の手術は無事に終わり、先週{退院|たいいん}しました。今は家で、前と同じように生活しています。\n　来週の月曜日から、またお店で働けます。休んだ分も、精一杯がんばります。\n　まずはお礼まで。\nリン",
+        "prompt": "この手紙を書いたリンさんについて、正しいものはどれか。",
+        "options": [
+          "お母さんの手術のために、これから国へ帰る。",
+          "店長に、休みをもう少し{延|の}ばしてほしいと頼んでいる。",
+          "来週から、またアルバイトに戻る。",
+          "二週間、ほかの人の代わりに店で働いた。"
+        ],
+        "answer": [2],
+        "explain": "「来週の月曜日から、またお店で働けます」→ tuần sau Linh quay lại làm thêm. Mẹ đã mổ xong và xuất viện tuần trước, Linh không phải sắp về nước; thư không xin nghỉ thêm; hai tuần là thời gian Linh được nghỉ, và chính người khác đã làm thay Linh (わたしの代わりに働いてくださった皆さん), không phải ngược lại.",
+        "points": 1,
+        "tags": ["n3-unit-14", "jlpt:n3", "short-reading"]
+      },
+      {
+        "id": "u14-read-speech",
+        "type": "choice",
+        "instruction": "問題４　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（日本語学校のスピーチ大会に出た学生が書いた感想です。）\n\n　スピーチ大会で、わたしは「祖母の夢」について話した。{練習|れんしゅう}では何度もうまく言えたのに、本番では{緊張|きんちょう}して、途中で言葉が出てこなくなってしまった。会場が静かになり、その{数秒|すうびょう}がとても長く感じられた。そのとき、前の席の先生が笑顔でうなずいてくれた。それを見て落ち着き、最後まで話すことができた。\n　{賞|しょう}はもらえなかったので、正直に言うと、{悔|くや}しくてしかたがない。それでも、話し終えたときにたくさんの{拍手|はくしゅ}をもらって、出てよかったと心から思った。来年もまた{挑戦|ちょうせん}したい。",
+        "prompt": "スピーチ大会のあと、この人はどんな気持ちか。",
+        "options": [
+          "途中で話せなくなったので、出なければよかったと{後悔|こうかい}している。",
+          "{賞|しょう}をもらえて、とてもうれしく思っている。",
+          "先生が笑っていたので、恥ずかしくて腹が立った。",
+          "{賞|しょう}をもらえなくて{悔|くや}しいが、出てよかったと思っている。"
+        ],
+        "answer": [3],
+        "explain": "「{賞|しょう}はもらえなかったので、…{悔|くや}しくてしかたがない。それでも、…出てよかったと心から思った」→ vừa cay cú vì không có giải, vừa thấy tham gia là đúng. Người viết không hối hận mà còn muốn thi tiếp năm sau; không nhận được giải; thầy cô mỉm cười gật đầu để động viên, giúp người viết bình tĩnh lại, không làm người viết giận.",
+        "points": 1,
+        "tags": ["n3-unit-14", "jlpt:n3", "short-reading"]
+      },
+      {
+        "id": "u14-read-failure-why",
+        "type": "choice",
+        "instruction": "問題５　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（会社員の田村さんが書いた{文章|ぶんしょう}です。）\n\n初めての大きな失敗\n　入社二年目の春、わたしは初めて新商品の発表会を任された。うれしくてたまらなかったが、「失敗したら恥ずかしい」という気持ちも強かった。それで、だれにも相談せずに、一人で{準備|じゅんび}を進めた。\n　ところが、発表会の三日前、会場の予約を一日間違えていたことが分かった。{先輩|せんぱい}たちが急いでほかの会場を探してくれて、発表会は何とかできたが、お客様には遠い場所まで来ていただくことになってしまった。\n　①[[あの日のことを思い出すと、今でも顔が熱くなる]]。けれども、あの失敗をしたからこそ、分かったことがある。一人で全部やろうとするより、早めに人に相談したほうが、ずっといい仕事ができるということだ。今は、困ったときは、小さなことでもすぐ{周|まわ}りに相談するようにしている。",
+        "prompt": "①あの日のことを思い出すと、今でも顔が熱くなるとあるが、それはなぜか。",
+        "options": [
+          "発表会が中止になって、お客様をがっかりさせたから。",
+          "自分の間違いで、お客様に遠くまで来てもらうことになったから。",
+          "{準備|じゅんび}を{先輩|せんぱい}に任せてしまい、自分は何もしなかったから。",
+          "発表会の前の日に、{先輩|せんぱい}に強く怒られたから。"
+        ],
+        "answer": [1],
+        "explain": "顔が熱くなる: nóng mặt vì xấu hổ. Lý do: anh đặt nhầm hội trường một ngày, nên khách phải đi đến tận nơi xa (お客様には遠い場所まで来ていただくことになってしまった). Buổi ra mắt vẫn được tổ chức (何とかできた), không bị hủy; anh tự chuẩn bị một mình, đàn anh chỉ giúp tìm hội trường; bài không nói anh bị mắng, và lỗi được phát hiện ba ngày trước chứ không phải hôm trước.",
+        "points": 1,
+        "tags": ["n3-unit-14", "jlpt:n3", "mid-reading"]
+      },
+      {
+        "id": "u14-read-failure-lesson",
+        "type": "choice",
+        "instruction": "問題５　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（会社員の田村さんが書いた{文章|ぶんしょう}です。）\n\n初めての大きな失敗\n　入社二年目の春、わたしは初めて新商品の発表会を任された。うれしくてたまらなかったが、「失敗したら恥ずかしい」という気持ちも強かった。それで、だれにも相談せずに、一人で{準備|じゅんび}を進めた。\n　ところが、発表会の三日前、会場の予約を一日間違えていたことが分かった。{先輩|せんぱい}たちが急いでほかの会場を探してくれて、発表会は何とかできたが、お客様には遠い場所まで来ていただくことになってしまった。\n　①[[あの日のことを思い出すと、今でも顔が熱くなる]]。けれども、あの失敗をしたからこそ、分かったことがある。一人で全部やろうとするより、早めに人に相談したほうが、ずっといい仕事ができるということだ。今は、困ったときは、小さなことでもすぐ{周|まわ}りに相談するようにしている。",
+        "prompt": "{筆者|ひっしゃ}がこの失敗から学んだことは何か。",
+        "options": [
+          "大きな仕事は、経験のある{先輩|せんぱい}に任せたほうがいい。",
+          "失敗しないように、何でも一人で何度も確認したほうがいい。",
+          "一人でがんばるより、早く{周|まわ}りの人に相談したほうがいい。",
+          "新しい仕事は、なるべく引き受けないほうがいい。"
+        ],
+        "answer": [2],
+        "explain": "「一人で全部やろうとするより、早めに人に相談したほうが、ずっといい仕事ができる」, và bây giờ 「小さなことでもすぐ{周|まわ}りに相談するようにしている」. Bài không nói nên giao việc lớn cho đàn anh; tự làm một mình chính là nguyên nhân thất bại; bài không khuyên từ chối việc mới.",
+        "points": 1,
+        "tags": ["n3-unit-14", "jlpt:n3", "mid-reading"]
+      },
+      {
+        "id": "u14-read-center-hung",
+        "type": "choice",
+        "instruction": "問題７　つぎのページは、市の国際交流センターの相談窓口の{案内|あんない}である。これを読んで、下の質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "みどり市国際交流センター　外国人のための相談窓口\n■ 生活相談（住まい、ごみの出し方、役所の手続きなど）\n　月〜金　９:００〜１７:００／窓口・電話（予約はいりません）／やさしい日本語・英語・中国語・ベトナム語\n■ 心の相談（{悩|なや}み、不安、ストレスなど）\n　火・木　１３:００〜１９:００／窓口・オンライン（予約制）／日本語・英語・ベトナム語\n■ 仕事の相談（仕事探し、職場での問題など）\n　水・土　１０:００〜１６:００／窓口（予約制）／日本語・英語\n■ {法律|ほうりつ}相談（{弁護士|べんごし}が答えます（１回３０分））\n　{第|だい}２・{第|だい}４土曜日　１３:００〜１６:００／窓口（予約制）／日本語（{通訳|つうやく}をつけることができます）\n\n・相談は無料です。相談の内容がほかの人に知られることはありません。\n・予約は、相談したい日の３日前までに、電話かメールでしてください。\n・{法律|ほうりつ}相談で{通訳|つうやく}が必要な方は、相談したい日の１週間前までに予約してください。\n・{祝日|しゅくじつ}と年末年始（１２月２９日〜１月３日）は休みです。",
+        "prompt": "ベトナム人のフンさんは、最近気持ちが落ち込んで、夜よく眠れない。だれかに相談したいが、日本語にはまだ自信がないので、ベトナム語で話したい。平日は９時から１８時まで働いているが、木曜日だけは午後が休みだ。フンさんはどうすればいいか。",
+        "options": [
+          "予約しないで、木曜日の午後に心の相談の窓口へ行く。",
+          "平日の夕方、仕事が終わってから生活相談に電話する。",
+          "土曜日に仕事の相談を予約して、ベトナム語で相談する。",
+          "木曜日の午後に心の相談を受けられるように、３日前までに予約する。"
+        ],
+        "answer": [3],
+        "explain": "Nỗi lo, mất ngủ thuộc 心の相談 ({悩|なや}み、不安、ストレス), có tiếng Việt, mở thứ ba và thứ năm 13:00–19:00; Hùng chỉ rảnh chiều thứ năm. 心の相談 là 予約制, phải đặt trước ít nhất 3 ngày. Đến mà không hẹn thì không được; 生活相談 đóng lúc 17:00, trước giờ Hùng tan làm (18:00), và không phải tư vấn tâm lý; 仕事の相談 chỉ có tiếng Nhật và tiếng Anh.",
+        "points": 1,
+        "tags": ["n3-unit-14", "jlpt:n3", "info-search"]
+      },
+      {
+        "id": "u14-read-center-wang",
+        "type": "choice",
+        "instruction": "問題７　つぎのページは、市の国際交流センターの相談窓口の{案内|あんない}である。これを読んで、下の質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "みどり市国際交流センター　外国人のための相談窓口\n■ 生活相談（住まい、ごみの出し方、役所の手続きなど）\n　月〜金　９:００〜１７:００／窓口・電話（予約はいりません）／やさしい日本語・英語・中国語・ベトナム語\n■ 心の相談（{悩|なや}み、不安、ストレスなど）\n　火・木　１３:００〜１９:００／窓口・オンライン（予約制）／日本語・英語・ベトナム語\n■ 仕事の相談（仕事探し、職場での問題など）\n　水・土　１０:００〜１６:００／窓口（予約制）／日本語・英語\n■ {法律|ほうりつ}相談（{弁護士|べんごし}が答えます（１回３０分））\n　{第|だい}２・{第|だい}４土曜日　１３:００〜１６:００／窓口（予約制）／日本語（{通訳|つうやく}をつけることができます）\n\n・相談は無料です。相談の内容がほかの人に知られることはありません。\n・予約は、相談したい日の３日前までに、電話かメールでしてください。\n・{法律|ほうりつ}相談で{通訳|つうやく}が必要な方は、相談したい日の１週間前までに予約してください。\n・{祝日|しゅくじつ}と年末年始（１２月２９日〜１月３日）は休みです。",
+        "prompt": "中国人の王さんは、アパートの{契約|けいやく}のことで、{弁護士|べんごし}に相談したい。日本語で説明するのは難しいので、{通訳|つうやく}をつけてもらいたい。２０２７年１月１５日までは国に帰っているので、相談はそのあとの日がいい。できるだけ早い日に相談したい場合、王さんはいつまでに予約しなければならないか。",
+        "options": ["１月２０日", "１月９日", "１月２３日", "１月１６日"],
+        "answer": [3],
+        "explain": "Hỏi luật sư là {法律|ほうりつ}相談, mở thứ bảy tuần thứ 2 và thứ 4 của tháng. Tháng 1/2027 ngày 1 là thứ sáu, nên thứ bảy tuần thứ 2 là ngày 9 (Vương còn ở nước) và thứ bảy tuần thứ 4 là ngày 23. Cần phiên dịch nên phải đặt trước 1 tuần: 23 − 7 = ngày 16/1. Ngày 20/1 là hạn 3 ngày dành cho người không cần phiên dịch; ngày 9/1 là buổi tư vấn Vương không đi được; ngày 23/1 là chính ngày tư vấn.",
+        "points": 1,
+        "tags": ["n3-unit-14", "jlpt:n3", "info-search"]
+      },
+      {
+        "id": "n3-u14-l-01",
+        "prompt": "ポイント理解｜男の人は、試合に負けたのに、どうしてうれしいと言っていますか。",
+        "explain": "Anh ấy thua trong trận chung kết giải tennis của thành phố. Không phải vì chơi tốt: anh nói mình đánh hỏng liên tục (ミスばかりで、自分のテニスは全然だめだった). Cũng không phải vì được đi giải lớn hơn: chỉ người thắng mới được đi (それは勝った人だけ). Anh cũng không nhắc đến việc được ai cổ vũ. Lý do thật: đối thủ là cậu đàn em anh đã dạy từ hồi mới tập (ぼくが教えていた{後輩|こうはい}なんだよ), giờ đã giỏi hơn anh (今ではぼくより強くなっちゃって). Đáp án 3.",
+        "points": 1,
+        "tags": ["n3-unit-14", "jlpt:n3", "listening-point"],
+        "audio": "bcac9cb88e510564ea6d27dd505f0063",
+        "transcript": "ナレーター：会社で、女の人と男の人が話しています。男の人は、試合に負けたのに、どうしてうれしいと言っていますか。女：田中さん、日曜日のテニスの大会、どうでしたか。男：決勝まで行ったんだけど、負けちゃった。女：えっ、決勝まで？　すごいじゃないですか。でも、{悔|くや}しいでしょう。男：それが、なんだかうれしくてね。女：いい試合ができたからですか。男：いや、ミスばかりで、自分のテニスは全然だめだった。女：じゃあ、次の大きい大会に出られるとか？男：それは勝った人だけ。実はね、相手は、三年前にテニスを始めたとき、ぼくが教えていた{後輩|こうはい}なんだよ。ラケットの持ち方から教えたのに、今ではぼくより強くなっちゃって。女：そうだったんですか。男：負けたのに、うれしくてしかたがないんだ。変だよね。ナレーター：男の人は、試合に負けたのに、どうしてうれしいと言っていますか。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": [
+          "いい試合ができたから",
+          "次の大きい大会に出られるから",
+          "教えていた{後輩|こうはい}が、自分より強くなったから",
+          "大会でたくさんの人に{応援|おうえん}してもらったから"
+        ],
+        "answer": [2]
+      },
+      {
+        "id": "n3-u14-l-02",
+        "prompt": "概要理解｜女の人は、中学校の制服について、どう考えていますか。",
+        "explain": "Người nói là một hiệu trưởng. Bà nêu điểm tốt của đồng phục: không phải nghĩ mặc gì mỗi sáng, nhà nào chi được bao nhiêu tiền cho quần áo cũng không lộ ra (家によって服にかけられるお金が違っても、それが目立ちません). Nhưng có học sinh khổ sở vì phải mặc váy, và mùa hè đồng phục nóng. Bà cho rằng không nên giữ quy định chỉ vì đã có từ xưa, nên trường bà giữ đồng phục nhưng cho học sinh tự chọn váy hay quần (制服は残したまま、スカートかズボンかを生徒が自分で選べるようにしました), và sắp cho mặc áo polo mát vào mùa hè. Đáp án 3. Bà không muốn bỏ đồng phục (1), không muốn giữ nguyên như cũ (2), và không nói gì về giá (4).",
+        "points": 1,
+        "tags": ["n3-unit-14", "jlpt:n3", "listening-summary"],
+        "audio": "3411e4cc1f1b00a9422588067b8865d3",
+        "transcript": "ナレーター：ラジオで、中学校の校長先生が話しています。女：最近、「学校の制服は必要か」という議論をよく聞きます。わたしは、制服にはいいところがたくさんあると思っています。毎朝、何を着るか迷わなくていいですし、家によって服にかけられるお金が違っても、それが目立ちません。ただ、スカートをはくのがつらいという生徒や、夏は暑くてたまらないという声もあります。生徒の気持ちを考えずに、昔からのきまりだからと続けるのはよくありません。ですから、うちの学校では、制服は残したまま、スカートかズボンかを生徒が自分で選べるようにしました。夏には、{涼|すず}しいポロシャツも着られるようにする予定です。ナレーター：女の人は、中学校の制服について、どう考えていますか。ナレーター：１、生徒の気持ちを考えて、制服をなくしたほうがいい。２、昔からのきまりなので、今のまま続けたほうがいい。３、制服は残して、生徒が選べるようにしたほうがいい。４、値段が高いので、制服をもっと安くしたほうがいい。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": ["1", "2", "3", "4"],
+        "answer": [2]
+      },
+      {
+        "id": "n3-u14-l-03",
+        "prompt": "発話表現｜説明を聞いて、女の人が何と言うか、最もよいものを１から３の中から一つえらんでください。",
+        "explain": "Bạn thi trượt và đang buồn; muốn động viên thì vừa chia sẻ nỗi tiếc vừa nói lời khích lệ: 残念だったね。次はきっと受かるよ (đáp án 1). Câu 2 (học nhiều thế thì đỗ là đương nhiên) chỉ hợp khi bạn đã đỗ; câu 3 (học nhiều thế sao lại trượt?) là câu hỏi trách móc, làm bạn buồn thêm chứ không phải động viên.",
+        "points": 1,
+        "tags": ["n3-unit-14", "jlpt:n3", "listening-utterance"],
+        "audio": "4c716b6312b27e743ae92847fdf8dfa2",
+        "transcript": "ナレーター：友達が、試験に落ちて、落ち込んでいます。友達を{励|はげ}まします。何と言いますか。女：１、あんなに勉強してたのに、残念だったね。次はきっと受かるよ。２、あんなに勉強してたんだから、受かって当然だよね。３、あんなに勉強してたのに、どうして落ちたの？",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": ["1", "2", "3"],
+        "answer": [0]
+      },
+      {
+        "id": "n3-u14-l-04",
+        "prompt": "即時応答｜文を聞いて、最もよい返事を１から３の中から一つえらんでください。",
+        "explain": "Đàn anh khuyên: ở cuộc họp lần tới, em thử mạnh dạn đưa ra đề xuất của mình xem. Đáp hợp nhất: そうですね。だめでもともとですから、出してみます (vâng, không được thì cũng chẳng mất gì, em sẽ thử nộp) - đáp án 2. Câu 1 cảm ơn vì đã nộp hộ, trong khi chưa ai nộp; câu 3 hiểu 出す thành 会議に出る (dự họp), nói tiếc vì không dự được, lạc đề.",
+        "points": 1,
+        "tags": ["n3-unit-14", "jlpt:n3", "listening-response"],
+        "audio": "98bfd518519ec9f35a4f920cc9e74d69",
+        "transcript": "男：今度の会議で、君の{提案|ていあん}、思い切って出してみたら？女：１、はい、出してくださって、ありがとうございました。２、そうですね。だめでもともとですから、出してみます。３、ええ、会議に出られなくて、残念でした。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": ["1", "2", "3"],
+        "answer": [1]
+      }
+    ]
+  }
+}
