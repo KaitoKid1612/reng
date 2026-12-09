@@ -197,7 +197,7 @@ Kiểm chứng: [báo cáo](../testing/kanji-learn-2026-12-08.md).
 
 ## Làm học kanji vui hơn — 09/12/2026
 
-Người dùng thấy học kanji chưa vui, nhờ tham khảo các app khác. Đã xem: Ringotan (viết từng nét, app chấm ngay và nét "bắt" vào chữ mẫu), Kanji Cook / Kanji Puzzle / Kanji Drop (ghép bộ thành chữ), Kanji Shot / HACK KANJI (thử thách tính giờ, nối đôi), WaniKani (mỗi chữ lên hạng). Người dùng chọn làm cả bốn, theo thứ tự: **chấm nét khi tập viết**, **trò ghép bộ**, **thử thách 60 giây**, **hạng thuộc chữ**.
+Người dùng thấy học kanji chưa vui, nhờ tham khảo các app khác. Đã xem: Ringotan (viết từng nét, app chấm ngay và nét "bắt" vào chữ mẫu), Kanji Cook / Kanji Puzzle / Kanji Drop (ghép bộ thành chữ), Kanji Shot / HACK KANJI (thử thách tính giờ, nối đôi), WaniKani (mỗi chữ lên hạng). Người dùng chọn làm cả bốn, theo thứ tự: **chấm nét khi tập viết**, **trò ghép bộ**, **thử thách 60 giây**, **hạng thuộc chữ**. Kiểm chứng: [báo cáo](../testing/kanji-fun-2026-12-09.md).
 
 ### Chấm từng nét khi tập viết
 
