@@ -146,6 +146,7 @@ Mới nhất ở trên. Mỗi báo cáo ghi trạng thái lúc viết; phần "c
 - 4 đề Reng N4 chuẩn và nâng cao 19/11/2026: [dữ liệu, chống trùng, soát độc lập](testing/n4-reng-exams-2026-11-19.md).
 - 2 đề Reng N3 chuẩn 09/12/2026: [dữ liệu, bản in, soát độc lập](testing/n3-reng-exams-2026-12-09.md).
 - Từ vựng N3 bổ sung 09/12/2026: [soát độc lập, dữ liệu, giao diện](testing/n3-vocab-2026-12-09.md).
+- Soát lần hai bài N3 12–16, đề Reng N3 và từ vựng N3 09/12/2026: [kết quả](testing/n3-second-review-2026-12-09.md).
 - Ngân hàng đề N4 19/11/2026: [cấu trúc, định dạng, câu nghe, furigana, hai đề chính thức](testing/n4-bank-audit-2026-11-19.md).
 - Độ khó, độ lặp và phạm vi N4 27/11/2026: [chấm độ khó so với đề thật, lịch sử bài hằng ngày, câu bổ sung](testing/n4-difficulty-coverage-2026-11-27.md).
 - Giao diện toàn site 18/11/2026: [bố cục mọi trang với khách, học viên, giáo viên và toàn bộ E2E](testing/site-ui-audit-2026-11-18.md).

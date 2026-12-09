@@ -184,3 +184,25 @@ test("the N3 list only adds words the lessons and the N4 list do not teach, writ
   assert.equal(paperWording("n3", "もんだい3"), "問題3");
   assert.equal(paperWording("n4", "もんだい3"), "もんだい3");
 });
+
+test("a synonym question never offers a synonym that holds the answer or sits inside it", () => {
+  const items = [
+    word("まんぷく", "na-adjective", "おなかがいっぱい"),
+    word("ぎっしり", "adverb", "いっぱい"),
+    word("じしゅう", "suru-noun", "自分で勉強する"),
+    word("まなぶ", "verb", "勉強する"),
+    word("ゆめ", "noun", "ねがい"),
+    word("きょうみ", "noun", "かんしん"),
+    word("るす", "noun", "いない"),
+  ];
+  for (let seed = 1; seed <= 40; seed++) {
+    for (const question of createVocabSession(items, ["similar"], 99, items, seeded(seed))) {
+      if (question.item.reading === "まんぷく") {
+        assert.ok(!question.options.includes("いっぱい"));
+      }
+      if (question.item.reading === "まなぶ") {
+        assert.ok(!question.options.includes("自分で勉強する"));
+      }
+    }
+  }
+});

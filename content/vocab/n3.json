@@ -232,7 +232,7 @@
       "example": {
         "ja": "出かける前に、家の[[とじまり]]をしっかり確かめた。",
         "vi": "Trước khi ra ngoài, tôi kiểm tra kỹ cửa nẻo trong nhà đã khóa chưa.",
-        "choices": ["見送り", "早寝", "昼寝"]
+        "choices": ["見送り", "手入れ", "留守番"]
       },
       "tip": "戸締まり = đóng và khóa hết cửa ra vào, cửa sổ. Hay nói 戸締まりをする / 戸締まりに気をつける."
     },
@@ -246,7 +246,7 @@
       "example": {
         "ja": "両親が出かけている間、私が家で[[留守番]]をした。",
         "vi": "Trong lúc bố mẹ ra ngoài, tôi ở nhà trông nhà.",
-        "choices": ["外出", "帰宅", "見物"]
+        "choices": ["外出", "帰宅", "見送り"]
       },
       "tip": "留守 (N4) = vắng nhà, còn 留守番 = việc ở lại trông nhà. 留守番電話 = hộp thư thoại."
     },
@@ -260,7 +260,7 @@
       "example": {
         "ja": "台風が近づいているので、今日はなるべく[[外出]]しないでください。",
         "vi": "Bão đang đến gần nên hôm nay hãy hạn chế ra ngoài.",
-        "choices": ["入学", "入院", "合格"]
+        "choices": ["帰宅", "留守番", "早寝"]
       },
       "similar": "出かける",
       "tip": "外出 là từ trang trọng của 出かける. 外出中 = đang ra ngoài (biển treo ở cửa văn phòng)."
@@ -290,7 +290,7 @@
       "example": {
         "ja": "母は台所で夕飯の[[支度]]をしている。",
         "vi": "Mẹ đang chuẩn bị bữa tối trong bếp.",
-        "choices": ["留守番", "手入れ", "見物"]
+        "choices": ["留守番", "手入れ", "見送り"]
       },
       "similar": "じゅんび",
       "tip": "支度 dùng cho việc chuẩn bị thường ngày: 食事の支度, 出かける支度. 準備 rộng hơn và trang trọng hơn."
@@ -330,7 +330,7 @@
       "example": {
         "ja": "兄は最近[[ひげ]]をのばしていて、少し年上に見える。",
         "vi": "Gần đây anh tôi để râu nên trông già hơn một chút.",
-        "choices": ["ほお", "まぶた", "つめ"]
+        "choices": ["ほお", "まぶた", "くちびる"]
       },
       "tip": "ひげをのばす = để râu, ひげをそる = cạo râu. 口ひげ = ria mép, あごひげ = râu cằm."
     },
@@ -424,7 +424,7 @@
       "example": {
         "ja": "もえるごみは、市が決めた[[ごみぶくろ]]に入れて出してください。",
         "vi": "Rác cháy được hãy cho vào túi rác do thành phố quy định rồi đem bỏ.",
-        "choices": ["ふでばこ", "さいふ", "まくら"]
+        "choices": ["ふでばこ", "さいふ", "ふうとう"]
       },
       "tip": "Nhiều nơi ở Nhật bắt dùng túi rác chỉ định (指定ごみ袋). もえるごみ = rác cháy được, もえないごみ = rác không cháy."
     },
@@ -479,7 +479,7 @@
       "example": {
         "ja": "この部屋は[[てんじょう]]が高いので、広く感じる。",
         "vi": "Phòng này trần cao nên cảm thấy rộng.",
-        "choices": ["まくら", "ざぶとん", "たたみ"]
+        "choices": ["たたみ", "ざぶとん", "ろうか"]
       },
       "tip": "天井 (trần) ↔ 床 (sàn). 天井が高い/低い. Nghĩa bóng: 天井知らず = (giá) tăng không giới hạn."
     },
@@ -573,7 +573,7 @@
       "example": {
         "ja": "たたみの部屋で、お客さんに[[ざぶとん]]を出した。",
         "vi": "Trong phòng trải chiếu tatami, tôi lấy đệm ngồi ra mời khách.",
-        "choices": ["たんす", "てんじょう", "はしら"]
+        "choices": ["たんす", "おしいれ", "ろうか"]
       },
       "tip": "座布団 = đệm vuông để ngồi trên chiếu tatami. Mời khách: どうぞ、座布団をお使いください."
     },
@@ -599,7 +599,7 @@
       "example": {
         "ja": "夜おそく帰ると、まだ家の[[明かり]]がついていた。",
         "vi": "Khuya về đến nơi, đèn trong nhà vẫn còn sáng.",
-        "choices": ["通り", "見送り", "日当たり"]
+        "choices": ["通り", "日当たり", "まど"]
       },
       "similar": "でんき",
       "tip": "明かりがつく/消える; 明かりをつける/消す. Trong hội thoại 明かり gần nghĩa với 電気 (đèn)."
@@ -654,7 +654,7 @@
       "example": {
         "ja": "毎朝、[[ゆうびんうけ]]から新聞を取ってくる。",
         "vi": "Sáng nào tôi cũng lấy báo từ hộp thư vào.",
-        "choices": ["ごみぶくろ", "ざぶとん", "たんす"]
+        "choices": ["ごみぶくろ", "たんす", "れいぞうこ"]
       },
       "similar": "ポスト",
       "tip": "郵便受け = hộp thư gắn ở nhà mình. ポスト vừa chỉ hộp thư ở nhà vừa chỉ thùng thư đỏ ngoài đường."
@@ -817,8 +817,8 @@
       "pos": "verb",
       "meaning": "bị cháy, khét",
       "example": {
-        "ja": "電話で話している間に、魚が[[こげて]]しまった。",
-        "vi": "Trong lúc nói chuyện điện thoại thì con cá bị cháy mất.",
+        "ja": "電話で話している間に、フライパンの魚が[[こげて]]しまった。",
+        "vi": "Trong lúc nói chuyện điện thoại thì con cá trong chảo bị cháy mất.",
         "choices": ["くさって", "とけて", "こおって"]
       },
       "tip": "こげる (tự động từ) ↔ こがす (tha động từ). こげくさい = mùi khét. Dùng cho đồ ăn, vải bị cháy sém."
@@ -955,7 +955,7 @@
       "example": {
         "ja": "この肉は、[[調理]]する前に少ししおをふっておくといい。",
         "vi": "Thịt này trước khi chế biến nên rắc chút muối.",
-        "choices": ["ちょうさ", "注文", "観察"]
+        "choices": ["ちょうさ", "注文", "けいさん"]
       },
       "similar": "料理する",
       "tip": "調理 là từ trang trọng của 料理する, hay gặp trong công thức, nhà hàng: 調理師 (đầu bếp), 調理時間."
@@ -1039,7 +1039,7 @@
       "example": {
         "ja": "このぎゅうにゅうは[[しょうみ期限]]が過ぎているから、飲まないほうがいい。",
         "vi": "Sữa này đã quá hạn sử dụng rồi, không nên uống.",
-        "choices": ["しめきり", "予約", "定休日"]
+        "choices": ["しめきり", "ねだん", "予定"]
       },
       "tip": "賞味期限 = hạn ăn ngon nhất (quá ít ngày vẫn ăn được). 消費期限 = hạn an toàn, quá thì không nên ăn."
     },
@@ -1066,7 +1066,7 @@
       "example": {
         "ja": "うちの子は食べ物の[[好ききらい]]がはげしくて、野菜をほとんど食べない。",
         "vi": "Con tôi rất kén ăn, gần như không ăn rau.",
-        "choices": ["気持ち", "具合", "都合"]
+        "choices": ["気持ち", "具合", "えいよう"]
       },
       "tip": "好き嫌いが多い/はげしい = kén chọn, nhất là đồ ăn. 好き嫌いしないで食べなさい = đừng kén, ăn hết đi."
     },
@@ -1094,7 +1094,7 @@
       "example": {
         "ja": "商品の[[代金]]は、とどいたときに払ってください。",
         "vi": "Tiền hàng xin vui lòng thanh toán khi nhận hàng.",
-        "choices": ["ちょきん", "金曜", "金持ち"]
+        "choices": ["おつり", "金曜", "金持ち"]
       },
       "tip": "代金 = số tiền trả cho hàng/dịch vụ. 料金 (N4) dùng cho phí dịch vụ (điện, nước, xe). 代金引換 = trả tiền khi nhận hàng."
     },
@@ -1163,7 +1163,7 @@
       "example": {
         "ja": "あのパン屋は水曜日が[[定休日]]なので、ほかの日に行こう。",
         "vi": "Tiệm bánh mì đó nghỉ cố định vào thứ Tư, nên mình đi hôm khác nhé.",
-        "choices": ["記念日", "平日", "日付"]
+        "choices": ["平日", "日付", "毎日"]
       },
       "tip": "定休日 = ngày nghỉ định kỳ của cửa hàng. 営業時間 = giờ mở cửa. 臨時休業 = nghỉ đột xuất."
     },
@@ -1191,7 +1191,7 @@
       "example": {
         "ja": "注文した本は、あしたの午前中に[[配達]]される予定だ。",
         "vi": "Cuốn sách tôi đặt dự kiến được giao vào buổi sáng ngày mai.",
-        "choices": ["発達", "出席", "参加"]
+        "choices": ["発達", "発明", "予約"]
       },
       "similar": "とどける",
       "tip": "配達 = giao tận nơi: 新聞配達, ピザの配達. 宅配便 = dịch vụ chuyển phát tận nhà."
@@ -1414,7 +1414,7 @@
       "example": {
         "ja": "危ないですから、ドアが閉まりかけたら[[乗車]]しないでください。",
         "vi": "Nguy hiểm, nên khi cửa sắp đóng xin đừng lên tàu.",
-        "choices": ["ちゅうしゃ", "見物", "出席"]
+        "choices": ["ちゅうしゃ", "到着", "通学"]
       },
       "similar": "乗る",
       "tip": "乗車 ↔ 下車. 乗車券 = vé tàu, 乗車口 = cửa lên. Thông báo hay nghe: ご乗車ありがとうございます."
@@ -1443,7 +1443,7 @@
       "example": {
         "ja": "タクシーの運転手に、駅の前で[[おろして]]もらった。",
         "vi": "Tôi nhờ tài xế taxi cho xuống ở trước nhà ga.",
-        "choices": ["おりて", "まよって", "わすれて"]
+        "choices": ["おりて", "のって", "わすれて"]
       },
       "tip": "降りる (tự mình xuống) ↔ 降ろす (cho ai/cái gì xuống). お金をおろす = rút tiền. 荷物をおろす = hạ hành lý."
     },
@@ -1456,7 +1456,7 @@
       "example": {
         "ja": "雨が降っていたので、友だちを車に[[のせて]]家まで送った。",
         "vi": "Trời mưa nên tôi chở bạn bằng ô tô về tận nhà.",
-        "choices": ["おろして", "のって", "まよって"]
+        "choices": ["おろして", "あずけて", "とめて"]
       },
       "tip": "乗る (tự lên) ↔ 乗せる (cho ai lên, chở). 車に乗せてもらう = được ai đó cho đi nhờ xe."
     },
@@ -1499,7 +1499,7 @@
       "example": {
         "ja": "京都には、毎年たくさんの人が[[観光]]に来る。",
         "vi": "Hằng năm có rất nhiều người đến Kyoto tham quan.",
-        "choices": ["観察", "参加", "反対"]
+        "choices": ["観客", "参加", "反対"]
       },
       "similar": "見物",
       "tip": "観光 = đi tham quan danh lam. 観光地 (điểm du lịch), 観光客 (khách du lịch). 見物 (N4) = đi xem."
@@ -1527,7 +1527,7 @@
       "example": {
         "ja": "飛行機の中に持ち込める[[手にもつ]]は一人一つまでです。",
         "vi": "Hành lý xách tay được mang lên máy bay giới hạn một kiện mỗi người.",
-        "choices": ["手ぶくろ", "手続き", "手当て"]
+        "choices": ["手本", "手続き", "手当て"]
       },
       "tip": "手荷物 = hành lý mang theo bên mình. 預け荷物 = hành lý ký gửi. 手荷物検査 = kiểm tra hành lý."
     },
@@ -1555,7 +1555,7 @@
       "example": {
         "ja": "空港の[[ぜいかん]]で、かばんの中を調べられた。",
         "vi": "Tại hải quan sân bay, tôi bị kiểm tra đồ trong túi.",
-        "choices": ["ばいてん", "ていりゅうじょ", "ちゅうりんじょう"]
+        "choices": ["ばいてん", "ていりゅうじょ", "かいさつぐち"]
       },
       "tip": "税関 kiểm tra hàng mang vào (thuế, đồ cấm), khác 入国審査 kiểm tra người. 税関申告書 = tờ khai hải quan."
     },
@@ -1626,7 +1626,7 @@
       "example": {
         "ja": "東京からパリまで、ソウルを[[経由]]して行った。",
         "vi": "Tôi đi từ Tokyo đến Paris, quá cảnh qua Seoul.",
-        "choices": ["到着", "経験", "予約"]
+        "choices": ["到着", "経験", "通知"]
       },
       "similar": "通って",
       "tip": "AへB経由で行く = đi tới A qua B (パリへソウル経由で行く). 経由便 = chuyến bay quá cảnh ↔ 直行便 = bay thẳng."
@@ -1697,7 +1697,7 @@
       "example": {
         "ja": "近道が工事中だったので、[[遠回り]]して帰った。",
         "vi": "Đường tắt đang thi công nên tôi đi đường vòng về nhà.",
-        "choices": ["近道", "見送り", "早起き"]
+        "choices": ["近道", "ちゅうしゃ", "発車"]
       },
       "similar": "まわりみち",
       "tip": "遠回り ↔ 近道. 遠回りする = đi vòng. 遠回しに言う (nói vòng vo) là từ khác."
@@ -1712,7 +1712,7 @@
       "example": {
         "ja": "この町には[[てつどう]]が通っていないので、どこへ行くにもバスを使う。",
         "vi": "Thị trấn này không có đường sắt chạy qua nên đi đâu cũng dùng xe buýt.",
-        "choices": ["すいどう", "しんごう", "ちかしつ"]
+        "choices": ["すいどう", "しんごう", "ろうか"]
       },
       "tip": "鉄道 = đường sắt nói chung. 鉄道会社 = công ty đường sắt. 線路 = đường ray."
     },
@@ -1828,7 +1828,7 @@
       "example": {
         "ja": "この[[付近]]で、黒いかばんを見ませんでしたか。",
         "vi": "Anh có thấy một chiếc túi màu đen quanh khu vực này không?",
-        "choices": ["都合", "見当", "具合"]
+        "choices": ["最近", "近代", "具合"]
       },
       "similar": "ちかく",
       "tip": "付近 = vùng gần, lân cận, hay dùng trong thông báo: 駅付近, 現場付近. 近所 (N4) = khu quanh nhà mình."
@@ -1842,7 +1842,7 @@
       "example": {
         "ja": "この[[通り]]は車が多いので、子どもを一人で歩かせないでください。",
         "vi": "Con phố này nhiều xe nên đừng để trẻ đi một mình.",
-        "choices": ["やね", "ちかしつ", "てんじょう"]
+        "choices": ["歩道", "公園", "屋上"]
       },
       "tip": "通り = con phố có xe cộ qua lại: 大通り = đường lớn. Sau danh từ, 〜通り (どおり) = theo đúng: 予定通り."
     },
@@ -1939,7 +1939,7 @@
       "example": {
         "ja": "車が多い道は、[[ほどうきょう]]を使って渡りましょう。",
         "vi": "Đường nhiều xe thì hãy dùng cầu vượt để sang đường.",
-        "choices": ["ちかしつ", "ていりゅうじょ", "ちゅうりんじょう"]
+        "choices": ["ばいてん", "ていりゅうじょ", "ちゅうりんじょう"]
       },
       "tip": "歩道橋 = cầu vượt cho người đi bộ. 歩道 = vỉa hè, 横断歩道 = vạch qua đường. 渡る = băng qua."
     },
@@ -2095,7 +2095,7 @@
       "example": {
         "ja": "兄は大学の経済[[学部]]で勉強している。",
         "vi": "Anh tôi đang học ở khoa kinh tế của trường đại học.",
-        "choices": ["部屋", "工場", "売り場"]
+        "choices": ["学年", "学期", "学力"]
       },
       "tip": "学部 = khoa (経済学部, 文学部). 学部生 = sinh viên đại học, khác 大学院生 (học viên cao học)."
     },
@@ -2109,7 +2109,7 @@
       "example": {
         "ja": "大学では日本のれきしを[[せんこうして]]いました。",
         "vi": "Ở đại học tôi học chuyên ngành lịch sử Nhật Bản.",
-        "choices": ["予約して", "遅刻して", "入院して"]
+        "choices": ["そつぎょうして", "にゅうがくして", "しゅっせきして"]
       },
       "similar": "せんもんに勉強する",
       "tip": "専門 là lĩnh vực chuyên môn nói chung; 専攻 là ngành mình chọn học ở đại học: 何を専攻していますか."
@@ -2153,7 +2153,7 @@
       "example": {
         "ja": "試験が終わったら、[[とうあん]]を前の人に渡してください。",
         "vi": "Thi xong, hãy chuyền bài làm lên cho người phía trước.",
-        "choices": ["番組", "料金", "景色"]
+        "choices": ["せいせき", "てんすう", "せいかい"]
       },
       "tip": "答案 là tờ bài làm của thí sinh; câu trả lời đúng là 正解/解答. 答案用紙 = giấy làm bài. Đừng dịch máy móc là \"đáp án\"."
     },
@@ -2167,7 +2167,7 @@
       "example": {
         "ja": "アルバイトをして、大学の[[学費]]を自分で払っている。",
         "vi": "Tôi đi làm thêm để tự trả học phí đại học.",
-        "choices": ["学力", "景色", "地図"]
+        "choices": ["学力", "学年", "学部"]
       },
       "similar": "じゅぎょうりょう",
       "tip": "学費 gồm tiền học và các chi phí học khác; 授業料 chỉ là tiền học. 費 = phí: 交通費, 生活費."
@@ -2182,7 +2182,7 @@
       "example": {
         "ja": "先生が病気なので、今日の午後のじゅぎょうは[[きゅうこう]]になった。",
         "vi": "Vì thầy bị ốm nên tiết học chiều nay được nghỉ.",
-        "choices": ["留守", "返事", "景色"]
+        "choices": ["けっせき", "きゅうじつ", "ちこく"]
       },
       "tip": "休講 dùng ở đại học khi giảng viên cho nghỉ buổi học. Sinh viên tự nghỉ thì là 欠席."
     },
@@ -2224,7 +2224,7 @@
       "example": {
         "ja": "先生が会議に出ているので、この時間は教室で[[自習]]することになった。",
         "vi": "Vì thầy đi họp nên giờ này cả lớp tự học trong phòng.",
-        "choices": ["帰国", "外出", "入院"]
+        "choices": ["欠席", "遅刻", "きゅうこう"]
       },
       "similar": "自分で勉強する",
       "tip": "自習 = tự học trong giờ hoặc ở nhà; 独学 = tự học không có thầy. 自習室 = phòng tự học."
@@ -2238,7 +2238,7 @@
       "example": {
         "ja": "新しい[[時間割]]では、月曜日の一時間目が数学になっている。",
         "vi": "Trong thời khóa biểu mới, tiết 1 ngày thứ Hai là môn Toán.",
-        "choices": ["時刻表", "地図", "予報"]
+        "choices": ["時刻表", "せいせき表", "料金表"]
       },
       "tip": "時間割 = thời khóa biểu ở trường; 時刻表 = bảng giờ tàu xe. Hai từ rất dễ nhầm."
     },
@@ -2281,7 +2281,7 @@
       "example": {
         "ja": "好きな[[科目]]は何かと聞かれて、「理科です」と答えた。",
         "vi": "Được hỏi môn học yêu thích là gì, tôi trả lời: \"Môn khoa học tự nhiên\".",
-        "choices": ["番組", "天気", "色"]
+        "choices": ["学部", "学年", "教室"]
       },
       "tip": "科目 = môn học (数学, 英語...). 得意科目 = môn sở trường, 苦手科目 = môn yếu."
     },
@@ -2309,7 +2309,7 @@
       "example": {
         "ja": "このじゅくでは、毎月テストをして生徒の[[学力]]を調べている。",
         "vi": "Ở lớp học thêm này, mỗi tháng có kiểm tra để đánh giá học lực của học sinh.",
-        "choices": ["景色", "天気", "値段"]
+        "choices": ["学費", "学部", "学年"]
       },
       "tip": "学力が高い/低い, 学力が上がる. 学力テスト = bài kiểm tra năng lực học tập."
     },
@@ -2323,7 +2323,7 @@
       "example": {
         "ja": "この会社の入社試験には、[[ひっき]]試験とめんせつがある。",
         "vi": "Kỳ thi tuyển của công ty này có thi viết và phỏng vấn.",
-        "choices": ["予約", "入場", "出発"]
+        "choices": ["にっき", "きにゅう", "ひっしゃ"]
       },
       "tip": "筆記試験 = thi viết, 面接 = phỏng vấn, 実技 = thi thực hành. 筆記用具 = đồ dùng để viết."
     },
@@ -2336,7 +2336,7 @@
       "example": {
         "ja": "書類を出す前に、[[あやまり]]がないかもう一度確かめてください。",
         "vi": "Trước khi nộp hồ sơ, hãy kiểm tra lại xem có chỗ sai không.",
-        "choices": ["留守", "景色", "都合"]
+        "choices": ["しめきり", "うけつけ", "ことわり"]
       },
       "similar": "まちがい",
       "tip": "誤り là cách nói trang trọng của 間違い, hay gặp trong văn viết, thông báo. Đừng nhầm với 謝る (あやまる = xin lỗi)."
@@ -2351,7 +2351,7 @@
       "example": {
         "ja": "この紙に、名前と住所と[[職業]]を書いてください。",
         "vi": "Hãy viết tên, địa chỉ và nghề nghiệp vào tờ giấy này.",
-        "choices": ["景色", "天気", "留守"]
+        "choices": ["作業", "えいぎょう", "休業"]
       },
       "similar": "仕事",
       "tip": "職業 dùng trong giấy tờ, văn trang trọng; nói chuyện hằng ngày dùng 仕事. Hỏi lịch sự: ご職業は？"
@@ -2366,7 +2366,7 @@
       "example": {
         "ja": "父は駅の近くで小さなレストランを[[けいえいして]]いる。",
         "vi": "Bố tôi đang kinh doanh một nhà hàng nhỏ gần ga.",
-        "choices": ["遅刻して", "入院して", "帰国して"]
+        "choices": ["けいけんして", "しゅうしょくして", "ちょきんして"]
       },
       "tip": "店/会社を経営する = làm chủ, điều hành. 経営者 = chủ doanh nghiệp. Khách đi ăn thì dùng 利用する, không dùng 経営."
     },
@@ -2380,7 +2380,7 @@
       "example": {
         "ja": "このマンションでは、ごみ置き場は住民が交代で[[かんりして]]いる。",
         "vi": "Ở chung cư này, cư dân thay phiên nhau quản lý chỗ để rác.",
-        "choices": ["遅刻して", "返事して", "失礼して"]
+        "choices": ["かんけいして", "かんさつして", "かんしゃして"]
       },
       "tip": "管理 = quản lý (tòa nhà, dữ liệu, tiền). 管理人 = người quản lý tòa nhà. 健康管理 = giữ gìn sức khỏe."
     },
@@ -2393,7 +2393,7 @@
       "example": {
         "ja": "うちの会社は、二十年以上あの会社と[[取引]]をしている。",
         "vi": "Công ty tôi đã làm ăn với công ty đó hơn hai mươi năm.",
-        "choices": ["留守", "見物", "予習"]
+        "choices": ["交代", "受付", "見学"]
       },
       "tip": "取引 = giao dịch buôn bán. 取引先 = đối tác, khách hàng của công ty. Đọc là とりひき."
     },
@@ -2406,7 +2406,7 @@
       "example": {
         "ja": "新しい商品が人気で、今月の[[売り上げ]]は先月の二ばいになった。",
         "vi": "Sản phẩm mới được ưa chuộng nên doanh thu tháng này gấp đôi tháng trước.",
-        "choices": ["見送り", "受付", "待ち合わせ"]
+        "choices": ["売り場", "受付", "見送り"]
       },
       "tip": "売り上げが伸びる/落ちる. 売り上げ = tiền thu từ bán hàng; 利益 = lợi nhuận sau khi trừ chi phí."
     },
@@ -2420,7 +2420,7 @@
       "example": {
         "ja": "売り上げは増えたが、ざいりょうが高くなったので[[りえき]]はあまり出なかった。",
         "vi": "Doanh thu tăng nhưng nguyên liệu đắt lên nên lợi nhuận chẳng được bao nhiêu.",
-        "choices": ["景色", "留守", "返事"]
+        "choices": ["そん", "ちょきん", "ねだん"]
       },
       "similar": "もうけ",
       "tip": "利益が出る/上がる = có lãi. Trái nghĩa: 損 (lỗ). Hán Việt \"lợi ích\" nhưng trong kinh doanh thường là lợi nhuận."
@@ -2477,7 +2477,7 @@
       "example": {
         "ja": "上の人の[[めいれい]]なので、行きたくなくても行かなければならない。",
         "vi": "Vì là lệnh của cấp trên nên dù không muốn tôi vẫn phải đi.",
-        "choices": ["留守", "景色", "地図"]
+        "choices": ["めいし", "めいわく", "しゅみ"]
       },
       "tip": "命令する = ra lệnh (mạnh). 指示 = chỉ thị, hướng dẫn công việc. Thể mệnh lệnh trong ngữ pháp: 行け, 来い."
     },
@@ -2491,7 +2491,7 @@
       "example": {
         "ja": "このコンビニでは、店員が八時間ごとに[[交代]]する。",
         "vi": "Ở cửa hàng tiện lợi này, nhân viên đổi ca mỗi 8 tiếng.",
-        "choices": ["留守", "見物", "招待"]
+        "choices": ["こうかん", "交流", "見学"]
       },
       "similar": "かわる",
       "tip": "交代で = luân phiên. 運転を交代する = đổi người lái. Cũng viết 交替."
@@ -2506,7 +2506,7 @@
       "example": {
         "ja": "大学を出て[[社会人]]になったら、時間を守ることがもっと大切になる。",
         "vi": "Ra trường đi làm rồi thì việc đúng giờ càng quan trọng hơn.",
-        "choices": ["赤ちゃん", "小学生", "乗客"]
+        "choices": ["小学生", "高校生", "大学生"]
       },
       "tip": "社会人 = người đã ra trường đi làm. 社会人になる = bắt đầu đi làm. 社会人学生 = người đi làm vẫn đi học."
     },
@@ -2520,7 +2520,7 @@
       "example": {
         "ja": "アルバイトを休みたいときは、早めに[[店長]]に言ってください。",
         "vi": "Khi muốn nghỉ làm thêm, hãy báo sớm cho cửa hàng trưởng.",
-        "choices": ["犯人", "乗客", "赤ちゃん"]
+        "choices": ["乗客", "お客さん", "通行人"]
       },
       "tip": "店長 = quản lý cửa hàng; 店員 = nhân viên bán hàng. 社長, 部長, 店長 đều có 長 (trưởng)."
     },
@@ -2534,7 +2534,7 @@
       "example": {
         "ja": "祖父は駅前で五十年間、八百屋の[[商売]]を続けてきた。",
         "vi": "Ông tôi đã buôn bán rau quả trước ga suốt năm mươi năm.",
-        "choices": ["景色", "留守", "返事"]
+        "choices": ["商品", "品物", "売り場"]
       },
       "tip": "商売 = buôn bán, làm ăn (thường là cửa hàng nhỏ). 商売がうまい = giỏi buôn bán. 商売人 = người buôn bán."
     },
@@ -2548,7 +2548,7 @@
       "example": {
         "ja": "この新しいゲームは、来月から全国で[[はんばい]]される。",
         "vi": "Trò chơi mới này sẽ được bán trên toàn quốc từ tháng sau.",
-        "choices": ["遅刻", "入院", "見物"]
+        "choices": ["かいてん", "しゅっせき", "けいえい"]
       },
       "similar": "売る",
       "tip": "販売 là cách nói trang trọng của 売る (thông báo, quảng cáo). 販売中 = đang bán, 自動販売機 = máy bán hàng tự động."
@@ -2578,7 +2578,7 @@
       "example": {
         "ja": "新聞の[[広告]]を見て、駅前の新しいスーパーに行ってみた。",
         "vi": "Xem quảng cáo trên báo, tôi đã thử đến siêu thị mới trước ga.",
-        "choices": ["景色", "池", "森"]
+        "choices": ["配達", "集金", "表紙"]
       },
       "tip": "広告を出す = đăng quảng cáo. 広告 là bản thân mẩu quảng cáo; hoạt động quảng bá là 宣伝."
     },
@@ -2592,7 +2592,7 @@
       "example": {
         "ja": "給料が安いので、もっといい会社に[[転職]]しようと思っている。",
         "vi": "Lương thấp nên tôi đang định chuyển sang một công ty tốt hơn.",
-        "choices": ["入院", "帰国", "見物"]
+        "choices": ["出勤", "しゅっちょう", "退職"]
       },
       "tip": "転職 = đổi sang công ty khác; 転勤 = chuyển nơi làm trong cùng công ty; 就職 = xin được việc."
     },
@@ -2606,7 +2606,7 @@
       "example": {
         "ja": "市役所の[[職員]]に、引っ越しの手続きについて教えてもらった。",
         "vi": "Tôi được nhân viên tòa thị chính chỉ cho thủ tục chuyển nhà.",
-        "choices": ["犯人", "乗客", "赤ちゃん"]
+        "choices": ["社員", "店員", "会員"]
       },
       "tip": "職員 dùng cho cơ quan nhà nước, trường, bệnh viện; công ty tư thì dùng 社員. 職員室 = phòng giáo viên."
     },
@@ -2620,7 +2620,7 @@
       "example": {
         "ja": "兄は安定した仕事がしたいと言って、[[公務員]]になった。",
         "vi": "Anh tôi nói muốn có công việc ổn định nên đã trở thành công chức.",
-        "choices": ["犯人", "観客", "赤ちゃん"]
+        "choices": ["観客", "乗客", "通行人"]
       },
       "tip": "公務員 = công chức nhà nước (市役所, trường công...). 国家公務員, 地方公務員."
     },
@@ -2634,7 +2634,7 @@
       "example": {
         "ja": "来週の会議では、私が[[しかい]]をすることになった。",
         "vi": "Trong cuộc họp tuần sau, tôi sẽ là người chủ trì.",
-        "choices": ["入院", "帰国", "見物"]
+        "choices": ["しあい", "しかく", "きかい"]
       },
       "tip": "司会 = người dẫn chương trình, chủ tọa. 司会者 = MC. 司会を務める = đảm nhận vai dẫn chương trình."
     },
@@ -2661,7 +2661,7 @@
       "example": {
         "ja": "あの病院はいつも[[かんじゃ]]が多くて、二時間ぐらい待たなければならない。",
         "vi": "Bệnh viện đó lúc nào cũng đông bệnh nhân, phải chờ khoảng hai tiếng.",
-        "choices": ["選手", "犯人", "乗客"]
+        "choices": ["いしゃ", "かんごし", "せんしゅ"]
       },
       "similar": "病人",
       "tip": "患者 = người được khám, chữa ở cơ sở y tế; 病人 = người bệnh nói chung. Nói lịch sự: 患者さん."
@@ -2676,7 +2676,7 @@
       "example": {
         "ja": "この町は[[いりょう]]が進んでいて、大きな病院もいくつかある。",
         "vi": "Thị trấn này có y tế phát triển, cũng có vài bệnh viện lớn.",
-        "choices": ["景色", "留守", "地図"]
+        "choices": ["けんこう", "びょうき", "けが"]
       },
       "tip": "医療 = y tế. 医療費 = chi phí khám chữa bệnh, 医療ミス = sai sót y khoa, 医療保険 = bảo hiểm y tế."
     },
@@ -2690,7 +2690,7 @@
       "example": {
         "ja": "弟は一年で[[しんちょう]]が十センチものびた。",
         "vi": "Em trai tôi một năm cao thêm những 10 cm.",
-        "choices": ["体重", "天気", "熱"]
+        "choices": ["体重", "たいおん", "きおん"]
       },
       "similar": "背",
       "tip": "身長が伸びる = cao lên; 体重が増える = tăng cân (không dùng 伸びる). Văn nói hay dùng 背: 背が高い."
@@ -2704,7 +2704,7 @@
       "example": {
         "ja": "一日中パソコンを使っていたので、[[かた]]がこってしまった。",
         "vi": "Dùng máy tính cả ngày nên tôi bị mỏi cứng vai.",
-        "choices": ["耳", "声", "息"]
+        "choices": ["みみ", "め", "むね"]
       },
       "tip": "肩がこる = mỏi cứng vai (rất hay dùng ở Nhật). 肩をたたく = đấm bóp vai; vỗ vai."
     },
@@ -2717,7 +2717,7 @@
       "example": {
         "ja": "重いにもつを持ち上げたとき、[[こし]]を痛めてしまった。",
         "vi": "Khi nhấc hành lý nặng lên, tôi bị đau lưng.",
-        "choices": ["声", "息", "熱"]
+        "choices": ["みみ", "のど", "まぶた"]
       },
       "tip": "腰 là phần lưng dưới, hông. 腰が痛い = đau lưng dưới. 腰を下ろす = ngồi xuống. Lưng trên là 背中."
     },
@@ -2730,7 +2730,7 @@
       "example": {
         "ja": "かいだんを下りるとき、[[ひざ]]が痛くなる。",
         "vi": "Khi xuống cầu thang, tôi bị đau đầu gối.",
-        "choices": ["髪", "声", "息"]
+        "choices": ["ひたい", "のど", "まぶた"]
       },
       "tip": "ひざ = đầu gối. ひざの上 = trên đùi (khi ngồi): 子どもをひざの上に乗せる. Quỳ ngồi lâu dễ đau ひざ."
     },
@@ -2743,7 +2743,7 @@
       "example": {
         "ja": "好きな人の前に立つと、[[むね]]がどきどきする。",
         "vi": "Đứng trước người mình thích là tim tôi đập thình thịch.",
-        "choices": ["背中", "髪", "足"]
+        "choices": ["せなか", "かお", "おなか"]
       },
       "tip": "胸 = ngực; cũng chỉ cảm xúc: 胸がいっぱい = xúc động nghẹn lòng, 胸が痛む = đau lòng."
     },
@@ -2757,7 +2757,7 @@
       "example": {
         "ja": "祖父は[[しんぞう]]が弱いので、強い運動はしないようにしている。",
         "vi": "Ông tôi tim yếu nên cố tránh vận động mạnh.",
-        "choices": ["髪", "声", "歯"]
+        "choices": ["耳", "目", "歯"]
       },
       "tip": "心臓 = quả tim (cơ quan); 心 = lòng, tâm hồn. 心臓が止まる = tim ngừng đập. 心臓に悪い = làm hết hồn."
     },
@@ -2770,7 +2770,7 @@
       "example": {
         "ja": "冬は空気がかわいているので、[[はだ]]がかさかさになる。",
         "vi": "Mùa đông không khí khô nên da bị khô ráp.",
-        "choices": ["歯", "息", "熱"]
+        "choices": ["こえ", "は", "いき"]
       },
       "similar": "ひふ",
       "tip": "肌 = da (nói thường, mỹ phẩm); 皮膚 = da (từ y học). 肌が弱い = da nhạy cảm."
@@ -2785,7 +2785,7 @@
       "example": {
         "ja": "あがってしまったときは、ゆっくり深く[[呼吸]]すると落ち着く。",
         "vi": "Khi bị run (căng thẳng), hít thở chậm và sâu sẽ bình tĩnh lại.",
-        "choices": ["運転", "注文", "外出"]
+        "choices": ["運動", "消化", "休けい"]
       },
       "similar": "息をする",
       "tip": "呼吸 là từ trang trọng; nói thường: 息をする. 深呼吸 = hít thở sâu. 呼 = thở ra, 吸 = hít vào."
@@ -2800,7 +2800,7 @@
       "example": {
         "ja": "試験の前の日でも、[[すいみん]]を十分にとったほうがいい。",
         "vi": "Dù là hôm trước kỳ thi cũng nên ngủ đủ giấc.",
-        "choices": ["景色", "留守", "返事"]
+        "choices": ["しょうか", "こきゅう", "しんさつ"]
       },
       "similar": "眠り",
       "tip": "睡眠をとる = ngủ. 睡眠不足 = thiếu ngủ. Văn nói thường dùng 寝る: よく寝る."
@@ -2815,7 +2815,7 @@
       "example": {
         "ja": "おなかの具合が悪いときは、[[消化]]のいいものを食べたほうがいい。",
         "vi": "Khi bụng khó chịu thì nên ăn đồ dễ tiêu.",
-        "choices": ["景色", "留守", "返事"]
+        "choices": ["呼吸", "すいみん", "しりょく"]
       },
       "tip": "消化がいい/悪い = dễ/khó tiêu. 消化する còn dùng nghĩa bóng: 仕事を消化する = giải quyết cho xong việc."
     },
@@ -2829,7 +2829,7 @@
       "example": {
         "ja": "子どものころ熱を出すと、母が寝ないで[[かんびょう]]してくれた。",
         "vi": "Hồi nhỏ mỗi khi tôi sốt, mẹ thức trắng chăm sóc tôi.",
-        "choices": ["見物", "外出", "注文"]
+        "choices": ["しんさつ", "にゅういん", "けんさ"]
       },
       "similar": "病人の世話をする",
       "tip": "看病 = chăm người ốm (thường là người thân ở nhà). 看護 = điều dưỡng (看護師). 介護 = chăm người già, người khuyết tật."
@@ -2844,7 +2844,7 @@
       "example": {
         "ja": "病院で[[けつえき]]を調べてもらったら、少し問題が見つかった。",
         "vi": "Khi được xét nghiệm máu ở bệnh viện, bác sĩ phát hiện một chút vấn đề.",
-        "choices": ["景色", "天気", "留守"]
+        "choices": ["けっせき", "けっこん", "けいかく"]
       },
       "similar": "ち",
       "tip": "血液 là từ y học; nói thường là 血 (ち). 血液型 = nhóm máu: 血液型は何型ですか."
@@ -2859,7 +2859,7 @@
       "example": {
         "ja": "暗いところで本を読んでいたら、[[しりょく]]が落ちてしまった。",
         "vi": "Hay đọc sách ở chỗ tối nên thị lực của tôi bị giảm.",
-        "choices": ["声", "息", "景色"]
+        "choices": ["学力", "体力", "電力"]
       },
       "tip": "視力が落ちる/悪くなる = mắt kém đi. 視力検査 = đo thị lực. Nói thường: 目が悪い."
     },
@@ -2885,7 +2885,7 @@
       "example": {
         "ja": "弟のかぜが[[うつって]]、私も熱が出てしまった。",
         "vi": "Bị lây cảm của em trai, tôi cũng sốt luôn.",
-        "choices": ["消えて", "止んで", "晴れて"]
+        "choices": ["なおって", "ひいて", "消えて"]
       },
       "tip": "かぜがうつる = bị lây cảm; かぜをうつす = làm lây cho người khác. Khi nói về bệnh thường viết kana."
     },
@@ -2899,7 +2899,7 @@
       "example": {
         "ja": "春になると[[かふんしょう]]で、くしゃみが止まらない。",
         "vi": "Cứ đến mùa xuân là tôi bị dị ứng phấn hoa, hắt hơi không ngừng.",
-        "choices": ["台風", "火事", "大雪"]
+        "choices": ["むしば", "けが", "ねぶそく"]
       },
       "tip": "花粉症 rất phổ biến ở Nhật vào tháng 2–4 (phấn cây tuyết tùng 杉). Người bị thường đeo マスク."
     },
@@ -2913,7 +2913,7 @@
       "example": {
         "ja": "[[しせい]]が悪いと、こしやかたが痛くなりやすい。",
         "vi": "Tư thế xấu thì dễ bị đau lưng và vai.",
-        "choices": ["景色", "都合", "地図"]
+        "choices": ["せいせき", "しぜん", "せいかく"]
       },
       "tip": "姿勢がいい/悪い = tư thế đẹp/xấu. 姿勢を正す = ngồi/đứng thẳng lại. Còn nghĩa thái độ: 前向きな姿勢."
     },
@@ -2926,7 +2926,7 @@
       "example": {
         "ja": "駅まで走ったので、[[息]]が苦しくなった。",
         "vi": "Chạy đến ga nên tôi thở không ra hơi.",
-        "choices": ["髪", "歯", "景色"]
+        "choices": ["足", "歯", "耳"]
       },
       "tip": "息をする = thở. 息を吸う/吐く = hít vào/thở ra. ため息 = thở dài. 息が切れる = hụt hơi."
     },
@@ -2939,7 +2939,7 @@
       "example": {
         "ja": "気分が悪くて、食べたものを全部[[はいて]]しまった。",
         "vi": "Tôi thấy khó chịu và nôn hết những gì đã ăn.",
-        "choices": ["吸って", "貸して", "押して"]
+        "choices": ["すって", "ひいて", "おして"]
       },
       "tip": "吐く = nôn; 息を吐く = thở ra ↔ 吸う. 吐き気 = buồn nôn. Đừng nhầm với はく (mang giày, mặc quần)."
     },
@@ -2991,7 +2991,7 @@
       "example": {
         "ja": "夜中に[[あらし]]になって、強い風と雨で窓ががたがた鳴った。",
         "vi": "Nửa đêm nổi giông bão, gió và mưa mạnh làm cửa sổ rung lạch cạch.",
-        "choices": ["晴れ", "青空", "夕方"]
+        "choices": ["晴れ", "青空", "くもり"]
       },
       "similar": "強い風と雨",
       "tip": "嵐 = mưa gió dữ dội, sắc thái văn chương hơn 台風. 嵐の前の静けさ = sự yên lặng trước cơn bão."
@@ -3006,7 +3006,7 @@
       "example": {
         "ja": "日本には[[火山]]が多いので、おんせんもたくさんある。",
         "vi": "Nhật Bản có nhiều núi lửa nên cũng có nhiều suối nước nóng.",
-        "choices": ["工場", "港", "銀行"]
+        "choices": ["火事", "台風", "工場"]
       },
       "tip": "火山 đọc かざん (không phải ひやま). 火山が噴火する = núi lửa phun. 富士山も火山だ."
     },
@@ -3019,7 +3019,7 @@
       "example": {
         "ja": "子どもたちは公園で[[すな]]の山を作って遊んでいる。",
         "vi": "Bọn trẻ đang đắp núi cát chơi trong công viên.",
-        "choices": ["雨", "風", "光"]
+        "choices": ["空", "なみ", "ほし"]
       },
       "tip": "砂浜 (すなはま) = bãi cát. 砂場 = hố cát cho trẻ chơi ở công viên."
     },
@@ -3032,7 +3032,7 @@
       "example": {
         "ja": "山の道に大きな[[いわ]]が落ちてきて、車が通れなくなった。",
         "vi": "Một tảng đá lớn rơi xuống đường núi khiến xe không qua được.",
-        "choices": ["雲", "光", "風"]
+        "choices": ["雲", "なみ", "ほし"]
       },
       "tip": "岩 = tảng đá lớn; 石 = hòn đá nhỏ. 岩の上に座る = ngồi trên tảng đá."
     },
@@ -3045,7 +3045,7 @@
       "example": {
         "ja": "山の上から下を見ると、深い[[たに]]を川が流れていた。",
         "vi": "Từ trên núi nhìn xuống, thấy dòng sông chảy qua thung lũng sâu.",
-        "choices": ["空", "屋上", "池"]
+        "choices": ["おか", "空", "池"]
       },
       "tip": "谷 = thung lũng ↔ 山. 谷川 = suối khe núi. 谷 hay có trong tên người, địa danh: 渋谷 (しぶや)."
     },
@@ -3058,7 +3058,7 @@
       "example": {
         "ja": "家の近くの小さな[[おか]]に登ると、町全体が見える。",
         "vi": "Leo lên ngọn đồi nhỏ gần nhà thì nhìn thấy cả thị trấn.",
-        "choices": ["池", "地下", "台所"]
+        "choices": ["池", "たに", "野原"]
       },
       "tip": "丘 = đồi, thấp hơn 山. 丘に登る = leo lên đồi. 丘の上の学校 = ngôi trường trên đồi."
     },
@@ -3071,7 +3071,7 @@
       "example": {
         "ja": "強い雨で、さくらの花がほとんど[[散って]]しまった。",
         "vi": "Vì mưa to mà hoa anh đào đã rụng gần hết.",
-        "choices": ["さいて", "育って", "晴れて"]
+        "choices": ["さいて", "育って", "のびて"]
       },
       "tip": "花が散る = hoa rụng, tàn; ngược với 咲く (nở). 気が散る = mất tập trung."
     },
@@ -3084,7 +3084,7 @@
       "example": {
         "ja": "寒い朝は道が[[こおって]]いて、すべりやすいので気をつけて。",
         "vi": "Sáng lạnh đường bị đóng băng, trơn lắm nên hãy cẩn thận.",
-        "choices": ["くもって", "かわいて", "晴れて"]
+        "choices": ["くもって", "かわいて", "さめて"]
       },
       "tip": "凍る = (nước) đóng băng; 凍らせる = làm đông. Ngược lại: 溶ける = tan. 氷 = băng, đá."
     },
@@ -3097,7 +3097,7 @@
       "example": {
         "ja": "[[夜明け]]前に家を出て、山の上から日の出を見た。",
         "vi": "Tôi ra khỏi nhà trước lúc rạng đông và ngắm mặt trời mọc từ trên núi.",
-        "choices": ["夕方", "昼過ぎ", "夕日"]
+        "choices": ["夕方", "昼過ぎ", "正午"]
       },
       "similar": "明け方",
       "tip": "夜明け = lúc trời vừa sáng. 夜が明ける = trời sáng. 日の出 = mặt trời mọc ↔ 日の入り."
@@ -3111,7 +3111,7 @@
       "example": {
         "ja": "雨の日が続いて、外に出したシャツがまだ[[しめって]]いる。",
         "vi": "Mưa liên tục nên cái áo phơi ngoài vẫn còn ẩm.",
-        "choices": ["晴れて", "冷めて", "光って"]
+        "choices": ["かわいて", "冷めて", "光って"]
       },
       "tip": "湿る = ẩm ↔ 乾く (khô). 湿気 (しっけ) = hơi ẩm, 湿度 = độ ẩm. Đừng nhầm với 閉める (đóng)."
     },
@@ -3137,7 +3137,7 @@
       "example": {
         "ja": "雨が上がると、空に大きな[[にじ]]が出ていた。",
         "vi": "Mưa tạnh, trên trời xuất hiện một cầu vồng lớn.",
-        "choices": ["石", "池", "森"]
+        "choices": ["かみなり", "あらし", "きり"]
       },
       "tip": "虹が出る/かかる = có cầu vồng. Cầu vồng bảy màu: 七色の虹."
     },
@@ -3164,7 +3164,7 @@
       "example": {
         "ja": "昨日の雨で、[[地面]]がまだぬれている。",
         "vi": "Do mưa hôm qua mà mặt đất vẫn còn ướt.",
-        "choices": ["空", "雲", "地図"]
+        "choices": ["地図", "地球", "空"]
       },
       "tip": "地面 = mặt đất: 地面に座る. Khác 地下 (dưới mặt đất, tầng hầm)."
     },
@@ -3177,7 +3177,7 @@
       "example": {
         "ja": "雨の中でサッカーをしたので、ズボンが[[どろ]]だらけになった。",
         "vi": "Chơi bóng dưới mưa nên quần dính đầy bùn.",
-        "choices": ["雲", "風", "光"]
+        "choices": ["きり", "にじ", "なみ"]
       },
       "tip": "泥だらけ = lấm lem bùn. 泥棒 (どろぼう) = kẻ trộm cũng có chữ 泥."
     },
@@ -3206,7 +3206,7 @@
       "example": {
         "ja": "日本には[[しき]]があって、春、夏、秋、冬にそれぞれ違う花がさく。",
         "vi": "Nhật Bản có bốn mùa, mỗi mùa xuân, hạ, thu, đông lại có loài hoa khác nhau nở.",
-        "choices": ["四月", "地下", "台所"]
+        "choices": ["四月", "四方", "四かく"]
       },
       "tip": "四季 = bốn mùa (春夏秋冬). 四季がはっきりしている = bốn mùa rõ rệt. Hán Việt \"tứ quý\" ở đây là bốn mùa."
     },
@@ -3244,9 +3244,9 @@
       "hanViet": "đại thần",
       "meaning": "bộ trưởng",
       "example": {
-        "ja": "新しい[[だいじん]]が、記者たちの質問に答えた。",
-        "vi": "Vị bộ trưởng mới đã trả lời câu hỏi của các phóng viên.",
-        "choices": ["犯人", "乗客", "赤ちゃん"]
+        "ja": "日本では、[[だいじん]]は首相が選ぶ。",
+        "vi": "Ở Nhật, bộ trưởng do thủ tướng lựa chọn.",
+        "choices": ["社長", "記者", "選手"]
       },
       "tip": "大臣 = bộ trưởng: 外務大臣 = bộ trưởng ngoại giao. 総理大臣 = thủ tướng (= 首相)."
     },
@@ -3260,7 +3260,7 @@
       "example": {
         "ja": "国民が払った[[ぜいきん]]は、学校や道路を作るために使われる。",
         "vi": "Tiền thuế người dân nộp được dùng để xây trường học và đường sá.",
-        "choices": ["おつり", "景色", "返事"]
+        "choices": ["おつり", "ちょきん", "おこづかい"]
       },
       "tip": "税金を払う/納める = nộp thuế. 消費税 = thuế tiêu dùng, 税込み = đã gồm thuế."
     },
@@ -3274,7 +3274,7 @@
       "example": {
         "ja": "来年、この町で[[国際]]会議が開かれる予定だ。",
         "vi": "Năm sau, một hội nghị quốc tế dự kiến được tổ chức ở thị trấn này.",
-        "choices": ["国語", "外国", "天国"]
+        "choices": ["外国", "天国", "帰国"]
       },
       "tip": "国際 thường đứng trước danh từ khác: 国際会議, 国際結婚, 国際電話. 国際的な = mang tính quốc tế."
     },
@@ -3302,7 +3302,7 @@
       "example": {
         "ja": "生まれた国や家の仕事で人を[[差別]]してはいけない。",
         "vi": "Không được phân biệt đối xử với người khác vì quốc gia nơi họ sinh ra hay nghề của gia đình họ.",
-        "choices": ["招待", "見物", "予習"]
+        "choices": ["招待", "おうえん", "しょうかい"]
       },
       "tip": "差別 = phân biệt đối xử (nghĩa xấu). Phân biệt cái khác nhau (trung tính) là 区別. 人種差別 = phân biệt chủng tộc."
     },
@@ -3345,7 +3345,7 @@
       "example": {
         "ja": "地しんで困っている人たちのために、お金を[[寄付]]した。",
         "vi": "Tôi đã quyên góp tiền cho những người gặp khó khăn vì động đất.",
-        "choices": ["注文", "見物", "予習"]
+        "choices": ["借金", "返品", "注文"]
       },
       "tip": "寄付する = quyên góp. 寄付金 = tiền quyên góp. Nơi nhận dùng に: 病院に寄付する."
     },
@@ -3359,7 +3359,7 @@
       "example": {
         "ja": "多くの国民が、新しい首相の考えを[[支持]]している。",
         "vi": "Nhiều người dân ủng hộ quan điểm của thủ tướng mới.",
-        "choices": ["指示", "注文", "外出"]
+        "choices": ["指示", "注文", "招待"]
       },
       "similar": "賛成する",
       "tip": "支持 (しじ) = ủng hộ; đồng âm 指示 (しじ) = chỉ thị, ra lệnh. 支持率 = tỷ lệ ủng hộ."
@@ -3374,7 +3374,7 @@
       "example": {
         "ja": "このまつりには、三百年以上の[[でんとう]]がある。",
         "vi": "Lễ hội này có truyền thống hơn ba trăm năm.",
-        "choices": ["景色", "留守", "返事"]
+        "choices": ["でんごん", "でんき", "でんち"]
       },
       "tip": "伝統的な = mang tính truyền thống. 伝統を守る = giữ gìn truyền thống. Đồng âm 電灯 (でんとう) = đèn điện."
     },
@@ -3386,9 +3386,9 @@
       "hanViet": "bảo hiểm",
       "meaning": "bảo hiểm",
       "example": {
-        "ja": "旅行中に病気になってもいいように、[[ほけん]]に入っておいた。",
+        "ja": "旅行中に病気になっても困らないように、[[ほけん]]に入っておいた。",
         "vi": "Để lỡ ốm trong chuyến đi cũng không lo, tôi đã mua bảo hiểm trước.",
-        "choices": ["留守", "景色", "地下"]
+        "choices": ["ちょきん", "よやく", "りょうがえ"]
       },
       "tip": "保険に入る = mua, tham gia bảo hiểm. 健康保険 = bảo hiểm y tế, 保険証 = thẻ bảo hiểm."
     },
@@ -3430,7 +3430,7 @@
       "example": {
         "ja": "山で動けなくなった人が、ヘリコプターで[[きゅうじょ]]された。",
         "vi": "Người bị kẹt không đi được trên núi đã được cứu bằng trực thăng.",
-        "choices": ["招待", "注文", "予習"]
+        "choices": ["きゅうか", "きゅうこう", "きゅうけい"]
       },
       "similar": "助ける",
       "tip": "救助 = cứu người gặp nạn (văn tin tức). 人命救助 = cứu người. 救急車 = xe cấp cứu cũng có chữ 救."
@@ -3445,7 +3445,7 @@
       "example": {
         "ja": "有名人は、少しでも失敗すると[[世間]]から強く言われる。",
         "vi": "Người nổi tiếng chỉ sai một chút là bị dư luận chỉ trích nặng nề.",
-        "choices": ["景色", "屋上", "地下"]
+        "choices": ["世話", "世代", "中間"]
       },
       "similar": "世の中",
       "tip": "世間 = người đời xung quanh, dư luận. 世間話 = chuyện phiếm. 世間知らず = không biết sự đời."
@@ -3474,7 +3474,7 @@
       "example": {
         "ja": "クラスの[[代表]]として、田中さんが話をすることになった。",
         "vi": "Bạn Tanaka sẽ phát biểu với tư cách đại diện của lớp.",
-        "choices": ["景色", "留守", "番組"]
+        "choices": ["代金", "時代", "交代"]
       },
       "tip": "代表 = đại diện. 日本代表 = đội tuyển Nhật. 代表的な = tiêu biểu."
     },
@@ -3501,7 +3501,7 @@
       "example": {
         "ja": "自分の気持ちを言葉でうまく[[表現]]するのは難しい。",
         "vi": "Diễn đạt cảm xúc của mình bằng lời một cách khéo léo thật khó.",
-        "choices": ["予約", "注文", "外出"]
+        "choices": ["発音", "つうやく", "放送"]
       },
       "similar": "言い表す",
       "tip": "表現 còn là \"cách nói\": この表現は失礼です. Tiếng Việt \"biểu hiện\" (dấu hiệu) khác nghĩa, đừng dịch máy móc."
@@ -3516,7 +3516,7 @@
       "example": {
         "ja": "祖母は[[方言]]で話すので、ときどき何を言っているかわからない。",
         "vi": "Bà tôi nói tiếng địa phương nên đôi khi tôi không hiểu bà nói gì.",
-        "choices": ["文法", "地図", "景色"]
+        "choices": ["文法", "文字", "ぶんしょう"]
       },
       "tip": "方言 = phương ngữ (関西弁 là một ví dụ). Ngược lại: 標準語, 共通語 = tiếng chuẩn."
     },
@@ -3530,7 +3530,7 @@
       "example": {
         "ja": "社長が外国のお客さんと話すとき、私が[[つうやく]]をした。",
         "vi": "Khi giám đốc nói chuyện với khách nước ngoài, tôi làm phiên dịch.",
-        "choices": ["通勤", "留守", "見物"]
+        "choices": ["通勤", "通学", "通行"]
       },
       "tip": "通訳 = phiên dịch lời nói; 翻訳 = biên dịch văn bản. 通訳者 = phiên dịch viên. 同時通訳 = dịch song song."
     },
@@ -3570,7 +3570,7 @@
       "example": {
         "ja": "先生に理由を聞かれたが、彼は何も言わずに[[だまって]]いた。",
         "vi": "Bị thầy hỏi lý do nhưng cậu ấy không nói gì, cứ im lặng.",
-        "choices": ["晴れて", "光って", "くもって"]
+        "choices": ["しゃべって", "話して", "答えて"]
       },
       "tip": "黙る = im lặng. 黙って〜 = làm mà không nói: 黙って帰る = về không báo. Câu mắng: 黙れ！ = im đi!"
     },
@@ -3596,7 +3596,7 @@
       "example": {
         "ja": "山田さんが会社を辞めるという[[うわさ]]を聞いたが、本当だろうか。",
         "vi": "Tôi nghe tin đồn anh Yamada sắp nghỉ việc, không biết có thật không.",
-        "choices": ["景色", "番組", "地図"]
+        "choices": ["もんく", "あいず", "ほうげん"]
       },
       "tip": "うわさ thường viết kana. うわさが広がる = tin đồn lan. 人のうわさも七十五日 = tin đồn rồi cũng qua."
     },
@@ -3610,7 +3610,7 @@
       "example": {
         "ja": "彼はよく[[じょうだん]]を言って、みんなを笑わせる。",
         "vi": "Anh ấy hay nói đùa làm mọi người cười.",
-        "choices": ["返事", "番組", "予報"]
+        "choices": ["もんく", "へんじ", "おれい"]
       },
       "tip": "冗談を言う = nói đùa. 冗談でしょう？ = đùa à? 冗談じゃない = không phải chuyện đùa đâu."
     },
@@ -3624,7 +3624,7 @@
       "example": {
         "ja": "前に書いてある[[文字]]が小さすぎて、後ろの席からは読めない。",
         "vi": "Chữ viết phía trước nhỏ quá, từ ghế sau không đọc được.",
-        "choices": ["景色", "声", "番組"]
+        "choices": ["文法", "文化", "文学"]
       },
       "similar": "字",
       "tip": "文字 = chữ, ký tự (văn viết); nói thường dùng 字: 字がきれい. 文字化け = lỗi hiển thị chữ."
@@ -3639,7 +3639,7 @@
       "example": {
         "ja": "この作家の[[ぶんしょう]]は短くてわかりやすい。",
         "vi": "Văn của nhà văn này ngắn gọn và dễ hiểu.",
-        "choices": ["番号", "地図", "天気"]
+        "choices": ["もじ", "ぶんぽう", "ぶんか"]
       },
       "tip": "文章 = đoạn văn, bài viết; khác 文 (một câu) và 作文 (bài tập làm văn). \"Văn chương\" trong tiếng Việt thiên về văn học."
     },
@@ -3652,7 +3652,7 @@
       "example": {
         "ja": "先生が手を上げたら、それを[[合図]]に走り始めてください。",
         "vi": "Khi thầy giơ tay, hãy lấy đó làm hiệu lệnh để bắt đầu chạy.",
-        "choices": ["都合", "留守", "予約"]
+        "choices": ["合格", "試合", "都合"]
       },
       "similar": "サイン",
       "tip": "合図する = ra hiệu (bằng tay, mắt, âm thanh). 〜を合図に = lấy … làm hiệu lệnh. 目で合図する."
@@ -3668,7 +3668,7 @@
         "vi": "Cô ấy nói nhanh nên đôi khi tôi không nghe kịp cô nói gì.",
         "choices": ["早起き", "早寝", "朝寝"]
       },
-      "tip": "早口で話す = nói nhanh. 早口言葉 = câu nói nhanh để luyện phát âm (kiểu \"nói lái\")."
+      "tip": "早口で話す = nói nhanh. 早口言葉 = câu nói líu lưỡi để luyện phát âm."
     },
     {
       "word": "独り言",
@@ -3679,7 +3679,7 @@
       "example": {
         "ja": "祖父はテレビを見ながら、よく[[ひとりごと]]を言っている。",
         "vi": "Ông tôi vừa xem tivi vừa hay lẩm bẩm một mình.",
-        "choices": ["景色", "留守", "予約"]
+        "choices": ["はやくち", "あいず", "ほうげん"]
       },
       "tip": "独り言を言う = nói một mình. 独り = một mình (cũng viết 一人)."
     },
@@ -3691,9 +3691,9 @@
       "hanViet": "ngôn ngữ",
       "meaning": "ngôn ngữ",
       "example": {
-        "ja": "世界には七千ぐらいの[[言語]]があると言われている。",
-        "vi": "Người ta nói trên thế giới có khoảng bảy nghìn ngôn ngữ.",
-        "choices": ["首都", "太陽", "地球"]
+        "ja": "この本は、日本語と英語の二つの[[言語]]で書かれている。",
+        "vi": "Cuốn sách này được viết bằng hai ngôn ngữ là tiếng Nhật và tiếng Anh.",
+        "choices": ["首都", "発音", "文法"]
       },
       "similar": "言葉",
       "tip": "言語 là từ học thuật; nói thường dùng 言葉. 言語学 = ngôn ngữ học."
@@ -3734,7 +3734,7 @@
       "example": {
         "ja": "この日本語の手紙を、ベトナム語に[[やくして]]もらえませんか。",
         "vi": "Bạn có thể dịch bức thư tiếng Nhật này sang tiếng Việt giúp tôi không?",
-        "choices": ["写して", "貸して", "消して"]
+        "choices": ["写して", "読んで", "送って"]
       },
       "similar": "ほんやくする",
       "tip": "AをBに訳す = dịch A sang B. 訳 còn đọc わけ (lý do): 言い訳 = lời bào chữa."
@@ -3748,7 +3748,7 @@
       "example": {
         "ja": "「パーソナルコンピューター」を[[りゃくして]]、「パソコン」と言う。",
         "vi": "\"Personal computer\" được nói tắt thành \"pasokon\".",
-        "choices": ["冷やして", "貸して", "消して"]
+        "choices": ["やくして", "うつして", "けして"]
       },
       "tip": "略す = rút gọn. 略 = chữ viết tắt. Tiếng Nhật rất hay nói tắt: コンビニ, スマホ, エアコン."
     },
@@ -3762,7 +3762,7 @@
       "example": {
         "ja": "となりの人に、夜うるさいと[[もんく]]を言われた。",
         "vi": "Tôi bị người hàng xóm phàn nàn là ban đêm ồn ào.",
-        "choices": ["景色", "予約", "都合"]
+        "choices": ["おれい", "あいさつ", "ほうげん"]
       },
       "similar": "不満",
       "tip": "文句を言う = phàn nàn, càu nhàu. 文句なし = không có gì để chê. Khiếu nại chính thức là 苦情."
@@ -3790,7 +3790,7 @@
       "example": {
         "ja": "会社の書類を外国語にやくす仕事を、ほかの会社に[[いらい]]した。",
         "vi": "Chúng tôi đã nhờ một công ty khác dịch tài liệu của công ty sang tiếng nước ngoài.",
-        "choices": ["見物", "外出", "予習"]
+        "choices": ["しょうたい", "しゅっせき", "れんらく"]
       },
       "similar": "頼む",
       "tip": "依頼 = nhờ làm (trang trọng, công việc); 依頼する ≈ 頼む. Không mang nghĩa \"ỷ lại\" như tiếng Việt."
@@ -3805,7 +3805,7 @@
       "example": {
         "ja": "この大学では、留学生と日本人学生の[[交流]]がさかんだ。",
         "vi": "Ở trường này, giao lưu giữa du học sinh và sinh viên Nhật rất sôi nổi.",
-        "choices": ["交通", "交番", "地図"]
+        "choices": ["交通", "交番", "交代"]
       },
       "tip": "国際交流 = giao lưu quốc tế. 交流会 = buổi giao lưu. 〜と交流する."
     },
@@ -3819,7 +3819,7 @@
       "example": {
         "ja": "会議の前に、みんなで少し[[雑談]]をした。",
         "vi": "Trước cuộc họp, mọi người tán gẫu một chút.",
-        "choices": ["留守", "入院", "帰国"]
+        "choices": ["ほうげん", "もんく", "ひとりごと"]
       },
       "similar": "おしゃべり",
       "tip": "雑談 = chuyện phiếm không có chủ đề. 雑 = tạp (lẫn lộn), như 雑誌. 世間話 cũng gần nghĩa."
@@ -3829,11 +3829,12 @@
       "reading": "ないしょ",
       "group": "communication",
       "pos": "noun",
+      "hanViet": "nội tự",
       "meaning": "bí mật (không cho người khác biết)",
       "example": {
         "ja": "このことは、ほかの人には[[内緒]]にしてね。",
         "vi": "Chuyện này giữ bí mật với người khác nhé.",
-        "choices": ["景色", "予約", "心配"]
+        "choices": ["内容", "内側", "あんない"]
       },
       "similar": "ひみつ",
       "tip": "内緒にする = giữ bí mật. 内緒話 = chuyện thì thầm riêng. Văn nói thân mật; trang trọng hơn là 秘密."
@@ -4206,7 +4207,7 @@
       "example": {
         "ja": "あの二人は子どものころからとても[[なか]]がいい。",
         "vi": "Hai người đó thân nhau từ hồi nhỏ.",
-        "choices": ["つごう", "ぐあい", "きげん"]
+        "choices": ["つごう", "ぐあい", "ねだん"]
       },
       "tip": "仲がいい/悪い = quan hệ tốt/xấu. Đã học: 仲直り (làm lành), 仲間 (đồng bọn)."
     },
@@ -4857,8 +4858,8 @@
       "pos": "na-adjective",
       "meaning": "đương nhiên; bình thường",
       "example": {
-        "ja": "日本では、電車が時間通りに来るのは[[あたりまえ]]だと思われている。",
-        "vi": "Ở Nhật, tàu đến đúng giờ được coi là chuyện đương nhiên.",
+        "ja": "日本では、電車が時間通りに来るのは[[あたりまえ]]で、だれもおどろかない。",
+        "vi": "Ở Nhật, tàu đến đúng giờ là chuyện đương nhiên, chẳng ai ngạc nhiên.",
         "choices": ["いがい", "ふあん", "ふくざつ"]
       },
       "similar": "とうぜん",
@@ -4936,7 +4937,7 @@
         "vi": "Ở Nhật, cởi giày khi vào nhà người khác là lẽ thường.",
         "choices": ["こせい", "ひかく", "あん"]
       },
-      "similar": "あたりまえのこと",
+      "similar": "だれでも知っていること",
       "tip": "常識がない = thiếu hiểu biết thông thường. 非常識 = vô ý thức, khiếm nhã."
     },
     {
@@ -5051,7 +5052,6 @@
         "vi": "Tùy mỗi nước mà cách nghĩ về công việc khác nhau.",
         "choices": ["あんない", "でんごん", "るす"]
       },
-      "similar": "考え",
       "tip": "Vます + 方 = cách làm: 考え方, 使い方, 読み方."
     },
     {
@@ -5080,7 +5080,7 @@
         "vi": "Cùng một sự việc, đổi cách nhìn thì sẽ thấy khác.",
         "choices": ["きおく", "けってい", "かんしゃ"]
       },
-      "similar": "考え方",
+      "similar": "かんがえかた",
       "tip": "見方 = 見る + 方. Đồng âm với 味方 (phe mình) – chú ý chữ Hán."
     },
     {
@@ -5374,7 +5374,7 @@
       "example": {
         "ja": "パーティーで、父が[[てじな]]を見せて子どもたちをおどろかせた。",
         "vi": "Ở bữa tiệc, bố làm ảo thuật khiến bọn trẻ kinh ngạc.",
-        "choices": ["しんぱん", "きょうぎ", "こせい"]
+        "choices": ["しんぱん", "きょうぎ", "ひょうばん"]
       },
       "similar": "マジック",
       "tip": "手品 = ảo thuật bằng tay. Từ ngoại lai: マジック."
@@ -6690,7 +6690,7 @@
       "reading": "ようやく",
       "group": "adverbs",
       "pos": "adverb",
-      "meaning": "cuối cùng thì (sau thời gian dài)",
+      "meaning": "cuối cùng, cuối cùng thì (sau thời gian dài)",
       "example": {
         "ja": "三時間待って、[[ようやく]]私の番が来ました。",
         "vi": "Chờ ba tiếng, cuối cùng cũng đến lượt tôi.",
@@ -6775,7 +6775,7 @@
       "meaning": "ngay lập tức (làm việc vừa có dịp)",
       "example": {
         "ja": "新しいくつを買ったので、[[さっそく]]はいて出かけました。",
-        "vi": "Mua đôi giày mới nên tôi lập tức đi nó ra ngoài.",
+        "vi": "Mua đôi giày mới nên tôi xỏ ngay vào rồi ra ngoài.",
         "choices": ["まさか", "いったい", "どうか"]
       },
       "similar": "すぐに",
@@ -6941,7 +6941,7 @@
       "reading": "あいにく",
       "group": "adverbs",
       "pos": "adverb",
-      "meaning": "không may, tiếc là",
+      "meaning": "không may, đáng tiếc (là)",
       "example": {
         "ja": "せっかく来てくれたのに、[[あいにく]]父は出かけています。",
         "vi": "Anh cất công đến mà tiếc là bố tôi đi vắng.",
@@ -6987,7 +6987,7 @@
       "example": {
         "ja": "けがが治って、彼は[[ふたたび]]試合に出られるようになった。",
         "vi": "Khỏi chấn thương, anh ấy lại có thể ra sân thi đấu.",
-        "choices": ["まさか", "あいにく", "おそらく"]
+        "choices": ["まさか", "あいにく", "わざわざ"]
       },
       "similar": "もう一度",
       "tip": "Văn viết của また/もう一度. 再 = tái: 再開 (mở lại), 再来年 (năm sau nữa)."
@@ -7105,8 +7105,8 @@
       "pos": "adverb",
       "meaning": "thấp thỏm, lo sợ (khi nhìn)",
       "example": {
-        "ja": "子どもが高い木にのぼるのを見て、[[はらはら]]しました。",
-        "vi": "Thấy đứa trẻ trèo lên cây cao, tôi thấp thỏm lo sợ.",
+        "ja": "子どもが高い木にのぼるのを見て、落ちないかと[[はらはら]]しました。",
+        "vi": "Thấy đứa trẻ trèo lên cây cao, tôi thấp thỏm sợ nó ngã.",
         "choices": ["わくわく", "すっきり", "ぴかぴか"]
       },
       "tip": "Lo khi xem người khác làm việc nguy hiểm. はらはらする試合 = trận đấu nghẹt thở."
@@ -7233,7 +7233,7 @@
         "vi": "Học kỹ nên tôi giải bài thi trôi chảy.",
         "choices": ["ふらふら", "うろうろ", "ぼんやり"]
       },
-      "similar": "かんたんに",
+      "similar": "スムーズに",
       "tip": "Đọc, viết, trả lời không vấp: すらすら読む. ぺらぺら chủ yếu cho nói ngoại ngữ."
     },
     {
@@ -7326,7 +7326,7 @@
         "vi": "Ngủ gà ngủ gật trên tàu nên tôi bị lỡ ga cần xuống.",
         "choices": ["ぴったり", "ぎっしり", "ぴかぴか"]
       },
-      "similar": "あさくねむる",
+      "similar": "いねむりする",
       "tip": "Ngủ chập chờn, ngủ gật. ぐっすり = ngủ say (N4)."
     },
     {
@@ -7548,7 +7548,7 @@
         "vi": "Cửa hàng tiện lợi này mở cả đêm khuya nên rất tiện.",
         "choices": ["ちょくご", "たいはん", "なかば"]
       },
-      "similar": "夜中",
+      "similar": "よなか",
       "tip": "Khoảng sau 0 giờ. 深夜バス = xe buýt đêm. Ngược: 早朝 (sáng sớm)."
     },
     {
@@ -7688,7 +7688,7 @@
       "group": "time-quantity",
       "pos": "noun",
       "hanViet": "đồng thời",
-      "meaning": "cùng lúc, đồng thời",
+      "meaning": "cùng một lúc, đồng thời",
       "example": {
         "ja": "二人は[[どうじ]]にゴールに入った。",
         "vi": "Hai người về đích cùng lúc.",

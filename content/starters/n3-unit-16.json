@@ -1487,7 +1487,7 @@
         "prompt": "毎日ノートに書くのは[[面倒]]だが、続ければ力がつく。",
         "options": ["めんとう", "めんど", "めいどう", "めんどう"],
         "answer": [3],
-        "explain": "面倒（めんどう）: phiền phức, mất công. 倒 đọc とう, trong từ này đổi thành どう. Câu: Ngày nào cũng ghi vào vở thì mất công, nhưng nếu tiếp tục sẽ giỏi lên. めんとう không có dấu đục; めんど thiếu trường âm (chỉ là cách nói tắt めんどい trong văn nói); めいどう sai âm 面.",
+        "explain": "面倒（めんどう）: phiền phức, mất công. 倒 đọc とう, trong từ này đổi thành どう. Câu: Ngày nào cũng ghi vào vở thì mất công, nhưng nếu tiếp tục sẽ giỏi lên. めんとう không có dấu đục; めんど thiếu trường âm; めいどう sai âm 面.",
         "points": 1,
         "tags": ["n3-unit-16", "jlpt:n3", "kanji-reading"]
       },
@@ -1575,7 +1575,7 @@
         "prompt": "出かける前に、（　　）に書いてある試験会場と入室の時間を、もう一度確かめた。",
         "options": ["解答用紙", "{受験票|じゅけんひょう}", "{選択肢|せんたくし}", "配点"],
         "answer": [1],
-        "explain": "{受験票|じゅけんひょう}: phiếu dự thi, có ghi nơi thi, giờ vào phòng. Câu: Trước khi ra khỏi nhà, tôi kiểm tra lại địa điểm thi và giờ vào phòng ghi trên phiếu dự thi. 解答用紙（かいとうようし）là phiếu trả lời, chỉ nhận ở phòng thi; {選択肢|せんたくし}là các phương án chọn; 配点 là số điểm của từng câu. Không cái nào ghi nơi thi và giờ vào phòng.",
+        "explain": "{受験票|じゅけんひょう}: phiếu dự thi, có ghi nơi thi, giờ vào phòng. Câu: Trước khi ra khỏi nhà, tôi kiểm tra lại địa điểm thi và giờ vào phòng ghi trên phiếu dự thi. 解答用紙（かいとうようし） là phiếu trả lời, chỉ nhận ở phòng thi; {選択肢|せんたくし} là các phương án chọn; 配点 là số điểm của từng câu. Không cái nào ghi nơi thi và giờ vào phòng.",
         "points": 1,
         "tags": ["n3-unit-16", "jlpt:n3", "contextual"]
       },
@@ -1586,7 +1586,7 @@
         "prompt": "正しい答えが分からないときは、はっきり違うものから消していく（　　）を使うといい。",
         "options": ["時間配分", "{下線|かせん}", "見当", "消去法"],
         "answer": [3],
-        "explain": "消去法（しょうきょほう）: phương pháp loại trừ. Câu: Khi không biết đáp án đúng, nên dùng cách loại trừ, gạch dần những phương án sai rõ ràng. 時間配分 là chia thời gian, không phải cách \"gạch dần\"; {下線|かせん}thì đi với 引く ({下線|かせん}を引く); 見当 đi với つける、つく (見当をつける). Chỉ 消去法 hợp với 消していく và đi với 使う.",
+        "explain": "消去法（しょうきょほう）: phương pháp loại trừ. Câu: Khi không biết đáp án đúng, nên dùng cách loại trừ, gạch dần những phương án sai rõ ràng. 時間配分 là chia thời gian, không phải cách \"gạch dần\"; {下線|かせん} thì đi với 引く ({下線|かせん}を引く); 見当 đi với つける、つく (見当をつける). Chỉ 消去法 hợp với 消していく và đi với 使う.",
         "points": 1,
         "tags": ["n3-unit-16", "jlpt:n3", "contextual"]
       },
@@ -1619,7 +1619,7 @@
         "prompt": "Ｎ３に合格するには、合計点だけでなく、三つの得点区分でそれぞれ（　　）１９点は取らなければならない。",
         "options": ["せいぜい", "少なくとも", "{比較的|ひかくてき}", "めったに"],
         "answer": [1],
-        "explain": "少なくとも: ít nhất là. Câu: Để đỗ N3, không chỉ tổng điểm mà mỗi phần trong ba phần điểm cũng phải đạt ít nhất 19 điểm (điểm tối thiểu của mỗi phần là 19/60). せいぜい (cùng lắm là) nói mức tối đa, trái nghĩa; {比較的|ひかくてき}(tương đối) không đi với con số bắt buộc; めったに phải đi với phủ định (めったに〜ない).",
+        "explain": "少なくとも: ít nhất là. Câu: Để đỗ N3, không chỉ tổng điểm mà mỗi phần trong ba phần điểm cũng phải đạt ít nhất 19 điểm (điểm tối thiểu của mỗi phần là 19/60). せいぜい (cùng lắm là) nói mức tối đa, trái nghĩa; {比較的|ひかくてき} (tương đối) không đi với con số bắt buộc; めったに phải đi với phủ định (めったに〜ない).",
         "points": 1,
         "tags": ["n3-unit-16", "jlpt:n3", "contextual"]
       },
@@ -1630,7 +1630,7 @@
         "prompt": "{文章|ぶんしょう}の内容を正しく（　　）ためには、指示語が何を指しているかに注意するといい。",
         "options": ["聞き逃す", "見落とす", "当てはまる", "読み取る"],
         "answer": [3],
-        "explain": "読み取る（よみとる）: đọc hiểu được, nắm được ý. Câu: Để nắm đúng nội dung bài văn, nên chú ý từ chỉ thị đang chỉ cái gì. 聞き逃す（ききのがす）là nghe sót, nói về nghe, không phải đọc; 見落とす là bỏ sót, không ai cố \"bỏ sót đúng\" (正しく見落とす là vô lý); 当てはまる là tự động từ \"phù hợp với\", không nhận tân ngữ 内容を.",
+        "explain": "読み取る（よみとる）: đọc hiểu được, nắm được ý. Câu: Để nắm đúng nội dung bài văn, nên chú ý từ chỉ thị đang chỉ cái gì. 聞き逃す（ききのがす） là nghe sót, nói về nghe, không phải đọc; 見落とす là bỏ sót, không ai cố \"bỏ sót đúng\" (正しく見落とす là vô lý); 当てはまる là tự động từ \"phù hợp với\", không nhận tân ngữ 内容を.",
         "points": 1,
         "tags": ["n3-unit-16", "jlpt:n3", "contextual"]
       },

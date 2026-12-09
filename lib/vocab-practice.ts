@@ -70,14 +70,29 @@ function sensesOf(meaning: string) {
     .filter(Boolean);
 }
 
-// Two words that share a sense (準備 and 用意 are both "chuẩn bị") or that name each other as
-// synonyms would both be right, so neither is a wrong option for the other.
+// The synonym questions offer a word's `similar`, or its reading when it has none.
+function synonymValue(item: JlptVocab) {
+  return item.similar ?? item.reading;
+}
+
+// One synonym holding the other (おなかがいっぱい and いっぱい, 自分で勉強する and 勉強する)
+// reads as the same answer; values under three characters (だい) match too much by chance.
+function sharesSynonym(item: JlptVocab, other: JlptVocab) {
+  const [a, b] = [synonymValue(item), synonymValue(other)];
+  const shorter = a.length <= b.length ? a : b;
+  return [...shorter].length >= 3 && (a.includes(b) || b.includes(a));
+}
+
+// Two words that share a sense (準備 and 用意 are both "chuẩn bị"), that name each other as
+// synonyms or whose synonyms overlap would both be right, so neither is a wrong option for the
+// other.
 function isNearSynonym(item: JlptVocab, other: JlptVocab) {
   const senses = new Set(sensesOf(item.meaning));
   return (
     sensesOf(other.meaning).some((sense) => senses.has(sense)) ||
     Boolean(item.similar?.includes(other.reading)) ||
-    Boolean(other.similar?.includes(item.reading))
+    Boolean(other.similar?.includes(item.reading)) ||
+    sharesSynonym(item, other)
   );
 }
 
@@ -154,7 +169,7 @@ function buildQuestion(
       return null;
     }
     const wrong = othersFirst(item, pool, random)
-      .map((other) => other.similar ?? other.reading)
+      .map(synonymValue)
       .filter((value) => value !== item.reading);
     const choice = choose(item.similar, wrong, random);
     return choice && { id, kind, item, prompt: item.reading, ...choice };
