@@ -1,0 +1,2107 @@
+{
+  "id": "n3-unit-06",
+  "title": "N3 · Bài 6 – Công việc và nơi làm việc",
+  "titleJa": "第６課　仕事と職場",
+  "summary": "Đọc tin tuyển dụng và đi phỏng vấn làm thêm, nhận việc qua email của cấp trên, báo cáo tiến độ, xin nghỉ phép và thanh toán chi phí; luyện 8 mẫu từ 〜として đến 〜てからでないと.",
+  "order": 6,
+  "courseId": "n3-unit",
+  "isSample": true,
+  "content": {
+    "schemaVersion": 1,
+    "vocab": [
+      {
+        "id": "word-1",
+        "jp": "うちあわせ",
+        "kanji": "打ち合わせ",
+        "romaji": "uchiawase",
+        "vi": "buổi trao đổi, bàn bạc công việc (nhỏ, trước khi làm); 打ち合わせをする",
+        "image": "/icons/vocab/busts-in-silhouette.svg",
+        "audio": null
+      },
+      {
+        "id": "word-2",
+        "jp": "ほうこくしょ",
+        "kanji": "報告書",
+        "romaji": "houkokusho",
+        "vi": "bản báo cáo (viết); 報告書を書く、報告書を出す",
+        "image": "/icons/vocab/memo.svg",
+        "audio": null
+      },
+      {
+        "id": "word-3",
+        "jp": "きかく",
+        "kanji": "企画",
+        "romaji": "kikaku",
+        "vi": "kế hoạch, dự án đề xuất (sự kiện, sản phẩm); {企画|きかく}する、{企画|きかく}書",
+        "audio": null
+      },
+      {
+        "id": "word-4",
+        "jp": "とりひきさき",
+        "kanji": "取引先",
+        "romaji": "torihikisaki",
+        "vi": "đối tác làm ăn, công ty khách hàng",
+        "audio": null
+      },
+      {
+        "id": "word-5",
+        "jp": "ぎょうむ",
+        "kanji": "業務",
+        "romaji": "gyoumu",
+        "vi": "công việc, nghiệp vụ (cách nói trang trọng)",
+        "audio": null
+      },
+      {
+        "id": "word-6",
+        "jp": "さぎょう",
+        "kanji": "作業",
+        "romaji": "sagyou",
+        "vi": "công việc, thao tác (làm bằng tay, theo từng bước); 作業する",
+        "audio": null
+      },
+      {
+        "id": "word-7",
+        "jp": "じむ",
+        "kanji": "事務",
+        "romaji": "jimu",
+        "vi": "công việc văn phòng, giấy tờ; 事務所: văn phòng",
+        "audio": null
+      },
+      {
+        "id": "word-8",
+        "jp": "えいぎょう",
+        "kanji": "営業",
+        "romaji": "eigyou",
+        "vi": "(công việc) kinh doanh, bán hàng; {営業|えいぎょう}部; {営業|えいぎょう}時間: giờ mở cửa",
+        "audio": null
+      },
+      {
+        "id": "word-9",
+        "jp": "ぶしょ",
+        "kanji": "部署",
+        "romaji": "busho",
+        "vi": "bộ phận, phòng ban trong công ty",
+        "audio": null
+      },
+      {
+        "id": "word-10",
+        "jp": "ないせん",
+        "kanji": "内線",
+        "romaji": "naisen",
+        "vi": "điện thoại nội bộ; {内線|ないせん}２０１番",
+        "audio": null
+      },
+      {
+        "id": "word-11",
+        "jp": "らいきゃく",
+        "kanji": "来客",
+        "romaji": "raikyaku",
+        "vi": "khách đến (công ty, nhà); 来客中: đang tiếp khách",
+        "audio": null
+      },
+      {
+        "id": "word-12",
+        "jp": "てはい",
+        "kanji": "手配",
+        "romaji": "tehai",
+        "vi": "sự sắp xếp, đặt trước (vé, xe, phòng); 手配する",
+        "audio": null
+      },
+      {
+        "id": "word-13",
+        "jp": "さくせい",
+        "kanji": "作成",
+        "romaji": "sakusei",
+        "vi": "sự soạn, lập (tài liệu, kế hoạch); 作成する",
+        "audio": null
+      },
+      {
+        "id": "word-14",
+        "jp": "すすみぐあい",
+        "kanji": "進み具合",
+        "romaji": "susumiguai",
+        "vi": "mức độ tiến triển, tiến độ (công việc)",
+        "audio": null
+      },
+      {
+        "id": "word-15",
+        "jp": "ほうれんそう",
+        "kanji": "報連相",
+        "romaji": "hourensou",
+        "vi": "báo cáo, liên lạc, bàn bạc (報告・{連絡|れんらく}・相談): nguyên tắc cơ bản ở công ty Nhật; đọc giống ほうれん草 (rau chân vịt)",
+        "audio": null
+      },
+      {
+        "id": "word-16",
+        "jp": "そとまわり",
+        "kanji": "外回り",
+        "romaji": "sotomawari",
+        "vi": "việc đi ra ngoài gặp khách, đi các nơi (của nhân viên kinh doanh)",
+        "audio": null
+      },
+      {
+        "id": "word-17",
+        "jp": "きゅうじん",
+        "kanji": "求人",
+        "romaji": "kyuujin",
+        "vi": "việc tuyển người; 求人情報、求人広告: tin tuyển dụng",
+        "audio": null
+      },
+      {
+        "id": "word-18",
+        "jp": "おうぼ",
+        "kanji": "応募",
+        "romaji": "oubo",
+        "vi": "sự ứng tuyển, đăng ký dự (tuyển dụng, cuộc thi); 〜に{応募|おうぼ}する",
+        "audio": null
+      },
+      {
+        "id": "word-19",
+        "jp": "りれきしょ",
+        "kanji": "履歴書",
+        "romaji": "rirekisho",
+        "vi": "sơ yếu lý lịch theo mẫu Nhật (có dán ảnh)",
+        "image": "/icons/vocab/page-facing-up.svg",
+        "audio": null
+      },
+      {
+        "id": "word-20",
+        "jp": "めんせつ",
+        "kanji": "面接",
+        "romaji": "mensetsu",
+        "vi": "buổi phỏng vấn; {面接|めんせつ}を受ける",
+        "audio": null
+      },
+      {
+        "id": "word-21",
+        "jp": "さいよう",
+        "kanji": "採用",
+        "romaji": "saiyou",
+        "vi": "sự tuyển dụng, nhận vào làm; {採用|さいよう}する／される; {不採用|ふさいよう}: không được nhận",
+        "audio": null
+      },
+      {
+        "id": "word-22",
+        "jp": "せいしゃいん",
+        "kanji": "正社員",
+        "romaji": "seishain",
+        "vi": "nhân viên chính thức (hợp đồng không thời hạn)",
+        "audio": null
+      },
+      {
+        "id": "word-23",
+        "jp": "ぼしゅう",
+        "kanji": "募集",
+        "romaji": "boshuu",
+        "vi": "sự tuyển, kêu gọi (người, ý kiến); {募集|ぼしゅう}する、{募集|ぼしゅう}中",
+        "audio": null
+      },
+      {
+        "id": "word-24",
+        "jp": "じょうけん",
+        "kanji": "条件",
+        "romaji": "jouken",
+        "vi": "điều kiện; {条件|じょうけん}に合う",
+        "audio": null
+      },
+      {
+        "id": "word-25",
+        "jp": "みけいけん",
+        "kanji": "未経験",
+        "romaji": "mikeiken",
+        "vi": "chưa có kinh nghiệm; 未経験の方も{歓迎|かんげい}: người chưa có kinh nghiệm cũng được",
+        "audio": null
+      },
+      {
+        "id": "word-26",
+        "jp": "しかく",
+        "kanji": "資格",
+        "romaji": "shikaku",
+        "vi": "chứng chỉ, bằng cấp; tư cách; 資格を取る",
+        "audio": null
+      },
+      {
+        "id": "word-27",
+        "jp": "きんむち",
+        "kanji": "勤務地",
+        "romaji": "kinmuchi",
+        "vi": "nơi làm việc (ghi trên tin tuyển dụng)",
+        "audio": null
+      },
+      {
+        "id": "word-28",
+        "jp": "しょくしゅ",
+        "kanji": "職種",
+        "romaji": "shokushu",
+        "vi": "loại công việc, vị trí (kinh doanh, kế toán…)",
+        "audio": null
+      },
+      {
+        "id": "word-29",
+        "jp": "シフト",
+        "romaji": "shifuto",
+        "vi": "ca làm (của nhân viên làm thêm); シフトに入る: vào ca",
+        "audio": null
+      },
+      {
+        "id": "word-30",
+        "jp": "しゅうしょく",
+        "kanji": "就職",
+        "romaji": "shuushoku",
+        "vi": "sự có việc làm, vào làm ở công ty; 〜に{就職|しゅうしょく}する; {就職|しゅうしょく}活動: đi tìm việc",
+        "audio": null
+      },
+      {
+        "id": "word-31",
+        "jp": "ちょうしょ",
+        "kanji": "長所",
+        "romaji": "chousho",
+        "vi": "điểm mạnh, ưu điểm (ngược lại: 短所 たんしょ); hay được hỏi khi phỏng vấn",
+        "audio": null
+      },
+      {
+        "id": "word-32",
+        "jp": "けいけんしゃ",
+        "kanji": "経験者",
+        "romaji": "keikensha",
+        "vi": "người đã có kinh nghiệm (làm việc đó)",
+        "audio": null
+      },
+      {
+        "id": "word-33",
+        "jp": "じきゅう",
+        "kanji": "時給",
+        "romaji": "jikyuu",
+        "vi": "lương theo giờ",
+        "image": "/icons/vocab/coin.svg",
+        "audio": null
+      },
+      {
+        "id": "word-34",
+        "jp": "やきん",
+        "kanji": "夜勤",
+        "romaji": "yakin",
+        "vi": "ca đêm, làm việc ban đêm",
+        "image": "/icons/vocab/night-with-stars.svg",
+        "audio": null
+      },
+      {
+        "id": "word-35",
+        "jp": "ゆうきゅうきゅうか",
+        "kanji": "有給休暇",
+        "romaji": "yuukyuukyuuka",
+        "vi": "nghỉ phép có lương (nói tắt: 有休、有給); ở Nhật làm đủ 6 tháng và đi làm từ 80% số ngày thì được ít nhất 10 ngày (người làm ít ngày trong tuần được ít hơn)",
+        "audio": null
+      },
+      {
+        "id": "word-36",
+        "jp": "てあて",
+        "kanji": "手当",
+        "romaji": "teate",
+        "vi": "phụ cấp; 通勤手当 (phụ cấp đi lại)、家族手当",
+        "audio": null
+      },
+      {
+        "id": "word-37",
+        "jp": "ざんぎょうだい",
+        "kanji": "残業代",
+        "romaji": "zangyoudai",
+        "vi": "tiền làm thêm giờ (theo luật Nhật, cao hơn lương thường ít nhất 25%)",
+        "audio": null
+      },
+      {
+        "id": "word-38",
+        "jp": "こうつうひ",
+        "kanji": "交通費",
+        "romaji": "koutsuuhi",
+        "vi": "tiền đi lại; 交通費支給: công ty trả tiền đi lại",
+        "audio": null
+      },
+      {
+        "id": "word-39",
+        "jp": "げっきゅう",
+        "kanji": "月給",
+        "romaji": "gekkyuu",
+        "vi": "lương tháng",
+        "audio": null
+      },
+      {
+        "id": "word-40",
+        "jp": "きゅうよ",
+        "kanji": "給与",
+        "romaji": "kyuuyo",
+        "vi": "tiền lương (cách nói trên giấy tờ, gồm cả phụ cấp); 給与{明細|めいさい}: bảng lương",
+        "image": "/icons/vocab/yen-banknote.svg",
+        "audio": null
+      },
+      {
+        "id": "word-41",
+        "jp": "しきゅう",
+        "kanji": "支給",
+        "romaji": "shikyuu",
+        "vi": "sự cấp, chi trả (công ty, cơ quan trả cho người nhận); 支給する／される",
+        "audio": null
+      },
+      {
+        "id": "word-42",
+        "jp": "しょうきゅう",
+        "kanji": "昇給",
+        "romaji": "shoukyuu",
+        "vi": "sự tăng lương; {昇給|しょうきゅう}する",
+        "audio": null
+      },
+      {
+        "id": "word-43",
+        "jp": "ボーナス",
+        "romaji": "boonasu",
+        "vi": "tiền thưởng; nhiều công ty trả vào mùa hè và cuối năm",
+        "audio": null
+      },
+      {
+        "id": "word-44",
+        "jp": "てどり",
+        "kanji": "手取り",
+        "romaji": "tedori",
+        "vi": "lương thực lĩnh (sau khi trừ thuế, bảo hiểm)",
+        "audio": null
+      },
+      {
+        "id": "word-45",
+        "jp": "きゅうじつしゅっきん",
+        "kanji": "休日出勤",
+        "romaji": "kyuujitsushukkin",
+        "vi": "việc đi làm vào ngày nghỉ; 休日出勤する",
+        "audio": null
+      },
+      {
+        "id": "word-46",
+        "jp": "けんしゅう",
+        "kanji": "研修",
+        "romaji": "kenshuu",
+        "vi": "khóa đào tạo, thời gian học việc; 新人{研修|けんしゅう}、{研修|けんしゅう}期間",
+        "audio": null
+      },
+      {
+        "id": "word-47",
+        "jp": "まかない",
+        "romaji": "makanai",
+        "vi": "bữa ăn cho nhân viên (ở quán ăn, nhà hàng)",
+        "audio": null
+      },
+      {
+        "id": "word-48",
+        "jp": "しゅうきゅうふつか",
+        "kanji": "週休二日",
+        "romaji": "shuukyuufutsuka",
+        "vi": "mỗi tuần nghỉ hai ngày; 週休二日制: chế độ nghỉ hai ngày một tuần",
+        "audio": null
+      },
+      {
+        "id": "word-49",
+        "jp": "せきにん",
+        "kanji": "責任",
+        "romaji": "sekinin",
+        "vi": "trách nhiệm; 責任を持つ、責任を取る、責任者",
+        "audio": null
+      },
+      {
+        "id": "word-50",
+        "jp": "まかせる",
+        "kanji": "任せる",
+        "romaji": "makaseru",
+        "vi": "giao phó, giao hẳn cho; 〜に…を任せる",
+        "audio": null
+      },
+      {
+        "id": "word-51",
+        "jp": "ひょうか",
+        "kanji": "評価",
+        "romaji": "hyouka",
+        "vi": "sự đánh giá; {評価|ひょうか}する／される、{評価|ひょうか}が高い",
+        "audio": null
+      },
+      {
+        "id": "word-52",
+        "jp": "しじ",
+        "kanji": "指示",
+        "romaji": "shiji",
+        "vi": "chỉ thị, hướng dẫn cách làm; 指示を出す、指示を受ける",
+        "audio": null
+      },
+      {
+        "id": "word-53",
+        "jp": "せいか",
+        "kanji": "成果",
+        "romaji": "seika",
+        "vi": "thành quả, kết quả đạt được; 成果を出す",
+        "audio": null
+      },
+      {
+        "id": "word-54",
+        "jp": "しょうしん",
+        "kanji": "昇進",
+        "romaji": "shoushin",
+        "vi": "sự thăng chức; {課長|かちょう}に{昇進|しょうしん}する",
+        "audio": null
+      },
+      {
+        "id": "word-55",
+        "jp": "やくわり",
+        "kanji": "役割",
+        "romaji": "yakuwari",
+        "vi": "vai trò, phần việc của mỗi người",
+        "audio": null
+      },
+      {
+        "id": "word-56",
+        "jp": "しんらい",
+        "kanji": "信頼",
+        "romaji": "shinrai",
+        "vi": "sự tin cậy, tín nhiệm; 信頼する／される",
+        "audio": null
+      },
+      {
+        "id": "word-57",
+        "jp": "たよる",
+        "kanji": "頼る",
+        "romaji": "tayoru",
+        "vi": "dựa vào, trông cậy vào; 〜に頼る",
+        "audio": null
+      },
+      {
+        "id": "word-58",
+        "jp": "かいぜん",
+        "kanji": "改善",
+        "romaji": "kaizen",
+        "vi": "sự cải thiện, cải tiến; {改善|かいぜん}する",
+        "audio": null
+      },
+      {
+        "id": "word-59",
+        "jp": "のうりょく",
+        "kanji": "能力",
+        "romaji": "nouryoku",
+        "vi": "năng lực",
+        "audio": null
+      },
+      {
+        "id": "word-60",
+        "jp": "ひきうける",
+        "kanji": "引き受ける",
+        "romaji": "hikiukeru",
+        "vi": "nhận lời làm (việc người khác nhờ, giao)",
+        "audio": null
+      },
+      {
+        "id": "word-61",
+        "jp": "とりくむ",
+        "kanji": "取り組む",
+        "romaji": "torikumu",
+        "vi": "bắt tay vào, dốc sức giải quyết; 〜に取り組む",
+        "audio": null
+      },
+      {
+        "id": "word-62",
+        "jp": "はんせい",
+        "kanji": "反省",
+        "romaji": "hansei",
+        "vi": "sự tự kiểm điểm, nhìn lại lỗi của mình; {反省|はんせい}する",
+        "audio": null
+      },
+      {
+        "id": "word-63",
+        "jp": "くろう",
+        "kanji": "苦労",
+        "romaji": "kurou",
+        "vi": "sự vất vả, khó nhọc; 苦労する",
+        "audio": null
+      },
+      {
+        "id": "word-64",
+        "jp": "つとめる",
+        "kanji": "務める",
+        "romaji": "tsutomeru",
+        "vi": "đảm nhiệm (vai trò, chức vụ): {司会|しかい}を務める; khác 勤める (làm việc ở công ty) và 努める (cố gắng)",
+        "audio": null
+      },
+      {
+        "id": "word-65",
+        "jp": "じょうし",
+        "kanji": "上司",
+        "romaji": "joushi",
+        "vi": "cấp trên",
+        "audio": null
+      },
+      {
+        "id": "word-66",
+        "jp": "ぶか",
+        "kanji": "部下",
+        "romaji": "buka",
+        "vi": "cấp dưới",
+        "audio": null
+      },
+      {
+        "id": "word-67",
+        "jp": "どうりょう",
+        "kanji": "同僚",
+        "romaji": "douryou",
+        "vi": "đồng nghiệp (cùng chỗ làm)",
+        "audio": null
+      },
+      {
+        "id": "word-68",
+        "jp": "しんじん",
+        "kanji": "新人",
+        "romaji": "shinjin",
+        "vi": "người mới (vào công ty, vào nghề)",
+        "image": "/icons/vocab/japanese-symbol-for-beginner.svg",
+        "audio": null
+      },
+      {
+        "id": "word-69",
+        "jp": "たいしょく",
+        "kanji": "退職",
+        "romaji": "taishoku",
+        "vi": "sự nghỉ việc, thôi việc; 退職する; 定年退職: nghỉ hưu",
+        "audio": null
+      },
+      {
+        "id": "word-70",
+        "jp": "てんきん",
+        "kanji": "転勤",
+        "romaji": "tenkin",
+        "vi": "sự chuyển nơi làm việc (sang chi nhánh, thành phố khác của cùng công ty); 転勤する",
+        "audio": null
+      },
+      {
+        "id": "word-71",
+        "jp": "せんぱい",
+        "kanji": "先輩",
+        "romaji": "senpai",
+        "vi": "đàn anh, đàn chị (vào trước mình)",
+        "audio": null
+      },
+      {
+        "id": "word-72",
+        "jp": "こうはい",
+        "kanji": "後輩",
+        "romaji": "kouhai",
+        "vi": "đàn em (vào sau mình)",
+        "audio": null
+      },
+      {
+        "id": "word-73",
+        "jp": "かちょう",
+        "kanji": "課長",
+        "romaji": "kachou",
+        "vi": "trưởng phòng, trưởng ban (dưới 部長)",
+        "audio": null
+      },
+      {
+        "id": "word-74",
+        "jp": "かかりちょう",
+        "kanji": "係長",
+        "romaji": "kakarichou",
+        "vi": "trưởng nhóm (dưới {課長|かちょう})",
+        "audio": null
+      },
+      {
+        "id": "word-75",
+        "jp": "しょくば",
+        "kanji": "職場",
+        "romaji": "shokuba",
+        "vi": "nơi làm việc, chỗ làm",
+        "audio": null
+      },
+      {
+        "id": "word-76",
+        "jp": "いどう",
+        "kanji": "異動",
+        "romaji": "idou",
+        "vi": "sự chuyển bộ phận, đổi vị trí trong công ty; {異動|いどう}する",
+        "audio": null
+      },
+      {
+        "id": "word-77",
+        "jp": "にゅうしゃ",
+        "kanji": "入社",
+        "romaji": "nyuusha",
+        "vi": "sự vào làm ở công ty; 入社する",
+        "audio": null
+      },
+      {
+        "id": "word-78",
+        "jp": "ていねん",
+        "kanji": "定年",
+        "romaji": "teinen",
+        "vi": "tuổi nghỉ hưu do công ty quy định (luật Nhật: không dưới 60; công ty phải cho người muốn làm tiếp được làm đến 65)",
+        "audio": null
+      },
+      {
+        "id": "word-79",
+        "jp": "ほんしゃ",
+        "kanji": "本社",
+        "romaji": "honsha",
+        "vi": "trụ sở chính (của công ty)",
+        "image": "/icons/vocab/office-building.svg",
+        "audio": null
+      },
+      {
+        "id": "word-80",
+        "jp": "そうべつかい",
+        "kanji": "送別会",
+        "romaji": "soubetsukai",
+        "vi": "tiệc chia tay (người nghỉ việc, chuyển đi)",
+        "audio": null
+      },
+      {
+        "id": "word-81",
+        "jp": "しんせい",
+        "kanji": "申請",
+        "romaji": "shinsei",
+        "vi": "sự xin (phép, thanh toán…) bằng giấy tờ; {申請|しんせい}する、{申請書|しんせいしょ}",
+        "audio": null
+      },
+      {
+        "id": "word-82",
+        "jp": "しょうにん",
+        "kanji": "承認",
+        "romaji": "shounin",
+        "vi": "sự phê duyệt, chấp thuận; {承認|しょうにん}する、{承認|しょうにん}をもらう",
+        "audio": null
+      },
+      {
+        "id": "word-83",
+        "jp": "けいひ",
+        "kanji": "経費",
+        "romaji": "keihi",
+        "vi": "chi phí cho công việc (công ty chi trả)",
+        "image": "/icons/vocab/receipt.svg",
+        "audio": null
+      },
+      {
+        "id": "word-84",
+        "jp": "きじつ",
+        "kanji": "期日",
+        "romaji": "kijitsu",
+        "vi": "ngày hạn đã định; 期日までに{提出|ていしゅつ}する",
+        "audio": null
+      },
+      {
+        "id": "word-85",
+        "jp": "とどけ",
+        "kanji": "届け",
+        "romaji": "todoke",
+        "vi": "đơn trình báo (nộp cho công ty, cơ quan); 欠勤{届|とどけ}、{休暇|きゅうか}{届|とどけ}",
+        "audio": null
+      },
+      {
+        "id": "word-86",
+        "jp": "きにゅう",
+        "kanji": "記入",
+        "romaji": "kinyuu",
+        "vi": "sự điền vào (giấy tờ); 記入する",
+        "audio": null
+      },
+      {
+        "id": "word-87",
+        "jp": "はんこ",
+        "romaji": "hanko",
+        "vi": "con dấu; はんこを押す: đóng dấu",
+        "audio": null
+      },
+      {
+        "id": "word-88",
+        "jp": "しゅっきん",
+        "kanji": "出勤",
+        "romaji": "shukkin",
+        "vi": "sự đi làm, có mặt ở chỗ làm; 出勤する",
+        "audio": null
+      },
+      {
+        "id": "word-89",
+        "jp": "たいきん",
+        "kanji": "退勤",
+        "romaji": "taikin",
+        "vi": "sự tan làm, rời chỗ làm; 退勤する",
+        "audio": null
+      },
+      {
+        "id": "word-90",
+        "jp": "タイムカード",
+        "romaji": "taimukaado",
+        "vi": "thẻ chấm công",
+        "audio": null
+      },
+      {
+        "id": "word-91",
+        "jp": "けいり",
+        "kanji": "経理",
+        "romaji": "keiri",
+        "vi": "kế toán (công việc, phòng); 経理部",
+        "audio": null
+      },
+      {
+        "id": "word-92",
+        "jp": "そうむ",
+        "kanji": "総務",
+        "romaji": "soumu",
+        "vi": "hành chính tổng hợp; {総務|そうむ}部: lo thiết bị, sự kiện, giấy tờ chung của công ty",
+        "audio": null
+      },
+      {
+        "id": "word-93",
+        "jp": "じんじ",
+        "kanji": "人事",
+        "romaji": "jinji",
+        "vi": "nhân sự; 人事部",
+        "audio": null
+      },
+      {
+        "id": "word-94",
+        "jp": "てつづき",
+        "kanji": "手続き",
+        "romaji": "tetsuzuki",
+        "vi": "thủ tục; 手続きをする",
+        "audio": null
+      },
+      {
+        "id": "word-95",
+        "jp": "はんきゅう",
+        "kanji": "半休",
+        "romaji": "hankyuu",
+        "vi": "nghỉ nửa ngày (buổi sáng hoặc buổi chiều)",
+        "audio": null
+      },
+      {
+        "id": "word-96",
+        "jp": "じょうげん",
+        "kanji": "上限",
+        "romaji": "jougen",
+        "vi": "mức tối đa, giới hạn trên; 一日５００円が上限",
+        "audio": null
+      }
+    ],
+    "grammar": [
+      {
+        "id": "in-role",
+        "pattern": "〜として",
+        "vi": "Với tư cách là …",
+        "explain": "Cách nối: N + として; N + としての + N (店員としての経験); N + としては. Nghĩa: với tư cách, vai trò, danh nghĩa là …; cho biết người hay vật đứng ở vị trí nào khi làm việc gì: 正社員として働く、代表としてあいさつする. Khác 〜にとって: にとって nêu người đứng ở phía nào để đánh giá, vế sau thường là nhận xét (新人にとって難しい仕事: việc khó đối với người mới); として nói vai trò khi hành động. Không nói 新人として難しい với nghĩa \"khó đối với người mới\". Chú ý: 一人として〜ない (không một ai …) là cách dùng khác. Dùng cả khi nói lẫn viết.",
+        "examples": [
+          {
+            "jp": "四月から、正社員としてこの会社で働いています。",
+            "vi": "Từ tháng Tư tôi làm việc ở công ty này với tư cách nhân viên chính thức.",
+            "audio": null
+          },
+          {
+            "jp": "{先輩|せんぱい}は、新人の教育係として、わたしの質問に何でも答えてくれる。",
+            "vi": "Với vai trò người kèm người mới, đàn chị trả lời mọi câu hỏi của tôi.",
+            "audio": null
+          },
+          {
+            "jp": "社長が{出張|しゅっちょう}中だったので、わたしが会社の代表として説明会であいさつした。",
+            "vi": "Giám đốc đang đi công tác nên tôi thay mặt công ty phát biểu ở buổi giới thiệu.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "about-topic",
+        "pattern": "〜について",
+        "vi": "Về (chủ đề) …",
+        "explain": "Cách nối: N + について; N + についての + N (仕事についての質問). Nghĩa: về, nói đến nội dung gì; đi với động từ nói, viết, nghĩ, hỏi, tìm hiểu (話す、説明する、考える、調べる、質問する). Chỉ nêu nội dung của việc nói hay nghĩ, không dùng cho đối tượng của hành động hay thái độ: không nói 客について親切にする (phải là 客に親切にする). Định ngữ là についての N, không nói について N. Khác 〜に関して: nghĩa gần như nhau, nhưng に関して trang trọng hơn, hay gặp trong thông báo, văn bản công việc; について dùng rộng, cả khi nói chuyện hằng ngày. Dùng cả khi nói lẫn viết.",
+        "examples": [
+          {
+            "jp": "有給{休暇|きゅうか}の取り方について、人事の人に説明してもらった。",
+            "vi": "Tôi được người bên nhân sự giải thích về cách xin nghỉ phép có lương.",
+            "audio": null
+          },
+          {
+            "jp": "新しい{企画|きかく}について、来週の打ち合わせで話し合いましょう。",
+            "vi": "Về dự án mới, chúng ta hãy bàn ở buổi trao đổi tuần sau.",
+            "audio": null
+          },
+          {
+            "jp": "{履歴書|りれきしょ}の書き方について、{先輩|せんぱい}にいろいろ教えてもらった。",
+            "vi": "Tôi được đàn anh chỉ cho nhiều điều về cách viết sơ yếu lý lịch.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "regarding",
+        "pattern": "〜に関して／〜に関する",
+        "vi": "Liên quan đến … (trang trọng)",
+        "explain": "Cách nối: N + に関して (+ động từ); N + に関する + N; N + に関しての + N; N + に関しては (nêu chủ đề). Nghĩa: liên quan đến, về …; gần nghĩa 〜について nhưng trang trọng hơn, hay gặp trong thông báo, email công việc, tin tức. Dạng bổ nghĩa danh từ に関する N gọn hơn についての N nên hay gặp ở tiêu đề, văn bản (給与に関するお問い合わせ). Khi nói chuyện thân mật hằng ngày, について tự nhiên hơn. Chủ yếu dùng khi viết hoặc nói trang trọng.",
+        "examples": [
+          {
+            "jp": "給与に関するご質問は、人事部までお問い合わせください。",
+            "vi": "Mọi câu hỏi liên quan đến tiền lương xin liên hệ phòng nhân sự.",
+            "audio": null
+          },
+          {
+            "jp": "新しい勤務時間に関して、ご意見があれば、今週中にお知らせください。",
+            "vi": "Nếu có ý kiến về giờ làm việc mới, xin cho biết trong tuần này.",
+            "audio": null
+          },
+          {
+            "jp": "{個人|こじん}情報に関する書類は、{机|つくえ}の上に置いたままにしないでください。",
+            "vi": "Xin đừng để giấy tờ liên quan đến thông tin cá nhân nằm trên bàn.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "on-occasion",
+        "pattern": "〜際(に)",
+        "vi": "Khi, vào dịp … (trang trọng)",
+        "explain": "Cách nối: Vる／Vた + 際(に); N + の + 際(に); この際 (nhân dịp này). Đọc là さい. Nghĩa: khi, vào lúc làm việc gì; cách nói trang trọng của とき, hay gặp trong thông báo, hướng dẫn, lời nói lịch sự với khách (お帰りの際は…). Vる際: lúc sắp làm hoặc đang làm; Vた際: sau khi đã làm (来日した際に…). Khác 〜とき (N4): とき đi được với mọi từ loại và mọi tình huống (寒いとき、子どものとき、{暇|ひま}なとき); 際 chỉ đi sau động từ và danh từ chỉ hành động hay dịp cụ thể, không đi sau tính từ hay danh từ chỉ trạng thái, thời kỳ: không nói 寒い際、子どもの際. Hay đi với lời yêu cầu, hướng dẫn. Chủ yếu dùng khi viết hoặc nói trang trọng.",
+        "examples": [
+          {
+            "jp": "会社を休む際は、朝九時までに必ず{上司|じょうし}に{連絡|れんらく}してください。",
+            "vi": "Khi nghỉ làm, nhất định phải báo cho cấp trên trước 9 giờ sáng.",
+            "audio": null
+          },
+          {
+            "jp": "経費を{精算|せいさん}する際には、{領収書|りょうしゅうしょ}をつけて{申請|しんせい}してください。",
+            "vi": "Khi thanh toán chi phí công việc, xin nộp đơn kèm hóa đơn.",
+            "audio": null
+          },
+          {
+            "jp": "退社の際は、パソコンの{電源|でんげん}を切って、窓を閉めてください。",
+            "vi": "Khi ra về, xin tắt máy tính và đóng cửa sổ.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "in-doing",
+        "pattern": "〜上で",
+        "vi": "Sau khi … rồi mới …; trong việc …",
+        "explain": "Hai cách dùng, phân biệt bằng thể đứng trước. (1) Vた + 上で (N + の + 上で: 相談の上で): làm xong việc trước rồi dựa vào đó mới làm việc sau; việc trước là bước cần thiết, việc sau thường là quyết định hay hành động có chủ ý: よく考えた上で決める. Khác Vてから (N4): てから chỉ thứ tự trước sau, dùng cho mọi hành động (ご飯を食べてから寝る); không nói ご飯を食べた上で寝る. (2) Vる + 上で (N + の + 上で: 仕事の上で): trong việc, khi làm việc gì; vế sau thường là 大切だ、必要だ、役に立つ、注意する. Đọc là うえで. Hay dùng khi nói chuyện công việc và trong văn viết.",
+        "examples": [
+          {
+            "jp": "{条件|じょうけん}をよく確認した上で、{応募|おうぼ}するかどうか決めてください。",
+            "vi": "Hãy xem kỹ điều kiện rồi mới quyết định có ứng tuyển hay không.",
+            "audio": null
+          },
+          {
+            "jp": "{上司|じょうし}と相談した上で、{改|あらた}めてお返事いたします。",
+            "vi": "Tôi sẽ bàn với cấp trên rồi trả lời lại anh chị sau.",
+            "audio": null
+          },
+          {
+            "jp": "日本の会社で働く上で、{敬語|けいご}の使い方を覚えることは大切だ。",
+            "vi": "Khi làm việc ở công ty Nhật, việc nắm cách dùng kính ngữ là quan trọng.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "cannot-afford",
+        "pattern": "〜わけにはいかない",
+        "vi": "Không thể … (vì trách nhiệm, hoàn cảnh)",
+        "explain": "Cách nối: Vる + わけにはいかない (không thể làm); Vない + わけにはいかない (không thể không làm, buộc phải làm). Nghĩa: không phải không có khả năng, mà vì trách nhiệm, lẽ thường hay quan hệ với người khác nên không thể làm như vậy. Thường nói về hành động của chính người nói. Khác 〜ことができない／thể khả năng: nói không có khả năng hoặc điều kiện (熱があって起きられない); わけにはいかない là vẫn làm được nhưng theo lẽ thì không được. Khác 〜わけがない (chắc chắn không, không lẽ nào) và 〜わけではない (không hẳn là). Khẩu ngữ còn nói 〜わけにいかない. Dùng cả khi nói lẫn viết.",
+        "examples": [
+          {
+            "jp": "明日は大事な会議があるので、少し熱があっても休むわけにはいかない。",
+            "vi": "Mai có cuộc họp quan trọng nên dù hơi sốt tôi cũng không thể nghỉ.",
+            "audio": null
+          },
+          {
+            "jp": "大事な取引先との約束だから、遅れるわけにはいかない。",
+            "vi": "Đây là cuộc hẹn với đối tác quan trọng nên không thể đến muộn.",
+            "audio": null
+          },
+          {
+            "jp": "{課長|かちょう}に{直接|ちょくせつ}頼まれたら、引き受けないわけにはいかない。",
+            "vi": "Trưởng phòng nhờ trực tiếp thì không thể không nhận.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "no-choice-but",
+        "pattern": "Vる＋しかない",
+        "vi": "Chỉ còn cách …",
+        "explain": "Cách nối: Vる + しかない. Nghĩa: không còn cách nào khác ngoài …, đành phải …; nói khi đã hết lựa chọn, đôi khi kèm quyết tâm (やるしかない: chỉ còn cách làm thôi). Khác N + しか〜ない (N4): Nしか〜ない là \"chỉ có N\", động từ phía sau ở thể phủ định (千円しかない、一人しか来なかった); Vる + しかない thì しかない đứng ngay sau thể từ điển của động từ. Không gắn vào thể ない hay thể た: không nói 行かないしかない、行ったしかない. Gần nghĩa 〜ほかない (trang trọng hơn, hay dùng khi viết). Dùng cả khi nói lẫn viết.",
+        "examples": [
+          {
+            "jp": "終電に間に合わなかったので、タクシーで帰るしかない。",
+            "vi": "Lỡ chuyến tàu cuối rồi nên chỉ còn cách về bằng taxi.",
+            "audio": null
+          },
+          {
+            "jp": "期日は明日だから、今夜残業して終わらせるしかない。",
+            "vi": "Hạn là ngày mai nên chỉ còn cách tối nay ở lại làm cho xong.",
+            "audio": null
+          },
+          {
+            "jp": "{面接|めんせつ}には落ちてしまったが、次の会社にまた{応募|おうぼ}するしかない。",
+            "vi": "Tôi trượt phỏng vấn rồi, giờ chỉ còn cách nộp đơn tiếp vào công ty khác.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "not-until",
+        "pattern": "〜てからでないと",
+        "vi": "Nếu chưa … thì không thể …",
+        "explain": "Cách nối: Vて + からでないと (からでなければ) + vế mang nghĩa không thể, không được (〜できない、〜分からない、無理だ、だめだ). Nghĩa: nếu chưa làm X thì không thể Y; X là điều kiện phải có trước. Khác Vてから (N4): てから chỉ thứ tự trước sau, vế sau là hành động bất kỳ; てからでないと nhấn mạnh \"phải làm X trước đã\", và vế sau mang nghĩa không thể, không được hoặc khó khăn (〜できない、〜分からない、無理だ、困る). Gần nghĩa 〜なければ…ない. Khẩu ngữ: 〜てからじゃないと. Dùng cả khi nói lẫn viết.",
+        "examples": [
+          {
+            "jp": "店長と相談してからでないと、シフトの変更はお約束できません。",
+            "vi": "Chưa bàn với cửa hàng trưởng thì tôi không thể hứa đổi ca được.",
+            "audio": null
+          },
+          {
+            "jp": "この件は、{課長|かちょう}に確認してからでないと、お返事できません。",
+            "vi": "Việc này phải hỏi trưởng phòng đã, chưa thể trả lời anh chị ngay.",
+            "audio": null
+          },
+          {
+            "jp": "実際に働いてみてからでないと、自分に合う仕事かどうかは分からない。",
+            "vi": "Chưa thực sự làm thử thì không biết công việc có hợp với mình không.",
+            "audio": null
+          }
+        ]
+      }
+    ],
+    "slides": [
+      {
+        "id": "title",
+        "type": "title",
+        "jp": "{第|だい}６{課|か}　仕事と職場",
+        "vi": "Bài 6 · Công việc và nơi làm việc"
+      },
+      {
+        "id": "office-1",
+        "type": "vocab",
+        "refs": ["word-1", "word-2", "word-3", "word-4", "word-5", "word-6", "word-7", "word-8"]
+      },
+      {
+        "id": "office-2",
+        "type": "vocab",
+        "refs": [
+          "word-9",
+          "word-10",
+          "word-11",
+          "word-12",
+          "word-13",
+          "word-14",
+          "word-15",
+          "word-16"
+        ]
+      },
+      {
+        "id": "job-1",
+        "type": "vocab",
+        "refs": [
+          "word-17",
+          "word-18",
+          "word-19",
+          "word-20",
+          "word-21",
+          "word-22",
+          "word-23",
+          "word-24"
+        ]
+      },
+      {
+        "id": "job-2",
+        "type": "vocab",
+        "refs": [
+          "word-25",
+          "word-26",
+          "word-27",
+          "word-28",
+          "word-29",
+          "word-30",
+          "word-31",
+          "word-32"
+        ]
+      },
+      {
+        "id": "pay-1",
+        "type": "vocab",
+        "refs": [
+          "word-33",
+          "word-34",
+          "word-35",
+          "word-36",
+          "word-37",
+          "word-38",
+          "word-39",
+          "word-40"
+        ]
+      },
+      {
+        "id": "pay-2",
+        "type": "vocab",
+        "refs": [
+          "word-41",
+          "word-42",
+          "word-43",
+          "word-44",
+          "word-45",
+          "word-46",
+          "word-47",
+          "word-48"
+        ]
+      },
+      {
+        "id": "duty-1",
+        "type": "vocab",
+        "refs": [
+          "word-49",
+          "word-50",
+          "word-51",
+          "word-52",
+          "word-53",
+          "word-54",
+          "word-55",
+          "word-56"
+        ]
+      },
+      {
+        "id": "duty-2",
+        "type": "vocab",
+        "refs": [
+          "word-57",
+          "word-58",
+          "word-59",
+          "word-60",
+          "word-61",
+          "word-62",
+          "word-63",
+          "word-64"
+        ]
+      },
+      {
+        "id": "people-1",
+        "type": "vocab",
+        "refs": [
+          "word-65",
+          "word-66",
+          "word-67",
+          "word-68",
+          "word-69",
+          "word-70",
+          "word-71",
+          "word-72"
+        ]
+      },
+      {
+        "id": "people-2",
+        "type": "vocab",
+        "refs": [
+          "word-73",
+          "word-74",
+          "word-75",
+          "word-76",
+          "word-77",
+          "word-78",
+          "word-79",
+          "word-80"
+        ]
+      },
+      {
+        "id": "form-1",
+        "type": "vocab",
+        "refs": [
+          "word-81",
+          "word-82",
+          "word-83",
+          "word-84",
+          "word-85",
+          "word-86",
+          "word-87",
+          "word-88"
+        ]
+      },
+      {
+        "id": "form-2",
+        "type": "vocab",
+        "refs": [
+          "word-89",
+          "word-90",
+          "word-91",
+          "word-92",
+          "word-93",
+          "word-94",
+          "word-95",
+          "word-96"
+        ]
+      },
+      {
+        "id": "kanji",
+        "type": "table",
+        "title": "Kanji của bài (1/2)",
+        "columns": ["Chữ và âm Hán Việt", "Từ", "Cách đọc"],
+        "rows": [
+          ["務 · Vụ", "業務、事務、務める", "ぎょうむ、じむ、つとめる"],
+          ["任 · Nhiệm", "任せる、責任", "まかせる、せきにん"],
+          ["責 · Trách", "責任、責める", "せきにん、せめる"],
+          ["職 · Chức", "職場、退職、職業", "しょくば、たいしょく、しょくぎょう"],
+          ["勤 · Cần", "出勤、夜勤、転勤", "しゅっきん、やきん、てんきん"],
+          ["努 · Nỗ", "努力、努める", "どりょく、つとめる"],
+          ["労 · Lao", "苦労、労働", "くろう、ろうどう"],
+          ["求 · Cầu", "求人、求める", "きゅうじん、もとめる"],
+          ["機 · Cơ", "機会、飛行機", "きかい、ひこうき"],
+          ["備 · Bị", "備える、予備", "そなえる、よび"],
+          ["給 · Cấp", "時給、月給、給与", "じきゅう、げっきゅう、きゅうよ"]
+        ]
+      },
+      {
+        "id": "kanji-2",
+        "type": "table",
+        "title": "Kanji của bài (2/2)",
+        "columns": ["Chữ và âm Hán Việt", "Từ", "Cách đọc"],
+        "rows": [
+          ["収 · Thu", "収入、年収", "しゅうにゅう、ねんしゅう"],
+          ["役 · Dịch", "役割、役に立つ", "やくわり、やくにたつ"],
+          ["係 · Hệ", "係長、関係", "かかりちょう、かんけい"],
+          ["組 · Tổ", "取り組む、番組", "とりくむ、ばんぐみ"],
+          ["申 · Thân", "申し込む、申す", "もうしこむ、もうす"],
+          ["告 · Cáo", "報告、広告", "ほうこく、こうこく"],
+          ["報 · Báo", "報告書、情報", "ほうこくしょ、じょうほう"],
+          ["件 · Kiện", "件名、用件", "けんめい、ようけん"],
+          ["際 · Tế", "実際、国際", "じっさい、こくさい"],
+          ["頼 · Lại", "頼む、頼る、信頼", "たのむ、たよる、しんらい"],
+          ["与 · Dữ", "与える、給与", "あたえる、きゅうよ"]
+        ]
+      },
+      {
+        "id": "slide-in-role",
+        "type": "grammar",
+        "ref": "in-role"
+      },
+      {
+        "id": "example-in-role",
+        "type": "example",
+        "ref": "in-role",
+        "reveal": true
+      },
+      {
+        "id": "slide-about-topic",
+        "type": "grammar",
+        "ref": "about-topic"
+      },
+      {
+        "id": "example-about-topic",
+        "type": "example",
+        "ref": "about-topic",
+        "reveal": true
+      },
+      {
+        "id": "slide-regarding",
+        "type": "grammar",
+        "ref": "regarding"
+      },
+      {
+        "id": "example-regarding",
+        "type": "example",
+        "ref": "regarding",
+        "reveal": true
+      },
+      {
+        "id": "slide-on-occasion",
+        "type": "grammar",
+        "ref": "on-occasion"
+      },
+      {
+        "id": "example-on-occasion",
+        "type": "example",
+        "ref": "on-occasion",
+        "reveal": true
+      },
+      {
+        "id": "slide-in-doing",
+        "type": "grammar",
+        "ref": "in-doing"
+      },
+      {
+        "id": "example-in-doing",
+        "type": "example",
+        "ref": "in-doing",
+        "reveal": true
+      },
+      {
+        "id": "slide-cannot-afford",
+        "type": "grammar",
+        "ref": "cannot-afford"
+      },
+      {
+        "id": "example-cannot-afford",
+        "type": "example",
+        "ref": "cannot-afford",
+        "reveal": true
+      },
+      {
+        "id": "slide-no-choice-but",
+        "type": "grammar",
+        "ref": "no-choice-but"
+      },
+      {
+        "id": "example-no-choice-but",
+        "type": "example",
+        "ref": "no-choice-but",
+        "reveal": true
+      },
+      {
+        "id": "slide-not-until",
+        "type": "grammar",
+        "ref": "not-until"
+      },
+      {
+        "id": "example-not-until",
+        "type": "example",
+        "ref": "not-until",
+        "reveal": true
+      },
+      {
+        "id": "contrast",
+        "type": "table",
+        "title": "Phân biệt các mẫu dễ nhầm",
+        "columns": ["Mẫu", "Ý chính", "Ví dụ"],
+        "rows": [
+          ["〜として", "Tư cách, vai trò khi làm việc gì", "正社員として働く"],
+          ["〜にとって", "Đứng ở phía ai mà đánh giá", "新人にとって難しい仕事"],
+          [
+            "〜について",
+            "Về nội dung (nói, nghĩ, hỏi); định ngữ: についての N",
+            "給与について質問する"
+          ],
+          [
+            "〜に関して／に関する N",
+            "Liên quan đến (trang trọng, văn viết)",
+            "給与に関するお問い合わせ"
+          ],
+          [
+            "〜際(に)",
+            "Khi (trang trọng); chỉ sau động từ, danh từ hành động",
+            "退社の際は{鍵|かぎ}を返す"
+          ],
+          ["〜とき", "Khi (trung tính, mọi từ loại)", "寒いとき／子どものとき"],
+          ["Vた上で", "Làm xong việc trước, dựa vào đó mới làm việc sau", "相談した上で決める"],
+          ["Vてから", "Chỉ thứ tự trước sau", "ご飯を食べてから寝る"],
+          [
+            "Vる／Vないわけにはいかない",
+            "Không thể làm／buộc phải làm (vì trách nhiệm, lẽ thường)",
+            "休むわけにはいかない"
+          ],
+          [
+            "Vられない／Vることができない",
+            "Không thể (vì khả năng, điều kiện)",
+            "熱があって起きられない"
+          ],
+          ["Vるしかない／Nしか〜ない", "Chỉ còn cách làm／chỉ có N", "歩くしかない／千円しかない"],
+          [
+            "Vてからでないと〜ない",
+            "Chưa làm X thì không thể Y",
+            "{承認|しょうにん}をもらってからでないと使えない"
+          ]
+        ]
+      },
+      {
+        "id": "reading-job",
+        "type": "table",
+        "title": "Đọc tin tuyển dụng: カフェ「もみじ」アルバイト{募集|ぼしゅう}",
+        "columns": ["仕事", "曜日", "時間", "時給", "{条件|じょうけん}"],
+        "rows": [
+          ["ホール（注文を取る・料理を運ぶ）", "月〜金", "11:00〜15:00", "1,500円", "週３日以上"],
+          [
+            "キッチン（料理を作る・{皿|さら}を洗う）",
+            "毎日",
+            "17:00〜22:00",
+            "1,550円",
+            "週２日以上"
+          ],
+          [
+            "朝の{準備|じゅんび}（パンを{焼|や}く・そうじ）",
+            "土・日",
+            "7:00〜11:00",
+            "1,600円",
+            "土日の両方"
+          ],
+          ["レジ", "月〜金", "15:00〜19:00", "1,500円", "週２日以上"]
+        ]
+      },
+      {
+        "id": "reading-job-notes",
+        "type": "note",
+        "title": "Tin tuyển dụng (tiếp): cách ứng tuyển và chế độ",
+        "body": "【{応募|おうぼ}の方法・注意】\n・{応募|おうぼ}は、写真をはった{履歴書|りれきしょ}を店に持ってくるか、メールで送ってください。\n・{面接|めんせつ}は、{応募|おうぼ}から一週間以内に、店で行います。\n・最初の１か月は{研修|けんしゅう}期間です。この間は、時給が５０円下がります。\n・交通費は、１日５００円まで支給します。\n・制服は店で貸します。黒いズボンと靴は、自分で用意してください。\n・まかないあり（１回３００円）。\n\nViệc nào hợp với lịch học của bạn? Tháng đầu lương giờ thế nào, tiền đi lại được trả tối đa bao nhiêu, và phải tự chuẩn bị gì?"
+      },
+      {
+        "id": "reading-bossmail",
+        "type": "note",
+        "title": "Đọc email: trưởng phòng giao việc",
+        "body": "件名：３月の新商品説明会について\nミンさん\nお疲れさまです。木村です。\n３月３日（水）の新商品説明会の{準備|じゅんび}を、ミンさんに任せたいと思います。\nまず、取引先に送る{案内|あんない}のメールを作って、今週の金曜日（２月２６日）までにわたしに見せてください。わたしが確認した上で、３月１日（月）に送ってもらいます。\n会場は、去年と同じ本社の会議室です。予約はもうしてあります。\n説明会で使う資料は、去年と同じく山本さんが作ります。\n分からないことがあれば、いつでも聞いてください。\n木村\n\nMinh phải làm gì trước, hạn ngày nào, và việc gì đã có người lo hoặc giữ nguyên như năm ngoái?"
+      },
+      {
+        "id": "reading-newcomer",
+        "type": "note",
+        "title": "Đọc bài viết: điều nhân viên mới học được",
+        "body": "一か月で学んだこと　　{営業|えいぎょう}部・グエン\n　入社して一か月がたちました。最初のころは、分からないことがあっても、忙しそうな{先輩|せんぱい}に聞くのは悪いと思って、自分で考えて仕事を進めていました。ところが、ある日、取引先に送る書類の数字を間違えてしまいました。{先輩|せんぱい}には「迷ったら、一人で決めないで、まず相談して」と言われました。\n　この経験から、仕事で大切なのは、一人で何とかすることではなく、早めに報告や相談をすることだと分かりました。今は、小さなことでも、{先輩|せんぱい}に確認してから進めるようにしています。\n\nLúc đầu Nguyễn làm việc thế nào, chuyện gì đã xảy ra, và bây giờ anh ấy thay đổi ra sao?"
+      },
+      {
+        "id": "dialogue",
+        "type": "dialogue",
+        "title": "Phỏng vấn làm thêm ở quán cà phê",
+        "reveal": false,
+        "lines": [
+          {
+            "speaker": "店長",
+            "jp": "では、{面接|めんせつ}を始めます。まず、{簡単|かんたん}に{自己紹介|じこしょうかい}をお願いします。",
+            "vi": "Vậy chúng ta bắt đầu phỏng vấn. Trước hết, em giới thiệu ngắn về mình nhé."
+          },
+          {
+            "speaker": "Hà",
+            "jp": "はい。ベトナムから来たハーと申します。今、日本語学校で勉強しています。",
+            "vi": "Vâng. Em tên là Hà, đến từ Việt Nam. Hiện em đang học ở trường tiếng Nhật."
+          },
+          {
+            "speaker": "店長",
+            "jp": "どうしてこの店に{応募|おうぼ}したんですか。",
+            "vi": "Vì sao em ứng tuyển vào quán này?"
+          },
+          {
+            "speaker": "Hà",
+            "jp": "国でもカフェの店員として働いていたので、その経験を生かしたいと思いました。",
+            "vi": "Ở quê em cũng từng làm nhân viên quán cà phê nên em muốn tận dụng kinh nghiệm đó."
+          },
+          {
+            "speaker": "店長",
+            "jp": "そうですか。キッチンの仕事なんですが、夜は何時まで働けますか。",
+            "vi": "Thế à. Việc ở trong bếp, buổi tối em làm được đến mấy giờ?"
+          },
+          {
+            "speaker": "Hà",
+            "jp": "学校が四時に終わるので、五時から十時まででしたら{大丈夫|だいじょうぶ}です。",
+            "vi": "Trường em tan lúc 4 giờ nên từ 5 giờ đến 10 giờ thì được ạ."
+          },
+          {
+            "speaker": "店長",
+            "jp": "最初の一か月は{研修|けんしゅう}なので、{先輩|せんぱい}の指示に{従|したが}って働いてもらいます。",
+            "vi": "Tháng đầu là thời gian đào tạo nên em sẽ làm theo hướng dẫn của các anh chị."
+          },
+          {
+            "speaker": "Hà",
+            "jp": "はい。一日も早く仕事を覚えられるように、がんばります。",
+            "vi": "Vâng. Em sẽ cố gắng để sớm nắm được công việc."
+          }
+        ]
+      },
+      {
+        "id": "dialogue-report",
+        "type": "dialogue",
+        "title": "Báo cáo tiến độ và xin nghỉ phép",
+        "reveal": false,
+        "lines": [
+          {
+            "speaker": "Minh",
+            "jp": "{課長|かちょう}、今、少しよろしいでしょうか。説明会の{準備|じゅんび}について、ご報告したいんですが。",
+            "vi": "Trưởng phòng, bây giờ anh có rảnh một chút không ạ? Em muốn báo cáo về việc chuẩn bị buổi giới thiệu."
+          },
+          {
+            "speaker": "課長",
+            "jp": "うん、どうぞ。",
+            "vi": "Ừ, em nói đi."
+          },
+          {
+            "speaker": "Minh",
+            "jp": "{案内|あんない}のメールは、きのう取引先に送りました。今、出席の返事を待っているところです。",
+            "vi": "Email mời em đã gửi cho các đối tác hôm qua. Giờ em đang chờ họ trả lời có tham dự không."
+          },
+          {
+            "speaker": "課長",
+            "jp": "分かった。返事が全部そろったら、人数を教えてね。",
+            "vi": "Được rồi. Khi nhận đủ trả lời thì báo anh số người nhé."
+          },
+          {
+            "speaker": "Minh",
+            "jp": "はい。それから、来月の十日から三日間、有給{休暇|きゅうか}を取りたいんですが……。",
+            "vi": "Vâng. Còn nữa, em muốn xin nghỉ phép ba ngày từ mùng 10 tháng sau…"
+          },
+          {
+            "speaker": "課長",
+            "jp": "いいよ。休む際は、自分の仕事をだれかに頼んでおいてね。",
+            "vi": "Được. Khi nghỉ thì nhớ nhờ ai đó làm phần việc của em nhé."
+          },
+          {
+            "speaker": "Minh",
+            "jp": "はい。山本さんと相談した上で、{申請書|しんせいしょ}を出します。",
+            "vi": "Vâng. Em sẽ bàn với chị Yamamoto rồi nộp đơn."
+          },
+          {
+            "speaker": "課長",
+            "jp": "うん。{申請書|しんせいしょ}は、わたしが{承認|しょうにん}してからでないと人事に回らないから、早めにね。",
+            "vi": "Ừ. Đơn phải được anh duyệt rồi mới chuyển sang phòng nhân sự được, nên nộp sớm nhé."
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "type": "quiz",
+        "ref": "u06-grammar-cannot-afford"
+      },
+      {
+        "id": "quiz-not-until",
+        "type": "quiz",
+        "ref": "u06-grammar-not-until"
+      },
+      {
+        "id": "listening",
+        "type": "note",
+        "title": "Nghe: chỉ thị của cấp trên, lý do thật và lời xin về sớm",
+        "body": "Ở bài này, câu nghe xoay quanh nơi làm việc. Khi nghe cấp trên dặn việc, chia ba nhóm: việc chưa làm được ngay (〜てからでないと…), việc làm trước (それまでに…) và việc không cần làm (〜から、いいよ). Khi nghe lý do, gạch đi những lý do người nói phủ nhận (〜からじゃないんだ、〜も{嫌|きら}いじゃない).\n\nỞ đề N3, {課題理解|かだいりかい} hỏi việc phải làm trước tiên; ポイント理解 hỏi lý do, cảm xúc; {発話表現|はつわひょうげん} hỏi câu mình nên nói trong một tình huống, chú ý ai làm việc gì (帰らせていただく là xin cho mình về); {即時応答|そくじおうとう} chọn câu đáp hợp nhất ngay sau một câu nói.",
+        "teacherNotes": "Bài có 4 câu nghe N3 (課題理解, ポイント理解, 発話表現, 即時応答). Kịch bản ở content/listening/n3-units.json; chép vào bài sau khi đã tạo audio."
+      }
+    ],
+    "questions": [
+      {
+        "id": "u06-reading-sekinin",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "このプロジェクトは、山田さんが[[責任]]を持って進めることになった。",
+        "options": ["せきじん", "せきにん", "しゃくにん", "せいにん"],
+        "answer": [1],
+        "explain": "責任（せきにん）: trách nhiệm. 責 đọc せき, 任 đọc にん. Câu: Dự án này sẽ do anh Yamada chịu trách nhiệm triển khai. せきじん thêm dấu đục cho にん; しゃくにん đọc 責 thành しゃく, không dùng trong từ này; せいにん đọc 責 thành せい, sai.",
+        "points": 1,
+        "tags": ["n3-unit-06", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u06-reading-kyuuyo",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "[[給与]]は、毎月２５日に銀行に{振|ふ}り込まれる。",
+        "options": ["きゅうよう", "きゅよ", "けいよ", "きゅうよ"],
+        "answer": [3],
+        "explain": "給与（きゅうよ）: tiền lương (cách nói trên giấy tờ). 給 đọc きゅう (trường âm), 与 đọc よ (âm ngắn). Câu: Lương được chuyển vào ngân hàng ngày 25 hằng tháng. きゅうよう kéo dài よ thành よう; きゅよ thiếu trường âm của きゅう; けいよ đọc 給 thành けい, sai.",
+        "points": 1,
+        "tags": ["n3-unit-06", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u06-reading-yakin",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "今週は[[夜勤]]が三日続いたので、週末はゆっくり休みたい。",
+        "options": ["やきん", "よきん", "やぎん", "よるきん"],
+        "answer": [0],
+        "explain": "夜勤（やきん）: ca đêm. 夜 đọc や (như 今夜 こんや), 勤 đọc きん. Câu: Tuần này làm ca đêm ba ngày liền nên cuối tuần tôi muốn nghỉ ngơi thoải mái. よきん đọc 夜 thành よ (âm Kun よ trong 夜中) nhưng từ này không đọc như vậy; やぎん thêm dấu đục; よるきん ghép âm Kun よる với きん, không có từ này.",
+        "points": 1,
+        "tags": ["n3-unit-06", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u06-reading-sonaete",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "来週の{面接|めんせつ}に[[備えて]]、よく聞かれる質問の答えを{練習|れんしゅう}している。",
+        "options": ["ととのえて", "そろえて", "そなえて", "かまえて"],
+        "answer": [2],
+        "explain": "備える（そなえる）: chuẩn bị sẵn, phòng bị cho việc sắp tới; 〜に備えて: để chuẩn bị cho …. Câu: Để chuẩn bị cho buổi phỏng vấn tuần sau, tôi đang luyện câu trả lời cho những câu hay bị hỏi. ととのえる ({整|ととの}える: sắp xếp gọn gàng), そろえる ({揃|そろ}える: gom đủ, làm cho đều) và かまえる ({構|かま}える: dựng lên, thủ thế) là từ khác, viết bằng chữ khác, không phải cách đọc của 備える.",
+        "points": 1,
+        "tags": ["n3-unit-06", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u06-reading-shokuba",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "新しい[[職場]]は、家から電車で二十分ぐらいの所にある。",
+        "options": ["しょくじょう", "しょくば", "しきば", "しょっば"],
+        "answer": [1],
+        "explain": "職場（しょくば）: nơi làm việc. 職 đọc しょく, 場 đọc âm Kun ば. Câu: Chỗ làm mới cách nhà khoảng 20 phút đi tàu. しょくじょう đọc 場 bằng âm On じょう (như 会場), không dùng trong từ này; しきば đọc 職 thành しき, sai; しょっば biến く thành âm ngắt, sai.",
+        "points": 1,
+        "tags": ["n3-unit-06", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u06-reading-tayotte",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "入社して三か月になるのに、まだ{先輩|せんぱい}に[[頼って]]ばかりいる。",
+        "options": ["たよって", "たのって", "よって", "らいって"],
+        "answer": [0],
+        "explain": "頼る（たよる）: dựa vào, trông cậy vào; thể て: 頼って. Câu: Vào công ty đã ba tháng rồi mà tôi vẫn cứ dựa vào đàn anh. Chữ 頼 còn đọc たの trong 頼む, nhưng thể て của 頼む là 頼んで, không có たのって; よって bỏ mất た; らいって dùng âm On らい (như 信頼), không dùng làm động từ.",
+        "points": 1,
+        "tags": ["n3-unit-06", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u06-write-kyuujin",
+        "type": "choice",
+        "instruction": "問題２　＿＿＿のことばを漢字で書くとき、最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "駅前のコンビニで、アルバイトの[[きゅうじん]]を見つけた。",
+        "options": ["救人", "球人", "求人", "求入"],
+        "answer": [2],
+        "explain": "きゅうじん = 求人: việc tuyển người. Câu: Tôi tìm thấy tin tuyển người làm thêm ở cửa hàng tiện lợi trước ga. 救 (Cứu: cứu giúp) và 球 (Cầu: quả bóng) cùng đọc きゅう và có phần 求, nhưng không dùng trong từ này; 入 (Nhập: vào) trông giống 人 nhưng hai nét ngược hướng.",
+        "points": 1,
+        "tags": ["n3-unit-06", "jlpt:n3", "orthography"]
+      },
+      {
+        "id": "u06-write-shinrai",
+        "type": "choice",
+        "instruction": "問題２　＿＿＿のことばを漢字で書くとき、最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "田中さんは仕事がていねいなので、みんなに[[しんらい]]されている。",
+        "options": ["信頼", "信頭", "信類", "信額"],
+        "answer": [0],
+        "explain": "しんらい = 信頼: sự tin cậy. Câu: Chị Tanaka làm việc cẩn thận nên được mọi người tin tưởng. Bốn chữ đều có 頁 bên phải; 頼 có 束 (bó) bên trái. 頭 (Đầu: cái đầu) có 豆 bên trái; 類 (Loại: loại) có 米 và 大; 額 (Ngạch: trán, số tiền) có 客. Không có từ 信頭、信類、信額.",
+        "points": 1,
+        "tags": ["n3-unit-06", "jlpt:n3", "orthography"]
+      },
+      {
+        "id": "u06-write-yakuwari",
+        "type": "choice",
+        "instruction": "問題２　＿＿＿のことばを漢字で書くとき、最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "打ち合わせの前に、一人一人の[[やくわり]]をはっきり決めておこう。",
+        "options": ["投割", "役害", "設割", "役割"],
+        "answer": [3],
+        "explain": "やくわり = 役割: vai trò, phần việc. Câu: Trước buổi trao đổi, hãy định rõ phần việc của từng người. 役 có bộ 彳 bên trái; 投 (Đầu: ném) có bộ 扌, 設 (Thiết: thiết lập) có bộ 言, cùng phần 殳 bên phải. 割 (Cát: chia) = 害 + 刂; 害 (Hại) thiếu 刂 nên không phải 割.",
+        "points": 1,
+        "tags": ["n3-unit-06", "jlpt:n3", "orthography"]
+      },
+      {
+        "id": "u06-write-gekkyuu",
+        "type": "choice",
+        "instruction": "問題２　＿＿＿のことばを漢字で書くとき、最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "新しい会社の[[げっきゅう]]は、前の会社より二万円高い。",
+        "options": ["月級", "月給", "月絵", "月拾"],
+        "answer": [1],
+        "explain": "げっきゅう = 月給: lương tháng. Câu: Lương tháng ở công ty mới cao hơn công ty cũ 20.000 yên. 級 (Cấp: cấp bậc, 上級) cùng đọc きゅう và cùng bộ 糸 nhưng bên phải là 及; 絵 (Hội: tranh) bên phải là 会; 拾 (Thập: nhặt) có bộ 扌 bên trái.",
+        "points": 1,
+        "tags": ["n3-unit-06", "jlpt:n3", "orthography"]
+      },
+      {
+        "id": "u06-word-mensetsu",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "来週、本屋のアルバイトの（　　）を受けることになった。",
+        "options": ["{履歴書|りれきしょ}", "求人", "給与", "{面接|めんせつ}"],
+        "answer": [3],
+        "explain": "{面接|めんせつ}（めんせつ）を受ける: dự phỏng vấn. Câu: Tuần sau tôi sẽ đi phỏng vấn làm thêm ở hiệu sách. {履歴書|りれきしょ} là thứ mình viết rồi nộp ({履歴書|りれきしょ}を出す), không 受ける; 求人 là việc cửa hàng tuyển người, người xin việc không 受ける; 給与 thì nói 給与をもらう.",
+        "points": 1,
+        "tags": ["n3-unit-06", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u06-word-yuukyuu",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "来月、国の家族に会いに帰るので、三日間（　　）を取るつもりだ。",
+        "options": ["残業代", "有給{休暇|きゅうか}", "{研修|けんしゅう}", "{昇給|しょうきゅう}"],
+        "answer": [1],
+        "explain": "有給{休暇|きゅうか}（ゆうきゅうきゅうか）を取る: xin nghỉ phép có lương. Câu: Tháng sau tôi về thăm gia đình nên định nghỉ phép ba ngày. 残業代 là tiền làm thêm giờ, không phải ngày nghỉ; {研修|けんしゅう} (đào tạo) thì nói {研修|けんしゅう}を受ける, và không phải việc để về quê; {昇給|しょうきゅう} là tăng lương, không 取る theo số ngày.",
+        "points": 1,
+        "tags": ["n3-unit-06", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u06-word-tehai",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "{出張|しゅっちょう}の{新幹線|しんかんせん}とホテルは、{総務|そうむ}部の人が（　　）してくれた。",
+        "options": ["手配", "作成", "記入", "{評価|ひょうか}"],
+        "answer": [0],
+        "explain": "手配（てはい）する: sắp xếp, đặt trước (vé, phòng). Câu: Vé tàu Shinkansen và khách sạn cho chuyến công tác do người phòng hành chính đặt giúp. 作成 là soạn tài liệu, không 作成 vé tàu hay khách sạn; 記入 là điền vào giấy tờ; {評価|ひょうか} là đánh giá, không hợp với vé và khách sạn.",
+        "points": 1,
+        "tags": ["n3-unit-06", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u06-word-makasete",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "{課長|かちょう}は、新しい{企画|きかく}を、入社二年目のわたしに（　　）くれた。",
+        "options": ["頼って", "備えて", "任せて", "務めて"],
+        "answer": [2],
+        "explain": "任せる（まかせる）: giao phó; 〜に…を任せる. Câu: Trưởng phòng đã giao dự án mới cho tôi, người mới vào công ty năm thứ hai. 頼る là mình dựa vào người khác (〜に頼る), không có tân ngữ {企画|きかく}を; 備える là chuẩn bị cho việc sắp tới (〜に備える); 務める là tự mình đảm nhiệm vai trò ({司会|しかい}を務める), không giao cho người khác.",
+        "points": 1,
+        "tags": ["n3-unit-06", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u06-word-koutsuuhi",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "家から会社までの（　　）は、一か月三万円まで会社から支給される。",
+        "options": ["残業代", "時給", "手取り", "交通費"],
+        "answer": [3],
+        "explain": "交通費（こうつうひ）: tiền đi lại. 家から会社までの交通費: tiền đi từ nhà đến công ty. Câu: Tiền đi lại từ nhà đến công ty được công ty trả tối đa 30.000 yên một tháng. 残業代 là tiền làm thêm giờ, 時給 là lương theo giờ, 手取り là lương thực lĩnh; không cái nào là \"tiền từ nhà đến công ty\".",
+        "points": 1,
+        "tags": ["n3-unit-06", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u06-word-taishoku",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "父は六十五歳で会社を（　　）して、今は{畑|はたけ}で野菜を作っている。",
+        "options": ["転勤", "{昇進|しょうしん}", "退職", "{異動|いどう}"],
+        "answer": [2],
+        "explain": "退職（たいしょく）: nghỉ việc; 会社を退職する. Câu: Bố tôi nghỉ việc ở công ty năm 65 tuổi, giờ trồng rau ngoài ruộng. 転勤 và {異動|いどう} là chuyển nơi làm hay bộ phận nhưng vẫn ở công ty (không đi với 会社を), và không hợp với vế sau; {昇進|しょうしん} là thăng chức ({課長|かちょう}に{昇進|しょうしん}する), không nói 会社を{昇進|しょうしん}する.",
+        "points": 1,
+        "tags": ["n3-unit-06", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u06-word-shiji",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "分からないことがあったら、自分で決めないで、{上司|じょうし}の（　　）に{従|したが}ってください。",
+        "options": ["{評価|ひょうか}", "指示", "成果", "{承認|しょうにん}"],
+        "answer": [1],
+        "explain": "指示（しじ）に{従|したが}う: làm theo chỉ thị. Câu: Có gì không hiểu thì đừng tự quyết, hãy làm theo hướng dẫn của cấp trên. {評価|ひょうか} (đánh giá) và 成果 (thành quả) không phải điều để {従|したが}う; {承認|しょうにん} là việc cấp trên duyệt ({承認|しょうにん}をもらう), không nói {承認|しょうにん}に{従|したが}う.",
+        "points": 1,
+        "tags": ["n3-unit-06", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u06-para-douryou",
+        "type": "choice",
+        "instruction": "問題４　＿＿＿に意味が最も近いものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "きのうは、[[{同僚|どうりょう}と]]駅前の店で昼ごはんを食べた。",
+        "options": [
+          "会社で上の立場の人と",
+          "新しく会社に入った人と",
+          "同じ職場で働く人と",
+          "取引先の会社の人と"
+        ],
+        "answer": [2],
+        "explain": "{同僚|どうりょう}（どうりょう）: đồng nghiệp = 同じ職場で働く人. Câu: Hôm qua tôi ăn trưa với đồng nghiệp ở quán trước ga. Người ở vị trí trên là {上司|じょうし}; người mới vào công ty là 新人; người của công ty đối tác là 取引先の人.",
+        "points": 1,
+        "tags": ["n3-unit-06", "jlpt:n3", "paraphrase"]
+      },
+      {
+        "id": "u06-para-kyuujitsu",
+        "type": "choice",
+        "instruction": "問題４　＿＿＿に意味が最も近いものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "先週の土曜日は、[[休日出勤した]]。",
+        "options": [
+          "休みの日に会社へ行って働いた",
+          "休みを取って旅行に出かけた",
+          "いつもより遅くまで会社で働いた",
+          "家でパソコンを使って働いた"
+        ],
+        "answer": [0],
+        "explain": "休日出勤（きゅうじつしゅっきん）する: đi làm vào ngày nghỉ = 休みの日に会社へ行って働く. Câu: Thứ Bảy tuần trước là ngày nghỉ nhưng tôi vẫn đi làm. Nghỉ phép đi du lịch là ngược nghĩa; làm đến khuya hơn thường lệ là 残業; làm ở nhà bằng máy tính không phải là 出勤 (đến chỗ làm).",
+        "points": 1,
+        "tags": ["n3-unit-06", "jlpt:n3", "paraphrase"]
+      },
+      {
+        "id": "u06-para-shikanai",
+        "type": "choice",
+        "instruction": "問題４　＿＿＿に意味が最も近いものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "電車が止まっているので、会社まで[[歩いて行くしかない]]。",
+        "options": [
+          "歩いて行かなくてもいい",
+          "歩いて行ったほうがいい",
+          "歩いて行くかもしれない",
+          "歩いて行くほかに方法がない"
+        ],
+        "answer": [3],
+        "explain": "Vる + しかない: không còn cách nào khác = 〜ほかに方法がない. Câu: Tàu điện đang dừng nên chỉ còn cách đi bộ đến công ty. 行かなくてもいい là không cần đi; 行ったほうがいい là lời khuyên, vẫn còn cách khác để chọn; 行くかもしれない là phỏng đoán, không nói chuyện hết lựa chọn.",
+        "points": 1,
+        "tags": ["n3-unit-06", "jlpt:n3", "paraphrase"]
+      },
+      {
+        "id": "u06-para-shounin",
+        "type": "choice",
+        "instruction": "問題４　＿＿＿に意味が最も近いものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "{課長|かちょう}が、わたしの{休暇|きゅうか}の{申請|しんせい}を[[{承認|しょうにん}してくれた]]。",
+        "options": ["書き直してくれた", "いいと言ってくれた", "断った", "調べてくれた"],
+        "answer": [1],
+        "explain": "{承認|しょうにん}（しょうにん）する: phê duyệt, chấp thuận = いいと言う. Câu: Trưởng phòng đã duyệt đơn xin nghỉ của tôi. 書き直す là viết lại; 断る là từ chối, ngược nghĩa; 調べる là kiểm tra, tìm hiểu, chưa phải là đồng ý.",
+        "points": 1,
+        "tags": ["n3-unit-06", "jlpt:n3", "paraphrase"]
+      },
+      {
+        "id": "u06-usage-makaseru",
+        "type": "choice",
+        "instruction": "問題５　つぎのことばの使い方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "任せる",
+        "options": [
+          "重い{荷物|にもつ}を、{棚|たな}の上に[[任せた]]。",
+          "来月の説明会の{準備|じゅんび}は、経験のある田中さんに[[任せる]]ことにした。",
+          "雨が降りそうなので、かさを[[任せて]]出かけた。",
+          "友達の{誕生日|たんじょうび}に、手作りのケーキを[[任せた]]。"
+        ],
+        "answer": [1],
+        "explain": "任せる（まかせる）: giao hẳn một việc cho người khác làm. Câu đúng: Việc chuẩn bị buổi giới thiệu tháng sau, tôi quyết định giao cho anh Tanaka, người có kinh nghiệm. Đặt hành lý lên giá là {載|の}せた; mang ô theo là 持って; tặng bánh là あげた／プレゼントした.",
+        "points": 1,
+        "tags": ["n3-unit-06", "jlpt:n3", "usage"]
+      },
+      {
+        "id": "u06-usage-oubo",
+        "type": "choice",
+        "instruction": "問題５　つぎのことばの使い方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "{応募|おうぼ}",
+        "options": [
+          "銀行に、毎月二万円ずつ[[{応募|おうぼ}]]している。",
+          "先生に、夏休みの宿題を[[{応募|おうぼ}]]した。",
+          "友達を、駅まで車で[[{応募|おうぼ}]]した。",
+          "駅前の本屋のアルバイトに[[{応募|おうぼ}]]することにした。"
+        ],
+        "answer": [3],
+        "explain": "{応募|おうぼ}（おうぼ）: ứng tuyển, đăng ký dự tuyển hay dự thi; 〜に{応募|おうぼ}する. Câu đúng: Tôi quyết định ứng tuyển làm thêm ở hiệu sách trước ga. Gửi tiền tiết kiệm là {預|あず}けている／{貯金|ちょきん}している; nộp bài tập cho thầy là 出した／{提出|ていしゅつ}した; đưa bạn ra ga bằng ô tô là 送った.",
+        "points": 1,
+        "tags": ["n3-unit-06", "jlpt:n3", "usage"]
+      },
+      {
+        "id": "u06-usage-tenkin",
+        "type": "choice",
+        "instruction": "問題５　つぎのことばの使い方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "転勤",
+        "options": [
+          "父の[[転勤]]で、家族みんなで{大阪|おおさか}に引っ越すことになった。",
+          "毎朝、電車で一時間かけて会社に[[転勤]]している。",
+          "東京駅で、{新幹線|しんかんせん}に[[転勤]]した。",
+          "雨のため、運動会は来週に[[転勤]]になった。"
+        ],
+        "answer": [0],
+        "explain": "転勤（てんきん）: được công ty chuyển sang làm ở nơi khác (chi nhánh, thành phố khác). Câu đúng: Vì bố chuyển nơi làm việc nên cả nhà sẽ chuyển đến Osaka. Đi làm hằng ngày là 通勤している; đổi tàu là 乗り{換|か}えた; dời ngày là {延期|えんき}になった.",
+        "points": 1,
+        "tags": ["n3-unit-06", "jlpt:n3", "usage"]
+      },
+      {
+        "id": "u06-usage-shikyuu",
+        "type": "choice",
+        "instruction": "問題５　つぎのことばの使い方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "支給",
+        "options": [
+          "毎月、給料の一部を銀行に[[支給]]して、旅行のために{貯|た}めている。",
+          "図書館で、本を{三冊|さんさつ}[[支給]]した。",
+          "この会社では、制服が[[支給]]されるので、自分で買わなくてもいい。",
+          "店で買い物をして、レジでお金を[[支給]]した。"
+        ],
+        "answer": [2],
+        "explain": "支給（しきゅう）: công ty, cơ quan cấp hoặc trả tiền, đồ cho người nhận. Câu đúng: Ở công ty này đồng phục được cấp nên không cần tự mua. Gửi một phần lương vào ngân hàng là {預|あず}けて; mượn sách thư viện là 借りた; trả tiền ở quầy là 払った.",
+        "points": 1,
+        "tags": ["n3-unit-06", "jlpt:n3", "usage"]
+      },
+      {
+        "id": "u06-grammar-in-role",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "グエンさんは、エンジニア（　　）この会社に{採用|さいよう}された。",
+        "options": ["にとって", "について", "に対して", "として"],
+        "answer": [3],
+        "explain": "Câu: Anh Nguyễn được công ty này tuyển với tư cách kỹ sư. N + として: với tư cách, vai trò. にとって nêu người đứng ở phía nào để đánh giá, cần vế sau là nhận xét; について là nội dung của việc nói, nghĩ; に対して là đối tượng hướng tới (お客様に対して{丁寧|ていねい}に話す). Không cái nào nói vai trò khi được tuyển.",
+        "points": 1,
+        "tags": ["n3-unit-06", "jlpt:n3", "grammar-form", "grammar:in-role"]
+      },
+      {
+        "id": "u06-grammar-about-topic",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "{面接|めんせつ}では、前のアルバイトで経験したこと（　　）、くわしく聞かれた。",
+        "options": ["について", "として", "にとって", "にくらべて"],
+        "answer": [0],
+        "explain": "Câu: Trong buổi phỏng vấn, tôi bị hỏi kỹ về những việc đã trải qua ở chỗ làm thêm trước. N + について + 聞く: hỏi về nội dung gì. として (với tư cách) và にとって (đối với ai mà nói) không nêu nội dung câu hỏi; にくらべて (so với) cần hai thứ để so sánh, không hợp với 聞かれた.",
+        "points": 1,
+        "tags": ["n3-unit-06", "jlpt:n3", "grammar-form", "grammar:about-topic"]
+      },
+      {
+        "id": "u06-grammar-regarding",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "このパンフレットには、日本の会社の習慣（　　）情報がたくさん{載|の}っている。",
+        "options": ["について", "として", "に関する", "にとって"],
+        "answer": [2],
+        "explain": "Câu: Cuốn sách nhỏ này có nhiều thông tin về tập quán của công ty Nhật. Đứng ngay trước danh từ 情報 phải là dạng định ngữ: N + に関する + N. について muốn bổ nghĩa danh từ phải là についての, không nói について情報; として và にとって cũng không nối thẳng vào danh từ, và nghĩa (vai trò, đối với ai) không hợp.",
+        "points": 1,
+        "tags": ["n3-unit-06", "jlpt:n3", "grammar-form", "grammar:regarding"]
+      },
+      {
+        "id": "u06-grammar-on-occasion",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "会議室を使う（　　）は、前の日までに{総務|そうむ}部に申し込んでください。",
+        "options": ["最中", "際", "うち", "ところ"],
+        "answer": [1],
+        "explain": "Câu: Khi sử dụng phòng họp, xin đăng ký với phòng hành chính trước một ngày. Vる + 際(は): khi làm việc gì, cách nói trang trọng trong thông báo. 最中 phải đi với thể ている hoặc Nの (使っている最中), và chỉ lúc đang giữa chừng; うち đi với trạng thái kéo dài (使っているうちに、明るいうちに), không nói 使ううちは, và nghĩa \"trong lúc\" không hợp với lời dặn đăng ký trước; Vるところ là \"sắp làm\", không dùng để nêu dịp cho một lời dặn như vậy.",
+        "points": 1,
+        "tags": ["n3-unit-06", "jlpt:n3", "grammar-form", "grammar:on-occasion"]
+      },
+      {
+        "id": "u06-grammar-in-doing",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "家族とよく相談した（　　）、転勤するかどうか決めたいと思います。",
+        "options": ["上で", "とたんに", "うちに", "ばかりに"],
+        "answer": [0],
+        "explain": "Câu: Tôi muốn bàn kỹ với gia đình rồi mới quyết định có chuyển nơi làm hay không. Vた + 上で: làm xong việc trước rồi dựa vào đó mới quyết định. とたんに là \"vừa … thì ngay lập tức\", vế sau là việc bất ngờ xảy ra, không phải ý muốn hay quyết định của người nói như 決めたい; うちに cần Vている／Vない (相談しているうちに), không đi sau thể た; ばかりに là \"chỉ vì … mà (điều xấu)\", không hợp với vế sau.",
+        "points": 1,
+        "tags": ["n3-unit-06", "jlpt:n3", "grammar-form", "grammar:in-doing"]
+      },
+      {
+        "id": "u06-grammar-cannot-afford",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "明日の会議で使う資料がまだできていないので、今日は定時に帰る（　　）。",
+        "options": ["しかない", "ことにした", "ほうがいい", "わけにはいかない"],
+        "answer": [3],
+        "explain": "Câu: Tài liệu dùng cho cuộc họp ngày mai vẫn chưa xong nên hôm nay tôi không thể về đúng giờ. Vる + わけにはいかない: vì trách nhiệm nên không thể làm. しかない (chỉ còn cách về đúng giờ), ことにした (đã quyết định về đúng giờ) và ほうがいい (nên về đúng giờ) đều mâu thuẫn với lý do \"tài liệu chưa xong\".",
+        "points": 1,
+        "tags": ["n3-unit-06", "jlpt:n3", "grammar-form", "grammar:cannot-afford"]
+      },
+      {
+        "id": "u06-grammar-no-choice-but",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "人が足りないので、来週の土曜日は、わたしが休日出勤する（　　）。",
+        "options": ["わけにはいかない", "ことはない", "しかない", "わけではない"],
+        "answer": [2],
+        "explain": "Câu: Thiếu người nên thứ Bảy tuần sau chỉ còn cách tôi đi làm. Vる + しかない: hết lựa chọn, đành phải làm. わけにはいかない (không thể đi làm) và ことはない (không cần đi làm) ngược với lý do \"thiếu người\"; わけではない (không hẳn là đi làm) không phải kết luận rút ra từ lý do đó.",
+        "points": 1,
+        "tags": ["n3-unit-06", "jlpt:n3", "grammar-form", "grammar:no-choice-but"]
+      },
+      {
+        "id": "u06-grammar-not-until",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "この書類は、{課長|かちょう}のはんこをもらって（　　）、経理部に出せません。",
+        "options": ["からには", "からでないと", "ばかりで", "しまえば"],
+        "answer": [1],
+        "explain": "Câu: Giấy tờ này phải có dấu của trưởng phòng thì mới nộp được cho phòng kế toán. Vて + からでないと + 〜ない: chưa làm X thì không thể Y. からには nối với thể thường (もらったからには), không đi sau thể て; ばかりで (chỉ toàn nhận) và しまえば (một khi đã nhận thì không nộp được) làm câu mất nghĩa.",
+        "points": 1,
+        "tags": ["n3-unit-06", "jlpt:n3", "grammar-form", "grammar:not-until"]
+      },
+      {
+        "id": "u06-comp-in-role",
+        "type": "choice",
+        "instruction": "問題２　つぎの文の＿★＿に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "彼女は来月から、＿＿＿＿ ＿＿＿＿ ＿★＿ ＿＿＿＿ことになった。",
+        "options": ["新しい店の", "店長", "として", "働く"],
+        "answer": [2],
+        "explain": "Câu đúng: 彼女は来月から、新しい店の店長として働くことになった。（Từ tháng sau chị ấy sẽ làm cửa hàng trưởng của cửa hàng mới.） Thứ tự: 新しい店の → 店長 → として → 働く; ô ★ là として. 新しい店の bổ nghĩa cho 店長, N + として nêu vai trò, 働く đứng ngay trước ことになった.",
+        "points": 1,
+        "tags": ["n3-unit-06", "jlpt:n3", "composition", "grammar:in-role"]
+      },
+      {
+        "id": "u06-comp-cannot-afford",
+        "type": "choice",
+        "instruction": "問題２　つぎの文の＿★＿に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "部長に＿＿＿＿ ＿＿＿＿ ＿★＿ ＿＿＿＿わけにはいかない。",
+        "options": ["だから", "頼まれた", "仕事", "断る"],
+        "answer": [0],
+        "explain": "Câu đúng: 部長に頼まれた仕事だから、断るわけにはいかない。（Là việc trưởng bộ phận nhờ nên tôi không thể từ chối.） Thứ tự: 頼まれた → 仕事 → だから → 断る; ô ★ là だから. 部長に là người nhờ trong câu bị động 頼まれた, 頼まれた bổ nghĩa cho 仕事, だから nêu lý do, và 断る (thể từ điển) nối với わけにはいかない.",
+        "points": 1,
+        "tags": ["n3-unit-06", "jlpt:n3", "composition", "grammar:cannot-afford"]
+      },
+      {
+        "id": "u06-comp-in-doing",
+        "type": "choice",
+        "instruction": "問題２　つぎの文の＿★＿に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "仕事を＿＿＿＿ ＿＿＿＿ ＿★＿ ＿＿＿＿のは、報告・{連絡|れんらく}・相談だ。",
+        "options": ["する", "一番", "上で", "大切な"],
+        "answer": [1],
+        "explain": "Câu đúng: 仕事をする上で一番大切なのは、報告・{連絡|れんらく}・相談だ。（Trong công việc, điều quan trọng nhất là báo cáo, liên lạc và bàn bạc.） Thứ tự: する → 上で → 一番 → 大切な; ô ★ là 一番. 仕事を là tân ngữ của する, Vる + 上で là \"trong việc …\", 一番 bổ nghĩa cho 大切な, và 大切な nối với の.",
+        "points": 1,
+        "tags": ["n3-unit-06", "jlpt:n3", "composition", "grammar:in-doing"]
+      },
+      {
+        "id": "u06-comp-not-until",
+        "type": "choice",
+        "instruction": "問題２　つぎの文の＿★＿に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "新しいレジは、＿＿＿＿ ＿＿＿＿ ＿★＿ ＿＿＿＿使えません。",
+        "options": ["三日間の", "{研修|けんしゅう}を", "からでないと", "受けて"],
+        "answer": [3],
+        "explain": "Câu đúng: 新しいレジは、三日間の{研修|けんしゅう}を受けてからでないと使えません。（Máy tính tiền mới phải học ba ngày đào tạo rồi mới dùng được.） Thứ tự: 三日間の → {研修|けんしゅう}を → 受けて → からでないと; ô ★ là 受けて. 三日間の bổ nghĩa cho {研修|けんしゅう}, {研修|けんしゅう}を là tân ngữ của 受けて, và からでないと nối sau thể て rồi đến 使えません.",
+        "points": 1,
+        "tags": ["n3-unit-06", "jlpt:n3", "composition", "grammar:not-until"]
+      },
+      {
+        "id": "u06-tg-tokoroga",
+        "type": "choice",
+        "instruction": "問題３　つぎの{文章|ぶんしょう}を読んで、{文章|ぶんしょう}全体の内容を考えて、［　］の中に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "passage": "下の{文章|ぶんしょう}は、留学生が書いた作文です。\n\n初めてのアルバイト\nチャン・ティ・ハー\n\n　去年の春、わたしは駅前のパン屋のアルバイトに{応募|おうぼ}した。{面接|めんせつ}の前の日は、{緊張|きんちょう}してなかなか眠れなかった。［ 1 ］、店長はとてもやさしい人で、日本語がまだ上手じゃなくても{大丈夫|だいじょうぶ}だと言ってくれた。\n　働き始めると、覚えることがたくさんあった。それでも店長は「ハーさんならできる」と言って、一か月目からレジを任せてくれた。期待されているのだから、がんばらない［ 2 ］。毎晩、パンの名前と値段をノートに書いて覚えた。",
+        "prompt": "［ 1 ］",
+        "options": ["ところが", "そのため", "それに", "つまり"],
+        "answer": [0],
+        "explain": "Câu trước: hồi hộp đến mức không ngủ được trước hôm phỏng vấn; câu sau: cửa hàng trưởng lại rất hiền, bảo tiếng Nhật chưa giỏi cũng không sao. Kết quả ngược với điều lo lắng nên dùng ところが (thế nhưng, trái với dự đoán). そのため biến việc hồi hộp thành lý do khiến cửa hàng trưởng hiền, sai logic; それに (thêm nữa) và つまり (tức là) nối hai ý cùng chiều hoặc nói lại ý trước.",
+        "points": 1,
+        "tags": ["n3-unit-06", "jlpt:n3", "text-grammar"]
+      },
+      {
+        "id": "u06-tg-wakeniwa",
+        "type": "choice",
+        "instruction": "問題３　つぎの{文章|ぶんしょう}を読んで、{文章|ぶんしょう}全体の内容を考えて、［　］の中に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "passage": "下の{文章|ぶんしょう}は、留学生が書いた作文です。\n\n初めてのアルバイト\nチャン・ティ・ハー\n\n　去年の春、わたしは駅前のパン屋のアルバイトに{応募|おうぼ}した。{面接|めんせつ}の前の日は、{緊張|きんちょう}してなかなか眠れなかった。［ 1 ］、店長はとてもやさしい人で、日本語がまだ上手じゃなくても{大丈夫|だいじょうぶ}だと言ってくれた。\n　働き始めると、覚えることがたくさんあった。それでも店長は「ハーさんならできる」と言って、一か月目からレジを任せてくれた。期待されているのだから、がんばらない［ 2 ］。毎晩、パンの名前と値段をノートに書いて覚えた。",
+        "prompt": "［ 2 ］",
+        "options": ["ことにした", "ようにしていた", "ほうがいいと思った", "わけにはいかない"],
+        "answer": [3],
+        "explain": "Câu: Đã được kỳ vọng thì không thể không cố gắng; câu sau kể tối nào cũng ghi tên và giá bánh vào vở để học. Vない + わけにはいかない: buộc phải làm vì hoàn cảnh, trách nhiệm. がんばらないことにした (quyết định không cố gắng), がんばらないようにしていた (cố để không cố gắng) và がんばらないほうがいいと思った (nghĩ không nên cố gắng) đều ngược với 期待されているのだから và với câu sau.",
+        "points": 1,
+        "tags": ["n3-unit-06", "jlpt:n3", "text-grammar"]
+      },
+      {
+        "id": "u06-read-bossmail",
+        "type": "choice",
+        "instruction": "問題４　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（木村{課長|かちょう}が、部下のミンさんに送ったメールです。）\n\n件名：３月の新商品説明会について\nミンさん\nお疲れさまです。木村です。\n３月３日（水）の新商品説明会の{準備|じゅんび}を、ミンさんに任せたいと思います。\nまず、取引先に送る{案内|あんない}のメールを作って、今週の金曜日（２月２６日）までにわたしに見せてください。わたしが確認した上で、３月１日（月）に送ってもらいます。\n会場は、去年と同じ本社の会議室です。予約はもうしてあります。\n説明会で使う資料は、去年と同じく山本さんが作ります。\n分からないことがあれば、いつでも聞いてください。\n木村",
+        "prompt": "ミンさんが、最初にしなければならないことは何か。",
+        "options": [
+          "取引先に、説明会の{案内|あんない}のメールを送る。",
+          "取引先に送る{案内|あんない}のメールを作って、{課長|かちょう}に見せる。",
+          "本社の会議室を予約する。",
+          "説明会で使う資料を作る。"
+        ],
+        "answer": [1],
+        "explain": "「まず、取引先に送る{案内|あんない}のメールを作って、今週の金曜日（２月２６日）までにわたしに見せてください」→ việc đầu tiên là soạn email mời rồi đưa trưởng phòng xem trước thứ Sáu 26/2. Email chỉ gửi cho đối tác vào thứ Hai 1/3, sau khi trưởng phòng xem (確認した上で); phòng họp đã đặt rồi (予約はもうしてあります); tài liệu vẫn do anh Yamamoto làm như năm ngoái.",
+        "points": 1,
+        "tags": ["n3-unit-06", "jlpt:n3", "short-reading"]
+      },
+      {
+        "id": "u06-read-newcomer",
+        "type": "choice",
+        "instruction": "問題４　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（入社して一か月のグエンさんが、社内のニュースレターに書いた{文章|ぶんしょう}です。）\n\n一か月で学んだこと　　{営業|えいぎょう}部・グエン\n　入社して一か月がたちました。最初のころは、分からないことがあっても、忙しそうな{先輩|せんぱい}に聞くのは悪いと思って、自分で考えて仕事を進めていました。ところが、ある日、取引先に送る書類の数字を間違えてしまいました。{先輩|せんぱい}には「迷ったら、一人で決めないで、まず相談して」と言われました。\n　この経験から、仕事で大切なのは、一人で何とかすることではなく、早めに報告や相談をすることだと分かりました。今は、小さなことでも、{先輩|せんぱい}に確認してから進めるようにしています。",
+        "prompt": "グエンさんがこの一か月で分かったことは何か。",
+        "options": [
+          "{先輩|せんぱい}は忙しいので、なるべく質問しないほうがいい。",
+          "取引先に送る書類は、二回見直したほうがいい。",
+          "迷ったときは、一人で決めないで、早めに相談したほうがいい。",
+          "自分で考えて仕事を進めることが、一番大切だ。"
+        ],
+        "answer": [2],
+        "explain": "「仕事で大切なのは、一人で何とかすることではなく、早めに報告や相談をすることだと分かりました」→ khi phân vân thì đừng tự quyết mà nên sớm hỏi ý kiến. Ngại hỏi đàn anh vì họ bận và tự mình xoay xở là cách làm lúc đầu mà Nguyễn đã thay đổi; bài không nói phải xem lại giấy tờ hai lần.",
+        "points": 1,
+        "tags": ["n3-unit-06", "jlpt:n3", "short-reading"]
+      },
+      {
+        "id": "u06-read-expense",
+        "type": "choice",
+        "instruction": "問題４　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（会社の{掲示板|けいじばん}にある、経理部からのお知らせです。）\n\n【経費{精算|せいさん}の方法が変わります】\n社員の皆さん\n４月１日（木）から、経費の{精算|せいさん}は、紙の{申請書|しんせいしょ}ではなく、社内のシステムで{申請|しんせい}してください。\n{領収書|りょうしゅうしょ}は、これまでと同じく、経理部に出してください。\n{精算|せいさん}の{締|し}め切りも、今までどおり毎月２０日です。{上司|じょうし}の{承認|しょうにん}が必要なことも変わりません。\n経理部",
+        "prompt": "４月から変わることは何か。",
+        "options": [
+          "経費の{精算|せいさん}を、紙の{申請書|しんせいしょ}ではなく、システムで{申請|しんせい}する。",
+          "{領収書|りょうしゅうしょ}を、経理部に出さなくてもよくなる。",
+          "{精算|せいさん}の{締|し}め切りが、毎月２０日になる。",
+          "{上司|じょうし}の{承認|しょうにん}をもらわなくてもよくなる。"
+        ],
+        "answer": [0],
+        "explain": "「４月１日（木）から、経費の{精算|せいさん}は、紙の{申請書|しんせいしょ}ではなく、社内のシステムで{申請|しんせい}してください」→ từ tháng Tư nộp đơn qua hệ thống của công ty thay cho giấy. Hóa đơn vẫn nộp cho phòng kế toán như trước (これまでと同じく); hạn vẫn là ngày 20 hằng tháng như cũ (今までどおり); vẫn cần cấp trên duyệt (変わりません).",
+        "points": 1,
+        "tags": ["n3-unit-06", "jlpt:n3", "short-reading"]
+      },
+      {
+        "id": "u06-read-leave-reason",
+        "type": "choice",
+        "instruction": "問題５　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（ベトナム{出身|しゅっしん}の会社員、フオンさんが書いた{文章|ぶんしょう}です。）\n\n休むのも仕事のうち\n\n　日本の会社で働き始めて二年になる。去年の夏、妹の{結婚式|けっこんしき}があって、ベトナムに帰りたいと思った。しかし、①[[なかなか{上司|じょうし}に言い出せなかった]]。日本人の{同僚|どうりょう}は、有給{休暇|きゅうか}があってもあまり使っていなかったし、ちょうど忙しい時期だったので、自分だけ一週間も休むわけにはいかないと思ったのだ。\n　思い切って{課長|かちょう}に相談すると、「有給{休暇|きゅうか}は働く人の{権利|けんり}だから、{遠慮|えんりょ}することはないよ」と言われた。日本では、有給{休暇|きゅうか}が年に十日以上ある人には、会社が少なくとも五日は取らせなければならないという決まりもあるそうだ。ただ、{課長|かちょう}は「休む前に、自分の仕事をだれかに頼んでおくことが大切だ」とも言った。\n　そこで、わたしは休みの一か月前に{申請|しんせい}を出し、自分の仕事を表にまとめて{同僚|どうりょう}に説明した。おかげで、休みの間、会社から{連絡|れんらく}が来ることは一度もなかった。\n　休むことは悪いことではない。大切なのは、まわりの人が困らないように、早めに{準備|じゅんび}しておくことだ。",
+        "prompt": "①[[なかなか{上司|じょうし}に言い出せなかった]]のはなぜか。",
+        "options": [
+          "有給{休暇|きゅうか}が、もう残っていなかったから",
+          "{課長|かちょう}はきびしい人で、相談しにくかったから",
+          "妹の{結婚式|けっこんしき}の日が、まだ決まっていなかったから",
+          "{同僚|どうりょう}があまり有給{休暇|きゅうか}を使っていなかったし、忙しい時期だったから"
+        ],
+        "answer": [3],
+        "explain": "Ngay sau ①: 「日本人の{同僚|どうりょう}は、有給{休暇|きゅうか}があってもあまり使っていなかったし、ちょうど忙しい時期だったので、自分だけ一週間も休むわけにはいかないと思ったのだ」→ đồng nghiệp ít dùng ngày phép và lúc đó đang bận. Bài không nói chị đã hết ngày phép; trưởng phòng thì nói chị không cần ngại ({遠慮|えんりょ}することはない), không phải người khó nói chuyện; ngày cưới của em gái đã có rồi (妹の{結婚式|けっこんしき}があって).",
+        "points": 1,
+        "tags": ["n3-unit-06", "jlpt:n3", "mid-reading"]
+      },
+      {
+        "id": "u06-read-leave-main",
+        "type": "choice",
+        "instruction": "問題５　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（ベトナム{出身|しゅっしん}の会社員、フオンさんが書いた{文章|ぶんしょう}です。）\n\n休むのも仕事のうち\n\n　日本の会社で働き始めて二年になる。去年の夏、妹の{結婚式|けっこんしき}があって、ベトナムに帰りたいと思った。しかし、①[[なかなか{上司|じょうし}に言い出せなかった]]。日本人の{同僚|どうりょう}は、有給{休暇|きゅうか}があってもあまり使っていなかったし、ちょうど忙しい時期だったので、自分だけ一週間も休むわけにはいかないと思ったのだ。\n　思い切って{課長|かちょう}に相談すると、「有給{休暇|きゅうか}は働く人の{権利|けんり}だから、{遠慮|えんりょ}することはないよ」と言われた。日本では、有給{休暇|きゅうか}が年に十日以上ある人には、会社が少なくとも五日は取らせなければならないという決まりもあるそうだ。ただ、{課長|かちょう}は「休む前に、自分の仕事をだれかに頼んでおくことが大切だ」とも言った。\n　そこで、わたしは休みの一か月前に{申請|しんせい}を出し、自分の仕事を表にまとめて{同僚|どうりょう}に説明した。おかげで、休みの間、会社から{連絡|れんらく}が来ることは一度もなかった。\n　休むことは悪いことではない。大切なのは、まわりの人が困らないように、早めに{準備|じゅんび}しておくことだ。",
+        "prompt": "この{文章|ぶんしょう}で{筆者|ひっしゃ}が一番言いたいことは何か。",
+        "options": [
+          "忙しい時期には、有給{休暇|きゅうか}を取るべきではない。",
+          "休むのは悪いことではないが、まわりが困らないように早めに{準備|じゅんび}することが大切だ。",
+          "日本では、だれでも一年に五日以上休まなければならない。",
+          "有給{休暇|きゅうか}は、家族の行事のためだけに使うものだ。"
+        ],
+        "answer": [1],
+        "explain": "Đoạn cuối: 「休むことは悪いことではない。大切なのは、まわりの人が困らないように、早めに{準備|じゅんび}しておくことだ」. Bài kể chị nghỉ một tuần đúng lúc bận mà không sao nhờ chuẩn bị sớm, nên không khuyên tránh nghỉ lúc bận; quy định 5 ngày chỉ áp dụng cho người có từ 10 ngày phép trở lên, và là nghĩa vụ của công ty, không phải \"ai cũng\"; bài không nói phép chỉ dùng cho việc gia đình.",
+        "points": 1,
+        "tags": ["n3-unit-06", "jlpt:n3", "mid-reading"]
+      },
+      {
+        "id": "u06-read-job-choose",
+        "type": "choice",
+        "instruction": "問題７　つぎのページは、カフェのアルバイト{募集|ぼしゅう}のお知らせである。これを読んで、下の質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "カフェ「もみじ」　アルバイト{募集|ぼしゅう}\n■ ホール（注文を取る・料理を運ぶ）：月〜金　11:00〜15:00　時給1,500円　週３日以上\n■ キッチン（料理を作る・{皿|さら}を洗う）：毎日　17:00〜22:00　時給1,550円　週２日以上\n■ 朝の{準備|じゅんび}（パンを{焼|や}く・そうじ）：土・日　7:00〜11:00　時給1,600円　土日の両方\n■ レジ：月〜金　15:00〜19:00　時給1,500円　週２日以上\n\n【{応募|おうぼ}の方法・注意】\n・{応募|おうぼ}は、写真をはった{履歴書|りれきしょ}を店に持ってくるか、メールで送ってください。\n・{面接|めんせつ}は、{応募|おうぼ}から一週間以内に、店で行います。\n・最初の１か月は{研修|けんしゅう}期間です。この間は、時給が５０円下がります。\n・交通費は、１日５００円まで支給します。\n・制服は店で貸します。黒いズボンと靴は、自分で用意してください。\n・まかないあり（１回３００円）。",
+        "prompt": "グエンさんは、月曜日から金曜日まで、９時から１６時まで大学の{授業|じゅぎょう}がある。土曜日はほかのアルバイトがあって、働けない。週に２日働きたい。グエンさんが{応募|おうぼ}できる仕事はどれか。",
+        "options": ["ホール", "朝の{準備|じゅんび}", "キッチン", "レジ"],
+        "answer": [2],
+        "explain": "Bếp làm mọi ngày từ 17:00 đến 22:00, từ 2 ngày một tuần: Nguyễn học xong lúc 16:00 nên đi được một buổi tối trong tuần và Chủ nhật. Phục vụ bàn làm thứ Hai–Sáu 11:00–15:00, trùng giờ học, lại cần từ 3 ngày; chuẩn bị buổi sáng phải làm cả thứ Bảy lẫn Chủ nhật; thu ngân làm thứ Hai–Sáu từ 15:00, trùng giờ học.",
+        "points": 1,
+        "tags": ["n3-unit-06", "jlpt:n3", "info-search"]
+      },
+      {
+        "id": "u06-read-job-pay",
+        "type": "choice",
+        "instruction": "問題７　つぎのページは、カフェのアルバイト{募集|ぼしゅう}のお知らせである。これを読んで、下の質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "カフェ「もみじ」　アルバイト{募集|ぼしゅう}\n■ ホール（注文を取る・料理を運ぶ）：月〜金　11:00〜15:00　時給1,500円　週３日以上\n■ キッチン（料理を作る・{皿|さら}を洗う）：毎日　17:00〜22:00　時給1,550円　週２日以上\n■ 朝の{準備|じゅんび}（パンを{焼|や}く・そうじ）：土・日　7:00〜11:00　時給1,600円　土日の両方\n■ レジ：月〜金　15:00〜19:00　時給1,500円　週２日以上\n\n【{応募|おうぼ}の方法・注意】\n・{応募|おうぼ}は、写真をはった{履歴書|りれきしょ}を店に持ってくるか、メールで送ってください。\n・{面接|めんせつ}は、{応募|おうぼ}から一週間以内に、店で行います。\n・最初の１か月は{研修|けんしゅう}期間です。この間は、時給が５０円下がります。\n・交通費は、１日５００円まで支給します。\n・制服は店で貸します。黒いズボンと靴は、自分で用意してください。\n・まかないあり（１回３００円）。",
+        "prompt": "ハーさんは、キッチンで働き始めて二週間になる。家から店までの電車代は、{片道|かたみち}３００円である。きょうは１７時から２２時まで働いた。きょう働いた分としてもらえるお金は、交通費も入れていくらか。",
+        "options": ["8,000円", "8,250円", "8,100円", "8,350円"],
+        "answer": [0],
+        "explain": "Mới làm hai tuần nên vẫn trong thời gian đào tạo (tháng đầu): lương giờ bếp 1.550 − 50 = 1.500 yên. 17:00–22:00 là 5 tiếng: 1.500 × 5 = 7.500 yên. Tiền tàu khứ hồi 600 yên nhưng tiền đi lại chỉ trả tối đa 500 yên một ngày. Tổng 7.500 + 500 = 8.000 yên. 8.250 = 1.550 × 5 + 500 (quên trừ 50 yên); 8.100 = 7.500 + 600 (quên mức tối đa); 8.350 = 7.750 + 600 (sai cả hai).",
+        "points": 1,
+        "tags": ["n3-unit-06", "jlpt:n3", "info-search"]
+      },
+      {
+        "id": "n3-u06-l-01",
+        "prompt": "課題理解｜女の人はこのあと、まず何をしなければなりませんか。",
+        "explain": "Tài liệu có một con số sai, phải nhờ anh Yamada sửa rồi mới photo được (直してもらってからでないと、コピーできない), mà anh Yamada đang đi gặp khách, khoảng 4 giờ mới về. Trước lúc đó, người đàn ông nhờ kiểm tra xem đã đặt phòng họp chưa (それまでに…確認しておいてくれる？). Máy chiếu có sẵn trong phòng họp nên không cần chuẩn bị. Vì vậy việc đầu tiên là kiểm tra việc đặt phòng họp.",
+        "points": 1,
+        "tags": ["n3-unit-06", "jlpt:n3", "listening-task"],
+        "audio": "eaf24355a4fdb4780b2629633993d72f",
+        "transcript": "ナレーター：会社で、男の人と女の人が話しています。女の人はこのあと、まず何をしなければなりませんか。男：林さん、明日の会議の{準備|じゅんび}のことなんだけど。女：はい。資料を二十部コピーしておけばいいですよね。男：うん。ただ、三ページ目の数字が一か所間違っていてね。山田さんに直してもらってからでないと、コピーできないんだ。女：じゃ、すぐ山田さんに頼んできます。男：いや、山田さんは今、外回りで、戻るのは四時ごろなんだ。それまでに、会議室の予約ができているか、確認しておいてくれる？予約したかどうか、ちょっと覚えていなくて。女：わかりました。プロジェクターも用意しておきましょうか。男：ああ、あれは会議室に置いてあるから、いいよ。ナレーター：女の人はこのあと、まず何をしなければなりませんか。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": [
+          "資料をコピーする",
+          "山田さんに数字を直してもらう",
+          "会議室の予約を確認する",
+          "プロジェクターを用意する"
+        ],
+        "answer": [2]
+      },
+      {
+        "id": "n3-u06-l-02",
+        "prompt": "ポイント理解｜男の人は、どうして{部署|ぶしょ}を変わりたいのですか。",
+        "explain": "Anh ấy phủ nhận lý do làm thêm nhiều (残業が多いからじゃないんだ), nói trưởng phòng tốt và cũng không ghét việc hiện tại ({課長|かちょう}もいい人だし、今の仕事も{嫌|きら}いじゃない). Lý do thật: nghe đối tác nói \"giá có sản phẩm như thế này\", anh muốn tự mình nghĩ ra sản phẩm (自分で商品を考えてみたくなって), nên muốn sang bộ phận kế hoạch.",
+        "points": 1,
+        "tags": ["n3-unit-06", "jlpt:n3", "listening-point"],
+        "audio": "072f2c4f3d78594afa98d87d456b2b16",
+        "transcript": "ナレーター：会社で、女の人と男の人が話しています。男の人は、どうして{部署|ぶしょ}を変わりたいのですか。女：木村さん、来年から{部署|ぶしょ}を変わりたいって聞いたけど、本当？男：うん。{異動|いどう}の{希望|きぼう}を出したんだ。女：{営業|えいぎょう}の仕事、大変だもんね。残業も多いし。男：いや、残業が多いからじゃないんだ。{課長|かちょう}もいい人だし、今の仕事も{嫌|きら}いじゃないよ。女：じゃ、どうして？男：取引先の人と話していると、「こんな商品があったらいいのに」って言われることがよくあるんだ。そういう声を聞いているうちに、自分で商品を考えてみたくなってね。女：へえ。それで、{企画|きかく}の{部署|ぶしょ}に行きたいんだ。男：うん。ナレーター：男の人は、どうして{部署|ぶしょ}を変わりたいのですか。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": [
+          "残業が多くて大変だから",
+          "{課長|かちょう}とうまくいっていないから",
+          "{営業|えいぎょう}の仕事が好きではないから",
+          "自分で商品を考える仕事がしたいから"
+        ],
+        "answer": [3]
+      },
+      {
+        "id": "n3-u06-l-03",
+        "prompt": "発話表現｜説明を聞いて、女の人が何と言うか、最もよいものを１から３の中から一つえらんでください。",
+        "explain": "Muốn xin cấp trên cho mình về sớm thì dùng thể sai khiến + いただけないでしょうか: 帰らせていただけないでしょうか (đáp án 2). 帰られたらいかがですか là khuyên cấp trên về; お帰りになってもいいですよ là cho phép cấp trên về, đều sai vai.",
+        "points": 1,
+        "tags": ["n3-unit-06", "jlpt:n3", "listening-utterance"],
+        "audio": "a87e0424c8001bf0e344bd0ed673959e",
+        "transcript": "ナレーター：仕事中に、子どもの{保育園|ほいくえん}から、子どもが熱を出したと電話がありました。女の人は{上司|じょうし}に、早く帰りたいと言います。何と言いますか。女：１、すみません、子どもが熱を出したので、今日は早めに帰られたらいかがですか。２、すみません、子どもが熱を出したので、今日は早めに帰らせていただけないでしょうか。３、すみません、子どもが熱を出したので、今日は早めにお帰りになってもいいですよ。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": ["1", "2", "3"],
+        "answer": [1]
+      },
+      {
+        "id": "n3-u06-l-04",
+        "prompt": "即時応答｜文を聞いて、最もよい返事を１から３の中から一つえらんでください。",
+        "explain": "Cấp trên hỏi đã báo cho anh Yamada về buổi trao đổi tuần sau chưa (伝えてある？). Đáp hợp nhất: すみません、まだです。すぐに伝えます (xin lỗi, chưa ạ, tôi báo ngay). よろしくお伝えください là câu nhờ gửi lời hỏi thăm, không trả lời câu hỏi; 伝えるしかありません (chỉ còn cách báo) không trả lời việc đã báo hay chưa.",
+        "points": 1,
+        "tags": ["n3-unit-06", "jlpt:n3", "listening-response"],
+        "audio": "13cba416126f882d1204e7b6d08810e9",
+        "transcript": "女：ミンさん、来週の打ち合わせの件、山田さんにはもう伝えてある？男：１、すみません、まだです。すぐに伝えます。２、ええ、山田さんによろしくお伝えください。３、いえ、伝えるしかありません。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": ["1", "2", "3"],
+        "answer": [0]
+      }
+    ]
+  }
+}

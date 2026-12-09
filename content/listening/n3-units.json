@@ -349,6 +349,204 @@
         "responseType": "choice",
         "options": ["1", "2", "3"],
         "answer": [2]
+      },
+      {
+        "id": "n3-u06-l-01",
+        "prompt": "課題理解｜女の人はこのあと、まず何をしなければなりませんか。",
+        "explain": "Tài liệu có một con số sai, phải nhờ anh Yamada sửa rồi mới photo được (直してもらってからでないと、コピーできない), mà anh Yamada đang đi gặp khách, khoảng 4 giờ mới về. Trước lúc đó, người đàn ông nhờ kiểm tra xem đã đặt phòng họp chưa (それまでに…確認しておいてくれる？). Máy chiếu có sẵn trong phòng họp nên không cần chuẩn bị. Vì vậy việc đầu tiên là kiểm tra việc đặt phòng họp.",
+        "points": 1,
+        "tags": ["n3-unit-06", "jlpt:n3", "listening-task"],
+        "audio": "eaf24355a4fdb4780b2629633993d72f",
+        "transcript": "ナレーター：会社で、男の人と女の人が話しています。女の人はこのあと、まず何をしなければなりませんか。男：林さん、明日の会議の{準備|じゅんび}のことなんだけど。女：はい。資料を二十部コピーしておけばいいですよね。男：うん。ただ、三ページ目の数字が一か所間違っていてね。山田さんに直してもらってからでないと、コピーできないんだ。女：じゃ、すぐ山田さんに頼んできます。男：いや、山田さんは今、外回りで、戻るのは四時ごろなんだ。それまでに、会議室の予約ができているか、確認しておいてくれる？予約したかどうか、ちょっと覚えていなくて。女：わかりました。プロジェクターも用意しておきましょうか。男：ああ、あれは会議室に置いてあるから、いいよ。ナレーター：女の人はこのあと、まず何をしなければなりませんか。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": [
+          "資料をコピーする",
+          "山田さんに数字を直してもらう",
+          "会議室の予約を確認する",
+          "プロジェクターを用意する"
+        ],
+        "answer": [2]
+      },
+      {
+        "id": "n3-u06-l-02",
+        "prompt": "ポイント理解｜男の人は、どうして{部署|ぶしょ}を変わりたいのですか。",
+        "explain": "Anh ấy phủ nhận lý do làm thêm nhiều (残業が多いからじゃないんだ), nói trưởng phòng tốt và cũng không ghét việc hiện tại ({課長|かちょう}もいい人だし、今の仕事も{嫌|きら}いじゃない). Lý do thật: nghe đối tác nói \"giá có sản phẩm như thế này\", anh muốn tự mình nghĩ ra sản phẩm (自分で商品を考えてみたくなって), nên muốn sang bộ phận kế hoạch.",
+        "points": 1,
+        "tags": ["n3-unit-06", "jlpt:n3", "listening-point"],
+        "audio": "072f2c4f3d78594afa98d87d456b2b16",
+        "transcript": "ナレーター：会社で、女の人と男の人が話しています。男の人は、どうして{部署|ぶしょ}を変わりたいのですか。女：木村さん、来年から{部署|ぶしょ}を変わりたいって聞いたけど、本当？男：うん。{異動|いどう}の{希望|きぼう}を出したんだ。女：{営業|えいぎょう}の仕事、大変だもんね。残業も多いし。男：いや、残業が多いからじゃないんだ。{課長|かちょう}もいい人だし、今の仕事も{嫌|きら}いじゃないよ。女：じゃ、どうして？男：取引先の人と話していると、「こんな商品があったらいいのに」って言われることがよくあるんだ。そういう声を聞いているうちに、自分で商品を考えてみたくなってね。女：へえ。それで、{企画|きかく}の{部署|ぶしょ}に行きたいんだ。男：うん。ナレーター：男の人は、どうして{部署|ぶしょ}を変わりたいのですか。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": [
+          "残業が多くて大変だから",
+          "{課長|かちょう}とうまくいっていないから",
+          "{営業|えいぎょう}の仕事が好きではないから",
+          "自分で商品を考える仕事がしたいから"
+        ],
+        "answer": [3]
+      },
+      {
+        "id": "n3-u06-l-03",
+        "prompt": "発話表現｜説明を聞いて、女の人が何と言うか、最もよいものを１から３の中から一つえらんでください。",
+        "explain": "Muốn xin cấp trên cho mình về sớm thì dùng thể sai khiến + いただけないでしょうか: 帰らせていただけないでしょうか (đáp án 2). 帰られたらいかがですか là khuyên cấp trên về; お帰りになってもいいですよ là cho phép cấp trên về, đều sai vai.",
+        "points": 1,
+        "tags": ["n3-unit-06", "jlpt:n3", "listening-utterance"],
+        "audio": "a87e0424c8001bf0e344bd0ed673959e",
+        "transcript": "ナレーター：仕事中に、子どもの{保育園|ほいくえん}から、子どもが熱を出したと電話がありました。女の人は{上司|じょうし}に、早く帰りたいと言います。何と言いますか。女：１、すみません、子どもが熱を出したので、今日は早めに帰られたらいかがですか。２、すみません、子どもが熱を出したので、今日は早めに帰らせていただけないでしょうか。３、すみません、子どもが熱を出したので、今日は早めにお帰りになってもいいですよ。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": ["1", "2", "3"],
+        "answer": [1]
+      },
+      {
+        "id": "n3-u06-l-04",
+        "prompt": "即時応答｜文を聞いて、最もよい返事を１から３の中から一つえらんでください。",
+        "explain": "Cấp trên hỏi đã báo cho anh Yamada về buổi trao đổi tuần sau chưa (伝えてある？). Đáp hợp nhất: すみません、まだです。すぐに伝えます (xin lỗi, chưa ạ, tôi báo ngay). よろしくお伝えください là câu nhờ gửi lời hỏi thăm, không trả lời câu hỏi; 伝えるしかありません (chỉ còn cách báo) không trả lời việc đã báo hay chưa.",
+        "points": 1,
+        "tags": ["n3-unit-06", "jlpt:n3", "listening-response"],
+        "audio": "13cba416126f882d1204e7b6d08810e9",
+        "transcript": "女：ミンさん、来週の打ち合わせの件、山田さんにはもう伝えてある？男：１、すみません、まだです。すぐに伝えます。２、ええ、山田さんによろしくお伝えください。３、いえ、伝えるしかありません。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": ["1", "2", "3"],
+        "answer": [0]
+      },
+      {
+        "id": "n3-u07-l-01",
+        "prompt": "課題理解｜お客さんは、何時にどこに集まらなければなりませんか。",
+        "explain": "Lúc đầu chị nói tập trung lúc 3 giờ rồi sửa ngay: 「３時ではなく、２時半でした」 vì đường về có thể đông. Chỗ tập trung cũng không phải bãi đỗ xe nơi xuống xe mà là 「駅前の観光{案内所|あんないじょ}の前」, xe buýt sẽ đến đón ở đó. Vậy: 2 giờ 30, trước quầy thông tin du lịch.",
+        "points": 1,
+        "tags": ["n3-unit-07", "jlpt:n3", "listening-task"],
+        "audio": "fe6d93a10bc987a4ea8fe4821be7c033",
+        "transcript": "ナレーター：観光バスの中で、旅行会社の女の人が話しています。お客さんは、何時にどこに集まらなければなりませんか。女：皆さん、お疲れさまでした。まもなく、お{寺|てら}の前の{駐車場|ちゅうしゃじょう}に着きます。ここからは自由行動です。お{寺|てら}を見たあとは、町の中を自由に歩いてください。集合は、午後３時です。あ、すみません。３時ではなく、２時半でした。帰りの道が{混|こ}みそうなので、予定より早く出発します。集合場所は、バスを降りる{駐車場|ちゅうしゃじょう}ではなく、駅前の観光{案内所|あんないじょ}の前です。バスがそこまで迎えに行きます。遅れないように、お願いします。ナレーター：お客さんは、何時にどこに集まらなければなりませんか。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": [
+          "２時半に、お{寺|てら}の前の{駐車場|ちゅうしゃじょう}",
+          "２時半に、観光{案内所|あんないじょ}の前",
+          "３時に、お{寺|てら}の前の{駐車場|ちゅうしゃじょう}",
+          "３時に、観光{案内所|あんないじょ}の前"
+        ],
+        "answer": [1]
+      },
+      {
+        "id": "n3-u07-l-02",
+        "prompt": "ポイント理解｜男の人は、どうして花火を見られなかったと言っていますか。",
+        "explain": "Anh nói trời không có vấn đề gì (天気は問題なかった), đã giữ được chỗ (場所はちゃんと取った), nhưng đến nơi thì con bị sốt (子どもが熱を出してしまって) nên về trước khi bắt đầu. Lý do: con không khỏe. Mưa, quá đông, không giữ được chỗ đều bị anh phủ nhận.",
+        "points": 1,
+        "tags": ["n3-unit-07", "jlpt:n3", "listening-point"],
+        "audio": "d885f941f0212174ff9938d66def05d1",
+        "transcript": "ナレーター：会社で女の人と男の人が話しています。男の人は、どうして花火を見られなかったと言っていますか。女：田中さん、週末の花火大会、どうでしたか。男：それが、見られなかったんですよ。女：え、どうしてですか。土曜日はいい天気でしたよね。男：ええ、天気は問題なかったんです。人が多いと聞いていたので、早めに出かけたんですけど。女：じゃあ、場所が取れなかったんですか。男：いえ、場所はちゃんと取ったんです。でも、会場に着いてから、子どもが熱を出してしまって。女：それは大変でしたね。男：ええ、それで、始まる前に帰ったんです。今はもう元気なんですけどね。ナレーター：男の人は、どうして花火を見られなかったと言っていますか。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": [
+          "雨が降ったから",
+          "会場に人が多すぎたから",
+          "場所が取れなかったから",
+          "子どもの具合が悪くなったから"
+        ],
+        "answer": [3]
+      },
+      {
+        "id": "n3-u07-l-03",
+        "prompt": "概要理解｜男の人は、村の{祭|まつ}りについてどう思っていますか。",
+        "explain": "Người nói kể lễ hội ở làng nhỏ ít khách du lịch, không có pháo hoa lớn hay quầy hàng, nhưng điệu múa người làng tập cả năm thì \"thật tuyệt vời\", ai cũng vui; kết lại: lễ hội kiểu này có khi còn đọng lại trong lòng hơn. Ý chính: nhỏ nhưng điệu múa của người địa phương rất hay (đáp án 3). Ít khách được nói ra như một đặc điểm, không phải lời chê buồn tẻ (1); không có pháo hoa, quầy hàng nhưng người nói không thấy chán (2); người nói không cho rằng lễ hội nổi tiếng vui hơn (4).",
+        "points": 1,
+        "tags": ["n3-unit-07", "jlpt:n3", "listening-summary"],
+        "audio": "e5e6ecad3a5785b4a8196ab010f42090",
+        "transcript": "ナレーター：ラジオで男の人が話しています。男：先週、山の中の小さな村の{祭|まつ}りに行ってきました。有名な{祭|まつ}りではないので、観光客は少なくて、ほとんどが地元の人でした。大きな花火も、屋台もありません。でも、村の人たちが一年間{練習|れんしゅう}してきたという{踊|おど}りは、本当にすばらしかったです。子どもからお{年寄|としよ}りまで、みんなが楽しそうで、見ているわたしまで、うれしくなりました。人が多い有名な{祭|まつ}りもいいですが、こういう{祭|まつ}りのほうが、心に残るかもしれません。ナレーター：男の人は、村の{祭|まつ}りについてどう思っていますか。ナレーター：１、観光客が少なくて、さびしい。２、花火や屋台がなくて、つまらない。３、小さいが、地元の人の{踊|おど}りがよかった。４、有名な{祭|まつ}りのほうが楽しい。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": ["1", "2", "3", "4"],
+        "answer": [2]
+      },
+      {
+        "id": "n3-u07-l-04",
+        "prompt": "即時応答｜文を聞いて、最もよい返事を１から３の中から一つえらんでください。",
+        "explain": "Bạn rủ cùng đi xem pháo hoa thứ Bảy tới (いっしょに行かない？). Đáp hợp nhất là nhận lời và hỏi giờ, chỗ hẹn: いいね、何時にどこで待ち合わせる？ (đáp án 2). うん、きのう行ってきたよ nói về việc đã đi rồi, không khớp với lễ hội sắp diễn ra; じゃ、楽しんできてね là câu nói với người sẽ đi một mình, không phải lời đáp cho lời rủ đi cùng.",
+        "points": 1,
+        "tags": ["n3-unit-07", "jlpt:n3", "listening-response"],
+        "audio": "dc054feb3dc6b6d68e1bcb5ff090fe0d",
+        "transcript": "女：今度の土曜日、川で花火大会があるんだけど、いっしょに行かない？男：１、うん、きのう行ってきたよ。２、いいね、何時にどこで待ち合わせる？３、じゃ、楽しんできてね。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": ["1", "2", "3"],
+        "answer": [1]
+      },
+      {
+        "id": "n3-u08-l-01",
+        "prompt": "課題理解｜女の人はこのあと、まず何をしなければなりませんか。",
+        "explain": "Người phụ nữ muốn đăng ký lớp thư pháp. Nhân viên nói phải ghi tên và số điện thoại vào phiếu đăng ký, nhưng 「その前に、センターの利用者カードを作っていただく必要があるんです」: trước đó phải làm thẻ người sử dụng của trung tâm. Bút lông và giấy thì mua sau khi thầy giải thích ở buổi đầu (それから買ってください); học phí cũng trả vào buổi đầu. Vì vậy việc đầu tiên là làm thẻ.",
+        "points": 1,
+        "tags": ["n3-unit-08", "jlpt:n3", "listening-task"],
+        "audio": "91602ffa82cecb35c0de7459b18548f9",
+        "transcript": "ナレーター：市民センターの受付で、女の人と係員が話しています。女の人はこのあと、まず何をしなければなりませんか。女：すみません、書道の{講座|こうざ}に申し込みたいんですが。係員：ありがとうございます。こちらの申込書に、お名前と電話番号を書いていただきます。でも、その前に、センターの利用者カードを作っていただく必要があるんです。カードはお持ちですか。女：いいえ、まだです。係員：では、あちらの２番の窓口で、カードを作ってください。住所が分かるものを見せていただければ、すぐにできます。女：はい、分かりました。あの、{筆|ふで}や紙は、自分で買っておいたほうがいいですか。係員：道具は、最初の日に先生が説明しますので、それから買ってください。{受講料|じゅこうりょう}も、最初の日にお払いください。女：分かりました。ナレーター：女の人はこのあと、まず何をしなければなりませんか。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": [
+          "利用者カードを作る",
+          "申込書に名前と電話番号を書く",
+          "{筆|ふで}と紙を買う",
+          "{受講料|じゅこうりょう}を払う"
+        ],
+        "answer": [0]
+      },
+      {
+        "id": "n3-u08-l-02",
+        "prompt": "ポイント理解｜男の人はどうしてギター教室をやめましたか。",
+        "explain": "Anh ấy phủ nhận chuyện học phí đắt ({月謝|げっしゃ}はそんなに高くなかったよ), khen thầy tốt bụng (先生も親切だったし) và nói công việc vẫn như cũ (仕事は前と変わらないよ). Lý do thật: lớp chuyển sang phía bên kia ga, từ nhà đi mất cả tiếng nên đi học mỗi tuần rất vất vả (毎週通うのが大変でね). Đáp án 4.",
+        "points": 1,
+        "tags": ["n3-unit-08", "jlpt:n3", "listening-point"],
+        "audio": "905f18ea2a7dab72d8233922bbdd9afe",
+        "transcript": "ナレーター：会社で女の人と男の人が話しています。男の人はどうしてギター教室をやめましたか。女：山田さん、ギター教室、やめちゃったって聞いたけど、本当？男：うん、先月でやめたんだ。女：え、どうして？{月謝|げっしゃ}が高かったの？男：いや、{月謝|げっしゃ}はそんなに高くなかったよ。先生も親切だったし。女：じゃ、仕事が忙しくなったから？男：仕事は前と変わらないよ。実は、教室が駅の向こうに引っ越して、家から一時間もかかるようになっちゃって。毎週通うのが大変でね。女：そうなんだ。じゃ、もうギターは{弾|ひ}いてないの？男：ううん、今はインターネットの動画を見ながら、{独学|どくがく}で{練習|れんしゅう}してるよ。ナレーター：男の人はどうしてギター教室をやめましたか。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": [
+          "{月謝|げっしゃ}が高かったから",
+          "先生と合わなかったから",
+          "仕事が忙しくなったから",
+          "教室に通うのに時間がかかるようになったから"
+        ],
+        "answer": [3]
+      },
+      {
+        "id": "n3-u08-l-03",
+        "prompt": "概要理解｜男の人は何について話していますか。",
+        "explain": "Anh Kimura giới thiệu câu lạc bộ đọc sách: họp mỗi thứ Bảy tuần thứ hai, mỗi lần chọn một cuốn và mọi người đọc trước, đến buổi họp thì mỗi người nói cảm nghĩ khoảng 5 phút, cuối buổi cùng chọn sách cho tháng sau; đọc chưa xong vẫn tham gia được. Ý chính là câu lạc bộ làm những gì (đáp án 2). Anh không kể lý do lập câu lạc bộ (1), không nói về cuốn sách mình thích (3); phòng họp của thư viện chỉ là nơi họp, không phải nội dung chính (4).",
+        "points": 1,
+        "tags": ["n3-unit-08", "jlpt:n3", "listening-summary"],
+        "audio": "48ec691eaca97e88876a4a04c5153218",
+        "transcript": "ナレーター：図書館で、男の人が読書会について話しています。男：皆さん、こんにちは。「みどり読書会」の木村です。わたしたちは、毎月{第|だい}２土曜日の午後に、この図書館の会議室で集まっています。毎回、本を一{冊|さつ}決めて、みんなその本を読んでから集まります。集まりの日には、一人５分ぐらいずつ、感想を話します。同じ本を読んでも、人によって感じ方が全然違うので、とてもおもしろいですよ。最後に、次の月に読む本を、みんなで相談して決めます。本を最後まで読み終わらなくても、参加できます。会費はありません。{興味|きょうみ}のある方は、ぜひ一度来てみてください。ナレーター：男の人は何について話していますか。ナレーター：１、読書会を始めた理由。２、読書会で何をしているか。３、男の人が好きな本。４、図書館の会議室の使い方。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": ["1", "2", "3", "4"],
+        "answer": [1]
+      },
+      {
+        "id": "n3-u08-l-04",
+        "prompt": "即時応答｜文を聞いて、最もよい返事を１から３の中から一つえらんでください。",
+        "explain": "Bạn khen bức tranh Minh vẽ (すごく上手だね). Đáp hợp nhất là cảm ơn rồi khiêm tốn: ありがとう。まだまだだけどね (đáp án 3). どういたしまして là câu đáp lại lời cảm ơn, không dùng khi được khen; 上手に{描|か}いてくれたね nghĩa là người khác vẽ giúp mình, sai vai vì chính Minh là người vẽ.",
+        "points": 1,
+        "tags": ["n3-unit-08", "jlpt:n3", "listening-response"],
+        "audio": "63868cee7b076b3f5e6892187535c95d",
+        "transcript": "女：この絵、ミンさんが{描|か}いたの？すごく上手だね。男：１、ええ、どういたしまして。２、うん、上手に{描|か}いてくれたね。３、ありがとう。まだまだだけどね。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": ["1", "2", "3"],
+        "answer": [2]
       }
     ]
   }

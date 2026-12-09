@@ -1,0 +1,2104 @@
+{
+  "id": "n3-unit-08",
+  "title": "N3 · Bài 8 – Sở thích và thời gian rảnh",
+  "titleJa": "第８課　趣味と余暇",
+  "summary": "Đăng ký lớp năng khiếu ở nhà văn hóa, rủ bạn xem thi đấu, kể về cuốn sách vừa đọc, nuôi thú cưng, chăm cây và sinh hoạt câu lạc bộ cuối tuần; luyện 8 mẫu từ 〜て以来 đến 〜をきっかけに.",
+  "order": 8,
+  "courseId": "n3-unit",
+  "isSample": true,
+  "content": {
+    "schemaVersion": 1,
+    "vocab": [
+      {
+        "id": "word-1",
+        "jp": "せんしゅ",
+        "kanji": "選手",
+        "romaji": "senshu",
+        "vi": "cầu thủ, vận động viên",
+        "audio": null
+      },
+      {
+        "id": "word-2",
+        "jp": "ゆうしょう",
+        "kanji": "優勝",
+        "romaji": "yuushou",
+        "vi": "sự vô địch, giành chức vô địch; 優勝する",
+        "image": "/icons/vocab/trophy.svg",
+        "audio": null
+      },
+      {
+        "id": "word-3",
+        "jp": "けっしょう",
+        "kanji": "決勝",
+        "romaji": "kesshou",
+        "vi": "trận chung kết; 決勝に進む: vào chung kết",
+        "audio": null
+      },
+      {
+        "id": "word-4",
+        "jp": "とくてん",
+        "kanji": "得点",
+        "romaji": "tokuten",
+        "vi": "điểm ghi được (trong trận đấu, bài thi); 得点する",
+        "audio": null
+      },
+      {
+        "id": "word-5",
+        "jp": "ひきわけ",
+        "kanji": "引き分け",
+        "romaji": "hikiwake",
+        "vi": "trận hòa; 引き分けに終わる",
+        "audio": null
+      },
+      {
+        "id": "word-6",
+        "jp": "かんせん",
+        "kanji": "観戦",
+        "romaji": "kansen",
+        "vi": "việc xem thi đấu thể thao (ở sân hoặc trên TV); 観戦する",
+        "audio": null
+      },
+      {
+        "id": "word-7",
+        "jp": "しょうぶ",
+        "kanji": "勝負",
+        "romaji": "shoubu",
+        "vi": "sự phân thắng thua, trận đấu; 勝負する",
+        "audio": null
+      },
+      {
+        "id": "word-8",
+        "jp": "どうてん",
+        "kanji": "同点",
+        "romaji": "douten",
+        "vi": "bằng điểm (hai đội cùng số điểm)",
+        "audio": null
+      },
+      {
+        "id": "word-9",
+        "jp": "よせん",
+        "kanji": "予選",
+        "romaji": "yosen",
+        "vi": "vòng loại; 予選で負ける: thua ở vòng loại",
+        "audio": null
+      },
+      {
+        "id": "word-10",
+        "jp": "たいせん",
+        "kanji": "対戦",
+        "romaji": "taisen",
+        "vi": "sự đấu với nhau; 対戦相手: đối thủ trong trận",
+        "audio": null
+      },
+      {
+        "id": "word-11",
+        "jp": "きゅうじょう",
+        "kanji": "球場",
+        "romaji": "kyuujou",
+        "vi": "sân bóng chày",
+        "image": "/icons/vocab/baseball.svg",
+        "audio": null
+      },
+      {
+        "id": "word-12",
+        "jp": "とうしゅ",
+        "kanji": "投手",
+        "romaji": "toushu",
+        "vi": "cầu thủ ném bóng (bóng chày); nói thường ngày: ピッチャー",
+        "audio": null
+      },
+      {
+        "id": "word-13",
+        "jp": "やぶれる",
+        "kanji": "敗れる",
+        "romaji": "yabureru",
+        "vi": "bị thua (cách nói trang trọng, hay gặp trên báo): 決勝で敗れる",
+        "audio": null
+      },
+      {
+        "id": "word-14",
+        "jp": "ぎゃくてん",
+        "kanji": "逆転",
+        "romaji": "gyakuten",
+        "vi": "sự lật ngược tình thế; {逆転|ぎゃくてん}する、{逆転|ぎゃくてん}勝ち",
+        "audio": null
+      },
+      {
+        "id": "word-15",
+        "jp": "かんとく",
+        "kanji": "監督",
+        "romaji": "kantoku",
+        "vi": "huấn luyện viên trưởng (đội thể thao); đạo diễn (phim)",
+        "audio": null
+      },
+      {
+        "id": "word-16",
+        "jp": "しょうはい",
+        "kanji": "勝敗",
+        "romaji": "shouhai",
+        "vi": "thắng bại, kết quả thắng thua: 勝敗が決まる",
+        "audio": null
+      },
+      {
+        "id": "word-17",
+        "jp": "えんそう",
+        "kanji": "演奏",
+        "romaji": "ensou",
+        "vi": "sự biểu diễn nhạc cụ; ピアノを{演奏|えんそう}する",
+        "audio": null
+      },
+      {
+        "id": "word-18",
+        "jp": "がっき",
+        "kanji": "楽器",
+        "romaji": "gakki",
+        "vi": "nhạc cụ; {楽器|がっき}を{弾|ひ}く",
+        "image": "/icons/vocab/violin.svg",
+        "audio": null
+      },
+      {
+        "id": "word-19",
+        "jp": "さくひん",
+        "kanji": "作品",
+        "romaji": "sakuhin",
+        "vi": "tác phẩm (tranh, sách, phim, nhạc…)",
+        "audio": null
+      },
+      {
+        "id": "word-20",
+        "jp": "てんらんかい",
+        "kanji": "展覧会",
+        "romaji": "tenrankai",
+        "vi": "cuộc triển lãm (tranh, ảnh, tác phẩm)",
+        "audio": null
+      },
+      {
+        "id": "word-21",
+        "jp": "かいが",
+        "kanji": "絵画",
+        "romaji": "kaiga",
+        "vi": "hội họa, tranh (cách nói trang trọng của 絵)",
+        "image": "/icons/vocab/framed-picture.svg",
+        "audio": null
+      },
+      {
+        "id": "word-22",
+        "jp": "さっきょく",
+        "kanji": "作曲",
+        "romaji": "sakkyoku",
+        "vi": "sự sáng tác nhạc; 作曲する; 作曲家: nhạc sĩ sáng tác",
+        "audio": null
+      },
+      {
+        "id": "word-23",
+        "jp": "びじゅつ",
+        "kanji": "美術",
+        "romaji": "bijutsu",
+        "vi": "mỹ thuật; 美術部: câu lạc bộ mỹ thuật ở trường",
+        "audio": null
+      },
+      {
+        "id": "word-24",
+        "jp": "げいじゅつ",
+        "kanji": "芸術",
+        "romaji": "geijutsu",
+        "vi": "nghệ thuật",
+        "audio": null
+      },
+      {
+        "id": "word-25",
+        "jp": "かし",
+        "kanji": "歌詞",
+        "romaji": "kashi",
+        "vi": "lời bài hát",
+        "audio": null
+      },
+      {
+        "id": "word-26",
+        "jp": "がっしょう",
+        "kanji": "合唱",
+        "romaji": "gasshou",
+        "vi": "hợp xướng, đồng ca; {合唱団|がっしょうだん}: dàn hợp xướng",
+        "audio": null
+      },
+      {
+        "id": "word-27",
+        "jp": "がくふ",
+        "kanji": "楽譜",
+        "romaji": "gakufu",
+        "vi": "bản nhạc (in trên giấy); {楽譜|がくふ}を読む",
+        "audio": null
+      },
+      {
+        "id": "word-28",
+        "jp": "かんしょう",
+        "kanji": "鑑賞",
+        "romaji": "kanshou",
+        "vi": "sự thưởng thức (tranh, nhạc, phim); 映画{鑑賞|かんしょう}、音楽{鑑賞|かんしょう}",
+        "audio": null
+      },
+      {
+        "id": "word-29",
+        "jp": "がか",
+        "kanji": "画家",
+        "romaji": "gaka",
+        "vi": "họa sĩ",
+        "audio": null
+      },
+      {
+        "id": "word-30",
+        "jp": "あぶらえ",
+        "kanji": "油絵",
+        "romaji": "aburae",
+        "vi": "tranh sơn dầu",
+        "image": "/icons/vocab/artist-palette.svg",
+        "audio": null
+      },
+      {
+        "id": "word-31",
+        "jp": "かく",
+        "kanji": "描く",
+        "romaji": "kaku",
+        "vi": "vẽ (tranh): 絵を{描|か}く; trong văn viết còn đọc えがく (miêu tả)",
+        "audio": null
+      },
+      {
+        "id": "word-32",
+        "jp": "めいきょく",
+        "kanji": "名曲",
+        "romaji": "meikyoku",
+        "vi": "bản nhạc nổi tiếng, bất hủ",
+        "audio": null
+      },
+      {
+        "id": "word-33",
+        "jp": "さっか",
+        "kanji": "作家",
+        "romaji": "sakka",
+        "vi": "nhà văn",
+        "audio": null
+      },
+      {
+        "id": "word-34",
+        "jp": "まんがか",
+        "kanji": "漫画家",
+        "romaji": "mangaka",
+        "vi": "họa sĩ truyện tranh",
+        "audio": null
+      },
+      {
+        "id": "word-35",
+        "jp": "しゅじんこう",
+        "kanji": "主人公",
+        "romaji": "shujinkou",
+        "vi": "nhân vật chính",
+        "audio": null
+      },
+      {
+        "id": "word-36",
+        "jp": "ものがたり",
+        "kanji": "物語",
+        "romaji": "monogatari",
+        "vi": "câu chuyện, truyện kể",
+        "image": "/icons/vocab/open-book.svg",
+        "audio": null
+      },
+      {
+        "id": "word-37",
+        "jp": "かんそう",
+        "kanji": "感想",
+        "romaji": "kansou",
+        "vi": "cảm nghĩ, cảm tưởng; 感想を言う、感想文",
+        "audio": null
+      },
+      {
+        "id": "word-38",
+        "jp": "むちゅう",
+        "kanji": "夢中",
+        "romaji": "muchuu",
+        "vi": "say mê, mải mê; 〜に夢中になる",
+        "audio": null
+      },
+      {
+        "id": "word-39",
+        "jp": "とうじょうじんぶつ",
+        "kanji": "登場人物",
+        "romaji": "toujoujinbutsu",
+        "vi": "các nhân vật xuất hiện trong truyện, phim",
+        "audio": null
+      },
+      {
+        "id": "word-40",
+        "jp": "けつまつ",
+        "kanji": "結末",
+        "romaji": "ketsumatsu",
+        "vi": "đoạn kết, kết cục (của câu chuyện)",
+        "audio": null
+      },
+      {
+        "id": "word-41",
+        "jp": "あらすじ",
+        "romaji": "arasuji",
+        "vi": "tóm tắt cốt truyện, đại ý câu chuyện",
+        "audio": null
+      },
+      {
+        "id": "word-42",
+        "jp": "めいさく",
+        "kanji": "名作",
+        "romaji": "meisaku",
+        "vi": "kiệt tác, tác phẩm nổi tiếng",
+        "audio": null
+      },
+      {
+        "id": "word-43",
+        "jp": "げんさく",
+        "kanji": "原作",
+        "romaji": "gensaku",
+        "vi": "nguyên tác (truyện gốc của phim, anime)",
+        "audio": null
+      },
+      {
+        "id": "word-44",
+        "jp": "じまく",
+        "kanji": "字幕",
+        "romaji": "jimaku",
+        "vi": "phụ đề; {字幕|じまく}付き: có phụ đề",
+        "audio": null
+      },
+      {
+        "id": "word-45",
+        "jp": "ふきかえ",
+        "kanji": "吹き替え",
+        "romaji": "fukikae",
+        "vi": "bản lồng tiếng (phim nước ngoài)",
+        "audio": null
+      },
+      {
+        "id": "word-46",
+        "jp": "どくしょ",
+        "kanji": "読書",
+        "romaji": "dokusho",
+        "vi": "việc đọc sách; 読書する",
+        "audio": null
+      },
+      {
+        "id": "word-47",
+        "jp": "すいりしょうせつ",
+        "kanji": "推理小説",
+        "romaji": "suirishousetsu",
+        "vi": "tiểu thuyết trinh thám",
+        "audio": null
+      },
+      {
+        "id": "word-48",
+        "jp": "むかしばなし",
+        "kanji": "昔話",
+        "romaji": "mukashibanashi",
+        "vi": "truyện cổ tích ({桃太郎|ももたろう}…); chuyện ngày xưa",
+        "audio": null
+      },
+      {
+        "id": "word-49",
+        "jp": "じょうたつ",
+        "kanji": "上達",
+        "romaji": "joutatsu",
+        "vi": "sự tiến bộ (về kỹ năng, tay nghề); ピアノが上達する",
+        "audio": null
+      },
+      {
+        "id": "word-50",
+        "jp": "さいのう",
+        "kanji": "才能",
+        "romaji": "sainou",
+        "vi": "tài năng; 才能がある",
+        "audio": null
+      },
+      {
+        "id": "word-51",
+        "jp": "しょしんしゃ",
+        "kanji": "初心者",
+        "romaji": "shoshinsha",
+        "vi": "người mới bắt đầu",
+        "image": "/icons/vocab/japanese-symbol-for-beginner.svg",
+        "audio": null
+      },
+      {
+        "id": "word-52",
+        "jp": "じつりょく",
+        "kanji": "実力",
+        "romaji": "jitsuryoku",
+        "vi": "thực lực, năng lực thật",
+        "audio": null
+      },
+      {
+        "id": "word-53",
+        "jp": "ならいごと",
+        "kanji": "習い事",
+        "romaji": "naraigoto",
+        "vi": "môn học thêm ngoài giờ (đàn, bơi, thư pháp…)",
+        "audio": null
+      },
+      {
+        "id": "word-54",
+        "jp": "ちょうせん",
+        "kanji": "挑戦",
+        "romaji": "chousen",
+        "vi": "sự thử sức, thử thách; 〜に{挑戦|ちょうせん}する",
+        "audio": null
+      },
+      {
+        "id": "word-55",
+        "jp": "じょうきゅうしゃ",
+        "kanji": "上級者",
+        "romaji": "joukyuusha",
+        "vi": "người ở trình độ cao (ngược với 初心者); {中級者|ちゅうきゅうしゃ}: trình độ trung cấp",
+        "audio": null
+      },
+      {
+        "id": "word-56",
+        "jp": "どくがく",
+        "kanji": "独学",
+        "romaji": "dokugaku",
+        "vi": "việc tự học (không có thầy); {独学|どくがく}で学ぶ",
+        "audio": null
+      },
+      {
+        "id": "word-57",
+        "jp": "こうざ",
+        "kanji": "講座",
+        "romaji": "kouza",
+        "vi": "khóa học (ở trung tâm, nhà văn hóa); {講座|こうざ}を受ける",
+        "audio": null
+      },
+      {
+        "id": "word-58",
+        "jp": "こうし",
+        "kanji": "講師",
+        "romaji": "koushi",
+        "vi": "giảng viên, người dạy (khóa học)",
+        "audio": null
+      },
+      {
+        "id": "word-59",
+        "jp": "げっしゃ",
+        "kanji": "月謝",
+        "romaji": "gessha",
+        "vi": "học phí hằng tháng (của lớp học thêm, năng khiếu)",
+        "audio": null
+      },
+      {
+        "id": "word-60",
+        "jp": "にゅうかい",
+        "kanji": "入会",
+        "romaji": "nyuukai",
+        "vi": "sự gia nhập (hội, câu lạc bộ, phòng tập); 入会金: phí gia nhập",
+        "audio": null
+      },
+      {
+        "id": "word-61",
+        "jp": "ていいん",
+        "kanji": "定員",
+        "romaji": "teiin",
+        "vi": "số người tối đa (của lớp, xe, phòng)",
+        "audio": null
+      },
+      {
+        "id": "word-62",
+        "jp": "たいけん",
+        "kanji": "体験",
+        "romaji": "taiken",
+        "vi": "sự trải nghiệm; 体験レッスン: buổi học thử",
+        "audio": null
+      },
+      {
+        "id": "word-63",
+        "jp": "しょどう",
+        "kanji": "書道",
+        "romaji": "shodou",
+        "vi": "thư pháp (viết chữ bằng bút lông)",
+        "audio": null
+      },
+      {
+        "id": "word-64",
+        "jp": "てんさい",
+        "kanji": "天才",
+        "romaji": "tensai",
+        "vi": "thiên tài",
+        "audio": null
+      },
+      {
+        "id": "word-65",
+        "jp": "えさ",
+        "kanji": "餌",
+        "romaji": "esa",
+        "vi": "thức ăn cho động vật; {餌|えさ}をやる (thường viết えさ)",
+        "audio": null
+      },
+      {
+        "id": "word-66",
+        "jp": "はちうえ",
+        "kanji": "鉢植え",
+        "romaji": "hachiue",
+        "vi": "cây trồng trong chậu",
+        "audio": null
+      },
+      {
+        "id": "word-67",
+        "jp": "みずやり",
+        "kanji": "水やり",
+        "romaji": "mizuyari",
+        "vi": "việc tưới nước (cho cây); 水やりをする",
+        "audio": null
+      },
+      {
+        "id": "word-68",
+        "jp": "こねこ",
+        "kanji": "子猫",
+        "romaji": "koneko",
+        "vi": "mèo con",
+        "image": "/icons/vocab/cat.svg",
+        "audio": null
+      },
+      {
+        "id": "word-69",
+        "jp": "たね",
+        "kanji": "種",
+        "romaji": "tane",
+        "vi": "hạt giống; 種をまく: gieo hạt",
+        "image": "/icons/vocab/seedling.svg",
+        "audio": null
+      },
+      {
+        "id": "word-70",
+        "jp": "かいぬし",
+        "kanji": "飼い主",
+        "romaji": "kainushi",
+        "vi": "chủ nuôi (thú cưng)",
+        "audio": null
+      },
+      {
+        "id": "word-71",
+        "jp": "かう",
+        "kanji": "飼う",
+        "romaji": "kau",
+        "vi": "nuôi (động vật): 犬を{飼|か}う",
+        "audio": null
+      },
+      {
+        "id": "word-72",
+        "jp": "くびわ",
+        "kanji": "首輪",
+        "romaji": "kubiwa",
+        "vi": "vòng cổ (của chó, mèo)",
+        "audio": null
+      },
+      {
+        "id": "word-73",
+        "jp": "なく",
+        "kanji": "鳴く",
+        "romaji": "naku",
+        "vi": "(chim, thú, côn trùng) kêu, hót: 鳥が鳴く、猫が鳴く",
+        "audio": null
+      },
+      {
+        "id": "word-74",
+        "jp": "め",
+        "kanji": "芽",
+        "romaji": "me",
+        "vi": "mầm (cây); {芽|め}が出る: nảy mầm",
+        "audio": null
+      },
+      {
+        "id": "word-75",
+        "jp": "かれる",
+        "kanji": "枯れる",
+        "romaji": "kareru",
+        "vi": "(cây, hoa) héo, chết khô",
+        "audio": null
+      },
+      {
+        "id": "word-76",
+        "jp": "ひりょう",
+        "kanji": "肥料",
+        "romaji": "hiryou",
+        "vi": "phân bón",
+        "audio": null
+      },
+      {
+        "id": "word-77",
+        "jp": "こいぬ",
+        "kanji": "子犬",
+        "romaji": "koinu",
+        "vi": "chó con",
+        "image": "/icons/vocab/dog.svg",
+        "audio": null
+      },
+      {
+        "id": "word-78",
+        "jp": "しっぽ",
+        "romaji": "shippo",
+        "vi": "cái đuôi (của động vật); しっぽを{振|ふ}る: vẫy đuôi",
+        "audio": null
+      },
+      {
+        "id": "word-79",
+        "jp": "ほえる",
+        "kanji": "吠える",
+        "romaji": "hoeru",
+        "vi": "(chó) sủa",
+        "audio": null
+      },
+      {
+        "id": "word-80",
+        "jp": "かんようしょくぶつ",
+        "kanji": "観葉植物",
+        "romaji": "kanyoushokubutsu",
+        "vi": "cây cảnh trồng để ngắm lá (để trong nhà, văn phòng)",
+        "audio": null
+      },
+      {
+        "id": "word-81",
+        "jp": "ぶかつ",
+        "kanji": "部活",
+        "romaji": "bukatsu",
+        "vi": "hoạt động câu lạc bộ ở trường (gọi tắt của 部活動)",
+        "audio": null
+      },
+      {
+        "id": "word-82",
+        "jp": "なかま",
+        "kanji": "仲間",
+        "romaji": "nakama",
+        "vi": "bạn cùng nhóm, đồng đội, người cùng chí hướng",
+        "audio": null
+      },
+      {
+        "id": "word-83",
+        "jp": "さんかしゃ",
+        "kanji": "参加者",
+        "romaji": "sankasha",
+        "vi": "người tham gia",
+        "audio": null
+      },
+      {
+        "id": "word-84",
+        "jp": "きゅうか",
+        "kanji": "休暇",
+        "romaji": "kyuuka",
+        "vi": "kỳ nghỉ (thường nhiều ngày); {休暇|きゅうか}を取る",
+        "audio": null
+      },
+      {
+        "id": "word-85",
+        "jp": "きゅうじつ",
+        "kanji": "休日",
+        "romaji": "kyuujitsu",
+        "vi": "ngày nghỉ (cuối tuần, ngày lễ)",
+        "audio": null
+      },
+      {
+        "id": "word-86",
+        "jp": "きぶんてんかん",
+        "kanji": "気分転換",
+        "romaji": "kibuntenkan",
+        "vi": "sự thay đổi không khí, giải khuây; 気分{転換|てんかん}に散歩する",
+        "audio": null
+      },
+      {
+        "id": "word-87",
+        "jp": "サークル",
+        "romaji": "saakuru",
+        "vi": "câu lạc bộ sở thích (ở đại học, của người đi làm)",
+        "audio": null
+      },
+      {
+        "id": "word-88",
+        "jp": "よか",
+        "kanji": "余暇",
+        "romaji": "yoka",
+        "vi": "thời gian rảnh rỗi (cách nói trang trọng); {余暇|よか}を楽しむ",
+        "audio": null
+      },
+      {
+        "id": "word-89",
+        "jp": "いきぬき",
+        "kanji": "息抜き",
+        "romaji": "ikinuki",
+        "vi": "sự nghỉ xả hơi một chút; 息抜きにお茶を飲む",
+        "audio": null
+      },
+      {
+        "id": "word-90",
+        "jp": "ひまつぶし",
+        "kanji": "暇つぶし",
+        "romaji": "himatsubushi",
+        "vi": "việc giết thời gian (làm gì đó cho hết lúc rảnh)",
+        "audio": null
+      },
+      {
+        "id": "word-91",
+        "jp": "かいひ",
+        "kanji": "会費",
+        "romaji": "kaihi",
+        "vi": "hội phí (tiền đóng cho hội, câu lạc bộ)",
+        "audio": null
+      },
+      {
+        "id": "word-92",
+        "jp": "にゅうぶ",
+        "kanji": "入部",
+        "romaji": "nyuubu",
+        "vi": "sự vào câu lạc bộ ở trường; 〜部に入部する",
+        "audio": null
+      },
+      {
+        "id": "word-93",
+        "jp": "あつまり",
+        "kanji": "集まり",
+        "romaji": "atsumari",
+        "vi": "buổi tụ họp, buổi gặp mặt",
+        "audio": null
+      },
+      {
+        "id": "word-94",
+        "jp": "たいぶ",
+        "kanji": "退部",
+        "romaji": "taibu",
+        "vi": "sự rời câu lạc bộ ở trường; 退部する",
+        "audio": null
+      },
+      {
+        "id": "word-95",
+        "jp": "すごしかた",
+        "kanji": "過ごし方",
+        "romaji": "sugoshikata",
+        "vi": "cách sử dụng, trải qua thời gian: 休日の過ごし方",
+        "audio": null
+      },
+      {
+        "id": "word-96",
+        "jp": "のんびり",
+        "romaji": "nonbiri",
+        "vi": "thong thả, thảnh thơi; のんびり過ごす",
+        "audio": null
+      }
+    ],
+    "grammar": [
+      {
+        "id": "ever-since",
+        "pattern": "〜て以来",
+        "vi": "Kể từ khi … (đến nay)",
+        "explain": "Cách nối: Vて + 以来 (始めて以来、来て以来); N + 以来 ({卒業|そつぎょう}以来、入社以来); それ以来／あれ以来: từ đó đến nay. Đọc là いらい. Nghĩa: kể từ một mốc trong quá khứ, một trạng thái hoặc việc lặp lại kéo dài liên tục đến bây giờ. Vế sau là trạng thái hay thói quen kéo dài (ずっと〜ている、一度も〜ていない), không phải một việc xảy ra một lần. Mốc thường đã khá xa; với việc vừa xảy ra hôm qua thì không tự nhiên. Không nói về tương lai. Khác 〜てから (N5): てから chỉ thứ tự trước sau (làm A rồi làm B), dùng được cho một việc đơn lẻ và cho tương lai (ご飯を食べてから行く); muốn nói \"từ khi\" bằng てから thì thêm ずっと (来てからずっと). Hơi trang trọng hơn てから, dùng cả khi nói lẫn viết.",
+        "examples": [
+          {
+            "jp": "十年前にギターを始めて以来、ほとんど毎日{弾|ひ}いている。",
+            "vi": "Từ khi bắt đầu chơi guitar mười năm trước, gần như ngày nào tôi cũng chơi.",
+            "audio": null
+          },
+          {
+            "jp": "子猫を{飼|か}い始めて以来、休日は家でのんびり過ごすことが多くなった。",
+            "vi": "Từ khi bắt đầu nuôi mèo con, ngày nghỉ tôi hay ở nhà thong thả hơn.",
+            "audio": null
+          },
+          {
+            "jp": "大学を{卒業|そつぎょう}して以来、テニスは一度もしていない。",
+            "vi": "Từ khi tốt nghiệp đại học, tôi chưa chơi quần vợt lần nào.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "as-it-goes",
+        "pattern": "〜につれて",
+        "vi": "Cùng với …, … dần thay đổi theo",
+        "explain": "Cách nối: Vる + につれて (進むにつれて、慣れるにつれて); N chỉ sự thay đổi + につれて (時代の変化につれて、子どもの成長につれて). Nghĩa: khi A thay đổi dần thì B cũng thay đổi dần theo. Cả hai vế đều là sự thay đổi diễn ra theo thời gian, nên vế sau hay có 〜ようになる、〜てくる、だんだん. Vế sau không dùng ý chí, mệnh lệnh, lời rủ ({練習|れんしゅう}するにつれて、毎日来てください là sai), cũng không dùng cho một việc xảy ra một lần. Khác 〜ば〜ほど (N4): ば〜ほど là \"càng … càng …\", dùng được cả cho tính chất chung, không theo thời gian (安ければ安いほどいい); につれて không đi với tính từ chỉ tính chất kiểu đó. Gần nghĩa 〜にしたがって (bài 11). Hơi trang trọng, hay gặp trong văn viết.",
+        "examples": [
+          {
+            "jp": "日本の生活に慣れるにつれて、休日の過ごし方も変わってきた。",
+            "vi": "Càng quen với cuộc sống ở Nhật, cách tôi trải qua ngày nghỉ cũng dần thay đổi.",
+            "audio": null
+          },
+          {
+            "jp": "物語が進むにつれて、主人公の本当の気持ちが分かってくる。",
+            "vi": "Câu chuyện càng tiến triển thì người đọc càng dần hiểu tấm lòng thật của nhân vật chính.",
+            "audio": null
+          },
+          {
+            "jp": "年をとるにつれて、昔の映画のよさが分かるようになった。",
+            "vi": "Càng có tuổi, tôi càng hiểu được cái hay của những bộ phim ngày xưa.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "emphasis-koso",
+        "pattern": "〜こそ",
+        "vi": "Chính …, chính là … (nhấn mạnh)",
+        "explain": "Cách nối: N + こそ, thay cho は／が／を (今年こそ、これこそ); N + trợ từ + こそ (ここでこそ); Vて + こそ: chỉ khi … thì mới (続けてこそ意味がある); 〜からこそ (bài 14). Nghĩa: nhấn mạnh \"chính cái này, chứ không phải cái khác\". Hay gặp: 今度こそ／今年こそ (lần này nhất định, thường sau một lần thất bại), これこそ〜だ (đây mới đúng là …), こちらこそ (đáp lại lời cảm ơn, xin lỗi: chính tôi mới phải …). Thường dùng cho điều tích cực, quyết tâm, hoặc khi đáp trả để đẩy lại cho người kia (あなたこそ…). Khi muốn hạ thấp, xem nhẹ thì không dùng こそ mà dùng なんか／なんて. Khác は: は chỉ nêu đề tài, không có sắc thái \"chính là\". Dùng cả khi nói lẫn viết.",
+        "examples": [
+          {
+            "jp": "前回の試合では一点も取れなかった。次こそ得点したい。",
+            "vi": "Trận trước tôi không ghi được điểm nào. Trận tới nhất định phải ghi điểm.",
+            "audio": null
+          },
+          {
+            "jp": "{楽器|がっき}は、毎日少しずつ続けてこそ上達する。",
+            "vi": "Nhạc cụ thì phải đều đặn mỗi ngày một ít mới tiến bộ được.",
+            "audio": null
+          },
+          {
+            "jp": "「いつも教えてくれて、ありがとう。」「こちらこそ、いつも楽しい時間をありがとう。」",
+            "vi": "「Cảm ơn cậu lúc nào cũng chỉ cho tớ.」「Chính tớ mới phải cảm ơn cậu vì lúc nào cũng có thời gian vui vẻ.」",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "things-like-nanka",
+        "pattern": "〜なんか",
+        "vi": "… chẳng hạn; như … (xem nhẹ, khiêm tốn)",
+        "explain": "Cách nối: N + なんか; N + trợ từ + なんか (わたしになんか、映画なんかに). Nghĩa: (1) đưa ra một ví dụ một cách mềm mỏng, giống など: 飲み物はお茶なんかどう？; (2) xem nhẹ, chê, thường đi với vế phủ định: ホラー映画なんか見たくない; (3) khiêm tốn khi nói về mình: わたしなんか、まだ初心者です. Khác 〜なんて (bài 10): なんて cũng xem nhẹ nhưng hay kèm ngạc nhiên, cảm thán, và đi được sau cả mệnh đề thể thường (一日で全部読むなんて、すごい); なんか chủ yếu đi sau danh từ. Chú ý: なんか đứng đầu câu (なんか疲れた) nghĩa là \"không hiểu sao\", khác mẫu này. Khẩu ngữ; trong văn viết trang trọng dùng など.",
+        "examples": [
+          {
+            "jp": "気分{転換|てんかん}に、映画なんかどう？",
+            "vi": "Để thay đổi không khí, đi xem phim chẳng hạn thì sao?",
+            "audio": null
+          },
+          {
+            "jp": "わたしの絵なんか、まだまだです。先生の作品とは{比|くら}べられません。",
+            "vi": "Tranh của tôi thì còn kém lắm. Không thể so với tác phẩm của thầy.",
+            "audio": null
+          },
+          {
+            "jp": "負けた試合のことなんか、もう思い出したくない。",
+            "vi": "Mấy chuyện trận thua thì tôi chẳng muốn nhớ lại nữa.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "used-to-mono",
+        "pattern": "〜ものだ／〜たものだ",
+        "vi": "Lẽ thường là …; ngày xưa hay …",
+        "explain": "Có ba cách dùng chính. (1) Vる／Vない／Aい／Aな + ものだ: lẽ thường, bản chất của sự việc (だれでも初めは{緊張|きんちょう}するものだ); cũng dùng để khuyên theo lẽ thường, phủ định là Vる + ものではない (人の悪口を言うものではない: không nên nói xấu người khác). (2) Vた + ものだ: nhớ lại một thói quen lặp lại trong quá khứ với cảm xúc hoài niệm, hay đi với よく、昔は、〜ころは (子どものころはよく川で遊んだものだ). Không dùng cho việc chỉ xảy ra một lần (きのう映画を見たものだ là sai). (3) Tính từ + ものだ: cảm thán (時間がたつのは早いものだ). Khác 〜ことだ (bài 5): ことだ là lời khuyên cụ thể cho người nghe trong hoàn cảnh của họ; ものだ nói lẽ thường chung cho mọi người. Khẩu ngữ: もんだ. Dùng cả khi nói lẫn viết.",
+        "examples": [
+          {
+            "jp": "学生のころは、休みになると、友達と朝まで映画を見たものだ。",
+            "vi": "Hồi còn đi học, cứ đến kỳ nghỉ là tôi hay cùng bạn xem phim đến sáng.",
+            "audio": null
+          },
+          {
+            "jp": "新しいことを始めるときは、だれでも不安になるものだ。",
+            "vi": "Khi bắt đầu một việc mới thì ai cũng lo lắng, đó là lẽ thường.",
+            "audio": null
+          },
+          {
+            "jp": "好きなことをしていると、時間がたつのは早いものだ。",
+            "vi": "Làm việc mình thích thì thời gian trôi nhanh thật.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "recall-kke",
+        "pattern": "〜っけ",
+        "vi": "… nhỉ? (hỏi lại điều mình quên)",
+        "explain": "Cách nối: N／Aな + だっけ／だったっけ (何だっけ、何曜日だったっけ); Vた／Aかった + っけ (言ったっけ、高かったっけ); động từ và tính từ い ở hiện tại thường thêm んだ: 行くんだっけ、高いんだっけ. Lịch sự hơn: 〜でしたっけ／〜ましたっけ. Nghĩa: (1) hỏi lại để xác nhận điều mình đã biết hoặc đã nghe nhưng quên mất; (2) tự hỏi một mình khi cố nhớ ra; (3) Vた + っけ còn dùng khi hồi tưởng (よく一緒に遊んだっけ). Khác 〜かな: かな là tự hỏi về điều mình chưa biết (明日は晴れるかな); っけ là điều lẽ ra mình đã biết. Khẩu ngữ, thân mật; với người trên dùng でしたっけ, không dùng trong văn viết trang trọng.",
+        "examples": [
+          {
+            "jp": "次の集まりは何曜日だっけ？",
+            "vi": "Buổi tụ họp tới là thứ mấy ấy nhỉ?",
+            "audio": null
+          },
+          {
+            "jp": "あの映画の主人公の名前、何だったっけ。",
+            "vi": "Tên nhân vật chính của bộ phim đó là gì ấy nhỉ.",
+            "audio": null
+          },
+          {
+            "jp": "先生、次のレッスンは水曜日でしたっけ。",
+            "vi": "Thưa thầy, buổi học tới là thứ Tư phải không ạ?",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "nothing-as-much",
+        "pattern": "〜ほど〜はない",
+        "vi": "Không gì … bằng …",
+        "explain": "Cách nối: N + ほど + tính từ／động từ + N + はない (この本ほどおもしろい本はない); Vる + ほど + tính từ + ことはない (好きな曲を聞くほど楽しいことはない). Có thể thay ほど bằng くらい (〜くらい〜はない). Danh từ ở vế sau thường cùng loại với vế trước (日 – 日、本 – 本) hoặc là もの／こと／人. Nghĩa: không có gì … bằng A, tức A là nhất theo cảm nhận của người nói. Khác AはBほど〜ない (N4): mẫu N4 chỉ so sánh hai vật (A không … bằng B, tức B hơn A); mẫu này nói A hơn tất cả. Dùng cả khi nói lẫn viết, mang cảm xúc của người nói.",
+        "examples": [
+          {
+            "jp": "休日に好きな本を読むほど、楽しい時間はない。",
+            "vi": "Không có lúc nào vui bằng ngày nghỉ được đọc cuốn sách mình thích.",
+            "audio": null
+          },
+          {
+            "jp": "試合の前の日ほど、{緊張|きんちょう}する日はない。",
+            "vi": "Không ngày nào hồi hộp bằng ngày trước trận đấu.",
+            "audio": null
+          },
+          {
+            "jp": "{仲間|なかま}と力を合わせて勝った試合ほど、うれしいものはない。",
+            "vi": "Không gì vui bằng trận thắng nhờ cả đội cùng góp sức.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "triggered-by",
+        "pattern": "〜をきっかけに",
+        "vi": "Nhân dịp …, từ … mà bắt đầu …",
+        "explain": "Cách nối: N + をきっかけに(して)／をきっかけとして; với động từ: Vた／Vる + の／こと + をきっかけに (友達に{誘|さそ}われたのをきっかけに). Nghĩa: nhân một sự việc A (thường tình cờ) mà bắt đầu làm B hoặc có thay đổi B. Vế sau thường là việc bắt đầu, thay đổi đã xảy ra (〜始めた、〜ようになった). Khác 〜ために (mục đích): ために là mục đích của hành động, còn きっかけ chỉ cơ hội châm ngòi. Khác 〜て以来: て以来 nhấn mạnh trạng thái kéo dài từ mốc đó đến nay; をきっかけに nhấn mạnh A là cái cớ để bắt đầu. Dùng cả khi nói lẫn viết; 〜を{契機|けいき}に là cách viết trang trọng hơn.",
+        "examples": [
+          {
+            "jp": "友達に{誘|さそ}われたのをきっかけに、市民マラソンに参加するようになった。",
+            "vi": "Nhân lần được bạn rủ, tôi bắt đầu tham gia giải marathon của thành phố.",
+            "audio": null
+          },
+          {
+            "jp": "映画を見たことをきっかけに、原作の小説も読んでみた。",
+            "vi": "Nhân dịp xem phim, tôi đọc thử cả tiểu thuyết nguyên tác.",
+            "audio": null
+          },
+          {
+            "jp": "子どもが生まれたのをきっかけに、ベランダで野菜を育て始めた。",
+            "vi": "Nhân dịp con ra đời, tôi bắt đầu trồng rau ở ban công.",
+            "audio": null
+          }
+        ]
+      }
+    ],
+    "slides": [
+      {
+        "id": "title",
+        "type": "title",
+        "jp": "{第|だい}８{課|か}　{趣味|しゅみ}と{余暇|よか}",
+        "vi": "Bài 8 · Sở thích và thời gian rảnh"
+      },
+      {
+        "id": "sports-1",
+        "type": "vocab",
+        "refs": ["word-1", "word-2", "word-3", "word-4", "word-5", "word-6", "word-7", "word-8"]
+      },
+      {
+        "id": "sports-2",
+        "type": "vocab",
+        "refs": [
+          "word-9",
+          "word-10",
+          "word-11",
+          "word-12",
+          "word-13",
+          "word-14",
+          "word-15",
+          "word-16"
+        ]
+      },
+      {
+        "id": "art-1",
+        "type": "vocab",
+        "refs": [
+          "word-17",
+          "word-18",
+          "word-19",
+          "word-20",
+          "word-21",
+          "word-22",
+          "word-23",
+          "word-24"
+        ]
+      },
+      {
+        "id": "art-2",
+        "type": "vocab",
+        "refs": [
+          "word-25",
+          "word-26",
+          "word-27",
+          "word-28",
+          "word-29",
+          "word-30",
+          "word-31",
+          "word-32"
+        ]
+      },
+      {
+        "id": "story-1",
+        "type": "vocab",
+        "refs": [
+          "word-33",
+          "word-34",
+          "word-35",
+          "word-36",
+          "word-37",
+          "word-38",
+          "word-39",
+          "word-40"
+        ]
+      },
+      {
+        "id": "story-2",
+        "type": "vocab",
+        "refs": [
+          "word-41",
+          "word-42",
+          "word-43",
+          "word-44",
+          "word-45",
+          "word-46",
+          "word-47",
+          "word-48"
+        ]
+      },
+      {
+        "id": "skill-1",
+        "type": "vocab",
+        "refs": [
+          "word-49",
+          "word-50",
+          "word-51",
+          "word-52",
+          "word-53",
+          "word-54",
+          "word-55",
+          "word-56"
+        ]
+      },
+      {
+        "id": "skill-2",
+        "type": "vocab",
+        "refs": [
+          "word-57",
+          "word-58",
+          "word-59",
+          "word-60",
+          "word-61",
+          "word-62",
+          "word-63",
+          "word-64"
+        ]
+      },
+      {
+        "id": "pet-1",
+        "type": "vocab",
+        "refs": [
+          "word-65",
+          "word-66",
+          "word-67",
+          "word-68",
+          "word-69",
+          "word-70",
+          "word-71",
+          "word-72"
+        ]
+      },
+      {
+        "id": "pet-2",
+        "type": "vocab",
+        "refs": [
+          "word-73",
+          "word-74",
+          "word-75",
+          "word-76",
+          "word-77",
+          "word-78",
+          "word-79",
+          "word-80"
+        ]
+      },
+      {
+        "id": "club-1",
+        "type": "vocab",
+        "refs": [
+          "word-81",
+          "word-82",
+          "word-83",
+          "word-84",
+          "word-85",
+          "word-86",
+          "word-87",
+          "word-88"
+        ]
+      },
+      {
+        "id": "club-2",
+        "type": "vocab",
+        "refs": [
+          "word-89",
+          "word-90",
+          "word-91",
+          "word-92",
+          "word-93",
+          "word-94",
+          "word-95",
+          "word-96"
+        ]
+      },
+      {
+        "id": "kanji",
+        "type": "table",
+        "title": "Kanji của bài (1/2)",
+        "columns": ["Chữ và âm Hán Việt", "Từ", "Cách đọc"],
+        "rows": [
+          ["絵 · Hội", "絵画、絵本", "かいが、えほん"],
+          ["球 · Cầu", "球場、地球", "きゅうじょう、ちきゅう"],
+          ["打 · Đả", "打つ、打者", "うつ、だしゃ"],
+          ["投 · Đầu", "投げる、投手", "なげる、とうしゅ"],
+          ["勝 · Thắng", "勝つ、優勝、決勝", "かつ、ゆうしょう、けっしょう"],
+          ["負 · Phụ", "負ける、勝負", "まける、しょうぶ"],
+          ["点 · Điểm", "得点、同点", "とくてん、どうてん"],
+          ["戦 · Chiến", "観戦、対戦", "かんせん、たいせん"],
+          ["敗 · Bại", "失敗、敗れる", "しっぱい、やぶれる"],
+          ["夢 · Mộng", "夢、夢中", "ゆめ、むちゅう"],
+          ["術 · Thuật", "美術、手術", "びじゅつ、しゅじゅつ"]
+        ]
+      },
+      {
+        "id": "kanji-2",
+        "type": "table",
+        "title": "Kanji của bài (2/2)",
+        "columns": ["Chữ và âm Hán Việt", "Từ", "Cách đọc"],
+        "rows": [
+          ["美 · Mỹ", "美しい、美術館", "うつくしい、びじゅつかん"],
+          ["曲 · Khúc", "曲、作曲、曲がる", "きょく、さっきょく、まがる"],
+          ["猫 · Miêu", "猫、子猫", "ねこ、こねこ"],
+          ["昔 · Tích", "昔、昔話", "むかし、むかしばなし"],
+          ["鳴 · Minh", "鳴く、鳴る", "なく、なる"],
+          ["馬 · Mã", "馬、乗馬", "うま、じょうば"],
+          ["争 · Tranh", "争う、戦争", "あらそう、せんそう"],
+          ["歳 · Tuế", "二十歳、〜歳", "はたち、〜さい"],
+          ["若 · Nhược", "若い、若者", "わかい、わかもの"],
+          ["達 · Đạt", "上達、友達", "じょうたつ、ともだち"],
+          ["才 · Tài", "才能、天才", "さいのう、てんさい"]
+        ]
+      },
+      {
+        "id": "slide-ever-since",
+        "type": "grammar",
+        "ref": "ever-since"
+      },
+      {
+        "id": "example-ever-since",
+        "type": "example",
+        "ref": "ever-since",
+        "reveal": true
+      },
+      {
+        "id": "slide-as-it-goes",
+        "type": "grammar",
+        "ref": "as-it-goes"
+      },
+      {
+        "id": "example-as-it-goes",
+        "type": "example",
+        "ref": "as-it-goes",
+        "reveal": true
+      },
+      {
+        "id": "slide-emphasis-koso",
+        "type": "grammar",
+        "ref": "emphasis-koso"
+      },
+      {
+        "id": "example-emphasis-koso",
+        "type": "example",
+        "ref": "emphasis-koso",
+        "reveal": true
+      },
+      {
+        "id": "slide-things-like-nanka",
+        "type": "grammar",
+        "ref": "things-like-nanka"
+      },
+      {
+        "id": "example-things-like-nanka",
+        "type": "example",
+        "ref": "things-like-nanka",
+        "reveal": true
+      },
+      {
+        "id": "slide-used-to-mono",
+        "type": "grammar",
+        "ref": "used-to-mono"
+      },
+      {
+        "id": "example-used-to-mono",
+        "type": "example",
+        "ref": "used-to-mono",
+        "reveal": true
+      },
+      {
+        "id": "slide-recall-kke",
+        "type": "grammar",
+        "ref": "recall-kke"
+      },
+      {
+        "id": "example-recall-kke",
+        "type": "example",
+        "ref": "recall-kke",
+        "reveal": true
+      },
+      {
+        "id": "slide-nothing-as-much",
+        "type": "grammar",
+        "ref": "nothing-as-much"
+      },
+      {
+        "id": "example-nothing-as-much",
+        "type": "example",
+        "ref": "nothing-as-much",
+        "reveal": true
+      },
+      {
+        "id": "slide-triggered-by",
+        "type": "grammar",
+        "ref": "triggered-by"
+      },
+      {
+        "id": "example-triggered-by",
+        "type": "example",
+        "ref": "triggered-by",
+        "reveal": true
+      },
+      {
+        "id": "contrast",
+        "type": "table",
+        "title": "Phân biệt các mẫu dễ nhầm",
+        "columns": ["Mẫu", "Ý chính", "Ví dụ"],
+        "rows": [
+          ["〜て以来", "Từ mốc đó đến nay, trạng thái kéo dài", "入部して以来、毎朝走っている。"],
+          ["〜てから", "Thứ tự: làm A rồi B (cả tương lai)", "宿題をしてから遊ぶ。"],
+          [
+            "〜につれて",
+            "A thay đổi dần thì B cũng đổi theo",
+            "{練習|れんしゅう}を重ねるにつれて上手になる。"
+          ],
+          [
+            "〜ば〜ほど",
+            "Càng … càng … (cả tính chất chung)",
+            "{練習|れんしゅう}すればするほど上手になる。"
+          ],
+          ["〜こそ", "Chính … (nhấn mạnh, quyết tâm)", "今度こそ勝ちたい。"],
+          [
+            "〜なんか",
+            "Chẳng hạn (mềm); xem nhẹ, khiêm tốn (sau N)",
+            "わたしなんか、まだ初心者です。"
+          ],
+          ["〜なんて", "Ngạc nhiên, xem nhẹ; đi được sau cả câu", "一日で全部読むなんて、すごい。"],
+          [
+            "〜ものだ／Vた＋ものだ",
+            "Lẽ thường, cảm thán／Ngày xưa hay … (hoài niệm)",
+            "時間がたつのは早いものだ／昔はよく遊んだものだ"
+          ],
+          ["〜っけ", "Hỏi lại điều đã biết mà quên", "集合は何時だっけ？"],
+          ["Aほど〜Nはない", "Không N nào … bằng A (A là nhất)", "この本ほどおもしろい本はない。"],
+          [
+            "AはBほど〜ない",
+            "So sánh hai vật: A không … bằng B",
+            "この本はあの本ほどおもしろくない。"
+          ],
+          [
+            "〜をきっかけに",
+            "Từ một sự kiện mà bắt đầu, thay đổi",
+            "留学をきっかけに、料理を始めた。"
+          ]
+        ]
+      },
+      {
+        "id": "reading-classes",
+        "type": "table",
+        "title": "Đọc tờ chiêu sinh: みどり市民センター　春の{講座|こうざ}",
+        "columns": ["{講座|こうざ}", "曜日・時間", "回数", "{受講料|じゅこうりょう}", "定員"],
+        "rows": [
+          ["はじめてのギター", "月曜　19:00〜20:30", "10回", "15,000円", "12人"],
+          ["{水彩画|すいさいが}", "土曜　10:00〜12:00", "8回", "12,000円", "15人"],
+          ["書道", "水曜　14:00〜15:30", "10回", "10,000円", "20人"],
+          ["やさしいヨガ", "金曜　10:00〜11:00", "10回", "8,000円", "25人"],
+          ["花と野菜の育て方", "日曜　10:00〜11:30", "6回", "6,000円", "20人"],
+          ["ウクレレ", "土曜　18:00〜19:30", "8回", "10,000円", "10人"]
+        ]
+      },
+      {
+        "id": "reading-classes-notes",
+        "type": "note",
+        "title": "Tờ chiêu sinh (tiếp): đăng ký và chú ý",
+        "body": "【申し込み】３月１日（月）〜１５日（月）に、センターの窓口か電話で。\n・市内に住んでいる方、市内で働いている方が{対象|たいしょう}です。\n・定員をこえた{講座|こうざ}は、{抽選|ちゅうせん}で決めます。{結果|けっか}は３月２０日（土）までにお知らせします。\n・{講座|こうざ}は４月５日（月）の週から始まります。{受講料|じゅこうりょう}は、{第|だい}１回の日に受付で払ってください。\n・ギターは無料で貸し出します。借りたい方は、申し込みのときに言ってください。{水彩画|すいさいが}の絵の具とウクレレは、{各自|かくじ}で用意してください。\n・「花と野菜の育て方」は、{受講料|じゅこうりょう}のほかに、{材料費|ざいりょうひ}１，０００円がかかります。\n\nĐăng ký trong khoảng ngày nào, bằng cách nào? Trả học phí khi nào? Lớp nào phải tự chuẩn bị đồ, lớp nào tốn thêm tiền?"
+      },
+      {
+        "id": "reading-club",
+        "type": "note",
+        "title": "Đọc thông báo: câu lạc bộ cầu lông tuyển thành viên",
+        "body": "【バドミントンサークル「シャトル」メンバー{募集|ぼしゅう}】\n　毎週土曜日の夜、みどり市民体育館で活動しています。初心者も経験者も大{歓迎|かんげい}です。\n　４月から、活動の時間が、午後６時〜８時から、午後７時〜９時に変わります。曜日と場所、会費（月１，０００円）は、これまでと同じです。\n　ラケットは無料で貸し出します。体育館の中ではく運動靴を持ってきてください。\n　見学はいつでもできます。参加したい方は、前の日までにメールでご{連絡|れんらく}ください。\n{連絡先|れんらくさき}：shuttle@example.jp（代表　小林）\n\nTừ tháng 4 điều gì thay đổi, điều gì giữ nguyên? Người muốn tham gia cần mang gì và phải liên lạc khi nào?"
+      },
+      {
+        "id": "reading-plants",
+        "type": "note",
+        "title": "Đọc bài viết: một sở thích theo đuổi hai mươi năm",
+        "body": "　わたしの{趣味|しゅみ}は、{植物|しょくぶつ}を育てることです。二十年前、引っ越しのお{祝|いわ}いに小さな{鉢植|はちう}えをもらったのをきっかけに始めました。今では、ベランダに三十以上の{鉢|はち}が{並|なら}んでいます。\n　毎朝の水やりは、ただ水をかけるだけではありません。葉の色や土の様子を見て、今日はどのくらい水が必要か考えます。{植物|しょくぶつ}は話せませんが、よく見ていれば、何がほしいのか分かるものです。\n　朝、新しい{芽|め}を見つけたときほど、うれしい{瞬間|しゅんかん}はありません。\n\nSở thích bắt đầu nhờ việc gì? Khi tưới cây, người viết chú ý điều gì? Lúc nào người viết vui nhất?"
+      },
+      {
+        "id": "dialogue",
+        "type": "dialogue",
+        "title": "Đăng ký lớp guitar ở nhà văn hóa",
+        "reveal": false,
+        "lines": [
+          {
+            "speaker": "受付",
+            "jp": "こんにちは。{講座|こうざ}のお申し込みですか。",
+            "vi": "Xin chào. Chị đến đăng ký khóa học phải không ạ?"
+          },
+          {
+            "speaker": "Lan",
+            "jp": "はい。この「はじめてのギター」に申し込みたいんですが、まだ{大丈夫|だいじょうぶ}ですか。",
+            "vi": "Vâng. Tôi muốn đăng ký lớp 「Guitar cho người mới」 này, vẫn còn chỗ chứ ạ?"
+          },
+          {
+            "speaker": "受付",
+            "jp": "定員は十二人で、今は九人ですから、{大丈夫|だいじょうぶ}ですよ。ギターを{弾|ひ}いたことはありますか。",
+            "vi": "Lớp tối đa mười hai người, hiện có chín người nên vẫn được ạ. Chị đã chơi guitar bao giờ chưa?"
+          },
+          {
+            "speaker": "Lan",
+            "jp": "いいえ、初心者なんです。ギターも持っていないんですが……。",
+            "vi": "Chưa ạ, tôi mới bắt đầu. Tôi cũng không có đàn…"
+          },
+          {
+            "speaker": "受付",
+            "jp": "ギターは無料でお貸しします。{受講料|じゅこうりょう}は、{第|だい}１回の日に受付でお払いください。",
+            "vi": "Trung tâm cho mượn đàn miễn phí. Học phí thì chị trả ở quầy lễ tân vào buổi học đầu tiên."
+          },
+          {
+            "speaker": "Lan",
+            "jp": "分かりました。あの、{第|だい}１回は何日でしたっけ。",
+            "vi": "Tôi hiểu rồi. À, buổi đầu tiên là ngày mấy ấy nhỉ?"
+          },
+          {
+            "speaker": "受付",
+            "jp": "４月５日の月曜日、夜７時からです。",
+            "vi": "Thứ Hai ngày 5 tháng 4, từ 7 giờ tối ạ."
+          },
+          {
+            "speaker": "Lan",
+            "jp": "前から習ってみたかったんです。今年こそ、好きな曲を一曲{弾|ひ}けるようになりたいです。",
+            "vi": "Tôi muốn học từ lâu rồi. Năm nay nhất định tôi muốn chơi được một bài mình thích."
+          }
+        ]
+      },
+      {
+        "id": "dialogue-novel",
+        "type": "dialogue",
+        "title": "Nói về cuốn tiểu thuyết vừa đọc",
+        "reveal": false,
+        "lines": [
+          {
+            "speaker": "Minh",
+            "jp": "この前借りた小説、読み終わったよ。すごくおもしろかった。",
+            "vi": "Cuốn tiểu thuyết tớ mượn hôm trước, tớ đọc xong rồi. Hay cực."
+          },
+          {
+            "speaker": "Aoi",
+            "jp": "でしょう？　高校のときにあの作家の本を読んで以来、ずっとファンなんだ。",
+            "vi": "Đúng không? Từ hồi cấp ba đọc sách của nhà văn ấy, tớ là fan suốt đến giờ."
+          },
+          {
+            "speaker": "Minh",
+            "jp": "最初は登場人物が多くて大変だったけど、読み進めるにつれて、止まらなくなったよ。",
+            "vi": "Lúc đầu nhiều nhân vật quá nên vất vả, nhưng càng đọc tiếp thì càng không dừng được."
+          },
+          {
+            "speaker": "Aoi",
+            "jp": "最後に、主人公は何て言ったんだっけ。",
+            "vi": "Cuối truyện nhân vật chính nói gì ấy nhỉ?"
+          },
+          {
+            "speaker": "Minh",
+            "jp": "「今度こそ、自分の夢をあきらめない」だよ。あそこで{泣|な}きそうになった。",
+            "vi": "「Lần này nhất định không từ bỏ ước mơ của mình」 đấy. Đến đoạn đó tớ suýt khóc."
+          },
+          {
+            "speaker": "Aoi",
+            "jp": "あの小説、来月映画になるんだって。原作を読んでから映画を見るほど、楽しいことはないよね。",
+            "vi": "Nghe nói tháng sau cuốn đó được dựng thành phim. Không gì vui bằng đọc nguyên tác rồi mới xem phim nhỉ."
+          },
+          {
+            "speaker": "Minh",
+            "jp": "ぼくなんか、映画を見てから原作を読むことが多いけど、今回は{逆|ぎゃく}だね。",
+            "vi": "Tớ thì hay xem phim rồi mới đọc nguyên tác, nhưng lần này lại ngược lại nhỉ."
+          },
+          {
+            "speaker": "Aoi",
+            "jp": "じゃ、映画が始まったら、一緒に見に行こう。",
+            "vi": "Thế phim chiếu thì mình cùng đi xem nhé."
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "type": "quiz",
+        "ref": "u08-grammar-ever-since"
+      },
+      {
+        "id": "quiz-recall-kke",
+        "type": "quiz",
+        "ref": "u08-grammar-recall-kke"
+      },
+      {
+        "id": "listening",
+        "type": "note",
+        "title": "Nghe: việc làm trước, lý do thật, ý chính và lời đáp khi được khen",
+        "body": "Ở bài này, câu nghe xoay quanh lớp năng khiếu, câu lạc bộ đọc sách và lời khen. Khi nghe ở quầy đăng ký, chia ba nhóm: việc đã xong, việc làm ngay (その前に…) và việc để sau (最初の日に…). Khi nghe lý do, gạch đi những lý do người nói phủ nhận (いや、そんなに〜なかったよ／〜は前と変わらないよ), rồi chờ câu bắt đầu bằng 実は….\n\nỞ đề N3, {課題理解|かだいりかい} hỏi việc phải làm trước tiên; ポイント理解 hỏi lý do, cảm xúc; {概要理解|がいようりかい} hỏi người nói chủ yếu nói về điều gì, nên nghe hết rồi mới chọn; {即時応答|そくじおうとう} chọn câu đáp hợp nhất ngay sau một câu nói. Khi được khen, người Nhật thường cảm ơn rồi khiêm tốn (まだまだだけど).",
+        "teacherNotes": "Bài có 4 câu nghe N3 (課題理解, ポイント理解, 概要理解, 即時応答). Kịch bản ở content/listening/n3-units.json; chép vào bài sau khi đã tạo audio."
+      }
+    ],
+    "questions": [
+      {
+        "id": "u08-reading-yuushou",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "弟のチームが、市の大会で[[優勝]]した。",
+        "options": ["ゆしょう", "ゆうしょう", "ゆうしょ", "ようしょう"],
+        "answer": [1],
+        "explain": "優勝（ゆうしょう）: vô địch. 優 đọc ゆう (trường âm), 勝 đọc しょう (trường âm). Câu: Đội của em trai tôi đã vô địch giải của thành phố. ゆしょう thiếu trường âm ở ゆう; ゆうしょ thiếu trường âm ở しょう; ようしょう đọc sai 優 thành よう.",
+        "points": 1,
+        "tags": ["n3-unit-08", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u08-reading-sainou",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "妹には、音楽の[[才能]]があると思う。",
+        "options": ["さいの", "ざいのう", "さいおう", "さいのう"],
+        "answer": [3],
+        "explain": "才能（さいのう）: tài năng. 才 đọc さい, 能 đọc のう (trường âm). Câu: Tôi nghĩ em gái tôi có năng khiếu âm nhạc. さいの thiếu trường âm; ざいのう thêm dấu đục cho さい; さいおう đọc sai 能 thành おう.",
+        "points": 1,
+        "tags": ["n3-unit-08", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u08-reading-mukashibanashi",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "寝る前に、{祖母|そぼ}がよく[[昔話]]をしてくれた。",
+        "options": ["むかしばなし", "むかしはなし", "せきわ", "むかしわ"],
+        "answer": [0],
+        "explain": "昔話（むかしばなし）: truyện cổ tích, chuyện ngày xưa. 昔 đọc むかし, 話 đọc はなし và đục thành ばなし khi đứng sau. Câu: Trước khi ngủ, bà thường kể truyện cổ tích cho tôi. むかしはなし thiếu dấu đục; せきわ ghép âm On せき của 昔 với わ, không có từ này; むかしわ đọc 話 bằng âm On わ (như 会話), không dùng trong từ này.",
+        "points": 1,
+        "tags": ["n3-unit-08", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u08-reading-wakamono",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "最近、この町では書道を習う[[若者]]が増えている。",
+        "options": ["わかしゃ", "じゃくしゃ", "わかもの", "にゃくもの"],
+        "answer": [2],
+        "explain": "若者（わかもの）: người trẻ, thanh niên. 若 đọc âm Kun わか, 者 đọc もの (như 者 trong 人気者). Câu: Dạo này ở thị trấn này, số người trẻ học thư pháp đang tăng lên. わかしゃ đọc 者 bằng âm On しゃ; じゃくしゃ dùng âm On じゃく của 若, không có từ 若者 đọc như vậy (じゃくしゃ là từ khác, nghĩa là kẻ yếu); にゃくもの không có từ này.",
+        "points": 1,
+        "tags": ["n3-unit-08", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u08-reading-naku",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "朝早くから、庭で鳥が[[鳴いて]]いる。",
+        "options": ["なって", "ないて", "ふいて", "ひいて"],
+        "answer": [1],
+        "explain": "鳴く（なく）: (chim, thú) kêu, hót → 鳴いて. Câu: Từ sáng sớm chim đã hót ở ngoài vườn. なって là thể て của 鳴る (chuông reo), viết 鳴って, không có い; ふいて là 吹いて (thổi); ひいて là {弾|ひ}いて／引いて (chơi đàn, kéo).",
+        "points": 1,
+        "tags": ["n3-unit-08", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u08-reading-shoubu",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "点の差は小さいので、最後まで[[勝負]]は分からない。",
+        "options": ["しょうふ", "しょぶ", "かちまけ", "しょうぶ"],
+        "answer": [3],
+        "explain": "勝負（しょうぶ）: thắng thua, trận đấu. 勝 đọc しょう, 負 đọc ふ và đục thành ぶ. Câu: Cách biệt điểm số nhỏ nên chưa đến cuối thì chưa biết ai thắng. しょうふ thiếu dấu đục; しょぶ thiếu trường âm ở しょう; かちまけ là từ khác, viết 勝ち負け.",
+        "points": 1,
+        "tags": ["n3-unit-08", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u08-write-e",
+        "type": "choice",
+        "instruction": "問題２　＿＿＿のことばを漢字で書くとき、最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "休みの日は、公園で[[え]]をかいている。",
+        "options": ["給", "終", "絵", "紙"],
+        "answer": [2],
+        "explain": "え = 絵: bức tranh. 絵 = bộ 糸 + 会. Câu: Ngày nghỉ tôi vẽ tranh ở công viên. Ba chữ còn lại cũng có bộ 糸 nhưng phần bên phải khác: 給 (Cấp: lương, 合 bên phải), 終 (Chung: kết thúc, おわる), 紙 (Chỉ: giấy, かみ). Không chữ nào đọc え.",
+        "points": 1,
+        "tags": ["n3-unit-08", "jlpt:n3", "orthography"]
+      },
+      {
+        "id": "u08-write-tokuten",
+        "type": "choice",
+        "instruction": "問題２　＿＿＿のことばを漢字で書くとき、最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "この試合で、山田選手は三回も[[とくてん]]した。",
+        "options": ["得点", "特点", "得店", "待点"],
+        "answer": [0],
+        "explain": "とくてん = 得点: ghi điểm. 得 (Đắc: được) có bộ 彳; 点 (Điểm) có bốn chấm 灬 ở dưới. Câu: Trong trận này, cầu thủ Yamada ghi điểm tới ba lần. 特 (Đặc: đặc biệt) cũng đọc とく nhưng có bộ 牛; 店 (Điếm: cửa hàng) cũng đọc てん nhưng là 占 dưới 广; 待 (Đãi: chờ, まつ) có 寺 bên phải, không đọc とく.",
+        "points": 1,
+        "tags": ["n3-unit-08", "jlpt:n3", "orthography"]
+      },
+      {
+        "id": "u08-write-makeru",
+        "type": "choice",
+        "instruction": "問題２　＿＿＿のことばを漢字で書くとき、最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "{決勝|けっしょう}で[[まけて]]、とてもくやしかった。",
+        "options": ["敗けて", "員けて", "貸けて", "負けて"],
+        "answer": [3],
+        "explain": "まける = 負ける: thua. 負 = ⺈ trên 貝. Câu: Thua ở trận chung kết, tôi rất cay cú. 敗 (Bại) cũng nghĩa là thua nhưng đọc やぶれる (敗れる), không viết 敗けて; 員 (Viên) trên là 口; 貸 (Thải: cho mượn, かす) trên là 代. Cả ba đều có 貝 nhưng không đọc まける.",
+        "points": 1,
+        "tags": ["n3-unit-08", "jlpt:n3", "orthography"]
+      },
+      {
+        "id": "u08-write-wakai",
+        "type": "choice",
+        "instruction": "問題２　＿＿＿のことばを漢字で書くとき、最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "父は、[[わかい]]ころ、バンドでギターを{弾|ひ}いていた。",
+        "options": ["苦い", "若い", "右い", "石い"],
+        "answer": [1],
+        "explain": "わかい = 若い: trẻ. 若 = bộ 艹 + 右. Câu: Hồi trẻ, bố tôi chơi guitar trong một ban nhạc. 苦い đọc là にがい (đắng), dưới 艹 là 古; 右 (Hữu: bên phải) không có 艹 và không dùng làm tính từ; 石 (Thạch: đá) cũng không có cách viết 石い.",
+        "points": 1,
+        "tags": ["n3-unit-08", "jlpt:n3", "orthography"]
+      },
+      {
+        "id": "u08-word-senshu",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "この（　　）は、まだ十八歳だが、日本代表のチームでプレーしている。",
+        "options": ["選手", "{監督|かんとく}", "画家", "{講師|こうし}"],
+        "answer": [0],
+        "explain": "選手（せんしゅ）: cầu thủ, vận động viên. Câu: Cầu thủ này mới mười tám tuổi nhưng đã thi đấu trong đội tuyển Nhật Bản. {監督|かんとく} (huấn luyện viên) chỉ đạo đội, không trực tiếp ra sân thi đấu (プレーする); 画家 (họa sĩ) và {講師|こうし} (giảng viên) không chơi trong đội thể thao.",
+        "points": 1,
+        "tags": ["n3-unit-08", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u08-word-hikiwake",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "試合は１対１のまま終わって、（　　）になった。",
+        "options": ["{逆転|ぎゃくてん}", "{優勝|ゆうしょう}", "引き分け", "予選"],
+        "answer": [2],
+        "explain": "引き分け（ひきわけ）: trận hòa. Câu: Trận đấu kết thúc với tỉ số 1–1 và hai đội hòa nhau. {逆転|ぎゃくてん} (lật ngược tình thế) cần một đội vượt lên, mâu thuẫn với のまま (giữ nguyên 1–1); {優勝|ゆうしょう} (vô địch) là kết quả của cả giải, không phải của một trận hòa; 予選 (vòng loại) là tên một giai đoạn của giải, không phải kết quả.",
+        "points": 1,
+        "tags": ["n3-unit-08", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u08-word-joutatsu",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "毎日{練習|れんしゅう}したおかげで、ピアノがずいぶん（　　）した。",
+        "options": ["{挑戦|ちょうせん}", "上達", "入会", "体験"],
+        "answer": [1],
+        "explain": "上達（じょうたつ）する: tiến bộ (kỹ năng). ピアノが上達した: chơi piano giỏi lên. Câu: Nhờ ngày nào cũng luyện tập mà tôi chơi piano tiến bộ hẳn. {挑戦|ちょうせん}する cần đối tượng với に (ピアノに{挑戦|ちょうせん}する), không nói ピアノが{挑戦|ちょうせん}した; 入会 (gia nhập hội) và 体験 (trải nghiệm) không phải kết quả của việc luyện tập, và không đi với ずいぶん.",
+        "points": 1,
+        "tags": ["n3-unit-08", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u08-word-kibuntenkan",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "勉強に疲れたので、（　　）に近所を散歩した。",
+        "options": ["参加者", "入部", "{月謝|げっしゃ}", "気分{転換|てんかん}"],
+        "answer": [3],
+        "explain": "気分{転換|てんかん}（きぶんてんかん）に: để thay đổi không khí, cho đầu óc thoải mái. Câu: Học mệt rồi nên tôi đi dạo quanh nhà cho đổi không khí. 参加者 (người tham gia), 入部 (vào câu lạc bộ) và {月謝|げっしゃ} (học phí tháng) đều không thể là mục đích của việc đi dạo khi mệt.",
+        "points": 1,
+        "tags": ["n3-unit-08", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u08-word-jimaku",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "英語の映画を、画面に出る日本語の（　　）を読みながら楽しんだ。",
+        "options": ["{結末|けつまつ}", "原作", "{字幕|じまく}", "{楽譜|がくふ}"],
+        "answer": [2],
+        "explain": "{字幕|じまく}（じまく）: phụ đề. Câu: Tôi xem phim tiếng Anh, vừa đọc phụ đề tiếng Nhật hiện trên màn hình vừa thưởng thức. {結末|けつまつ} (đoạn kết) là một phần của câu chuyện, không phải thứ để đọc trong lúc xem; 原作 là cuốn truyện gốc in thành sách, không hiện trên màn hình (画面に出る); {楽譜|がくふ} (bản nhạc) không liên quan đến việc hiểu lời thoại.",
+        "points": 1,
+        "tags": ["n3-unit-08", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u08-word-kareru",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "一週間旅行していて水をやれなかったので、{鉢植|はちう}えの花が（　　）しまった。",
+        "options": ["{枯|か}れて", "鳴いて", "敗れて", "{飼|か}って"],
+        "answer": [0],
+        "explain": "{枯|か}れる（かれる）: (cây, hoa) héo, chết khô. Câu: Đi du lịch một tuần không tưới nước được nên hoa trong chậu đã héo khô. 鳴く (kêu, hót) là việc của chim, thú; 敗れる (bị thua) dùng cho thi đấu; {飼|か}う (nuôi) cần tân ngữ là động vật, và hoa không thể là chủ ngữ của {飼|か}う.",
+        "points": 1,
+        "tags": ["n3-unit-08", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u08-word-teiin",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "この{講座|こうざ}は（　　）が２０人なので、早めに申し込んだほうがいい。",
+        "options": ["{月謝|げっしゃ}", "定員", "{講師|こうし}", "初心者"],
+        "answer": [1],
+        "explain": "定員（ていいん）: số người tối đa. Câu: Khóa học này chỉ nhận tối đa 20 người nên nên đăng ký sớm. {月謝|げっしゃ} (học phí tháng) tính bằng tiền, không phải 20 người; {講師|こうし} là người dạy, có 20 giảng viên không phải lý do để đăng ký sớm; 初心者 có 20 người cũng không phải lý do phải vội đăng ký. Chỉ có giới hạn số người mới làm câu \"nên đăng ký sớm\" hợp lý.",
+        "points": 1,
+        "tags": ["n3-unit-08", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u08-para-shoshinsha",
+        "type": "choice",
+        "instruction": "問題４　＿＿＿に意味が最も近いものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "「はじめてのギター」は、[[初心者でも]]参加できます。",
+        "options": [
+          "ギターを長く習っている人なら",
+          "子どもでも大人でも",
+          "一人で来た人でも",
+          "ギターを習ったことがない人でも"
+        ],
+        "answer": [3],
+        "explain": "初心者（しょしんしゃ）: người mới bắt đầu = ギターを習ったことがない人. Câu: Lớp 「Guitar cho người mới」 thì người mới bắt đầu cũng tham gia được. ギターを長く習っている人 là người đã học lâu, ngược nghĩa; 子どもでも大人でも nói về độ tuổi; 一人で来た人 nói về việc đi một mình. Không cái nào nói đến việc chưa từng học.",
+        "points": 1,
+        "tags": ["n3-unit-08", "jlpt:n3", "paraphrase"]
+      },
+      {
+        "id": "u08-para-ikinuki",
+        "type": "choice",
+        "instruction": "問題４　＿＿＿に意味が最も近いものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "仕事で疲れたときは、[[{息抜|いきぬ}きに]]ギターを{弾|ひ}く。",
+        "options": [
+          "少し休んで気分を楽にするために",
+          "もっと上手になるために",
+          "仕事の一つとして",
+          "時間がないので急いで"
+        ],
+        "answer": [0],
+        "explain": "息抜き（いきぬき）に: để nghỉ xả hơi một chút = 少し休んで気分を楽にするために. Câu: Khi làm việc mệt, tôi chơi guitar để xả hơi. もっと上手になるために là mục đích luyện tập; 仕事の一つとして là coi việc chơi đàn là công việc; 時間がないので急いで là vội vì thiếu thời gian. Cả ba đều không có nghĩa nghỉ ngơi cho nhẹ đầu.",
+        "points": 1,
+        "tags": ["n3-unit-08", "jlpt:n3", "paraphrase"]
+      },
+      {
+        "id": "u08-para-ude",
+        "type": "choice",
+        "instruction": "問題４　＿＿＿に意味が最も近いものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "料理教室に通い始めてから、料理の[[{腕|うで}が上がった]]。",
+        "options": [
+          "{量|りょう}が増えた",
+          "値段が上がった",
+          "{技術|ぎじゅつ}が高くなった",
+          "時間が長くなった"
+        ],
+        "answer": [2],
+        "explain": "{腕|うで}（うで）が上がる: tay nghề tiến bộ = {技術|ぎじゅつ}が高くなった. Câu: Từ khi bắt đầu đi học lớp nấu ăn, tay nghề nấu ăn của tôi đã khá lên. 料理の{量|りょう}が増えた là lượng đồ ăn nhiều hơn; 料理の値段が上がった là giá món ăn tăng; 料理の時間が長くなった là nấu lâu hơn. 上がる ở đây không nói về số lượng, giá hay thời gian mà nói về kỹ năng.",
+        "points": 1,
+        "tags": ["n3-unit-08", "jlpt:n3", "paraphrase"]
+      },
+      {
+        "id": "u08-para-arasuji",
+        "type": "choice",
+        "instruction": "問題４　＿＿＿に意味が最も近いものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "この映画の[[あらすじ]]を教えてください。",
+        "options": [
+          "最後の{場面|ばめん}",
+          "だいたいの話の{流|なが}れ",
+          "登場人物の名前",
+          "見た人の{感想|かんそう}"
+        ],
+        "answer": [1],
+        "explain": "あらすじ: tóm tắt cốt truyện = だいたいの話の流れ. Câu: Hãy kể cho tôi đại ý của bộ phim này. 最後の場面 (cảnh cuối) chỉ là một phần, không phải toàn bộ diễn biến; 登場人物の名前 là tên nhân vật; 見た人の感想 là cảm nghĩ của người đã xem, không phải nội dung phim.",
+        "points": 1,
+        "tags": ["n3-unit-08", "jlpt:n3", "paraphrase"]
+      },
+      {
+        "id": "u08-usage-chousen",
+        "type": "choice",
+        "instruction": "問題５　つぎのことばの使い方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "{挑戦|ちょうせん}",
+        "options": [
+          "姉は毎朝、庭の花に[[{挑戦|ちょうせん}]]している。",
+          "駅で友達に[[{挑戦|ちょうせん}]]して、一緒に帰った。",
+          "来年は、初めてフルマラソンに[[{挑戦|ちょうせん}]]してみたい。",
+          "疲れていたので、ソファーで少し[[{挑戦|ちょうせん}]]した。"
+        ],
+        "answer": [2],
+        "explain": "{挑戦|ちょうせん}（ちょうせん）: thử sức với một việc khó. Câu đúng: Năm sau tôi muốn lần đầu thử sức chạy marathon toàn chặng. Tưới nước cho hoa mỗi sáng là 水をやっている; gặp bạn ở ga là 会って; nghỉ một chút trên ghế sofa là 休んだ.",
+        "points": 1,
+        "tags": ["n3-unit-08", "jlpt:n3", "usage"]
+      },
+      {
+        "id": "u08-usage-kanshou",
+        "type": "choice",
+        "instruction": "問題５　つぎのことばの使い方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "{鑑賞|かんしょう}",
+        "options": [
+          "休日は、美術館で絵を[[{鑑賞|かんしょう}]]するのが好きだ。",
+          "毎晩、子犬の様子を[[{鑑賞|かんしょう}]]して、日記に書いている。",
+          "テストの答えを、もう一度[[{鑑賞|かんしょう}]]してから出した。",
+          "友達の{悩|なや}みを、最後まで[[{鑑賞|かんしょう}]]した。"
+        ],
+        "answer": [0],
+        "explain": "{鑑賞|かんしょう}（かんしょう）: thưởng thức tác phẩm nghệ thuật (tranh, nhạc, phim). Câu đúng: Ngày nghỉ tôi thích ngắm tranh ở bảo tàng mỹ thuật. Theo dõi chó con rồi ghi nhật ký là 観察して; xem lại đáp án bài kiểm tra là 見直して／確かめて; nghe bạn kể chuyện phiền muộn là 聞いた.",
+        "points": 1,
+        "tags": ["n3-unit-08", "jlpt:n3", "usage"]
+      },
+      {
+        "id": "u08-usage-muchuu",
+        "type": "choice",
+        "instruction": "問題５　つぎのことばの使い方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "夢中",
+        "options": [
+          "ゆうべ、こわい[[夢中]]を見て、夜中に目が覚めた。",
+          "{将来|しょうらい}の[[夢中]]は、{漫画家|まんがか}になることだ。",
+          "彼はとても[[夢中]]な人で、約束を必ず守る。",
+          "弟はゲームに[[夢中]]で、呼んでも返事をしない。"
+        ],
+        "answer": [3],
+        "explain": "夢中（むちゅう）: say mê, mải mê đến quên mọi thứ: 〜に夢中だ／夢中になる. Câu đúng: Em trai tôi mải chơi game, gọi cũng không trả lời. Giấc mơ khi ngủ là 夢 (こわい夢を見る); ước mơ tương lai cũng là 夢 ({将来|しょうらい}の夢); người nghiêm túc, giữ lời là まじめな人.",
+        "points": 1,
+        "tags": ["n3-unit-08", "jlpt:n3", "usage"]
+      },
+      {
+        "id": "u08-usage-nakama",
+        "type": "choice",
+        "instruction": "問題５　つぎのことばの使い方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "{仲間|なかま}",
+        "options": [
+          "この二つの言葉は、意味が[[{仲間|なかま}]]だ。",
+          "サークルの[[{仲間|なかま}]]と、週末にキャンプに行った。",
+          "駅と家の[[{仲間|なかま}]]に、コンビニがある。",
+          "兄とわたしは、三歳の[[{仲間|なかま}]]がある。"
+        ],
+        "answer": [1],
+        "explain": "{仲間|なかま}（なかま）: bạn cùng nhóm, đồng đội. Câu đúng: Cuối tuần tôi đi cắm trại với các bạn trong câu lạc bộ. Hai từ nghĩa giống nhau là 意味が似ている; ở giữa ga và nhà là 間; anh em cách nhau ba tuổi là 三歳の差がある.",
+        "points": 1,
+        "tags": ["n3-unit-08", "jlpt:n3", "usage"]
+      },
+      {
+        "id": "u08-grammar-ever-since",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "三年前に日本に来て（　　）、毎週日曜日は近くの公園でサッカーをしている。",
+        "options": ["以来", "以上", "最中", "うちに"],
+        "answer": [0],
+        "explain": "Câu: Từ khi đến Nhật ba năm trước, chủ nhật nào tôi cũng chơi bóng đá ở công viên gần nhà. Vて + 以来: từ mốc đó đến nay, việc lặp lại kéo dài (毎週〜している). 以上 đi sau Vた／Vる (来た以上は: đã đến thì …), không đi sau thể て; 最中 cần Vている／Nの (している最中に); うちに cần Vる／Vている／Vない (いるうちに), không đi sau thể て.",
+        "points": 1,
+        "tags": ["n3-unit-08", "jlpt:n3", "grammar-form", "grammar:ever-since"]
+      },
+      {
+        "id": "u08-grammar-as-it-goes",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "{練習|れんしゅう}が進む（　　）、難しい曲も{弾|ひ}けるようになってきた。",
+        "options": ["とたんに", "ついでに", "につれて", "以来"],
+        "answer": [2],
+        "explain": "Câu: Việc luyện tập càng tiến triển thì tôi dần chơi được cả những bản nhạc khó. Vる + につれて: A thay đổi dần thì B cũng thay đổi theo; vế sau 〜ようになってきた là thay đổi dần dần. とたんに phải đi sau Vた (進んだとたんに) và chỉ việc xảy ra ngay tức khắc, không hợp với てきた; ついでに là nhân tiện làm thêm việc khác, luyện tập tiến triển không phải một việc để \"nhân tiện\"; 以来 đi sau Vて (始めて以来), không đi sau thể từ điển 進む.",
+        "points": 1,
+        "tags": ["n3-unit-08", "jlpt:n3", "grammar-form", "grammar:as-it-goes"]
+      },
+      {
+        "id": "u08-grammar-emphasis-koso",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "去年は一回戦で負けてしまった。今年（　　）{優勝|ゆうしょう}したい。",
+        "options": ["なんか", "こそ", "ほど", "っけ"],
+        "answer": [1],
+        "explain": "Câu: Năm ngoái đội thua ngay vòng một. Năm nay nhất định muốn vô địch. 今年こそ: chính năm nay, nhất định lần này (quyết tâm sau một lần thất bại). なんか mang ý xem nhẹ (今年なんか: cỡ năm nay thì …), ngược với quyết tâm 優勝したい; 今年ほど cần vế so sánh đi sau (今年ほど〜はない), không đi với 優勝したい; っけ là đuôi câu hỏi lại điều đã quên, không đứng giữa câu sau danh từ như vậy.",
+        "points": 1,
+        "tags": ["n3-unit-08", "jlpt:n3", "grammar-form", "grammar:emphasis-koso"]
+      },
+      {
+        "id": "u08-grammar-things-like-nanka",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "「絵、本当に上手だね。」「ううん、わたし（　　）、まだ初心者だよ。」",
+        "options": ["くらい", "ばかり", "ほど", "なんか"],
+        "answer": [3],
+        "explain": "Câu: 「Cậu vẽ đẹp thật đấy.」「Không đâu, tớ thì còn là người mới thôi.」 わたしなんか: khiêm tốn, hạ thấp bản thân khi được khen. わたしくらい không có nghĩa ở đây (くらい cần đi với mức độ hay danh từ theo sau: わたしくらいの年の人); わたしばかり (toàn là tớ) không có nghĩa trong câu; ほど cần vế so sánh (わたしほど〜ない), không đứng một mình trước まだ初心者だ.",
+        "points": 1,
+        "tags": ["n3-unit-08", "jlpt:n3", "grammar-form", "grammar:things-like-nanka"]
+      },
+      {
+        "id": "u08-grammar-used-to-mono",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "子どものころは、毎日暗くなるまで外で遊んだ（　　）。",
+        "options": ["ことだ", "べきだ", "ものだ", "ばかりだ"],
+        "answer": [2],
+        "explain": "Câu: Hồi bé, ngày nào tôi cũng chơi ngoài trời đến tối mịt. Vた + ものだ: nhớ lại thói quen ngày xưa với cảm xúc hoài niệm; 子どものころは và 毎日 cho thấy việc lặp lại. ことだ (lời khuyên) và べきだ (nên) đi sau Vる, không đi sau Vた như 遊んだ; 遊んだばかりだ là \"vừa mới chơi xong\", mâu thuẫn với 子どものころは (chuyện đã lâu).",
+        "points": 1,
+        "tags": ["n3-unit-08", "jlpt:n3", "grammar-form", "grammar:used-to-mono"]
+      },
+      {
+        "id": "u08-grammar-recall-kke",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "「あれ、今日の{練習|れんしゅう}って、何時から（　　）？」「３時からだよ。」",
+        "options": ["だっけ", "ものだ", "ことだ", "こそ"],
+        "answer": [0],
+        "explain": "Câu: 「Ơ, buổi tập hôm nay bắt đầu từ mấy giờ ấy nhỉ?」「Từ 3 giờ đấy.」 N + だっけ: hỏi lại điều mình đã biết nhưng quên; あれ cho thấy người nói vừa nhận ra mình không nhớ. ものだ (lẽ thường, hoài niệm) và ことだ (lời khuyên) không dùng để hỏi giờ; こそ là trợ từ nhấn mạnh, không làm đuôi câu hỏi.",
+        "points": 1,
+        "tags": ["n3-unit-08", "jlpt:n3", "grammar-form", "grammar:recall-kke"]
+      },
+      {
+        "id": "u08-grammar-nothing-as-much",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "好きな音楽を聞きながら、のんびりお{風呂|ふろ}に入る（　　）幸せな時間はない。",
+        "options": ["だけ", "こそ", "ばかり", "ほど"],
+        "answer": [3],
+        "explain": "Câu: Không có lúc nào hạnh phúc bằng lúc vừa nghe nhạc mình thích vừa thong thả ngâm bồn. Vる + ほど + tính từ + N + はない: không gì … bằng. だけ chỉ giới hạn (chỉ …), không so sánh nên 入るだけ幸せな時間はない không có nghĩa; こそ không đi thẳng sau thể từ điển 入る như vậy (phải là 入ってこそ); ばかり nghĩa là \"toàn …\" (入ってばかり) hoặc \"vừa mới\" (入ったばかり), cũng không mang nghĩa \"không gì … bằng\".",
+        "points": 1,
+        "tags": ["n3-unit-08", "jlpt:n3", "grammar-form", "grammar:nothing-as-much"]
+      },
+      {
+        "id": "u08-grammar-triggered-by",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "大学で留学生と知り合ったこと（　　）、ベトナム料理に{興味|きょうみ}を持つようになった。",
+        "options": ["について", "をきっかけに", "にとって", "として"],
+        "answer": [1],
+        "explain": "Câu: Nhân việc quen một du học sinh ở đại học, tôi bắt đầu thấy hứng thú với món ăn Việt Nam. 〜ことをきっかけに: từ sự việc đó mà bắt đầu một thay đổi (〜ようになった). について (về việc quen) không nối được với vế sau vì đối tượng của {興味|きょうみ}を持つ đã là ベトナム料理に; にとって (đối với) cần một người hay tổ chức đứng trước; として (với tư cách là) cũng không đi sau 知り合ったこと.",
+        "points": 1,
+        "tags": ["n3-unit-08", "jlpt:n3", "grammar-form", "grammar:triggered-by"]
+      },
+      {
+        "id": "u08-comp-ever-since",
+        "type": "choice",
+        "instruction": "問題２　つぎの文の＿★＿に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "兄は、＿＿＿＿ ＿＿＿＿ ＿★＿ ＿＿＿＿、ずっとギターを続けている。",
+        "options": ["入って", "高校の", "以来", "音楽部に"],
+        "answer": [0],
+        "explain": "Câu đúng: 兄は、高校の音楽部に入って以来、ずっとギターを続けている。（Từ khi vào câu lạc bộ âm nhạc ở trường cấp ba, anh tôi vẫn chơi guitar suốt đến giờ.） Thứ tự: 高校の → 音楽部に → 入って → 以来; ô ★ là 入って. 高校の bổ nghĩa cho 音楽部, 音楽部に là nơi vào của 入る, và 以来 đi ngay sau thể て.",
+        "points": 1,
+        "tags": ["n3-unit-08", "jlpt:n3", "composition", "grammar:ever-since"]
+      },
+      {
+        "id": "u08-comp-as-it-goes",
+        "type": "choice",
+        "instruction": "問題２　つぎの文の＿★＿に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "＿＿＿＿ ＿★＿ ＿＿＿＿ ＿＿＿＿、物語はどんどんおもしろくなっていった。",
+        "options": ["読み", "ページを", "につれて", "進める"],
+        "answer": [0],
+        "explain": "Câu đúng: ページを読み進めるにつれて、物語はどんどんおもしろくなっていった。（Càng đọc tiếp, câu chuyện càng lúc càng hay.） Thứ tự: ページを → 読み → 進める → につれて; ô ★ là 読み. 読み進める là động từ ghép (đọc tiếp), ページを là tân ngữ của nó, và につれて đi sau thể từ điển 進める.",
+        "points": 1,
+        "tags": ["n3-unit-08", "jlpt:n3", "composition", "grammar:as-it-goes"]
+      },
+      {
+        "id": "u08-comp-triggered-by",
+        "type": "choice",
+        "instruction": "問題２　つぎの文の＿★＿に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "姉は、＿＿＿＿ ＿＿＿＿ ＿★＿ ＿＿＿＿、料理教室に通い始めた。",
+        "options": ["一人暮らしを", "をきっかけに", "こと", "始めた"],
+        "answer": [2],
+        "explain": "Câu đúng: 姉は、一人暮らしを始めたことをきっかけに、料理教室に通い始めた。（Nhân dịp bắt đầu sống một mình, chị tôi bắt đầu đi học lớp nấu ăn.） Thứ tự: 一人暮らしを → 始めた → こと → をきっかけに; ô ★ là こと. 一人暮らしを là tân ngữ của 始めた, こと biến mệnh đề thành danh từ để nối với をきっかけに.",
+        "points": 1,
+        "tags": ["n3-unit-08", "jlpt:n3", "composition", "grammar:triggered-by"]
+      },
+      {
+        "id": "u08-comp-nothing-as-much",
+        "type": "choice",
+        "instruction": "問題２　つぎの文の＿★＿に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "自分で＿＿＿＿ ＿★＿ ＿＿＿＿ ＿＿＿＿はない。",
+        "options": ["おいしいもの", "育てた", "ほど", "野菜"],
+        "answer": [3],
+        "explain": "Câu đúng: 自分で育てた野菜ほどおいしいものはない。（Không gì ngon bằng rau do chính mình trồng.） Thứ tự: 育てた → 野菜 → ほど → おいしいもの; ô ★ là 野菜. 自分で育てた bổ nghĩa cho 野菜, ほど đi sau danh từ được so sánh, và おいしいもの nối với はない.",
+        "points": 1,
+        "tags": ["n3-unit-08", "jlpt:n3", "composition", "grammar:nothing-as-much"]
+      },
+      {
+        "id": "u08-tg-tokoroga",
+        "type": "choice",
+        "instruction": "問題３　つぎの{文章|ぶんしょう}を読んで、{文章|ぶんしょう}全体の内容を考えて、［　］の中に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "passage": "下の{文章|ぶんしょう}は、留学生が書いた作文です。\n\nピアノと私\nレ・ティ・ハー\n\n　私は六歳のときにピアノを習い始めた。でも、{練習|れんしゅう}はあまり好きではなかった。母に言われて、しかたなくピアノの前に座っていた。［ 1 ］、十歳のとき、学校の音楽会でみんなの前で{演奏|えんそう}して、大きな{拍手|はくしゅ}をもらった。その日［ 2 ］、ピアノが大好きになり、毎日自分から{練習|れんしゅう}するようになった。\n　今は日本の大学で、{合唱|がっしょう}サークルのピアノを{担当|たんとう}している。人に聞いてもらう喜びを知ったから、今も続けられているのだと思う。",
+        "prompt": "［ 1 ］",
+        "options": ["ところが", "そのため", "たとえば", "それに"],
+        "answer": [0],
+        "explain": "Trước chỗ trống: Hà không thích tập, chỉ ngồi vào đàn vì mẹ bảo. Sau chỗ trống: năm mười tuổi biểu diễn trước mọi người và được vỗ tay lớn, từ đó yêu piano. Đây là bước ngoặt trái với tình hình trước, nên dùng ところが (thế nhưng, vậy mà). そのため (vì thế) biến việc không thích tập thành nguyên nhân của tràng vỗ tay, sai logic; たとえば (ví dụ) phải đưa ví dụ cho ý trước; それに (thêm nữa) nối hai ý cùng chiều.",
+        "points": 1,
+        "tags": ["n3-unit-08", "jlpt:n3", "text-grammar"]
+      },
+      {
+        "id": "u08-tg-irai",
+        "type": "choice",
+        "instruction": "問題３　つぎの{文章|ぶんしょう}を読んで、{文章|ぶんしょう}全体の内容を考えて、［　］の中に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "passage": "下の{文章|ぶんしょう}は、留学生が書いた作文です。\n\nピアノと私\nレ・ティ・ハー\n\n　私は六歳のときにピアノを習い始めた。でも、{練習|れんしゅう}はあまり好きではなかった。母に言われて、しかたなくピアノの前に座っていた。［ 1 ］、十歳のとき、学校の音楽会でみんなの前で{演奏|えんそう}して、大きな{拍手|はくしゅ}をもらった。その日［ 2 ］、ピアノが大好きになり、毎日自分から{練習|れんしゅう}するようになった。\n　今は日本の大学で、{合唱|がっしょう}サークルのピアノを{担当|たんとう}している。人に聞いてもらう喜びを知ったから、今も続けられているのだと思う。",
+        "prompt": "［ 2 ］",
+        "options": ["ほど", "なんか", "につれて", "以来"],
+        "answer": [3],
+        "explain": "Câu: Từ ngày đó, tôi rất thích piano và ngày nào cũng tự giác luyện tập. その日以来: từ mốc đó đến nay, thay đổi kéo dài (毎日〜ようになった). その日ほど cần vế so sánh (その日ほど〜はない); その日なんか mang ý xem nhẹ, ngược với một ngày đáng nhớ; につれて cần một danh từ chỉ sự thay đổi dần hoặc Vる, không đi sau một mốc thời gian như その日.",
+        "points": 1,
+        "tags": ["n3-unit-08", "jlpt:n3", "text-grammar"]
+      },
+      {
+        "id": "u08-read-club",
+        "type": "choice",
+        "instruction": "問題４　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（市民体育館の{掲示板|けいじばん}にあるお知らせです。）\n\n【バドミントンサークル「シャトル」メンバー{募集|ぼしゅう}】\n　毎週土曜日の夜、みどり市民体育館で活動しています。初心者も経験者も大{歓迎|かんげい}です。\n　４月から、活動の時間が、午後６時〜８時から、午後７時〜９時に変わります。曜日と場所、会費（月１，０００円）は、これまでと同じです。\n　ラケットは無料で貸し出します。体育館の中ではく運動靴を持ってきてください。\n　見学はいつでもできます。参加したい方は、前の日までにメールでご{連絡|れんらく}ください。\n{連絡先|れんらくさき}：shuttle@example.jp（代表　小林）",
+        "prompt": "４月から変わることは何か。",
+        "options": ["活動する曜日", "活動が始まる時間と終わる時間", "活動する体育館", "毎月の会費"],
+        "answer": [1],
+        "explain": "「４月から、活動の時間が、午後６時〜８時から、午後７時〜９時に変わります」→ giờ bắt đầu và giờ kết thúc đều lùi một tiếng. Thứ trong tuần, địa điểm và hội phí (1.000 yên mỗi tháng) giữ nguyên: 「曜日と場所、会費（月１，０００円）は、これまでと同じです」.",
+        "points": 1,
+        "tags": ["n3-unit-08", "jlpt:n3", "short-reading"]
+      },
+      {
+        "id": "u08-read-plants",
+        "type": "choice",
+        "instruction": "問題４　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（{雑誌|ざっし}の「わたしの{趣味|しゅみ}」というページにある{文章|ぶんしょう}です。）\n\n　わたしの{趣味|しゅみ}は、{植物|しょくぶつ}を育てることです。二十年前、引っ越しのお{祝|いわ}いに小さな{鉢植|はちう}えをもらったのをきっかけに始めました。今では、ベランダに三十以上の{鉢|はち}が{並|なら}んでいます。\n　毎朝の水やりは、ただ水をかけるだけではありません。葉の色や土の様子を見て、今日はどのくらい水が必要か考えます。{植物|しょくぶつ}は話せませんが、よく見ていれば、何がほしいのか分かるものです。\n　朝、新しい{芽|め}を見つけたときほど、うれしい{瞬間|しゅんかん}はありません。",
+        "prompt": "水やりのときに、この人が大切にしていることは何か。",
+        "options": [
+          "毎朝、どの{鉢|はち}にも同じ{量|りょう}の水をやること",
+          "{植物|しょくぶつ}に話しかけながら、水をやること",
+          "新しい{芽|め}が出るまで、水をやらないこと",
+          "{植物|しょくぶつ}の様子をよく見て、水の{量|りょう}を決めること"
+        ],
+        "answer": [3],
+        "explain": "「葉の色や土の様子を見て、今日はどのくらい水が必要か考えます」→ nhìn màu lá và đất rồi mới quyết định lượng nước. Người viết nói tưới cây 「ただ水をかけるだけではありません」, nên không tưới mọi chậu như nhau; bài chỉ nói cây không biết nói, không nói người viết trò chuyện với cây; bài tưới mỗi sáng, không chờ đến khi nảy mầm.",
+        "points": 1,
+        "tags": ["n3-unit-08", "jlpt:n3", "short-reading"]
+      },
+      {
+        "id": "u08-read-matchmail",
+        "type": "choice",
+        "instruction": "問題４　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（ミンさんが、友達のケンさんから受け取ったメールです。）\n\n件名：土曜日の試合\n\nミンさん\n\n土曜日のサッカーの試合、チケットが２{枚|まい}取れたよ！\n試合は午後２時からだけど、自由席だから、少し早く行こう。１２時半に、スタジアムの東門の前で会わない？\nそれから、{応援|おうえん}するときは、チームの青いシャツを着るのがファンの決まりなんだ。持っていなかったら、ぼくのを貸すから、言ってね。\n雨の予報だけど、雨でも試合は中止にならないよ。かさはまわりの人のじゃまになるから、レインコートを持ってきて。\n\nケン",
+        "prompt": "ミンさんは、チームの青いシャツを持っていない。どうすればいいか。",
+        "options": [
+          "スタジアムの店で、青いシャツを買う。",
+          "１２時半より早く行って、スタジアムでシャツを借りる。",
+          "ケンさんに、シャツを持っていないと伝える。",
+          "青いシャツの代わりに、レインコートを着ていく。"
+        ],
+        "answer": [2],
+        "explain": "「持っていなかったら、ぼくのを貸すから、言ってね」→ nếu không có áo thì báo cho Ken, Ken sẽ cho mượn. Thư không nhắc cửa hàng ở sân hay chỗ cho mượn áo; áo mưa là để thay cho ô vì trời có thể mưa, không thay được áo xanh của đội.",
+        "points": 1,
+        "tags": ["n3-unit-08", "jlpt:n3", "short-reading"]
+      },
+      {
+        "id": "u08-read-drawing-reason",
+        "type": "choice",
+        "instruction": "問題５　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（ベトナム{出身|しゅっしん}の会社員、フンさんが書いた{文章|ぶんしょう}です。）\n\n絵を{描|か}く時間\n\n　子どものころ、わたしは絵を{描|か}くのが大好きで、学校から帰ると、ノートに{漫画|まんが}の主人公を{描|か}いたものだ。しかし、高校に入ると勉強が忙しくなり、いつの間にか絵をやめてしまった。\n　日本に来て五年目の春、会社の近くの市民センターで、{水彩画|すいさいが}の{講座|こうざ}のポスターを見つけた。「初心者{歓迎|かんげい}」という言葉にひかれて、申し込んでみた。初めての日、先生に①[[「上手に{描|か}こうと思わなくていいですよ」]]と言われた。{描|か}きたいものを、楽しんで{描|か}けばいいというのだ。その言葉を聞いて、気持ちが楽になった。\n　その{講座|こうざ}をきっかけに、週末はスケッチブックを持って、公園や川へ出かけるようになった。見慣れた景色も、絵を{描|か}こうとして見ると、光の色や木の形など、それまで気づかなかったことがたくさん見えてくる。{描|か}けば{描|か}くほど、{身|み}の回りのものをよく見るようになった。\n　仕事で疲れた週末、川のそばで絵を{描|か}くほど、心が落ち着く時間はない。",
+        "prompt": "先生が①のように言ったのはなぜか。",
+        "options": [
+          "{描|か}きたいものを、楽しんで{描|か}いてほしかったから",
+          "フンさんの絵が、もう十分上手だったから",
+          "初心者の{講座|こうざ}では、{描|か}き方を教えないから",
+          "ほかの人の絵と{比|くら}べてほしくなかったから"
+        ],
+        "answer": [0],
+        "explain": "Ngay sau ①: 「{描|か}きたいものを、楽しんで{描|か}けばいいというのだ」→ thầy muốn Hùng vẽ thứ mình muốn vẽ một cách vui vẻ. Đó là buổi học đầu tiên, bài không nói tranh của Hùng đã giỏi; bài không nói lớp cho người mới không dạy cách vẽ; bài không nhắc đến việc so sánh với tranh của người khác.",
+        "points": 1,
+        "tags": ["n3-unit-08", "jlpt:n3", "mid-reading"]
+      },
+      {
+        "id": "u08-read-drawing-main",
+        "type": "choice",
+        "instruction": "問題５　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（ベトナム{出身|しゅっしん}の会社員、フンさんが書いた{文章|ぶんしょう}です。）\n\n絵を{描|か}く時間\n\n　子どものころ、わたしは絵を{描|か}くのが大好きで、学校から帰ると、ノートに{漫画|まんが}の主人公を{描|か}いたものだ。しかし、高校に入ると勉強が忙しくなり、いつの間にか絵をやめてしまった。\n　日本に来て五年目の春、会社の近くの市民センターで、{水彩画|すいさいが}の{講座|こうざ}のポスターを見つけた。「初心者{歓迎|かんげい}」という言葉にひかれて、申し込んでみた。初めての日、先生に①[[「上手に{描|か}こうと思わなくていいですよ」]]と言われた。{描|か}きたいものを、楽しんで{描|か}けばいいというのだ。その言葉を聞いて、気持ちが楽になった。\n　その{講座|こうざ}をきっかけに、週末はスケッチブックを持って、公園や川へ出かけるようになった。見慣れた景色も、絵を{描|か}こうとして見ると、光の色や木の形など、それまで気づかなかったことがたくさん見えてくる。{描|か}けば{描|か}くほど、{身|み}の回りのものをよく見るようになった。\n　仕事で疲れた週末、川のそばで絵を{描|か}くほど、心が落ち着く時間はない。",
+        "prompt": "この{文章|ぶんしょう}で{筆者|ひっしゃ}が一番言いたいことは何か。",
+        "options": [
+          "子どものころの{趣味|しゅみ}は、大人になっても続けるべきだ。",
+          "絵が上手になるには、{講座|こうざ}に通うのがいちばんいい。",
+          "絵を{描|か}くと、ふだん気づかないことが見えてきて、心も落ち着く。",
+          "疲れた週末は、出かけないで家で休んだほうがいい。"
+        ],
+        "answer": [2],
+        "explain": "Hai đoạn cuối: vẽ thì 「それまで気づかなかったことがたくさん見えてくる」 và 「川のそばで絵を{描|か}くほど、心が落ち着く時間はない」→ vẽ tranh giúp nhận ra những điều thường ngày không để ý và làm lòng lắng lại. Chính người viết đã bỏ vẽ suốt nhiều năm và không khuyên ai phải giữ sở thích; lớp học chỉ là cái cớ để bắt đầu lại, bài không nói học lớp là cách tốt nhất để vẽ giỏi; cuối tuần mệt người viết lại ra bờ sông vẽ, ngược với \"ở nhà nghỉ\".",
+        "points": 1,
+        "tags": ["n3-unit-08", "jlpt:n3", "mid-reading"]
+      },
+      {
+        "id": "u08-read-classes-hayashi",
+        "type": "choice",
+        "instruction": "問題７　つぎのページは、市民センターの春の{講座|こうざ}の{案内|あんない}である。これを読んで、下の質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "みどり市民センター　春の{講座|こうざ}（４月〜６月）\n■ はじめてのギター：月曜　19:00〜20:30　全10回　{受講料|じゅこうりょう}15,000円　定員12人\n■ {水彩画|すいさいが}：土曜　10:00〜12:00　全8回　{受講料|じゅこうりょう}12,000円　定員15人\n■ 書道：水曜　14:00〜15:30　全10回　{受講料|じゅこうりょう}10,000円　定員20人\n■ やさしいヨガ：金曜　10:00〜11:00　全10回　{受講料|じゅこうりょう}8,000円　定員25人\n■ 花と野菜の育て方：日曜　10:00〜11:30　全6回　{受講料|じゅこうりょう}6,000円　定員20人\n■ ウクレレ：土曜　18:00〜19:30　全8回　{受講料|じゅこうりょう}10,000円　定員10人\n\n【申し込み】３月１日（月）〜１５日（月）に、センターの窓口か電話で。\n・市内に住んでいる方、市内で働いている方が{対象|たいしょう}です。\n・定員をこえた{講座|こうざ}は、{抽選|ちゅうせん}で決めます。{結果|けっか}は３月２０日（土）までにお知らせします。\n・{講座|こうざ}は４月５日（月）の週から始まります。{受講料|じゅこうりょう}は、{第|だい}１回の日に受付で払ってください。\n・ギターは無料で貸し出します。借りたい方は、申し込みのときに言ってください。{水彩画|すいさいが}の絵の具とウクレレは、{各自|かくじ}で用意してください。\n・「花と野菜の育て方」は、{受講料|じゅこうりょう}のほかに、{材料費|ざいりょうひ}１，０００円がかかります。",
+        "prompt": "林さんは市内の会社で働いていて、平日は朝９時から夜８時まで仕事がある。{材料費|ざいりょうひ}も入れて８，０００円までで受けられる{講座|こうざ}に申し込みたい。林さんが選べる{講座|こうざ}はどれか。",
+        "options": ["{水彩画|すいさいが}", "やさしいヨガ", "ウクレレ", "花と野菜の育て方"],
+        "answer": [3],
+        "explain": "Hayashi làm việc ở công ty trong thành phố nên được đăng ký, nhưng ngày thường bận đến 8 giờ tối, nên chỉ học được thứ Bảy hoặc Chủ nhật. Lớp cuối tuần: {水彩画|すいさいが} (thứ Bảy, 12.000 yên, quá ngân sách), ウクレレ (thứ Bảy, 10.000 yên, quá ngân sách và còn phải tự mua đàn), 花と野菜の育て方 (Chủ nhật, 6.000 yên + tiền vật liệu 1.000 yên = 7.000 yên). Lớp yoga đúng 8.000 yên nhưng học sáng thứ Sáu, giờ đó Hayashi đang làm việc.",
+        "points": 1,
+        "tags": ["n3-unit-08", "jlpt:n3", "info-search"]
+      },
+      {
+        "id": "u08-read-classes-guitar",
+        "type": "choice",
+        "instruction": "問題７　つぎのページは、市民センターの春の{講座|こうざ}の{案内|あんない}である。これを読んで、下の質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "みどり市民センター　春の{講座|こうざ}（４月〜６月）\n■ はじめてのギター：月曜　19:00〜20:30　全10回　{受講料|じゅこうりょう}15,000円　定員12人\n■ {水彩画|すいさいが}：土曜　10:00〜12:00　全8回　{受講料|じゅこうりょう}12,000円　定員15人\n■ 書道：水曜　14:00〜15:30　全10回　{受講料|じゅこうりょう}10,000円　定員20人\n■ やさしいヨガ：金曜　10:00〜11:00　全10回　{受講料|じゅこうりょう}8,000円　定員25人\n■ 花と野菜の育て方：日曜　10:00〜11:30　全6回　{受講料|じゅこうりょう}6,000円　定員20人\n■ ウクレレ：土曜　18:00〜19:30　全8回　{受講料|じゅこうりょう}10,000円　定員10人\n\n【申し込み】３月１日（月）〜１５日（月）に、センターの窓口か電話で。\n・市内に住んでいる方、市内で働いている方が{対象|たいしょう}です。\n・定員をこえた{講座|こうざ}は、{抽選|ちゅうせん}で決めます。{結果|けっか}は３月２０日（土）までにお知らせします。\n・{講座|こうざ}は４月５日（月）の週から始まります。{受講料|じゅこうりょう}は、{第|だい}１回の日に受付で払ってください。\n・ギターは無料で貸し出します。借りたい方は、申し込みのときに言ってください。{水彩画|すいさいが}の絵の具とウクレレは、{各自|かくじ}で用意してください。\n・「花と野菜の育て方」は、{受講料|じゅこうりょう}のほかに、{材料費|ざいりょうひ}１，０００円がかかります。",
+        "prompt": "アンさんは市内に住んでいて、「はじめてのギター」を受けたい。ギターは持っていない。アンさんはどうしなければならないか。",
+        "options": [
+          "３月１日に窓口へ行って、{受講料|じゅこうりょう}を払ってから申し込む。",
+          "３月１５日までに、窓口か電話で申し込み、そのときギターを借りたいと言う。",
+          "自分でギターを買って、{第|だい}１回の日に受付で申し込む。",
+          "３月２０日までに、メールで申し込む。"
+        ],
+        "answer": [1],
+        "explain": "Đăng ký từ 1/3 (thứ Hai) đến 15/3 (thứ Hai) ở quầy hoặc qua điện thoại; đàn guitar được cho mượn miễn phí, muốn mượn thì nói khi đăng ký (申し込みのときに言ってください). Học phí trả ở quầy vào buổi học đầu tiên, không trả khi đăng ký; không cần tự mua đàn và không thể để đến buổi đầu mới đăng ký; trung tâm không nhận đăng ký qua email, còn 20/3 là hạn báo kết quả bốc thăm.",
+        "points": 1,
+        "tags": ["n3-unit-08", "jlpt:n3", "info-search"]
+      },
+      {
+        "id": "n3-u08-l-01",
+        "prompt": "課題理解｜女の人はこのあと、まず何をしなければなりませんか。",
+        "explain": "Người phụ nữ muốn đăng ký lớp thư pháp. Nhân viên nói phải ghi tên và số điện thoại vào phiếu đăng ký, nhưng 「その前に、センターの利用者カードを作っていただく必要があるんです」: trước đó phải làm thẻ người sử dụng của trung tâm. Bút lông và giấy thì mua sau khi thầy giải thích ở buổi đầu (それから買ってください); học phí cũng trả vào buổi đầu. Vì vậy việc đầu tiên là làm thẻ.",
+        "points": 1,
+        "tags": ["n3-unit-08", "jlpt:n3", "listening-task"],
+        "audio": "91602ffa82cecb35c0de7459b18548f9",
+        "transcript": "ナレーター：市民センターの受付で、女の人と係員が話しています。女の人はこのあと、まず何をしなければなりませんか。女：すみません、書道の{講座|こうざ}に申し込みたいんですが。係員：ありがとうございます。こちらの申込書に、お名前と電話番号を書いていただきます。でも、その前に、センターの利用者カードを作っていただく必要があるんです。カードはお持ちですか。女：いいえ、まだです。係員：では、あちらの２番の窓口で、カードを作ってください。住所が分かるものを見せていただければ、すぐにできます。女：はい、分かりました。あの、{筆|ふで}や紙は、自分で買っておいたほうがいいですか。係員：道具は、最初の日に先生が説明しますので、それから買ってください。{受講料|じゅこうりょう}も、最初の日にお払いください。女：分かりました。ナレーター：女の人はこのあと、まず何をしなければなりませんか。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": [
+          "利用者カードを作る",
+          "申込書に名前と電話番号を書く",
+          "{筆|ふで}と紙を買う",
+          "{受講料|じゅこうりょう}を払う"
+        ],
+        "answer": [0]
+      },
+      {
+        "id": "n3-u08-l-02",
+        "prompt": "ポイント理解｜男の人はどうしてギター教室をやめましたか。",
+        "explain": "Anh ấy phủ nhận chuyện học phí đắt ({月謝|げっしゃ}はそんなに高くなかったよ), khen thầy tốt bụng (先生も親切だったし) và nói công việc vẫn như cũ (仕事は前と変わらないよ). Lý do thật: lớp chuyển sang phía bên kia ga, từ nhà đi mất cả tiếng nên đi học mỗi tuần rất vất vả (毎週通うのが大変でね). Đáp án 4.",
+        "points": 1,
+        "tags": ["n3-unit-08", "jlpt:n3", "listening-point"],
+        "audio": "905f18ea2a7dab72d8233922bbdd9afe",
+        "transcript": "ナレーター：会社で女の人と男の人が話しています。男の人はどうしてギター教室をやめましたか。女：山田さん、ギター教室、やめちゃったって聞いたけど、本当？男：うん、先月でやめたんだ。女：え、どうして？{月謝|げっしゃ}が高かったの？男：いや、{月謝|げっしゃ}はそんなに高くなかったよ。先生も親切だったし。女：じゃ、仕事が忙しくなったから？男：仕事は前と変わらないよ。実は、教室が駅の向こうに引っ越して、家から一時間もかかるようになっちゃって。毎週通うのが大変でね。女：そうなんだ。じゃ、もうギターは{弾|ひ}いてないの？男：ううん、今はインターネットの動画を見ながら、{独学|どくがく}で{練習|れんしゅう}してるよ。ナレーター：男の人はどうしてギター教室をやめましたか。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": [
+          "{月謝|げっしゃ}が高かったから",
+          "先生と合わなかったから",
+          "仕事が忙しくなったから",
+          "教室に通うのに時間がかかるようになったから"
+        ],
+        "answer": [3]
+      },
+      {
+        "id": "n3-u08-l-03",
+        "prompt": "概要理解｜男の人は何について話していますか。",
+        "explain": "Anh Kimura giới thiệu câu lạc bộ đọc sách: họp mỗi thứ Bảy tuần thứ hai, mỗi lần chọn một cuốn và mọi người đọc trước, đến buổi họp thì mỗi người nói cảm nghĩ khoảng 5 phút, cuối buổi cùng chọn sách cho tháng sau; đọc chưa xong vẫn tham gia được. Ý chính là câu lạc bộ làm những gì (đáp án 2). Anh không kể lý do lập câu lạc bộ (1), không nói về cuốn sách mình thích (3); phòng họp của thư viện chỉ là nơi họp, không phải nội dung chính (4).",
+        "points": 1,
+        "tags": ["n3-unit-08", "jlpt:n3", "listening-summary"],
+        "audio": "48ec691eaca97e88876a4a04c5153218",
+        "transcript": "ナレーター：図書館で、男の人が読書会について話しています。男：皆さん、こんにちは。「みどり読書会」の木村です。わたしたちは、毎月{第|だい}２土曜日の午後に、この図書館の会議室で集まっています。毎回、本を一{冊|さつ}決めて、みんなその本を読んでから集まります。集まりの日には、一人５分ぐらいずつ、感想を話します。同じ本を読んでも、人によって感じ方が全然違うので、とてもおもしろいですよ。最後に、次の月に読む本を、みんなで相談して決めます。本を最後まで読み終わらなくても、参加できます。会費はありません。{興味|きょうみ}のある方は、ぜひ一度来てみてください。ナレーター：男の人は何について話していますか。ナレーター：１、読書会を始めた理由。２、読書会で何をしているか。３、男の人が好きな本。４、図書館の会議室の使い方。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": ["1", "2", "3", "4"],
+        "answer": [1]
+      },
+      {
+        "id": "n3-u08-l-04",
+        "prompt": "即時応答｜文を聞いて、最もよい返事を１から３の中から一つえらんでください。",
+        "explain": "Bạn khen bức tranh Minh vẽ (すごく上手だね). Đáp hợp nhất là cảm ơn rồi khiêm tốn: ありがとう。まだまだだけどね (đáp án 3). どういたしまして là câu đáp lại lời cảm ơn, không dùng khi được khen; 上手に{描|か}いてくれたね nghĩa là người khác vẽ giúp mình, sai vai vì chính Minh là người vẽ.",
+        "points": 1,
+        "tags": ["n3-unit-08", "jlpt:n3", "listening-response"],
+        "audio": "63868cee7b076b3f5e6892187535c95d",
+        "transcript": "女：この絵、ミンさんが{描|か}いたの？すごく上手だね。男：１、ええ、どういたしまして。２、うん、上手に{描|か}いてくれたね。３、ありがとう。まだまだだけどね。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": ["1", "2", "3"],
+        "answer": [2]
+      }
+    ]
+  }
+}

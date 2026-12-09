@@ -2,6 +2,10 @@
 
 Những thay đổi chính theo ngày, mới nhất ở trên. Báo cáo kiểm thử và rà soát đầy đủ ở [mục lục tài liệu](README.md#báo-cáo-kiểm-thử-và-rà-soát).
 
+### 09/12/2026
+
+- **N3 bài 6–8:** "Công việc và nơi làm việc", "Du lịch và sự kiện" và "Sở thích và thời gian rảnh", cùng cỡ với bài 2–5 (96 từ, 22 kanji, 8 mẫu, 41 slide, 46 câu luyện, 4 câu nghe có audio). Giáo viên tạo từ **Tạo bài N3 · 6/7/8 từ mẫu**.
+
 ### 08/12/2026
 
 - **Học kanji như app:** nút **Học chữ mới** ở trang Kanji N5–N3 và **Học nhóm này** ở mỗi nhóm. Mỗi lượt 5 chữ, từng chữ một: hoạt hình thứ tự nét (KanjiVG), nghĩa, âm Hán Việt, mẹo nhớ, nghe từ ví dụ, ô tập viết bằng ngón tay hoặc chuột. Xong lượt có kiểm tra nhanh (nghĩa, cách đọc, chọn đúng chữ giữa các chữ dễ nhầm), câu sai hỏi lại đến khi đúng. Học viên đã đăng nhập được lưu lịch ôn tự động và thấy "Đã học x/105 chữ". Thẻ chữ gọn lại: âm On・Kun, bộ, chữ dễ nhầm vào **Xem thêm**; link tra theo bộ thủ chuyển vào mục gập ([thiết kế](basic-design/kanji-practice.md#học-chữ-mới-từng-lượt-thứ-tự-nét-và-tập-viết--08122026), [kiểm chứng](testing/kanji-learn-2026-12-08.md)).

@@ -219,6 +219,9 @@ test("the Japanese starters are registered in course and lesson order", () => {
       ["n3-unit-03", "n3-unit", 3],
       ["n3-unit-04", "n3-unit", 4],
       ["n3-unit-05", "n3-unit", 5],
+      ["n3-unit-06", "n3-unit", 6],
+      ["n3-unit-07", "n3-unit", 7],
+      ["n3-unit-08", "n3-unit", 8],
     ],
   );
   assert.deepEqual(findStarterLesson("minna-1-11")?.draft, lessonDraftSchema.parse(rawStarter));

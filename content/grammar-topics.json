@@ -84,7 +84,9 @@
         ["minna-2-27:g2706"],
         ["minna-1-14:g1405"],
         ["n3-unit-03:for-someone"],
-        ["n3-unit-04:along"]
+        ["n3-unit-04:along"],
+        ["n3-unit-06:in-role"],
+        ["n3-unit-07:centered-on"]
       ]
     },
     {
@@ -107,7 +109,10 @@
         ["minna-1-09:g0904"],
         ["minna-1-18:g1806"],
         ["n3-unit-03:not-only-dake"],
-        ["n3-unit-03:as-much-as-possible"]
+        ["n3-unit-03:as-much-as-possible"],
+        ["n3-unit-08:emphasis-koso"],
+        ["n3-unit-08:things-like-nanka"],
+        ["n3-unit-07:starting-with"]
       ]
     },
     {
@@ -143,7 +148,9 @@
         ["n3-unit-03:for-its"],
         ["n3-unit-03:considering"],
         ["n3-unit-05:slightly"],
-        ["n3-unit-05:tend-to"]
+        ["n3-unit-05:tend-to"],
+        ["n3-unit-08:nothing-as-much"],
+        ["n3-unit-07:to-the-extent"]
       ]
     },
     {
@@ -176,7 +183,8 @@
         ["minna-1-13:g1302"],
         ["minna-1-13:g1303"],
         ["n4-grammar-2:n4g-te-hoshii"],
-        ["n4-grammar-2:n4g-tagaru"]
+        ["n4-grammar-2:n4g-tagaru"],
+        ["n3-unit-07:hoping"]
       ]
     },
     {
@@ -220,7 +228,9 @@
         ["minna-2-48:g4805", "n4-grammar-6:n4g-sasete-itadakemasenka"],
         ["n4-grammar-6:n4g-sasete-kudasai"],
         ["n3-unit-05:get-by-without"],
-        ["n3-unit-05:no-need"]
+        ["n3-unit-05:no-need"],
+        ["n3-unit-06:cannot-afford"],
+        ["n3-unit-06:no-choice-but"]
       ]
     },
     {
@@ -251,7 +261,11 @@
         ["n3-unit-02:nearly-happened"],
         ["n3-unit-02:in-the-middle-of"],
         ["n3-unit-02:just-when"],
-        ["n3-unit-04:the-moment"]
+        ["n3-unit-04:the-moment"],
+        ["n3-unit-06:on-occasion"],
+        ["n3-unit-06:in-doing"],
+        ["n3-unit-08:ever-since"],
+        ["n3-unit-07:only-after"]
       ]
     },
     {
@@ -282,7 +296,8 @@
         ["n3-unit-03:in-exchange"],
         ["n3-unit-04:depending-on"],
         ["n3-unit-04:thanks-to"],
-        ["n3-unit-04:because-of-bad"]
+        ["n3-unit-04:because-of-bad"],
+        ["n3-unit-08:triggered-by"]
       ]
     },
     {
@@ -296,7 +311,8 @@
         ["minna-2-27:g2703", "n4-grammar-3:n4g-mieru-kikoeru"],
         ["n4-grammar-3:n4g-mirareru-kikeru"],
         ["minna-2-47:g4703"],
-        ["minna-1-19:g1902"]
+        ["minna-1-19:g1902"],
+        ["n3-unit-08:used-to-mono"]
       ]
     },
     {
@@ -331,7 +347,8 @@
         ["n3-unit-02:left-as-is"],
         ["n3-unit-02:half-done"],
         ["n3-unit-02:do-completely"],
-        ["n3-unit-05:left-on"]
+        ["n3-unit-05:left-on"],
+        ["n3-unit-08:as-it-goes"]
       ]
     },
     {
@@ -351,7 +368,9 @@
         ["minna-1-25:g2503", "n4-grammar-4:n4g-temo"],
         ["minna-1-25:g2505"],
         ["minna-2-45:g4501"],
-        ["minna-2-45:g4502"]
+        ["minna-2-45:g4502"],
+        ["n3-unit-06:not-until"],
+        ["n3-unit-07:should-have"]
       ]
     },
     {
@@ -397,7 +416,8 @@
         ["minna-2-47:g4702", "n4-grammar-5:n4g-you-desu"],
         ["n4-grammar-5:n4g-mitai-desu"],
         ["n4-grammar-5:n4g-rashii"],
-        ["n3-unit-05:ish"]
+        ["n3-unit-05:ish"],
+        ["n3-unit-07:was-supposed-to"]
       ]
     },
     {
@@ -415,7 +435,11 @@
         ["minna-1-07:g0702"],
         ["minna-2-33:g3303"],
         ["minna-2-33:g3304"],
-        ["n4-grammar-8:n4g-to-iu"]
+        ["n4-grammar-8:n4g-to-iu"],
+        ["n3-unit-06:about-topic"],
+        ["n3-unit-06:regarding"],
+        ["n3-unit-08:recall-kke"],
+        ["n3-unit-07:speaking-of"]
       ]
     },
     {

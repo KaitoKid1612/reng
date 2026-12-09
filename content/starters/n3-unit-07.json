@@ -1,0 +1,2097 @@
+{
+  "id": "n3-unit-07",
+  "title": "N3 · Bài 7 – Du lịch và sự kiện",
+  "titleJa": "第７課　旅行と行事",
+  "summary": "Đặt phòng nhà trọ, đọc bảng giá và thông báo lễ hội pháo hoa, xử lý sự kiện lùi vì mưa, kể lại chuyến đi và chọn quà; luyện 8 mẫu từ 〜をはじめ đến 〜ほど.",
+  "order": 7,
+  "courseId": "n3-unit",
+  "isSample": true,
+  "content": {
+    "schemaVersion": 1,
+    "vocab": [
+      {
+        "id": "word-1",
+        "jp": "ひがえり",
+        "kanji": "日帰り",
+        "romaji": "higaeri",
+        "vi": "đi về trong ngày, không ngủ lại: 日帰り旅行、日帰りで行く",
+        "audio": null
+      },
+      {
+        "id": "word-2",
+        "jp": "しゅくはく",
+        "kanji": "宿泊",
+        "romaji": "shukuhaku",
+        "vi": "sự nghỉ lại qua đêm (ở khách sạn, nhà trọ); {宿泊|しゅくはく}する、{宿泊|しゅくはく}料金",
+        "audio": null
+      },
+      {
+        "id": "word-3",
+        "jp": "かんこうち",
+        "kanji": "観光地",
+        "romaji": "kankouchi",
+        "vi": "điểm du lịch, nơi nhiều người đến tham quan",
+        "audio": null
+      },
+      {
+        "id": "word-4",
+        "jp": "めいしょ",
+        "kanji": "名所",
+        "romaji": "meisho",
+        "vi": "địa điểm nổi tiếng: {桜|さくら}の名所 (nơi ngắm hoa anh đào nổi tiếng)",
+        "audio": null
+      },
+      {
+        "id": "word-5",
+        "jp": "だんたい",
+        "kanji": "団体",
+        "romaji": "dantai",
+        "vi": "đoàn, nhóm đông người; {団体|だんたい}旅行、{団体|だんたい}料金",
+        "audio": null
+      },
+      {
+        "id": "word-6",
+        "jp": "こじんりょこう",
+        "kanji": "個人旅行",
+        "romaji": "kojinryokou",
+        "vi": "du lịch tự túc (tự đặt vé, đặt phòng, không đi theo đoàn)",
+        "audio": null
+      },
+      {
+        "id": "word-7",
+        "jp": "かんこうきゃく",
+        "kanji": "観光客",
+        "romaji": "kankoukyaku",
+        "vi": "khách du lịch, khách tham quan",
+        "audio": null
+      },
+      {
+        "id": "word-8",
+        "jp": "いきさき",
+        "kanji": "行き先",
+        "romaji": "ikisaki",
+        "vi": "nơi đến, điểm đến (cũng đọc ゆきさき)",
+        "audio": null
+      },
+      {
+        "id": "word-9",
+        "jp": "したしらべ",
+        "kanji": "下調べ",
+        "romaji": "shitashirabe",
+        "vi": "sự tìm hiểu trước (đường đi, giá, giờ mở cửa…); 下調べする",
+        "audio": null
+      },
+      {
+        "id": "word-10",
+        "jp": "いっぱくふつか",
+        "kanji": "一泊二日",
+        "romaji": "ippakufutsuka",
+        "vi": "hai ngày một đêm; {二泊三日|にはくみっか}: ba ngày hai đêm",
+        "audio": null
+      },
+      {
+        "id": "word-11",
+        "jp": "てんじょういん",
+        "kanji": "添乗員",
+        "romaji": "tenjouin",
+        "vi": "nhân viên công ty du lịch đi theo đoàn suốt chuyến để lo lịch trình, vé, chỗ ở",
+        "audio": null
+      },
+      {
+        "id": "word-12",
+        "jp": "しゅうごう",
+        "kanji": "集合",
+        "romaji": "shuugou",
+        "vi": "sự tập trung, tập hợp; 集合する、集合時間、集合場所",
+        "audio": null
+      },
+      {
+        "id": "word-13",
+        "jp": "かいさん",
+        "kanji": "解散",
+        "romaji": "kaisan",
+        "vi": "sự giải tán, kết thúc hoạt động chung rồi mỗi người tự về; 解散する",
+        "audio": null
+      },
+      {
+        "id": "word-14",
+        "jp": "じゆうこうどう",
+        "kanji": "自由行動",
+        "romaji": "jiyuukoudou",
+        "vi": "thời gian tự do (mỗi người tự đi chơi, trong chuyến đi theo đoàn)",
+        "audio": null
+      },
+      {
+        "id": "word-15",
+        "jp": "ツアー",
+        "romaji": "tsuaa",
+        "vi": "tour du lịch trọn gói của công ty du lịch; バスツアー",
+        "audio": null
+      },
+      {
+        "id": "word-16",
+        "jp": "かんこうあんないじょ",
+        "kanji": "観光案内所",
+        "romaji": "kankouannaijo",
+        "vi": "văn phòng, quầy thông tin du lịch (thường ở gần ga)",
+        "audio": null
+      },
+      {
+        "id": "word-17",
+        "jp": "やど",
+        "kanji": "宿",
+        "romaji": "yado",
+        "vi": "chỗ trọ (cách gọi chung cho khách sạn, nhà trọ); 宿を取る: đặt chỗ ở",
+        "audio": null
+      },
+      {
+        "id": "word-18",
+        "jp": "ちょうしょくつき",
+        "kanji": "朝食付き",
+        "romaji": "choushokutsuki",
+        "vi": "có kèm bữa sáng; 二食付き: kèm bữa tối và bữa sáng",
+        "audio": null
+      },
+      {
+        "id": "word-19",
+        "jp": "まんしつ",
+        "kanji": "満室",
+        "romaji": "manshitsu",
+        "vi": "hết phòng",
+        "audio": null
+      },
+      {
+        "id": "word-20",
+        "jp": "くうしつ",
+        "kanji": "空室",
+        "romaji": "kuushitsu",
+        "vi": "phòng trống (còn nhận khách)",
+        "audio": null
+      },
+      {
+        "id": "word-21",
+        "jp": "そうげい",
+        "kanji": "送迎",
+        "romaji": "sougei",
+        "vi": "sự đưa đón; 送迎バス: xe buýt đưa đón (của khách sạn, nhà trọ)",
+        "audio": null
+      },
+      {
+        "id": "word-22",
+        "jp": "みんしゅく",
+        "kanji": "民宿",
+        "romaji": "minshuku",
+        "vi": "nhà nghỉ kiểu gia đình (chủ nhà tự phục vụ, thường rẻ hơn 旅館)",
+        "audio": null
+      },
+      {
+        "id": "word-23",
+        "jp": "すどまり",
+        "kanji": "素泊まり",
+        "romaji": "sudomari",
+        "vi": "ở trọ không kèm bữa ăn (chỉ thuê phòng ngủ)",
+        "audio": null
+      },
+      {
+        "id": "word-24",
+        "jp": "ようしつ",
+        "kanji": "洋室",
+        "romaji": "youshitsu",
+        "vi": "phòng kiểu Tây (giường, sàn không trải chiếu tatami)",
+        "audio": null
+      },
+      {
+        "id": "word-25",
+        "jp": "だいよくじょう",
+        "kanji": "大浴場",
+        "romaji": "daiyokujou",
+        "vi": "phòng tắm chung lớn (của khách sạn, nhà trọ)",
+        "audio": null
+      },
+      {
+        "id": "word-26",
+        "jp": "ゆかた",
+        "kanji": "浴衣",
+        "romaji": "yukata",
+        "vi": "áo yukata (kimono mỏng bằng vải bông, mặc mùa hè, khi đi lễ hội hoặc trong nhà trọ)",
+        "image": "/icons/vocab/kimono.svg",
+        "audio": null
+      },
+      {
+        "id": "word-27",
+        "jp": "ろてんぶろ",
+        "kanji": "露天風呂",
+        "romaji": "rotenburo",
+        "vi": "bồn tắm nước nóng ngoài trời",
+        "audio": null
+      },
+      {
+        "id": "word-28",
+        "jp": "チェックイン",
+        "romaji": "chekkuin",
+        "vi": "thủ tục nhận phòng; チェックインする",
+        "audio": null
+      },
+      {
+        "id": "word-29",
+        "jp": "チェックアウト",
+        "romaji": "chekkuauto",
+        "vi": "thủ tục trả phòng; チェックアウトする",
+        "audio": null
+      },
+      {
+        "id": "word-30",
+        "jp": "かしきり",
+        "kanji": "貸し切り",
+        "romaji": "kashikiri",
+        "vi": "thuê riêng, bao trọn (chỉ nhóm mình dùng): 貸し切り{風呂|ふろ}、貸し切りバス",
+        "audio": null
+      },
+      {
+        "id": "word-31",
+        "jp": "キャンセルりょう",
+        "kanji": "キャンセル料",
+        "romaji": "kyanseruryou",
+        "vi": "phí hủy (đặt phòng, đặt chỗ)",
+        "audio": null
+      },
+      {
+        "id": "word-32",
+        "jp": "きちょうひん",
+        "kanji": "貴重品",
+        "romaji": "kichouhin",
+        "vi": "đồ có giá trị (tiền, ví, hộ chiếu…)",
+        "audio": null
+      },
+      {
+        "id": "word-33",
+        "jp": "はなびたいかい",
+        "kanji": "花火大会",
+        "romaji": "hanabitaikai",
+        "vi": "lễ hội bắn pháo hoa (phần lớn vào mùa hè)",
+        "image": "/icons/vocab/fireworks.svg",
+        "audio": null
+      },
+      {
+        "id": "word-34",
+        "jp": "ぎょうじ",
+        "kanji": "行事",
+        "romaji": "gyouji",
+        "vi": "sự kiện, lễ tổ chức theo lệ (thường hằng năm); 年中行事: các lễ trong năm",
+        "audio": null
+      },
+      {
+        "id": "word-35",
+        "jp": "やたい",
+        "kanji": "屋台",
+        "romaji": "yatai",
+        "vi": "quầy hàng ăn uống dựng tạm ở lễ hội, ven đường",
+        "audio": null
+      },
+      {
+        "id": "word-36",
+        "jp": "かいさい",
+        "kanji": "開催",
+        "romaji": "kaisai",
+        "vi": "sự tổ chức (sự kiện, hội nghị); {開催|かいさい}する、{開催|かいさい}される",
+        "audio": null
+      },
+      {
+        "id": "word-37",
+        "jp": "かいじょう",
+        "kanji": "会場",
+        "romaji": "kaijou",
+        "vi": "nơi tổ chức (sự kiện, buổi họp, kỳ thi)",
+        "audio": null
+      },
+      {
+        "id": "word-38",
+        "jp": "にゅうじょうりょう",
+        "kanji": "入場料",
+        "romaji": "nyuujouryou",
+        "vi": "phí vào cửa",
+        "audio": null
+      },
+      {
+        "id": "word-39",
+        "jp": "ぼんおどり",
+        "kanji": "盆踊り",
+        "romaji": "bon'odori",
+        "vi": "điệu múa Bon: mọi người múa theo vòng tròn vào dịp lễ お{盆|ぼん} (ở nhiều nơi là khoảng giữa tháng 8)",
+        "audio": null
+      },
+      {
+        "id": "word-40",
+        "jp": "ぎょうれつ",
+        "kanji": "行列",
+        "romaji": "gyouretsu",
+        "vi": "hàng người xếp dài; đoàn người đi thành hàng: 行列ができる、行列に{並|なら}ぶ",
+        "audio": null
+      },
+      {
+        "id": "word-41",
+        "jp": "しゅさい",
+        "kanji": "主催",
+        "romaji": "shusai",
+        "vi": "sự đứng ra tổ chức; 市が{主催|しゅさい}する; {主催|しゅさい}者: ban tổ chức",
+        "audio": null
+      },
+      {
+        "id": "word-42",
+        "jp": "ばしょとり",
+        "kanji": "場所取り",
+        "romaji": "bashotori",
+        "vi": "việc giữ chỗ trước (trải tấm bạt để giữ chỗ ngắm pháo hoa, ngắm hoa)",
+        "audio": null
+      },
+      {
+        "id": "word-43",
+        "jp": "うちあげる",
+        "kanji": "打ち上げる",
+        "romaji": "uchiageru",
+        "vi": "bắn lên (pháo hoa, tên lửa): 花火を打ち上げる",
+        "audio": null
+      },
+      {
+        "id": "word-44",
+        "jp": "せいりけん",
+        "kanji": "整理券",
+        "romaji": "seiriken",
+        "vi": "phiếu số thứ tự (phát ra để xếp lượt vào, lượt mua)",
+        "audio": null
+      },
+      {
+        "id": "word-45",
+        "jp": "せんちゃくじゅん",
+        "kanji": "先着順",
+        "romaji": "senchakujun",
+        "vi": "theo thứ tự ai đến trước được trước: {先着順|せんちゃくじゅん}で100名",
+        "audio": null
+      },
+      {
+        "id": "word-46",
+        "jp": "まえうりけん",
+        "kanji": "前売り券",
+        "romaji": "maeuriken",
+        "vi": "vé bán trước ngày diễn ra (nhiều sự kiện bán rẻ hơn 当日{券|けん})",
+        "audio": null
+      },
+      {
+        "id": "word-47",
+        "jp": "とうじつけん",
+        "kanji": "当日券",
+        "romaji": "toujitsuken",
+        "vi": "vé bán ngay trong ngày diễn ra sự kiện",
+        "audio": null
+      },
+      {
+        "id": "word-48",
+        "jp": "じゅんえん",
+        "kanji": "順延",
+        "romaji": "jun'en",
+        "vi": "sự lùi sang ngày kế tiếp (hay gặp: 雨天{順延|じゅんえん}, mưa thì lùi sang hôm sau); {順延|じゅんえん}する",
+        "audio": null
+      },
+      {
+        "id": "word-49",
+        "jp": "せいてん",
+        "kanji": "晴天",
+        "romaji": "seiten",
+        "vi": "trời nắng đẹp (cách nói trang trọng)",
+        "image": "/icons/vocab/sun.svg",
+        "audio": null
+      },
+      {
+        "id": "word-50",
+        "jp": "うてん",
+        "kanji": "雨天",
+        "romaji": "uten",
+        "vi": "trời mưa (cách nói trên thông báo): 雨天の場合、雨天中止",
+        "audio": null
+      },
+      {
+        "id": "word-51",
+        "jp": "くもり",
+        "kanji": "曇り",
+        "romaji": "kumori",
+        "vi": "trời nhiều mây, âm u; {曇|くも}りのち晴れ: âm u rồi nắng",
+        "audio": null
+      },
+      {
+        "id": "word-52",
+        "jp": "きおん",
+        "kanji": "気温",
+        "romaji": "kion",
+        "vi": "nhiệt độ không khí; 最高{気温|きおん}、最低{気温|きおん}",
+        "audio": null
+      },
+      {
+        "id": "word-53",
+        "jp": "ひざし",
+        "kanji": "日差し",
+        "romaji": "hizashi",
+        "vi": "ánh nắng chiếu xuống: {日差|ひざ}しが強い",
+        "audio": null
+      },
+      {
+        "id": "word-54",
+        "jp": "こうよう",
+        "kanji": "紅葉",
+        "romaji": "kouyou",
+        "vi": "lá đỏ, lá vàng mùa thu; {紅葉|こうよう}する (đọc もみじ là cây phong, lá phong)",
+        "image": "/icons/vocab/maple-leaf.svg",
+        "audio": null
+      },
+      {
+        "id": "word-55",
+        "jp": "かいせい",
+        "kanji": "快晴",
+        "romaji": "kaisei",
+        "vi": "trời quang đãng, gần như không có mây",
+        "audio": null
+      },
+      {
+        "id": "word-56",
+        "jp": "こうすいかくりつ",
+        "kanji": "降水確率",
+        "romaji": "kousuikakuritsu",
+        "vi": "xác suất có mưa (trong dự báo thời tiết): {降水確率|こうすいかくりつ}は30%",
+        "audio": null
+      },
+      {
+        "id": "word-57",
+        "jp": "にわかあめ",
+        "kanji": "にわか雨",
+        "romaji": "niwakaame",
+        "vi": "mưa rào bất chợt, mưa một lúc rồi tạnh",
+        "audio": null
+      },
+      {
+        "id": "word-58",
+        "jp": "つゆ",
+        "kanji": "梅雨",
+        "romaji": "tsuyu",
+        "vi": "mùa mưa (ở phần lớn nước Nhật, khoảng tháng 6 đến giữa tháng 7)",
+        "audio": null
+      },
+      {
+        "id": "word-59",
+        "jp": "ひやけどめ",
+        "kanji": "日焼け止め",
+        "romaji": "hiyakedome",
+        "vi": "kem chống nắng; {日焼|ひや}けする: bị cháy nắng, rám nắng",
+        "audio": null
+      },
+      {
+        "id": "word-60",
+        "jp": "はれま",
+        "kanji": "晴れ間",
+        "romaji": "harema",
+        "vi": "lúc trời hửng nắng giữa những lúc mưa, âm u",
+        "audio": null
+      },
+      {
+        "id": "word-61",
+        "jp": "ゆうだち",
+        "kanji": "夕立",
+        "romaji": "yuudachi",
+        "vi": "cơn mưa rào buổi chiều mùa hè (thường kèm sấm)",
+        "audio": null
+      },
+      {
+        "id": "word-62",
+        "jp": "はださむい",
+        "kanji": "肌寒い",
+        "romaji": "hadasamui",
+        "vi": "se lạnh, hơi lạnh (cảm thấy trên da)",
+        "audio": null
+      },
+      {
+        "id": "word-63",
+        "jp": "あまぐ",
+        "kanji": "雨具",
+        "romaji": "amagu",
+        "vi": "đồ đi mưa (ô, áo mưa…)",
+        "audio": null
+      },
+      {
+        "id": "word-64",
+        "jp": "みごろ",
+        "kanji": "見頃",
+        "romaji": "migoro",
+        "vi": "thời điểm đẹp nhất để ngắm (hoa, lá đỏ): {桜|さくら}が{見頃|みごろ}だ",
+        "audio": null
+      },
+      {
+        "id": "word-65",
+        "jp": "ふうけい",
+        "kanji": "風景",
+        "romaji": "fuukei",
+        "vi": "phong cảnh",
+        "audio": null
+      },
+      {
+        "id": "word-66",
+        "jp": "さんちょう",
+        "kanji": "山頂",
+        "romaji": "sanchou",
+        "vi": "đỉnh núi",
+        "audio": null
+      },
+      {
+        "id": "word-67",
+        "jp": "かいがん",
+        "kanji": "海岸",
+        "romaji": "kaigan",
+        "vi": "bờ biển",
+        "audio": null
+      },
+      {
+        "id": "word-68",
+        "jp": "おんせん",
+        "kanji": "温泉",
+        "romaji": "onsen",
+        "vi": "suối nước nóng; khu nghỉ có suối nước nóng",
+        "image": "/icons/vocab/hot-springs.svg",
+        "audio": null
+      },
+      {
+        "id": "word-69",
+        "jp": "てんぼうだい",
+        "kanji": "展望台",
+        "romaji": "tenboudai",
+        "vi": "đài ngắm cảnh (chỗ đứng trên cao để nhìn ra xa)",
+        "audio": null
+      },
+      {
+        "id": "word-70",
+        "jp": "さんぽみち",
+        "kanji": "散歩道",
+        "romaji": "sanpomichi",
+        "vi": "con đường đi dạo",
+        "audio": null
+      },
+      {
+        "id": "word-71",
+        "jp": "ながめ",
+        "kanji": "眺め",
+        "romaji": "nagame",
+        "vi": "cảnh nhìn ra từ một chỗ: {眺|なが}めがいい; {眺|なが}める: ngắm nhìn",
+        "audio": null
+      },
+      {
+        "id": "word-72",
+        "jp": "やけい",
+        "kanji": "夜景",
+        "romaji": "yakei",
+        "vi": "cảnh đêm (ánh đèn thành phố về đêm)",
+        "audio": null
+      },
+      {
+        "id": "word-73",
+        "jp": "ぜっけい",
+        "kanji": "絶景",
+        "romaji": "zekkei",
+        "vi": "cảnh tuyệt đẹp",
+        "audio": null
+      },
+      {
+        "id": "word-74",
+        "jp": "たき",
+        "kanji": "滝",
+        "romaji": "taki",
+        "vi": "thác nước",
+        "audio": null
+      },
+      {
+        "id": "word-75",
+        "jp": "すなはま",
+        "kanji": "砂浜",
+        "romaji": "sunahama",
+        "vi": "bãi cát ven biển",
+        "image": "/icons/vocab/beach-with-umbrella.svg",
+        "audio": null
+      },
+      {
+        "id": "word-76",
+        "jp": "ゆうひ",
+        "kanji": "夕日",
+        "romaji": "yuuhi",
+        "vi": "mặt trời lúc chiều tà, ánh nắng chiều",
+        "image": "/icons/vocab/sunset.svg",
+        "audio": null
+      },
+      {
+        "id": "word-77",
+        "jp": "ひので",
+        "kanji": "日の出",
+        "romaji": "hinode",
+        "vi": "mặt trời mọc; lúc mặt trời mọc",
+        "audio": null
+      },
+      {
+        "id": "word-78",
+        "jp": "のはら",
+        "kanji": "野原",
+        "romaji": "nohara",
+        "vi": "cánh đồng cỏ",
+        "audio": null
+      },
+      {
+        "id": "word-79",
+        "jp": "ゆうらんせん",
+        "kanji": "遊覧船",
+        "romaji": "yuuransen",
+        "vi": "tàu du ngoạn (chở khách ngắm cảnh trên hồ, sông, biển)",
+        "image": "/icons/vocab/ship.svg",
+        "audio": null
+      },
+      {
+        "id": "word-80",
+        "jp": "ほしぞら",
+        "kanji": "星空",
+        "romaji": "hoshizora",
+        "vi": "bầu trời đầy sao",
+        "audio": null
+      },
+      {
+        "id": "word-81",
+        "jp": "きねん",
+        "kanji": "記念",
+        "romaji": "kinen",
+        "vi": "kỷ niệm, để làm kỷ niệm: {記念|きねん}に写真を{撮|と}る",
+        "audio": null
+      },
+      {
+        "id": "word-82",
+        "jp": "みやげもの",
+        "kanji": "土産物",
+        "romaji": "miyagemono",
+        "vi": "hàng quà lưu niệm; 土産物屋: cửa hàng quà lưu niệm",
+        "image": "/icons/vocab/wrapped-gift.svg",
+        "audio": null
+      },
+      {
+        "id": "word-83",
+        "jp": "めいぶつ",
+        "kanji": "名物",
+        "romaji": "meibutsu",
+        "vi": "đặc sản, thứ nổi tiếng của một vùng (thường là món ăn)",
+        "audio": null
+      },
+      {
+        "id": "word-84",
+        "jp": "たびさき",
+        "kanji": "旅先",
+        "romaji": "tabisaki",
+        "vi": "nơi mình đang đi du lịch: 旅先で",
+        "audio": null
+      },
+      {
+        "id": "word-85",
+        "jp": "さつえい",
+        "kanji": "撮影",
+        "romaji": "satsuei",
+        "vi": "sự chụp ảnh, quay phim (cách nói trang trọng); {撮影|さつえい}{禁止|きんし}: cấm chụp ảnh",
+        "image": "/icons/vocab/camera.svg",
+        "audio": null
+      },
+      {
+        "id": "word-86",
+        "jp": "えはがき",
+        "kanji": "絵はがき",
+        "romaji": "ehagaki",
+        "vi": "bưu thiếp có tranh, ảnh",
+        "audio": null
+      },
+      {
+        "id": "word-87",
+        "jp": "きねんしゃしん",
+        "kanji": "記念写真",
+        "romaji": "kinenshashin",
+        "vi": "ảnh chụp làm kỷ niệm",
+        "audio": null
+      },
+      {
+        "id": "word-88",
+        "jp": "とくさんひん",
+        "kanji": "特産品",
+        "romaji": "tokusanhin",
+        "vi": "sản vật đặc trưng của một vùng",
+        "audio": null
+      },
+      {
+        "id": "word-89",
+        "jp": "じもと",
+        "kanji": "地元",
+        "romaji": "jimoto",
+        "vi": "địa phương (nơi mình sống, hoặc nơi đang nói tới): 地元の人",
+        "audio": null
+      },
+      {
+        "id": "word-90",
+        "jp": "ししょく",
+        "kanji": "試食",
+        "romaji": "shishoku",
+        "vi": "sự ăn thử (ở cửa hàng); 試食する",
+        "audio": null
+      },
+      {
+        "id": "word-91",
+        "jp": "てづくり",
+        "kanji": "手作り",
+        "romaji": "tezukuri",
+        "vi": "làm bằng tay, tự làm",
+        "audio": null
+      },
+      {
+        "id": "word-92",
+        "jp": "じどり",
+        "kanji": "自撮り",
+        "romaji": "jidori",
+        "vi": "ảnh tự chụp mình (selfie); {自撮|じど}りする",
+        "audio": null
+      },
+      {
+        "id": "word-93",
+        "jp": "きねんひん",
+        "kanji": "記念品",
+        "romaji": "kinenhin",
+        "vi": "đồ kỷ niệm (thường được tặng khi tham gia sự kiện)",
+        "audio": null
+      },
+      {
+        "id": "word-94",
+        "jp": "ごとうち",
+        "kanji": "ご当地",
+        "romaji": "gotouchi",
+        "vi": "của riêng vùng đó: ご{当地|とうち}グルメ (món ăn riêng của vùng)",
+        "audio": null
+      },
+      {
+        "id": "word-95",
+        "jp": "ひもち",
+        "kanji": "日持ち",
+        "romaji": "himochi",
+        "vi": "(đồ ăn) để được lâu: 日持ちがする／しない",
+        "audio": null
+      },
+      {
+        "id": "word-96",
+        "jp": "てみやげ",
+        "kanji": "手土産",
+        "romaji": "temiyage",
+        "vi": "quà mang theo khi đến thăm nhà ai",
+        "audio": null
+      }
+    ],
+    "grammar": [
+      {
+        "id": "starting-with",
+        "pattern": "〜をはじめ(として)",
+        "vi": "Tiêu biểu là …, không chỉ … mà cả (những cái khác)",
+        "explain": "Cách nối: N + をはじめ／をはじめとして, rồi kể tiếp những thứ khác cùng loại; trước danh từ dùng N + をはじめとする N. Nghĩa: lấy N làm ví dụ tiêu biểu, nổi bật nhất, và ngoài N còn nhiều thứ khác nữa. Vế sau thường có nhiều đối tượng (など、多くの、いろいろな) và hay là câu nói về sự có mặt, trạng thái (〜がある、〜が集まる、〜に人気がある). Không dùng khi chỉ có một thứ, và không dùng cho việc nhỏ hằng ngày của một người (không nói 今朝はパンをはじめ、{卵|たまご}も食べた). Khác 〜など: など chỉ liệt kê ví dụ, không nhấn cái đầu là tiêu biểu nhất. Khác 〜だけでなく (bài 3): だけでなく là \"không chỉ … mà còn\", dùng được cho việc của một người. Đừng nhầm với động từ 始める (bắt đầu): をはじめ ở đây thường viết bằng hiragana. Hay dùng khi viết, trong thông báo, lời phát biểu.",
+        "examples": [
+          {
+            "jp": "京都には、{金閣寺|きんかくじ}をはじめ、古いお{寺|てら}がたくさんある。",
+            "vi": "Ở Kyoto có rất nhiều chùa cổ, tiêu biểu là chùa Kinkaku.",
+            "audio": null
+          },
+          {
+            "jp": "この旅館は、{露天風呂|ろてんぶろ}をはじめとして、外国人に人気のサービスが多い。",
+            "vi": "Nhà trọ này có nhiều dịch vụ được người nước ngoài thích, tiêu biểu là bồn tắm ngoài trời.",
+            "audio": null
+          },
+          {
+            "jp": "{祭|まつ}りには、市長をはじめとする多くの人が集まった。",
+            "vi": "Rất nhiều người đã tới lễ hội, đứng đầu là ông thị trưởng.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "centered-on",
+        "pattern": "〜を中心に",
+        "vi": "Lấy … làm trung tâm",
+        "explain": "Cách nối: N + を中心に(して); trước danh từ: N + を中心とした N／を中心とする N. Nghĩa: lấy N làm trung tâm, làm phần chính: trung tâm về nơi chốn (駅を中心に店が集まっている), về nhóm người (若い人を中心に人気がある) hoặc về nội dung (会話を中心に{練習|れんしゅう}する). Vế sau thường nói một việc lan rộng, tập trung hay diễn ra xoay quanh cái trung tâm đó. Khác 〜をはじめ: をはじめ nêu một ví dụ tiêu biểu trong nhiều thứ cùng loại rồi kể thêm; を中心に nêu cái trung tâm, phần chính của một phạm vi, không cần kể thêm thứ khác. Hay gặp trong dự báo thời tiết ({関東|かんとう}地方を中心に雨が降る) và tin tức. Dùng cả khi nói lẫn viết, sắc thái hơi trang trọng.",
+        "examples": [
+          {
+            "jp": "この町の名所は、古いお{城|しろ}を中心に集まっているので、歩いて回れる。",
+            "vi": "Các danh lam của thị trấn này tập trung quanh tòa lâu đài cổ nên có thể đi bộ tham quan.",
+            "audio": null
+          },
+          {
+            "jp": "この{温泉|おんせん}町は、最近、若い人を中心に人気が出ている。",
+            "vi": "Thị trấn suối nước nóng này dạo gần đây được ưa chuộng, nhất là với người trẻ.",
+            "audio": null
+          },
+          {
+            "jp": "明日は、{関東|かんとう}地方を中心に、晴天が続くでしょう。",
+            "vi": "Ngày mai, trời nắng đẹp sẽ kéo dài, chủ yếu ở vùng Kanto.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "speaking-of",
+        "pattern": "〜といえば",
+        "vi": "Nhắc đến … thì …",
+        "explain": "Cách nối: N + といえば (thân mật: N + って言えば). Nghĩa: nhắc đến N thì điều đầu tiên nghĩ tới là …; dùng để (1) nêu thứ tiêu biểu gắn với N: 日本の夏といえば花火だ; (2) nhận lấy từ người kia vừa nói rồi chuyển sang chuyện có liên quan: 「北海道に行くんです」「北海道といえば、ラーメンが有名ですね」. Vế sau là một liên tưởng hay nhận xét, không phải lời nhờ hay mệnh lệnh. Gần nghĩa: 〜というと、〜といったら. Khác そういえば: そういえば (à, nhân tiện nói đến chuyện đó) đứng đầu câu, không gắn sau danh từ. Khác 〜について (bài 6): について chỉ nêu đề tài của việc nói, nghĩ (旅行について話す). Dùng nhiều khi nói chuyện.",
+        "examples": [
+          {
+            "jp": "日本の夏の行事といえば、やっぱり花火大会だ。",
+            "vi": "Nhắc đến lễ hội mùa hè của Nhật thì đúng là phải kể pháo hoa.",
+            "audio": null
+          },
+          {
+            "jp": "「来月、北海道に行くんです。」「北海道といえば、ラーメンが有名ですよね。」",
+            "vi": "\"Tháng sau tôi đi Hokkaido.\" \"Nhắc đến Hokkaido thì mì ramen nổi tiếng lắm nhỉ.\"",
+            "audio": null
+          },
+          {
+            "jp": "ベトナムのお土産といえば、コーヒーを思い出す人が多い。",
+            "vi": "Nhắc đến quà Việt Nam thì nhiều người nghĩ ngay đến cà phê.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "only-after",
+        "pattern": "〜てはじめて",
+        "vi": "Phải đến khi … mới …",
+        "explain": "Cách nối: Vて + はじめて. Nghĩa: phải đến khi làm, trải qua việc đó thì mới (hiểu ra, biết được, làm được) điều mà trước đó chưa nhận ra. Vế sau thường là 分かる、気づく、知る、〜ようになる, hoặc một trạng thái mới xuất hiện; vế sau không phải ý định, lời nhờ, mệnh lệnh của người nói (không nói 日本に来てはじめて、{富士山|ふじさん}に登りたい). Khác 〜てから (N4): てから chỉ thứ tự trước sau, trung tính; てはじめて nhấn mạnh \"trước đó không biết, đến lúc ấy mới biết\". Khác 初めて đứng một mình (lần đầu tiên): 初めて京都に行った. Dùng cả khi nói lẫn viết.",
+        "examples": [
+          {
+            "jp": "実際に山に登ってはじめて、{山頂|さんちょう}がこんなに寒いと知った。",
+            "vi": "Phải đến khi leo núi thật tôi mới biết trên đỉnh lạnh đến thế.",
+            "audio": null
+          },
+          {
+            "jp": "一人で海外を旅行してはじめて、言葉が通じない大変さが分かった。",
+            "vi": "Phải đến khi một mình đi du lịch nước ngoài tôi mới hiểu nỗi vất vả khi không nói được tiếng.",
+            "audio": null
+          },
+          {
+            "jp": "家族と{離|はな}れて暮らしてはじめて、母の料理のありがたさに気づいた。",
+            "vi": "Phải sống xa gia đình tôi mới nhận ra món ăn mẹ nấu quý giá thế nào.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "was-supposed-to",
+        "pattern": "〜はずだった",
+        "vi": "Lẽ ra là … (nhưng thực tế khác)",
+        "explain": "Cách nối: V thể thường／Aい／Aな + な／N + の + はずだった (phủ định: Vない + はずだった). Nghĩa: lẽ ra là … (theo kế hoạch, tính toán hay lẽ thường người nói đã tin chắc), nhưng thực tế đã khác; thường kèm cảm giác bất ngờ, tiếc. Hay đi với が、のに、けれど rồi nói điều đã thực sự xảy ra. Khác 〜はずだ (N4): はずだ là suy luận có căn cứ về hiện tại hoặc điều chưa biết (田中さんはもう着いたはずだ: chắc anh ấy đến rồi); はずだった nhìn lại một dự tính đã không thành. Khác 〜予定だった: 予定だった chỉ nói lịch đã định; はずだった nói điều người nói đã tin chắc sẽ xảy ra, kể cả không phải kế hoạch (晴れるはずだった). Dùng cả khi nói lẫn viết.",
+        "examples": [
+          {
+            "jp": "天気予報では晴れるはずだったのに、朝から雨が降っている。",
+            "vi": "Theo dự báo lẽ ra trời nắng, vậy mà mưa từ sáng.",
+            "audio": null
+          },
+          {
+            "jp": "バスは十時に着くはずだったが、道が{混|こ}んでいて、一時間も遅れた。",
+            "vi": "Lẽ ra xe buýt đến lúc 10 giờ, nhưng đường đông nên trễ những một tiếng.",
+            "audio": null
+          },
+          {
+            "jp": "家族四人で行くはずだったキャンプは、父の仕事で中止になった。",
+            "vi": "Chuyến cắm trại lẽ ra cả nhà bốn người cùng đi đã bị hủy vì công việc của bố.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "should-have",
+        "pattern": "〜ばよかった／〜ば〜のに",
+        "vi": "Giá mà đã … (hối tiếc); giá mà … thì đã … (tiếc, trách nhẹ)",
+        "explain": "Cách nối: Vば + よかった (giá mà đã …); Vなければ + よかった (giá mà đừng …). Thể ば: 行く → 行けば, 見る → 見れば, する → すれば, 来る → 来れば. Nghĩa: hối tiếc vì đã không làm (hoặc đã lỡ làm) một việc. Nói về việc của người khác thì thành lời trách nhẹ: 〜ばよかったのに (sao không … cho rồi). Mẫu 〜ば、〜のに: giá mà điều kiện đó xảy ra thì đã có kết quả khác, nhưng thực tế không như vậy (雨が降らなければ、{富士山|ふじさん}が見えたのに). Khác 〜べきだった (bài 5): べきだった là phán đoán theo lẽ phải, nặng hơn; ばよかった là cảm xúc hối tiếc. 〜たらよかった nghĩa giống, thân mật hơn. Dùng nhiều khi nói.",
+        "examples": [
+          {
+            "jp": "夕日がこんなにきれいなら、カメラを持ってくればよかった。",
+            "vi": "Hoàng hôn đẹp thế này, giá mà tôi mang máy ảnh theo.",
+            "audio": null
+          },
+          {
+            "jp": "昼ごはんをあんなに食べなければよかった。夕食が全然入らない。",
+            "vi": "Giá mà trưa đừng ăn nhiều thế. Bữa tối chẳng ăn nổi chút nào.",
+            "audio": null
+          },
+          {
+            "jp": "雨が降らなければ、{山頂|さんちょう}から{富士山|ふじさん}が見えたのに。",
+            "vi": "Giá mà trời không mưa thì từ đỉnh núi đã nhìn thấy núi Phú Sĩ rồi.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "hoping",
+        "pattern": "〜ように (cầu mong)",
+        "vi": "Mong sao …, cầu cho …",
+        "explain": "Cách nối: Vます／Vません + ように, đứng cuối câu (明日、晴れますように); Vる／Vない + ように + {祈|いの}る／願う. Nghĩa: mong sao …, cầu cho … một điều người nói không tự quyết được (thời tiết, sức khỏe, may mắn, kết quả thi). Ở cuối câu thường giữ thể ます dù đang nói thân mật; hay viết trên thiệp, trên thẻ gỗ cầu nguyện ({絵馬|えま}) ở đền. Khác 〜ように (N4, mục đích): 後ろの人にも聞こえるように、大きい声で話す là \"để …\", vế sau là hành động có chủ ý. Khác 〜ように言う／頼む (truyền lại lời dặn). Dùng cả khi nói lẫn viết.",
+        "examples": [
+          {
+            "jp": "明日の運動会、雨が降りませんように。",
+            "vi": "Cầu cho ngày hội thể thao mai trời đừng mưa.",
+            "audio": null
+          },
+          {
+            "jp": "家族みんなが元気で一年を過ごせるように、神社でお願いした。",
+            "vi": "Tôi đã cầu ở đền cho cả nhà khỏe mạnh suốt một năm.",
+            "audio": null
+          },
+          {
+            "jp": "旅行中、{事故|じこ}やけががないように{祈|いの}っています。",
+            "vi": "Tôi cầu mong chuyến đi không có tai nạn, không ai bị thương.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "to-the-extent",
+        "pattern": "〜ほど (mức độ)",
+        "vi": "Đến mức …",
+        "explain": "Cách nối: V thể thường／Aい／Aな + な／N + ほど; dùng 〜ほど + V／A, hoặc 〜ほどだ ở cuối câu. Nghĩa: đến mức …; lấy một ví dụ cụ thể để nói mức độ cao của trạng thái: {涙|なみだ}が出るほどうれしい、歩けないほど疲れた. Khác 〜くらい (N4): くらい cũng nói mức độ, nhẹ và thân mật hơn, và còn dùng cho mức tối thiểu \"ít ra cũng …\" (あいさつくらいはできる); ほど không dùng theo nghĩa tối thiểu này. Khác AはBほど〜ない (N4: A không … bằng B) và 〜ば〜ほど (càng … càng …). Dùng cả khi nói lẫn viết.",
+        "examples": [
+          {
+            "jp": "{山頂|さんちょう}からの景色は、言葉が出ないほど美しかった。",
+            "vi": "Cảnh từ đỉnh núi đẹp đến mức không nói nên lời.",
+            "audio": null
+          },
+          {
+            "jp": "花火大会の帰りの電車は、動けないほど{混|こ}んでいた。",
+            "vi": "Chuyến tàu về sau lễ hội pháo hoa đông đến mức không nhúc nhích được.",
+            "audio": null
+          },
+          {
+            "jp": "名物のカレーは、{汗|あせ}が止まらないほど{辛|から}かった。",
+            "vi": "Món cà ri đặc sản cay đến mức mồ hôi cứ chảy không ngừng.",
+            "audio": null
+          }
+        ]
+      }
+    ],
+    "slides": [
+      {
+        "id": "title",
+        "type": "title",
+        "jp": "{第|だい}７{課|か}　旅行と行事",
+        "vi": "Bài 7 · Du lịch và sự kiện"
+      },
+      {
+        "id": "plan-1",
+        "type": "vocab",
+        "refs": ["word-1", "word-2", "word-3", "word-4", "word-5", "word-6", "word-7", "word-8"]
+      },
+      {
+        "id": "plan-2",
+        "type": "vocab",
+        "refs": [
+          "word-9",
+          "word-10",
+          "word-11",
+          "word-12",
+          "word-13",
+          "word-14",
+          "word-15",
+          "word-16"
+        ]
+      },
+      {
+        "id": "inn-1",
+        "type": "vocab",
+        "refs": [
+          "word-17",
+          "word-18",
+          "word-19",
+          "word-20",
+          "word-21",
+          "word-22",
+          "word-23",
+          "word-24"
+        ]
+      },
+      {
+        "id": "inn-2",
+        "type": "vocab",
+        "refs": [
+          "word-25",
+          "word-26",
+          "word-27",
+          "word-28",
+          "word-29",
+          "word-30",
+          "word-31",
+          "word-32"
+        ]
+      },
+      {
+        "id": "event-1",
+        "type": "vocab",
+        "refs": [
+          "word-33",
+          "word-34",
+          "word-35",
+          "word-36",
+          "word-37",
+          "word-38",
+          "word-39",
+          "word-40"
+        ]
+      },
+      {
+        "id": "event-2",
+        "type": "vocab",
+        "refs": [
+          "word-41",
+          "word-42",
+          "word-43",
+          "word-44",
+          "word-45",
+          "word-46",
+          "word-47",
+          "word-48"
+        ]
+      },
+      {
+        "id": "weather-1",
+        "type": "vocab",
+        "refs": [
+          "word-49",
+          "word-50",
+          "word-51",
+          "word-52",
+          "word-53",
+          "word-54",
+          "word-55",
+          "word-56"
+        ]
+      },
+      {
+        "id": "weather-2",
+        "type": "vocab",
+        "refs": [
+          "word-57",
+          "word-58",
+          "word-59",
+          "word-60",
+          "word-61",
+          "word-62",
+          "word-63",
+          "word-64"
+        ]
+      },
+      {
+        "id": "scenery-1",
+        "type": "vocab",
+        "refs": [
+          "word-65",
+          "word-66",
+          "word-67",
+          "word-68",
+          "word-69",
+          "word-70",
+          "word-71",
+          "word-72"
+        ]
+      },
+      {
+        "id": "scenery-2",
+        "type": "vocab",
+        "refs": [
+          "word-73",
+          "word-74",
+          "word-75",
+          "word-76",
+          "word-77",
+          "word-78",
+          "word-79",
+          "word-80"
+        ]
+      },
+      {
+        "id": "memory-1",
+        "type": "vocab",
+        "refs": [
+          "word-81",
+          "word-82",
+          "word-83",
+          "word-84",
+          "word-85",
+          "word-86",
+          "word-87",
+          "word-88"
+        ]
+      },
+      {
+        "id": "memory-2",
+        "type": "vocab",
+        "refs": [
+          "word-89",
+          "word-90",
+          "word-91",
+          "word-92",
+          "word-93",
+          "word-94",
+          "word-95",
+          "word-96"
+        ]
+      },
+      {
+        "id": "kanji",
+        "type": "table",
+        "title": "Kanji của bài (1/2)",
+        "columns": ["Chữ và âm Hán Việt", "Từ", "Cách đọc"],
+        "rows": [
+          ["観 · Quan", "観光、観客", "かんこう、かんきゃく"],
+          ["訪 · Phỏng", "訪ねる、訪れる", "たずねる、おとずれる"],
+          ["迎 · Nghênh", "迎える、送迎", "むかえる、そうげい"],
+          ["遊 · Du", "遊ぶ、遊園地", "あそぶ、ゆうえんち"],
+          ["散 · Tản, Tán", "散歩、散る", "さんぽ、ちる"],
+          ["景 · Cảnh", "景色、夜景", "けしき、やけい"],
+          ["原 · Nguyên", "野原、原因", "のはら、げんいん"],
+          ["園 · Viên", "公園、動物園", "こうえん、どうぶつえん"],
+          ["晴 · Tình", "晴れる、晴天", "はれる、せいてん"],
+          ["陽 · Dương", "太陽、陽気", "たいよう、ようき"],
+          ["登 · Đăng", "登る、登山", "のぼる、とざん"]
+        ]
+      },
+      {
+        "id": "kanji-2",
+        "type": "table",
+        "title": "Kanji của bài (2/2)",
+        "columns": ["Chữ và âm Hán Việt", "Từ", "Cách đọc"],
+        "rows": [
+          ["泳 · Vịnh", "泳ぐ、水泳", "およぐ、すいえい"],
+          ["招 · Chiêu", "招く、招待", "まねく、しょうたい"],
+          ["参 · Tham", "参加、参考", "さんか、さんこう"],
+          ["加 · Gia", "加える、追加", "くわえる、ついか"],
+          ["式 · Thức", "開会式、正式", "かいかいしき、せいしき"],
+          ["演 · Diễn", "出演、演じる", "しゅつえん、えんじる"],
+          ["舞 · Vũ", "舞台、お見舞い", "ぶたい、おみまい"],
+          ["末 · Mạt", "週末、年末", "しゅうまつ、ねんまつ"],
+          ["願 · Nguyện", "願う、お願い", "ねがう、おねがい"],
+          ["晩 · Vãn", "今晩、晩ご飯", "こんばん、ばんごはん"],
+          ["昨 · Tạc", "昨日、昨年", "きのう、さくねん"]
+        ]
+      },
+      {
+        "id": "slide-starting-with",
+        "type": "grammar",
+        "ref": "starting-with"
+      },
+      {
+        "id": "example-starting-with",
+        "type": "example",
+        "ref": "starting-with",
+        "reveal": true
+      },
+      {
+        "id": "slide-centered-on",
+        "type": "grammar",
+        "ref": "centered-on"
+      },
+      {
+        "id": "example-centered-on",
+        "type": "example",
+        "ref": "centered-on",
+        "reveal": true
+      },
+      {
+        "id": "slide-speaking-of",
+        "type": "grammar",
+        "ref": "speaking-of"
+      },
+      {
+        "id": "example-speaking-of",
+        "type": "example",
+        "ref": "speaking-of",
+        "reveal": true
+      },
+      {
+        "id": "slide-only-after",
+        "type": "grammar",
+        "ref": "only-after"
+      },
+      {
+        "id": "example-only-after",
+        "type": "example",
+        "ref": "only-after",
+        "reveal": true
+      },
+      {
+        "id": "slide-was-supposed-to",
+        "type": "grammar",
+        "ref": "was-supposed-to"
+      },
+      {
+        "id": "example-was-supposed-to",
+        "type": "example",
+        "ref": "was-supposed-to",
+        "reveal": true
+      },
+      {
+        "id": "slide-should-have",
+        "type": "grammar",
+        "ref": "should-have"
+      },
+      {
+        "id": "example-should-have",
+        "type": "example",
+        "ref": "should-have",
+        "reveal": true
+      },
+      {
+        "id": "slide-hoping",
+        "type": "grammar",
+        "ref": "hoping"
+      },
+      {
+        "id": "example-hoping",
+        "type": "example",
+        "ref": "hoping",
+        "reveal": true
+      },
+      {
+        "id": "slide-to-the-extent",
+        "type": "grammar",
+        "ref": "to-the-extent"
+      },
+      {
+        "id": "example-to-the-extent",
+        "type": "example",
+        "ref": "to-the-extent",
+        "reveal": true
+      },
+      {
+        "id": "contrast",
+        "type": "table",
+        "title": "Phân biệt các mẫu dễ nhầm",
+        "columns": ["Mẫu", "Ý chính", "Ví dụ"],
+        "rows": [
+          [
+            "〜をはじめ(として)",
+            "Nêu cái tiêu biểu nhất, còn nhiều thứ khác cùng loại",
+            "京都には{金閣寺|きんかくじ}をはじめ、古いお{寺|てら}が多い。"
+          ],
+          [
+            "〜を中心に",
+            "Lấy … làm trung tâm, phần chính của một phạm vi",
+            "駅を中心に店が集まっている。"
+          ],
+          ["〜など", "Chỉ liệt kê ví dụ, không nhấn cái nào", "お茶やお{菓子|かし}などを買った。"],
+          ["〜といえば", "Nhắc đến … thì nghĩ ngay đến …", "夏といえば花火だ。"],
+          ["〜てはじめて", "Phải đến khi … mới biết, mới hiểu", "住んでみてはじめて分かった。"],
+          ["〜てから (N4)", "Sau khi … (chỉ thứ tự, trung tính)", "ホテルに着いてから電話する。"],
+          ["〜はずだった", "Lẽ ra là … nhưng thực tế khác", "晴れるはずだったのに、雨だ。"],
+          [
+            "〜はずだ (N4)",
+            "Chắc chắn là … (suy luận có căn cứ, lúc này)",
+            "バスはもう着いたはずだ。"
+          ],
+          ["〜ばよかった", "Giá mà đã … (cảm xúc hối tiếc)", "{傘|かさ}を持ってくればよかった。"],
+          [
+            "〜べきだった (bài 5)",
+            "Lẽ ra nên … (phán đoán theo lẽ phải, nặng hơn)",
+            "もっと早く予約するべきだった。"
+          ],
+          [
+            "〜ように: cầu mong／mục đích",
+            "Mong sao … (cuối câu, Vます)／Để … (N4)",
+            "晴れますように。／聞こえるように話す。"
+          ],
+          [
+            "〜ほど／〜くらい",
+            "Đến mức (nhấn mạnh)／Đến mức (nhẹ; cả \"ít ra cũng\")",
+            "歩けないほど{混|こ}む／あいさつくらいできる"
+          ]
+        ]
+      },
+      {
+        "id": "reading-inns",
+        "type": "table",
+        "title": "Đọc bảng giá: ba chỗ trọ ở ひかり{温泉|おんせん} (1 đêm, 1 người)",
+        "columns": ["宿", "食事", "日〜木曜", "金・土曜", "8/7〜8/15"],
+        "rows": [
+          ["旅館さくら", "夕食・朝食付き", "12,000円", "15,000円", "18,000円"],
+          ["民宿やまだ", "朝食付き", "6,000円", "7,000円", "8,000円"],
+          ["ホテルみずうみ", "{素泊|すど}まり", "5,000円", "6,500円", "9,000円"]
+        ]
+      },
+      {
+        "id": "reading-inns-notes",
+        "type": "note",
+        "title": "Bảng giá chỗ trọ (tiếp): lưu ý",
+        "body": "【ご注意】\n・料金は、{一泊|いっぱく}・一名の料金です（{税込|ぜいこ}み）。小学生は大人の{半額|はんがく}です。\n・{祝日|しゅくじつ}の前の日は、金・土曜の料金です。８月７日〜１５日は、毎日「8/7〜8/15」の料金です。\n・民宿やまだは、夕食を追加できます（大人も小学生も１名２，０００円）。前の日までに予約してください。\n・旅館さくらの送迎バスは、ひかり駅を午後３時と５時に出ます。予約が必要です。\n・ホテルみずうみの送迎バスは、予約はいりません。午後３時から６時まで、３０分ごとにひかり駅を出ます。\n・民宿やまだには、送迎バスはありません。駅から歩いて１５分です。\n\nNgày nào tính giá nào, trẻ em tiểu học trả bao nhiêu, chỗ nào có xe đưa đón và chỗ nào thêm được bữa tối?"
+      },
+      {
+        "id": "reading-festival",
+        "type": "note",
+        "title": "Đọc thông báo: lễ hội pháo hoa của thành phố",
+        "body": "【みどり川花火大会のお知らせ】\n日時：７月３１日（土）　午後７時３０分〜８時３０分\n会場：みどり川公園\n・約５，０００発の花火を打ち上げます。\n・有料席（１席２，０００円）は、７月１０日（土）から市のホームページで{販売|はんばい}します。それ以外の場所は無料です。\n・雨天の場合は、８月１日（日）に{順延|じゅんえん}します。時間と会場は変わりません。有料席の{券|けん}も、そのまま使えます。\n・８月１日も雨の場合は中止です。有料席の料金はお返しします。\n・会場に{駐車場|ちゅうしゃじょう}はありません。電車かバスでお越しください。\nみどり市　{観光課|かんこうか}\n\nMua ghế có phí ở đâu, từ ngày nào? Nếu mưa thì sao: điều gì đổi, điều gì giữ nguyên, khi nào được trả lại tiền?"
+      },
+      {
+        "id": "reading-diary",
+        "type": "note",
+        "title": "Đọc nhật ký: chuyến đi về trong ngày",
+        "body": "１１月２２日（日）　晴れ\n　友達と三人で、{紅葉|こうよう}で有名な山へ日帰りで出かけた。{山頂|さんちょう}まではロープウェイで行く予定だったが、駅に着いてはじめて、その日は{点検|てんけん}で休みだと知った。前の日にホームページを見ておけばよかった。\n　しかたなく歩いて登ったら、二時間もかかった。でも、{山頂|さんちょう}から見た{紅葉|こうよう}は、疲れを忘れるほどきれいだった。帰りは駅前の店で名物のそばを食べて、家族に日持ちのするお{菓子|かし}を買った。次に来るときは、近くの{温泉|おんせん}に{泊|と}まって、ゆっくりしたい。\n\nKế hoạch ban đầu là gì, điều gì đã khác đi, người viết tiếc điều gì và cảm nhận ra sao khi lên đến đỉnh?"
+      },
+      {
+        "id": "dialogue",
+        "type": "dialogue",
+        "title": "Gọi điện đặt phòng nhà trọ",
+        "reveal": false,
+        "lines": [
+          {
+            "speaker": "フロント",
+            "jp": "お電話ありがとうございます。旅館さくらでございます。",
+            "vi": "Cảm ơn quý khách đã gọi. Đây là nhà trọ Sakura."
+          },
+          {
+            "speaker": "Linh",
+            "jp": "８月２１日の土曜日に、二人で{一泊|いっぱく}したいんですが、空室はありますか。",
+            "vi": "Tôi muốn đặt cho hai người ở một đêm thứ Bảy 21/8, còn phòng trống không ạ?"
+          },
+          {
+            "speaker": "フロント",
+            "jp": "{申|もう}し{訳|わけ}ありません。２１日は{満室|まんしつ}でございます。２２日の日曜日でしたら、和室が一つ空いております。",
+            "vi": "Xin lỗi quý khách, ngày 21 đã hết phòng. Nếu là Chủ nhật 22 thì còn một phòng kiểu Nhật."
+          },
+          {
+            "speaker": "Linh",
+            "jp": "じゃ、２２日でお願いします。夕食と朝食は付いていますか。",
+            "vi": "Vậy cho tôi ngày 22. Có kèm bữa tối và bữa sáng không ạ?"
+          },
+          {
+            "speaker": "フロント",
+            "jp": "はい、二食付きで、お一人様１万２千円でございます。",
+            "vi": "Vâng, kèm hai bữa, mỗi người 12.000 yên."
+          },
+          {
+            "speaker": "Linh",
+            "jp": "駅から送迎はありますか。",
+            "vi": "Có xe đưa đón từ ga không ạ?"
+          },
+          {
+            "speaker": "フロント",
+            "jp": "はい、ひかり駅から午後３時と５時に送迎バスが出ます。どちらになさいますか。",
+            "vi": "Có ạ, xe buýt đưa đón chạy từ ga Hikari lúc 3 giờ và 5 giờ chiều. Quý khách chọn chuyến nào?"
+          },
+          {
+            "speaker": "Linh",
+            "jp": "５時のバスでお願いします。名前はグエン・リンです。",
+            "vi": "Cho tôi chuyến 5 giờ. Tôi tên là Nguyễn Linh."
+          }
+        ]
+      },
+      {
+        "id": "dialogue-trip",
+        "type": "dialogue",
+        "title": "Kể lại chuyến đi cho đồng nghiệp",
+        "reveal": false,
+        "lines": [
+          {
+            "speaker": "Sato",
+            "jp": "ミンさん、連休はどこかに行ったんですか。",
+            "vi": "Minh này, kỳ nghỉ dài anh có đi đâu không?"
+          },
+          {
+            "speaker": "Minh",
+            "jp": "ええ、{富士山|ふじさん}の近くの{湖|みずうみ}に、{一泊二日|いっぱくふつか}で行ってきました。",
+            "vi": "Có, tôi đi hồ gần núi Phú Sĩ, hai ngày một đêm."
+          },
+          {
+            "speaker": "Sato",
+            "jp": "いいですね。あのあたりといえば、{湖|みずうみ}から見る{富士山|ふじさん}が有名ですよね。",
+            "vi": "Thích nhỉ. Nhắc đến vùng đó thì nổi tiếng nhất là ngắm Phú Sĩ từ hồ."
+          },
+          {
+            "speaker": "Minh",
+            "jp": "それが、一日目は晴れるはずだったのに、ずっと{曇|くも}りで、全然見えなかったんです。",
+            "vi": "Chuyện là, ngày đầu lẽ ra trời nắng, vậy mà âm u suốt, chẳng thấy gì cả."
+          },
+          {
+            "speaker": "Sato",
+            "jp": "それは残念でしたね。",
+            "vi": "Tiếc quá nhỉ."
+          },
+          {
+            "speaker": "Minh",
+            "jp": "でも、二日目の朝は{快晴|かいせい}で、言葉が出ないほどきれいでした。実際に見てはじめて、みんなが写真を{撮|と}りに行く理由が分かりましたよ。",
+            "vi": "Nhưng sáng ngày thứ hai trời quang, đẹp đến mức không nói nên lời. Phải tận mắt nhìn tôi mới hiểu vì sao ai cũng đến đó chụp ảnh."
+          },
+          {
+            "speaker": "Sato",
+            "jp": "いいなあ。わたしも一度行ってみたいです。",
+            "vi": "Thích thật. Tôi cũng muốn đến đó một lần."
+          },
+          {
+            "speaker": "Minh",
+            "jp": "これ、お土産のお{菓子|かし}です。少なくて、もう一{箱|はこ}買ってくればよかったんですけど、皆さんでどうぞ。",
+            "vi": "Đây là bánh tôi mua làm quà. Hơi ít, giá mà tôi mua thêm một hộp nữa, nhưng mời mọi người dùng nhé."
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "type": "quiz",
+        "ref": "u07-grammar-should-have"
+      },
+      {
+        "id": "quiz-was-supposed-to",
+        "type": "quiz",
+        "ref": "u07-grammar-was-supposed-to"
+      },
+      {
+        "id": "listening",
+        "type": "note",
+        "title": "Nghe: lời đính chính, lý do thật, cảm tưởng và lời rủ",
+        "body": "Ở bài này, câu nghe xoay quanh chuyến đi và lễ hội. Khi hướng dẫn viên dặn giờ, chỗ tập trung, hãy nghe đến hết: người nói hay sửa lại (〜ではなく、〜でした). Khi nghe lý do, gạch đi những điều người nói phủ nhận (〜は問題なかった、いえ、〜). Khi nghe cảm tưởng, chú ý câu sau でも và câu kết.\n\nỞ đề N3, {課題理解|かだいりかい} hỏi việc phải làm; ポイント理解 hỏi lý do, cảm xúc; {概要理解|がいようりかい} hỏi ý chính của cả bài nói; {即時応答|そくじおうとう} chọn câu đáp hợp nhất ngay sau một câu nói, ví dụ nhận lời rủ (いいね、何時にどこで待ち合わせる？).",
+        "teacherNotes": "Bài có 4 câu nghe N3 (課題理解, ポイント理解, 概要理解, 即時応答). Kịch bản ở content/listening/n3-units.json; chép vào bài sau khi đã tạo audio."
+      }
+    ],
+    "questions": [
+      {
+        "id": "u07-reading-otozureru",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "毎年、秋になると、多くの観光客がこの町を[[訪れる]]。",
+        "options": ["たずれる", "おどずれる", "おとずれる", "ほうれる"],
+        "answer": [2],
+        "explain": "訪れる（おとずれる）: ghé thăm, đến (một nơi). 訪 còn đọc たず(ねる) trong 訪ねる và ほう trong 訪問. Câu: Hằng năm cứ đến mùa thu là nhiều khách du lịch đến thị trấn này. たずれる lẫn với 訪ねる (たずねる), không có từ này; おどずれる thêm dấu đục sai; ほうれる ghép âm On ほう với れる, không có từ này.",
+        "points": 1,
+        "tags": ["n3-unit-07", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u07-reading-sougei",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "このホテルには、駅までの無料の[[送迎]]バスがある。",
+        "options": ["そうげい", "そうけい", "そげい", "そうごう"],
+        "answer": [0],
+        "explain": "送迎（そうげい）: đưa đón. 送 đọc そう (trường âm), 迎 đọc げい (có dấu đục). Câu: Khách sạn này có xe buýt đưa đón miễn phí đến ga. そうけい thiếu dấu đục; そげい thiếu trường âm; そうごう là cách đọc của từ khác ({総合|そうごう}: tổng hợp).",
+        "points": 1,
+        "tags": ["n3-unit-07", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u07-reading-seiten",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "[[晴天]]の日には、{展望台|てんぼうだい}から遠くの海まで見える。",
+        "options": ["はれてん", "せいでん", "しょうてん", "せいてん"],
+        "answer": [3],
+        "explain": "晴天（せいてん）: trời nắng đẹp. 晴 đọc せい (âm On), 天 đọc てん. Câu: Vào ngày trời đẹp, từ đài ngắm cảnh có thể nhìn đến tận biển xa. はれてん ghép âm Kun はれ với てん, không có từ này; せいでん thêm dấu đục; しょうてん là âm của từ khác (商店: cửa hàng).",
+        "points": 1,
+        "tags": ["n3-unit-07", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u07-reading-yakei",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "ホテルの部屋から見た[[夜景]]が忘れられない。",
+        "options": ["よるけい", "やけい", "やかげ", "よけい"],
+        "answer": [1],
+        "explain": "夜景（やけい）: cảnh đêm. 夜 đọc や (như 夜間), 景 đọc けい (như 風景). Câu: Tôi không quên được cảnh đêm nhìn từ phòng khách sạn. よるけい ghép âm Kun よる với けい; やかげ đọc 景 thành かげ (âm của {影|かげ}); よけい là từ khác (余計: thừa).",
+        "points": 1,
+        "tags": ["n3-unit-07", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u07-reading-butai",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "{祭|まつ}りの[[舞台]]で、地元の子どもたちが歌を歌った。",
+        "options": ["まいだい", "むたい", "ぶたい", "ぶだい"],
+        "answer": [2],
+        "explain": "舞台（ぶたい）: sân khấu. 舞 đọc ぶ, 台 đọc たい (không đục). Câu: Trên sân khấu lễ hội, trẻ em địa phương đã hát. まいだい ghép âm Kun まい(舞う) với だい; むたい đọc 舞 thành む; ぶだい đục sai âm たい.",
+        "points": 1,
+        "tags": ["n3-unit-07", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u07-reading-chiru",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "週末に見に行くつもりだったが、強い風で、{桜|さくら}の花がほとんど[[散って]]しまった。",
+        "options": ["さって", "ちって", "まって", "さんって"],
+        "answer": [1],
+        "explain": "散る（ちる）→ 散って: (hoa, lá) rụng. 散 âm On là さん (散歩). Câu: Tôi định cuối tuần đi ngắm, nhưng gió mạnh làm hoa anh đào rụng gần hết. さって là thể て của 去る (rời đi), chữ khác; まって là thể て của 舞う (bay lượn) hoặc 待つ, không phải cách đọc của 散って; さんって ghép âm On さん với って, không có từ này.",
+        "points": 1,
+        "tags": ["n3-unit-07", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u07-write-kankou",
+        "type": "choice",
+        "instruction": "問題２　＿＿＿のことばを漢字で書くとき、最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "駅前の[[かんこう]]{案内所|あんないじょ}で、町の地図をもらった。",
+        "options": ["歓光", "勧光", "観行", "観光"],
+        "answer": [3],
+        "explain": "かんこう = 観光: du lịch, tham quan. 観 (Quan: xem) có 見 bên phải. Câu: Tôi nhận bản đồ thị trấn ở quầy thông tin du lịch trước ga. {歓|かん} (Hoan: vui mừng) và {勧|かん} (Khuyến: khuyên) cũng đọc かん nhưng không dùng trong 観光; 観行 viết sai chữ 光 (ánh sáng) thành 行.",
+        "points": 1,
+        "tags": ["n3-unit-07", "jlpt:n3", "orthography"]
+      },
+      {
+        "id": "u07-write-mukae",
+        "type": "choice",
+        "instruction": "問題２　＿＿＿のことばを漢字で書くとき、最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "友達が日本に来るので、空港まで[[むかえ]]に行った。",
+        "options": ["迎え", "仰え", "逆え", "近え"],
+        "answer": [0],
+        "explain": "むかえ = 迎え: (đi) đón; 迎えに行く. 迎 = 辶 + 卬. Câu: Bạn tôi sang Nhật nên tôi ra sân bay đón. {仰|ぎょう} (Ngưỡng, あおぐ: ngước nhìn) có phần 卬 giống nhưng bộ 亻 bên trái; {逆|ぎゃく} (Nghịch: ngược) và 近 (Cận: gần) cũng có 辶 nhưng phần trong khác. Không có cách viết 仰え、逆え、近え cho むかえ.",
+        "points": 1,
+        "tags": ["n3-unit-07", "jlpt:n3", "orthography"]
+      },
+      {
+        "id": "u07-write-negau",
+        "type": "choice",
+        "instruction": "問題２　＿＿＿のことばを漢字で書くとき、最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "旅行中、けがや{事故|じこ}がないように[[ねがって]]いる。",
+        "options": ["顔って", "頼って", "願って", "題って"],
+        "answer": [2],
+        "explain": "ねがう = 願う: mong, cầu. 願 = 原 + 頁. Câu: Tôi mong trong chuyến đi không có tai nạn hay thương tích. 顔 (Nhan: khuôn mặt, かお), 頼 (Lại: nhờ, たよる・たのむ) và 題 (Đề: đề bài) cũng có 頁 bên phải nhưng không đọc ねがう. 頼って đọc là たよって, nghĩa khác.",
+        "points": 1,
+        "tags": ["n3-unit-07", "jlpt:n3", "orthography"]
+      },
+      {
+        "id": "u07-write-keshiki",
+        "type": "choice",
+        "instruction": "問題２　＿＿＿のことばを漢字で書くとき、最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "山の上から見た[[けしき]]は、本当にすばらしかった。",
+        "options": ["影色", "景色", "京色", "景式"],
+        "answer": [1],
+        "explain": "けしき = 景色: phong cảnh. 景 = 日 + 京. Câu: Phong cảnh nhìn từ trên núi thật tuyệt vời. {影|かげ} (Ảnh: cái bóng, かげ) có thêm 彡 bên phải; 京 (Kinh) thiếu 日 ở trên; 景式 viết sai chữ 色 (màu) thành 式 (nghi thức).",
+        "points": 1,
+        "tags": ["n3-unit-07", "jlpt:n3", "orthography"]
+      },
+      {
+        "id": "u07-word-manshitsu",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "連休は、どの宿も（　　）で、予約が取れなかった。",
+        "options": ["{満室|まんしつ}", "空室", "洋室", "{素泊|すど}まり"],
+        "answer": [0],
+        "explain": "{満室|まんしつ}（まんしつ）: hết phòng. Câu: Kỳ nghỉ dài, nhà trọ nào cũng hết phòng nên tôi không đặt được. 空室 (phòng trống) ngược nghĩa với \"không đặt được\"; 洋室 (phòng kiểu Tây) và {素泊|すど}まり (ở không kèm bữa ăn) không phải lý do không đặt được phòng.",
+        "points": 1,
+        "tags": ["n3-unit-07", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u07-word-higaeri",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "{温泉|おんせん}には{泊|と}まらないで、（　　）で行くことにした。",
+        "options": ["{一泊二日|いっぱくふつか}", "{素泊|すど}まり", "{宿泊|しゅくはく}", "日帰り"],
+        "answer": [3],
+        "explain": "日帰り（ひがえり）: đi về trong ngày. Câu: Tôi quyết định đi suối nước nóng về trong ngày, không ngủ lại. {一泊二日|いっぱくふつか} (hai ngày một đêm), {素泊|すど}まり (ở trọ không ăn) và {宿泊|しゅくはく} (nghỉ qua đêm) đều có ngủ lại, mâu thuẫn với {泊|と}まらないで.",
+        "points": 1,
+        "tags": ["n3-unit-07", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u07-word-seiriken",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "人気のパン屋なので、朝９時から（　　）を配って、その番号の{順|じゅん}に店に入ってもらっている。",
+        "options": ["前売り{券|けん}", "{整理券|せいりけん}", "入場料", "{記念|きねん}品"],
+        "answer": [1],
+        "explain": "{整理券|せいりけん}（せいりけん）: phiếu số thứ tự. Câu: Vì là tiệm bánh mì nổi tiếng nên từ 9 giờ sáng họ phát phiếu số thứ tự và cho khách vào theo thứ tự số đó. 前売り{券|けん} là vé bán trước, không phát ra và không có số để xếp lượt vào tiệm bánh; 入場料 là tiền vào cửa, không \"phát\" được; {記念|きねん}品 (đồ kỷ niệm) không có số thứ tự.",
+        "points": 1,
+        "tags": ["n3-unit-07", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u07-word-junen",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "土曜日は雨だったので、花火大会は日曜日に（　　）になった。",
+        "options": ["集合", "解散", "{順延|じゅんえん}", "{主催|しゅさい}"],
+        "answer": [2],
+        "explain": "{順延|じゅんえん}（じゅんえん）: lùi sang ngày kế tiếp. Câu: Thứ Bảy trời mưa nên lễ hội pháo hoa lùi sang Chủ nhật. 集合 (tập trung) và 解散 (giải tán) nói về người, không nói được \"lễ hội lùi ngày\"; {主催|しゅさい} (đứng ra tổ chức) cần chủ thể là người, tổ chức (市が{主催|しゅさい}する), không đi với 〜に〜になった.",
+        "points": 1,
+        "tags": ["n3-unit-07", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u07-word-migoro",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "テレビによると、この公園の{桜|さくら}は、今週末が（　　）だそうだ。",
+        "options": ["名所", "名物", "{開催|かいさい}", "{見頃|みごろ}"],
+        "answer": [3],
+        "explain": "{見頃|みごろ}（みごろ）: thời điểm đẹp nhất để ngắm. Câu: Theo ti vi, hoa anh đào ở công viên này đẹp nhất vào cuối tuần này. 名所 (nơi nổi tiếng), 名物 (đặc sản) và {開催|かいさい} (việc tổ chức) không nói về thời điểm ngắm đẹp nhất của hoa, nên không làm vị ngữ cho 今週末が.",
+        "points": 1,
+        "tags": ["n3-unit-07", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u07-word-himochi",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "会社の人に配るお土産は、（　　）がするお{菓子|かし}にした。",
+        "options": ["日持ち", "手作り", "試食", "特産品"],
+        "answer": [0],
+        "explain": "日持ち（ひもち）がする: (đồ ăn) để được lâu. Câu: Quà để phát cho người ở công ty, tôi chọn loại bánh để được lâu. 手作り (làm bằng tay), 試食 (ăn thử) và 特産品 (đặc sản) không đi với がする.",
+        "points": 1,
+        "tags": ["n3-unit-07", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u07-word-gyouretsu",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "人気のラーメン屋の前には、いつも長い（　　）ができている。",
+        "options": ["{団体|だんたい}", "行列", "会場", "行事"],
+        "answer": [1],
+        "explain": "行列（ぎょうれつ）ができる: có hàng người xếp dài. Câu: Trước quán ramen nổi tiếng lúc nào cũng có hàng dài người xếp. {団体|だんたい} (đoàn) không nói 長い{団体|だんたい}ができる; 会場 (nơi tổ chức) và 行事 (sự kiện) không \"dài\" và không hình thành trước cửa quán.",
+        "points": 1,
+        "tags": ["n3-unit-07", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u07-para-sudomari",
+        "type": "choice",
+        "instruction": "問題４　＿＿＿に意味が最も近いものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "この民宿は、[[{素泊|すど}まりなら]]、{一泊|いっぱく}五千円です。",
+        "options": [
+          "朝食だけ付くなら",
+          "一人で{泊|と}まるなら",
+          "食事が付かないなら",
+          "予約しないで{泊|と}まるなら"
+        ],
+        "answer": [2],
+        "explain": "{素泊|すど}まり（すどまり）: ở trọ không kèm bữa ăn = 食事が付かない. Câu: Nhà nghỉ này, nếu ở không kèm bữa ăn thì 5.000 yên một đêm. 朝食だけ付く là 朝食付き; 一人で{泊|と}まる nói số người; 予約しないで{泊|と}まる nói việc đặt phòng. Cả ba không phải nghĩa của {素泊|すど}まり.",
+        "points": 1,
+        "tags": ["n3-unit-07", "jlpt:n3", "paraphrase"]
+      },
+      {
+        "id": "u07-para-uten",
+        "type": "choice",
+        "instruction": "問題４　＿＿＿に意味が最も近いものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "運動会は、[[雨天の場合]]、{翌日|よくじつ}に行います。",
+        "options": ["晴れたら", "{曇|くも}っていたら", "風が強かったら", "雨が降ったら"],
+        "answer": [3],
+        "explain": "雨天の場合（うてんのばあい）: trường hợp trời mưa = 雨が降ったら. Câu: Ngày hội thể thao, nếu trời mưa thì tổ chức vào ngày hôm sau. 晴れたら là ngược lại; {曇|くも}っていたら (nếu âm u) và 風が強かったら (nếu gió mạnh) là thời tiết khác, không phải 雨天.",
+        "points": 1,
+        "tags": ["n3-unit-07", "jlpt:n3", "paraphrase"]
+      },
+      {
+        "id": "u07-para-tabisaki",
+        "type": "choice",
+        "instruction": "問題４　＿＿＿に意味が最も近いものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "[[旅先で]]、{財布|さいふ}をなくしてしまった。",
+        "options": [
+          "旅行に行った所で",
+          "旅行に行く前に",
+          "旅行から帰ったあとで",
+          "旅行の計画を立てているときに"
+        ],
+        "answer": [0],
+        "explain": "旅先（たびさき）で: ở nơi mình đi du lịch = 旅行に行った所で. Câu: Tôi đánh mất ví ở nơi đi du lịch. 旅行に行く前に (trước khi đi), 旅行から帰ったあとで (sau khi về) và 旅行の計画を立てているとき (lúc đang lên kế hoạch) đều không phải lúc đang ở nơi du lịch.",
+        "points": 1,
+        "tags": ["n3-unit-07", "jlpt:n3", "paraphrase"]
+      },
+      {
+        "id": "u07-para-nagame",
+        "type": "choice",
+        "instruction": "問題４　＿＿＿に意味が最も近いものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "[[{山頂|さんちょう}からの{眺|なが}めがすばらしかった]]。",
+        "options": [
+          "{山頂|さんちょう}の天気がとてもよかった",
+          "{山頂|さんちょう}から見た景色がとてもきれいだった",
+          "{山頂|さんちょう}まで行く道がとても楽しかった",
+          "{山頂|さんちょう}で{撮|と}った写真がとてもよかった"
+        ],
+        "answer": [1],
+        "explain": "{眺|なが}め（ながめ）: cảnh nhìn ra từ một chỗ. {山頂|さんちょう}からの{眺|なが}めがすばらしかった = {山頂|さんちょう}から見た景色がとてもきれいだった: Cảnh nhìn từ đỉnh núi thật tuyệt. Thời tiết trên đỉnh, đường lên núi và ảnh chụp trên đỉnh đều không phải \"cảnh nhìn ra\".",
+        "points": 1,
+        "tags": ["n3-unit-07", "jlpt:n3", "paraphrase"]
+      },
+      {
+        "id": "u07-usage-kaisai",
+        "type": "choice",
+        "instruction": "問題５　つぎのことばの使い方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "{開催|かいさい}",
+        "options": [
+          "来年の夏、この町で{国際的|こくさいてき}なスポーツ大会が[[{開催|かいさい}]]される。",
+          "人気の店の前に、長い列が[[{開催|かいさい}]]された。",
+          "駅の近くに新しいスーパーが[[{開催|かいさい}]]して、便利になった。",
+          "暑かったので、窓を[[{開催|かいさい}]]して、部屋に風を入れた。"
+        ],
+        "answer": [0],
+        "explain": "{開催|かいさい}（かいさい）: tổ chức (sự kiện, hội nghị, cuộc thi). Câu đúng: Mùa hè năm sau, một giải thể thao quốc tế sẽ được tổ chức ở thị trấn này. Hàng người xếp là 列ができた; siêu thị mới khai trương là オープンした／開店した; mở cửa sổ là 窓を開けて.",
+        "points": 1,
+        "tags": ["n3-unit-07", "jlpt:n3", "usage"]
+      },
+      {
+        "id": "u07-usage-nagame",
+        "type": "choice",
+        "instruction": "問題５　つぎのことばの使い方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "{眺|なが}め",
+        "options": [
+          "夏休みの旅行の[[{眺|なが}め]]を、家族で立てた。",
+          "どこに行くか決める前に、友達の[[{眺|なが}め]]も聞いてみた。",
+          "毎朝、テレビで天気の[[{眺|なが}め]]を見てから出かける。",
+          "この部屋は、窓からの[[{眺|なが}め]]がいいので人気がある。"
+        ],
+        "answer": [3],
+        "explain": "{眺|なが}め（ながめ）: cảnh nhìn ra. Câu đúng: Phòng này được ưa chuộng vì cảnh nhìn từ cửa sổ đẹp. Lên kế hoạch là 計画を立てた; hỏi ý kiến là 意見を聞いた; xem dự báo thời tiết là 天気予報を見る.",
+        "points": 1,
+        "tags": ["n3-unit-07", "jlpt:n3", "usage"]
+      },
+      {
+        "id": "u07-usage-shitashirabe",
+        "type": "choice",
+        "instruction": "問題５　つぎのことばの使い方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "下調べ",
+        "options": [
+          "テストが終わってから、友達と答えを[[下調べ]]した。",
+          "旅行の前に、行きたい店の場所や{営業|えいぎょう}時間を[[下調べ]]しておいた。",
+          "部屋が{汚|よご}れていたので、週末に[[下調べ]]をした。",
+          "病院で、医者に体の中を[[下調べ]]してもらった。"
+        ],
+        "answer": [1],
+        "explain": "下調べ（したしらべ）: tìm hiểu trước khi làm một việc. Câu đúng: Trước chuyến đi, tôi đã tìm hiểu trước vị trí và giờ mở cửa của quán muốn đến. Sau bài thi so đáp án là 答え合わせをした (đã làm xong nên không phải \"trước\"); dọn phòng là {掃除|そうじ}をした; bác sĩ khám bên trong cơ thể là {検査|けんさ}してもらった.",
+        "points": 1,
+        "tags": ["n3-unit-07", "jlpt:n3", "usage"]
+      },
+      {
+        "id": "u07-usage-jimoto",
+        "type": "choice",
+        "instruction": "問題５　つぎのことばの使い方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "地元",
+        "options": [
+          "このシャツは[[地元]]が{柔|やわ}らかくて、着やすい。",
+          "地図で、ホテルの[[地元]]を確かめてから出かけた。",
+          "大学を{卒業|そつぎょう}したあと、[[地元]]に帰って、市役所で働いている。",
+          "暗いので、[[地元]]に気をつけて歩いてください。"
+        ],
+        "answer": [2],
+        "explain": "地元（じもと）: địa phương, quê nơi mình sống. Câu đúng: Tốt nghiệp đại học xong, tôi về quê làm ở tòa thị chính. Chất vải mềm là 生地（きじ）が{柔|やわ}らかい; xác nhận vị trí khách sạn là 場所を確かめる; chú ý dưới chân là 足元に気をつける.",
+        "points": 1,
+        "tags": ["n3-unit-07", "jlpt:n3", "usage"]
+      },
+      {
+        "id": "u07-grammar-starting-with",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "この{温泉|おんせん}町には、有名な{露天風呂|ろてんぶろ}（　　）、古いお{寺|てら}や小さな美術館など、見る所がたくさんある。",
+        "options": ["にとって", "について", "によって", "をはじめ"],
+        "answer": [3],
+        "explain": "Câu: Thị trấn suối nước nóng này có nhiều chỗ để xem, tiêu biểu là bồn tắm ngoài trời nổi tiếng, rồi chùa cổ, bảo tàng mỹ thuật nhỏ… N + をはじめ: nêu ví dụ tiêu biểu rồi kể thêm (〜など). にとって (đối với) cần một người, tổ chức đứng trước để đánh giá; について (về) cần động từ nói, nghĩ ở sau; によって (tùy theo, do) không nối được với vế liệt kê \"〜など、見る所がたくさんある\".",
+        "points": 1,
+        "tags": ["n3-unit-07", "jlpt:n3", "grammar-form", "grammar:starting-with"]
+      },
+      {
+        "id": "u07-grammar-centered-on",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "{祭|まつ}りの日は、駅前の通り（　　）、たくさんの屋台が{並|なら}ぶ。",
+        "options": ["を中心に", "にとって", "について", "によって"],
+        "answer": [0],
+        "explain": "Câu: Ngày lễ hội, rất nhiều quầy hàng bày ra, tập trung ở con phố trước ga. N + を中心に: lấy N làm trung tâm của một phạm vi. にとって (đối với) cần một người, tổ chức đứng trước để đánh giá, không đi với nơi chốn 通り; について (về) cần động từ nói, nghĩ ở vế sau, còn {並|なら}ぶ thì không; によって (do, tùy theo) cần vế sau nói nguyên nhân, cách thức hay sự khác nhau tùy trường hợp, mà 通り không phải những thứ đó.",
+        "points": 1,
+        "tags": ["n3-unit-07", "jlpt:n3", "grammar-form", "grammar:centered-on"]
+      },
+      {
+        "id": "u07-grammar-speaking-of",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "A「今度の休みに、京都へ行くんです。」\nB「京都（　　）、ちょうど今、{紅葉|こうよう}が{見頃|みごろ}ですよ。」",
+        "options": ["にとって", "によって", "といえば", "について"],
+        "answer": [2],
+        "explain": "Câu: A: \"Kỳ nghỉ tới tôi đi Kyoto.\" B: \"Nhắc đến Kyoto thì đúng lúc này lá đỏ đang đẹp nhất đấy.\" N + といえば: nhận lấy từ người kia vừa nói rồi nói điều liên tưởng. にとって (đối với) dùng để nêu người, tổ chức đánh giá, không nêu đề tài; によって (tùy theo, do) không có vế sau phân chia hay nguyên nhân; について (về) chỉ nêu đề tài của việc nói, nghĩ, nên cần động từ như 話す、調べる ở sau, còn vế sau ở đây là một nhận xét về Kyoto.",
+        "points": 1,
+        "tags": ["n3-unit-07", "jlpt:n3", "grammar-form", "grammar:speaking-of"]
+      },
+      {
+        "id": "u07-grammar-only-after",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "旅行会社で（　　）、旅行の計画を立てるのがどんなに大変か分かった。",
+        "options": ["働くはじめて", "働いてはじめて", "働いたはじめて", "働いてのはじめて"],
+        "answer": [1],
+        "explain": "Câu: Phải đến khi làm ở công ty du lịch tôi mới hiểu việc lên kế hoạch cho một chuyến đi vất vả đến mức nào. Mẫu là Vて + はじめて: 働く → 働いてはじめて. はじめて không nối với thể từ điển (働く), thể た (働いた) hay qua の (働いての).",
+        "points": 1,
+        "tags": ["n3-unit-07", "jlpt:n3", "grammar-form", "grammar:only-after"]
+      },
+      {
+        "id": "u07-grammar-was-supposed-to",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "花火大会は七時に始まる（　　）が、雨のせいで、一時間遅れて始まった。",
+        "options": ["はずだ", "ところだ", "つもりだった", "はずだった"],
+        "answer": [3],
+        "explain": "Câu: Lễ hội pháo hoa lẽ ra bắt đầu lúc 7 giờ, nhưng vì mưa nên trễ một tiếng mới bắt đầu. 〜はずだった: lẽ ra (theo lịch), nhưng thực tế khác. はずだ là suy đoán ở hiện tại, không hợp với vế sau đã xảy ra (始まった); ところだ (sắp …) cũng nói lúc hiện tại; つもりだった là dự định của một người, nên không dùng với chủ ngữ 花火大会 và động từ tự động 始まる.",
+        "points": 1,
+        "tags": ["n3-unit-07", "jlpt:n3", "grammar-form", "grammar:was-supposed-to"]
+      },
+      {
+        "id": "u07-grammar-should-have",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "道がとても{混|こ}んでいて、飛行機に乗り遅れてしまった。もっと早くホテルを（　　）。",
+        "options": ["出たほうがいい", "出ることにする", "出ればよかった", "出ないで済んだ"],
+        "answer": [2],
+        "explain": "Câu: Đường rất đông nên tôi bị lỡ máy bay. Giá mà rời khách sạn sớm hơn. Vば + よかった: hối tiếc việc đã không làm. 出たほうがいい là lời khuyên cho việc sắp tới, mà ở đây chuyện đã xảy ra rồi; 出ることにする là quyết định cho tương lai; 出ないで済んだ (không phải rời đi mà vẫn ổn) ngược với ý \"giá mà rời sớm hơn\".",
+        "points": 1,
+        "tags": ["n3-unit-07", "jlpt:n3", "grammar-form", "grammar:should-have"]
+      },
+      {
+        "id": "u07-grammar-hoping",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "明日の花火大会、晴れます（　　）。",
+        "options": ["ように", "ために", "ことに", "ほどに"],
+        "answer": [0],
+        "explain": "Câu: Cầu cho lễ hội pháo hoa ngày mai trời nắng. Vます + ように ở cuối câu: mong sao, cầu cho. ために (để, vì) không đi sau thể ます và cần vế sau; ことに (〜ことに: thật là …) đi với từ cảm xúc như 残念なことに; ほどに không đứng một mình cuối câu và không đi sau thể ます.",
+        "points": 1,
+        "tags": ["n3-unit-07", "jlpt:n3", "grammar-form", "grammar:hoping"]
+      },
+      {
+        "id": "u07-grammar-to-the-extent",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "{展望台|てんぼうだい}から見た夕日は、{涙|なみだ}が出る（　　）きれいだった。",
+        "options": ["まで", "ほど", "だけ", "しか"],
+        "answer": [1],
+        "explain": "Câu: Hoàng hôn nhìn từ đài ngắm cảnh đẹp đến mức trào nước mắt. 〜ほど: đến mức, dùng một ví dụ để nói mức độ. まで (đến tận) không nối thẳng với tính từ きれいだった theo nghĩa mức độ; だけ là \"chỉ\"; しか phải đi với thể phủ định.",
+        "points": 1,
+        "tags": ["n3-unit-07", "jlpt:n3", "grammar-form", "grammar:to-the-extent"]
+      },
+      {
+        "id": "u07-comp-starting-with",
+        "type": "choice",
+        "instruction": "問題２　つぎの文の＿★＿に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "この店では、＿＿＿＿ ＿★＿ ＿＿＿＿ ＿＿＿＿手作りのお{菓子|かし}などが買える。",
+        "options": ["地元の", "をはじめ", "作った野菜", "人が"],
+        "answer": [3],
+        "explain": "Câu đúng: この店では、地元の人が作った野菜をはじめ、手作りのお{菓子|かし}などが買える。（Ở cửa hàng này có thể mua rau do người địa phương trồng và nhiều thứ khác như bánh kẹo làm thủ công.） Thứ tự: 地元の → 人が → 作った野菜 → をはじめ; ô ★ là 人が. 地元の bổ nghĩa cho 人; 人が là chủ ngữ của 作った trong mệnh đề bổ nghĩa cho 野菜; をはじめ nối sau danh từ tiêu biểu 野菜 rồi kể tiếp お{菓子|かし}など.",
+        "points": 1,
+        "tags": ["n3-unit-07", "jlpt:n3", "composition", "grammar:starting-with"]
+      },
+      {
+        "id": "u07-comp-to-the-extent",
+        "type": "choice",
+        "instruction": "問題２　つぎの文の＿★＿に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "花火大会の会場は人が多くて、＿＿＿＿ ＿★＿ ＿＿＿＿ ＿＿＿＿だった。",
+        "options": ["進めない", "前に", "ほど", "の{混雑|こんざつ}"],
+        "answer": [0],
+        "explain": "Câu đúng: 花火大会の会場は人が多くて、前に進めないほどの{混雑|こんざつ}だった。（Hội trường lễ hội pháo hoa đông người, chen chúc đến mức không tiến lên được.） Thứ tự: 前に → 進めない → ほど → の{混雑|こんざつ}; ô ★ là 進めない. 前に là hướng của 進む; ほど đứng sau động từ thể thường; ほど + の + danh từ ({混雑|こんざつ}) rồi nối với だった.",
+        "points": 1,
+        "tags": ["n3-unit-07", "jlpt:n3", "composition", "grammar:to-the-extent"]
+      },
+      {
+        "id": "u07-comp-was-supposed-to",
+        "type": "choice",
+        "instruction": "問題２　つぎの文の＿★＿に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "友達が急に行けなくなったので、＿＿＿＿ ＿＿＿＿ ＿＿＿＿ ＿★＿一人で行った。",
+        "options": ["はずだった", "二人で", "旅行に", "行く"],
+        "answer": [2],
+        "explain": "Câu đúng: 友達が急に行けなくなったので、二人で行くはずだった旅行に一人で行った。（Bạn tôi bỗng không đi được, nên chuyến du lịch lẽ ra hai người đi, tôi đi một mình.） Thứ tự: 二人で → 行く → はずだった → 旅行に; ô ★ là 旅行に. 二人で bổ nghĩa cho 行く; 〜はずだった bổ nghĩa cho danh từ 旅行; 旅行に là nơi đến của 一人で行った.",
+        "points": 1,
+        "tags": ["n3-unit-07", "jlpt:n3", "composition", "grammar:was-supposed-to"]
+      },
+      {
+        "id": "u07-comp-should-have",
+        "type": "choice",
+        "instruction": "問題２　つぎの文の＿★＿に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "家を出るのが遅くなって、バスに乗れなかった。＿★＿ ＿＿＿＿ ＿＿＿＿ ＿＿＿＿のに。",
+        "options": ["家を出れば", "あと五分", "間に合った", "早く"],
+        "answer": [1],
+        "explain": "Câu đúng: あと五分早く家を出れば、間に合ったのに。（Giá mà ra khỏi nhà sớm hơn năm phút thì đã kịp rồi.） Thứ tự: あと五分 → 早く → 家を出れば → 間に合った; ô ★ là あと五分. あと五分 bổ nghĩa cho 早く (sớm hơn năm phút); vế ば nêu điều kiện không xảy ra, 間に合ったのに là kết quả đáng tiếc.",
+        "points": 1,
+        "tags": ["n3-unit-07", "jlpt:n3", "composition", "grammar:should-have"]
+      },
+      {
+        "id": "u07-tg-nazenara",
+        "type": "choice",
+        "instruction": "問題３　つぎの{文章|ぶんしょう}を読んで、{文章|ぶんしょう}全体の内容を考えて、［　］の中に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "passage": "下の{文章|ぶんしょう}は、留学生が書いた作文です。\n\n日本のお土産\nファム・トゥイ\n\n　日本人は旅行に行くと、家族や友達だけでなく、会社やアルバイト先の人にもお土産を買う。わたしは初めてこれを見たとき、とても{驚|おどろ}いた。［ 1 ］、ベトナムでは、職場の人みんなにお土産を買うことは、あまりないからだ。\n　日本の土産物屋には、一つずつ小さい{袋|ふくろ}に入ったお{菓子|かし}が多い。職場で一人に一つずつ配り［ 2 ］ように、そうなっているのだそうだ。",
+        "prompt": "［ 1 ］",
+        "options": ["しかし", "それで", "なぜなら", "たとえば"],
+        "answer": [2],
+        "explain": "Câu sau nêu lý do vì sao tác giả ngạc nhiên và kết thúc bằng からだ, nên cần なぜなら (bởi vì). しかし (nhưng) không nối với lý do kết thúc bằng からだ; それで (vì thế) nêu kết quả, ngược chiều; たとえば (ví dụ) dùng để nêu ví dụ, câu sau không phải ví dụ của câu trước.",
+        "points": 1,
+        "tags": ["n3-unit-07", "jlpt:n3", "text-grammar"]
+      },
+      {
+        "id": "u07-tg-yasui",
+        "type": "choice",
+        "instruction": "問題３　つぎの{文章|ぶんしょう}を読んで、{文章|ぶんしょう}全体の内容を考えて、［　］の中に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "passage": "下の{文章|ぶんしょう}は、留学生が書いた作文です。\n\n日本のお土産\nファム・トゥイ\n\n　日本人は旅行に行くと、家族や友達だけでなく、会社やアルバイト先の人にもお土産を買う。わたしは初めてこれを見たとき、とても{驚|おどろ}いた。［ 1 ］、ベトナムでは、職場の人みんなにお土産を買うことは、あまりないからだ。\n　日本の土産物屋には、一つずつ小さい{袋|ふくろ}に入ったお{菓子|かし}が多い。職場で一人に一つずつ配り［ 2 ］ように、そうなっているのだそうだ。",
+        "prompt": "［ 2 ］",
+        "options": ["にくい", "たい", "そうな", "やすい"],
+        "answer": [3],
+        "explain": "Bánh được gói riêng từng cái để chia cho mỗi người một cái ở chỗ làm cho dễ, nên 配りやすいように (để dễ phát). 配りにくいように (để khó phát) ngược nghĩa; 配りたいように: ように đi sau たい nghe không tự nhiên và không nói mục đích của việc gói riêng; 配りそうなように không phải cách nói đúng.",
+        "points": 1,
+        "tags": ["n3-unit-07", "jlpt:n3", "text-grammar"]
+      },
+      {
+        "id": "u07-read-festival",
+        "type": "choice",
+        "instruction": "問題４　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（市のホームページにあるお知らせです。）\n\n【みどり川花火大会のお知らせ】\n日時：７月３１日（土）　午後７時３０分〜８時３０分\n会場：みどり川公園\n・約５，０００発の花火を打ち上げます。\n・有料席（１席２，０００円）は、７月１０日（土）から市のホームページで{販売|はんばい}します。それ以外の場所は無料です。\n・雨天の場合は、８月１日（日）に{順延|じゅんえん}します。時間と会場は変わりません。有料席の{券|けん}も、そのまま使えます。\n・８月１日も雨の場合は中止です。有料席の料金はお返しします。\n・会場に{駐車場|ちゅうしゃじょう}はありません。電車かバスでお越しください。\nみどり市　{観光課|かんこうか}",
+        "prompt": "雨で花火大会が８月１日に{順延|じゅんえん}になった場合、正しいものはどれか。",
+        "options": [
+          "花火は、午後８時から始まる。",
+          "７月３１日の有料席の{券|けん}で、８月１日も見られる。",
+          "有料席の{券|けん}を買った人には、料金が全部返される。",
+          "会場が、みどり川公園から別の場所に変わる。"
+        ],
+        "answer": [1],
+        "explain": "「有料席の{券|けん}も、そのまま使えます」→ vé ghế có phí của ngày 31/7 dùng luôn cho ngày 1/8. 「時間と会場は変わりません」: giờ vẫn từ 7 giờ 30 tối, nơi tổ chức vẫn là công viên Midorigawa. Tiền vé chỉ được trả lại khi ngày 1/8 cũng mưa và lễ hội bị hủy (中止).",
+        "points": 1,
+        "tags": ["n3-unit-07", "jlpt:n3", "short-reading"]
+      },
+      {
+        "id": "u07-read-diary",
+        "type": "choice",
+        "instruction": "問題４　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（ブログに書かれた日記です。）\n\n１１月２２日（日）　晴れ\n　友達と三人で、{紅葉|こうよう}で有名な山へ日帰りで出かけた。{山頂|さんちょう}まではロープウェイで行く予定だったが、駅に着いてはじめて、その日は{点検|てんけん}で休みだと知った。前の日にホームページを見ておけばよかった。\n　しかたなく歩いて登ったら、二時間もかかった。でも、{山頂|さんちょう}から見た{紅葉|こうよう}は、疲れを忘れるほどきれいだった。帰りは駅前の店で名物のそばを食べて、家族に日持ちのするお{菓子|かし}を買った。次に来るときは、近くの{温泉|おんせん}に{泊|と}まって、ゆっくりしたい。",
+        "prompt": "この人が残念に思っていることは何か。",
+        "options": [
+          "前の日に、ロープウェイのことを調べなかったこと",
+          "歩いて登るのに時間がかかって、{紅葉|こうよう}がよく見えなかったこと",
+          "名物のそばを食べる時間がなかったこと",
+          "{温泉|おんせん}に{泊|と}まる予定だったのに、日帰りになったこと"
+        ],
+        "answer": [0],
+        "explain": "「前の日にホームページを見ておけばよかった」(〜ばよかった: hối tiếc) → tiếc vì hôm trước không xem trang web để biết cáp treo nghỉ bảo dưỡng. Lá đỏ trên đỉnh đẹp đến mức quên cả mệt; họ đã ăn mì soba đặc sản ở trước ga; chuyến này vốn định đi về trong ngày (日帰りで出かけた), lần sau mới muốn ngủ lại ở suối nước nóng.",
+        "points": 1,
+        "tags": ["n3-unit-07", "jlpt:n3", "short-reading"]
+      },
+      {
+        "id": "u07-read-innmail",
+        "type": "choice",
+        "instruction": "問題４　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（宿から{届|とど}いたメールです。）\n\n{件名|けんめい}：ご予約の確認\nチャン様\n\nこのたびは、旅館さくらをご予約いただき、ありがとうございます。\nご予約の内容は、次のとおりです。\n・８月１４日（土）{一泊|いっぱく}　大人２名　夕食・朝食付き\n・ひかり駅からの送迎バス（午後５時発）\n{申|もう}し{訳|わけ}ありませんが、当日は駅前で道路の工事があるため、送迎バスの乗り場が、いつもの東口から西口に変わります。出発の時間は変わりません。\n夕食は午後６時半から、お部屋にご用意します。\n\n旅館さくら",
+        "prompt": "チャンさんが当日気をつけなければならないことは何か。",
+        "options": [
+          "送迎バスに、午後３時に乗ること",
+          "夕食を、旅館の食堂で午後６時半から食べること",
+          "送迎バスの予約を、もう一度電話ですること",
+          "送迎バスに、ひかり駅の西口から乗ること"
+        ],
+        "answer": [3],
+        "explain": "「送迎バスの乗り場が、いつもの東口から西口に変わります」→ hôm đó phải lên xe đưa đón ở cửa Tây. 「出発の時間は変わりません」: giờ xuất phát vẫn là 5 giờ chiều như đã đặt, không phải 3 giờ; bữa tối dọn tại phòng (お部屋にご用意します), không phải ở nhà ăn; thư không yêu cầu gọi điện đặt lại xe.",
+        "points": 1,
+        "tags": ["n3-unit-07", "jlpt:n3", "short-reading"]
+      },
+      {
+        "id": "u07-read-matsuri-reason",
+        "type": "choice",
+        "instruction": "問題５　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（ベトナム{出身|しゅっしん}の会社員、ハイさんが書いた{文章|ぶんしょう}です。）\n\n見る{祭|まつ}りから、参加する{祭|まつ}りへ\n\n　わたしの住む町では、毎年八月に夏{祭|まつ}りが{開催|かいさい}される。駅前の通りを中心に屋台が{並|なら}び、夜には{盆踊|ぼんおど}りもある。日本に来てから四年間、毎年見に行っていたが、①[[{踊|おど}りの{輪|わ}に入ったことは一度もなかった]]。{踊|おど}り方を知らなかったし、地元の人の行事に外国人が入ってもいいのか、分からなかったからだ。\n　去年、アパートの{隣|となり}に住む田中さんに「いっしょに{踊|おど}りませんか」と{誘|さそ}われた。{祭|まつ}りの前に、{公民館|こうみんかん}で三回、{踊|おど}りの{練習|れんしゅう}があるという。行ってみると、子どもからお{年寄|としよ}りまで二十人ぐらいが集まっていて、みんな親切に教えてくれた。\n　{祭|まつ}りの夜、{浴衣|ゆかた}を着て{踊|おど}りの{輪|わ}に入った。うまく{踊|おど}れなかったが、知らない人が「上手ですね」と声をかけてくれた。参加してはじめて、{祭|まつ}りは見るだけのものではなく、町の人がつながる場所なのだと分かった。もっと早く参加すればよかったと思う。今年は、会社の{同僚|どうりょう}も{誘|さそ}うつもりだ。",
+        "prompt": "①[[{踊|おど}りの{輪|わ}に入ったことは一度もなかった]]のはなぜか。",
+        "options": [
+          "仕事が忙しくて、{踊|おど}りの{練習|れんしゅう}に行く時間がなかったから",
+          "地元の人に、外国人は入らないように言われたから",
+          "{踊|おど}り方を知らず、外国人が入ってもいいかどうか分からなかったから",
+          "{祭|まつ}りは見て楽しむものだと、田中さんに教えられたから"
+        ],
+        "answer": [2],
+        "explain": "Ngay sau ①: 「{踊|おど}り方を知らなかったし、地元の人の行事に外国人が入ってもいいのか、分からなかったからだ」→ không biết cách múa và không biết người nước ngoài có được tham gia không. Bài không nói công việc bận; không ai cấm người nước ngoài, ngược lại người dân dạy rất nhiệt tình; anh Tanaka là người rủ tham gia, không nói lễ hội chỉ để xem.",
+        "points": 1,
+        "tags": ["n3-unit-07", "jlpt:n3", "mid-reading"]
+      },
+      {
+        "id": "u07-read-matsuri-main",
+        "type": "choice",
+        "instruction": "問題５　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（ベトナム{出身|しゅっしん}の会社員、ハイさんが書いた{文章|ぶんしょう}です。）\n\n見る{祭|まつ}りから、参加する{祭|まつ}りへ\n\n　わたしの住む町では、毎年八月に夏{祭|まつ}りが{開催|かいさい}される。駅前の通りを中心に屋台が{並|なら}び、夜には{盆踊|ぼんおど}りもある。日本に来てから四年間、毎年見に行っていたが、①[[{踊|おど}りの{輪|わ}に入ったことは一度もなかった]]。{踊|おど}り方を知らなかったし、地元の人の行事に外国人が入ってもいいのか、分からなかったからだ。\n　去年、アパートの{隣|となり}に住む田中さんに「いっしょに{踊|おど}りませんか」と{誘|さそ}われた。{祭|まつ}りの前に、{公民館|こうみんかん}で三回、{踊|おど}りの{練習|れんしゅう}があるという。行ってみると、子どもからお{年寄|としよ}りまで二十人ぐらいが集まっていて、みんな親切に教えてくれた。\n　{祭|まつ}りの夜、{浴衣|ゆかた}を着て{踊|おど}りの{輪|わ}に入った。うまく{踊|おど}れなかったが、知らない人が「上手ですね」と声をかけてくれた。参加してはじめて、{祭|まつ}りは見るだけのものではなく、町の人がつながる場所なのだと分かった。もっと早く参加すればよかったと思う。今年は、会社の{同僚|どうりょう}も{誘|さそ}うつもりだ。",
+        "prompt": "この{文章|ぶんしょう}で{筆者|ひっしゃ}が一番言いたいことは何か。",
+        "options": [
+          "{盆踊|ぼんおど}りは難しいので、{祭|まつ}りの前に必ず{練習|れんしゅう}したほうがいい。",
+          "{祭|まつ}りに参加してはじめて、{祭|まつ}りが町の人をつなぐ場所だと分かった。",
+          "外国人は、地元の{祭|まつ}りは見に行くだけにしたほうがいい。",
+          "{浴衣|ゆかた}を着れば、だれでも上手に{踊|おど}れるようになる。"
+        ],
+        "answer": [1],
+        "explain": "Đoạn cuối: 「参加してはじめて、{祭|まつ}りは見るだけのものではなく、町の人がつながる場所なのだと分かった」 và 「もっと早く参加すればよかった」→ ý chính: tham gia rồi mới hiểu lễ hội là nơi gắn kết người trong thị trấn. Buổi tập chỉ là chi tiết, tác giả không khuyên bắt buộc phải tập; tác giả khuyến khích tham gia, ngược với \"chỉ nên đi xem\"; mặc yukata nhưng vẫn múa chưa giỏi (うまく{踊|おど}れなかった).",
+        "points": 1,
+        "tags": ["n3-unit-07", "jlpt:n3", "mid-reading"]
+      },
+      {
+        "id": "u07-read-inn-choice",
+        "type": "choice",
+        "instruction": "問題７　つぎのページは、{温泉|おんせん}町の宿の料金表である。これを読んで、下の質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "ひかり{温泉|おんせん}の宿　料金表\n■ 旅館さくら（夕食・朝食付き）：日〜木曜 12,000円　金・土曜 15,000円　8/7〜8/15 18,000円\n■ 民宿やまだ（朝食付き）：日〜木曜 6,000円　金・土曜 7,000円　8/7〜8/15 8,000円\n■ ホテルみずうみ（{素泊|すど}まり）：日〜木曜 5,000円　金・土曜 6,500円　8/7〜8/15 9,000円\n\n【ご注意】\n・料金は、{一泊|いっぱく}・一名の料金です（{税込|ぜいこ}み）。小学生は大人の{半額|はんがく}です。\n・{祝日|しゅくじつ}の前の日は、金・土曜の料金です。８月７日〜１５日は、毎日「8/7〜8/15」の料金です。\n・民宿やまだは、夕食を追加できます（大人も小学生も１名２，０００円）。前の日までに予約してください。\n・旅館さくらの送迎バスは、ひかり駅を午後３時と５時に出ます。予約が必要です。\n・ホテルみずうみの送迎バスは、予約はいりません。午後３時から６時まで、３０分ごとにひかり駅を出ます。\n・民宿やまだには、送迎バスはありません。駅から歩いて１５分です。",
+        "prompt": "リーさんは、８月１４日（土）に、友達と二人で{一泊|いっぱく}したい。夕食と朝食が付いていて、駅からの送迎バスがある宿がいい。一人いくらになるか。",
+        "options": ["18,000円", "15,000円", "10,000円", "12,000円"],
+        "answer": [0],
+        "explain": "Có cả bữa tối và bữa sáng lại có xe đưa đón: chỉ 旅館さくら (民宿やまだ thêm bữa tối được nhưng không có xe; ホテルみずうみ không có bữa ăn). Ngày 14/8 nằm trong khoảng 8/7〜8/15 nên dù là thứ Bảy vẫn tính giá cột 8/7〜8/15: 18.000 yên một người. 15.000 yên là giá thứ Sáu, thứ Bảy thường; 10.000 yên là 民宿やまだ (8.000 + bữa tối 2.000) nhưng không có xe; 12.000 yên là giá Chủ nhật đến thứ Năm.",
+        "points": 1,
+        "tags": ["n3-unit-07", "jlpt:n3", "info-search"]
+      },
+      {
+        "id": "u07-read-inn-total",
+        "type": "choice",
+        "instruction": "問題７　つぎのページは、{温泉|おんせん}町の宿の料金表である。これを読んで、下の質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "ひかり{温泉|おんせん}の宿　料金表\n■ 旅館さくら（夕食・朝食付き）：日〜木曜 12,000円　金・土曜 15,000円　8/7〜8/15 18,000円\n■ 民宿やまだ（朝食付き）：日〜木曜 6,000円　金・土曜 7,000円　8/7〜8/15 8,000円\n■ ホテルみずうみ（{素泊|すど}まり）：日〜木曜 5,000円　金・土曜 6,500円　8/7〜8/15 9,000円\n\n【ご注意】\n・料金は、{一泊|いっぱく}・一名の料金です（{税込|ぜいこ}み）。小学生は大人の{半額|はんがく}です。\n・{祝日|しゅくじつ}の前の日は、金・土曜の料金です。８月７日〜１５日は、毎日「8/7〜8/15」の料金です。\n・民宿やまだは、夕食を追加できます（大人も小学生も１名２，０００円）。前の日までに予約してください。\n・旅館さくらの送迎バスは、ひかり駅を午後３時と５時に出ます。予約が必要です。\n・ホテルみずうみの送迎バスは、予約はいりません。午後３時から６時まで、３０分ごとにひかり駅を出ます。\n・民宿やまだには、送迎バスはありません。駅から歩いて１５分です。",
+        "prompt": "グエンさんは、９月９日（木）に、大人二人と小学生一人で民宿やまだに{一泊|いっぱく}する。三人とも夕食も食べたい。全部でいくらになるか。",
+        "options": ["19,000円", "24,000円", "15,000円", "21,000円"],
+        "answer": [3],
+        "explain": "Thứ Năm thường (ngày 10/9 thứ Sáu không phải ngày lễ) nên tính giá Chủ nhật–thứ Năm: người lớn 6.000 yên × 2 = 12.000 yên; học sinh tiểu học nửa giá 3.000 yên; bữa tối thêm 2.000 yên × 3 người (người lớn và học sinh tiểu học cùng giá) = 6.000 yên. Tổng 21.000 yên. 19.000 yên là chỉ tính bữa tối cho hai người lớn; 24.000 yên là tính cả học sinh tiểu học giá người lớn; 15.000 yên là quên tiền bữa tối.",
+        "points": 1,
+        "tags": ["n3-unit-07", "jlpt:n3", "info-search"]
+      },
+      {
+        "id": "n3-u07-l-01",
+        "prompt": "課題理解｜お客さんは、何時にどこに集まらなければなりませんか。",
+        "explain": "Lúc đầu chị nói tập trung lúc 3 giờ rồi sửa ngay: 「３時ではなく、２時半でした」 vì đường về có thể đông. Chỗ tập trung cũng không phải bãi đỗ xe nơi xuống xe mà là 「駅前の観光{案内所|あんないじょ}の前」, xe buýt sẽ đến đón ở đó. Vậy: 2 giờ 30, trước quầy thông tin du lịch.",
+        "points": 1,
+        "tags": ["n3-unit-07", "jlpt:n3", "listening-task"],
+        "audio": "fe6d93a10bc987a4ea8fe4821be7c033",
+        "transcript": "ナレーター：観光バスの中で、旅行会社の女の人が話しています。お客さんは、何時にどこに集まらなければなりませんか。女：皆さん、お疲れさまでした。まもなく、お{寺|てら}の前の{駐車場|ちゅうしゃじょう}に着きます。ここからは自由行動です。お{寺|てら}を見たあとは、町の中を自由に歩いてください。集合は、午後３時です。あ、すみません。３時ではなく、２時半でした。帰りの道が{混|こ}みそうなので、予定より早く出発します。集合場所は、バスを降りる{駐車場|ちゅうしゃじょう}ではなく、駅前の観光{案内所|あんないじょ}の前です。バスがそこまで迎えに行きます。遅れないように、お願いします。ナレーター：お客さんは、何時にどこに集まらなければなりませんか。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": [
+          "２時半に、お{寺|てら}の前の{駐車場|ちゅうしゃじょう}",
+          "２時半に、観光{案内所|あんないじょ}の前",
+          "３時に、お{寺|てら}の前の{駐車場|ちゅうしゃじょう}",
+          "３時に、観光{案内所|あんないじょ}の前"
+        ],
+        "answer": [1]
+      },
+      {
+        "id": "n3-u07-l-02",
+        "prompt": "ポイント理解｜男の人は、どうして花火を見られなかったと言っていますか。",
+        "explain": "Anh nói trời không có vấn đề gì (天気は問題なかった), đã giữ được chỗ (場所はちゃんと取った), nhưng đến nơi thì con bị sốt (子どもが熱を出してしまって) nên về trước khi bắt đầu. Lý do: con không khỏe. Mưa, quá đông, không giữ được chỗ đều bị anh phủ nhận.",
+        "points": 1,
+        "tags": ["n3-unit-07", "jlpt:n3", "listening-point"],
+        "audio": "d885f941f0212174ff9938d66def05d1",
+        "transcript": "ナレーター：会社で女の人と男の人が話しています。男の人は、どうして花火を見られなかったと言っていますか。女：田中さん、週末の花火大会、どうでしたか。男：それが、見られなかったんですよ。女：え、どうしてですか。土曜日はいい天気でしたよね。男：ええ、天気は問題なかったんです。人が多いと聞いていたので、早めに出かけたんですけど。女：じゃあ、場所が取れなかったんですか。男：いえ、場所はちゃんと取ったんです。でも、会場に着いてから、子どもが熱を出してしまって。女：それは大変でしたね。男：ええ、それで、始まる前に帰ったんです。今はもう元気なんですけどね。ナレーター：男の人は、どうして花火を見られなかったと言っていますか。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": [
+          "雨が降ったから",
+          "会場に人が多すぎたから",
+          "場所が取れなかったから",
+          "子どもの具合が悪くなったから"
+        ],
+        "answer": [3]
+      },
+      {
+        "id": "n3-u07-l-03",
+        "prompt": "概要理解｜男の人は、村の{祭|まつ}りについてどう思っていますか。",
+        "explain": "Người nói kể lễ hội ở làng nhỏ ít khách du lịch, không có pháo hoa lớn hay quầy hàng, nhưng điệu múa người làng tập cả năm thì \"thật tuyệt vời\", ai cũng vui; kết lại: lễ hội kiểu này có khi còn đọng lại trong lòng hơn. Ý chính: nhỏ nhưng điệu múa của người địa phương rất hay (đáp án 3). Ít khách được nói ra như một đặc điểm, không phải lời chê buồn tẻ (1); không có pháo hoa, quầy hàng nhưng người nói không thấy chán (2); người nói không cho rằng lễ hội nổi tiếng vui hơn (4).",
+        "points": 1,
+        "tags": ["n3-unit-07", "jlpt:n3", "listening-summary"],
+        "audio": "e5e6ecad3a5785b4a8196ab010f42090",
+        "transcript": "ナレーター：ラジオで男の人が話しています。男：先週、山の中の小さな村の{祭|まつ}りに行ってきました。有名な{祭|まつ}りではないので、観光客は少なくて、ほとんどが地元の人でした。大きな花火も、屋台もありません。でも、村の人たちが一年間{練習|れんしゅう}してきたという{踊|おど}りは、本当にすばらしかったです。子どもからお{年寄|としよ}りまで、みんなが楽しそうで、見ているわたしまで、うれしくなりました。人が多い有名な{祭|まつ}りもいいですが、こういう{祭|まつ}りのほうが、心に残るかもしれません。ナレーター：男の人は、村の{祭|まつ}りについてどう思っていますか。ナレーター：１、観光客が少なくて、さびしい。２、花火や屋台がなくて、つまらない。３、小さいが、地元の人の{踊|おど}りがよかった。４、有名な{祭|まつ}りのほうが楽しい。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": ["1", "2", "3", "4"],
+        "answer": [2]
+      },
+      {
+        "id": "n3-u07-l-04",
+        "prompt": "即時応答｜文を聞いて、最もよい返事を１から３の中から一つえらんでください。",
+        "explain": "Bạn rủ cùng đi xem pháo hoa thứ Bảy tới (いっしょに行かない？). Đáp hợp nhất là nhận lời và hỏi giờ, chỗ hẹn: いいね、何時にどこで待ち合わせる？ (đáp án 2). うん、きのう行ってきたよ nói về việc đã đi rồi, không khớp với lễ hội sắp diễn ra; じゃ、楽しんできてね là câu nói với người sẽ đi một mình, không phải lời đáp cho lời rủ đi cùng.",
+        "points": 1,
+        "tags": ["n3-unit-07", "jlpt:n3", "listening-response"],
+        "audio": "dc054feb3dc6b6d68e1bcb5ff090fe0d",
+        "transcript": "女：今度の土曜日、川で花火大会があるんだけど、いっしょに行かない？男：１、うん、きのう行ってきたよ。２、いいね、何時にどこで待ち合わせる？３、じゃ、楽しんできてね。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": ["1", "2", "3"],
+        "answer": [1]
+      }
+    ]
+  }
+}
