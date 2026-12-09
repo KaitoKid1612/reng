@@ -167,7 +167,9 @@
         ["n3-unit-07:to-the-extent"],
         ["n3-unit-10:pretend"],
         ["n3-unit-12:compared-with"],
-        ["n3-unit-14:rather-than"]
+        ["n3-unit-14:rather-than"],
+        ["n3-unit-16:rather"],
+        ["n3-unit-16:typical-of"]
       ]
     },
     {
@@ -251,7 +253,8 @@
         ["n3-unit-05:no-need"],
         ["n3-unit-06:cannot-afford"],
         ["n3-unit-06:no-choice-but"],
-        ["n3-unit-14:cannot-help-doing"]
+        ["n3-unit-14:cannot-help-doing"],
+        ["n3-unit-15:written-instruction"]
       ]
     },
     {
@@ -325,7 +328,10 @@
         ["n3-unit-13:despite"],
         ["n3-unit-13:on-the-other-hand"],
         ["n3-unit-13:although-mono"],
-        ["n3-unit-14:precisely-because"]
+        ["n3-unit-14:precisely-because"],
+        ["n3-unit-15:since-then-must"],
+        ["n3-unit-16:casual-reason"],
+        ["n3-unit-16:just-because"]
       ]
     },
     {
@@ -340,7 +346,8 @@
         ["n4-grammar-3:n4g-mirareru-kikeru"],
         ["minna-2-47:g4703"],
         ["minna-1-19:g1902"],
-        ["n3-unit-08:used-to-mono"]
+        ["n3-unit-08:used-to-mono"],
+        ["n3-unit-15:not-impossible"]
       ]
     },
     {
@@ -403,7 +410,11 @@
         ["minna-2-45:g4502"],
         ["n3-unit-06:not-until"],
         ["n3-unit-07:should-have"],
-        ["n3-unit-14:supposing"]
+        ["n3-unit-14:supposing"],
+        ["n3-unit-15:regardless"],
+        ["n3-unit-15:cannot-be-helped"],
+        ["n3-unit-15:even-supposing"],
+        ["n3-unit-16:even-if-casual"]
       ]
     },
     {
@@ -457,7 +468,8 @@
         ["n3-unit-12:must-be"],
         ["n3-unit-12:judging-from"],
         ["n3-unit-13:not-always"],
-        ["n3-unit-13:no-way"]
+        ["n3-unit-13:no-way"],
+        ["n3-unit-16:bound-to"]
       ]
     },
     {

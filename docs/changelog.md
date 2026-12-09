@@ -4,6 +4,7 @@ Những thay đổi chính theo ngày, mới nhất ở trên. Báo cáo kiểm 
 
 ### 09/12/2026
 
+- **N3 bài 15–16, đủ 16 bài:** "Quy định và thủ tục (ôn tập 1)" và "Tổng ôn và chiến lược thi". Mỗi bài 6 mẫu, 14 kanji, có câu ôn mẫu của các bài trước (thẻ `review`); bài 16 thêm 4 slide chiến lược thi (cấu trúc đề 102 câu, điểm đỗ, chia giờ từng もんだい) và một bài đọc dài (長文). Khung N3 giờ đủ 1.534 từ mới, 336 kanji, 124 mẫu. Giáo viên tạo từ **Tạo bài N3 · 15/16 từ mẫu**.
 - **N3 bài 12–14:** "Môi trường và thiên nhiên", "Tin tức và xã hội" và "Cảm xúc và ý kiến", cùng cỡ với bài 6–11. Giáo viên tạo từ **Tạo bài N3 · 12/13/14 từ mẫu**.
 - **N3 bài 9–11:** "Giao tiếp và phép lịch sự", "Gia đình và các mối quan hệ" và "Công nghệ và internet", cùng cỡ với bài 6–8 (40–42 slide). Giáo viên tạo từ **Tạo bài N3 · 9/10/11 từ mẫu**.
 - **N3 bài 6–8:** "Công việc và nơi làm việc", "Du lịch và sự kiện" và "Sở thích và thời gian rảnh", cùng cỡ với bài 2–5 (96 từ, 22 kanji, 8 mẫu, 41 slide, 46 câu luyện, 4 câu nghe có audio). Giáo viên tạo từ **Tạo bài N3 · 6/7/8 từ mẫu**.

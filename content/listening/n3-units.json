@@ -933,6 +933,133 @@
         "responseType": "choice",
         "options": ["1", "2", "3"],
         "answer": [1]
+      },
+      {
+        "id": "n3-u15-l-01",
+        "prompt": "課題理解｜男の人は、このあとまずどこへ行って、何をしますか。",
+        "explain": "Anh ấy là nhân viên công ty, thẻ cư trú hết hạn cuối tháng năm, gọi điện hỏi Cục Quản lý Xuất nhập cảnh. Đơn và ảnh đã chuẩn bị xong (もう用意しました), giấy tờ của công ty thì người ở công ty đã gom đủ. Còn thiếu giấy chứng nhận mức thuế và giấy chứng nhận đã nộp thuế cư trú ({住民税|じゅうみんぜい}の{課税|かぜい}{証明書|しょうめいしょ}と{納税|のうぜい}{証明書|しょうめいしょ}), loại này phải xin ở ủy ban quận nơi mình sống, cấp trong vòng ba tháng. Anh nói: じゃ、まずそれをもらいに行きます. Vì vậy việc đầu tiên là đến ủy ban quận xin giấy chứng nhận thuế (đáp án 3). Mang hộ chiếu và thẻ đến Cục là việc làm sau.",
+        "points": 1,
+        "tags": ["n3-unit-15", "jlpt:n3", "listening-task"],
+        "audio": "d336ac64a99213a2456b27f761e8a8a3",
+        "transcript": "ナレーター：男の人が、出入国在留{管理|かんり}局に電話をしています。男の人は、このあとまずどこへ行って、何をしますか。男：もしもし、在留期間の更新について、お聞きしたいんですが。会社員で、在留カードの期限が五月の末までなんです。係員：五月末ですね。でしたら、もう{申請|しんせい}できますよ。{申請|しんせい}書と写真、それにパスポートと在留カードが必要です。男：{申請|しんせい}書と写真は、もう用意しました。会社の書類も、会社の人がそろえてくれました。係員：それから、{住民税|じゅうみんぜい}の{課税|かぜい}{証明書|しょうめいしょ}と{納税|のうぜい}{証明書|しょうめいしょ}も必要です。男：え、それは会社の書類に入っていないんですか。係員：はい。お住まいの区役所や市役所で発行してもらうものです。三か月以内に発行されたものを持ってきてください。男：分かりました。じゃ、まずそれをもらいに行きます。ナレーター：男の人は、このあとまずどこへ行って、何をしますか。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": [
+          "写真屋へ行って、{申請|しんせい}書の写真をとる",
+          "会社へ行って、会社の書類をそろえてもらう",
+          "区役所へ行って、{税金|ぜいきん}の{証明書|しょうめいしょ}をもらう",
+          "{入管|にゅうかん}へ行って、パスポートと在留カードを見せる"
+        ],
+        "answer": [2]
+      },
+      {
+        "id": "n3-u15-l-02",
+        "prompt": "ポイント理解｜女の人の申込書は、どうして受け付けてもらえませんでしたか。",
+        "explain": "Đơn đăng ký lớp tiếng Nhật của thành phố bị gửi trả. Không phải vì đến muộn: đơn đã đến ba ngày trước hạn ({締|し}め切りの三日前には{届|とど}いてた). Cũng không phải vì quên dán ảnh: không cần ảnh (写真はいらないの). Chị ấy viết sai địa chỉ rồi sửa bằng bút xóa, trong khi phần lưu ý ghi phải gạch hai đường rồi viết lại ({訂正|ていせい}するときは、二重{線|せん}を引いて…). Lý do: sửa bằng bút xóa (đáp án 4). Địa chỉ có viết, chỉ là viết sai rồi sửa.",
+        "points": 1,
+        "tags": ["n3-unit-15", "jlpt:n3", "listening-point"],
+        "audio": "d79fd03ffe19a500c1ef4a7e61ba708a",
+        "transcript": "ナレーター：男の人と女の人が話しています。女の人の申込書は、どうして受け付けてもらえませんでしたか。男：リンさん、市の日本語{講座|こうざ}、申し込んだんでしょう？　どうだった？女：それが、申込書が送り返されてきちゃったの。男：え、{締|し}め切りに間に合わなかったの？女：ううん、{締|し}め切りの三日前には{届|とど}いてたみたい。男：じゃあ、写真をはり忘れたとか？女：写真はいらないの。実は、住所を書き間違えて、{修正液|しゅうせいえき}で直したんだけど、それがだめだったみたい。「{訂正|ていせい}するときは、二重{線|せん}を引いて、その上に正しく書くこと」って、注意{事項|じこう}に書いてあったのに、読んでなかったんだ。男：そうか。でも、{締|し}め切りまでまだ時間があるなら、{大丈夫|だいじょうぶ}だよ。女：うん、今日もう一度書いて送るつもり。ナレーター：女の人の申込書は、どうして受け付けてもらえませんでしたか。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": [
+          "{締|し}め切りのあとに{届|とど}いたから",
+          "写真がはっていなかったから",
+          "住所を書いていなかったから",
+          "間違えたところを{修正液|しゅうせいえき}で直したから"
+        ],
+        "answer": [3]
+      },
+      {
+        "id": "n3-u15-l-03",
+        "prompt": "発話表現｜説明を聞いて、女の人が何と言うか、最もよいものを１から３の中から一つえらんでください。",
+        "explain": "Muốn xin ngủ ở nhà bạn tối mai thì nói mong muốn của mình bằng 〜たいんですが rồi hỏi cách làm: {外泊届|がいはくとどけ}はどこに出せばいいですか (đáp án 1). Câu 2 nhờ bác quản lý ngủ ở nhà bạn mình ({泊|と}まってもらえませんか), sai người làm; câu 3 nhờ bác quản lý cho bạn mình ngủ lại ký túc xá (友達をこちらに{泊|と}めてあげてください), sai việc.",
+        "points": 1,
+        "tags": ["n3-unit-15", "jlpt:n3", "listening-utterance"],
+        "audio": "b17b1d8b0645aefed297ceca5df4fc6e",
+        "transcript": "ナレーター：{寮|りょう}に住んでいます。明日の夜、友達の家に{泊|と}まりたいので、{管理|かんり}人に話します。何と言いますか。女：１、明日の夜、友達の家に{泊|と}まりたいんですが、{外泊届|がいはくとどけ}はどこに出せばいいですか。２、明日の夜、友達の家に{泊|と}まってもらえませんか。３、明日の夜、友達をこちらに{泊|と}めてあげてください。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": ["1", "2", "3"],
+        "answer": [0]
+      },
+      {
+        "id": "n3-u15-l-04",
+        "prompt": "即時応答｜文を聞いて、最もよい返事を１から３の中から一つえらんでください。",
+        "explain": "Nhân viên ở quầy nhờ ghi thêm số điện thoại vào ô này (こちらの{欄|らん}に、お電話番号もご記入いただけますか). Đáp hợp nhất: はい。{携帯|けいたい}の番号でもいいですか (vâng, số di động có được không?) - đáp án 2. Câu 1 hiểu nhầm là được bảo gọi điện; câu 3 là lời của nhân viên (mời lấy phiếu số thứ tự), sai vai.",
+        "points": 1,
+        "tags": ["n3-unit-15", "jlpt:n3", "listening-response"],
+        "audio": "60af34aa49e85decaed605fe7fc51bdb",
+        "transcript": "係員：すみません、こちらの{欄|らん}に、お電話番号もご記入いただけますか。男：１、いいえ、電話はしなくても{大丈夫|だいじょうぶ}です。２、はい。{携帯|けいたい}の番号でもいいですか。３、では、こちらの番号{札|ふだ}をお取りください。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": ["1", "2", "3"],
+        "answer": [1]
+      },
+      {
+        "id": "n3-u16-l-01",
+        "prompt": "概要理解｜先生は、試験の前の一週間の勉強について、何と言っていますか。",
+        "explain": "Cô giáo nói về tuần cuối trước kỳ thi. Cô không khuyên bắt đầu sách mới (新しい問題集を始めても、全部はできません); việc nên làm là giải lại những câu đã làm sai (今まで間違えた問題を、もう一度解いてみてください) và nghe một chút mỗi ngày cho quen tai ({聴解|ちょうかい}は、毎日少しずつ聞いて). Hôm trước ngày thi thì ngủ sớm. Đáp án 2. Phương án 1 trái với lời khuyên đầu tiên; cô không bảo bỏ phần nghe (3); cô khuyên ngủ sớm, không khuyên thức khuya thi thử nhiều lần (4).",
+        "points": 1,
+        "tags": ["n3-unit-16", "jlpt:n3", "listening-summary"],
+        "audio": "b9845d1e1942d2de77936221ef286c86",
+        "transcript": "ナレーター：日本語学校で、先生が話しています。先生：試験まで、あと一週間になりましたね。この時期になると、不安になって、新しい問題集を買ってくる人がいます。でも、今から新しい問題集を始めても、全部はできませんし、できない問題が多いと、かえって自信がなくなってしまいます。それより、今まで間違えた問題を、もう一度解いてみてください。前に間違えたところは、また間違えやすいんです。それから、{聴解|ちょうかい}は、毎日少しずつ聞いて、耳を慣らしておきましょう。試験の前の日は、無理をしないで、早く寝てくださいね。ナレーター：先生は、試験の前の一週間の勉強について、何と言っていますか。ナレーター：１、新しい問題集を、できるだけたくさん解いたほうがいい。２、間違えた問題をもう一度解いて、{聴解|ちょうかい}は毎日少し聞いたほうがいい。３、{聴解|ちょうかい}はやめて、漢字と言葉だけを覚えたほうがいい。４、毎日夜遅くまで、{模試|もし}を何回も解いたほうがいい。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": ["1", "2", "3", "4"],
+        "answer": [1]
+      },
+      {
+        "id": "n3-u16-l-02",
+        "prompt": "発話表現｜説明を聞いて、男の人が何と言うか、最もよいものを１から３の中から一つえらんでください。",
+        "explain": "Quên bút chì, muốn mượn của giám thị (試験官) thì vừa nói lý do vừa nhờ lịch sự: {鉛筆|えんぴつ}を忘れてしまったんですが、貸していただけませんか (đáp án 3). Câu 1 (貸してあげましょうか) là đề nghị cho người khác mượn, sai chủ thể; câu 2 (忘れないでください) là nhắc người khác đừng quên, không phải nhờ.",
+        "points": 1,
+        "tags": ["n3-unit-16", "jlpt:n3", "listening-utterance"],
+        "audio": "66895b8e131bb2da0c06c91e6121ae59",
+        "transcript": "ナレーター：男の人は、試験の教室にいます。試験が始まる前に、{鉛筆|えんぴつ}を忘れたことに気がつきました。試験官に何と言いますか。男：１、すみません、{鉛筆|えんぴつ}を貸してあげましょうか。２、すみません、{鉛筆|えんぴつ}を忘れないでください。３、すみません、{鉛筆|えんぴつ}を忘れてしまったんですが、貸していただけませんか。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": ["1", "2", "3"],
+        "answer": [2]
+      },
+      {
+        "id": "n3-u16-l-03",
+        "prompt": "即時応答｜文を聞いて、最もよい返事を１から３の中から一つえらんでください。",
+        "explain": "Nhân viên lịch sự xin xem phiếu dự thi ({拝見|はいけん}してもよろしいでしょうか: {拝見|はいけん}する là khiêm nhường ngữ của 見る, chủ thể là nhân viên). Đáp hợp nhất: はい、どうぞご{覧|らん}ください (vâng, mời anh xem), dùng tôn kính ngữ ご{覧|らん}になる cho hành động của người kia - đáp án 1. Câu 2 dùng khiêm nhường ngữ {拝見|はいけん}する cho hành động của người khác, sai kính ngữ; câu 3 hiểu nhầm thành \"tôi chưa xem\", lạc đề.",
+        "points": 1,
+        "tags": ["n3-unit-16", "jlpt:n3", "listening-response"],
+        "audio": "c117bdbf7e9003f56b69a9e7d02c67f7",
+        "transcript": "係員：恐れ入りますが、{受験票|じゅけんひょう}を{拝見|はいけん}してもよろしいでしょうか。女：１、はい、どうぞご{覧|らん}ください。２、はい、どうぞ{拝見|はいけん}してください。３、いいえ、まだ{拝見|はいけん}していません。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": ["1", "2", "3"],
+        "answer": [0]
+      },
+      {
+        "id": "n3-u16-l-04",
+        "prompt": "課題理解｜男の学生は、このあとまず何をしますか。",
+        "explain": "Hai thầy trò kiểm tra đồ cho buổi thi thử ngày mai. Bút chì và tẩy cậu đã bỏ vào cặp. Đồng hồ hỏng nên cậu định mua trên đường về (帰りに駅の前の店で買います). Khi cô hỏi đã in phiếu dự thi chưa, cậu nói chưa và cô bảo in ngay ở thư viện vì máy in đóng lúc 5 giờ (図書室のプリンターは五時までだから、今すぐ行ってきなさい); cậu đáp sẽ đi ngay (じゃあ、すぐ行ってきます). Vậy việc làm trước tiên là in phiếu dự thi - đáp án 4. Mua đồng hồ để sau, trên đường về (2); bút chì và tẩy đã có (1, 3).",
+        "points": 1,
+        "tags": ["n3-unit-16", "jlpt:n3", "listening-task"],
+        "audio": "0d42d033e3822a5de4e5ac1f8f74d6da",
+        "transcript": "ナレーター：日本語学校で、先生と男の学生が、明日の{模擬試験|もぎしけん}について話しています。男の学生は、このあとまず何をしますか。先生：明日の持ち物は、もう{準備|じゅんび}できた？男：はい。{鉛筆|えんぴつ}と消しゴムは、もうかばんに入れました。先生：時計は？　教室には時計がないし、スマホは使えないよ。男：それが、{腕時計|うでどけい}が{壊|こわ}れちゃって……。帰りに駅の前の店で買います。先生：そう。それから、{受験票|じゅけんひょう}は学校のホームページから{印刷|いんさつ}するんだけど、もう{印刷|いんさつ}した？男：あ、まだです。家にプリンターがないので、明日の朝、コンビニで……。先生：朝は時間がないでしょう。図書室のプリンターは五時までだから、今すぐ行ってきなさい。男：分かりました。じゃあ、すぐ行ってきます。ナレーター：男の学生は、このあとまず何をしますか。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": [
+          "{鉛筆|えんぴつ}を買う",
+          "{腕時計|うでどけい}を買う",
+          "消しゴムを探す",
+          "{受験票|じゅけんひょう}を{印刷|いんさつ}する"
+        ],
+        "answer": [3]
       }
     ]
   }

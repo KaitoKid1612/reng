@@ -1,0 +1,2085 @@
+{
+  "id": "n3-unit-15",
+  "title": "N3 · Bài 15 – Quy định và thủ tục (ôn tập 1)",
+  "titleJa": "第１５課　規則と手続き（復習１）",
+  "summary": "Làm thủ tục chuyển đến ở ủy ban quận, điền đơn, đọc nội quy ký túc xá, gia hạn thẻ cư trú và hỏi điều kiện tham gia chương trình; luyện 6 mẫu từ 〜以上(は)／〜からには đến 〜としても và ôn ngữ pháp bài 9–14.",
+  "order": 15,
+  "courseId": "n3-unit",
+  "isSample": true,
+  "content": {
+    "schemaVersion": 1,
+    "vocab": [
+      {
+        "id": "word-1",
+        "jp": "やくしょ",
+        "kanji": "役所",
+        "romaji": "yakusho",
+        "vi": "cơ quan hành chính (ủy ban quận, thành phố); 区役所、市役所; 役所で手続きをする",
+        "image": "/icons/vocab/classical-building.svg",
+        "audio": null
+      },
+      {
+        "id": "word-2",
+        "jp": "じゅうみんひょう",
+        "kanji": "住民票",
+        "romaji": "juuminhyou",
+        "vi": "phiếu cư trú (giấy chứng nhận nơi ở); {住民票|じゅうみんひょう}の写しを取る",
+        "audio": null
+      },
+      {
+        "id": "word-3",
+        "jp": "ざいりゅう",
+        "kanji": "在留",
+        "romaji": "zairyuu",
+        "vi": "sự lưu trú, cư trú (của người nước ngoài); 在留期間、在留の手続き",
+        "audio": null
+      },
+      {
+        "id": "word-4",
+        "jp": "いんかん",
+        "kanji": "印鑑",
+        "romaji": "inkan",
+        "vi": "con dấu cá nhân (cách nói trang trọng của はんこ); {印鑑|いんかん}を押す、{印鑑|いんかん}{登録|とうろく}",
+        "audio": null
+      },
+      {
+        "id": "word-5",
+        "jp": "ざいりゅうカード",
+        "kanji": "在留カード",
+        "romaji": "zairyuu kaado",
+        "vi": "thẻ cư trú (thẻ của người nước ngoài ở Nhật trung, dài hạn); 在留カードを更新する",
+        "image": "/icons/vocab/identification-card.svg",
+        "audio": null
+      },
+      {
+        "id": "word-6",
+        "jp": "しゅつにゅうこくざいりゅうかんりきょく",
+        "kanji": "出入国在留管理局",
+        "romaji": "shutsunyuukoku zairyuu kanrikyoku",
+        "vi": "Cục Quản lý Xuất nhập cảnh và Lưu trú; nói tắt: {入管|にゅうかん} (にゅうかん); nơi gia hạn thẻ cư trú",
+        "audio": null
+      },
+      {
+        "id": "word-7",
+        "jp": "マイナンバーカード",
+        "romaji": "mai nanbaa kaado",
+        "vi": "thẻ My Number (thẻ mã số cá nhân 12 chữ số, có ảnh); マイナンバーカードで{住民票|じゅうみんひょう}を取る",
+        "audio": null
+      },
+      {
+        "id": "word-8",
+        "jp": "てんにゅう",
+        "kanji": "転入",
+        "romaji": "tennyuu",
+        "vi": "chuyển đến (sống ở quận, thành phố mới); {転入届|てんにゅうとどけ}: giấy báo chuyển đến, nộp trong 14 ngày",
+        "audio": null
+      },
+      {
+        "id": "word-9",
+        "jp": "てんしゅつ",
+        "kanji": "転出",
+        "romaji": "tenshutsu",
+        "vi": "chuyển đi (khỏi quận, thành phố đang sống); {転出届|てんしゅつとどけ}を出す",
+        "audio": null
+      },
+      {
+        "id": "word-10",
+        "jp": "はっこう",
+        "kanji": "発行",
+        "romaji": "hakkou",
+        "vi": "sự phát hành, cấp (giấy tờ, thẻ, vé); {証明書|しょうめいしょ}を発行する",
+        "audio": null
+      },
+      {
+        "id": "word-11",
+        "jp": "こうふ",
+        "kanji": "交付",
+        "romaji": "koufu",
+        "vi": "sự cấp, giao (giấy tờ do cơ quan nhà nước cấp); 在留カードの交付を受ける",
+        "audio": null
+      },
+      {
+        "id": "word-12",
+        "jp": "さいはっこう",
+        "kanji": "再発行",
+        "romaji": "saihakkou",
+        "vi": "sự cấp lại (khi mất, hỏng); カードを{再|さい}発行してもらう",
+        "audio": null
+      },
+      {
+        "id": "word-13",
+        "jp": "だいりにん",
+        "kanji": "代理人",
+        "romaji": "dairinin",
+        "vi": "người đại diện, người làm thay; 代理人が手続きをする",
+        "audio": null
+      },
+      {
+        "id": "word-14",
+        "jp": "いにんじょう",
+        "kanji": "委任状",
+        "romaji": "ininjou",
+        "vi": "giấy ủy quyền; 代理人は{委任状|いにんじょう}が必要だ",
+        "audio": null
+      },
+      {
+        "id": "word-15",
+        "jp": "せたい",
+        "kanji": "世帯",
+        "romaji": "setai",
+        "vi": "hộ gia đình (những người sống chung một nhà); {世帯|せたい}主: chủ hộ",
+        "audio": null
+      },
+      {
+        "id": "word-16",
+        "jp": "ざいりゅうしかく",
+        "kanji": "在留資格",
+        "romaji": "zairyuu shikaku",
+        "vi": "tư cách lưu trú (留学、{技術|ぎじゅつ}・人文知識・国際業務…); 在留資格を変更する",
+        "audio": null
+      },
+      {
+        "id": "word-17",
+        "jp": "きてい",
+        "kanji": "規定",
+        "romaji": "kitei",
+        "vi": "quy định (ghi thành văn bản); 規定により、規定の用紙",
+        "audio": null
+      },
+      {
+        "id": "word-18",
+        "jp": "いはん",
+        "kanji": "違反",
+        "romaji": "ihan",
+        "vi": "sự vi phạm; 交通違反、ルールに違反する",
+        "audio": null
+      },
+      {
+        "id": "word-19",
+        "jp": "ぎむ",
+        "kanji": "義務",
+        "romaji": "gimu",
+        "vi": "nghĩa vụ; 在留カードを持ち歩くのは{義務|ぎむ}だ",
+        "audio": null
+      },
+      {
+        "id": "word-20",
+        "jp": "せいげん",
+        "kanji": "制限",
+        "romaji": "seigen",
+        "vi": "sự giới hạn, hạn chế; {年齢|ねんれい}制限、時間を制限する",
+        "audio": null
+      },
+      {
+        "id": "word-21",
+        "jp": "ばっそく",
+        "kanji": "罰則",
+        "romaji": "bassoku",
+        "vi": "điều khoản xử phạt, hình phạt quy định sẵn; {罰則|ばっそく}がある",
+        "audio": null
+      },
+      {
+        "id": "word-22",
+        "jp": "やぶる",
+        "kanji": "破る",
+        "romaji": "yaburu",
+        "vi": "phá vỡ, vi phạm (lời hứa, quy tắc); xé (giấy); 約束を破る、{規則|きそく}を破る",
+        "audio": null
+      },
+      {
+        "id": "word-23",
+        "jp": "しょぶん",
+        "kanji": "処分",
+        "romaji": "shobun",
+        "vi": "sự xử lý (vứt bỏ đồ); sự xử phạt, kỷ luật; 古い家具を処分する、退{寮|りょう}処分",
+        "audio": null
+      },
+      {
+        "id": "word-24",
+        "jp": "けいこく",
+        "kanji": "警告",
+        "romaji": "keikoku",
+        "vi": "sự cảnh cáo, cảnh báo; 警告を受ける",
+        "image": "/icons/vocab/warning.svg",
+        "audio": null
+      },
+      {
+        "id": "word-25",
+        "jp": "いほう",
+        "kanji": "違法",
+        "romaji": "ihou",
+        "vi": "trái pháp luật, phạm pháp; 違法な仕事、違法{駐車|ちゅうしゃ}",
+        "audio": null
+      },
+      {
+        "id": "word-26",
+        "jp": "れいがい",
+        "kanji": "例外",
+        "romaji": "reigai",
+        "vi": "ngoại lệ; 例外として認める、例外はない",
+        "audio": null
+      },
+      {
+        "id": "word-27",
+        "jp": "みとめる",
+        "kanji": "認める",
+        "romaji": "mitomeru",
+        "vi": "công nhận, chấp nhận; cho phép; 理由があれば欠席を認める",
+        "audio": null
+      },
+      {
+        "id": "word-28",
+        "jp": "したがう",
+        "kanji": "従う",
+        "romaji": "shitagau",
+        "vi": "tuân theo, làm theo; 係員の指示に{従|したが}う",
+        "audio": null
+      },
+      {
+        "id": "word-29",
+        "jp": "めんじょ",
+        "kanji": "免除",
+        "romaji": "menjo",
+        "vi": "sự miễn (nghĩa vụ, phí); {授業料|じゅぎょうりょう}が{免除|めんじょ}される",
+        "audio": null
+      },
+      {
+        "id": "word-30",
+        "jp": "げんしゅ",
+        "kanji": "厳守",
+        "romaji": "genshu",
+        "vi": "tuân thủ nghiêm ngặt; 時間{厳守|げんしゅ} (hay gặp trong thông báo)",
+        "audio": null
+      },
+      {
+        "id": "word-31",
+        "jp": "きやく",
+        "kanji": "規約",
+        "romaji": "kiyaku",
+        "vi": "điều lệ, điều khoản (của một tổ chức, dịch vụ); 利用規約",
+        "audio": null
+      },
+      {
+        "id": "word-32",
+        "jp": "けいたい",
+        "kanji": "携帯",
+        "romaji": "keitai",
+        "vi": "sự mang theo người; 在留カードを{携帯|けいたい}する; cũng là cách gọi tắt điện thoại di động",
+        "audio": null
+      },
+      {
+        "id": "word-33",
+        "jp": "ようし",
+        "kanji": "用紙",
+        "romaji": "youshi",
+        "vi": "tờ mẫu, giấy (dùng cho việc nhất định); {申請|しんせい}用紙、用紙に記入する",
+        "image": "/icons/vocab/page-facing-up.svg",
+        "audio": null
+      },
+      {
+        "id": "word-34",
+        "jp": "ひつようじこう",
+        "kanji": "必要事項",
+        "romaji": "hitsuyou jikou",
+        "vi": "các mục cần thiết (phải điền); 必要{事項|じこう}を記入する",
+        "audio": null
+      },
+      {
+        "id": "word-35",
+        "jp": "ほんにんかくにん",
+        "kanji": "本人確認",
+        "romaji": "honnin kakunin",
+        "vi": "xác minh danh tính (đúng là người đó); 本人確認書類",
+        "audio": null
+      },
+      {
+        "id": "word-36",
+        "jp": "ゆうこうきげん",
+        "kanji": "有効期限",
+        "romaji": "yuukou kigen",
+        "vi": "thời hạn hiệu lực, hạn sử dụng (thẻ, vé); {有効|ゆうこう}期限が切れる",
+        "audio": null
+      },
+      {
+        "id": "word-37",
+        "jp": "しょうめいしょ",
+        "kanji": "証明書",
+        "romaji": "shoumeisho",
+        "vi": "giấy chứng nhận; 在学{証明書|しょうめいしょ}、{証明書|しょうめいしょ}を発行する",
+        "audio": null
+      },
+      {
+        "id": "word-38",
+        "jp": "うつし",
+        "kanji": "写し",
+        "romaji": "utsushi",
+        "vi": "bản sao (cách nói trang trọng của コピー); {住民票|じゅうみんひょう}の写し",
+        "audio": null
+      },
+      {
+        "id": "word-39",
+        "jp": "げんぽん",
+        "kanji": "原本",
+        "romaji": "genpon",
+        "vi": "bản gốc (không phải bản sao); 原本を見せる",
+        "audio": null
+      },
+      {
+        "id": "word-40",
+        "jp": "きさい",
+        "kanji": "記載",
+        "romaji": "kisai",
+        "vi": "sự ghi, ghi chép (trên giấy tờ); 住所が{記載|きさい}されている",
+        "audio": null
+      },
+      {
+        "id": "word-41",
+        "jp": "おういん",
+        "kanji": "押印",
+        "romaji": "ouin",
+        "vi": "sự đóng dấu (cách nói trang trọng của はんこを押す); {押印|おういん}{欄|らん}",
+        "audio": null
+      },
+      {
+        "id": "word-42",
+        "jp": "しめい",
+        "kanji": "氏名",
+        "romaji": "shimei",
+        "vi": "họ và tên (cách nói trang trọng của 名前, dùng trên mẫu đơn)",
+        "audio": null
+      },
+      {
+        "id": "word-43",
+        "jp": "せいべつ",
+        "kanji": "性別",
+        "romaji": "seibetsu",
+        "vi": "giới tính; 性別の{欄|らん}",
+        "audio": null
+      },
+      {
+        "id": "word-44",
+        "jp": "こくせき",
+        "kanji": "国籍",
+        "romaji": "kokuseki",
+        "vi": "quốc tịch; {国籍|こくせき}・{地域|ちいき}",
+        "audio": null
+      },
+      {
+        "id": "word-45",
+        "jp": "らん",
+        "kanji": "欄",
+        "romaji": "ran",
+        "vi": "ô, cột (trên mẫu đơn); {氏名|しめい}の{欄|らん}に名前を書く",
+        "audio": null
+      },
+      {
+        "id": "word-46",
+        "jp": "ていせい",
+        "kanji": "訂正",
+        "romaji": "teisei",
+        "vi": "sự sửa lại (chỗ sai trong giấy tờ); 二重{線|せん}を引いて{訂正|ていせい}する",
+        "audio": null
+      },
+      {
+        "id": "word-47",
+        "jp": "にじゅうせん",
+        "kanji": "二重線",
+        "romaji": "nijuusen",
+        "vi": "hai gạch ngang (gạch chỗ viết sai trên giấy tờ)",
+        "audio": null
+      },
+      {
+        "id": "word-48",
+        "jp": "ひかえ",
+        "kanji": "控え",
+        "romaji": "hikae",
+        "vi": "bản lưu, bản giữ lại (phần mình giữ sau khi nộp); 申込書の{控|ひか}え",
+        "audio": null
+      },
+      {
+        "id": "word-49",
+        "jp": "ちゅういじこう",
+        "kanji": "注意事項",
+        "romaji": "chuui jikou",
+        "vi": "những điều cần lưu ý; 注意{事項|じこう}をよく読む",
+        "audio": null
+      },
+      {
+        "id": "word-50",
+        "jp": "もうしこみしょ",
+        "kanji": "申込書",
+        "romaji": "moushikomisho",
+        "vi": "đơn đăng ký; 申込書に記入する",
+        "image": "/icons/vocab/memo.svg",
+        "audio": null
+      },
+      {
+        "id": "word-51",
+        "jp": "しょうさい",
+        "kanji": "詳細",
+        "romaji": "shousai",
+        "vi": "chi tiết; {詳細|しょうさい}はホームページをご{覧|らん}ください",
+        "audio": null
+      },
+      {
+        "id": "word-52",
+        "jp": "ちゅうせん",
+        "kanji": "抽選",
+        "romaji": "chuusen",
+        "vi": "sự bốc thăm, rút thăm; {応募|おうぼ}が多い場合は{抽選|ちゅうせん}になる",
+        "audio": null
+      },
+      {
+        "id": "word-53",
+        "jp": "さんかひ",
+        "kanji": "参加費",
+        "romaji": "sankahi",
+        "vi": "phí tham gia; 参加費は無料",
+        "audio": null
+      },
+      {
+        "id": "word-54",
+        "jp": "もちもの",
+        "kanji": "持ち物",
+        "romaji": "mochimono",
+        "vi": "đồ mang theo; đồ dùng cá nhân; 持ち物に名前を書く",
+        "image": "/icons/vocab/backpack.svg",
+        "audio": null
+      },
+      {
+        "id": "word-55",
+        "jp": "じぜん",
+        "kanji": "事前",
+        "romaji": "jizen",
+        "vi": "trước (khi việc gì diễn ra); 事前に申し込む、事前予約",
+        "audio": null
+      },
+      {
+        "id": "word-56",
+        "jp": "ひっちゃく",
+        "kanji": "必着",
+        "romaji": "hicchaku",
+        "vi": "phải đến nơi (trước hạn); 十日必着: thư phải đến chậm nhất ngày mười",
+        "audio": null
+      },
+      {
+        "id": "word-57",
+        "jp": "けしいん",
+        "kanji": "消印",
+        "romaji": "keshiin",
+        "vi": "dấu bưu điện (ngày gửi); 当日{消印|けしいん}{有効|ゆうこう}: gửi trong ngày đó là được",
+        "image": "/icons/vocab/envelope.svg",
+        "audio": null
+      },
+      {
+        "id": "word-58",
+        "jp": "まんいん",
+        "kanji": "満員",
+        "romaji": "man'in",
+        "vi": "hết chỗ, đầy người; 満員電車、満員のため受付を{終了|しゅうりょう}します",
+        "audio": null
+      },
+      {
+        "id": "word-59",
+        "jp": "ようよやく",
+        "kanji": "要予約",
+        "romaji": "you yoyaku",
+        "vi": "cần đặt trước (cách viết ngắn trong thông báo)",
+        "audio": null
+      },
+      {
+        "id": "word-60",
+        "jp": "ずいじ",
+        "kanji": "随時",
+        "romaji": "zuiji",
+        "vi": "bất cứ lúc nào, tùy lúc; {随時|ずいじ}受け付けます",
+        "audio": null
+      },
+      {
+        "id": "word-61",
+        "jp": "がいとう",
+        "kanji": "該当",
+        "romaji": "gaitou",
+        "vi": "sự thuộc diện, phù hợp (với điều kiện); {該当|がいとう}する人、{該当|がいとう}する{欄|らん}",
+        "audio": null
+      },
+      {
+        "id": "word-62",
+        "jp": "きぼうしゃ",
+        "kanji": "希望者",
+        "romaji": "kibousha",
+        "vi": "người có nguyện vọng, người muốn (tham gia, nhận); {希望|きぼう}者は申し込むこと",
+        "audio": null
+      },
+      {
+        "id": "word-63",
+        "jp": "かくじ",
+        "kanji": "各自",
+        "romaji": "kakuji",
+        "vi": "mỗi người tự (làm); 昼食は{各自|かくじ}で用意すること",
+        "audio": null
+      },
+      {
+        "id": "word-64",
+        "jp": "じゅこう",
+        "kanji": "受講",
+        "romaji": "jukou",
+        "vi": "sự tham gia khóa học, nghe giảng; {受講|じゅこう}料、{講座|こうざ}を{受講|じゅこう}する",
+        "audio": null
+      },
+      {
+        "id": "word-65",
+        "jp": "げんそく",
+        "kanji": "原則",
+        "romaji": "gensoku",
+        "vi": "nguyên tắc; {原則|げんそく}として: về nguyên tắc (thường có ngoại lệ)",
+        "audio": null
+      },
+      {
+        "id": "word-66",
+        "jp": "いない",
+        "kanji": "以内",
+        "romaji": "inai",
+        "vi": "trong vòng (tính cả mốc đó); 十四日以内に{届|とど}け出る",
+        "audio": null
+      },
+      {
+        "id": "word-67",
+        "jp": "いこう",
+        "kanji": "以降",
+        "romaji": "ikou",
+        "vi": "từ … trở đi (tính cả mốc đó); 四月以降、午後五時以降",
+        "audio": null
+      },
+      {
+        "id": "word-68",
+        "jp": "ぜんじつ",
+        "kanji": "前日",
+        "romaji": "zenjitsu",
+        "vi": "ngày hôm trước (của một ngày đã nói); 試験の前日",
+        "audio": null
+      },
+      {
+        "id": "word-69",
+        "jp": "ふか",
+        "kanji": "不可",
+        "romaji": "fuka",
+        "vi": "không được, không thể (viết ngắn trong thông báo); 代理人{不可|ふか}、飲食{不可|ふか}",
+        "audio": null
+      },
+      {
+        "id": "word-70",
+        "jp": "よくじつ",
+        "kanji": "翌日",
+        "romaji": "yokujitsu",
+        "vi": "ngày hôm sau; 申し込みの{翌|よく}日に{連絡|れんらく}する",
+        "audio": null
+      },
+      {
+        "id": "word-71",
+        "jp": "よくげつ",
+        "kanji": "翌月",
+        "romaji": "yokugetsu",
+        "vi": "tháng sau (của một tháng đã nói); {翌|よく}月の末日まで",
+        "audio": null
+      },
+      {
+        "id": "word-72",
+        "jp": "まんりょう",
+        "kanji": "満了",
+        "romaji": "manryou",
+        "vi": "sự hết hạn, mãn hạn (hợp đồng, thời gian lưu trú); 在留期間の{満了|まんりょう}日",
+        "audio": null
+      },
+      {
+        "id": "word-73",
+        "jp": "すみやか",
+        "kanji": "速やか",
+        "romaji": "sumiyaka",
+        "vi": "nhanh chóng (văn viết); 速やかに{届|とど}け出てください",
+        "audio": null
+      },
+      {
+        "id": "word-74",
+        "jp": "おそくとも",
+        "kanji": "遅くとも",
+        "romaji": "osokutomo",
+        "vi": "muộn nhất là, chậm nhất là; 遅くとも三日前までに",
+        "audio": null
+      },
+      {
+        "id": "word-75",
+        "jp": "いぜん",
+        "kanji": "以前",
+        "romaji": "izen",
+        "vi": "trước đây; trước (mốc thời gian); 以前住んでいた町、三月以前",
+        "audio": null
+      },
+      {
+        "id": "word-76",
+        "jp": "みまん",
+        "kanji": "未満",
+        "romaji": "miman",
+        "vi": "dưới, chưa đến (không tính mốc đó); 十八歳未満 = 17 tuổi trở xuống",
+        "audio": null
+      },
+      {
+        "id": "word-77",
+        "jp": "ねんど",
+        "kanji": "年度",
+        "romaji": "nendo",
+        "vi": "năm tài chính, năm học (ở Nhật từ 1/4 đến 31/3); ２０２７年度",
+        "audio": null
+      },
+      {
+        "id": "word-78",
+        "jp": "げつまつ",
+        "kanji": "月末",
+        "romaji": "getsumatsu",
+        "vi": "cuối tháng; 月末までに{家賃|やちん}を払う",
+        "audio": null
+      },
+      {
+        "id": "word-79",
+        "jp": "へいじつ",
+        "kanji": "平日",
+        "romaji": "heijitsu",
+        "vi": "ngày thường (thứ hai đến thứ sáu, trừ ngày lễ); 平日の昼間",
+        "audio": null
+      },
+      {
+        "id": "word-80",
+        "jp": "しゅうじつ",
+        "kanji": "終日",
+        "romaji": "shuujitsu",
+        "vi": "suốt cả ngày; 終日{禁煙|きんえん}",
+        "audio": null
+      },
+      {
+        "id": "word-81",
+        "jp": "りょう",
+        "kanji": "寮",
+        "romaji": "ryou",
+        "vi": "ký túc xá; 学生{寮|りょう}、会社の{寮|りょう}",
+        "image": "/icons/vocab/bed.svg",
+        "audio": null
+      },
+      {
+        "id": "word-82",
+        "jp": "もんげん",
+        "kanji": "門限",
+        "romaji": "mongen",
+        "vi": "giờ giới nghiêm (giờ phải về); 門限は夜十一時だ",
+        "image": "/icons/vocab/alarm-clock.svg",
+        "audio": null
+      },
+      {
+        "id": "word-83",
+        "jp": "がいはく",
+        "kanji": "外泊",
+        "romaji": "gaihaku",
+        "vi": "sự ngủ qua đêm ở ngoài (không về nhà, về ký túc xá); {外泊届|がいはくとどけ}",
+        "audio": null
+      },
+      {
+        "id": "word-84",
+        "jp": "しょうとう",
+        "kanji": "消灯",
+        "romaji": "shoutou",
+        "vi": "sự tắt đèn (giờ đi ngủ ở ký túc xá, bệnh viện); {消灯|しょうとう}時間",
+        "audio": null
+      },
+      {
+        "id": "word-85",
+        "jp": "こしつ",
+        "kanji": "個室",
+        "romaji": "koshitsu",
+        "vi": "phòng riêng (một người); {寮|りょう}の部屋は全部{個室|こしつ}だ",
+        "audio": null
+      },
+      {
+        "id": "word-86",
+        "jp": "あいべや",
+        "kanji": "相部屋",
+        "romaji": "aibeya",
+        "vi": "ở chung phòng; phòng ở ghép; 二人で相部屋になる",
+        "audio": null
+      },
+      {
+        "id": "word-87",
+        "jp": "りょうひ",
+        "kanji": "寮費",
+        "romaji": "ryouhi",
+        "vi": "phí ký túc xá; {寮|りょう}費は毎月二十五日までに払う",
+        "audio": null
+      },
+      {
+        "id": "word-88",
+        "jp": "りょうせい",
+        "kanji": "寮生",
+        "romaji": "ryousei",
+        "vi": "sinh viên ở ký túc xá; {寮|りょう}生は全員参加すること",
+        "audio": null
+      },
+      {
+        "id": "word-89",
+        "jp": "かんりしつ",
+        "kanji": "管理室",
+        "romaji": "kanrishitsu",
+        "vi": "phòng quản lý (của tòa nhà, ký túc xá); {管理|かんり}室に{届|とど}ける",
+        "audio": null
+      },
+      {
+        "id": "word-90",
+        "jp": "たいきょ",
+        "kanji": "退去",
+        "romaji": "taikyo",
+        "vi": "sự rời đi, dọn ra (khỏi nhà, phòng); 部屋を退去する、退去の一か月前",
+        "audio": null
+      },
+      {
+        "id": "word-91",
+        "jp": "たちいり",
+        "kanji": "立ち入り",
+        "romaji": "tachiiri",
+        "vi": "sự đi vào (nơi bị quản lý); 立ち入り{禁止|きんし}: cấm vào",
+        "image": "/icons/vocab/no-entry.svg",
+        "audio": null
+      },
+      {
+        "id": "word-92",
+        "jp": "もちこみ",
+        "kanji": "持ち込み",
+        "romaji": "mochikomi",
+        "vi": "sự mang vào; 食べ物の持ち込みは{不可|ふか}",
+        "audio": null
+      },
+      {
+        "id": "word-93",
+        "jp": "かしだし",
+        "kanji": "貸し出し",
+        "romaji": "kashidashi",
+        "vi": "sự cho mượn; {掃除機|そうじき}の貸し出し",
+        "audio": null
+      },
+      {
+        "id": "word-94",
+        "jp": "きょうどう",
+        "kanji": "共同",
+        "romaji": "kyoudou",
+        "vi": "chung, cùng nhau; 共同キッチン、共同で使う",
+        "audio": null
+      },
+      {
+        "id": "word-95",
+        "jp": "むだん",
+        "kanji": "無断",
+        "romaji": "mudan",
+        "vi": "tự ý, không xin phép; 無断で{外泊|がいはく}する",
+        "audio": null
+      },
+      {
+        "id": "word-96",
+        "jp": "けいじ",
+        "kanji": "掲示",
+        "romaji": "keiji",
+        "vi": "sự dán thông báo; {掲示|けいじ}を見る、{玄関|げんかん}に{掲示|けいじ}する",
+        "audio": null
+      }
+    ],
+    "grammar": [
+      {
+        "id": "since-then-must",
+        "pattern": "〜以上(は)／〜からには",
+        "vi": "Một khi đã … thì phải …",
+        "explain": "Cách nối: V thể thường (行く、行った) + 以上(は)／からには; N, Na: Nである、Naである + 以上(は) (学生である以上). Nghĩa: vế trước là một sự thật hay một quyết định đã có (đã sống ở Nhật, đã nhận lời, đã vào ký túc xá); vế sau nói điều đương nhiên phải làm hay quyết tâm của người nói: 〜なければならない、〜べきだ、〜つもりだ、〜てください、〜はずだ. Vế sau không dùng cho một sự việc bình thường không mang ý trách nhiệm (日本に来た以上、雨が多い là sai). 以上(は) cứng, logic, hay gặp trong quy định và văn viết; からには mang sắc thái quyết tâm, hay dùng khi nói (やるからには、一番を目指す). Khác 〜から: から chỉ nêu lý do bình thường, không có ý \"đã … thì đương nhiên\". Khác 以上 chỉ số lượng: 三人以上 (từ ba người trở lên), đứng sau con số chứ không sau động từ.",
+        "examples": [
+          {
+            "jp": "この国で働く以上、{税金|ぜいきん}を払うのは国民と同じ{義務|ぎむ}だ。",
+            "vi": "Một khi đã làm việc ở nước này thì nộp thuế là nghĩa vụ giống như công dân.",
+            "audio": null
+          },
+          {
+            "jp": "引き受けたからには、途中でやめるわけにはいかない。",
+            "vi": "Một khi đã nhận lời thì không thể bỏ dở giữa chừng được.",
+            "audio": null
+          },
+          {
+            "jp": "{寮|りょう}に入ったからには、{寮|りょう}のルールに{従|したが}ってもらいます。",
+            "vi": "Một khi đã vào ký túc xá thì em phải theo nội quy của ký túc xá.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "written-instruction",
+        "pattern": "〜こと (chỉ thị)",
+        "vi": "Phải … (trong nội quy, thông báo)",
+        "explain": "Cách nối: V thể từ điển + こと (phải làm); Vない + こと (không được làm). Đứng ở cuối câu, cuối mục: {外泊|がいはく}するときは、{管理|かんり}室に{届|とど}けること. Nghĩa: chỉ thị, quy định, giống 〜なさい／〜てはいけない nhưng ngắn gọn, khách quan. Dùng trong nội quy, thông báo, hướng dẫn làm bài, lời giáo viên ghi trên bảng; người viết ở vị trí ra quy định. Không dùng khi nói với cấp trên hay khách hàng (với khách dùng 〜てください、〜ないでください). Khác 〜ことだ (bài 5): ことだ là lời khuyên của một người cho người nghe (早く寝ることだ), không phải quy định. Khác 〜ように (thông báo lịch sự): 遅れないようにしてください nhẹ nhàng hơn, còn 遅れないこと là quy định dứt khoát.",
+        "examples": [
+          {
+            "jp": "共同キッチンを使ったあとは、すぐに{片付|かたづ}けること。",
+            "vi": "Sau khi dùng bếp chung phải dọn dẹp ngay.",
+            "audio": null
+          },
+          {
+            "jp": "試験中は、{携帯|けいたい}電話の{電源|でんげん}を切っておくこと。",
+            "vi": "Trong giờ thi phải tắt nguồn điện thoại.",
+            "audio": null
+          },
+          {
+            "jp": "{消灯|しょうとう}時間のあとは、{廊下|ろうか}で大きな声を出さないこと。",
+            "vi": "Sau giờ tắt đèn không được nói to ở hành lang.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "regardless",
+        "pattern": "〜にかかわらず",
+        "vi": "Bất kể …, không phân biệt …",
+        "explain": "Cách nối: N + にかかわらず, với danh từ chứa nhiều khả năng: 天気、{年齢|ねんれい}、{国籍|こくせき}、性別、経験の{有無|うむ}、{結果|けっか}; hoặc một cặp trái nghĩa: 行く行かない、あるなし、晴雨 (参加するしないにかかわらず、経験のあるなしにかかわらず). Nghĩa: dù ở trường hợp nào trong các khả năng đó thì vế sau cũng không đổi. Không dùng với một giá trị cụ thể: 雨にかかわらず là sai, phải nói 天気にかかわらず (bất kể thời tiết) hay 雨にもかかわらず (mặc dù mưa). Khác 〜にもかかわらず (bài 13): にもかかわらず nói \"mặc dù\" một sự thật đã có rồi kết quả trái dự đoán; にかかわらず nói \"không phụ thuộc vào\" các khả năng. 〜を問わず cũng có nghĩa gần như vậy, hay đi với {年齢|ねんれい}、{国籍|こくせき}、経験. Dùng nhiều trong thông báo, quy định; khi nói thường dùng 〜に関係なく.",
+        "examples": [
+          {
+            "jp": "区の日本語教室は、{国籍|こくせき}にかかわらず、区内に住んでいる人ならだれでも利用できます。",
+            "vi": "Lớp tiếng Nhật của quận thì bất kể quốc tịch, ai sống trong quận cũng dùng được.",
+            "audio": null
+          },
+          {
+            "jp": "説明会に出席するしないにかかわらず、申込書は十日までに出してください。",
+            "vi": "Dù có dự buổi giải thích hay không, hãy nộp đơn đăng ký trước ngày mười.",
+            "audio": null
+          },
+          {
+            "jp": "{寮|りょう}費は、部屋の広さにかかわらず、毎月同じです。",
+            "vi": "Phí ký túc xá tháng nào cũng như nhau, không phụ thuộc vào phòng rộng hay hẹp.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "cannot-be-helped",
+        "pattern": "〜ても仕方がない",
+        "vi": "Dù … cũng đành chịu, cũng là đương nhiên",
+        "explain": "Cách nối: Vて／Aくて／Naで／Nで + も仕方がない (thân mật: 〜ても仕方ない、〜てもしょうがない). Có hai cách dùng. (1) Việc không hay ở vế trước là đương nhiên, phải chấp nhận, vì có lý do rõ ràng (thường là lỗi của chính người đó): {規則|きそく}を破ったのだから、注意されても仕方がない. (2) Có làm … cũng vô ích, không giải quyết được gì: 今さら{後悔|こうかい}しても仕方がない. Khác hẳn 〜て仕方がない (bài 14): chỉ thiếu も nhưng nghĩa là cảm xúc mạnh không chịu nổi (心配で仕方がない). Hãy nhìn も: có も là \"đành chịu, vô ích\", không có も là \"… quá\". Dùng khi nói và viết; 仕方がない trang trọng hơn しょうがない.",
+        "examples": [
+          {
+            "jp": "期限を一か月も過ぎていたのだから、{申請|しんせい}を断られても仕方がない。",
+            "vi": "Đã quá hạn những một tháng nên bị từ chối đơn cũng là đương nhiên.",
+            "audio": null
+          },
+          {
+            "jp": "もう{締|し}め切られてしまったことを、今さら{悔|く}やんでも仕方がない。",
+            "vi": "Đã hết hạn nộp rồi, bây giờ có tiếc cũng chẳng ích gì.",
+            "audio": null
+          },
+          {
+            "jp": "初めての手続きなんだから、少し時間がかかってもしょうがないよ。",
+            "vi": "Thủ tục lần đầu mà, mất thời gian một chút cũng phải thôi.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "not-impossible",
+        "pattern": "〜ないことはない",
+        "vi": "Không phải là không …",
+        "explain": "Cách nối: Vない／Aくない／Naでない／Nでない + ことはない (cũng nói 〜ないこともない, nhẹ hơn một chút). Nghĩa: phủ định của phủ định, \"có thể …, cũng được …\" nhưng không tích cực, không chắc chắn, thường có vế sau nêu điều kiện hay điểm khó: 行けないことはないが、少し遠い. Hay dùng để trả lời lưỡng lự. Khác 〜ことはない (bài 5): Vる + ことはない là \"không cần …\" (心配することはない), còn ở mẫu này phía trước là thể ない. Khác 〜わけではない (bài 10): わけではない phủ định một kết luận người nghe có thể nghĩ ({嫌|きら}いなわけではない), còn ないことはない thừa nhận khả năng một cách miễn cưỡng. Dùng chủ yếu khi nói.",
+        "examples": [
+          {
+            "jp": "この書類、日本語で書けないことはないですが、少し時間がかかります。",
+            "vi": "Giấy tờ này không phải là tôi không viết được bằng tiếng Nhật, nhưng sẽ mất chút thời gian.",
+            "audio": null
+          },
+          {
+            "jp": "A：明日の説明会、出られる？　B：出られないことはないけど、アルバイトを休まなきゃならないんだ。",
+            "vi": "A: Buổi giải thích ngày mai cậu dự được không? B: Không phải là không dự được, nhưng tớ sẽ phải nghỉ làm thêm.",
+            "audio": null
+          },
+          {
+            "jp": "{寮|りょう}の食事は、おいしくないこともないが、毎日同じようなメニューだ。",
+            "vi": "Đồ ăn ở ký túc xá không phải là không ngon, nhưng ngày nào thực đơn cũng na ná nhau.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "even-supposing",
+        "pattern": "〜としても",
+        "vi": "Dù giả sử … thì cũng …",
+        "explain": "Cách nối: V, A thể thường + としても; N, Na: Nだ、Naだ + としても (理由があったとしても、本当だとしても). Hay đi với たとえ: たとえ〜としても. Nghĩa: giả sử điều ở vế trước là thật (hay đã xảy ra), thì vế sau vẫn không thay đổi, thường trái với điều người ta mong đợi: 今から急いだとしても、間に合わないだろう. Khác 〜としたら／〜とすれば (bài 14): としたら giả định rồi nói kết quả tự nhiên theo giả định đó (本当だとしたら、大変だ), vế sau không đối lập; としても thì vế sau đi ngược lại. Khác 〜ても: ても dùng rộng, cho cả điều kiện có thật lẫn giả định (雨が降っても行く); としても nhấn mạnh \"cứ cho là … đi\", hay dùng với điều chưa chắc hay khó xảy ra. Dùng cả khi nói và viết.",
+        "examples": [
+          {
+            "jp": "たとえ{寮|りょう}の{規則|きそく}を知らなかったとしても、違反したことに変わりはない。",
+            "vi": "Dù giả sử không biết nội quy ký túc xá thì việc đã vi phạm vẫn không thay đổi.",
+            "audio": null
+          },
+          {
+            "jp": "今から区役所へ行ったとしても、窓口はもう閉まっているだろう。",
+            "vi": "Giả sử bây giờ đi đến ủy ban quận thì chắc quầy cũng đã đóng cửa rồi.",
+            "audio": null
+          },
+          {
+            "jp": "忙しかったとしても、{連絡|れんらく}ぐらいはするべきだったと思う。",
+            "vi": "Tôi nghĩ dù có bận thì ít nhất cũng nên liên lạc.",
+            "audio": null
+          }
+        ]
+      }
+    ],
+    "slides": [
+      {
+        "id": "title",
+        "type": "title",
+        "jp": "{第|だい}１５{課|か}　{規則|きそく}と{手続|てつづ}き（{復習|ふくしゅう}１）",
+        "vi": "Bài 15 · Quy định và thủ tục (ôn tập 1)"
+      },
+      {
+        "id": "office-1",
+        "type": "vocab",
+        "refs": ["word-1", "word-2", "word-3", "word-4", "word-5", "word-6", "word-7", "word-8"]
+      },
+      {
+        "id": "office-2",
+        "type": "vocab",
+        "refs": [
+          "word-9",
+          "word-10",
+          "word-11",
+          "word-12",
+          "word-13",
+          "word-14",
+          "word-15",
+          "word-16"
+        ]
+      },
+      {
+        "id": "rules-1",
+        "type": "vocab",
+        "refs": [
+          "word-17",
+          "word-18",
+          "word-19",
+          "word-20",
+          "word-21",
+          "word-22",
+          "word-23",
+          "word-24"
+        ]
+      },
+      {
+        "id": "rules-2",
+        "type": "vocab",
+        "refs": [
+          "word-25",
+          "word-26",
+          "word-27",
+          "word-28",
+          "word-29",
+          "word-30",
+          "word-31",
+          "word-32"
+        ]
+      },
+      {
+        "id": "forms-1",
+        "type": "vocab",
+        "refs": [
+          "word-33",
+          "word-34",
+          "word-35",
+          "word-36",
+          "word-37",
+          "word-38",
+          "word-39",
+          "word-40"
+        ]
+      },
+      {
+        "id": "forms-2",
+        "type": "vocab",
+        "refs": [
+          "word-41",
+          "word-42",
+          "word-43",
+          "word-44",
+          "word-45",
+          "word-46",
+          "word-47",
+          "word-48"
+        ]
+      },
+      {
+        "id": "notice-1",
+        "type": "vocab",
+        "refs": [
+          "word-49",
+          "word-50",
+          "word-51",
+          "word-52",
+          "word-53",
+          "word-54",
+          "word-55",
+          "word-56"
+        ]
+      },
+      {
+        "id": "notice-2",
+        "type": "vocab",
+        "refs": [
+          "word-57",
+          "word-58",
+          "word-59",
+          "word-60",
+          "word-61",
+          "word-62",
+          "word-63",
+          "word-64"
+        ]
+      },
+      {
+        "id": "limits-1",
+        "type": "vocab",
+        "refs": [
+          "word-65",
+          "word-66",
+          "word-67",
+          "word-68",
+          "word-69",
+          "word-70",
+          "word-71",
+          "word-72"
+        ]
+      },
+      {
+        "id": "limits-2",
+        "type": "vocab",
+        "refs": [
+          "word-73",
+          "word-74",
+          "word-75",
+          "word-76",
+          "word-77",
+          "word-78",
+          "word-79",
+          "word-80"
+        ]
+      },
+      {
+        "id": "dorm-1",
+        "type": "vocab",
+        "refs": [
+          "word-81",
+          "word-82",
+          "word-83",
+          "word-84",
+          "word-85",
+          "word-86",
+          "word-87",
+          "word-88"
+        ]
+      },
+      {
+        "id": "dorm-2",
+        "type": "vocab",
+        "refs": [
+          "word-89",
+          "word-90",
+          "word-91",
+          "word-92",
+          "word-93",
+          "word-94",
+          "word-95",
+          "word-96"
+        ]
+      },
+      {
+        "id": "kanji",
+        "type": "table",
+        "title": "Kanji của bài (1/2)",
+        "columns": ["Chữ và âm Hán Việt", "Từ", "Cách đọc"],
+        "rows": [
+          ["違 · Vi", "違う、間違える、違反", "ちがう、まちがえる、いはん"],
+          ["処 · Xử, Xứ", "処分、処理、対処", "しょぶん、しょり、たいしょ"],
+          ["局 · Cục", "薬局、放送局、事務局", "やっきょく、ほうそうきょく、じむきょく"],
+          ["関 · Quan", "関係、関心、関する", "かんけい、かんしん、かんする"],
+          ["必 · Tất", "必要、必ず、必着", "ひつよう、かならず、ひっちゃく"],
+          ["要 · Yếu", "必要、重要、要る、要予約", "ひつよう、じゅうよう、いる、ようよやく"],
+          ["約 · Ước", "予約、約束、規約、約", "よやく、やくそく、きやく、やく"]
+        ]
+      },
+      {
+        "id": "kanji-2",
+        "type": "table",
+        "title": "Kanji của bài (2/2)",
+        "columns": ["Chữ và âm Hán Việt", "Từ", "Cách đọc"],
+        "rows": [
+          ["留 · Lưu", "留学、在留、留守", "りゅうがく、ざいりゅう、るす"],
+          ["退 · Thoái", "退去、退院、早退", "たいきょ、たいいん、そうたい"],
+          ["現 · Hiện", "現在、現住所、現金", "げんざい、げんじゅうしょ、げんきん"],
+          ["満 · Mãn", "満員、満足、未満、満たす", "まんいん、まんぞく、みまん、みたす"],
+          ["数 · Số", "数、数字、人数、手数料", "かず、すうじ、にんずう、てすうりょう"],
+          ["位 · Vị", "位置、単位、一位", "いち、たんい、いちい"],
+          ["寄 · Ký", "寄る、寄付、最寄り", "よる、きふ、もより"]
+        ]
+      },
+      {
+        "id": "slide-since-then-must",
+        "type": "grammar",
+        "ref": "since-then-must"
+      },
+      {
+        "id": "example-since-then-must",
+        "type": "example",
+        "ref": "since-then-must",
+        "reveal": true
+      },
+      {
+        "id": "slide-written-instruction",
+        "type": "grammar",
+        "ref": "written-instruction"
+      },
+      {
+        "id": "example-written-instruction",
+        "type": "example",
+        "ref": "written-instruction",
+        "reveal": true
+      },
+      {
+        "id": "slide-regardless",
+        "type": "grammar",
+        "ref": "regardless"
+      },
+      {
+        "id": "example-regardless",
+        "type": "example",
+        "ref": "regardless",
+        "reveal": true
+      },
+      {
+        "id": "slide-cannot-be-helped",
+        "type": "grammar",
+        "ref": "cannot-be-helped"
+      },
+      {
+        "id": "example-cannot-be-helped",
+        "type": "example",
+        "ref": "cannot-be-helped",
+        "reveal": true
+      },
+      {
+        "id": "slide-not-impossible",
+        "type": "grammar",
+        "ref": "not-impossible"
+      },
+      {
+        "id": "example-not-impossible",
+        "type": "example",
+        "ref": "not-impossible",
+        "reveal": true
+      },
+      {
+        "id": "slide-even-supposing",
+        "type": "grammar",
+        "ref": "even-supposing"
+      },
+      {
+        "id": "example-even-supposing",
+        "type": "example",
+        "ref": "even-supposing",
+        "reveal": true
+      },
+      {
+        "id": "contrast",
+        "type": "table",
+        "title": "Phân biệt các mẫu dễ nhầm",
+        "columns": ["Mẫu", "Ý chính", "Cách nối, sắc thái", "Ví dụ"],
+        "rows": [
+          [
+            "〜以上(は)",
+            "Một khi đã … thì đương nhiên phải …",
+            "V thể thường, Nである; cứng, logic, hay gặp trong quy định",
+            "学生である以上、{授業|じゅぎょう}には出るべきだ。"
+          ],
+          [
+            "〜からには",
+            "Một khi đã … thì quyết …",
+            "V thể thường; nhấn quyết tâm, hay dùng khi nói",
+            "やるからには、一番になりたい。"
+          ],
+          [
+            "〜こと (cuối câu)",
+            "Quy định: phải … / không được …",
+            "Vる・Vない + こと; nội quy, thông báo, không dùng với cấp trên",
+            "九時までに戻ること。"
+          ],
+          [
+            "〜ことだ (bài 5)",
+            "Lời khuyên: nên …",
+            "Người nói khuyên người nghe",
+            "毎日少しずつ{練習|れんしゅう}することだ。"
+          ],
+          [
+            "〜にかかわらず",
+            "Không phụ thuộc vào … (nhiều khả năng)",
+            "N chứa nhiều khả năng; cặp する・しない",
+            "天気にかかわらず、行います。"
+          ],
+          [
+            "〜にもかかわらず (bài 13)",
+            "Mặc dù … (một sự thật đã có)",
+            "Kết quả trái dự đoán",
+            "注意したにもかかわらず、また遅刻した。"
+          ],
+          [
+            "〜ても仕方がない",
+            "… cũng đành chịu; có … cũng vô ích",
+            "Có も; Vても、Aくても",
+            "遅刻したら、怒られても仕方がない。"
+          ],
+          [
+            "〜て仕方がない (bài 14)",
+            "… quá, không chịu nổi",
+            "Không có も; chỉ cảm xúc, cảm giác",
+            "心配で仕方がない。"
+          ],
+          [
+            "〜ないことはない",
+            "Không phải là không … (miễn cưỡng)",
+            "Trước là thể ない; hay có けど、が theo sau",
+            "食べられないことはないが、好きではない。"
+          ],
+          ["〜ことはない (bài 5)", "Không cần …", "Trước là thể từ điển", "心配することはない。"],
+          [
+            "〜としても",
+            "Giả sử … thì vẫn … (vế sau ngược lại)",
+            "Hay đi với たとえ",
+            "急いだとしても、間に合わない。"
+          ],
+          [
+            "〜としたら (bài 14)",
+            "Giả sử … thì … (kết quả tự nhiên)",
+            "Vế sau: phán đoán, ý định, câu hỏi",
+            "本当だとしたら、大変だ。"
+          ]
+        ]
+      },
+      {
+        "id": "reading-dorm",
+        "type": "note",
+        "title": "Đọc nội quy ký túc xá: việc phải làm và việc bị cấm",
+        "body": "さくらハウス　{寮|りょう}生のきまり\n１　門限は午後十一時。遅れる場合は、午後九時までに{管理|かんり}室に電話すること。\n２　{外泊|がいはく}するときは、前日までに{管理|かんり}室に{外泊届|がいはくとどけ}を出すこと。\n３　部屋に友人を{泊|と}めないこと。来客は午後八時まで、一{階|かい}の共同ラウンジのみ利用できる。\n４　ごみは、決められた曜日の朝八時までに出すこと。\n５　共同キッチンは午後十時まで。使ったあとは{各自|かくじ}で{片付|かたづ}けること。\n６　{寮|りょう}内は終日{禁煙|きんえん}。\n※{規則|きそく}を守らない場合は、注意のあと、退{寮|りょう}処分になることがある。\n※{掃除機|そうじき}は、{管理|かんり}室で貸し出している（午前九時〜午後五時）。\n\nVề muộn thì phải làm gì, trước mấy giờ? Muốn ngủ ở ngoài thì sao? Bạn đến chơi được gặp ở đâu, đến mấy giờ? Không giữ nội quy thì có thể bị gì?"
+      },
+      {
+        "id": "reading-renewal",
+        "type": "note",
+        "title": "Đọc thông báo của trường: gia hạn thời gian lưu trú",
+        "body": "在留期間の更新について\n　在留カードの在留期間が２０２７年４月中に終わる学生は、更新の手続きが必要です。学校がまとめて出入国在留{管理|かんり}局に{申請|しんせい}しますので、次のものを持って、２月１２日（金）までに事務室に来てください。\n・パスポートと在留カード（コピーをとって、その場でお返しします）\n・写真１{枚|まい}（{縦|たて}４cm×横３cm、３か月以内にとったもの）\n・{申請|しんせい}書（事務室でもらって、必要{事項|じこう}を記入すること）\n　在学{証明書|しょうめいしょ}と、出席・{成績|せいせき}の{証明書|しょうめいしょ}は、学校で用意します。手数料は、新しい在留カードを受け取るときに払います。\n　期限を過ぎた場合は、学校でまとめて{申請|しんせい}することはできません。{各自|かくじ}で{入管|にゅうかん}へ行くことになるので、注意すること。\n\nAi phải làm thủ tục? Phải mang gì, đến đâu, trước ngày nào? Trường chuẩn bị giấy gì? Lệ phí trả khi nào? Quá hạn thì sao?"
+      },
+      {
+        "id": "reading-visa",
+        "type": "note",
+        "title": "Đọc bài viết: lần gia hạn thẻ cư trú đầu tiên",
+        "body": "　日本に来て四年になる。在留カードの更新は、もう三回目だ。\n　一回目は、会社の書類をそろえて{入管|にゅうかん}へ行ったが、窓口で「この{証明書|しょうめいしょ}は、三か月以内に発行されたものでなければなりません」と言われた。持っていったのは、半年前のものだったのだ。次の週に、また会社を休んで行くことになった。①自分で確かめなかったのだから、二回行くことになっても仕方がない。そう思った。\n　それからは、期限の三か月前になったら、{入管|にゅうかん}のホームページで必要な書類を確かめて、リストを作るようにしている。数年前から、マイナンバーカードがあれば、オンラインでも{申請|しんせい}できるようになって、ずいぶん楽になった。オンラインになったとしても、自分で確かめることの大切さは変わらない。\n\nLần đầu, vì sao anh Tân phải đến {入管|にゅうかん} hai lần? Câu ① nói cảm xúc gì? Bây giờ anh ấy làm thế nào? Điều gì đã thay đổi, điều gì vẫn như cũ?"
+      },
+      {
+        "id": "reading-docs",
+        "type": "table",
+        "title": "みどり区役所　主な手続きと必要なもの",
+        "columns": ["手続き", "いつまでに", "本人が来るとき", "代理人が来るとき", "手数料"],
+        "rows": [
+          [
+            "{転入届|てんにゅうとどけ}（ほかの市区町村から引っ越してきたとき）",
+            "住み始めた日から１４日以内",
+            "本人確認書類、転出{証明書|しょうめいしょ}（外国人は在留カードも）",
+            "{委任状|いにんじょう}、代理人の本人確認書類",
+            "無料"
+          ],
+          [
+            "{転出届|てんしゅつとどけ}（ほかの市区町村へ引っ越すとき）",
+            "引っ越す日の１４日前から、引っ越した日のあと１４日以内まで",
+            "本人確認書類（外国人は在留カード）",
+            "{委任状|いにんじょう}、代理人の本人確認書類",
+            "無料"
+          ],
+          [
+            "{住民票|じゅうみんひょう}の写し",
+            "いつでも",
+            "本人確認書類",
+            "{委任状|いにんじょう}、代理人の本人確認書類",
+            "１通３００円"
+          ],
+          [
+            "{印鑑|いんかん}{登録|とうろく}",
+            "いつでも",
+            "{登録|とうろく}する{印鑑|いんかん}、顔写真のある本人確認書類",
+            "{委任状|いにんじょう}（{登録|とうろく}は後日。区から本人に送る書類を、代理人がもう一度持ってくること）",
+            "無料"
+          ]
+        ]
+      },
+      {
+        "id": "reading-docs-notes",
+        "type": "note",
+        "title": "Đọc bảng hướng dẫn: ghi chú",
+        "body": "・本人確認書類：在留カード、マイナンバーカード、{運転免許証|うんてんめんきょしょう}、パスポートなど。\n・{印鑑|いんかん}{登録|とうろく}以外の手続きは、同じ{世帯|せたい}の人が来る場合、{委任状|いにんじょう}はいりません。\n・マイナンバーカードを使ってオンラインで{転出届|てんしゅつとどけ}をした人は、転出{証明書|しょうめいしょ}はいりません。\n・受付時間：平日８:３０〜１７:１５。{第|だい}２・{第|だい}４土曜日の９:００〜１２:００は、{住民票|じゅうみんひょう}の写しの交付だけできます。\n・{住民票|じゅうみんひょう}の写しは、マイナンバーカードがあれば、コンビニでも取れます（１通２００円、毎日６:３０〜２３:００）。\n\nTìm trong bảng: chuyển đến quận thì nộp giấy gì, trong bao lâu, mang gì? Nhờ bạn lấy phiếu cư trú hộ thì bạn phải mang gì, mất bao nhiêu tiền? Thứ bảy làm được thủ tục nào?"
+      },
+      {
+        "id": "dialogue",
+        "type": "dialogue",
+        "title": "Ở ủy ban quận: nộp giấy báo chuyển đến",
+        "reveal": false,
+        "lines": [
+          {
+            "speaker": "係員",
+            "jp": "次の方、どうぞ。今日はどのようなご用件ですか。",
+            "vi": "Mời người tiếp theo. Hôm nay anh chị cần làm việc gì ạ?"
+          },
+          {
+            "speaker": "リン",
+            "jp": "先週引っ越してきたので、転入の{届|とど}け出をしたいんですが。",
+            "vi": "Tuần trước tôi chuyển đến đây nên muốn nộp giấy báo chuyển đến."
+          },
+          {
+            "speaker": "係員",
+            "jp": "では、この用紙に必要{事項|じこう}を記入してください。在留カードと転出{証明書|しょうめいしょ}はお持ちですか。",
+            "vi": "Vậy chị hãy điền các mục cần thiết vào tờ này. Chị có mang thẻ cư trú và giấy chứng nhận chuyển đi không?"
+          },
+          {
+            "speaker": "リン",
+            "jp": "はい、これです。……あの、この「{世帯|せたい}主」の{欄|らん}には、だれの名前を書けばいいですか。",
+            "vi": "Vâng, đây ạ. … À, ô \"chủ hộ\" này thì tôi viết tên ai ạ?"
+          },
+          {
+            "speaker": "係員",
+            "jp": "お一人でお住まいでしたら、リンさんご{自身|じしん}が{世帯|せたい}主ですので、ご自分のお名前をお書きください。",
+            "vi": "Nếu chị sống một mình thì chính chị là chủ hộ, nên chị hãy viết tên mình vào."
+          },
+          {
+            "speaker": "リン",
+            "jp": "分かりました。それから、{住民票|じゅうみんひょう}の写しも一通ほしいんですが、すぐもらえますか。",
+            "vi": "Tôi hiểu rồi. Ngoài ra tôi muốn lấy một bản sao phiếu cư trú, có lấy ngay được không ạ?"
+          },
+          {
+            "speaker": "係員",
+            "jp": "{届|とど}け出のあとで、三十分ほどお待ちいただくことになります。",
+            "vi": "Sau khi nộp giấy báo thì chị sẽ phải chờ khoảng ba mươi phút."
+          },
+          {
+            "speaker": "リン",
+            "jp": "午後から{授業|じゅぎょう}があるんですが……。待てないことはないので、待ちます。",
+            "vi": "Chiều nay tôi có giờ học… Nhưng không phải là không chờ được, nên tôi sẽ chờ."
+          }
+        ]
+      },
+      {
+        "id": "dialogue-dorm",
+        "type": "dialogue",
+        "title": "Về muộn giờ giới nghiêm: nói chuyện với quản lý ký túc xá",
+        "reveal": false,
+        "lines": [
+          {
+            "speaker": "管理人",
+            "jp": "ナムさん、ゆうべは門限を一時間も過ぎて帰ってきたね。",
+            "vi": "Nam này, tối qua cháu về muộn những một tiếng so với giờ giới nghiêm nhỉ."
+          },
+          {
+            "speaker": "ナム",
+            "jp": "すみません。アルバイトが長引いて、電車も遅れてしまって……。",
+            "vi": "Cháu xin lỗi. Việc làm thêm kéo dài, tàu lại còn bị trễ nữa…"
+          },
+          {
+            "speaker": "管理人",
+            "jp": "遅れるときは、九時までに電話すること。入{寮|りょう}のときに説明したでしょう？",
+            "vi": "Khi về muộn thì phải gọi điện trước chín giờ. Lúc vào ký túc xá bác đã giải thích rồi mà?"
+          },
+          {
+            "speaker": "ナム",
+            "jp": "はい……。でも、電話をしたとしても、門限は変わらないんですよね？",
+            "vi": "Vâng… Nhưng dù có gọi điện thì giờ giới nghiêm cũng không thay đổi phải không ạ?"
+          },
+          {
+            "speaker": "管理人",
+            "jp": "それはそうだけど、{連絡|れんらく}があれば、こっちは心配しないで済むからね。理由にかかわらず、{連絡|れんらく}なしの遅刻が三回になると、警告を出すことになっているんだよ。",
+            "vi": "Thì đúng vậy, nhưng có liên lạc thì bác không phải lo. Bất kể lý do gì, về muộn không báo đủ ba lần là sẽ bị cảnh cáo đấy."
+          },
+          {
+            "speaker": "ナム",
+            "jp": "そうなんですか。{連絡|れんらく}しなかったんですから、注意されても仕方がないです。",
+            "vi": "Ra vậy ạ. Cháu đã không liên lạc nên bị nhắc nhở cũng là đương nhiên."
+          },
+          {
+            "speaker": "管理人",
+            "jp": "{寮|りょう}に住む以上、みんなが気持ちよく暮らせるように、{規則|きそく}は守ってほしいんだ。",
+            "vi": "Đã sống ở ký túc xá thì bác mong cháu giữ nội quy để mọi người đều sống thoải mái."
+          },
+          {
+            "speaker": "ナム",
+            "jp": "はい。これからは、遅れるときは必ず{連絡|れんらく}します。",
+            "vi": "Vâng. Từ giờ khi về muộn cháu nhất định sẽ báo ạ."
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "type": "quiz",
+        "ref": "u15-grammar-written-instruction"
+      },
+      {
+        "id": "quiz-even-supposing",
+        "type": "quiz",
+        "ref": "u15-grammar-even-supposing"
+      },
+      {
+        "id": "quiz-review",
+        "type": "quiz",
+        "ref": "u15-review-despite"
+      },
+      {
+        "id": "listening",
+        "type": "note",
+        "title": "Nghe: giấy tờ gia hạn, đơn bị trả lại, xin ngủ ở ngoài và lời đáp ở quầy",
+        "body": "Ở bài này, câu nghe xoay quanh việc gọi điện hỏi giấy tờ gia hạn thẻ cư trú, một lá đơn bị gửi trả, việc xin quản lý ký túc xá cho ngủ ở ngoài và lời nhân viên ở quầy. Khi nghe danh sách giấy tờ, gạch đi những thứ người nói đã có (もう用意しました、そろえてくれました) và chờ thứ còn thiếu (それから、…も必要です). Khi nghe lý do, loại dần những lý do bị phủ định (ううん、…／…はいらないの) rồi chờ câu bắt đầu bằng 実は….\n\nỞ đề N3, {課題|かだい}理解 hỏi việc làm trước tiên, nên chú ý まず và thứ tự; ポイント理解 hỏi lý do; 発話表現 chọn câu đúng vai: người xin phép nói 〜たいんですが, không nhờ người khác làm thay; {即時応答|そくじおうとう} nhận ra lời nhờ lịch sự ご記入いただけますか là \"xin vui lòng ghi\" chứ không phải \"gọi điện\".",
+        "teacherNotes": "Bài có 4 câu nghe N3 (課題理解, ポイント理解, 発話表現, 即時応答). Kịch bản ở content/listening/n3-units.json; chép vào bài sau khi đã tạo audio. Bài 15 là bài ôn 1: câu hỏi gắn nhãn review ôn ngữ pháp bài 9–14 (〜とのことだ, 〜にしたがって, 〜に比べて, 〜にもかかわらず)."
+      }
+    ],
+    "questions": [
+      {
+        "id": "u15-reading-ihan",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "{寮|りょう}の{規則|きそく}に[[違反]]した場合は、退{寮|りょう}になることもある。",
+        "options": ["いはん", "いばん", "いほん", "えはん"],
+        "answer": [0],
+        "explain": "違反（いはん）: vi phạm. 違 đọc âm On い (âm Kun là 違う: ちがう); 反 đọc はん như trong 反対 (はんたい). Câu: Trường hợp vi phạm nội quy ký túc xá thì cũng có khi bị buộc rời ký túc xá. いばん thêm dấu đục; いほん đọc sai 反; えはん đọc sai 違.",
+        "points": 1,
+        "tags": ["n3-unit-15", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u15-reading-shobun",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "引っ越しの前に、使わなくなった家具を[[処分]]した。",
+        "options": ["しょうぶん", "しょふん", "しょぶん", "じょぶん"],
+        "answer": [2],
+        "explain": "処分（しょぶん）: xử lý, vứt bỏ (đồ). 処 đọc しょ (âm ngắn), 分 đọc ぶん (có dấu đục) như trong 自分 (じぶん). Câu: Trước khi chuyển nhà, tôi đã bỏ đi những đồ đạc không dùng nữa. しょうぶん thêm trường âm; しょふん thiếu dấu đục; じょぶん thêm dấu đục ở しょ.",
+        "points": 1,
+        "tags": ["n3-unit-15", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u15-reading-taikyo",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "アパートを[[退去]]するときは、一か月前までに{連絡|れんらく}すること。",
+        "options": ["たいきょう", "たいきょ", "たいさ", "だいきょ"],
+        "answer": [1],
+        "explain": "退去（たいきょ）: dọn ra, rời khỏi (nhà, phòng). 退 đọc たい, 去 đọc きょ (âm ngắn) như trong 去年 (きょねん). Câu: Khi dọn ra khỏi căn hộ phải báo trước ít nhất một tháng. たいきょう thêm trường âm; たいさ lấy âm Kun của 去る (さる); だいきょ thêm dấu đục ở たい.",
+        "points": 1,
+        "tags": ["n3-unit-15", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u15-reading-genjuusho",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "用紙の上の{欄|らん}に、[[現住所]]と電話番号を書いてください。",
+        "options": ["げんじゅしょ", "けんじゅうしょ", "げんすみしょ", "げんじゅうしょ"],
+        "answer": [3],
+        "explain": "現住所（げんじゅうしょ）: địa chỉ hiện tại. 現 đọc げん như trong 現在 (げんざい); 住所 đọc じゅうしょ. Câu: Hãy viết địa chỉ hiện tại và số điện thoại vào ô phía trên của tờ mẫu. げんじゅしょ thiếu trường âm ở じゅう; けんじゅうしょ thiếu dấu đục ở げん; げんすみしょ lấy âm Kun của 住む (すむ), không có từ này.",
+        "points": 1,
+        "tags": ["n3-unit-15", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u15-reading-mitasu",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "このプログラムに申し込むには、次の{条件|じょうけん}を[[満たして]]いなければならない。",
+        "options": ["みちて", "みたして", "まんたして", "ためして"],
+        "answer": [1],
+        "explain": "満たす（みたす）: đáp ứng, thỏa mãn (điều kiện); {条件|じょうけん}を満たす → 満たして. Câu: Để đăng ký chương trình này phải đáp ứng các điều kiện sau. みちて là cách đọc của 満ちて (満ちる: đầy), phần okurigana khác; まんたして ghép âm On まん với たす, không có từ này; ためして là 試して (thử).",
+        "points": 1,
+        "tags": ["n3-unit-15", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u15-reading-yoru",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "学校の帰りに区役所に[[寄って]]、{住民票|じゅうみんひょう}をもらってきた。",
+        "options": ["よって", "きって", "いって", "かえって"],
+        "answer": [0],
+        "explain": "寄る（よる）: ghé qua; 区役所に寄る → 寄って. Câu: Trên đường đi học về, tôi ghé ủy ban quận lấy phiếu cư trú. きって có âm き giống âm On của 寄 (寄付: きふ) nhưng 寄って không đọc như vậy; いって là 行って; かえって là 帰って. Cả hai từ này đều không viết bằng 寄.",
+        "points": 1,
+        "tags": ["n3-unit-15", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u15-write-ichi",
+        "type": "choice",
+        "instruction": "問題２　＿＿＿のことばを漢字で書くとき、最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "地図で、区役所の[[いち]]を確かめてから出かけた。",
+        "options": ["位値", "立置", "位置", "位地"],
+        "answer": [2],
+        "explain": "いち = 位置: vị trí. 位 (Vị) = bộ nhân đứng 亻 + 立; 置 (Trí: đặt) như trong 置く. Câu: Tôi xem vị trí của ủy ban quận trên bản đồ rồi mới đi. 値 (Trị: giá trị, ね) và 地 (Địa) cũng đọc ち nhưng không phải 位置; 立 (Lập) thiếu bộ 亻.",
+        "points": 1,
+        "tags": ["n3-unit-15", "jlpt:n3", "orthography"]
+      },
+      {
+        "id": "u15-write-kankei",
+        "type": "choice",
+        "instruction": "問題２　＿＿＿のことばを漢字で書くとき、最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "この書類は、今回の手続きとは[[かんけい]]がない。",
+        "options": ["関係", "開係", "間係", "関系"],
+        "answer": [0],
+        "explain": "かんけい = 関係: quan hệ, liên quan. 関 (Quan) có cổng 門 với phần bên trong khác 開 (Khai: mở, あける); 間 (Gian, あいだ) cũng đọc かん nhưng nghĩa khác; 係 (Hệ) có bộ nhân đứng 亻, 系 thiếu bộ đó. Câu: Giấy tờ này không liên quan đến thủ tục lần này.",
+        "points": 1,
+        "tags": ["n3-unit-15", "jlpt:n3", "orthography"]
+      },
+      {
+        "id": "u15-write-suuji",
+        "type": "choice",
+        "instruction": "問題２　＿＿＿のことばを漢字で書くとき、最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "生年月日は、[[すうじ]]で書いてください。",
+        "options": ["教字", "数事", "楼字", "数字"],
+        "answer": [3],
+        "explain": "すうじ = 数字: chữ số. 数 (Số) đọc すう, 字 (Tự) đọc じ. Câu: Hãy viết ngày tháng năm sinh bằng chữ số. 教 (Giáo: dạy) trông giống 数 nhưng bên trái khác; 事 cũng đọc じ nhưng 数事 không phải là từ; 楼 (Lâu) có bộ 木, không đọc すう.",
+        "points": 1,
+        "tags": ["n3-unit-15", "jlpt:n3", "orthography"]
+      },
+      {
+        "id": "u15-write-yakusoku",
+        "type": "choice",
+        "instruction": "問題２　＿＿＿のことばを漢字で書くとき、最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "一度した[[やくそく]]は、必ず守ること。",
+        "options": ["約速", "約束", "的束", "約側"],
+        "answer": [1],
+        "explain": "やくそく = 約束: lời hứa. 約 (Ước) có bộ mịch 糸, 束 (Thúc: bó). Câu: Lời hứa đã nói ra thì nhất định phải giữ. 速 (Tốc: nhanh, はやい) cũng đọc そく nhưng có bộ 辶; 的 (Đích) có bộ 白, không đọc やく; 側 (Trắc: phía, がわ) cũng đọc そく nhưng nghĩa khác.",
+        "points": 1,
+        "tags": ["n3-unit-15", "jlpt:n3", "orthography"]
+      },
+      {
+        "id": "u15-word-genpon",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "パスポートは（　　）でなくてもかまいません。コピーを一{枚|まい}出してください。",
+        "options": ["写し", "{控|ひか}え", "用紙", "原本"],
+        "answer": [3],
+        "explain": "原本（げんぽん）: bản gốc. Câu sau bảo nộp một bản sao, nên câu trước phải nói \"không cần bản gốc\". Câu: Hộ chiếu không cần bản gốc cũng được. Hãy nộp một bản photo. 写し chính là bản sao, nói \"không cần bản sao, hãy nộp bản photo\" là mâu thuẫn; {控|ひか}え là bản mình giữ lại sau khi nộp, không dùng cho hộ chiếu; 用紙 là tờ mẫu để điền, không phải giấy tờ như hộ chiếu.",
+        "points": 1,
+        "tags": ["n3-unit-15", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u15-word-mongen",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "この{寮|りょう}の（　　）は夜十一時なので、それまでに帰らなければならない。",
+        "options": ["{外泊|がいはく}", "門限", "退去", "{寮|りょう}費"],
+        "answer": [1],
+        "explain": "門限（もんげん）: giờ giới nghiêm, giờ phải về. Câu: Giờ giới nghiêm của ký túc xá này là mười một giờ đêm nên phải về trước giờ đó. {外泊|がいはく} (ngủ ở ngoài) là việc không về, không có \"giờ\"; 退去 (dọn ra) và {寮|りょう}費 (phí ký túc xá) không liên quan đến giờ phải về hằng đêm.",
+        "points": 1,
+        "tags": ["n3-unit-15", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u15-word-sumiyaka",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "住所や電話番号が変わったときは、（　　）学校の事務室に{届|とど}け出ること。",
+        "options": ["遅くとも", "以前", "速やかに", "ついに"],
+        "answer": [2],
+        "explain": "速やかに（すみやかに）: nhanh chóng, không chậm trễ (văn viết, hay gặp trong quy định). Câu: Khi địa chỉ hay số điện thoại thay đổi thì phải báo ngay cho văn phòng nhà trường. 遅くとも (chậm nhất là) phải đi kèm mốc thời gian như 三日以内に; 以前 (trước đây) nói về quá khứ, không đi với một chỉ thị; ついに (cuối cùng thì) kể kết quả sau thời gian dài, không dùng trong câu yêu cầu.",
+        "points": 1,
+        "tags": ["n3-unit-15", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u15-word-fuka",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "この部屋は飲食（　　）なので、お{弁当|べんとう}はロビーで食べてください。",
+        "options": ["{不可|ふか}", "未満", "以内", "{該当|がいとう}"],
+        "answer": [0],
+        "explain": "{不可|ふか}: không được (viết ngắn trong thông báo); 飲食{不可|ふか}: cấm ăn uống. Vế sau bảo ăn cơm hộp ở sảnh, nên trong phòng không được ăn. 未満 (dưới) và 以内 (trong vòng) phải đi sau con số; {該当|がいとう} (thuộc diện) không đi sau 飲食 để chỉ cấm đoán.",
+        "points": 1,
+        "tags": ["n3-unit-15", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u15-word-chuusen",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "申し込みが定員を{超|こ}えた場合は、（　　）で参加者を決めます。",
+        "options": ["{詳細|しょうさい}", "事前", "{掲示|けいじ}", "{抽選|ちゅうせん}"],
+        "answer": [3],
+        "explain": "{抽選|ちゅうせん}: bốc thăm. Câu: Trường hợp số người đăng ký vượt quá số lượng thì sẽ quyết định người tham gia bằng bốc thăm. {詳細|しょうさい} (chi tiết), 事前 (trước) và {掲示|けいじ} (dán thông báo) không phải cách chọn người; {掲示|けいじ}で決める cũng không có nghĩa.",
+        "points": 1,
+        "tags": ["n3-unit-15", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u15-review-in-accordance",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "{地震|じしん}のときは、あわてないで、係員の指示に（　　）行動してください。",
+        "options": ["かわって", "おいて", "したがって", "くらべて"],
+        "answer": [2],
+        "explain": "Ôn bài 11: Nにしたがって: làm theo (chỉ thị, quy tắc). Câu: Khi có động đất, đừng hoảng hốt, hãy hành động theo chỉ dẫn của nhân viên. 指示にかわって (thay cho chỉ dẫn, bài 13) không có nghĩa; Nにおいて (bài 13) chỉ nơi chốn, lĩnh vực (会場において), không đi với 指示; 指示に{比|くら}べて (so với chỉ dẫn, bài 12) không có gì để so sánh.",
+        "points": 1,
+        "tags": ["n3-unit-15", "jlpt:n3", "contextual", "grammar:in-accordance", "review"]
+      },
+      {
+        "id": "u15-review-compared-with",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "去年に（　　）、今年は日本語{講座|こうざ}の申し込みが二{倍|ばい}に増えた。",
+        "options": ["よって", "くらべて", "かわって", "くわえて"],
+        "answer": [1],
+        "explain": "Ôn bài 12: Nに{比|くら}べて: so với. Câu: So với năm ngoái, năm nay số người đăng ký lớp tiếng Nhật tăng gấp đôi. 二{倍|ばい}に増えた cần một mốc để so. 去年によって (bài 4: tùy theo năm ngoái) không có nghĩa; 去年にかわって (bài 13: thay cho năm ngoái) không có nghĩa; 去年に加えて (bài 11: thêm vào năm ngoái) cũng không có nghĩa.",
+        "points": 1,
+        "tags": ["n3-unit-15", "jlpt:n3", "contextual", "grammar:compared-with", "review"]
+      },
+      {
+        "id": "u15-para-manryou",
+        "type": "choice",
+        "instruction": "問題４　＿＿＿に意味が最も近いものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "来月で、在留期間が[[{満了|まんりょう}します]]。",
+        "options": ["終わります", "{延長|えんちょう}されます", "始まります", "更新されます"],
+        "answer": [0],
+        "explain": "{満了|まんりょう}する: hết hạn, mãn hạn = 終わる. Câu: Tháng sau là hết thời hạn lưu trú. {延長|えんちょう}される (được kéo dài) và 更新される (được gia hạn) là kết quả sau khi làm thủ tục, ngược nghĩa với \"hết hạn\"; 始まる (bắt đầu) trái nghĩa.",
+        "points": 1,
+        "tags": ["n3-unit-15", "jlpt:n3", "paraphrase"]
+      },
+      {
+        "id": "u15-para-miman",
+        "type": "choice",
+        "instruction": "問題４　＿＿＿に意味が最も近いものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "この部屋は、[[十八歳未満の人]]は利用できない。",
+        "options": ["十八歳以下の人", "十九歳以下の人", "十七歳以下の人", "十八歳以上の人"],
+        "answer": [2],
+        "explain": "未満 (dưới, không tính mốc): 十八歳未満 = chưa đủ 18 tuổi = 十七歳以下 (以下 tính cả mốc). Câu: Người dưới 18 tuổi không được dùng phòng này. 十八歳以下 tính cả người 18 tuổi; 十九歳以下 tính cả người 18 và 19 tuổi; 十八歳以上 là từ 18 tuổi trở lên, ngược hẳn.",
+        "points": 1,
+        "tags": ["n3-unit-15", "jlpt:n3", "paraphrase"]
+      },
+      {
+        "id": "u15-para-osokutomo",
+        "type": "choice",
+        "instruction": "問題４　＿＿＿に意味が最も近いものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "書類は、[[遅くとも]]金曜日までに出してください。",
+        "options": ["早ければ", "ちょうど", "できれば", "どんなに遅くても"],
+        "answer": [3],
+        "explain": "遅くとも: chậm nhất là = どんなに遅くても (dù muộn thế nào cũng …). Câu: Hãy nộp giấy tờ chậm nhất là trước thứ sáu. 早ければ (nếu sớm thì) nói mốc sớm nhất có thể; ちょうど (đúng) không nói hạn chót; できれば (nếu được thì) biến hạn bắt buộc thành mong muốn, nghĩa khác.",
+        "points": 1,
+        "tags": ["n3-unit-15", "jlpt:n3", "paraphrase"]
+      },
+      {
+        "id": "u15-para-jizen",
+        "type": "choice",
+        "instruction": "問題４　＿＿＿に意味が最も近いものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "見学したい人は、[[事前に]]電話で予約すること。",
+        "options": ["その日に", "前もって", "あとで", "一人で"],
+        "answer": [1],
+        "explain": "事前に: trước (khi việc diễn ra) = 前もって. Câu: Người muốn đi tham quan phải đặt hẹn trước bằng điện thoại. その日に (trong ngày đó) và あとで (sau đó) nói thời điểm khác, mà đặt hẹn thì phải làm trước; 一人で (một mình) không nói thời điểm.",
+        "points": 1,
+        "tags": ["n3-unit-15", "jlpt:n3", "paraphrase"]
+      },
+      {
+        "id": "u15-usage-seigen",
+        "type": "choice",
+        "instruction": "問題５　つぎのことばの使い方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "制限",
+        "options": [
+          "明日の会議の[[制限]]を、メールでみんなに知らせた。",
+          "この日本語教室は人数に[[制限]]があるので、早めに申し込んだほうがいい。",
+          "彼の説明はとても[[制限]]で、よく分かった。",
+          "雨が降っていたので、駅まで車で[[制限]]してもらった。"
+        ],
+        "answer": [1],
+        "explain": "制限（せいげん）: giới hạn, hạn chế. Câu đúng: Lớp tiếng Nhật này có giới hạn số người nên đăng ký sớm thì hơn. Báo lịch họp là 会議の予定; giải thích dễ hiểu là 説明が分かりやすい (制限 không phải tính từ); đưa ra ga bằng xe là 車で送ってもらった.",
+        "points": 1,
+        "tags": ["n3-unit-15", "jlpt:n3", "usage"]
+      },
+      {
+        "id": "u15-usage-yaburu",
+        "type": "choice",
+        "instruction": "問題５　つぎのことばの使い方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "破る",
+        "options": [
+          "毎朝、駅まで歩いて会社に[[破って]]いる。",
+          "ずっと{練習|れんしゅう}してきたので、ついに試験に[[破った]]。",
+          "天気がいいので、窓を[[破って]]部屋に風を入れた。",
+          "一度でも約束を[[破る]]と、信用をなくしてしまう。"
+        ],
+        "answer": [3],
+        "explain": "破る（やぶる）: phá, vi phạm (lời hứa, quy tắc). Câu đúng: Chỉ cần thất hứa một lần thôi là mất lòng tin. Đi làm là 会社に通っている; thi đỗ là 試験に受かった／合格した; mở cửa sổ cho gió vào là 窓を開けて (窓を破る là làm vỡ cửa sổ, không ai làm vậy để lấy gió).",
+        "points": 1,
+        "tags": ["n3-unit-15", "jlpt:n3", "usage"]
+      },
+      {
+        "id": "u15-usage-hikae",
+        "type": "choice",
+        "instruction": "問題５　つぎのことばの使い方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "{控|ひか}え",
+        "options": [
+          "申込書を出す前に、コピーをとって[[{控|ひか}え]]にしておいた。",
+          "窓口が{混|こ}んでいたので、[[{控|ひか}え]]で三十分も待った。",
+          "この料理は、[[{控|ひか}え]]が少し{辛|から}すぎる。",
+          "会議の[[{控|ひか}え]]に、資料をみんなに配った。"
+        ],
+        "answer": [0],
+        "explain": "{控|ひか}え: bản lưu giữ lại cho mình. Câu đúng: Trước khi nộp đơn, tôi photo một bản để giữ làm bản lưu. Chờ ở phòng chờ là 待合室で待った; vị món ăn là 味; trước cuộc họp là 会議の前に.",
+        "points": 1,
+        "tags": ["n3-unit-15", "jlpt:n3", "usage"]
+      },
+      {
+        "id": "u15-usage-mitomeru",
+        "type": "choice",
+        "instruction": "問題５　つぎのことばの使い方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "認める",
+        "options": [
+          "毎朝、新聞で天気予報を[[認めて]]から出かける。",
+          "友達の{誕生日|たんじょうび}に、花束を[[認めた]]。",
+          "病気などの理由がある場合は、期限のあとの{提出|ていしゅつ}も[[認める]]。",
+          "{階段|かいだん}で転んで、足を[[認めて]]しまった。"
+        ],
+        "answer": [2],
+        "explain": "認める: chấp nhận, cho phép. Câu đúng: Trường hợp có lý do như bị ốm thì cũng chấp nhận nộp sau hạn. Xem dự báo thời tiết là 天気予報を見て／確かめて; tặng hoa là 花束をあげた／{贈|おく}った; bị thương ở chân là 足をけがして.",
+        "points": 1,
+        "tags": ["n3-unit-15", "jlpt:n3", "usage"]
+      },
+      {
+        "id": "u15-grammar-since-then-must",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "自分でやると言った（　　）、最後まで責任を持ってやりなさい。",
+        "options": ["ところで", "ばかりに", "からには", "とたんに"],
+        "answer": [2],
+        "explain": "Câu: Một khi đã nói là tự mình làm thì hãy có trách nhiệm làm đến cùng. Vた + からには: đã quyết định, đã nói ra thì đương nhiên phải …; vế sau là mệnh lệnh やりなさい rất hợp. 〜たところで (dù có … thì cũng vô ích) cần vế sau tiêu cực như {無駄|むだ}だ; 〜たばかりに (chỉ vì … mà gặp chuyện xấu) cần kết quả xấu đã xảy ra, không đi với mệnh lệnh; 〜たとたんに (vừa … thì ngay lập tức) kể sự việc bất ngờ, cũng không đi với mệnh lệnh.",
+        "points": 1,
+        "tags": ["n3-unit-15", "jlpt:n3", "grammar-form", "grammar:since-then-must"]
+      },
+      {
+        "id": "u15-grammar-written-instruction",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "【{寮|りょう}生のきまり】　ごみは、決められた曜日の朝八時までに出す（　　）。",
+        "options": ["こと", "ことか", "ものか", "ところだ"],
+        "answer": [0],
+        "explain": "Câu: 【Nội quy ký túc xá】 Rác phải bỏ ra trước tám giờ sáng vào ngày quy định. Trong nội quy, V thể từ điển + こと là chỉ thị: phải làm. 〜ことか (biết bao nhiêu) bày tỏ cảm xúc mạnh (どんなに心配したことか); 〜ものか (đời nào lại …) là phủ định mạnh trong văn nói; 〜ところだ (đang sắp …) kể một việc ở một thời điểm, không phải quy định.",
+        "points": 1,
+        "tags": ["n3-unit-15", "jlpt:n3", "grammar-form", "grammar:written-instruction"]
+      },
+      {
+        "id": "u15-grammar-regardless",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "このボランティアは、経験の{有無|うむ}（　　）、だれでも参加することができる。",
+        "options": ["にもかかわらず", "に{比|くら}べて", "に対して", "にかかわらず"],
+        "answer": [3],
+        "explain": "Câu: Hoạt động tình nguyện này ai cũng tham gia được, bất kể có kinh nghiệm hay không. {有無|うむ} (có hay không) là danh từ chứa hai khả năng nên đi với にかかわらず. にもかかわらず (bài 13: mặc dù) cần một sự thật cụ thể trái với kết quả; 経験の{有無|うむ}に{比|くら}べて (so với) và 経験の{有無|うむ}に対して (đối với) không có nghĩa, và không nối được với だれでも参加できる.",
+        "points": 1,
+        "tags": ["n3-unit-15", "jlpt:n3", "grammar-form", "grammar:regardless"]
+      },
+      {
+        "id": "u15-grammar-cannot-be-helped",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "門限を二時間も過ぎて帰ってきたのだから、{管理|かんり}人に注意され（　　）。",
+        "options": ["て仕方がない", "ても仕方がない", "ずにすんだ", "ないはずだ"],
+        "answer": [1],
+        "explain": "Câu: Về muộn quá giờ giới nghiêm những hai tiếng thì bị quản lý nhắc nhở cũng là đương nhiên. 〜のだから (vì là …) nêu lỗi rõ ràng, nên vế sau là \"đành chịu\": Vても仕方がない. 〜て仕方がない (bài 14, không có も) nói cảm xúc mạnh như 心配で仕方がない; 注意される không phải cảm xúc. ずにすんだ (may mà không bị) và ないはずだ (chắc là không bị) mâu thuẫn với lỗi về muộn hai tiếng vừa nêu.",
+        "points": 1,
+        "tags": ["n3-unit-15", "jlpt:n3", "grammar-form", "grammar:cannot-be-helped"]
+      },
+      {
+        "id": "u15-grammar-not-impossible",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "A：この申込書、今日中に書ける？\nB：書け（　　）けど、写真がまだないから、出すのは明日になるよ。",
+        "options": ["ないことにした", "ないうちに", "ないことはない", "ないで済む"],
+        "answer": [2],
+        "explain": "Câu: A: Đơn này hôm nay cậu viết xong được không? B: Không phải là không viết được, nhưng chưa có ảnh nên nộp thì phải để mai. Vない + ことはない: thừa nhận có thể làm, nhưng kèm điều kiện, điểm khó (けど…). 書けないことにした sai vì không ai \"quyết định\" là không có khả năng; 書けないうちに (trong lúc chưa viết được) cần vế sau là việc làm ngay, không nối được với けど; 書けないで済む (may mà không phải viết được) không có nghĩa.",
+        "points": 1,
+        "tags": ["n3-unit-15", "jlpt:n3", "grammar-form", "grammar:not-impossible"]
+      },
+      {
+        "id": "u15-grammar-even-supposing",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "たとえ書類が一{枚|まい}足りないだけだ（　　）、今日は受け付けることができません。",
+        "options": ["としても", "としたら", "からには", "ばかりに"],
+        "answer": [0],
+        "explain": "Câu: Dù chỉ thiếu một tờ giấy thôi thì hôm nay cũng không thể nhận hồ sơ được. たとえ〜としても: giả sử … thì vế sau vẫn không đổi, ở đây là kết quả trái mong đợi (thiếu ít nhưng vẫn không nhận). としたら (bài 14) không đi với たとえ và vế sau phải là kết quả tự nhiên của giả định; からには (một khi đã …) cần vế sau là trách nhiệm, quyết tâm; ばかりに (chỉ vì … mà) không đi với たとえ.",
+        "points": 1,
+        "tags": ["n3-unit-15", "jlpt:n3", "grammar-form", "grammar:even-supposing"]
+      },
+      {
+        "id": "u15-review-despite",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "大雨（　　）、区役所の窓口には朝から多くの人が{並|なら}んでいた。",
+        "options": ["にかかわらず", "のくせに", "だらけで", "にもかかわらず"],
+        "answer": [3],
+        "explain": "Ôn bài 13: Nにもかかわらず: mặc dù. Câu: Mặc dù mưa to, ở quầy của ủy ban quận từ sáng đã có rất nhiều người xếp hàng. 大雨 là một sự thật cụ thể, kết quả (đông người) trái với dự đoán. にかかわらず (bài này) cần danh từ chứa nhiều khả năng như 天気, không đi với một giá trị như 大雨; のくせに (bài 10) dùng để trách một người, không dùng cho thời tiết; だらけで (bài 12: đầy, toàn là) đi với thứ bám đầy như {泥|どろ}だらけ、間違いだらけ, không đi với 大雨.",
+        "points": 1,
+        "tags": ["n3-unit-15", "jlpt:n3", "grammar-form", "grammar:despite", "review"]
+      },
+      {
+        "id": "u15-review-message-relay",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "さっき{管理|かんり}人さんから電話があって、明日の午前中は水道の工事で水が出ない（　　）。",
+        "options": ["ふりをしています", "とのことです", "ことにしています", "はずがありません"],
+        "answer": [1],
+        "explain": "Ôn bài 9: 〜とのことです: truyền đạt lại lời nhắn (nghe nói là …). Câu: Lúc nãy bác quản lý gọi điện, nhắn là sáng mai nước bị cắt vì sửa đường ống. 電話があって cho biết đây là lời nhắn của người khác. ふりをしています (bài 10: giả vờ) cần chủ ngữ là người; ことにしています (có thói quen) dùng cho hành động có chủ ý của người, mà nước không chảy không phải là thói quen; はずがありません (không thể nào) mâu thuẫn với lý do 工事で.",
+        "points": 1,
+        "tags": ["n3-unit-15", "jlpt:n3", "grammar-form", "grammar:message-relay", "review"]
+      },
+      {
+        "id": "u15-comp-since-then-must",
+        "type": "choice",
+        "instruction": "問題２　つぎの文の＿★＿に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "＿＿＿＿ ＿＿＿＿ ＿★＿ ＿＿＿＿、この国の{法律|ほうりつ}を守るのは当然だ。",
+        "options": ["日本に", "以上", "住んで", "いる"],
+        "answer": [3],
+        "explain": "Câu đúng: 日本に住んでいる以上、この国の{法律|ほうりつ}を守るのは当然だ。（Một khi đã sống ở Nhật thì giữ luật pháp của nước này là đương nhiên.） Thứ tự: 日本に → 住んで → いる → 以上; ô ★ là いる. 住んで và いる ghép thành 住んでいる, 以上 đi sau thể thường và đứng ngay trước dấu phẩy.",
+        "points": 1,
+        "tags": ["n3-unit-15", "jlpt:n3", "composition", "grammar:since-then-must"]
+      },
+      {
+        "id": "u15-comp-regardless",
+        "type": "choice",
+        "instruction": "問題２　つぎの文の＿★＿に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "この{講座|こうざ}は、＿＿＿＿ ＿＿＿＿ ＿★＿ ＿＿＿＿、参加費は一回五百円です。",
+        "options": ["にかかわらず", "レベル", "日本語", "の"],
+        "answer": [1],
+        "explain": "Câu đúng: この{講座|こうざ}は、日本語のレベルにかかわらず、参加費は一回五百円です。（Khóa học này, bất kể trình độ tiếng Nhật, phí tham gia đều là năm trăm yên một buổi.） Thứ tự: 日本語 → の → レベル → にかかわらず; ô ★ là レベル. レベル là danh từ chứa nhiều khả năng nên đứng trước にかかわらず.",
+        "points": 1,
+        "tags": ["n3-unit-15", "jlpt:n3", "composition", "grammar:regardless"]
+      },
+      {
+        "id": "u15-comp-not-impossible",
+        "type": "choice",
+        "instruction": "問題２　つぎの文の＿★＿に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "区役所まで＿＿＿＿ ＿＿＿＿ ＿★＿ ＿＿＿＿、バスで行ったほうが楽だ。",
+        "options": ["ことは", "ないが", "歩いて", "行けない"],
+        "answer": [0],
+        "explain": "Câu đúng: 区役所まで歩いて行けないことはないが、バスで行ったほうが楽だ。（Không phải là không đi bộ đến ủy ban quận được, nhưng đi xe buýt thì đỡ mệt hơn.） Thứ tự: 歩いて → 行けない → ことは → ないが; ô ★ là ことは. 歩いて bổ nghĩa cho 行けない, rồi 〜ないことはない, が nối với vế sau.",
+        "points": 1,
+        "tags": ["n3-unit-15", "jlpt:n3", "composition", "grammar:not-impossible"]
+      },
+      {
+        "id": "u15-comp-even-supposing",
+        "type": "choice",
+        "instruction": "問題２　つぎの文の＿★＿に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "{寮|りょう}の＿＿＿＿ ＿＿＿＿ ＿★＿ ＿＿＿＿、{家賃|やちん}が安いので、引っ越すつもりはない。",
+        "options": ["としても", "自分の", "小さかった", "部屋が"],
+        "answer": [2],
+        "explain": "Câu đúng: {寮|りょう}の自分の部屋が小さかったとしても、{家賃|やちん}が安いので、引っ越すつもりはない。（Dù giả sử phòng của mình ở ký túc xá có nhỏ thì vì tiền thuê rẻ nên tôi không định chuyển đi.） Thứ tự: 自分の → 部屋が → 小さかった → としても; ô ★ là 小さかった. {寮|りょう}の và 自分の cùng bổ nghĩa cho 部屋, 部屋が là chủ ngữ của 小さかった, としても đi sau thể thường.",
+        "points": 1,
+        "tags": ["n3-unit-15", "jlpt:n3", "composition", "grammar:even-supposing"]
+      },
+      {
+        "id": "u15-tg-tokoroga",
+        "type": "choice",
+        "instruction": "問題３　つぎの{文章|ぶんしょう}を読んで、{文章|ぶんしょう}全体の内容を考えて、［　］の中に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "passage": "下の{文章|ぶんしょう}は、留学生が書いた作文です。\n\nはじめての区役所\nグエン・ティ・ハ\n\n　日本に来て二週間目に、区役所へ転入の{届|とど}け出に行った。日本語の書類は難しかったが、窓口の人がゆっくり説明してくれたので、何とか書き終えることができた。［ 1 ］、最後に「在留カードを見せてください」と言われて、わたしは青くなった。{寮|りょう}の{机|つくえ}の上に置いてきてしまったのだ。\n　次の日、もう一度区役所へ行った。そのとき、在留カードはいつも持っていなければならないと聞いて、{驚|おどろ}いた。日本で生活する［ 2 ］、こういう{規則|きそく}もきちんと知っておかなければならないと思った。",
+        "prompt": "［ 1 ］",
+        "options": ["そのうえ", "つまり", "ところが", "だから"],
+        "answer": [2],
+        "explain": "Trước chỗ trống: nhờ nhân viên giải thích chậm nên Hà cũng viết xong giấy tờ. Sau chỗ trống: cuối cùng bị hỏi thẻ cư trú, Hà tái mặt. Việc sau trái với diễn biến suôn sẻ trước đó, nên dùng ところが (thế nhưng, bất ngờ thay). そのうえ (thêm vào đó) nối hai việc cùng chiều; つまり (tức là) dùng để nói lại ý trước bằng cách khác; だから (vì vậy) cần quan hệ nguyên nhân – kết quả, mà viết xong giấy tờ không phải lý do bị hỏi thẻ.",
+        "points": 1,
+        "tags": ["n3-unit-15", "jlpt:n3", "text-grammar"]
+      },
+      {
+        "id": "u15-tg-ijou",
+        "type": "choice",
+        "instruction": "問題３　つぎの{文章|ぶんしょう}を読んで、{文章|ぶんしょう}全体の内容を考えて、［　］の中に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "passage": "下の{文章|ぶんしょう}は、留学生が書いた作文です。\n\nはじめての区役所\nグエン・ティ・ハ\n\n　日本に来て二週間目に、区役所へ転入の{届|とど}け出に行った。日本語の書類は難しかったが、窓口の人がゆっくり説明してくれたので、何とか書き終えることができた。［ 1 ］、最後に「在留カードを見せてください」と言われて、わたしは青くなった。{寮|りょう}の{机|つくえ}の上に置いてきてしまったのだ。\n　次の日、もう一度区役所へ行った。そのとき、在留カードはいつも持っていなければならないと聞いて、{驚|おどろ}いた。日本で生活する［ 2 ］、こういう{規則|きそく}もきちんと知っておかなければならないと思った。",
+        "prompt": "［ 2 ］",
+        "options": ["以上は", "としても", "にかかわらず", "わりには"],
+        "answer": [0],
+        "explain": "Câu: Tôi nghĩ một khi đã sống ở Nhật thì cũng phải biết rõ những quy định như thế này. 生活する以上は + 〜なければならない: sự thật đã có (đang sống ở Nhật) dẫn đến trách nhiệm. としても (giả sử) không hợp vì Hà đang thật sự sống ở Nhật, và trách nhiệm phát sinh vì sống ở Nhật chứ không phải \"dù có sống\"; にかかわらず cần danh từ hay cặp 〜する・しない, không đi sau 生活する một mình; わりには (so với … thì) cần một sự chênh lệch với dự đoán.",
+        "points": 1,
+        "tags": ["n3-unit-15", "jlpt:n3", "text-grammar"]
+      },
+      {
+        "id": "u15-read-dorm",
+        "type": "choice",
+        "instruction": "問題４　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（留学生の{寮|りょう}「さくらハウス」の入り口に{掲示|けいじ}されている{規則|きそく}です。）\n\nさくらハウス　{寮|りょう}生のきまり\n１　門限は午後十一時。遅れる場合は、午後九時までに{管理|かんり}室に電話すること。\n２　{外泊|がいはく}するときは、前日までに{管理|かんり}室に{外泊届|がいはくとどけ}を出すこと。\n３　部屋に友人を{泊|と}めないこと。来客は午後八時まで、一{階|かい}の共同ラウンジのみ利用できる。\n４　ごみは、決められた曜日の朝八時までに出すこと。\n５　共同キッチンは午後十時まで。使ったあとは{各自|かくじ}で{片付|かたづ}けること。\n６　{寮|りょう}内は終日{禁煙|きんえん}。\n※{規則|きそく}を守らない場合は、注意のあと、退{寮|りょう}処分になることがある。\n※{掃除機|そうじき}は、{管理|かんり}室で貸し出している（午前九時〜午後五時）。",
+        "prompt": "この{規則|きそく}によると、正しいものはどれか。",
+        "options": [
+          "{外泊|がいはく}するときは、その日の午後九時までに{管理|かんり}室に電話すればいい。",
+          "友人が来たときは、午後八時まで一{階|かい}のラウンジで会うことができる。",
+          "共同キッチンは、使ったあとに{片付|かたづ}ければ、何時まで使ってもいい。",
+          "{掃除機|そうじき}は、{管理|かんり}室でいつでも借りることができる。"
+        ],
+        "answer": [1],
+        "explain": "Mục 3: khách đến chơi chỉ được ở phòng sinh hoạt chung tầng một đến tám giờ tối (来客は午後八時まで、一{階|かい}の共同ラウンジのみ). Ngủ ở ngoài phải nộp giấy xin trước một ngày (前日までに{外泊届|がいはくとどけ}); gọi điện trước chín giờ là quy định khi về muộn giờ giới nghiêm. Bếp chung chỉ dùng đến mười giờ tối; máy hút bụi chỉ cho mượn từ chín giờ sáng đến năm giờ chiều.",
+        "points": 1,
+        "tags": ["n3-unit-15", "jlpt:n3", "short-reading"]
+      },
+      {
+        "id": "u15-read-renewal",
+        "type": "choice",
+        "instruction": "問題４　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（日本語学校の{掲示板|けいじばん}にあるお知らせです。）\n\n在留期間の更新について\n　在留カードの在留期間が２０２７年４月中に終わる学生は、更新の手続きが必要です。学校がまとめて出入国在留{管理|かんり}局に{申請|しんせい}しますので、次のものを持って、２月１２日（金）までに事務室に来てください。\n・パスポートと在留カード（コピーをとって、その場でお返しします）\n・写真１{枚|まい}（{縦|たて}４cm×横３cm、３か月以内にとったもの）\n・{申請|しんせい}書（事務室でもらって、必要{事項|じこう}を記入すること）\n　在学{証明書|しょうめいしょ}と、出席・{成績|せいせき}の{証明書|しょうめいしょ}は、学校で用意します。手数料は、新しい在留カードを受け取るときに払います。\n　期限を過ぎた場合は、学校でまとめて{申請|しんせい}することはできません。{各自|かくじ}で{入管|にゅうかん}へ行くことになるので、注意すること。",
+        "prompt": "在留期間が４月２０日に終わる学生は、どうしなければならないか。",
+        "options": [
+          "２月１２日までに、在学{証明書|しょうめいしょ}をもらって、自分で{入管|にゅうかん}に{申請|しんせい}する。",
+          "２月１２日までに、手数料を事務室に払う。",
+          "パスポートと在留カードを事務室に{預|あず}けて、新しいカードができるまで待つ。",
+          "２月１２日までに、パスポートと在留カード、写真、記入した{申請|しんせい}書を持って事務室へ行く。"
+        ],
+        "answer": [3],
+        "explain": "Hạn lưu trú hết trong tháng tư nên thuộc diện của thông báo. Trường nộp hồ sơ tập thể, học sinh chỉ cần mang hộ chiếu, thẻ cư trú, một tấm ảnh và đơn đã điền đến văn phòng trước 12/2. Trường tự lo giấy chứng nhận đang học và tự nộp, chỉ khi quá hạn mới phải tự đi {入管|にゅうかん}; lệ phí trả khi nhận thẻ mới; hộ chiếu và thẻ được photo rồi trả lại ngay (その場でお返しします), không phải gửi lại.",
+        "points": 1,
+        "tags": ["n3-unit-15", "jlpt:n3", "short-reading"]
+      },
+      {
+        "id": "u15-read-program",
+        "type": "choice",
+        "instruction": "問題４　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（市の国際交流{協会|きょうかい}のお知らせです。）\n\n外国人のための「一日ホームステイ」参加者{募集|ぼしゅう}\n　日本の家庭で一日過ごしてみませんか。日本語のレベルにかかわらず、参加できます。\n日時：２０２７年３月１４日（日）１０:００〜１６:００\n{対象|たいしょう}：市内に住んでいるか、市内の学校・会社に通っている、１８歳以上の外国人\n定員：２０人（申し込みが多い場合は{抽選|ちゅうせん}）\n参加費：５００円（昼食代。当日払ってください）\n申し込み：申込書を、{郵送|ゆうそう}かメールで送ってください。３月１日（月）必着。\n※ペットのいる家庭もあります。動物が苦手な人は、申込書の{該当|がいとう}する{欄|らん}に○をつけること。",
+        "prompt": "このホームステイに参加できるのは、どの人か。",
+        "options": [
+          "となりの市に住んでいて、この市の会社で働いている２５歳のベトナム人",
+          "この市の高校に通っている１７歳の留学生",
+          "この市に住んでいる２０歳の日本人の大学生",
+          "３月１日の{消印|けしいん}で申込書を{郵送|ゆうそう}した、市内に住む２２歳の留学生"
+        ],
+        "answer": [0],
+        "explain": "Đối tượng: người nước ngoài từ 18 tuổi, sống trong thành phố HOẶC đi học, đi làm trong thành phố. Người 25 tuổi sống ở thành phố bên cạnh nhưng làm việc ở thành phố này nên được tham gia. Du học sinh 17 tuổi chưa đủ 18; sinh viên người Nhật không phải người nước ngoài; 必着 nghĩa là thư phải đến nơi trước ngày 1/3, còn thư gửi ngày 1/3 (dấu bưu điện ngày 1) sẽ đến sau hạn.",
+        "points": 1,
+        "tags": ["n3-unit-15", "jlpt:n3", "short-reading"]
+      },
+      {
+        "id": "u15-read-visa-why",
+        "type": "choice",
+        "instruction": "問題５　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（会社員のタンさんが書いた{文章|ぶんしょう}です。）\n\n　日本に来て四年になる。在留カードの更新は、もう三回目だ。\n　一回目のときは、何も分からなかった。会社の書類をそろえて、朝早く{入管|にゅうかん}へ行ったが、窓口で「この{証明書|しょうめいしょ}は、三か月以内に発行されたものでなければなりません」と言われた。持っていった{証明書|しょうめいしょ}は、半年前のものだったのだ。それで、次の週に、もう一度会社を休んで行くことになった。①[[自分で確かめなかったのだから、二回行くことになっても仕方がない]]。そのとき、そう思った。\n　それからは、期限の三か月前になったら、{入管|にゅうかん}のホームページで必要な書類を確かめて、リストを作るようにしている。数年前から、マイナンバーカードがあれば、オンラインでも{申請|しんせい}できるようになって、ずいぶん楽になった。それでも、書類をそろえるのは自分だ。オンラインになったとしても、自分で確かめることの大切さは変わらない。",
+        "prompt": "①自分で確かめなかったのだから、二回行くことになっても仕方がないとあるが、{筆者|ひっしゃ}はどんな気持ちだったか。",
+        "options": [
+          "窓口の人の説明が不親切だったので、腹が立った。",
+          "会社が古い{証明書|しょうめいしょ}を渡したので、会社が悪いと思った。",
+          "{証明書|しょうめいしょ}の日付を確かめなかったのは自分なので、しかたがないと思った。",
+          "二回も会社を休むことになったので、更新をやめたいと思った。"
+        ],
+        "answer": [2],
+        "explain": "〜ても仕方がない: chuyện không hay là đương nhiên vì lỗi của mình. Người viết không tự kiểm tra (自分で確かめなかった) nên chấp nhận phải đi hai lần. Bài không nói nhân viên không tử tế; người viết không đổ lỗi cho công ty mà cho mình; và người viết vẫn gia hạn tiếp, nay đã là lần thứ ba.",
+        "points": 1,
+        "tags": ["n3-unit-15", "jlpt:n3", "mid-reading"]
+      },
+      {
+        "id": "u15-read-visa-now",
+        "type": "choice",
+        "instruction": "問題５　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（会社員のタンさんが書いた{文章|ぶんしょう}です。）\n\n　日本に来て四年になる。在留カードの更新は、もう三回目だ。\n　一回目のときは、何も分からなかった。会社の書類をそろえて、朝早く{入管|にゅうかん}へ行ったが、窓口で「この{証明書|しょうめいしょ}は、三か月以内に発行されたものでなければなりません」と言われた。持っていった{証明書|しょうめいしょ}は、半年前のものだったのだ。それで、次の週に、もう一度会社を休んで行くことになった。①[[自分で確かめなかったのだから、二回行くことになっても仕方がない]]。そのとき、そう思った。\n　それからは、期限の三か月前になったら、{入管|にゅうかん}のホームページで必要な書類を確かめて、リストを作るようにしている。数年前から、マイナンバーカードがあれば、オンラインでも{申請|しんせい}できるようになって、ずいぶん楽になった。それでも、書類をそろえるのは自分だ。オンラインになったとしても、自分で確かめることの大切さは変わらない。",
+        "prompt": "{筆者|ひっしゃ}は今、更新のためにどうしているか。",
+        "options": [
+          "オンラインで{申請|しんせい}するので、書類は確かめなくてもよくなった。",
+          "毎回、会社を休んで朝早く{入管|にゅうかん}へ行っている。",
+          "{証明書|しょうめいしょ}は、期限の半年前にもらっておくようにしている。",
+          "期限の三か月前に、必要な書類を自分で確かめてリストにしている。"
+        ],
+        "answer": [3],
+        "explain": "「期限の三か月前になったら、{入管|にゅうかん}のホームページで必要な書類を確かめて、リストを作るようにしている」. Người viết nói rõ dù nộp online thì việc tự kiểm tra vẫn quan trọng (確かめることの大切さは変わらない); bài không nói lần nào cũng nghỉ làm để đến {入管|にゅうかん}, chuyện đó chỉ xảy ra lần đầu; giấy chứng nhận phải cấp trong vòng ba tháng, xin trước nửa năm thì lại bị trả như lần đầu.",
+        "points": 1,
+        "tags": ["n3-unit-15", "jlpt:n3", "mid-reading"]
+      },
+      {
+        "id": "u15-read-docs-wang",
+        "type": "choice",
+        "instruction": "問題７　つぎのページは、区役所の手続きの{案内|あんない}である。これを読んで、下の質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "みどり区役所　主な手続きと必要なもの\n■ {転入届|てんにゅうとどけ}（ほかの市区町村から引っ越してきたとき）\n　いつまでに：住み始めた日から１４日以内\n　本人：本人確認書類、転出{証明書|しょうめいしょ}（外国人は在留カードも）\n　代理人：{委任状|いにんじょう}、代理人の本人確認書類\n　手数料：無料\n■ {転出届|てんしゅつとどけ}（ほかの市区町村へ引っ越すとき）\n　いつまでに：引っ越す日の１４日前から、引っ越した日のあと１４日以内まで\n　本人：本人確認書類（外国人は在留カード）\n　代理人：{委任状|いにんじょう}、代理人の本人確認書類\n　手数料：無料\n■ {住民票|じゅうみんひょう}の写し\n　いつまでに：いつでも\n　本人：本人確認書類\n　代理人：{委任状|いにんじょう}、代理人の本人確認書類\n　手数料：１通３００円\n■ {印鑑|いんかん}{登録|とうろく}\n　いつまでに：いつでも\n　本人：{登録|とうろく}する{印鑑|いんかん}、顔写真のある本人確認書類\n　代理人：{委任状|いにんじょう}（{登録|とうろく}は後日。区から本人に送る書類を、代理人がもう一度持ってくること）\n　手数料：無料\n\n・本人確認書類：在留カード、マイナンバーカード、{運転免許証|うんてんめんきょしょう}、パスポートなど。\n・{印鑑|いんかん}{登録|とうろく}以外の手続きは、同じ{世帯|せたい}の人が来る場合、{委任状|いにんじょう}はいりません。\n・マイナンバーカードを使ってオンラインで{転出届|てんしゅつとどけ}をした人は、転出{証明書|しょうめいしょ}はいりません。\n・受付時間：平日８:３０〜１７:１５。{第|だい}２・{第|だい}４土曜日の９:００〜１２:００は、{住民票|じゅうみんひょう}の写しの交付だけできます。\n・{住民票|じゅうみんひょう}の写しは、マイナンバーカードがあれば、コンビニでも取れます（１通２００円、毎日６:３０〜２３:００）。",
+        "prompt": "中国人の王さんは、２０２７年１月１３日（水）に、となりの市からみどり区に引っ越してきた。前の市の役所の窓口で{転出届|てんしゅつとどけ}を出して、転出{証明書|しょうめいしょ}をもらっている。王さんは、何を持って、いつまでに{転入届|てんにゅうとどけ}を出さなければならないか。",
+        "options": [
+          "在留カードだけを持って、１月２７日までに出す。",
+          "在留カードと転出{証明書|しょうめいしょ}を持って、１月２７日までに出す。",
+          "在留カードと転出{証明書|しょうめいしょ}を持って、１月２０日までに出す。",
+          "在留カードと{委任状|いにんじょう}を持って、１月２７日までに出す。"
+        ],
+        "answer": [1],
+        "explain": "{転入届|てんにゅうとどけ} phải nộp trong vòng 14 ngày kể từ ngày bắt đầu sống ở quận: 13/1 + 14 ngày = 27/1 (thứ tư). Người nước ngoài tự đi thì mang giấy tờ tùy thân (thẻ cư trú) và 転出{証明書|しょうめいしょ}; Vương làm {転出届|てんしゅつとどけ} ở quầy, không làm online bằng thẻ My Number, nên phải có 転出{証明書|しょうめいしょ}. Chỉ mang thẻ cư trú là thiếu; 20/1 chỉ là 7 ngày; {委任状|いにんじょう} chỉ cần khi người khác đi thay.",
+        "points": 1,
+        "tags": ["n3-unit-15", "jlpt:n3", "info-search"]
+      },
+      {
+        "id": "u15-read-docs-lin",
+        "type": "choice",
+        "instruction": "問題７　つぎのページは、区役所の手続きの{案内|あんない}である。これを読んで、下の質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "みどり区役所　主な手続きと必要なもの\n■ {転入届|てんにゅうとどけ}（ほかの市区町村から引っ越してきたとき）\n　いつまでに：住み始めた日から１４日以内\n　本人：本人確認書類、転出{証明書|しょうめいしょ}（外国人は在留カードも）\n　代理人：{委任状|いにんじょう}、代理人の本人確認書類\n　手数料：無料\n■ {転出届|てんしゅつとどけ}（ほかの市区町村へ引っ越すとき）\n　いつまでに：引っ越す日の１４日前から、引っ越した日のあと１４日以内まで\n　本人：本人確認書類（外国人は在留カード）\n　代理人：{委任状|いにんじょう}、代理人の本人確認書類\n　手数料：無料\n■ {住民票|じゅうみんひょう}の写し\n　いつまでに：いつでも\n　本人：本人確認書類\n　代理人：{委任状|いにんじょう}、代理人の本人確認書類\n　手数料：１通３００円\n■ {印鑑|いんかん}{登録|とうろく}\n　いつまでに：いつでも\n　本人：{登録|とうろく}する{印鑑|いんかん}、顔写真のある本人確認書類\n　代理人：{委任状|いにんじょう}（{登録|とうろく}は後日。区から本人に送る書類を、代理人がもう一度持ってくること）\n　手数料：無料\n\n・本人確認書類：在留カード、マイナンバーカード、{運転免許証|うんてんめんきょしょう}、パスポートなど。\n・{印鑑|いんかん}{登録|とうろく}以外の手続きは、同じ{世帯|せたい}の人が来る場合、{委任状|いにんじょう}はいりません。\n・マイナンバーカードを使ってオンラインで{転出届|てんしゅつとどけ}をした人は、転出{証明書|しょうめいしょ}はいりません。\n・受付時間：平日８:３０〜１７:１５。{第|だい}２・{第|だい}４土曜日の９:００〜１２:００は、{住民票|じゅうみんひょう}の写しの交付だけできます。\n・{住民票|じゅうみんひょう}の写しは、マイナンバーカードがあれば、コンビニでも取れます（１通２００円、毎日６:３０〜２３:００）。",
+        "prompt": "リンさんは、ルームメイトのマイさんに頼まれて、マイさんの{住民票|じゅうみんひょう}の写しを２通、区役所の窓口に取りに行く。二人は同じ{世帯|せたい}ではない。リンさんは、何を持っていかなければならないか。また、手数料はいくらか。",
+        "options": [
+          "マイさんが書いた{委任状|いにんじょう}と、リンさんの本人確認書類。３００円",
+          "リンさんの本人確認書類だけ。６００円",
+          "マイさんが書いた{委任状|いにんじょう}と、リンさんの本人確認書類。６００円",
+          "マイさんが書いた{委任状|いにんじょう}と、マイさんの在留カード。６００円"
+        ],
+        "answer": [2],
+        "explain": "Người đi thay lấy {住民票|じゅうみんひょう}の写し cần {委任状|いにんじょう} và giấy tờ tùy thân của chính người đi thay (代理人の本人確認書類). Hai người không cùng hộ nên không được miễn {委任状|いにんじょう}. Phí 300 yên một bản × 2 = 600 yên. 300 yên là giá một bản; thiếu {委任状|いにんじょう} thì không được; mang thẻ cư trú của Mai thay cho giấy tờ của Linh cũng không đúng vì quầy cần xác minh người đi thay.",
+        "points": 1,
+        "tags": ["n3-unit-15", "jlpt:n3", "info-search"]
+      },
+      {
+        "id": "n3-u15-l-01",
+        "prompt": "課題理解｜男の人は、このあとまずどこへ行って、何をしますか。",
+        "explain": "Anh ấy là nhân viên công ty, thẻ cư trú hết hạn cuối tháng năm, gọi điện hỏi Cục Quản lý Xuất nhập cảnh. Đơn và ảnh đã chuẩn bị xong (もう用意しました), giấy tờ của công ty thì người ở công ty đã gom đủ. Còn thiếu giấy chứng nhận mức thuế và giấy chứng nhận đã nộp thuế cư trú ({住民税|じゅうみんぜい}の{課税|かぜい}{証明書|しょうめいしょ}と{納税|のうぜい}{証明書|しょうめいしょ}), loại này phải xin ở ủy ban quận nơi mình sống, cấp trong vòng ba tháng. Anh nói: じゃ、まずそれをもらいに行きます. Vì vậy việc đầu tiên là đến ủy ban quận xin giấy chứng nhận thuế (đáp án 3). Mang hộ chiếu và thẻ đến Cục là việc làm sau.",
+        "points": 1,
+        "tags": ["n3-unit-15", "jlpt:n3", "listening-task"],
+        "audio": "d336ac64a99213a2456b27f761e8a8a3",
+        "transcript": "ナレーター：男の人が、出入国在留{管理|かんり}局に電話をしています。男の人は、このあとまずどこへ行って、何をしますか。男：もしもし、在留期間の更新について、お聞きしたいんですが。会社員で、在留カードの期限が五月の末までなんです。係員：五月末ですね。でしたら、もう{申請|しんせい}できますよ。{申請|しんせい}書と写真、それにパスポートと在留カードが必要です。男：{申請|しんせい}書と写真は、もう用意しました。会社の書類も、会社の人がそろえてくれました。係員：それから、{住民税|じゅうみんぜい}の{課税|かぜい}{証明書|しょうめいしょ}と{納税|のうぜい}{証明書|しょうめいしょ}も必要です。男：え、それは会社の書類に入っていないんですか。係員：はい。お住まいの区役所や市役所で発行してもらうものです。三か月以内に発行されたものを持ってきてください。男：分かりました。じゃ、まずそれをもらいに行きます。ナレーター：男の人は、このあとまずどこへ行って、何をしますか。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": [
+          "写真屋へ行って、{申請|しんせい}書の写真をとる",
+          "会社へ行って、会社の書類をそろえてもらう",
+          "区役所へ行って、{税金|ぜいきん}の{証明書|しょうめいしょ}をもらう",
+          "{入管|にゅうかん}へ行って、パスポートと在留カードを見せる"
+        ],
+        "answer": [2]
+      },
+      {
+        "id": "n3-u15-l-02",
+        "prompt": "ポイント理解｜女の人の申込書は、どうして受け付けてもらえませんでしたか。",
+        "explain": "Đơn đăng ký lớp tiếng Nhật của thành phố bị gửi trả. Không phải vì đến muộn: đơn đã đến ba ngày trước hạn ({締|し}め切りの三日前には{届|とど}いてた). Cũng không phải vì quên dán ảnh: không cần ảnh (写真はいらないの). Chị ấy viết sai địa chỉ rồi sửa bằng bút xóa, trong khi phần lưu ý ghi phải gạch hai đường rồi viết lại ({訂正|ていせい}するときは、二重{線|せん}を引いて…). Lý do: sửa bằng bút xóa (đáp án 4). Địa chỉ có viết, chỉ là viết sai rồi sửa.",
+        "points": 1,
+        "tags": ["n3-unit-15", "jlpt:n3", "listening-point"],
+        "audio": "d79fd03ffe19a500c1ef4a7e61ba708a",
+        "transcript": "ナレーター：男の人と女の人が話しています。女の人の申込書は、どうして受け付けてもらえませんでしたか。男：リンさん、市の日本語{講座|こうざ}、申し込んだんでしょう？　どうだった？女：それが、申込書が送り返されてきちゃったの。男：え、{締|し}め切りに間に合わなかったの？女：ううん、{締|し}め切りの三日前には{届|とど}いてたみたい。男：じゃあ、写真をはり忘れたとか？女：写真はいらないの。実は、住所を書き間違えて、{修正液|しゅうせいえき}で直したんだけど、それがだめだったみたい。「{訂正|ていせい}するときは、二重{線|せん}を引いて、その上に正しく書くこと」って、注意{事項|じこう}に書いてあったのに、読んでなかったんだ。男：そうか。でも、{締|し}め切りまでまだ時間があるなら、{大丈夫|だいじょうぶ}だよ。女：うん、今日もう一度書いて送るつもり。ナレーター：女の人の申込書は、どうして受け付けてもらえませんでしたか。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": [
+          "{締|し}め切りのあとに{届|とど}いたから",
+          "写真がはっていなかったから",
+          "住所を書いていなかったから",
+          "間違えたところを{修正液|しゅうせいえき}で直したから"
+        ],
+        "answer": [3]
+      },
+      {
+        "id": "n3-u15-l-03",
+        "prompt": "発話表現｜説明を聞いて、女の人が何と言うか、最もよいものを１から３の中から一つえらんでください。",
+        "explain": "Muốn xin ngủ ở nhà bạn tối mai thì nói mong muốn của mình bằng 〜たいんですが rồi hỏi cách làm: {外泊届|がいはくとどけ}はどこに出せばいいですか (đáp án 1). Câu 2 nhờ bác quản lý ngủ ở nhà bạn mình ({泊|と}まってもらえませんか), sai người làm; câu 3 nhờ bác quản lý cho bạn mình ngủ lại ký túc xá (友達をこちらに{泊|と}めてあげてください), sai việc.",
+        "points": 1,
+        "tags": ["n3-unit-15", "jlpt:n3", "listening-utterance"],
+        "audio": "b17b1d8b0645aefed297ceca5df4fc6e",
+        "transcript": "ナレーター：{寮|りょう}に住んでいます。明日の夜、友達の家に{泊|と}まりたいので、{管理|かんり}人に話します。何と言いますか。女：１、明日の夜、友達の家に{泊|と}まりたいんですが、{外泊届|がいはくとどけ}はどこに出せばいいですか。２、明日の夜、友達の家に{泊|と}まってもらえませんか。３、明日の夜、友達をこちらに{泊|と}めてあげてください。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": ["1", "2", "3"],
+        "answer": [0]
+      },
+      {
+        "id": "n3-u15-l-04",
+        "prompt": "即時応答｜文を聞いて、最もよい返事を１から３の中から一つえらんでください。",
+        "explain": "Nhân viên ở quầy nhờ ghi thêm số điện thoại vào ô này (こちらの{欄|らん}に、お電話番号もご記入いただけますか). Đáp hợp nhất: はい。{携帯|けいたい}の番号でもいいですか (vâng, số di động có được không?) - đáp án 2. Câu 1 hiểu nhầm là được bảo gọi điện; câu 3 là lời của nhân viên (mời lấy phiếu số thứ tự), sai vai.",
+        "points": 1,
+        "tags": ["n3-unit-15", "jlpt:n3", "listening-response"],
+        "audio": "60af34aa49e85decaed605fe7fc51bdb",
+        "transcript": "係員：すみません、こちらの{欄|らん}に、お電話番号もご記入いただけますか。男：１、いいえ、電話はしなくても{大丈夫|だいじょうぶ}です。２、はい。{携帯|けいたい}の番号でもいいですか。３、では、こちらの番号{札|ふだ}をお取りください。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": ["1", "2", "3"],
+        "answer": [1]
+      }
+    ]
+  }
+}
