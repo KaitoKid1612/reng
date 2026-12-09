@@ -77,6 +77,12 @@ export default async function JlptKanjiPage({ params }: JlptKanjiPageProps) {
           >
             Ghép chữ
           </Link>
+          <Link
+            href={`/jlpt-kanji/${level}/challenge`}
+            className={buttonVariants({ variant: "outline" })}
+          >
+            Thử thách 60 giây
+          </Link>
         </div>
       </div>
       <nav className="kanji-level-switch" aria-label="Cấp độ">

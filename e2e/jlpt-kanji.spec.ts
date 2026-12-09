@@ -310,3 +310,58 @@ test("a guest builds N4 kanji from their parts: a wrong tile is marked, a right 
   await page.getByRole("button", { name: "Chơi ván mới" }).click();
   await expect(page.locator(".question-meta").first()).toContainText("Câu 1/10");
 });
+
+test("a guest plays the N5 sixty-second challenge: time is won and lost, the best score stays", async ({
+  page,
+}) => {
+  // The right option of the question on screen, from what it shows.
+  async function rightOption() {
+    const title = await page.locator(".practice-title").innerText();
+    if (title === "Chữ này nghĩa là gì?") {
+      const kanji = await page.locator(".flashcard-front").innerText();
+      const item = n5.items.find((entry) => entry.kanji === kanji);
+      return item ? `${item.hanViet.toLocaleUpperCase("vi")} – ${item.meaning}` : "";
+    }
+    if (title === "Từ này đọc thế nào?") {
+      const written = await page.locator(".flashcard-front").innerText();
+      const words = n5.items.flatMap((entry) => entry.words);
+      return words.find((word) => word.written === written)?.reading ?? "";
+    }
+    const name = await page.locator(".kanji-quiz-name").innerText();
+    const hint = await page.locator(".flashcard p").innerText();
+    return (
+      n5.items.find(
+        (entry) => entry.hanViet.toLocaleUpperCase("vi") === name && hint === entry.meaning,
+      )?.kanji ?? ""
+    );
+  }
+  const options = page.locator(".kanji-quiz-option");
+
+  await page.clock.install();
+  await page.goto("/jlpt-kanji/n5");
+  await page.getByRole("link", { name: "Thử thách 60 giây" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Thử thách 60 giây N5: cả cấp");
+  await page.getByRole("button", { name: "Bắt đầu" }).click();
+  await expect(page.locator(".kanji-challenge-clock")).toHaveText("60 giây");
+
+  const answer = await rightOption();
+  await options.filter({ has: page.getByText(answer, { exact: true }) }).click();
+  await expect(page.locator(".kanji-challenge-score")).toHaveText("1 điểm");
+  await expect(page.locator(".kanji-challenge-clock")).toHaveText("62 giây");
+  await page.clock.runFor(400);
+
+  const next = await rightOption();
+  await options
+    .filter({ hasNot: page.getByText(next, { exact: true }) })
+    .first()
+    .click();
+  await expect(page.locator(".kanji-challenge-combo")).toHaveText("Chuỗi 0");
+  await expect(page.locator(".kanji-challenge-clock")).toHaveText(/^5\d giây$/);
+
+  await page.clock.fastForward(70_000);
+  await expect(page.getByRole("heading", { name: "Hết giờ!" })).toBeFocused();
+  await expect(page.locator(".kanji-challenge-points")).toHaveText("1 điểm");
+  await expect(page.locator(".kanji-challenge-missed li")).toHaveCount(1);
+  await page.getByRole("button", { name: "Chơi lại" }).click();
+  await expect(page.getByText("Kỷ lục của bạn: 1 điểm")).toBeVisible();
+});

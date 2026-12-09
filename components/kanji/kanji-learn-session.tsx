@@ -232,6 +232,12 @@ export function KanjiLearnSession({
         >
           Chơi ghép chữ
         </Link>
+        <Link
+          href={`/jlpt-kanji/${level}/challenge`}
+          className={buttonVariants({ variant: "outline" })}
+        >
+          Thử thách 60 giây
+        </Link>
         <Link href={listHref} className={buttonVariants({ variant: "outline" })}>
           Về danh sách chữ
         </Link>

@@ -562,9 +562,10 @@
   gap: 8px;
 }
 
-/* The quiz after a batch: options are buttons that answer at once. The character or word asked
-   is written large, in the handwriting-style font of the study screens. */
-.kanji-learn-quiz .flashcard-front {
+/* The quiz after a batch (and the timed challenge): options are buttons that answer at once. The
+   character or word asked is written large, in the handwriting-style font of the study screens. */
+.kanji-learn-quiz .flashcard-front,
+.kanji-challenge .flashcard-front {
   font-family: var(--font-kana);
   font-size: 64px;
 }
@@ -1107,5 +1108,131 @@
   }
   .kanji-build-tile {
     transition: none;
+  }
+}
+
+/* The timed challenge (components/kanji/kanji-challenge.tsx): score, streak and clock above the
+   question; the seconds won or lost float up from the clock, drawn as generated content because
+   they only decorate the clock's own count. */
+.kanji-challenge-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+.kanji-challenge-bar > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.kanji-challenge-score strong {
+  font-size: 24px;
+}
+.kanji-challenge-combo {
+  color: var(--muted);
+}
+.kanji-challenge-combo[data-double="true"] {
+  color: var(--foreground);
+  font-weight: 700;
+}
+.kanji-challenge-combo[data-double="true"] svg {
+  color: var(--attention);
+  fill: currentColor;
+}
+.kanji-challenge-double {
+  padding: 0 6px;
+  border-radius: 6px;
+  background: var(--primary-soft);
+  font-size: 14px;
+}
+.kanji-challenge-clock {
+  position: relative;
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.kanji-challenge-clock[data-low="true"] {
+  color: var(--wrong);
+}
+.kanji-challenge-change {
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  font-weight: 700;
+  pointer-events: none;
+  animation: kanji-challenge-float 0.9s ease-out forwards;
+}
+.kanji-challenge-change::after {
+  content: attr(data-change);
+}
+.kanji-challenge-change[data-tone="plus"] {
+  color: var(--correct);
+}
+.kanji-challenge-change[data-tone="minus"] {
+  color: var(--wrong);
+}
+@keyframes kanji-challenge-float {
+  from {
+    opacity: 1;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+.kanji-challenge-time {
+  width: 100%;
+  accent-color: var(--primary);
+}
+.kanji-challenge-ready ul {
+  margin: 0 0 16px;
+  padding-left: 20px;
+}
+.kanji-challenge-modes {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 0;
+  border: 0;
+}
+.kanji-challenge-modes legend {
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+.kanji-challenge-best,
+.kanji-challenge-record {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+.kanji-challenge-record {
+  color: var(--correct);
+  font-size: 20px;
+}
+.kanji-challenge-points {
+  margin: 0;
+}
+.kanji-challenge-points strong {
+  font-size: 48px;
+  line-height: 1.1;
+}
+.kanji-challenge-missed {
+  display: grid;
+  gap: 4px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+.kanji-challenge-missed span {
+  display: inline-block;
+  min-width: 1.5em;
+  font-size: 22px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .kanji-challenge-change {
+    animation: none;
+    opacity: 0;
   }
 }

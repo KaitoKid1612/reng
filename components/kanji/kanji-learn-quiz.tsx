@@ -22,13 +22,13 @@ interface QuizPromptProps {
   question: LearnQuestion;
 }
 
-const OPTION_LANG: Record<LearnQuestionKind, string> = {
+export const OPTION_LANG: Record<LearnQuestionKind, string> = {
   meaning: "vi",
   reading: "ja",
   glyph: "ja",
 };
 
-function QuizPrompt({ question }: QuizPromptProps) {
+export function QuizPrompt({ question }: QuizPromptProps) {
   if (question.kind === "glyph") {
     return (
       <div className="flashcard">
@@ -47,7 +47,7 @@ function QuizPrompt({ question }: QuizPromptProps) {
   );
 }
 
-function optionResult(question: LearnQuestion, picked: number | null, index: number) {
+export function optionResult(question: LearnQuestion, picked: number | null, index: number) {
   if (picked === null) {
     return undefined;
   }

@@ -226,3 +226,13 @@ Bỏ chọn **Chấm từng nét** để viết tự do như cũ (đếm số n�
 | Màn kết quả Học chữ mới | Nút **Chơi ghép chữ** |
 
 Dữ liệu: `content/kanji/parts.json` (do `npm run kanji:strokes` sinh cùng `strokes.json`, cùng bản KanjiVG) ghi các bộ phận cấp ngoài cùng của chữ và nét thuộc mỗi bộ. Chỉ giữ chữ tách gọn thành 2–4 bộ, mọi nét nằm trong một bộ có tên, và tên bộ là ký tự font tiếng Nhật nào cũng hiển thị (bỏ ký tự mở rộng hiếm như 𠂊, 㐬 và mã riêng của KanjiVG). Có 425/628 chữ chơi được: N5 46/105 (chữ N5 phần lớn chỉ có một bộ như 日 人), N4 131, N3 248. Vì nhiều nhóm N5 chỉ có 1–2 chữ ghép được, các nhóm không có link Ghép chữ riêng. Không lưu kết quả.
+
+### Thử thách 60 giây
+
+| Đường dẫn | Nội dung |
+|---|---|
+| `/jlpt-kanji/[level]/challenge` | Màn đầu: luật chơi, chọn **60 giây, tính kỷ lục** (mặc định) hoặc **Không tính giờ, 20 câu**, kỷ lục của bạn nếu có, nút **Bắt đầu**. Câu hỏi là ba dạng của bài kiểm tra Học chữ mới (nghĩa của chữ, cách đọc của từ, chọn chữ theo âm Hán Việt), xen lẫn, ngẫu nhiên. Bấm (hoặc phím 1–4) là trả lời ngay; đúng hiện 0,25 giây, sai hiện đáp án đúng 1,1 giây rồi tự sang câu. Đúng: +1 điểm, +2 giây; đúng liền 5 câu trở lên mỗi câu ×2 điểm (nhãn **×2** cạnh chuỗi). Sai: −3 giây, mất chuỗi. "+2"/"−3" bay lên cạnh đồng hồ; đồng hồ đỏ khi còn ≤ 10 giây. Hết giờ (hoặc hết 20 câu): điểm, số câu đúng/sai, chuỗi dài nhất, **Kỷ lục mới!** khi vượt kỷ lục cũ, danh sách **Chữ cần ôn lại** (chữ đã trả lời sai), **Chơi lại**, **Học chữ mới**. `?group=` chỉ hỏi chữ của một nhóm |
+| `/jlpt-kanji/[level]` | Nút **Thử thách 60 giây** cạnh Ghép chữ |
+| Màn kết quả Học chữ mới | Nút **Thử thách 60 giây** |
+
+Mỗi ván Reng chia sẵn 90 câu (30 chữ ngẫu nhiên × 3 dạng, chia lại khi nhóm ít chữ), đủ cho một phút có cộng giờ (`lib/kanji-challenge.ts`). Kỷ lục chỉ tính chế độ 60 giây, lưu trong trình duyệt theo cấp (và nhóm), không lưu lên máy chủ và không vào lịch ôn. Chế độ không tính giờ dành cho ai cần làm chậm (WCAG 2.2.1).
