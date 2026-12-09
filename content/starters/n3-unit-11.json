@@ -1,0 +1,2093 @@
+{
+  "id": "n3-unit-11",
+  "title": "N3 · Bài 11 – Công nghệ và internet",
+  "titleJa": "第１１課　技術とインターネット",
+  "summary": "Cài và dùng ứng dụng, khởi động lại điện thoại bị đơ, cảnh giác tin nhắn lừa đảo, đọc hướng dẫn đổi mật khẩu, chọn gói cước và bàn về AI trong công việc; luyện 8 mẫu từ 〜てくる／〜ていく đến 〜うえ(に).",
+  "order": 11,
+  "courseId": "n3-unit",
+  "isSample": true,
+  "content": {
+    "schemaVersion": 1,
+    "vocab": [
+      {
+        "id": "word-1",
+        "jp": "ほぞん",
+        "kanji": "保存",
+        "romaji": "hozon",
+        "vi": "sự lưu (dữ liệu); {保存|ほぞん}する: lưu lại; cũng dùng cho bảo quản đồ ăn: {冷蔵庫|れいぞうこ}で{保存|ほぞん}する",
+        "audio": null
+      },
+      {
+        "id": "word-2",
+        "jp": "さくじょ",
+        "kanji": "削除",
+        "romaji": "sakujo",
+        "vi": "sự xóa (dữ liệu, tin nhắn, ứng dụng); {削除|さくじょ}する",
+        "image": "/icons/vocab/wastebasket.svg",
+        "audio": null
+      },
+      {
+        "id": "word-3",
+        "jp": "にゅうりょく",
+        "kanji": "入力",
+        "romaji": "nyuuryoku",
+        "vi": "sự nhập (chữ, số) vào máy; パスワードを入力する",
+        "audio": null
+      },
+      {
+        "id": "word-4",
+        "jp": "がめん",
+        "kanji": "画面",
+        "romaji": "gamen",
+        "vi": "màn hình; 画面が暗い、画面に出る",
+        "audio": null
+      },
+      {
+        "id": "word-5",
+        "jp": "せってい",
+        "kanji": "設定",
+        "romaji": "settei",
+        "vi": "sự cài đặt, thiết lập; {設定|せってい}する、{設定|せってい}を変える",
+        "audio": null
+      },
+      {
+        "id": "word-6",
+        "jp": "そうさ",
+        "kanji": "操作",
+        "romaji": "sousa",
+        "vi": "sự thao tác, điều khiển (máy móc); {操作|そうさ}する、{操作|そうさ}が{簡単|かんたん}だ",
+        "audio": null
+      },
+      {
+        "id": "word-7",
+        "jp": "せんたく",
+        "kanji": "選択",
+        "romaji": "sentaku",
+        "vi": "sự lựa chọn (trên máy, trong đề thi); {選択|せんたく}する. Đồng âm với {洗濯|せんたく} (giặt giũ)",
+        "audio": null
+      },
+      {
+        "id": "word-8",
+        "jp": "ひょうじ",
+        "kanji": "表示",
+        "romaji": "hyouji",
+        "vi": "sự hiển thị; 画面に表示される: hiện lên màn hình",
+        "audio": null
+      },
+      {
+        "id": "word-9",
+        "jp": "ながおし",
+        "kanji": "長押し",
+        "romaji": "nagaoshi",
+        "vi": "việc nhấn giữ (nút, màn hình); {電源|でんげん}ボタンを長押しする",
+        "audio": null
+      },
+      {
+        "id": "word-10",
+        "jp": "もじばけ",
+        "kanji": "文字化け",
+        "romaji": "mojibake",
+        "vi": "lỗi chữ hiển thị thành ký hiệu lạ; 文字化けする",
+        "audio": null
+      },
+      {
+        "id": "word-11",
+        "jp": "はりつける",
+        "kanji": "貼り付ける",
+        "romaji": "haritsukeru",
+        "vi": "dán (chữ, ảnh đã sao chép); dán (giấy) lên. コピーして{貼|は}り付ける",
+        "audio": null
+      },
+      {
+        "id": "word-12",
+        "jp": "とりけす",
+        "kanji": "取り消す",
+        "romaji": "torikesu",
+        "vi": "hủy, rút lại (đặt chỗ, thao tác vừa làm); 予約を取り消す",
+        "audio": null
+      },
+      {
+        "id": "word-13",
+        "jp": "うわがき",
+        "kanji": "上書き",
+        "romaji": "uwagaki",
+        "vi": "ghi đè (lưu đè lên tệp cũ); 上書き{保存|ほぞん}する",
+        "audio": null
+      },
+      {
+        "id": "word-14",
+        "jp": "しょきか",
+        "kanji": "初期化",
+        "romaji": "shokika",
+        "vi": "sự khôi phục cài đặt gốc, đưa máy về trạng thái lúc mới mua; 初期化する",
+        "audio": null
+      },
+      {
+        "id": "word-15",
+        "jp": "がぞう",
+        "kanji": "画像",
+        "romaji": "gazou",
+        "vi": "hình ảnh (trên máy, trên mạng)",
+        "audio": null
+      },
+      {
+        "id": "word-16",
+        "jp": "かくだい",
+        "kanji": "拡大",
+        "romaji": "kakudai",
+        "vi": "sự phóng to, mở rộng; {拡大|かくだい}する. Ngược nghĩa: {縮小|しゅくしょう} (thu nhỏ)",
+        "audio": null
+      },
+      {
+        "id": "word-17",
+        "jp": "けんさく",
+        "kanji": "検索",
+        "romaji": "kensaku",
+        "vi": "sự tìm kiếm (trên mạng, trong máy); {検索|けんさく}する",
+        "image": "/icons/vocab/magnifying-glass-tilted-left.svg",
+        "audio": null
+      },
+      {
+        "id": "word-18",
+        "jp": "せつぞく",
+        "kanji": "接続",
+        "romaji": "setsuzoku",
+        "vi": "sự kết nối; ネットに{接続|せつぞく}する、{接続|せつぞく}が切れる",
+        "audio": null
+      },
+      {
+        "id": "word-19",
+        "jp": "つうしん",
+        "kanji": "通信",
+        "romaji": "tsuushin",
+        "vi": "sự truyền dữ liệu, liên lạc qua mạng; 通信料: phí dữ liệu",
+        "audio": null
+      },
+      {
+        "id": "word-20",
+        "jp": "とうろく",
+        "kanji": "登録",
+        "romaji": "touroku",
+        "vi": "sự đăng ký (tài khoản, hội viên); 会員{登録|とうろく}、{登録|とうろく}する",
+        "audio": null
+      },
+      {
+        "id": "word-21",
+        "jp": "とうこう",
+        "kanji": "投稿",
+        "romaji": "toukou",
+        "vi": "sự đăng bài (lên mạng, gửi bài cho báo); 写真を{投稿|とうこう}する",
+        "audio": null
+      },
+      {
+        "id": "word-22",
+        "jp": "きょうゆう",
+        "kanji": "共有",
+        "romaji": "kyouyuu",
+        "vi": "sự chia sẻ, dùng chung; 家族と写真を共有する",
+        "audio": null
+      },
+      {
+        "id": "word-23",
+        "jp": "りようしゃ",
+        "kanji": "利用者",
+        "romaji": "riyousha",
+        "vi": "người sử dụng (dịch vụ, ứng dụng, cơ sở công cộng)",
+        "audio": null
+      },
+      {
+        "id": "word-24",
+        "jp": "かきこむ",
+        "kanji": "書き込む",
+        "romaji": "kakikomu",
+        "vi": "viết vào (ô, sổ); đăng bình luận lên mạng. 書き込み: bài viết, bình luận",
+        "audio": null
+      },
+      {
+        "id": "word-25",
+        "jp": "えんじょう",
+        "kanji": "炎上",
+        "romaji": "enjou",
+        "vi": "(trên mạng) bị chỉ trích dồn dập; nghĩa gốc: bốc cháy. {炎上|えんじょう}する",
+        "audio": null
+      },
+      {
+        "id": "word-26",
+        "jp": "くちコミ",
+        "kanji": "口コミ",
+        "romaji": "kuchikomi",
+        "vi": "lời truyền miệng; đánh giá của người dùng trên mạng",
+        "audio": null
+      },
+      {
+        "id": "word-27",
+        "jp": "こうかい",
+        "kanji": "公開",
+        "romaji": "koukai",
+        "vi": "sự công khai, cho mọi người xem; 動画を公開する",
+        "audio": null
+      },
+      {
+        "id": "word-28",
+        "jp": "どうが",
+        "kanji": "動画",
+        "romaji": "douga",
+        "vi": "video (trên mạng, trong điện thoại)",
+        "audio": null
+      },
+      {
+        "id": "word-29",
+        "jp": "むせん",
+        "kanji": "無線",
+        "romaji": "musen",
+        "vi": "không dây; {無線|むせん}LAN: mạng không dây (Wi-Fi)",
+        "audio": null
+      },
+      {
+        "id": "word-30",
+        "jp": "かいせん",
+        "kanji": "回線",
+        "romaji": "kaisen",
+        "vi": "đường truyền (mạng, điện thoại); {回線|かいせん}が{混|こ}む: đường truyền nghẽn",
+        "audio": null
+      },
+      {
+        "id": "word-31",
+        "jp": "ダウンロード",
+        "romaji": "daunroodo",
+        "vi": "sự tải xuống; アプリをダウンロードする",
+        "audio": null
+      },
+      {
+        "id": "word-32",
+        "jp": "アカウント",
+        "romaji": "akaunto",
+        "vi": "tài khoản (mạng, ứng dụng); アカウントを作る",
+        "audio": null
+      },
+      {
+        "id": "word-33",
+        "jp": "きのう",
+        "kanji": "機能",
+        "romaji": "kinou",
+        "vi": "chức năng; 便利な機能. Đồng âm với 昨日 (hôm qua)",
+        "audio": null
+      },
+      {
+        "id": "word-34",
+        "jp": "じゅうでん",
+        "kanji": "充電",
+        "romaji": "juuden",
+        "vi": "sự sạc pin; {充電|じゅうでん}する、{充電|じゅうでん}が切れる",
+        "audio": null
+      },
+      {
+        "id": "word-35",
+        "jp": "ちゃくしん",
+        "kanji": "着信",
+        "romaji": "chakushin",
+        "vi": "cuộc gọi, tin nhắn đến máy mình; 着信がある",
+        "audio": null
+      },
+      {
+        "id": "word-36",
+        "jp": "きしゅ",
+        "kanji": "機種",
+        "romaji": "kishu",
+        "vi": "dòng máy, đời máy; 機種変更: đổi sang máy mới",
+        "audio": null
+      },
+      {
+        "id": "word-37",
+        "jp": "ようりょう",
+        "kanji": "容量",
+        "romaji": "youryou",
+        "vi": "dung lượng (bộ nhớ, thể tích); {容量|ようりょう}がいっぱいだ",
+        "audio": null
+      },
+      {
+        "id": "word-38",
+        "jp": "じゅうでんき",
+        "kanji": "充電器",
+        "romaji": "juudenki",
+        "vi": "cục sạc, bộ sạc",
+        "image": "/icons/vocab/electric-plug.svg",
+        "audio": null
+      },
+      {
+        "id": "word-39",
+        "jp": "でんち",
+        "kanji": "電池",
+        "romaji": "denchi",
+        "vi": "pin; 電池が切れる: hết pin; 電池が長く持つ: pin dùng được lâu",
+        "image": "/icons/vocab/battery.svg",
+        "audio": null
+      },
+      {
+        "id": "word-40",
+        "jp": "ちゃくしんおん",
+        "kanji": "着信音",
+        "romaji": "chakushin'on",
+        "vi": "nhạc chuông, âm báo khi có cuộc gọi đến",
+        "audio": null
+      },
+      {
+        "id": "word-41",
+        "jp": "でんぱ",
+        "kanji": "電波",
+        "romaji": "denpa",
+        "vi": "sóng (điện thoại, radio); {電波|でんぱ}が弱い: sóng yếu",
+        "audio": null
+      },
+      {
+        "id": "word-42",
+        "jp": "けんがい",
+        "kanji": "圏外",
+        "romaji": "kengai",
+        "vi": "ngoài vùng phủ sóng; {圏外|けんがい}になる",
+        "audio": null
+      },
+      {
+        "id": "word-43",
+        "jp": "ぼうすい",
+        "kanji": "防水",
+        "romaji": "bousui",
+        "vi": "chống nước; {防水|ぼうすい}のスマホ",
+        "audio": null
+      },
+      {
+        "id": "word-44",
+        "jp": "ほんたい",
+        "kanji": "本体",
+        "romaji": "hontai",
+        "vi": "thân máy, phần chính (không tính phụ kiện)",
+        "audio": null
+      },
+      {
+        "id": "word-45",
+        "jp": "がしつ",
+        "kanji": "画質",
+        "romaji": "gashitsu",
+        "vi": "chất lượng hình ảnh; 画質がいい",
+        "audio": null
+      },
+      {
+        "id": "word-46",
+        "jp": "もちあるく",
+        "kanji": "持ち歩く",
+        "romaji": "mochiaruku",
+        "vi": "mang theo người (đi đâu cũng mang)",
+        "audio": null
+      },
+      {
+        "id": "word-47",
+        "jp": "つかいこなす",
+        "kanji": "使いこなす",
+        "romaji": "tsukaikonasu",
+        "vi": "sử dụng thành thạo, dùng hết khả năng của máy",
+        "audio": null
+      },
+      {
+        "id": "word-48",
+        "jp": "かいやく",
+        "kanji": "解約",
+        "romaji": "kaiyaku",
+        "vi": "sự hủy hợp đồng (dịch vụ, điện thoại); {解約|かいやく}する",
+        "audio": null
+      },
+      {
+        "id": "word-49",
+        "jp": "こじんじょうほう",
+        "kanji": "個人情報",
+        "romaji": "kojinjouhou",
+        "vi": "thông tin cá nhân (tên, địa chỉ, số điện thoại…)",
+        "audio": null
+      },
+      {
+        "id": "word-50",
+        "jp": "あんしょうばんごう",
+        "kanji": "暗証番号",
+        "romaji": "anshoubangou",
+        "vi": "mã PIN, mật mã số (thẻ ngân hàng, điện thoại)",
+        "image": "/icons/vocab/locked.svg",
+        "audio": null
+      },
+      {
+        "id": "word-51",
+        "jp": "りゅうしゅつ",
+        "kanji": "流出",
+        "romaji": "ryuushutsu",
+        "vi": "sự rò rỉ (thông tin), chảy ra ngoài; 情報が{流出|りゅうしゅつ}する",
+        "audio": null
+      },
+      {
+        "id": "word-52",
+        "jp": "さぎ",
+        "kanji": "詐欺",
+        "romaji": "sagi",
+        "vi": "sự lừa đảo; {詐欺|さぎ}にあう: bị lừa đảo",
+        "audio": null
+      },
+      {
+        "id": "word-53",
+        "jp": "ふせい",
+        "kanji": "不正",
+        "romaji": "fusei",
+        "vi": "bất chính, gian lận, trái phép; 不正なアクセス、不正に使う",
+        "audio": null
+      },
+      {
+        "id": "word-54",
+        "jp": "にんしょう",
+        "kanji": "認証",
+        "romaji": "ninshou",
+        "vi": "sự xác thực; 顔{認証|にんしょう}、{二段階|にだんかい}{認証|にんしょう}",
+        "audio": null
+      },
+      {
+        "id": "word-55",
+        "jp": "ひがい",
+        "kanji": "被害",
+        "romaji": "higai",
+        "vi": "thiệt hại; {被害|ひがい}にあう、{被害|ひがい}を受ける",
+        "audio": null
+      },
+      {
+        "id": "word-56",
+        "jp": "にせもの",
+        "kanji": "偽物",
+        "romaji": "nisemono",
+        "vi": "đồ giả, hàng giả. Ngược nghĩa: 本物",
+        "audio": null
+      },
+      {
+        "id": "word-57",
+        "jp": "あやしい",
+        "kanji": "怪しい",
+        "romaji": "ayashii",
+        "vi": "đáng ngờ, khả nghi; {怪|あや}しいメール",
+        "audio": null
+      },
+      {
+        "id": "word-58",
+        "jp": "のっとる",
+        "kanji": "乗っ取る",
+        "romaji": "nottoru",
+        "vi": "chiếm quyền, chiếm đoạt (tài khoản, máy); 乗っ取り",
+        "audio": null
+      },
+      {
+        "id": "word-59",
+        "jp": "ふせぐ",
+        "kanji": "防ぐ",
+        "romaji": "fusegu",
+        "vi": "phòng tránh, ngăn chặn; {被害|ひがい}を{防|ふせ}ぐ",
+        "audio": null
+      },
+      {
+        "id": "word-60",
+        "jp": "たいさく",
+        "kanji": "対策",
+        "romaji": "taisaku",
+        "vi": "biện pháp đối phó; {対策|たいさく}をとる、{詐欺|さぎ}{対策|たいさく}",
+        "audio": null
+      },
+      {
+        "id": "word-61",
+        "jp": "ほんにん",
+        "kanji": "本人",
+        "romaji": "honnin",
+        "vi": "chính người đó, đương sự; 本人確認: xác minh danh tính",
+        "audio": null
+      },
+      {
+        "id": "word-62",
+        "jp": "つかいまわす",
+        "kanji": "使い回す",
+        "romaji": "tsukaimawasu",
+        "vi": "dùng đi dùng lại một thứ cho nhiều chỗ; 同じパスワードを使い回す",
+        "audio": null
+      },
+      {
+        "id": "word-63",
+        "jp": "ていきてき",
+        "kanji": "定期的",
+        "romaji": "teikiteki",
+        "vi": "định kỳ, đều đặn; {定期的|ていきてき}に変える",
+        "audio": null
+      },
+      {
+        "id": "word-64",
+        "jp": "せいねんがっぴ",
+        "kanji": "生年月日",
+        "romaji": "seinengappi",
+        "vi": "ngày tháng năm sinh",
+        "audio": null
+      },
+      {
+        "id": "word-65",
+        "jp": "はつめい",
+        "kanji": "発明",
+        "romaji": "hatsumei",
+        "vi": "sự phát minh; 発明する、発明品",
+        "audio": null
+      },
+      {
+        "id": "word-66",
+        "jp": "かいはつ",
+        "kanji": "開発",
+        "romaji": "kaihatsu",
+        "vi": "sự phát triển, nghiên cứu chế tạo (sản phẩm, công nghệ); アプリを開発する",
+        "audio": null
+      },
+      {
+        "id": "word-67",
+        "jp": "けんきゅうしゃ",
+        "kanji": "研究者",
+        "romaji": "kenkyuusha",
+        "vi": "nhà nghiên cứu",
+        "image": "/icons/vocab/scientist.svg",
+        "audio": null
+      },
+      {
+        "id": "word-68",
+        "jp": "ぎじゅつしゃ",
+        "kanji": "技術者",
+        "romaji": "gijutsusha",
+        "vi": "kỹ sư, người làm kỹ thuật",
+        "audio": null
+      },
+      {
+        "id": "word-69",
+        "jp": "じっけん",
+        "kanji": "実験",
+        "romaji": "jikken",
+        "vi": "thí nghiệm; 実験する",
+        "image": "/icons/vocab/test-tube.svg",
+        "audio": null
+      },
+      {
+        "id": "word-70",
+        "jp": "じんこうちのう",
+        "kanji": "人工知能",
+        "romaji": "jinkouchinou",
+        "vi": "trí tuệ nhân tạo, AI (nói thường ngày: エーアイ)",
+        "image": "/icons/vocab/robot.svg",
+        "audio": null
+      },
+      {
+        "id": "word-71",
+        "jp": "かがく",
+        "kanji": "科学",
+        "romaji": "kagaku",
+        "vi": "khoa học. Đồng âm với 化学 (hóa học)",
+        "audio": null
+      },
+      {
+        "id": "word-72",
+        "jp": "しんぽ",
+        "kanji": "進歩",
+        "romaji": "shinpo",
+        "vi": "sự tiến bộ (kỹ thuật, khoa học); {技術|ぎじゅつ}が進歩する",
+        "audio": null
+      },
+      {
+        "id": "word-73",
+        "jp": "はったつ",
+        "kanji": "発達",
+        "romaji": "hattatsu",
+        "vi": "sự phát triển dần lên (cơ thể, giao thông, kỹ thuật); 発達する",
+        "audio": null
+      },
+      {
+        "id": "word-74",
+        "jp": "ふきゅう",
+        "kanji": "普及",
+        "romaji": "fukyuu",
+        "vi": "sự phổ biến rộng rãi (đồ vật, dịch vụ); スマホが{普及|ふきゅう}する",
+        "audio": null
+      },
+      {
+        "id": "word-75",
+        "jp": "じどうか",
+        "kanji": "自動化",
+        "romaji": "jidouka",
+        "vi": "sự tự động hóa; 自動化する",
+        "audio": null
+      },
+      {
+        "id": "word-76",
+        "jp": "せいのう",
+        "kanji": "性能",
+        "romaji": "seinou",
+        "vi": "tính năng, hiệu năng (của máy); 性能がいい",
+        "audio": null
+      },
+      {
+        "id": "word-77",
+        "jp": "せいみつ",
+        "kanji": "精密",
+        "romaji": "seimitsu",
+        "vi": "tinh vi, chính xác cao; {精密|せいみつ}{機械|きかい}、{精密|せいみつ}な{検査|けんさ}",
+        "audio": null
+      },
+      {
+        "id": "word-78",
+        "jp": "ちしき",
+        "kanji": "知識",
+        "romaji": "chishiki",
+        "vi": "kiến thức; 知識がある",
+        "audio": null
+      },
+      {
+        "id": "word-79",
+        "jp": "そんざい",
+        "kanji": "存在",
+        "romaji": "sonzai",
+        "vi": "sự tồn tại; 存在する",
+        "audio": null
+      },
+      {
+        "id": "word-80",
+        "jp": "かのうせい",
+        "kanji": "可能性",
+        "romaji": "kanousei",
+        "vi": "khả năng (một việc có thể xảy ra); {可能性|かのうせい}が高い",
+        "audio": null
+      },
+      {
+        "id": "word-81",
+        "jp": "どうさ",
+        "kanji": "動作",
+        "romaji": "dousa",
+        "vi": "sự hoạt động (của máy); động tác (của người); 動作が遅い",
+        "audio": null
+      },
+      {
+        "id": "word-82",
+        "jp": "さいきどう",
+        "kanji": "再起動",
+        "romaji": "saikidou",
+        "vi": "sự khởi động lại (máy); {再起動|さいきどう}する",
+        "audio": null
+      },
+      {
+        "id": "word-83",
+        "jp": "でんげん",
+        "kanji": "電源",
+        "romaji": "dengen",
+        "vi": "nguồn điện, công tắc nguồn; {電源|でんげん}を入れる／切る",
+        "audio": null
+      },
+      {
+        "id": "word-84",
+        "jp": "ていし",
+        "kanji": "停止",
+        "romaji": "teishi",
+        "vi": "sự dừng lại, ngừng hoạt động; 運転を{停止|ていし}する、サービスが{停止|ていし}する",
+        "audio": null
+      },
+      {
+        "id": "word-85",
+        "jp": "かたまる",
+        "kanji": "固まる",
+        "romaji": "katamaru",
+        "vi": "(máy) bị đơ, không nhúc nhích; (chất lỏng) đông cứng lại",
+        "audio": null
+      },
+      {
+        "id": "word-86",
+        "jp": "いじょう",
+        "kanji": "異常",
+        "romaji": "ijou",
+        "vi": "sự bất thường; {異常|いじょう}がある. Đồng âm với 以上 (trở lên)",
+        "audio": null
+      },
+      {
+        "id": "word-87",
+        "jp": "しょうがい",
+        "kanji": "障害",
+        "romaji": "shougai",
+        "vi": "sự cố (hệ thống, mạng); trở ngại; 通信{障害|しょうがい}",
+        "audio": null
+      },
+      {
+        "id": "word-88",
+        "jp": "ざつおん",
+        "kanji": "雑音",
+        "romaji": "zatsuon",
+        "vi": "tạp âm, tiếng rè, tiếng ồn lẫn vào",
+        "audio": null
+      },
+      {
+        "id": "word-89",
+        "jp": "ぬく",
+        "kanji": "抜く",
+        "romaji": "nuku",
+        "vi": "rút ra, nhổ ra; コンセントを抜く: rút phích cắm",
+        "audio": null
+      },
+      {
+        "id": "word-90",
+        "jp": "さしこむ",
+        "kanji": "差し込む",
+        "romaji": "sashikomu",
+        "vi": "cắm vào, nhét vào; プラグを{差|さ}し込む",
+        "audio": null
+      },
+      {
+        "id": "word-91",
+        "jp": "てじゅん",
+        "kanji": "手順",
+        "romaji": "tejun",
+        "vi": "trình tự, các bước làm; {手順|てじゅん}を守る",
+        "audio": null
+      },
+      {
+        "id": "word-92",
+        "jp": "とりあつかいせつめいしょ",
+        "kanji": "取扱説明書",
+        "romaji": "toriatsukaisetsumeisho",
+        "vi": "sách hướng dẫn sử dụng (gọi tắt: 取説 とりせつ)",
+        "image": "/icons/vocab/page-facing-up.svg",
+        "audio": null
+      },
+      {
+        "id": "word-93",
+        "jp": "げんいん",
+        "kanji": "原因",
+        "romaji": "gen'in",
+        "vi": "nguyên nhân; 原因を調べる",
+        "audio": null
+      },
+      {
+        "id": "word-94",
+        "jp": "かいけつ",
+        "kanji": "解決",
+        "romaji": "kaiketsu",
+        "vi": "sự giải quyết; 問題を解決する、問題が解決する",
+        "audio": null
+      },
+      {
+        "id": "word-95",
+        "jp": "さいしん",
+        "kanji": "最新",
+        "romaji": "saishin",
+        "vi": "mới nhất; 最新の機種、最新のニュース",
+        "audio": null
+      },
+      {
+        "id": "word-96",
+        "jp": "アップデート",
+        "romaji": "appudeeto",
+        "vi": "sự cập nhật (phần mềm, ứng dụng); アップデートする",
+        "audio": null
+      }
+    ],
+    "grammar": [
+      {
+        "id": "gradual-change",
+        "pattern": "〜てくる／〜ていく",
+        "vi": "Dần dần … (thay đổi theo thời gian)",
+        "explain": "Cách nối: Vて + くる／いく (増えてくる、変わっていく). Nghĩa: một thay đổi diễn ra dần dần theo thời gian, hay đi với động từ chỉ thay đổi (増える、{減|へ}る、変わる、なる、慣れる、広がる) và だんだん、どんどん、ますます. 〜てくる: thay đổi từ trước đến bây giờ, hướng về thời điểm của người nói (この十年でスマホを使う人が増えてきた); còn dùng khi một hiện tượng bắt đầu xuất hiện (雨が降ってきた、おなかがすいてきた). 〜ていく: thay đổi từ bây giờ trở đi, hướng ra tương lai (これからも増えていくだろう). Khác 〜ようになる (N4): ようになる chỉ kết quả của thay đổi (đã làm được, đã thành thói quen); てくる／ていく nhấn quá trình, nên hay ghép: 使えるようになってきた. Chú ý: 買ってくる (đi mua rồi về) là nghĩa di chuyển, không phải mẫu này. Dùng cả khi nói lẫn viết.",
+        "examples": [
+          {
+            "jp": "ここ数年で、ネットで買い物をするお{年寄|としよ}りがずいぶん増えてきた。",
+            "vi": "Mấy năm gần đây, số người cao tuổi mua sắm trên mạng đã tăng lên nhiều.",
+            "audio": null
+          },
+          {
+            "jp": "人工知能の{技術|ぎじゅつ}は、これからもどんどん進歩していくだろう。",
+            "vi": "Công nghệ trí tuệ nhân tạo chắc sẽ còn tiến bộ nhanh từ nay về sau.",
+            "audio": null
+          },
+          {
+            "jp": "ずっと画面を見ていたら、目が疲れてきた。",
+            "vi": "Nhìn màn hình suốt nên mắt tôi bắt đầu mỏi.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "together-with",
+        "pattern": "〜とともに",
+        "vi": "Cùng với …; đồng thời …",
+        "explain": "Cách nối: N + とともに (家族とともに、時代とともに); Vる + とともに ({技術|ぎじゅつ}が進むとともに). Có ba nghĩa. (1) Cùng với ai đó làm gì: {仲間|なかま}とともに働く; nghĩa này giống と一緒に (N5) nhưng trang trọng, hay dùng trong văn viết, bài phát biểu. (2) Cùng với một thay đổi, một thay đổi khác cũng xảy ra: 時代とともに変わる; gần nghĩa 〜につれて (bài 8). (3) Đồng thời, cùng lúc: 新しい機種の発売とともに、古い機種が安くなる. Khác と一緒に: と一緒に dùng hằng ngày, chủ yếu với người hay vật đi cùng; không nói 時代と一緒に変わる. Khác につれて: につれて chỉ hai thay đổi đi dần cùng nhau, không dùng cho nghĩa (1) và (3). Trang trọng, hay gặp trong báo, thông báo.",
+        "examples": [
+          {
+            "jp": "時代とともに、手紙を書く人は少なくなった。",
+            "vi": "Cùng với thời đại, người viết thư tay đã ít đi.",
+            "audio": null
+          },
+          {
+            "jp": "わたしたちは、利用者の皆様とともに、より安全なサービスを作っていきます。",
+            "vi": "Chúng tôi sẽ cùng quý khách hàng xây dựng một dịch vụ an toàn hơn.",
+            "audio": null
+          },
+          {
+            "jp": "新しい機種の発売とともに、古い機種の値段が下がった。",
+            "vi": "Cùng lúc mẫu máy mới ra mắt, giá mẫu cũ đã giảm.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "in-accordance",
+        "pattern": "〜にしたがって",
+        "vi": "Theo …; càng … thì càng …",
+        "explain": "Cách nối: N + にしたがって (説明にしたがって、指示にしたがって); Vる + にしたがって (進むにしたがって). Thường viết bằng hiragana. Có hai nghĩa. (1) Làm theo chỉ dẫn, quy tắc, ý kiến của ai: 画面の指示にしたがって{操作|そうさ}する; ở nghĩa này vế sau có thể là yêu cầu, mệnh lệnh (〜てください). (2) A thay đổi thì B cũng thay đổi theo (càng … càng …): 山を登るにしたがって、{気温|きおん}が下がる. Khác 〜につれて (bài 8): につれて chỉ có nghĩa (2), nói về thay đổi tự nhiên diễn ra dần dần, không dùng để nói làm theo chỉ dẫn (説明につれて là sai). Khi nói thường ngày, nghĩa (1) hay dùng 〜のとおりに (説明のとおりに). Hơi trang trọng, hay gặp trong hướng dẫn, thông báo.",
+        "examples": [
+          {
+            "jp": "{取扱|とりあつかい}説明書にしたがって、ルーターに{線|せん}をつないだ。",
+            "vi": "Tôi nối dây vào router theo sách hướng dẫn sử dụng.",
+            "audio": null
+          },
+          {
+            "jp": "機能が増えるにしたがって、{操作|そうさ}も{複雑|ふくざつ}になってきた。",
+            "vi": "Chức năng càng nhiều thì thao tác cũng càng trở nên phức tạp.",
+            "audio": null
+          },
+          {
+            "jp": "町から{離|はな}れるにしたがって、{電波|でんぱ}が弱くなってきた。",
+            "vi": "Càng đi xa thị trấn thì sóng điện thoại càng yếu dần.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "in-addition",
+        "pattern": "〜に加えて",
+        "vi": "Thêm vào …, ngoài … ra còn",
+        "explain": "Cách nối: N + に加えて (料金に加えて、雨に加えて); mệnh đề thể thường + の／こと + に加えて (遠いのに加えて、高いことに加えて). Đọc là にくわえて. Nghĩa: ngoài A ra còn có thêm B, B là một thứ cùng loại được cộng thêm vào A; vế sau hay có も. Khác 〜はもちろん: はもちろん nhấn rằng A là điều hiển nhiên; に加えて chỉ cộng thêm một cách khách quan, không có sắc thái \"hiển nhiên\". Khác 〜うえに: うえに nối hai mệnh đề cùng chiều đánh giá (tốt thêm tốt, xấu thêm xấu); に加えて chủ yếu đi sau danh từ và trung tính. Văn viết, trang trọng; khi nói hay dùng 〜のほかに／〜だけじゃなくて.",
+        "examples": [
+          {
+            "jp": "ログインするときは、パスワードに加えて、スマホに{届|とど}く番号も入力する。",
+            "vi": "Khi đăng nhập, ngoài mật khẩu còn phải nhập cả mã số gửi đến điện thoại.",
+            "audio": null
+          },
+          {
+            "jp": "大雨に加えて強い風もあり、一部の{地域|ちいき}で通信{障害|しょうがい}が起きた。",
+            "vi": "Ngoài mưa lớn còn có gió mạnh, nên ở một số khu vực đã xảy ra sự cố mạng.",
+            "audio": null
+          },
+          {
+            "jp": "この仕事には、パソコンの知識に加えて、英語の力も必要だ。",
+            "vi": "Công việc này ngoài kiến thức máy tính còn cần cả năng lực tiếng Anh.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "of-course",
+        "pattern": "〜はもちろん",
+        "vi": "… thì đương nhiên rồi, ngay cả … cũng",
+        "explain": "Cách nối: N + はもちろん (、N + も／まで); N + trợ từ + はもちろん (家ではもちろん). Nghĩa: A là điều đương nhiên, ai cũng nghĩ tới; không chỉ A mà B (ít ai ngờ hơn) cũng vậy. Vế sau thường có も hoặc まで. A thường là trường hợp dễ đoán, B là trường hợp mở rộng: 子どもはもちろん、大人も楽しめる. Khác 〜に加えて: に加えて chỉ cộng thêm, không có ý \"A là hiển nhiên\". Khác 〜だけでなく／〜ばかりでなく: hai mẫu này chỉ \"không chỉ A\", không nhấn A là điều đương nhiên. Dùng cả khi nói lẫn viết; trang trọng hơn là 〜はもとより (N2).",
+        "examples": [
+          {
+            "jp": "このアプリは、地図はもちろん、電車の時間まで調べられる。",
+            "vi": "Ứng dụng này thì bản đồ là đương nhiên rồi, đến cả giờ tàu cũng tra được.",
+            "audio": null
+          },
+          {
+            "jp": "最近は、若い人はもちろん、お{年寄|としよ}りもスマホで買い物をする。",
+            "vi": "Gần đây, người trẻ thì khỏi nói, cả người già cũng mua sắm bằng điện thoại.",
+            "audio": null
+          },
+          {
+            "jp": "{暗証|あんしょう}番号は、友達にはもちろん、銀行の人にも教えてはいけない。",
+            "vi": "Mã PIN thì bạn bè là đương nhiên, ngay cả nhân viên ngân hàng cũng không được cho biết.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "not-only-bakari",
+        "pattern": "〜ばかりでなく",
+        "vi": "Không chỉ … mà còn … (văn viết)",
+        "explain": "Cách nối: N + ばかりでなく; V thể thường + ばかりでなく (盗むばかりでなく); Aい + ばかりでなく (軽いばかりでなく); Aな + な + ばかりでなく (便利なばかりでなく). Vế sau thường có も／まで. Nghĩa: ngoài A còn có B, hai vế thường cùng chiều. Khác 〜だけでなく (bài 3): nghĩa gần như nhau, nhưng ばかりでなく cứng hơn, hay dùng khi viết; nói chuyện hằng ngày thì dùng だけじゃなくて. Chú ý: ばかり ở đây không mang nghĩa \"toàn là\" như 〜てばかりいる (N4), cũng không phải \"vừa mới\" như 〜たばかり. Mạnh hơn nữa là 〜ばかりか (N2).",
+        "examples": [
+          {
+            "jp": "このサイトは、映画の情報ばかりでなく、見た人の口コミも読める。",
+            "vi": "Trang web này không chỉ có thông tin phim mà còn đọc được cả đánh giá của người đã xem.",
+            "audio": null
+          },
+          {
+            "jp": "新しい機種は軽いばかりでなく、水にも強い。",
+            "vi": "Mẫu máy mới không chỉ nhẹ mà còn chịu được nước.",
+            "audio": null
+          },
+          {
+            "jp": "パスワードを使い回すと、一つのサービスばかりでなく、全部のアカウントが危なくなる。",
+            "vi": "Nếu dùng một mật khẩu cho nhiều nơi thì không chỉ một dịch vụ mà mọi tài khoản đều gặp nguy hiểm.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "through",
+        "pattern": "〜を通して／〜を通じて",
+        "vi": "Thông qua …; suốt …",
+        "explain": "Cách nối: N + を通して (をとおして) ／ を通じて (をつうじて). Có hai nghĩa. (1) Thông qua một người, một phương tiện hay một trải nghiệm làm trung gian: 友達を通して知り合う、ネットを通じて注文する、仕事を通して学ぶ. (2) Suốt cả một khoảng thời gian: 一年を通して{暖|あたた}かい. Hai dạng hầu như thay được cho nhau; を通じて hơi trang trọng hơn và hay đi với mạng lưới, phương tiện truyền thông (ニュースを通じて); を通して hay dùng khi nhấn việc chủ động trải qua để đạt được điều gì (経験を通して). Khác で (N5): で chỉ công cụ, cách làm trực tiếp (電話で話す); を通して nhấn vai trò trung gian, quá trình. Khác 〜によって: によって chỉ nguyên nhân, cách thức hay \"tùy theo\". Dùng nhiều khi viết, cả khi nói lịch sự.",
+        "examples": [
+          {
+            "jp": "今の仕事は、大学の{先輩|せんぱい}を通して{紹介|しょうかい}してもらった。",
+            "vi": "Công việc hiện tại tôi được giới thiệu thông qua một đàn anh ở đại học.",
+            "audio": null
+          },
+          {
+            "jp": "この地方は、一年を通して雨が少ない。",
+            "vi": "Vùng này quanh năm ít mưa.",
+            "audio": null
+          },
+          {
+            "jp": "実験を通して、学生たちは科学のおもしろさを知った。",
+            "vi": "Qua các thí nghiệm, sinh viên đã biết được sự thú vị của khoa học.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "on-top-of",
+        "pattern": "〜うえ(に)",
+        "vi": "Không những … mà còn … (cùng chiều)",
+        "explain": "Cách nối: thể thường + うえ(に): Vる／Vた + うえに (遅れたうえに); Aい + うえに (古いうえに); Aな + な／である + うえに ({簡単|かんたん}なうえに); N + の／である + うえに (無料のうえに). Nghĩa: thêm một điều nữa cùng chiều với điều trước: tốt thêm tốt (安いうえにおいしい), xấu thêm xấu (道に迷ったうえに雨も降ってきた). Hai vế phải cùng chiều; một tốt một xấu thì không dùng. Câu có うえに thường là câu nhận xét, kể lại; phần kết của câu không dùng mệnh lệnh, nhờ vả, rủ rê. Khác 〜し (N4): し liệt kê nhiều lý do và vế sau có thể là ý chí, lời rủ (安いし近いし、ここにしよう); うえに nhấn \"thêm vào đó\". Chú ý: Vた + うえで (確認したうえで: sau khi … rồi mới) là mẫu khác. Dùng cả khi nói lẫn viết.",
+        "examples": [
+          {
+            "jp": "このアプリは使い方が{簡単|かんたん}なうえに、広告も出ない。",
+            "vi": "Ứng dụng này không những dễ dùng mà còn không hiện quảng cáo.",
+            "audio": null
+          },
+          {
+            "jp": "昨日は電車が止まったうえに、スマホの電池も切れて、本当に困った。",
+            "vi": "Hôm qua không những tàu dừng chạy mà điện thoại còn hết pin, thật khổ sở.",
+            "audio": null
+          },
+          {
+            "jp": "新しいプランは、料金が安いうえに、データも多く使える。",
+            "vi": "Gói cước mới không những rẻ mà còn dùng được nhiều dữ liệu hơn.",
+            "audio": null
+          }
+        ]
+      }
+    ],
+    "slides": [
+      {
+        "id": "title",
+        "type": "title",
+        "jp": "{第|だい}１１{課|か}　{技術|ぎじゅつ}とインターネット",
+        "vi": "Bài 11 · Công nghệ và internet"
+      },
+      {
+        "id": "operate-1",
+        "type": "vocab",
+        "refs": ["word-1", "word-2", "word-3", "word-4", "word-5", "word-6", "word-7", "word-8"]
+      },
+      {
+        "id": "operate-2",
+        "type": "vocab",
+        "refs": [
+          "word-9",
+          "word-10",
+          "word-11",
+          "word-12",
+          "word-13",
+          "word-14",
+          "word-15",
+          "word-16"
+        ]
+      },
+      {
+        "id": "net-1",
+        "type": "vocab",
+        "refs": [
+          "word-17",
+          "word-18",
+          "word-19",
+          "word-20",
+          "word-21",
+          "word-22",
+          "word-23",
+          "word-24"
+        ]
+      },
+      {
+        "id": "net-2",
+        "type": "vocab",
+        "refs": [
+          "word-25",
+          "word-26",
+          "word-27",
+          "word-28",
+          "word-29",
+          "word-30",
+          "word-31",
+          "word-32"
+        ]
+      },
+      {
+        "id": "phone-1",
+        "type": "vocab",
+        "refs": [
+          "word-33",
+          "word-34",
+          "word-35",
+          "word-36",
+          "word-37",
+          "word-38",
+          "word-39",
+          "word-40"
+        ]
+      },
+      {
+        "id": "phone-2",
+        "type": "vocab",
+        "refs": [
+          "word-41",
+          "word-42",
+          "word-43",
+          "word-44",
+          "word-45",
+          "word-46",
+          "word-47",
+          "word-48"
+        ]
+      },
+      {
+        "id": "security-1",
+        "type": "vocab",
+        "refs": [
+          "word-49",
+          "word-50",
+          "word-51",
+          "word-52",
+          "word-53",
+          "word-54",
+          "word-55",
+          "word-56"
+        ]
+      },
+      {
+        "id": "security-2",
+        "type": "vocab",
+        "refs": [
+          "word-57",
+          "word-58",
+          "word-59",
+          "word-60",
+          "word-61",
+          "word-62",
+          "word-63",
+          "word-64"
+        ]
+      },
+      {
+        "id": "science-1",
+        "type": "vocab",
+        "refs": [
+          "word-65",
+          "word-66",
+          "word-67",
+          "word-68",
+          "word-69",
+          "word-70",
+          "word-71",
+          "word-72"
+        ]
+      },
+      {
+        "id": "science-2",
+        "type": "vocab",
+        "refs": [
+          "word-73",
+          "word-74",
+          "word-75",
+          "word-76",
+          "word-77",
+          "word-78",
+          "word-79",
+          "word-80"
+        ]
+      },
+      {
+        "id": "trouble-1",
+        "type": "vocab",
+        "refs": [
+          "word-81",
+          "word-82",
+          "word-83",
+          "word-84",
+          "word-85",
+          "word-86",
+          "word-87",
+          "word-88"
+        ]
+      },
+      {
+        "id": "trouble-2",
+        "type": "vocab",
+        "refs": [
+          "word-89",
+          "word-90",
+          "word-91",
+          "word-92",
+          "word-93",
+          "word-94",
+          "word-95",
+          "word-96"
+        ]
+      },
+      {
+        "id": "kanji",
+        "type": "table",
+        "title": "Kanji của bài (1/2)",
+        "columns": ["Chữ và âm Hán Việt", "Từ", "Cách đọc"],
+        "rows": [
+          ["能 · Năng", "機能、能力", "きのう、のうりょく"],
+          ["化 · Hóa", "変化、文化、文字化け", "へんか、ぶんか、もじばけ"],
+          ["存 · Tồn", "存在、ご存じ", "そんざい、ごぞんじ"],
+          ["在 · Tại", "現在、在宅", "げんざい、ざいたく"],
+          ["消 · Tiêu", "消す、消える、取り消す", "けす、きえる、とりけす"],
+          ["面 · Diện", "画面、表面", "がめん、ひょうめん"],
+          ["精 · Tinh", "精神、精一杯", "せいしん、せいいっぱい"],
+          ["適 · Thích", "適切、適当", "てきせつ、てきとう"],
+          ["易 · Dị, Dịch", "易しい、容易", "やさしい、ようい"],
+          ["容 · Dung", "内容、容易", "ないよう、ようい"],
+          ["内 · Nội", "以内、国内、内側", "いない、こくない、うちがわ"]
+        ]
+      },
+      {
+        "id": "kanji-2",
+        "type": "table",
+        "title": "Kanji của bài (2/2)",
+        "columns": ["Chữ và âm Hán Việt", "Từ", "Cách đọc"],
+        "rows": [
+          ["識 · Thức", "知識、常識", "ちしき、じょうしき"],
+          ["例 · Lệ", "例えば、例", "たとえば、れい"],
+          ["科 · Khoa", "科学、教科書", "かがく、きょうかしょ"],
+          ["探 · Thám", "探す、探し物", "さがす、さがしもの"],
+          ["取 · Thủ", "取る、受け取る、取り消す", "とる、うけとる、とりけす"],
+          ["付 · Phó", "付ける、受付、気付く", "つける、うけつけ、きづく"],
+          ["抜 · Bạt", "抜く、抜ける", "ぬく、ぬける"],
+          ["利 · Lợi", "利用、便利、利用者", "りよう、べんり、りようしゃ"],
+          ["雑 · Tạp", "雑音、雑な", "ざつおん、ざつな"],
+          ["増 · Tăng", "増える、増やす、増加", "ふえる、ふやす、ぞうか"],
+          ["完 · Hoàn", "完成、完全", "かんせい、かんぜん"]
+        ]
+      },
+      {
+        "id": "slide-gradual-change",
+        "type": "grammar",
+        "ref": "gradual-change"
+      },
+      {
+        "id": "example-gradual-change",
+        "type": "example",
+        "ref": "gradual-change",
+        "reveal": true
+      },
+      {
+        "id": "slide-together-with",
+        "type": "grammar",
+        "ref": "together-with"
+      },
+      {
+        "id": "example-together-with",
+        "type": "example",
+        "ref": "together-with",
+        "reveal": true
+      },
+      {
+        "id": "slide-in-accordance",
+        "type": "grammar",
+        "ref": "in-accordance"
+      },
+      {
+        "id": "example-in-accordance",
+        "type": "example",
+        "ref": "in-accordance",
+        "reveal": true
+      },
+      {
+        "id": "slide-in-addition",
+        "type": "grammar",
+        "ref": "in-addition"
+      },
+      {
+        "id": "example-in-addition",
+        "type": "example",
+        "ref": "in-addition",
+        "reveal": true
+      },
+      {
+        "id": "slide-of-course",
+        "type": "grammar",
+        "ref": "of-course"
+      },
+      {
+        "id": "example-of-course",
+        "type": "example",
+        "ref": "of-course",
+        "reveal": true
+      },
+      {
+        "id": "slide-not-only-bakari",
+        "type": "grammar",
+        "ref": "not-only-bakari"
+      },
+      {
+        "id": "example-not-only-bakari",
+        "type": "example",
+        "ref": "not-only-bakari",
+        "reveal": true
+      },
+      {
+        "id": "slide-through",
+        "type": "grammar",
+        "ref": "through"
+      },
+      {
+        "id": "example-through",
+        "type": "example",
+        "ref": "through",
+        "reveal": true
+      },
+      {
+        "id": "slide-on-top-of",
+        "type": "grammar",
+        "ref": "on-top-of"
+      },
+      {
+        "id": "example-on-top-of",
+        "type": "example",
+        "ref": "on-top-of",
+        "reveal": true
+      },
+      {
+        "id": "contrast",
+        "type": "table",
+        "title": "Phân biệt các mẫu dễ nhầm",
+        "columns": ["Mẫu", "Ý chính", "Ví dụ"],
+        "rows": [
+          [
+            "〜てくる／〜ていく",
+            "Thay đổi dần: đến bây giờ (くる) / từ nay về sau (いく)",
+            "利用者が増えてきた／これからも増えていく。"
+          ],
+          [
+            "〜ようになる",
+            "Kết quả của thay đổi (đã làm được, đã thành)",
+            "スマホで払えるようになった。"
+          ],
+          [
+            "〜とともに",
+            "Cùng với (trang trọng); thay đổi song song; đồng thời",
+            "時代とともに変わる。"
+          ],
+          ["〜と一緒に", "Cùng ai làm gì (nói hằng ngày)", "友達と一緒にアプリを作った。"],
+          [
+            "〜にしたがって",
+            "Làm theo chỉ dẫn; càng A càng B",
+            "説明にしたがって{操作|そうさ}する。"
+          ],
+          ["〜につれて", "Chỉ có nghĩa: A đổi dần thì B đổi theo", "慣れるにつれて、楽になる。"],
+          [
+            "〜に加えて",
+            "Cộng thêm B vào A (sau N, văn viết)",
+            "月の料金に加えて、手数料もかかる。"
+          ],
+          ["〜はもちろん", "A là đương nhiên, B cũng", "大人はもちろん、子どもも使う。"],
+          [
+            "〜ばかりでなく／〜だけでなく",
+            "Không chỉ A mà cả B (ばかりでなく cứng hơn)",
+            "軽いばかりでなく、水にも強い。"
+          ],
+          [
+            "〜うえに",
+            "Thêm điều cùng chiều; câu nhận xét, không kết bằng mệnh lệnh, lời rủ",
+            "古いうえに、重い。"
+          ],
+          ["〜し", "Liệt kê lý do; vế sau dùng được ý chí, lời rủ", "安いし近いし、ここにしよう。"],
+          [
+            "〜を通して／〜で",
+            "Qua trung gian, quá trình／công cụ trực tiếp",
+            "{先輩|せんぱい}を通して知り合う／電話で話す。"
+          ]
+        ]
+      },
+      {
+        "id": "reading-password",
+        "type": "note",
+        "title": "Đọc hướng dẫn sử dụng: các bước đổi mật khẩu",
+        "body": "【パスワードを変更する方法】\n①アプリを開いて、画面の右下にある「{設定|せってい}」を押します。\n②「アカウント」を選んでから、「パスワードの変更」を押します。\n③今のパスワードを入力します。\n④新しいパスワードを２回入力します。８文字以上で、英字と数字を両方使ってください。\n⑤{登録|とうろく}したメールアドレスに、６けたの確認コードが{届|とど}きます。このコードを入力すると、変更は{完了|かんりょう}です。\n※パスワードを変更すると、ほかのスマホやパソコンでは{自動的|じどうてき}にログアウトします。新しいパスワードで、もう一度ログインしてください。{保存|ほぞん}してある写真やファイルは、変更したあとも、そのまま使えます。\n\nMã xác nhận được gửi đến đâu, nhập ở bước nào? Sau khi đổi mật khẩu, điều gì thay đổi trên các máy khác, điều gì giữ nguyên?"
+      },
+      {
+        "id": "reading-bank",
+        "type": "note",
+        "title": "Đọc thông báo của ngân hàng: cảnh giác email lừa đảo",
+        "body": "【みどり銀行の名前を使った{偽|にせ}のメールにご注意ください】\n　最近、みどり銀行の名前で、「口座が一時{停止|ていし}されました」「本人確認をしてください」などと書いたメールやSMSが送られています。リンクを押すと、本物とよく似た{偽|にせ}のページが開き、{暗証|あんしょう}番号やパスワードを入力させようとします。\n　みどり銀行が、メールやSMSで{暗証|あんしょう}番号やパスワードの入力をお願いすることはありません。このようなメールが{届|とど}いたら、リンクは開かずに{削除|さくじょ}してください。もし入力してしまったときは、すぐに下の番号にお電話ください。\n　みどり銀行のアプリとホームページは、これまでどおりご利用いただけます。\n不正利用の相談窓口：０１２０-×××-×××（２４時間）\n\nEmail lừa đảo viết gì để dụ người đọc? Ngân hàng không bao giờ làm việc gì? Nhận email như vậy thì làm gì, lỡ nhập thông tin rồi thì làm gì?"
+      },
+      {
+        "id": "reading-children",
+        "type": "note",
+        "title": "Đọc ý kiến bạn đọc: trẻ em và điện thoại",
+        "body": "子どもとスマホ　会社員（４２歳）\n　小学五年生の娘にスマホを持たせるかどうか、家族で何度も話し合った。持たせれば、いつでも{連絡|れんらく}がとれて安心だ。その一方で、動画やゲームに夢中になって、勉強や{睡眠|すいみん}の時間が{減|へ}るのが心配だった。\n　{結局|けっきょく}、持たせることにして、三つのルールを作った。夜九時以降は使わない。知らない人とやり取りしない。困ったときは、すぐ親に話す。ルールは親だけで決めたのではなく、娘と相談して決めた。自分で決めたからか、娘は今のところきちんと守っている。\n　大切なのは、使わせないことではなく、使い方を子どもと一緒に考えることだと思う。\n\nNgười viết lo điều gì? Gia đình đặt ra những quy tắc nào, ai quyết định? Người viết cho rằng điều gì quan trọng nhất?"
+      },
+      {
+        "id": "dialogue",
+        "type": "dialogue",
+        "title": "Điện thoại bị đơ phải khởi động lại",
+        "reveal": false,
+        "lines": [
+          {
+            "speaker": "Lan",
+            "jp": "{佐藤|さとう}さん、ちょっといいですか。スマホの画面が{固|かた}まって、どこを押しても動かないんです。",
+            "vi": "Anh Sato ơi, anh rảnh chút không ạ? Màn hình điện thoại em bị đơ, bấm chỗ nào cũng không nhúc nhích."
+          },
+          {
+            "speaker": "佐藤",
+            "jp": "{電源|でんげん}ボタンを長押ししてみた？",
+            "vi": "Em thử nhấn giữ nút nguồn chưa?"
+          },
+          {
+            "speaker": "Lan",
+            "jp": "はい。でも、{電源|でんげん}も切れないんです。",
+            "vi": "Rồi ạ. Nhưng tắt nguồn cũng không được."
+          },
+          {
+            "speaker": "佐藤",
+            "jp": "じゃ、{電源|でんげん}ボタンと{音量|おんりょう}ボタンを同時に長く押してみて。それで{再起動|さいきどう}できる機種が多いよ。",
+            "vi": "Thế thì thử nhấn giữ cùng lúc nút nguồn và nút âm lượng xem. Nhiều dòng máy làm vậy là khởi động lại được đấy."
+          },
+          {
+            "speaker": "Lan",
+            "jp": "あ、画面が暗くなりました。……つきました！　よかった。",
+            "vi": "A, màn hình tối đi rồi. … Sáng lên rồi! May quá."
+          },
+          {
+            "speaker": "佐藤",
+            "jp": "最近、よく{固|かた}まるの？",
+            "vi": "Dạo này máy hay bị đơ à?"
+          },
+          {
+            "speaker": "Lan",
+            "jp": "ええ。古いうえに、{容量|ようりょう}もいっぱいで、だんだん動作が遅くなってきたんです。",
+            "vi": "Vâng. Máy đã cũ, bộ nhớ lại đầy, nên chạy chậm dần đi ạ."
+          },
+          {
+            "speaker": "佐藤",
+            "jp": "使わないアプリや古い動画を{削除|さくじょ}すると、少し軽くなるよ。それでもだめなら、機種変更を考えたほうがいいかもね。",
+            "vi": "Xóa những ứng dụng không dùng và video cũ đi thì máy sẽ nhẹ hơn một chút. Vẫn không được thì có lẽ nên tính đổi máy mới."
+          }
+        ]
+      },
+      {
+        "id": "dialogue-scam",
+        "type": "dialogue",
+        "title": "Tin nhắn giao hàng đáng ngờ",
+        "reveal": false,
+        "lines": [
+          {
+            "speaker": "Minh",
+            "jp": "ねえ、見て。「お{荷物|にもつ}をお{届|とど}けに来ましたが、{留守|るす}だったので持ち帰りました」っていうメッセージが来たんだけど。",
+            "vi": "Này, xem này. Có tin nhắn bảo 「Chúng tôi đến giao hàng nhưng quý khách vắng nhà nên đã mang về」."
+          },
+          {
+            "speaker": "Aoi",
+            "jp": "それ、{怪|あや}しいよ。リンクは押した？",
+            "vi": "Cái đó đáng ngờ đấy. Cậu bấm vào link chưa?"
+          },
+          {
+            "speaker": "Minh",
+            "jp": "まだ。でも、最近ネットで買い物をしたから、本物かもしれないと思って。",
+            "vi": "Chưa. Nhưng dạo này tớ có mua hàng trên mạng nên nghĩ có khi là thật."
+          },
+          {
+            "speaker": "Aoi",
+            "jp": "宅配便の会社の名前を使った{詐欺|さぎ}が増えてきてるんだって。リンクを押すと、{偽|にせ}のページで{個人|こじん}情報を入力させられるらしいよ。",
+            "vi": "Nghe nói lừa đảo mạo danh công ty chuyển phát đang tăng lên. Bấm vào link là bị bắt nhập thông tin cá nhân trên trang giả đấy."
+          },
+          {
+            "speaker": "Minh",
+            "jp": "そうなんだ。じゃ、どうすればいい？",
+            "vi": "Thế à. Vậy tớ nên làm thế nào?"
+          },
+          {
+            "speaker": "Aoi",
+            "jp": "リンクは開かないで、買い物したお店のアプリで、{荷物|にもつ}が今どこにあるか確かめればいいよ。",
+            "vi": "Đừng mở link, cứ kiểm tra xem hàng đang ở đâu bằng ứng dụng của cửa hàng cậu đã mua là được."
+          },
+          {
+            "speaker": "Minh",
+            "jp": "……あ、{荷物|にもつ}は明日{届|とど}く予定になってる。じゃ、このメッセージはうそだね。",
+            "vi": "… À, hàng dự kiến mai mới giao. Vậy tin nhắn này là giả rồi."
+          },
+          {
+            "speaker": "Aoi",
+            "jp": "すぐ{削除|さくじょ}しよう。パスワードはもちろん、カードの番号も、絶対に入れちゃだめだよ。",
+            "vi": "Xóa ngay đi. Mật khẩu thì khỏi nói, cả số thẻ cũng tuyệt đối không được nhập đâu."
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "type": "quiz",
+        "ref": "u11-grammar-in-accordance"
+      },
+      {
+        "id": "quiz-on-top-of",
+        "type": "quiz",
+        "ref": "u11-grammar-on-top-of"
+      },
+      {
+        "id": "listening",
+        "type": "note",
+        "title": "Nghe: việc làm trước, lý do thật, ý kiến của người nói và lời nhờ người trên",
+        "body": "Ở bài này, câu nghe xoay quanh tổng đài hỗ trợ internet, việc đổi điện thoại, làm việc ở nhà và lời nhờ vả ở công ty. Khi nghe nhân viên hỗ trợ hướng dẫn, chia ba nhóm: việc khách đã làm rồi (もう〜ました), việc làm ngay (まず…), việc để sau hoặc chỉ làm khi cần (〜てからで{大丈夫|だいじょうぶ}です／〜場合は…). Khi nghe lý do, gạch đi những lý do người nói phủ nhận (それが理由じゃないの／それは平気), rồi chờ câu bắt đầu bằng 実は….\n\nỞ đề N3, {課題理解|かだいりかい} hỏi việc phải làm trước tiên; ポイント理解 hỏi lý do, cảm xúc; {概要理解|がいようりかい} hỏi ý kiến chung của người nói, nên nghe hết rồi mới chọn (chú ý ただ… và それで今は…); {発話表現|はつわひょうげん} chọn câu hợp với tình huống: nhờ người trên thì dùng 〜ていただけませんか.",
+        "teacherNotes": "Bài có 4 câu nghe N3 (課題理解, ポイント理解, 概要理解, 発話表現). Kịch bản ở content/listening/n3-units.json; chép vào bài sau khi đã tạo audio."
+      }
+    ],
+    "questions": [
+      {
+        "id": "u11-reading-kinou",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "このスマホには、写真の中の文字を{翻訳|ほんやく}する[[機能]]がある。",
+        "options": ["ぎのう", "きのお", "きのう", "きんのう"],
+        "answer": [2],
+        "explain": "機能（きのう）: chức năng. 機 đọc き, 能 đọc のう (trường âm). Câu: Điện thoại này có chức năng dịch chữ trong ảnh. ぎのう đọc sai 機 thành ぎ (ぎのう là {技能|ぎのう}: kỹ năng, chữ khác); きのお viết sai trường âm, のう chứ không phải のお; きんのう thêm ん, không có từ này.",
+        "points": 1,
+        "tags": ["n3-unit-11", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u11-reading-sonzai",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "{宇宙人|うちゅうじん}が本当に[[存在]]するのか、まだだれにも分からない。",
+        "options": ["そんざい", "ぞんざい", "そんさい", "ぞんさい"],
+        "answer": [0],
+        "explain": "存在（そんざい）: sự tồn tại. 存 có hai âm On: そん (存在) và ぞん (ご存じ、{保存|ほぞん}); 在 đọc ざい. Câu: Người ngoài hành tinh có thật sự tồn tại không thì vẫn chưa ai biết. ぞんざい là một từ khác (cẩu thả, qua loa), không phải cách đọc của 存在; そんさい thiếu dấu đục ở ざい; ぞんさい sai cả hai chỗ.",
+        "points": 1,
+        "tags": ["n3-unit-11", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u11-reading-naiyou",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "メールの[[内容]]をよく読んでから、リンクを開くかどうか決めよう。",
+        "options": ["ないよ", "うちよう", "ないおう", "ないよう"],
+        "answer": [3],
+        "explain": "内容（ないよう）: nội dung. 内 đọc âm On ない, 容 đọc よう (trường âm). Câu: Hãy đọc kỹ nội dung email rồi mới quyết định có mở đường link hay không. ないよ thiếu trường âm; うちよう đọc 内 bằng âm Kun うち, không dùng trong từ này; ないおう đọc sai 容.",
+        "points": 1,
+        "tags": ["n3-unit-11", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u11-reading-chishiki",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "パソコンの[[知識]]がなくても、このアプリは{簡単|かんたん}に使える。",
+        "options": ["ちしょく", "ちしき", "しりしき", "ちじき"],
+        "answer": [1],
+        "explain": "知識（ちしき）: kiến thức. 知 đọc ち, 識 đọc しき. Câu: Dù không có kiến thức về máy tính, ứng dụng này vẫn dùng dễ dàng. ちしょく nhầm 識 với 職 (しょく: nghề nghiệp); しりしき ghép âm Kun しる của 知, không có từ này; ちじき thêm dấu đục sai.",
+        "points": 1,
+        "tags": ["n3-unit-11", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u11-reading-zouka",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "ネットを使った{詐欺|さぎ}の{被害|ひがい}が[[増加]]している。",
+        "options": ["そうか", "ぞうが", "ぞうか", "ぞうけ"],
+        "answer": [2],
+        "explain": "増加（ぞうか）: sự gia tăng. 増 đọc ぞう (có dấu đục), 加 đọc か. Câu: Thiệt hại do lừa đảo qua mạng đang gia tăng. そうか thiếu dấu đục ở ぞう; ぞうが thêm dấu đục ở か; ぞうけ đọc sai 加.",
+        "points": 1,
+        "tags": ["n3-unit-11", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u11-reading-nuku",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "長い間使わないときは、コンセントを[[抜いて]]おきましょう。",
+        "options": ["ひいて", "ふいて", "はいて", "ぬいて"],
+        "answer": [3],
+        "explain": "抜く（ぬく）: rút ra → 抜いて. Câu: Khi lâu không dùng thì hãy rút phích cắm ra. ひいて là 引いて (kéo); ふいて là 吹いて (thổi) hoặc {拭|ふ}いて (lau); はいて là {履|は}いて (mang giày) hoặc {掃|は}いて (quét). Không chữ nào viết là 抜.",
+        "points": 1,
+        "tags": ["n3-unit-11", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u11-write-kansei",
+        "type": "choice",
+        "instruction": "問題２　＿＿＿のことばを漢字で書くとき、最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "三年かけて開発したアプリが、やっと[[かんせい]]した。",
+        "options": ["官成", "完成", "完正", "完生"],
+        "answer": [1],
+        "explain": "かんせい = 完成: hoàn thành. 完 (Hoàn) = 宀 + 元; 成 (Thành). Câu: Ứng dụng phát triển suốt ba năm cuối cùng đã hoàn thành. 官 (Quan: quan chức) cũng có 宀 và cũng đọc かん nhưng nghĩa khác; 完正 và 完生 không có từ này (正, 生 cũng đọc せい nhưng không ghép với 完).",
+        "points": 1,
+        "tags": ["n3-unit-11", "jlpt:n3", "orthography"]
+      },
+      {
+        "id": "u11-write-fueru",
+        "type": "choice",
+        "instruction": "問題２　＿＿＿のことばを漢字で書くとき、最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "スマホで買い物をする人が[[ふえて]]いる。",
+        "options": ["増えて", "贈えて", "憎えて", "層えて"],
+        "answer": [0],
+        "explain": "ふえる = 増える: tăng lên. 増 = bộ 土 + 曽. Câu: Số người mua sắm bằng điện thoại đang tăng lên. 贈 (Tặng: tặng, おくる) có bộ 貝; 憎 (Tăng: ghét, にくむ) có bộ 忄; 層 (Tầng: lớp, tầng) có 尸. Cả ba đều có phần 曽 nhưng không đọc ふえる.",
+        "points": 1,
+        "tags": ["n3-unit-11", "jlpt:n3", "orthography"]
+      },
+      {
+        "id": "u11-write-sagasu",
+        "type": "choice",
+        "instruction": "問題２　＿＿＿のことばを漢字で書くとき、最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "なくしたスマホがどこにあるか、パソコンで[[さがした]]。",
+        "options": ["深した", "採した", "探した", "操した"],
+        "answer": [2],
+        "explain": "さがす = 探す: tìm. 探 = bộ 扌 + 罙. Câu: Tôi tìm xem chiếc điện thoại bị mất đang ở đâu bằng máy tính. 深 (Thâm: sâu, ふかい) cùng phần bên phải nhưng có bộ 氵; 採 (Thái: hái, tuyển, とる) và 操 (Thao: thao tác) cũng có bộ 扌 nhưng không đọc さがす.",
+        "points": 1,
+        "tags": ["n3-unit-11", "jlpt:n3", "orthography"]
+      },
+      {
+        "id": "u11-write-tekisetsu",
+        "type": "choice",
+        "instruction": "問題２　＿＿＿のことばを漢字で書くとき、最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "パスワードは、[[てきせつに]]{管理|かんり}しましょう。",
+        "options": ["敵切に", "滴切に", "摘切に", "適切に"],
+        "answer": [3],
+        "explain": "てきせつ = 適切: thích đáng, phù hợp. 適 = 辶 + 啇. Câu: Hãy quản lý mật khẩu một cách phù hợp. 敵 (Địch: kẻ thù) có 攵; 滴 (Trích: giọt) có bộ 氵; 摘 (Trích: hái) có bộ 扌. Ba chữ này cũng đọc てき nhưng 敵切、滴切、摘切 không phải là từ.",
+        "points": 1,
+        "tags": ["n3-unit-11", "jlpt:n3", "orthography"]
+      },
+      {
+        "id": "u11-word-youryou",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "写真や動画をたくさん{撮|と}ったので、スマホの（　　）がいっぱいになってしまった。",
+        "options": ["{容量|ようりょう}", "画質", "{充電|じゅうでん}", "本体"],
+        "answer": [0],
+        "explain": "{容量|ようりょう}: dung lượng bộ nhớ; {容量|ようりょう}がいっぱいになる: bộ nhớ bị đầy. Câu: Vì chụp nhiều ảnh và quay nhiều video nên bộ nhớ điện thoại đã đầy. 画質 (chất lượng hình ảnh) không \"đầy\" được; {充電|じゅうでん}がいっぱい là pin được sạc đầy, mà chụp nhiều ảnh chỉ làm hao pin chứ không làm pin đầy; 本体 (thân máy) không nói là いっぱいになる.",
+        "points": 1,
+        "tags": ["n3-unit-11", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u11-word-chakushin",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "知らない番号から（　　）があったが、{怪|あや}しいと思って出なかった。",
+        "options": ["通信", "着信", "{投稿|とうこう}", "{接続|せつぞく}"],
+        "answer": [1],
+        "explain": "着信（ちゃくしん）: cuộc gọi đến. 電話に出る là nghe máy, nên cần một cuộc gọi đến. Câu: Có cuộc gọi đến từ một số lạ nhưng tôi thấy đáng ngờ nên không nghe. 通信 là việc truyền dữ liệu nói chung, không \"nghe máy\" được; {投稿|とうこう} là đăng bài lên mạng; {接続|せつぞく} là kết nối, không đến từ một số điện thoại.",
+        "points": 1,
+        "tags": ["n3-unit-11", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u11-word-ninshou",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "顔（　　）を使えば、パスワードを入力しなくてもスマホが開ける。",
+        "options": ["画面", "表示", "{認証|にんしょう}", "{操作|そうさ}"],
+        "answer": [2],
+        "explain": "顔{認証|にんしょう}（かおにんしょう）: xác thực bằng khuôn mặt. Câu: Nếu dùng xác thực khuôn mặt thì không cần nhập mật khẩu vẫn mở được điện thoại. 顔画面、顔表示、顔{操作|そうさ} đều không phải là từ; muốn thay mật khẩu thì cần một cách xác minh người dùng, tức là {認証|にんしょう}.",
+        "points": 1,
+        "tags": ["n3-unit-11", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u11-word-saikidou",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "（　　）をしたら、{固|かた}まっていた画面がまた動くようになった。",
+        "options": ["{登録|とうろく}", "{投稿|とうこう}", "{検索|けんさく}", "{再起動|さいきどう}"],
+        "answer": [3],
+        "explain": "{再起動|さいきどう}: khởi động lại. Câu: Khởi động lại máy thì màn hình đang bị đơ lại chạy được. Khi màn hình bị đơ ({固|かた}まる), cách sửa thường làm là khởi động lại. {登録|とうろく} (đăng ký), {投稿|とうこう} (đăng bài), {検索|けんさく} (tìm kiếm) đều phải thao tác trên màn hình, mà màn hình đang đơ nên không làm được, cũng không làm máy chạy lại.",
+        "points": 1,
+        "tags": ["n3-unit-11", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u11-word-sagi",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "銀行の名前を使って、お金をだまし取る（　　）が増えている。",
+        "options": ["{炎上|えんじょう}", "{詐欺|さぎ}", "{障害|しょうがい}", "開発"],
+        "answer": [1],
+        "explain": "{詐欺|さぎ}: lừa đảo. お金をだまし取る (lừa lấy tiền) bổ nghĩa cho từ trong ngoặc. Câu: Những vụ lừa đảo mạo danh ngân hàng để lừa lấy tiền đang tăng. {炎上|えんじょう} là bị chỉ trích dồn dập trên mạng; {障害|しょうがい} là sự cố hệ thống; 開発 là phát triển sản phẩm. Không từ nào là hành vi \"lừa lấy tiền\".",
+        "points": 1,
+        "tags": ["n3-unit-11", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u11-word-kengai",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "山の中に入ったら（　　）になって、ネットが使えなくなった。",
+        "options": ["{圏外|けんがい}", "{停止|ていし}", "{異常|いじょう}", "{無線|むせん}"],
+        "answer": [0],
+        "explain": "{圏外|けんがい}: ngoài vùng phủ sóng; {圏外|けんがい}になる: mất sóng. Câu: Vào trong núi thì mất sóng, không dùng được mạng nữa. {停止|ていし}になる cần nói rõ cái gì dừng (運転が{停止|ていし}になる); {異常|いじょう} là bất thường, không \"trở thành\" khi đi vào núi; {無線|むせん} là \"không dây\", là một cách kết nối, không phải tình trạng mất sóng.",
+        "points": 1,
+        "tags": ["n3-unit-11", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u11-word-tsukaikonasu",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "祖父は七十歳だが、新しいスマホを上手に（　　）いる。",
+        "options": ["持ち歩いて", "取り消して", "使いこなして", "書き込んで"],
+        "answer": [2],
+        "explain": "使いこなす: dùng thành thạo. 上手に và だが (tuy đã 70 tuổi) cho thấy đang khen ông dùng điện thoại giỏi. Câu: Ông tôi đã bảy mươi tuổi nhưng dùng chiếc điện thoại mới rất thành thạo. 持ち歩く (mang theo người) không cần \"giỏi\"; 取り消す (hủy) cần đối tượng như 予約, không đi với スマホを; 書き込む là viết vào ô, sổ hay đăng bình luận, không đi với スマホを.",
+        "points": 1,
+        "tags": ["n3-unit-11", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u11-para-dousa",
+        "type": "choice",
+        "instruction": "問題４　＿＿＿に意味が最も近いものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "最近、パソコンの[[動作が遅くなった]]。",
+        "options": [
+          "音が大きくなった",
+          "画面が暗くなった",
+          "電池がすぐなくなるようになった",
+          "動くのに時間がかかるようになった"
+        ],
+        "answer": [3],
+        "explain": "動作が遅い: máy chạy chậm = 動くのに時間がかかる. Câu: Dạo này máy tính chạy chậm đi. 音が大きくなった (tiếng to hơn), 画面が暗くなった (màn hình tối hơn), 電池がすぐなくなる (nhanh hết pin) đều là những lỗi khác, không nói về tốc độ hoạt động.",
+        "points": 1,
+        "tags": ["n3-unit-11", "jlpt:n3", "paraphrase"]
+      },
+      {
+        "id": "u11-para-shokika",
+        "type": "choice",
+        "instruction": "問題４　＿＿＿に意味が最も近いものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "古いスマホは、[[初期化してから]]売ってください。",
+        "options": [
+          "買ったときの{状態|じょうたい}に戻してから",
+          "{電源|でんげん}を切ってから",
+          "画面をきれいにふいてから",
+          "十分に{充電|じゅうでん}してから"
+        ],
+        "answer": [0],
+        "explain": "初期化（しょきか）する: đưa máy về trạng thái ban đầu, xóa hết dữ liệu = 買ったときの{状態|じょうたい}に戻す. Câu: Điện thoại cũ thì hãy khôi phục cài đặt gốc rồi mới bán. Tắt nguồn, lau màn hình, sạc đầy pin đều không xóa dữ liệu, không đưa máy về như lúc mới mua.",
+        "points": 1,
+        "tags": ["n3-unit-11", "jlpt:n3", "paraphrase"]
+      },
+      {
+        "id": "u11-para-ayashii",
+        "type": "choice",
+        "instruction": "問題４　＿＿＿に意味が最も近いものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "[[{怪|あや}しい]]メールは、開かないで{削除|さくじょ}しましょう。",
+        "options": [
+          "とても長い",
+          "おかしいと思うところがある",
+          "知っている人から来た",
+          "写真がついている"
+        ],
+        "answer": [1],
+        "explain": "{怪|あや}しい（あやしい）: đáng ngờ = おかしいと思うところがある (có chỗ thấy lạ). Câu: Email đáng ngờ thì đừng mở mà hãy xóa đi. Email dài, email của người quen, email có ảnh đính kèm đều không có nghĩa là \"đáng ngờ\".",
+        "points": 1,
+        "tags": ["n3-unit-11", "jlpt:n3", "paraphrase"]
+      },
+      {
+        "id": "u11-para-youi",
+        "type": "choice",
+        "instruction": "問題４　＿＿＿に意味が最も近いものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "この方法なら、だれでも[[容易に]]できる。",
+        "options": ["安く", "早く", "{簡単|かんたん}に", "{丁寧|ていねい}に"],
+        "answer": [2],
+        "explain": "容易（ようい）に: một cách dễ dàng = {簡単|かんたん}に. Câu: Nếu là cách này thì ai cũng làm được dễ dàng. 安く (rẻ), 早く (nhanh), {丁寧|ていねい}に (cẩn thận, chu đáo) nói về giá, tốc độ, cách làm, không phải độ khó.",
+        "points": 1,
+        "tags": ["n3-unit-11", "jlpt:n3", "paraphrase"]
+      },
+      {
+        "id": "u11-usage-hozon",
+        "type": "choice",
+        "instruction": "問題５　つぎのことばの使い方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "{保存|ほぞん}",
+        "options": [
+          "友達との約束を[[{保存|ほぞん}]]して、時間どおりに行った。",
+          "作った資料は、閉じる前に必ず[[{保存|ほぞん}]]してください。",
+          "電車が{混|こ}んでいたので、席を[[{保存|ほぞん}]]できなかった。",
+          "この道は、車の[[{保存|ほぞん}]]が多くて危ない。"
+        ],
+        "answer": [1],
+        "explain": "{保存|ほぞん}: lưu (dữ liệu), bảo quản. Câu đúng: Tài liệu đã làm thì nhất định phải lưu trước khi đóng. Giữ lời hẹn là 約束を守る; không giành được chỗ ngồi là 席に座れなかった; đường nhiều xe qua lại là 車の通りが多い.",
+        "points": 1,
+        "tags": ["n3-unit-11", "jlpt:n3", "usage"]
+      },
+      {
+        "id": "u11-usage-fukyuu",
+        "type": "choice",
+        "instruction": "問題５　つぎのことばの使い方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "{普及|ふきゅう}",
+        "options": [
+          "毎朝、犬と一緒に公園を[[{普及|ふきゅう}]]している。",
+          "部屋が暗いので、電気を[[{普及|ふきゅう}]]した。",
+          "かぜが、家族全員に[[{普及|ふきゅう}]]してしまった。",
+          "スマホが[[{普及|ふきゅう}]]して、{公衆|こうしゅう}電話を使う人が少なくなった。"
+        ],
+        "answer": [3],
+        "explain": "{普及|ふきゅう}: (đồ vật, dịch vụ, công nghệ) được dùng rộng rãi trong xã hội. Câu đúng: Điện thoại thông minh phổ biến nên người dùng điện thoại công cộng đã ít đi. Đi dạo công viên với chó là 散歩している; bật đèn là 電気をつけた; cảm lây cho cả nhà là かぜがうつった／広がった ({普及|ふきゅう} chỉ dùng cho thứ mọi người chủ động dùng, không dùng cho bệnh).",
+        "points": 1,
+        "tags": ["n3-unit-11", "jlpt:n3", "usage"]
+      },
+      {
+        "id": "u11-usage-taisaku",
+        "type": "choice",
+        "instruction": "問題５　つぎのことばの使い方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "{対策|たいさく}",
+        "options": [
+          "{詐欺|さぎ}の{被害|ひがい}を{防|ふせ}ぐため、銀行はいろいろな[[{対策|たいさく}]]をとっている。",
+          "友達の{誕生日|たんじょうび}に、[[{対策|たいさく}]]を買ってあげた。",
+          "駅で先生に会ったので、[[{対策|たいさく}]]をした。",
+          "この料理は[[{対策|たいさく}]]が多くて、一人では食べきれない。"
+        ],
+        "answer": [0],
+        "explain": "{対策|たいさく}: biện pháp đối phó; {対策|たいさく}をとる: áp dụng biện pháp. Câu đúng: Để phòng thiệt hại do lừa đảo, ngân hàng áp dụng nhiều biện pháp. Mua quà sinh nhật là プレゼントを買った; gặp thầy thì chào là あいさつをした; món ăn nhiều quá là {量|りょう}が多くて.",
+        "points": 1,
+        "tags": ["n3-unit-11", "jlpt:n3", "usage"]
+      },
+      {
+        "id": "u11-usage-teishi",
+        "type": "choice",
+        "instruction": "問題５　つぎのことばの使い方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "{停止|ていし}",
+        "options": [
+          "疲れたので、公園のベンチで少し[[{停止|ていし}]]した。",
+          "雨が[[{停止|ていし}]]したら、出かけよう。",
+          "大雪のため、電車が運転を[[{停止|ていし}]]している。",
+          "彼の話は長くて、なかなか[[{停止|ていし}]]しない。"
+        ],
+        "answer": [2],
+        "explain": "{停止|ていし}: (máy móc, tàu xe, dịch vụ) ngừng hoạt động. Câu đúng: Vì tuyết lớn, tàu đang ngừng chạy. Người mệt thì nghỉ: 少し休んだ; mưa tạnh: 雨がやんだら; câu chuyện mãi không dứt: なかなか終わらない.",
+        "points": 1,
+        "tags": ["n3-unit-11", "jlpt:n3", "usage"]
+      },
+      {
+        "id": "u11-grammar-gradual-change",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "新しいスマホを使い始めて三か月、{操作|そうさ}にもだんだん慣れて（　　）。",
+        "options": ["おいた", "きた", "みた", "あった"],
+        "answer": [1],
+        "explain": "Câu: Ba tháng từ khi bắt đầu dùng điện thoại mới, tôi cũng dần quen với cách thao tác. Vて + きた: thay đổi diễn ra dần dần từ trước đến bây giờ; だんだん và 三か月 cho thấy quá trình. 慣れておいた: ておく là chuẩn bị trước một cách có chủ ý, không đi với だんだん để kể kết quả; 慣れてみた: てみる là làm thử, quen dần không phải là việc \"làm thử\"; 慣れてあった: てある cần tha động từ (書いてある), 慣れる là tự động từ.",
+        "points": 1,
+        "tags": ["n3-unit-11", "jlpt:n3", "grammar-form", "grammar:gradual-change"]
+      },
+      {
+        "id": "u11-grammar-together-with",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "時代の変化（　　）、{人々|ひとびと}の{連絡|れんらく}の方法も変わってきた。",
+        "options": ["について", "にとって", "とともに", "のかわりに"],
+        "answer": [2],
+        "explain": "Câu: Cùng với sự thay đổi của thời đại, cách mọi người liên lạc cũng đã thay đổi. N + とともに: cùng với một thay đổi, một thay đổi khác cũng xảy ra. について (về) cần một động từ như 考える、話す ở sau, còn 変わってきた không nói \"về\" điều gì; にとって (đối với) cần người hay tổ chức đứng trước; のかわりに (thay cho) không có nghĩa, vì cách liên lạc không thay thế sự thay đổi của thời đại.",
+        "points": 1,
+        "tags": ["n3-unit-11", "jlpt:n3", "grammar-form", "grammar:together-with"]
+      },
+      {
+        "id": "u11-grammar-in-accordance",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "画面の説明（　　）、新しいパスワードを入力してください。",
+        "options": ["にしたがって", "につれて", "にくらべて", "について"],
+        "answer": [0],
+        "explain": "Câu: Hãy nhập mật khẩu mới theo hướng dẫn trên màn hình. N + にしたがって: làm theo chỉ dẫn; ở nghĩa này vế sau dùng được 〜てください. につれて chỉ nói hai thay đổi đi cùng nhau, không dùng cho việc làm theo hướng dẫn và không đi với lời yêu cầu; にくらべて là so sánh, không có gì để so ở đây; について (về) đi với 話す、質問する…, không đi với 入力してください.",
+        "points": 1,
+        "tags": ["n3-unit-11", "jlpt:n3", "grammar-form", "grammar:in-accordance"]
+      },
+      {
+        "id": "u11-grammar-in-addition",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "このスマホは、カメラの性能（　　）、電池が長く持つことも人気の理由だ。",
+        "options": ["にしたがって", "を通して", "にくらべて", "に加えて"],
+        "answer": [3],
+        "explain": "Câu: Chiếc điện thoại này được ưa chuộng vì camera tốt, thêm vào đó pin dùng được lâu cũng là một lý do. N + に加えて: ngoài A còn thêm B; も trong 電池が長く持つことも cho thấy B là điều được cộng thêm. にしたがって (theo, càng … càng) cần một thay đổi hay chỉ dẫn; を通して (thông qua) không có nghĩa \"thông qua hiệu năng camera\" ở đây; にくらべて là so sánh, không hợp với も (cũng là một lý do).",
+        "points": 1,
+        "tags": ["n3-unit-11", "jlpt:n3", "grammar-form", "grammar:in-addition"]
+      },
+      {
+        "id": "u11-grammar-of-course",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "このアプリは、日本語（　　）、英語やベトナム語でも使える。",
+        "options": ["こそ", "はもちろん", "を通して", "にしたがって"],
+        "answer": [1],
+        "explain": "Câu: Ứng dụng này thì tiếng Nhật là đương nhiên rồi, cả tiếng Anh và tiếng Việt cũng dùng được. N + はもちろん: A là điều hiển nhiên (ứng dụng Nhật thì có tiếng Nhật), vế sau có も mở rộng sang B. こそ nhấn \"chính là\" một thứ duy nhất, mâu thuẫn với việc kể thêm 英語やベトナム語でも; を通して (thông qua tiếng Nhật) không có nghĩa; にしたがって (theo tiếng Nhật) cũng không có nghĩa.",
+        "points": 1,
+        "tags": ["n3-unit-11", "jlpt:n3", "grammar-form", "grammar:of-course"]
+      },
+      {
+        "id": "u11-grammar-not-only-bakari",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "不正なアプリは、{個人|こじん}情報を盗む（　　）、スマホを動かなくすることもある。",
+        "options": ["くせに", "最中に", "ばかりでなく", "わりに"],
+        "answer": [2],
+        "explain": "Câu: Ứng dụng độc hại không chỉ đánh cắp thông tin cá nhân mà có khi còn làm điện thoại không chạy được. Vる + ばかりでなく + 〜も: không chỉ A mà còn B, hai vế cùng chiều (đều là tác hại). くせに (bài 10: vậy mà, trách móc) và わりに (so với … thì) đều nối hai vế trái với dự đoán, mà ăn cắp thông tin và làm hỏng máy là hai tác hại cùng chiều, không có gì trái ngược; 最中に (đang giữa lúc) phải đi sau Vている／Nの (盗んでいる最中に), không đi sau 盗む.",
+        "points": 1,
+        "tags": ["n3-unit-11", "jlpt:n3", "grammar-form", "grammar:not-only-bakari"]
+      },
+      {
+        "id": "u11-grammar-through",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "彼とは、オンラインゲームの{掲示板|けいじばん}（　　）知り合った。",
+        "options": ["にしたがって", "に加えて", "はもちろん", "を通じて"],
+        "answer": [3],
+        "explain": "Câu: Tôi quen anh ấy thông qua diễn đàn của một trò chơi trực tuyến. N + を通じて: thông qua một phương tiện làm trung gian. にしたがって (theo diễn đàn) không có nghĩa; に加えて (ngoài diễn đàn ra) cần nêu thêm điều thứ hai; はもちろん cần vế sau có も để mở rộng (… thì đương nhiên, … cũng), câu này không có.",
+        "points": 1,
+        "tags": ["n3-unit-11", "jlpt:n3", "grammar-form", "grammar:through"]
+      },
+      {
+        "id": "u11-grammar-on-top-of",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "このパソコンは古い（　　）、よく{固|かた}まるので、仕事に使えない。",
+        "options": ["うえに", "のに", "かわりに", "ついでに"],
+        "answer": [0],
+        "explain": "Câu: Máy tính này không những cũ mà còn hay bị đơ, nên không dùng cho công việc được. Aい + うえに: thêm một điều cùng chiều (cũ + hay đơ, đều là điểm xấu). のに (dù … vậy mà) nối hai vế trái ngược, nhưng máy cũ thì hay đơ là chuyện dễ hiểu, không trái ngược; かわりに (bù lại) cần vế sau là một điểm tốt bù cho điểm xấu (古いかわりに安い), mà hay bị đơ lại là điểm xấu; ついでに (nhân tiện) cần một hành động có chủ ý (買い物に行くついでに), không đi sau tính từ 古い.",
+        "points": 1,
+        "tags": ["n3-unit-11", "jlpt:n3", "grammar-form", "grammar:on-top-of"]
+      },
+      {
+        "id": "u11-comp-in-accordance",
+        "type": "choice",
+        "instruction": "問題２　つぎの文の＿★＿に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "＿＿＿＿ ＿＿＿＿ ＿★＿ ＿＿＿＿、ネットにつながらない場所が多くなる。",
+        "options": ["山の", "{奥|おく}へ", "にしたがって", "入る"],
+        "answer": [3],
+        "explain": "Câu đúng: 山の{奥|おく}へ入るにしたがって、ネットにつながらない場所が多くなる。（Càng đi sâu vào núi thì càng nhiều chỗ không vào được mạng.） Thứ tự: 山の → {奥|おく}へ → 入る → にしたがって; ô ★ là 入る. 山の bổ nghĩa cho {奥|おく}, {奥|おく}へ là hướng đi của 入る, và にしたがって đi sau thể từ điển 入る.",
+        "points": 1,
+        "tags": ["n3-unit-11", "jlpt:n3", "composition", "grammar:in-accordance"]
+      },
+      {
+        "id": "u11-comp-through",
+        "type": "choice",
+        "instruction": "問題２　つぎの文の＿★＿に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "＿＿＿＿ ＿★＿ ＿＿＿＿ ＿＿＿＿、来週初めて会う。",
+        "options": ["通して", "SNSを", "知り合った", "友達と"],
+        "answer": [0],
+        "explain": "Câu đúng: SNSを通して知り合った友達と、来週初めて会う。（Tuần sau tôi lần đầu gặp người bạn quen qua mạng xã hội.） Thứ tự: SNSを → 通して → 知り合った → 友達と; ô ★ là 通して. SNSを通して bổ nghĩa cho 知り合った, mệnh đề này bổ nghĩa cho 友達, và 友達と nối với 会う ở sau dấu phẩy.",
+        "points": 1,
+        "tags": ["n3-unit-11", "jlpt:n3", "composition", "grammar:through"]
+      },
+      {
+        "id": "u11-comp-on-top-of",
+        "type": "choice",
+        "instruction": "問題２　つぎの文の＿★＿に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "新しい＿＿＿＿ ＿＿＿＿ ＿＿＿＿ ＿★＿、値段も安い。",
+        "options": ["画面が", "うえに", "機種は", "大きい"],
+        "answer": [1],
+        "explain": "Câu đúng: 新しい機種は画面が大きいうえに、値段も安い。（Mẫu máy mới không những màn hình lớn mà giá còn rẻ.） Thứ tự: 機種は → 画面が → 大きい → うえに; ô ★ là うえに. 新しい bổ nghĩa cho 機種, 画面が大きい là đặc điểm thứ nhất, うえに đi sau tính từ và nối với đặc điểm thứ hai 値段も安い.",
+        "points": 1,
+        "tags": ["n3-unit-11", "jlpt:n3", "composition", "grammar:on-top-of"]
+      },
+      {
+        "id": "u11-comp-not-only-bakari",
+        "type": "choice",
+        "instruction": "問題２　つぎの文の＿★＿に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "この＿★＿ ＿＿＿＿ ＿＿＿＿ ＿＿＿＿、ビデオ通話もできる。",
+        "options": ["メッセージを", "送れる", "アプリは", "ばかりでなく"],
+        "answer": [2],
+        "explain": "Câu đúng: このアプリはメッセージを送れるばかりでなく、ビデオ通話もできる。（Ứng dụng này không chỉ gửi được tin nhắn mà còn gọi video được.） Thứ tự: アプリは → メッセージを → 送れる → ばかりでなく; ô ★ là アプリは. この đứng trước danh từ アプリ, メッセージを là tân ngữ của 送れる, và ばかりでなく đi sau thể từ điển.",
+        "points": 1,
+        "tags": ["n3-unit-11", "jlpt:n3", "composition", "grammar:not-only-bakari"]
+      },
+      {
+        "id": "u11-tg-shikashi",
+        "type": "choice",
+        "instruction": "問題３　つぎの{文章|ぶんしょう}を読んで、{文章|ぶんしょう}全体の内容を考えて、［　］の中に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "passage": "下の{文章|ぶんしょう}は、留学生が書いた作文です。\n\n祖母とスマホ\nグエン・ティ・ラン\n\n　去年、七十五歳の祖母が初めてスマホを買った。最初は電話に出ることもうまくできず、「わたしには無理だ」と何度も言っていた。［ 1 ］、毎日少しずつ{練習|れんしゅう}するうちに、メッセージや写真の送り方を覚え、今ではビデオ通話もできるようになった。\n　毎週日曜日の夜には、日本にいるわたしと、ビデオ通話［ 2 ］顔を見ながら話している。近所の友達とも、写真を見せ合っているそうだ。スマホのおかげで、祖母の毎日は少しずつ変わってきた。",
+        "prompt": "［ 1 ］",
+        "options": ["そのうえ", "たとえば", "つまり", "しかし"],
+        "answer": [3],
+        "explain": "Trước chỗ trống: lúc đầu bà còn không nghe điện thoại được và nhiều lần nói \"bà không làm được đâu\". Sau chỗ trống: luyện mỗi ngày một ít, bà đã biết gửi tin nhắn, ảnh và gọi video. Hai ý trái ngược nhau nên dùng しかし (nhưng). そのうえ (thêm vào đó) nối hai ý cùng chiều; たとえば (ví dụ) phải đưa ví dụ cho ý trước; つまり (tức là) dùng để nói lại ý trước bằng cách khác.",
+        "points": 1,
+        "tags": ["n3-unit-11", "jlpt:n3", "text-grammar"]
+      },
+      {
+        "id": "u11-tg-wo-toshite",
+        "type": "choice",
+        "instruction": "問題３　つぎの{文章|ぶんしょう}を読んで、{文章|ぶんしょう}全体の内容を考えて、［　］の中に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "passage": "下の{文章|ぶんしょう}は、留学生が書いた作文です。\n\n祖母とスマホ\nグエン・ティ・ラン\n\n　去年、七十五歳の祖母が初めてスマホを買った。最初は電話に出ることもうまくできず、「わたしには無理だ」と何度も言っていた。［ 1 ］、毎日少しずつ{練習|れんしゅう}するうちに、メッセージや写真の送り方を覚え、今ではビデオ通話もできるようになった。\n　毎週日曜日の夜には、日本にいるわたしと、ビデオ通話［ 2 ］顔を見ながら話している。近所の友達とも、写真を見せ合っているそうだ。スマホのおかげで、祖母の毎日は少しずつ変わってきた。",
+        "prompt": "［ 2 ］",
+        "options": ["にしたがって", "を通して", "にくらべて", "によると"],
+        "answer": [1],
+        "explain": "Câu: Tối chủ nhật hằng tuần, bà vừa nhìn mặt vừa nói chuyện với tôi đang ở Nhật qua cuộc gọi video. ビデオ通話を通して: thông qua phương tiện là cuộc gọi video. にしたがって (theo, càng … càng) không có nghĩa với ビデオ通話; にくらべて là so sánh, câu không có gì để so; によると (theo lời …) dùng để dẫn nguồn tin, đi với 〜そうだ／〜らしい, không đi với 話している.",
+        "points": 1,
+        "tags": ["n3-unit-11", "jlpt:n3", "text-grammar"]
+      },
+      {
+        "id": "u11-read-password",
+        "type": "choice",
+        "instruction": "問題４　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（「みどりクラウド」というアプリの説明書の一部です。）\n\n【パスワードを変更する方法】\n①アプリを開いて、画面の右下にある「{設定|せってい}」を押します。\n②「アカウント」を選んでから、「パスワードの変更」を押します。\n③今のパスワードを入力します。\n④新しいパスワードを２回入力します。８文字以上で、英字と数字を両方使ってください。\n⑤{登録|とうろく}したメールアドレスに、６けたの確認コードが{届|とど}きます。このコードを入力すると、変更は{完了|かんりょう}です。\n※パスワードを変更すると、ほかのスマホやパソコンでは{自動的|じどうてき}にログアウトします。新しいパスワードで、もう一度ログインしてください。{保存|ほぞん}してある写真やファイルは、変更したあとも、そのまま使えます。",
+        "prompt": "パスワードを変更すると、どうなるか。",
+        "options": [
+          "ほかのスマホやパソコンでは、新しいパスワードでもう一度ログインする必要がある。",
+          "アプリに{保存|ほぞん}してある写真やファイルが、すべて消える。",
+          "ログインするたびに、メールに確認コードが{届|とど}くようになる。",
+          "しばらくの間は、前のパスワードでもログインできる。"
+        ],
+        "answer": [0],
+        "explain": "「ほかのスマホやパソコンでは{自動的|じどうてき}にログアウトします。新しいパスワードで、もう一度ログインしてください」→ trên máy khác phải đăng nhập lại bằng mật khẩu mới. Ảnh và tệp vẫn dùng được như cũ (変更したあとも、そのまま使えます), không bị mất; mã xác nhận chỉ gửi một lần ở bước ⑤ khi đổi mật khẩu, không phải mỗi lần đăng nhập; bài không nói mật khẩu cũ còn dùng được.",
+        "points": 1,
+        "tags": ["n3-unit-11", "jlpt:n3", "short-reading"]
+      },
+      {
+        "id": "u11-read-bank",
+        "type": "choice",
+        "instruction": "問題４　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（みどり銀行のホームページにあるお知らせです。）\n\n【みどり銀行の名前を使った{偽|にせ}のメールにご注意ください】\n　最近、みどり銀行の名前で、「口座が一時{停止|ていし}されました」「本人確認をしてください」などと書いたメールやSMSが送られています。リンクを押すと、本物とよく似た{偽|にせ}のページが開き、{暗証|あんしょう}番号やパスワードを入力させようとします。\n　みどり銀行が、メールやSMSで{暗証|あんしょう}番号やパスワードの入力をお願いすることはありません。このようなメールが{届|とど}いたら、リンクは開かずに{削除|さくじょ}してください。もし入力してしまったときは、すぐに下の番号にお電話ください。\n　みどり銀行のアプリとホームページは、これまでどおりご利用いただけます。\n不正利用の相談窓口：０１２０-×××-×××（２４時間）",
+        "prompt": "このお知らせによると、みどり銀行の名前で{怪|あや}しいメールが{届|とど}いたら、どうすればいいか。",
+        "options": [
+          "リンクを開いて、本物のページかどうか確かめる。",
+          "メールに返事をして、銀行に知らせる。",
+          "リンクを開かないで、メールを{削除|さくじょ}する。",
+          "すぐに相談窓口に電話をして、{暗証|あんしょう}番号を伝える。"
+        ],
+        "answer": [2],
+        "explain": "「このようなメールが{届|とど}いたら、リンクは開かずに{削除|さくじょ}してください」→ không mở link, xóa email đi. Mở link là việc thông báo cảnh báo; thông báo không bảo trả lời email; chỉ khi lỡ nhập thông tin thì mới gọi số điện thoại tư vấn, và ngân hàng nói không bao giờ hỏi mã PIN, nên không có chuyện báo mã PIN cho ai.",
+        "points": 1,
+        "tags": ["n3-unit-11", "jlpt:n3", "short-reading"]
+      },
+      {
+        "id": "u11-read-children",
+        "type": "choice",
+        "instruction": "問題４　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（新聞の「読者の声」のページにある意見です。）\n\n子どもとスマホ　会社員（４２歳）\n　小学五年生の娘にスマホを持たせるかどうか、家族で何度も話し合った。持たせれば、いつでも{連絡|れんらく}がとれて安心だ。その一方で、動画やゲームに夢中になって、勉強や{睡眠|すいみん}の時間が{減|へ}るのが心配だった。\n　{結局|けっきょく}、持たせることにして、三つのルールを作った。夜九時以降は使わない。知らない人とやり取りしない。困ったときは、すぐ親に話す。ルールは親だけで決めたのではなく、娘と相談して決めた。自分で決めたからか、娘は今のところきちんと守っている。\n　大切なのは、使わせないことではなく、使い方を子どもと一緒に考えることだと思う。",
+        "prompt": "この人の考えに最も近いものはどれか。",
+        "options": [
+          "小学生には、まだスマホを持たせないほうがいい。",
+          "スマホのルールは、親が決めて、子どもに守らせるべきだ。",
+          "{連絡|れんらく}のために、どの子どもにもスマホを持たせるべきだ。",
+          "子どものスマホの使い方は、子どもと話し合って決めるのがいい。"
+        ],
+        "answer": [3],
+        "explain": "Câu cuối: 「大切なのは、使わせないことではなく、使い方を子どもと一緒に考えることだと思う」, và quy tắc được làm 「娘と相談して」. Người viết đã cho con lớp năm dùng điện thoại nên không phản đối; quy tắc không do bố mẹ tự quyết; bài chỉ kể chuyện nhà mình, không nói đứa trẻ nào cũng cần điện thoại.",
+        "points": 1,
+        "tags": ["n3-unit-11", "jlpt:n3", "short-reading"]
+      },
+      {
+        "id": "u11-read-ai-mistake",
+        "type": "choice",
+        "instruction": "問題５　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（ベトナム{出身|しゅっしん}のエンジニア、タンさんが書いた{文章|ぶんしょう}です。）\n\nAIと一緒に働く\n\n　わたしは東京のIT会社で、アプリを開発する仕事をしている。去年から、会社で人工知能、つまりAIを使うようになった。プログラムの一部を書かせたり、長い英語の資料を短くまとめさせたりできるので、作業の時間はかなり短くなった。\n　しかし、使い始めたころ、①[[大きな失敗をした]]。AIが書いたプログラムを、よく確かめないでそのまま使ったら、アプリに不具合が出てしまったのだ。お客さんに{迷惑|めいわく}をかけ、直すのに三日もかかった。AIの答えは、いつも正しいわけではない。それからは、AIが作ったものは、必ず自分の目で確認するようにしている。\n　AIが広まるとともに、「人間の仕事がなくなるのではないか」と心配する声も聞く。けれども、わたしはそうは思わない。AIに任せられる作業が増えるにしたがって、何を作るか考えたり、お客さんの話をゆっくり聞いたりする時間ができてきたからだ。AIは人間の仕事を取ってしまうものではなく、使い方によっては、頼りになる{仲間|なかま}になると思う。",
+        "prompt": "①大きな失敗をしたとあるが、どんな失敗か。",
+        "options": [
+          "AIに短くまとめさせた英語の資料の内容が、間違っていた。",
+          "AIが書いたプログラムを確かめずに使って、アプリに不具合を出してしまった。",
+          "AIを使い始めて、作業の時間が前より長くなってしまった。",
+          "プログラムを全部自分で書いたので、完成までに三日かかった。"
+        ],
+        "answer": [1],
+        "explain": "Ngay sau ①: 「AIが書いたプログラムを、よく確かめないでそのまま使ったら、アプリに不具合が出てしまったのだ」. Bài không nói bản tóm tắt tiếng Anh bị sai; dùng AI làm thời gian làm việc ngắn đi chứ không dài hơn; ba ngày là thời gian sửa lỗi (直すのに三日), và chương trình gây lỗi là do AI viết chứ không phải tự viết hết.",
+        "points": 1,
+        "tags": ["n3-unit-11", "jlpt:n3", "mid-reading"]
+      },
+      {
+        "id": "u11-read-ai-main",
+        "type": "choice",
+        "instruction": "問題５　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（ベトナム{出身|しゅっしん}のエンジニア、タンさんが書いた{文章|ぶんしょう}です。）\n\nAIと一緒に働く\n\n　わたしは東京のIT会社で、アプリを開発する仕事をしている。去年から、会社で人工知能、つまりAIを使うようになった。プログラムの一部を書かせたり、長い英語の資料を短くまとめさせたりできるので、作業の時間はかなり短くなった。\n　しかし、使い始めたころ、①[[大きな失敗をした]]。AIが書いたプログラムを、よく確かめないでそのまま使ったら、アプリに不具合が出てしまったのだ。お客さんに{迷惑|めいわく}をかけ、直すのに三日もかかった。AIの答えは、いつも正しいわけではない。それからは、AIが作ったものは、必ず自分の目で確認するようにしている。\n　AIが広まるとともに、「人間の仕事がなくなるのではないか」と心配する声も聞く。けれども、わたしはそうは思わない。AIに任せられる作業が増えるにしたがって、何を作るか考えたり、お客さんの話をゆっくり聞いたりする時間ができてきたからだ。AIは人間の仕事を取ってしまうものではなく、使い方によっては、頼りになる{仲間|なかま}になると思う。",
+        "prompt": "AIについて、{筆者|ひっしゃ}はどう考えているか。",
+        "options": [
+          "うまく使えば、人間の仕事を助けてくれる。",
+          "AIが広まると、人間の仕事はいつかなくなってしまう。",
+          "AIの答えはいつも正しいので、そのまま使ってもいい。",
+          "AIを使うと、お客さんと話す時間が少なくなる。"
+        ],
+        "answer": [0],
+        "explain": "Câu cuối: 「AIは人間の仕事を取ってしまうものではなく、使い方によっては、頼りになる{仲間|なかま}になると思う」. Người viết nghe người khác lo mất việc nhưng 「わたしはそうは思わない」; bài nói rõ 「AIの答えは、いつも正しいわけではない」 và phải tự kiểm tra; ngược lại, nhờ AI mà có thêm thời gian lắng nghe khách hàng.",
+        "points": 1,
+        "tags": ["n3-unit-11", "jlpt:n3", "mid-reading"]
+      },
+      {
+        "id": "u11-read-plans-hoa",
+        "type": "choice",
+        "instruction": "問題７　つぎのページは、スマホの会社の料金プランの{案内|あんない}である。これを読んで、下の質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "みどりモバイル　料金プランのご{案内|あんない}（２０２７年４月から）\n■ ミニ：データ３GB　月９９０円\n■ スタンダード：データ２０GB　月１，９８０円\n■ たっぷり：データ５０GB　月２，９８０円\n■ {無制限|むせいげん}：データ使い放題　月３，９８０円\n\n・電話をかけたときの通話料は、３０{秒|びょう}２２円です。\n・「５分かけ放題」（１回５分以内の国内通話が、何回でも無料）：月５５０円\n・「かけ放題」（国内通話がすべて無料）：月１，６５０円\n・２２歳以下の方は、「スタンダード」と「たっぷり」の料金が、毎月５５０円安くなります。\n・データを使いきった場合は、月末まで通信速度が遅くなります。\n・申し込みの手数料は３，３００円です。オンラインで申し込む場合は無料です。",
+        "prompt": "大学生のホアさん（２０歳）は、データを毎月１５GBぐらい使うので、足りるプランにしたい。電話はかけない。ホアさんの毎月の料金はいくらになるか。いちばん安いプランを選ぶものとする。",
+        "options": ["９９０円", "１，４３０円", "１，９８０円", "２，４３０円"],
+        "answer": [1],
+        "explain": "Cần ít nhất 15GB nên gói ミニ (3GB) không đủ; gói rẻ nhất đủ dùng là スタンダード (20GB, 1.980 yên). Hoa 20 tuổi, thuộc diện 22 tuổi trở xuống nên gói スタンダード được giảm 550 yên mỗi tháng: 1.980 − 550 = 1.430 yên. Hoa không gọi điện nên không cần thêm gói gọi và không mất phí gọi. 990 yên là gói ミニ, không đủ dữ liệu; 1.980 yên là giá chưa giảm; 2.430 yên là gói たっぷり sau khi giảm (2.980 − 550), đắt hơn.",
+        "points": 1,
+        "tags": ["n3-unit-11", "jlpt:n3", "info-search"]
+      },
+      {
+        "id": "u11-read-plans-rin",
+        "type": "choice",
+        "instruction": "問題７　つぎのページは、スマホの会社の料金プランの{案内|あんない}である。これを読んで、下の質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "みどりモバイル　料金プランのご{案内|あんない}（２０２７年４月から）\n■ ミニ：データ３GB　月９９０円\n■ スタンダード：データ２０GB　月１，９８０円\n■ たっぷり：データ５０GB　月２，９８０円\n■ {無制限|むせいげん}：データ使い放題　月３，９８０円\n\n・電話をかけたときの通話料は、３０{秒|びょう}２２円です。\n・「５分かけ放題」（１回５分以内の国内通話が、何回でも無料）：月５５０円\n・「かけ放題」（国内通話がすべて無料）：月１，６５０円\n・２２歳以下の方は、「スタンダード」と「たっぷり」の料金が、毎月５５０円安くなります。\n・データを使いきった場合は、月末まで通信速度が遅くなります。\n・申し込みの手数料は３，３００円です。オンラインで申し込む場合は無料です。",
+        "prompt": "会社員のリンさん（３０歳）は、データを毎月３０GBぐらい使う。仕事で毎日、国内の相手に３０分以上の電話を何回もかけるので、電話の料金はすべて無料にしたい。リンさんの毎月の料金がいちばん安くなるのは、いくらか。",
+        "options": ["３，５３０円", "５，６３０円", "２，９８０円", "４，６３０円"],
+        "answer": [3],
+        "explain": "30GB thì gói rẻ nhất đủ dùng là たっぷり (50GB, 2.980 yên); Linh 30 tuổi nên không được giảm giá. Gọi mỗi cuộc trên 30 phút nên 「５分かけ放題」 không đủ, phải dùng 「かけ放題」 (1.650 yên): 2.980 + 1.650 = 4.630 yên. 3.530 yên là たっぷり + 5分かけ放題 (cuộc gọi quá 5 phút vẫn mất tiền); 5.630 yên là gói {無制限|むせいげん} + かけ放題, đắt hơn; 2.980 yên là chưa có gói gọi, phải trả 22 yên mỗi 30 giây.",
+        "points": 1,
+        "tags": ["n3-unit-11", "jlpt:n3", "info-search"]
+      },
+      {
+        "id": "n3-u11-l-01",
+        "prompt": "課題理解｜男の人は、電話を切ったあと、まず何をしますか。",
+        "explain": "Anh ấy đã kiểm tra dây cáp rồi (ケーブルは全部確かめました). Nhân viên bảo: sau khi cúp máy, trước hết rút dây nguồn của router ra, đợi khoảng một phút rồi cắm lại (まず、ルーターの{電源|でんげん}を抜いて…). Khởi động lại máy tính là việc làm sau khi đèn router chuyển xanh (パソコンは、ランプが{緑|みどり}に変わってからで{大丈夫|だいじょうぶ}です); gọi lại tổng đài chỉ khi làm vậy mà vẫn không kết nối được. Vì vậy việc đầu tiên là rút nguồn router.",
+        "points": 1,
+        "tags": ["n3-unit-11", "jlpt:n3", "listening-task"],
+        "audio": "97f6ff63887c7f96278ddd5d35e33b70",
+        "transcript": "ナレーター：インターネットの会社のサポートセンターに、男の人が電話をしています。男の人は、電話を切ったあと、まず何をしますか。男：もしもし、昨日の夜から、家のネットがつながらないんですが。係員：ご不便をおかけしております。ルーターという白い{機械|きかい}のランプは、今、何色ですか。男：赤く光っています。ケーブルは、もう全部確かめました。ちゃんと{差|さ}し込んであります。係員：ありがとうございます。では、お電話を切ったあと、まず、ルーターの{電源|でんげん}を抜いてください。一分ぐらい待ってから、もう一度{差|さ}し込んでいただけますか。男：はい。パソコンも{再起動|さいきどう}したほうがいいですか。係員：パソコンは、ルーターのランプが{緑|みどり}に変わってからで{大丈夫|だいじょうぶ}です。それでもつながらない場合は、もう一度こちらにお電話ください。男：分かりました。ナレーター：男の人は、電話を切ったあと、まず何をしますか。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": [
+          "ケーブルを確かめる",
+          "ルーターの{電源|でんげん}を抜く",
+          "パソコンを{再起動|さいきどう}する",
+          "サポートセンターにもう一度電話する"
+        ],
+        "answer": [1]
+      },
+      {
+        "id": "n3-u11-l-02",
+        "prompt": "ポイント理解｜女の人が、まだ新しいスマホに変えていないのは、どうしてですか。",
+        "explain": "Chị ấy nói giá có đắt một chút nhưng đã để dành tiền rồi (お金はもうためてあるの); pin thì tháng trước đã thay mới nên không sao (電池は先月新しくしたから{大丈夫|だいじょうぶ}); chuyển dữ liệu cũng không phiền vì cửa hàng làm giúp. Lý do thật: tháng sau mẫu máy mới của hãng chị thích sẽ ra mắt, nên chị đang đợi (来月、新しい機種が出るから、それを待ってるの). Đáp án 3.",
+        "points": 1,
+        "tags": ["n3-unit-11", "jlpt:n3", "listening-point"],
+        "audio": "4a03a1e208c4ee86689e3bdf9dbe612e",
+        "transcript": "ナレーター：会社で男の人と女の人が話しています。女の人が、まだ新しいスマホに変えていないのは、どうしてですか。男：{鈴木|すずき}さんのスマホ、ずいぶん長く使ってるね。そろそろ変えないの？女：変えたいんだけどね。男：新しいのは高いから？女：うーん、確かに安くはないけど、そのためにお金はもうためてあるの。男：じゃ、電池がまだ{大丈夫|だいじょうぶ}だから？女：電池は先月新しくしたから、{大丈夫|だいじょうぶ}は{大丈夫|だいじょうぶ}なんだけど、それが理由じゃないの。男：データを{移|うつ}すのが{面倒|めんどう}とか？女：それはお店でやってもらえるから平気。実はね、来月、好きなメーカーの新しい機種が出るから、それを待ってるの。カメラの性能がすごくいいんだって。男：なるほどね。ナレーター：女の人が、まだ新しいスマホに変えていないのは、どうしてですか。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": [
+          "新しいスマホは値段が高いから",
+          "今のスマホの電池がまだ使えるから",
+          "来月出る新しい機種を待っているから",
+          "データを{移|うつ}すのが{面倒|めんどう}だから"
+        ],
+        "answer": [2]
+      },
+      {
+        "id": "n3-u11-l-03",
+        "prompt": "概要理解｜男の人は、在宅勤務について、どう思っていますか。",
+        "explain": "Người nói làm việc ở nhà từ ba năm trước. Điểm tốt: không phải đi tàu đông, có thêm thời gian ăn tối với gia đình. Lúc đầu ít nói chuyện với đồng nghiệp nên thấy cô đơn và khó hỏi han. Bây giờ mỗi tuần lên công ty hai ngày, và anh thấy kết hợp hai cách là tốt nhất (この組み合わせが、わたしにはいちばん合っています). Đáp án 3. Anh không muốn làm ở nhà mỗi ngày (1); không muốn bỏ hẳn làm ở nhà (2); thời gian với gia đình tăng chứ không giảm (4).",
+        "points": 1,
+        "tags": ["n3-unit-11", "jlpt:n3", "listening-summary"],
+        "audio": "7826b3c8587ab8456a9ceda3159eded3",
+        "transcript": "ナレーター：ラジオで男の人が話しています。男：わたしの会社では、三年前から在宅勤務ができるようになりました。{満員|まんいん}電車に乗らなくてよくなったので、朝はずいぶん楽になりましたし、家族と夕ご飯を食べる時間も増えました。ただ、最初のころは、{同僚|どうりょう}と話す機会が{減|へ}って、ちょっとさびしかったです。分からないことがあっても、メッセージでは聞きにくいこともありました。それで今は、週に二日だけ会社に行って、残りの日は家で働いています。会社では相談や打ち合わせをして、一人で集中したい仕事は家でする。この組み合わせが、わたしにはいちばん合っていると思います。ナレーター：男の人は、在宅勤務について、どう思っていますか。ナレーター：１、通勤がないので、毎日家で働きたい。２、{同僚|どうりょう}と話せないので、もうやめたい。３、会社に行く日と組み合わせるのがいい。４、家族との時間が{減|へ}るので、困っている。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": ["1", "2", "3", "4"],
+        "answer": [2]
+      },
+      {
+        "id": "n3-u11-l-04",
+        "prompt": "発話表現｜説明を聞いて、男の人が何と言うか、最もよいものを１から３の中から一つえらんでください。",
+        "explain": "Muốn nhờ đàn chị chỉ cách dùng hệ thống mới thì dùng 〜ていただけませんか (đáp án 1). 教えてあげましょうか là đề nghị mình chỉ cho chị ấy, sai vai; 教えてもらってもいいですよ là cho phép người khác nhờ chỉ, cũng sai vai.",
+        "points": 1,
+        "tags": ["n3-unit-11", "jlpt:n3", "listening-utterance"],
+        "audio": "eac30c28ea09227330ab6d3841e47167",
+        "transcript": "ナレーター：会社で、新しいシステムの使い方が分かりません。となりの席の{先輩|せんぱい}に、教えてほしいと言います。何と言いますか。男：１、すみません、このシステムの使い方、教えていただけませんか。２、すみません、このシステムの使い方、教えてあげましょうか。３、すみません、このシステムの使い方、教えてもらってもいいですよ。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": ["1", "2", "3"],
+        "answer": [0]
+      }
+    ]
+  }
+}

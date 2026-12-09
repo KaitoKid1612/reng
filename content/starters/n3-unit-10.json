@@ -1,0 +1,2133 @@
+{
+  "id": "n3-unit-10",
+  "title": "N3 · Bài 10 – Gia đình và các mối quan hệ",
+  "titleJa": "第１０課　家族と人間関係",
+  "summary": "Làm lành sau khi cãi nhau, chia việc nhà giữa vợ chồng, chăm sóc ông bà, kể về người bạn thuở nhỏ và đọc thông báo lớp nuôi dạy con; luyện 8 mẫu từ Vます＋合う đến 〜をこめて.",
+  "order": 10,
+  "courseId": "n3-unit",
+  "isSample": true,
+  "content": {
+    "schemaVersion": 1,
+    "vocab": [
+      {
+        "id": "word-1",
+        "jp": "ふうふ",
+        "kanji": "夫婦",
+        "romaji": "fuufu",
+        "vi": "vợ chồng; 夫婦げんか: vợ chồng cãi nhau",
+        "audio": null
+      },
+      {
+        "id": "word-2",
+        "jp": "しんせき",
+        "kanji": "親戚",
+        "romaji": "shinseki",
+        "vi": "họ hàng, bà con",
+        "audio": null
+      },
+      {
+        "id": "word-3",
+        "jp": "そふぼ",
+        "kanji": "祖父母",
+        "romaji": "sofubo",
+        "vi": "ông bà (của mình)",
+        "audio": null
+      },
+      {
+        "id": "word-4",
+        "jp": "ちょうじょ",
+        "kanji": "長女",
+        "romaji": "choujo",
+        "vi": "con gái đầu lòng, trưởng nữ",
+        "audio": null
+      },
+      {
+        "id": "word-5",
+        "jp": "ひとりっこ",
+        "kanji": "一人っ子",
+        "romaji": "hitorikko",
+        "vi": "con một (không có anh chị em)",
+        "audio": null
+      },
+      {
+        "id": "word-6",
+        "jp": "いくじ",
+        "kanji": "育児",
+        "romaji": "ikuji",
+        "vi": "việc nuôi con nhỏ; {育児|いくじ}休業: nghỉ phép chăm con",
+        "image": "/icons/vocab/baby.svg",
+        "audio": null
+      },
+      {
+        "id": "word-7",
+        "jp": "ちょうなん",
+        "kanji": "長男",
+        "romaji": "chounan",
+        "vi": "con trai đầu lòng, trưởng nam",
+        "audio": null
+      },
+      {
+        "id": "word-8",
+        "jp": "すえっこ",
+        "kanji": "末っ子",
+        "romaji": "suekko",
+        "vi": "con út",
+        "audio": null
+      },
+      {
+        "id": "word-9",
+        "jp": "まご",
+        "kanji": "孫",
+        "romaji": "mago",
+        "vi": "cháu (con của con mình); người khác: お{孫|まご}さん",
+        "audio": null
+      },
+      {
+        "id": "word-10",
+        "jp": "じっか",
+        "kanji": "実家",
+        "romaji": "jikka",
+        "vi": "nhà bố mẹ đẻ, nhà mình lớn lên; {実家|じっか}に帰る: về quê, về nhà bố mẹ",
+        "image": "/icons/vocab/house-with-garden.svg",
+        "audio": null
+      },
+      {
+        "id": "word-11",
+        "jp": "ふたご",
+        "kanji": "双子",
+        "romaji": "futago",
+        "vi": "anh chị em sinh đôi",
+        "audio": null
+      },
+      {
+        "id": "word-12",
+        "jp": "かてい",
+        "kanji": "家庭",
+        "romaji": "katei",
+        "vi": "gia đình, tổ ấm; {家庭的|かていてき}: đảm việc nhà, ấm cúng",
+        "audio": null
+      },
+      {
+        "id": "word-13",
+        "jp": "おやこ",
+        "kanji": "親子",
+        "romaji": "oyako",
+        "vi": "cha mẹ và con cái; 親子で: cả cha mẹ lẫn con",
+        "audio": null
+      },
+      {
+        "id": "word-14",
+        "jp": "しゅふ",
+        "kanji": "主婦",
+        "romaji": "shufu",
+        "vi": "bà nội trợ; người chồng ở nhà lo việc nhà: 主夫 (cũng đọc しゅふ)",
+        "audio": null
+      },
+      {
+        "id": "word-15",
+        "jp": "ともばたらき",
+        "kanji": "共働き",
+        "romaji": "tomobataraki",
+        "vi": "cả hai vợ chồng đều đi làm",
+        "audio": null
+      },
+      {
+        "id": "word-16",
+        "jp": "ぎぼ",
+        "kanji": "義母",
+        "romaji": "gibo",
+        "vi": "mẹ chồng, mẹ vợ (cách nói trang trọng); nói thường: 夫の母、妻の母",
+        "audio": null
+      },
+      {
+        "id": "word-17",
+        "jp": "こいびと",
+        "kanji": "恋人",
+        "romaji": "koibito",
+        "vi": "người yêu",
+        "image": "/icons/vocab/red-heart.svg",
+        "audio": null
+      },
+      {
+        "id": "word-18",
+        "jp": "こうさい",
+        "kanji": "交際",
+        "romaji": "kousai",
+        "vi": "sự qua lại, hẹn hò (cách nói trang trọng); 〜と交際する",
+        "audio": null
+      },
+      {
+        "id": "word-19",
+        "jp": "こんやく",
+        "kanji": "婚約",
+        "romaji": "kon'yaku",
+        "vi": "sự đính hôn; 婚約者: vị hôn phu, vị hôn thê",
+        "image": "/icons/vocab/ring.svg",
+        "audio": null
+      },
+      {
+        "id": "word-20",
+        "jp": "りこん",
+        "kanji": "離婚",
+        "romaji": "rikon",
+        "vi": "sự ly hôn; {離婚|りこん}する",
+        "audio": null
+      },
+      {
+        "id": "word-21",
+        "jp": "どくしん",
+        "kanji": "独身",
+        "romaji": "dokushin",
+        "vi": "độc thân, chưa kết hôn",
+        "audio": null
+      },
+      {
+        "id": "word-22",
+        "jp": "であい",
+        "kanji": "出会い",
+        "romaji": "deai",
+        "vi": "cuộc gặp gỡ (lần đầu); 出会う: gặp gỡ",
+        "audio": null
+      },
+      {
+        "id": "word-23",
+        "jp": "けっこんしき",
+        "kanji": "結婚式",
+        "romaji": "kekkonshiki",
+        "vi": "lễ cưới",
+        "image": "/icons/vocab/wedding.svg",
+        "audio": null
+      },
+      {
+        "id": "word-24",
+        "jp": "しんこん",
+        "kanji": "新婚",
+        "romaji": "shinkon",
+        "vi": "mới cưới; 新婚旅行: tuần trăng mật",
+        "audio": null
+      },
+      {
+        "id": "word-25",
+        "jp": "れんあい",
+        "kanji": "恋愛",
+        "romaji": "ren'ai",
+        "vi": "tình yêu nam nữ; {恋愛|れんあい}{結婚|けっこん}: kết hôn vì yêu",
+        "audio": null
+      },
+      {
+        "id": "word-26",
+        "jp": "こくはく",
+        "kanji": "告白",
+        "romaji": "kokuhaku",
+        "vi": "sự tỏ tình; thú nhận; 〜に告白する",
+        "audio": null
+      },
+      {
+        "id": "word-27",
+        "jp": "かたおもい",
+        "kanji": "片思い",
+        "romaji": "kataomoi",
+        "vi": "yêu đơn phương",
+        "audio": null
+      },
+      {
+        "id": "word-28",
+        "jp": "はつこい",
+        "kanji": "初恋",
+        "romaji": "hatsukoi",
+        "vi": "mối tình đầu",
+        "audio": null
+      },
+      {
+        "id": "word-29",
+        "jp": "ふられる",
+        "kanji": "振られる",
+        "romaji": "furareru",
+        "vi": "bị từ chối tình cảm, bị (người yêu) bỏ; 彼女に{振|ふ}られた",
+        "audio": null
+      },
+      {
+        "id": "word-30",
+        "jp": "しつれん",
+        "kanji": "失恋",
+        "romaji": "shitsuren",
+        "vi": "thất tình; {失恋|しつれん}する",
+        "audio": null
+      },
+      {
+        "id": "word-31",
+        "jp": "さいこん",
+        "kanji": "再婚",
+        "romaji": "saikon",
+        "vi": "sự tái hôn; {再婚|さいこん}する",
+        "audio": null
+      },
+      {
+        "id": "word-32",
+        "jp": "プロポーズ",
+        "romaji": "puropoozu",
+        "vi": "lời cầu hôn; プロポーズする",
+        "audio": null
+      },
+      {
+        "id": "word-33",
+        "jp": "しんゆう",
+        "kanji": "親友",
+        "romaji": "shin'yuu",
+        "vi": "bạn thân",
+        "image": "/icons/vocab/handshake.svg",
+        "audio": null
+      },
+      {
+        "id": "word-34",
+        "jp": "おさななじみ",
+        "kanji": "幼なじみ",
+        "romaji": "osananajimi",
+        "vi": "bạn từ thuở nhỏ (lớn lên cùng nhau)",
+        "audio": null
+      },
+      {
+        "id": "word-35",
+        "jp": "なかなおり",
+        "kanji": "仲直り",
+        "romaji": "nakanaori",
+        "vi": "sự làm lành (sau khi cãi nhau); 〜と{仲直|なかなお}りする",
+        "audio": null
+      },
+      {
+        "id": "word-36",
+        "jp": "いいあらそい",
+        "kanji": "言い争い",
+        "romaji": "iiarasoi",
+        "vi": "cuộc cãi cọ, đấu khẩu; 言い争う",
+        "audio": null
+      },
+      {
+        "id": "word-37",
+        "jp": "つきあい",
+        "kanji": "付き合い",
+        "romaji": "tsukiai",
+        "vi": "sự giao du, quan hệ qua lại; 長い付き合い: quen nhau lâu",
+        "audio": null
+      },
+      {
+        "id": "word-38",
+        "jp": "しんよう",
+        "kanji": "信用",
+        "romaji": "shin'you",
+        "vi": "sự tin tưởng, tín nhiệm (dựa vào việc người đó làm); 信用する",
+        "audio": null
+      },
+      {
+        "id": "word-39",
+        "jp": "ゆうじょう",
+        "kanji": "友情",
+        "romaji": "yuujou",
+        "vi": "tình bạn",
+        "audio": null
+      },
+      {
+        "id": "word-40",
+        "jp": "なかよし",
+        "kanji": "仲良し",
+        "romaji": "nakayoshi",
+        "vi": "người bạn thân thiết; thân nhau: {仲良|なかよ}しの二人",
+        "audio": null
+      },
+      {
+        "id": "word-41",
+        "jp": "うらぎる",
+        "kanji": "裏切る",
+        "romaji": "uragiru",
+        "vi": "phản bội; 信用を{裏切|うらぎ}る: phụ lòng tin",
+        "audio": null
+      },
+      {
+        "id": "word-42",
+        "jp": "ひみつ",
+        "kanji": "秘密",
+        "romaji": "himitsu",
+        "vi": "bí mật; {秘密|ひみつ}を守る: giữ bí mật",
+        "audio": null
+      },
+      {
+        "id": "word-43",
+        "jp": "どうきゅうせい",
+        "kanji": "同級生",
+        "romaji": "doukyuusei",
+        "vi": "bạn cùng khóa, cùng lớp (cùng năm học)",
+        "audio": null
+      },
+      {
+        "id": "word-44",
+        "jp": "きがあう",
+        "kanji": "気が合う",
+        "romaji": "ki ga au",
+        "vi": "hợp tính, hợp nhau",
+        "audio": null
+      },
+      {
+        "id": "word-45",
+        "jp": "うちあける",
+        "kanji": "打ち明ける",
+        "romaji": "uchiakeru",
+        "vi": "thổ lộ, kể thật (điều giấu kín) với ai",
+        "audio": null
+      },
+      {
+        "id": "word-46",
+        "jp": "わるぐち",
+        "kanji": "悪口",
+        "romaji": "waruguchi",
+        "vi": "lời nói xấu; 人の悪口を言う",
+        "audio": null
+      },
+      {
+        "id": "word-47",
+        "jp": "くちげんか",
+        "kanji": "口げんか",
+        "romaji": "kuchigenka",
+        "vi": "cãi nhau bằng lời (không đánh nhau)",
+        "audio": null
+      },
+      {
+        "id": "word-48",
+        "jp": "したしい",
+        "kanji": "親しい",
+        "romaji": "shitashii",
+        "vi": "thân thiết, gần gũi; 親しい友達: bạn thân thiết",
+        "audio": null
+      },
+      {
+        "id": "word-49",
+        "jp": "たすけあう",
+        "kanji": "助け合う",
+        "romaji": "tasukeau",
+        "vi": "giúp đỡ lẫn nhau",
+        "audio": null
+      },
+      {
+        "id": "word-50",
+        "jp": "ささえる",
+        "kanji": "支える",
+        "romaji": "sasaeru",
+        "vi": "nâng đỡ, chống đỡ; hỗ trợ (về tinh thần, cuộc sống)",
+        "audio": null
+      },
+      {
+        "id": "word-51",
+        "jp": "はげます",
+        "kanji": "励ます",
+        "romaji": "hagemasu",
+        "vi": "động viên, khích lệ",
+        "audio": null
+      },
+      {
+        "id": "word-52",
+        "jp": "きょうりょく",
+        "kanji": "協力",
+        "romaji": "kyouryoku",
+        "vi": "sự hợp tác, chung sức; {協力|きょうりょく}する",
+        "audio": null
+      },
+      {
+        "id": "word-53",
+        "jp": "みまもる",
+        "kanji": "見守る",
+        "romaji": "mimamoru",
+        "vi": "dõi theo, trông chừng (để giúp khi cần)",
+        "audio": null
+      },
+      {
+        "id": "word-54",
+        "jp": "あまえる",
+        "kanji": "甘える",
+        "romaji": "amaeru",
+        "vi": "làm nũng; dựa vào lòng tốt của người khác: 〜に{甘|あま}える",
+        "audio": null
+      },
+      {
+        "id": "word-55",
+        "jp": "めんどうをみる",
+        "kanji": "面倒を見る",
+        "romaji": "mendou wo miru",
+        "vi": "chăm sóc, trông nom (trẻ, người già, đàn em)",
+        "audio": null
+      },
+      {
+        "id": "word-56",
+        "jp": "おもいやり",
+        "kanji": "思いやり",
+        "romaji": "omoiyari",
+        "vi": "sự quan tâm, thấu hiểu người khác; 思いやりがある",
+        "audio": null
+      },
+      {
+        "id": "word-57",
+        "jp": "きづかう",
+        "kanji": "気遣う",
+        "romaji": "kizukau",
+        "vi": "lo lắng, để ý chăm lo cho (ai); {気遣|きづか}い: sự chu đáo",
+        "audio": null
+      },
+      {
+        "id": "word-58",
+        "jp": "よりそう",
+        "kanji": "寄り添う",
+        "romaji": "yorisou",
+        "vi": "ở bên cạnh, sát cánh; 気持ちに{寄|よ}り{添|そ}う: thấu hiểu cảm xúc",
+        "audio": null
+      },
+      {
+        "id": "word-59",
+        "jp": "じょげん",
+        "kanji": "助言",
+        "romaji": "jogen",
+        "vi": "lời khuyên (cách nói trang trọng của アドバイス); 助言する",
+        "audio": null
+      },
+      {
+        "id": "word-60",
+        "jp": "おんがえし",
+        "kanji": "恩返し",
+        "romaji": "ongaeshi",
+        "vi": "sự đền ơn, báo đáp",
+        "audio": null
+      },
+      {
+        "id": "word-61",
+        "jp": "てをかす",
+        "kanji": "手を貸す",
+        "romaji": "te wo kasu",
+        "vi": "giúp một tay",
+        "audio": null
+      },
+      {
+        "id": "word-62",
+        "jp": "きにかける",
+        "kanji": "気にかける",
+        "romaji": "ki ni kakeru",
+        "vi": "để tâm đến, lo cho (ai); 〜を気にかける",
+        "audio": null
+      },
+      {
+        "id": "word-63",
+        "jp": "そうだんにのる",
+        "kanji": "相談に乗る",
+        "romaji": "soudan ni noru",
+        "vi": "lắng nghe và cho lời khuyên (khi ai đó xin ý kiến)",
+        "audio": null
+      },
+      {
+        "id": "word-64",
+        "jp": "いたわる",
+        "romaji": "itawaru",
+        "vi": "đối xử ân cần, quan tâm (người già, người ốm, người mệt)",
+        "audio": null
+      },
+      {
+        "id": "word-65",
+        "jp": "せいかく",
+        "kanji": "性格",
+        "romaji": "seikaku",
+        "vi": "tính cách",
+        "audio": null
+      },
+      {
+        "id": "word-66",
+        "jp": "すなお",
+        "kanji": "素直",
+        "romaji": "sunao",
+        "vi": "ngoan, thật thà, dễ nghe lời; {素直|すなお}に{謝|あやま}る: thành thật xin lỗi",
+        "audio": null
+      },
+      {
+        "id": "word-67",
+        "jp": "れいせい",
+        "kanji": "冷静",
+        "romaji": "reisei",
+        "vi": "điềm tĩnh, bình tĩnh; 冷静に考える",
+        "audio": null
+      },
+      {
+        "id": "word-68",
+        "jp": "がんこ",
+        "kanji": "頑固",
+        "romaji": "ganko",
+        "vi": "cứng đầu, bảo thủ",
+        "audio": null
+      },
+      {
+        "id": "word-69",
+        "jp": "がまんづよい",
+        "kanji": "我慢強い",
+        "romaji": "gamanzuyoi",
+        "vi": "giỏi chịu đựng, nhẫn nại",
+        "audio": null
+      },
+      {
+        "id": "word-70",
+        "jp": "きがつよい",
+        "kanji": "気が強い",
+        "romaji": "ki ga tsuyoi",
+        "vi": "cứng cỏi, mạnh mẽ, không chịu thua",
+        "audio": null
+      },
+      {
+        "id": "word-71",
+        "jp": "きがよわい",
+        "kanji": "気が弱い",
+        "romaji": "ki ga yowai",
+        "vi": "nhút nhát, yếu bóng vía, không dám nói",
+        "audio": null
+      },
+      {
+        "id": "word-72",
+        "jp": "たんき",
+        "kanji": "短気",
+        "romaji": "tanki",
+        "vi": "nóng tính, dễ nổi nóng",
+        "image": "/icons/vocab/angry-face.svg",
+        "audio": null
+      },
+      {
+        "id": "word-73",
+        "jp": "おとなしい",
+        "romaji": "otonashii",
+        "vi": "hiền lành, ít nói, trầm lặng",
+        "audio": null
+      },
+      {
+        "id": "word-74",
+        "jp": "きちょうめん",
+        "kanji": "几帳面",
+        "romaji": "kichoumen",
+        "vi": "ngăn nắp, cẩn thận, chỉn chu (giờ giấc, đồ đạc)",
+        "audio": null
+      },
+      {
+        "id": "word-75",
+        "jp": "いじわる",
+        "kanji": "意地悪",
+        "romaji": "ijiwaru",
+        "vi": "xấu bụng, hay chơi xấu; 意地悪をする",
+        "audio": null
+      },
+      {
+        "id": "word-76",
+        "jp": "しんぱいしょう",
+        "kanji": "心配性",
+        "romaji": "shinpaishou",
+        "vi": "tính hay lo",
+        "audio": null
+      },
+      {
+        "id": "word-77",
+        "jp": "ひとみしり",
+        "kanji": "人見知り",
+        "romaji": "hitomishiri",
+        "vi": "ngại người lạ; 人見知りする",
+        "audio": null
+      },
+      {
+        "id": "word-78",
+        "jp": "おだやか",
+        "kanji": "穏やか",
+        "romaji": "odayaka",
+        "vi": "ôn hòa, hiền hòa (tính người); êm đềm (thời tiết, biển)",
+        "audio": null
+      },
+      {
+        "id": "word-79",
+        "jp": "せきにんかん",
+        "kanji": "責任感",
+        "romaji": "sekininkan",
+        "vi": "tinh thần trách nhiệm; 責任感が強い",
+        "audio": null
+      },
+      {
+        "id": "word-80",
+        "jp": "のんき",
+        "romaji": "nonki",
+        "vi": "vô tư, thong thả, không lo nghĩ",
+        "audio": null
+      },
+      {
+        "id": "word-81",
+        "jp": "こうれいしゃ",
+        "kanji": "高齢者",
+        "romaji": "koureisha",
+        "vi": "người cao tuổi (thường từ 65 tuổi)",
+        "image": "/icons/vocab/old-woman.svg",
+        "audio": null
+      },
+      {
+        "id": "word-82",
+        "jp": "かいご",
+        "kanji": "介護",
+        "romaji": "kaigo",
+        "vi": "việc chăm sóc người già, người bệnh; {介護|かいご}する",
+        "audio": null
+      },
+      {
+        "id": "word-83",
+        "jp": "せだい",
+        "kanji": "世代",
+        "romaji": "sedai",
+        "vi": "thế hệ; 若い世代",
+        "audio": null
+      },
+      {
+        "id": "word-84",
+        "jp": "ろうご",
+        "kanji": "老後",
+        "romaji": "rougo",
+        "vi": "tuổi già, cuộc sống sau khi về hưu",
+        "audio": null
+      },
+      {
+        "id": "word-85",
+        "jp": "わかもの",
+        "kanji": "若者",
+        "romaji": "wakamono",
+        "vi": "người trẻ, thanh niên",
+        "audio": null
+      },
+      {
+        "id": "word-86",
+        "jp": "としうえ",
+        "kanji": "年上",
+        "romaji": "toshiue",
+        "vi": "lớn tuổi hơn; 三つ年上の兄",
+        "audio": null
+      },
+      {
+        "id": "word-87",
+        "jp": "としした",
+        "kanji": "年下",
+        "romaji": "toshishita",
+        "vi": "nhỏ tuổi hơn",
+        "audio": null
+      },
+      {
+        "id": "word-88",
+        "jp": "としより",
+        "kanji": "年寄り",
+        "romaji": "toshiyori",
+        "vi": "người già (lịch sự: お{年寄|としよ}り)",
+        "image": "/icons/vocab/old-man.svg",
+        "audio": null
+      },
+      {
+        "id": "word-89",
+        "jp": "ながいき",
+        "kanji": "長生き",
+        "romaji": "nagaiki",
+        "vi": "sống lâu, trường thọ; 長生きする",
+        "audio": null
+      },
+      {
+        "id": "word-90",
+        "jp": "ろうじんホーム",
+        "kanji": "老人ホーム",
+        "romaji": "roujin hoomu",
+        "vi": "viện dưỡng lão",
+        "audio": null
+      },
+      {
+        "id": "word-91",
+        "jp": "しょうしか",
+        "kanji": "少子化",
+        "romaji": "shoushika",
+        "vi": "tình trạng ít trẻ em sinh ra",
+        "audio": null
+      },
+      {
+        "id": "word-92",
+        "jp": "こうれいか",
+        "kanji": "高齢化",
+        "romaji": "koureika",
+        "vi": "sự già hóa dân số",
+        "audio": null
+      },
+      {
+        "id": "word-93",
+        "jp": "ねんきん",
+        "kanji": "年金",
+        "romaji": "nenkin",
+        "vi": "lương hưu, tiền trợ cấp hưu trí",
+        "audio": null
+      },
+      {
+        "id": "word-94",
+        "jp": "どうきょ",
+        "kanji": "同居",
+        "romaji": "doukyo",
+        "vi": "sự sống chung một nhà (với bố mẹ, ông bà); 同居する",
+        "audio": null
+      },
+      {
+        "id": "word-95",
+        "jp": "おやこうこう",
+        "kanji": "親孝行",
+        "romaji": "oyakoukou",
+        "vi": "sự hiếu thảo với cha mẹ; {親孝行|おやこうこう}する",
+        "audio": null
+      },
+      {
+        "id": "word-96",
+        "jp": "じゅみょう",
+        "kanji": "寿命",
+        "romaji": "jumyou",
+        "vi": "tuổi thọ; {平均寿命|へいきんじゅみょう}: tuổi thọ trung bình",
+        "audio": null
+      }
+    ],
+    "grammar": [
+      {
+        "id": "each-other",
+        "pattern": "Vます＋合う",
+        "vi": "… lẫn nhau, cùng nhau …",
+        "explain": "Cách nối: thân động từ thể ます + 合う (助け合う、話し合う、教え合う、分け合う); chia như động từ nhóm 1 (合います、合って、合わない). Nghĩa: hai người trở lên cùng làm một việc qua lại với nhau, A làm cho B và B cũng làm cho A. Chủ ngữ là nhiều người (二人は、家族で、みんなで) hoặc A と B が. Khác 一緒に (N5): 一緒に chỉ là cùng làm một việc, không có tính qua lại (一緒に食べる không thể đổi thành 食べ合う). Một số từ đã thành nghĩa riêng: 話し合う (bàn bạc), 付き合う (giao du, hẹn hò), 知り合う (quen biết). Đừng nhầm với 合う đứng một mình (hợp, vừa: 気が合う、似合う). Dùng cả khi nói lẫn viết.",
+        "examples": [
+          {
+            "jp": "夫婦で家事を分け合うようにしてから、けんかが{減|へ}った。",
+            "vi": "Từ khi hai vợ chồng chia nhau làm việc nhà, chúng tôi ít cãi nhau hơn.",
+            "audio": null
+          },
+          {
+            "jp": "試験の前は、{同級生|どうきゅうせい}と{励|はげ}まし合いながら勉強した。",
+            "vi": "Trước kỳ thi, tôi vừa học vừa cùng các bạn cùng lớp động viên nhau.",
+            "audio": null
+          },
+          {
+            "jp": "家族で助け合えば、大変なことも乗り越えられる。",
+            "vi": "Nếu cả nhà giúp đỡ lẫn nhau thì chuyện khó khăn cũng vượt qua được.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "even-though-blame",
+        "pattern": "〜くせに",
+        "vi": "Vậy mà còn …, đã … mà lại … (trách móc)",
+        "explain": "Cách nối: thể thường + くせに; N + の + くせに (子どものくせに); Aな + な + くせに (下手なくせに). Nghĩa: người đó ở hoàn cảnh A mà lại làm B, người nói thấy bực, khinh hoặc trách. Hai vế phải cùng một chủ ngữ (người bị trách), và người bị trách thường là người khác, không phải chính mình. Có thể đứng cuối câu, bỏ vế sau: 知っているくせに。 Khác 〜のに (N4): のに cũng là \"vậy mà\" nhưng nhẹ hơn, dùng được khi hai vế khác chủ ngữ (約束したのに、雨が降った) và khi nói về chính mình ({練習|れんしゅう}したのに、負けた); のに còn chỉ sự tiếc nuối, còn くせに luôn mang ý chê trách. Khẩu ngữ, nặng lời, không dùng với người trên hay trong văn viết trang trọng.",
+        "examples": [
+          {
+            "jp": "兄は自分では何もしないくせに、わたしの料理に{文句|もんく}ばかり言う。",
+            "vi": "Anh tôi chẳng tự làm gì cả, vậy mà toàn chê món tôi nấu.",
+            "audio": null
+          },
+          {
+            "jp": "彼は約束の時間に三十分も遅れてきたくせに、{謝|あやま}りもしなかった。",
+            "vi": "Anh ta đến trễ hẹn tới ba mươi phút, vậy mà một lời xin lỗi cũng không có.",
+            "audio": null
+          },
+          {
+            "jp": "弟は、本当は泳げないくせに、「海なんて{簡単|かんたん}だよ」と言っている。",
+            "vi": "Em trai tôi thật ra không biết bơi, vậy mà cứ nói 「biển thì dễ ợt」.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "no-wonder",
+        "pattern": "〜わけだ",
+        "vi": "Thảo nào …, hèn chi …; tức là …",
+        "explain": "Cách nối: thể thường + わけだ; Aな + な／N + な・である + わけだ (上手なわけだ、日本人なわけだ). Nghĩa: (1) khi đã biết lý do thì thấy kết quả là đương nhiên: thảo nào, hèn chi; hay đi với それで、だから、どうりで; (2) rút ra kết luận hợp lý từ điều vừa nói: tức là, nghĩa là (つまり〜わけだ). Khác 〜はずだ (N4): はずだ chủ yếu là suy đoán chắc chắn dựa trên căn cứ khi chưa xác nhận được (彼はもう着いているはずだ: chắc chắn anh ấy đã tới); わけだ dùng khi sự việc đã xảy ra hoặc đã biết, người nói chỉ giải thích vì sao. わけ đứng riêng còn là danh từ \"lý do\": そういうわけで (vì lý do đó), どういうわけか (chẳng hiểu vì sao). Dùng cả khi nói lẫn viết.",
+        "examples": [
+          {
+            "jp": "「リンさんのお母さんは日本人なんだって。」「なるほど、それで日本語が上手なわけだ。」",
+            "vi": "「Nghe nói mẹ của Linh là người Nhật đấy.」「À ra vậy, thảo nào tiếng Nhật giỏi thế.」",
+            "audio": null
+          },
+          {
+            "jp": "祖父母と長く同居していたから、彼はお{年寄|としよ}りの気持ちがよく分かるわけだ。",
+            "vi": "Anh ấy sống chung với ông bà lâu năm, thảo nào hiểu rõ tâm lý người già.",
+            "audio": null
+          },
+          {
+            "jp": "夫は毎朝六時に家を出て、帰りは夜十時だ。子どもと話す時間がないわけだ。",
+            "vi": "Chồng tôi sáng nào cũng ra khỏi nhà lúc sáu giờ, mười giờ đêm mới về. Hèn chi không có thời gian nói chuyện với con.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "not-necessarily",
+        "pattern": "〜わけではない",
+        "vi": "Không hẳn là …, không phải là …",
+        "explain": "Cách nối: thể thường + わけではない; Aな + な／N + な・である + わけではない ({嫌|きら}いなわけではない). Khẩu ngữ: わけじゃない. Nghĩa: phủ định một phần, hoặc phủ định điều người nghe có thể suy ra từ tình huống: không hẳn là A (nhưng có lý do khác). Hay đi với 別に、必ずしも、全部、いつも、だれでも, và vế sau thường giải thích lý do thật (〜が、〜だけだ). 〜ないわけではない: không phải là không (tức là cũng có phần): 行きたくないわけではない. Khác 〜わけにはいかない (bài 6): không thể làm vì lý do xã hội, đạo lý. Khác 〜わけがない: chắc chắn không có chuyện đó (phủ định hoàn toàn, mạnh hơn nhiều). Dùng cả khi nói lẫn viết.",
+        "examples": [
+          {
+            "jp": "一人っ子が、みんなわがままなわけではない。",
+            "vi": "Không phải đứa con một nào cũng ích kỷ.",
+            "audio": null
+          },
+          {
+            "jp": "母の料理が{嫌|きら}いなわけではないが、たまには外で食べたい。",
+            "vi": "Không phải tôi không thích món mẹ nấu, chỉ là thỉnh thoảng muốn ăn ở ngoài.",
+            "audio": null
+          },
+          {
+            "jp": "{結婚|けっこん}したくないわけではない。今は仕事が楽しいだけだ。",
+            "vi": "Không phải là tôi không muốn kết hôn. Chỉ là bây giờ công việc đang vui thôi.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "pretend",
+        "pattern": "〜ふりをする",
+        "vi": "Giả vờ …, làm như …",
+        "explain": "Cách nối: Vる／Vた／Vている／Vない + ふりをする (寝たふり、知らないふり); Aい + ふり (忙しいふり); Aな + な + ふり (元気なふり); N + の + ふり (学生のふり). Nghĩa: bên ngoài làm như thể A, nhưng thực tế không phải A. Mẫu này chỉ dùng khi người đó cố ý tạo vẻ bề ngoài khác sự thật; nếu chỉ trông giống (không cố ý) thì dùng 〜ように見える／〜みたいだ. Khác まねをする: まね là bắt chước hành động, giọng nói của một người hay con vật cụ thể (猫のまねをする), không có ý che giấu sự thật. Hay gặp: 聞こえないふり、見ないふり、知らないふり. Dùng cả khi nói lẫn viết.",
+        "examples": [
+          {
+            "jp": "母に部屋を{片付|かたづ}けるように言われたが、弟は聞こえないふりをした。",
+            "vi": "Bị mẹ bảo dọn phòng, em trai tôi giả vờ không nghe thấy.",
+            "audio": null
+          },
+          {
+            "jp": "娘の{恋人|こいびと}が家に来たとき、父は新聞を読んでいるふりをしていた。",
+            "vi": "Khi người yêu của con gái đến nhà, bố tôi làm như đang đọc báo.",
+            "audio": null
+          },
+          {
+            "jp": "友達をがっかりさせたくなくて、知っていた話を、初めて聞いたふりをした。",
+            "vi": "Vì không muốn bạn thất vọng, tôi giả vờ như lần đầu nghe câu chuyện mình đã biết.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "toward",
+        "pattern": "〜に対して",
+        "vi": "Đối với, hướng tới …; trái lại …",
+        "explain": "Cách nối: N + に対して (+ は／も); bổ nghĩa danh từ: N + に対する + N (親に対する気持ち); với mệnh đề: thể thường + の + に対して (Aな／N + な + のに対して). Nghĩa: (1) hành động, thái độ, cảm xúc hướng thẳng tới một đối tượng (客に対して、親に対して、質問に対して答える); (2) đối lập hai sự việc: A thì như thế, trái lại B thì khác (兄が〜のに対して、弟は〜). Khác 〜にとって (bài 3): にとって là đứng từ phía một người để đánh giá, vế sau là tính từ đánh giá (大切だ、難しい、うれしい), không đi với hành động hướng tới người đó; に対して thì vế sau thường là hành động, thái độ (優しくする、答える、怒る). Khác 〜について: について là \"về\" một đề tài (家族について話す). Hơi trang trọng, dùng cả khi nói lẫn viết.",
+        "examples": [
+          {
+            "jp": "子どもの質問に対して、父はいつもていねいに答えてくれる。",
+            "vi": "Bố tôi lúc nào cũng trả lời cẩn thận các câu hỏi của bọn trẻ.",
+            "audio": null
+          },
+          {
+            "jp": "祖父は、自分に対しては{厳|きび}しいが、{孫|まご}には{甘|あま}い。",
+            "vi": "Ông tôi nghiêm khắc với bản thân nhưng lại chiều các cháu.",
+            "audio": null
+          },
+          {
+            "jp": "姉が気が強いのに対して、妹はおとなしい性格だ。",
+            "vi": "Chị gái thì cứng cỏi, trái lại em gái có tính hiền lành ít nói.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "such-a-thing-nante",
+        "pattern": "〜なんて",
+        "vi": "… mà lại …, … thì … (ngạc nhiên, coi nhẹ)",
+        "explain": "Cách nối: N + なんて; thể thường + なんて (với N／Aな, だ có thể giữ hoặc bỏ: 学生だなんて／学生なんて). Nghĩa: (1) ngạc nhiên, cảm thán, khó tin, hay đi với vế sau như 信じられない、びっくりした、うらやましい: あの二人が{結婚|けっこん}するなんて！; (2) coi nhẹ, chê, hay đi với vế phủ định: {恋愛|れんあい}なんて{興味|きょうみ}がない; (3) N + なんて: \"cái gọi là …\" khi không rõ hoặc xem nhẹ (田中なんて人は知らない). Khác 〜なんか (bài 8): なんか chủ yếu đứng sau danh từ, nêu ví dụ mềm, xem nhẹ hoặc khiêm tốn (わたしなんか); なんて đi được sau cả mệnh đề và thường kèm cảm xúc ngạc nhiên. Không nhầm với なんて + tính từ đầu câu cảm thán (なんてきれいな花だろう: hoa đẹp làm sao). Khẩu ngữ; văn viết trang trọng dùng など／などとは.",
+        "examples": [
+          {
+            "jp": "十年ぶりに会った{幼|おさな}なじみが、同じ会社で働いていたなんて、びっくりした。",
+            "vi": "Người bạn thuở nhỏ mười năm mới gặp lại hóa ra làm cùng công ty với tôi, tôi bất ngờ quá.",
+            "audio": null
+          },
+          {
+            "jp": "父の前で「ありがとう」なんて、なかなか言えない。",
+            "vi": "Trước mặt bố thì mấy câu như 「cảm ơn」 khó mà nói ra được.",
+            "audio": null
+          },
+          {
+            "jp": "けんかの原因が、そんな小さなことだったなんて。",
+            "vi": "Nguyên nhân cãi nhau lại chỉ là chuyện nhỏ như vậy sao.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "with-feeling",
+        "pattern": "〜をこめて",
+        "vi": "Gửi gắm (tình cảm, tâm huyết) vào …",
+        "explain": "Cách nối: N + をこめて + động từ; bổ nghĩa danh từ: N + をこめた + N (心をこめた料理). Thường viết bằng kana; chữ Hán là 込めて. Danh từ đứng trước là tình cảm, tâm huyết: 心、愛、愛情、気持ち、思い、願い. Nghĩa: dồn, gửi gắm tình cảm đó vào việc làm, món quà, lời nói. Hay gặp: 心をこめて (bằng cả tấm lòng, tận tâm). Không dùng với vật cụ thể: bỏ đồ vào túi là 入れる, không phải こめる. Khác 〜として: として là với tư cách, coi như (お礼として花を{贈|おく}る: tặng hoa làm quà cảm ơn); をこめて nhấn mạnh tình cảm đặt vào bên trong. Dùng cả khi nói lẫn viết, hay gặp trong thư, lời chúc.",
+        "examples": [
+          {
+            "jp": "祖母の八十歳の{誕生日|たんじょうび}に、家族みんなで心をこめて手紙を書いた。",
+            "vi": "Nhân sinh nhật tám mươi của bà, cả nhà dồn hết tấm lòng viết thư cho bà.",
+            "audio": null
+          },
+          {
+            "jp": "母は毎朝、愛情をこめて{弁当|べんとう}を作ってくれた。",
+            "vi": "Sáng nào mẹ cũng làm cơm hộp cho tôi bằng tất cả tình thương.",
+            "audio": null
+          },
+          {
+            "jp": "「今までありがとう」という気持ちをこめて、両親に花束を{贈|おく}った。",
+            "vi": "Tôi tặng bố mẹ bó hoa, gửi vào đó lời 「cảm ơn bố mẹ vì tất cả」.",
+            "audio": null
+          }
+        ]
+      }
+    ],
+    "slides": [
+      {
+        "id": "title",
+        "type": "title",
+        "jp": "{第|だい}１０{課|か}　家族と人間関係",
+        "vi": "Bài 10 · Gia đình và các mối quan hệ"
+      },
+      {
+        "id": "family-1",
+        "type": "vocab",
+        "refs": ["word-1", "word-2", "word-3", "word-4", "word-5", "word-6", "word-7", "word-8"]
+      },
+      {
+        "id": "family-2",
+        "type": "vocab",
+        "refs": [
+          "word-9",
+          "word-10",
+          "word-11",
+          "word-12",
+          "word-13",
+          "word-14",
+          "word-15",
+          "word-16"
+        ]
+      },
+      {
+        "id": "love-1",
+        "type": "vocab",
+        "refs": [
+          "word-17",
+          "word-18",
+          "word-19",
+          "word-20",
+          "word-21",
+          "word-22",
+          "word-23",
+          "word-24"
+        ]
+      },
+      {
+        "id": "love-2",
+        "type": "vocab",
+        "refs": [
+          "word-25",
+          "word-26",
+          "word-27",
+          "word-28",
+          "word-29",
+          "word-30",
+          "word-31",
+          "word-32"
+        ]
+      },
+      {
+        "id": "friend-1",
+        "type": "vocab",
+        "refs": [
+          "word-33",
+          "word-34",
+          "word-35",
+          "word-36",
+          "word-37",
+          "word-38",
+          "word-39",
+          "word-40"
+        ]
+      },
+      {
+        "id": "friend-2",
+        "type": "vocab",
+        "refs": [
+          "word-41",
+          "word-42",
+          "word-43",
+          "word-44",
+          "word-45",
+          "word-46",
+          "word-47",
+          "word-48"
+        ]
+      },
+      {
+        "id": "care-1",
+        "type": "vocab",
+        "refs": [
+          "word-49",
+          "word-50",
+          "word-51",
+          "word-52",
+          "word-53",
+          "word-54",
+          "word-55",
+          "word-56"
+        ]
+      },
+      {
+        "id": "care-2",
+        "type": "vocab",
+        "refs": [
+          "word-57",
+          "word-58",
+          "word-59",
+          "word-60",
+          "word-61",
+          "word-62",
+          "word-63",
+          "word-64"
+        ]
+      },
+      {
+        "id": "character-1",
+        "type": "vocab",
+        "refs": [
+          "word-65",
+          "word-66",
+          "word-67",
+          "word-68",
+          "word-69",
+          "word-70",
+          "word-71",
+          "word-72"
+        ]
+      },
+      {
+        "id": "character-2",
+        "type": "vocab",
+        "refs": [
+          "word-73",
+          "word-74",
+          "word-75",
+          "word-76",
+          "word-77",
+          "word-78",
+          "word-79",
+          "word-80"
+        ]
+      },
+      {
+        "id": "elder-1",
+        "type": "vocab",
+        "refs": [
+          "word-81",
+          "word-82",
+          "word-83",
+          "word-84",
+          "word-85",
+          "word-86",
+          "word-87",
+          "word-88"
+        ]
+      },
+      {
+        "id": "elder-2",
+        "type": "vocab",
+        "refs": [
+          "word-89",
+          "word-90",
+          "word-91",
+          "word-92",
+          "word-93",
+          "word-94",
+          "word-95",
+          "word-96"
+        ]
+      },
+      {
+        "id": "kanji",
+        "type": "table",
+        "title": "Kanji của bài (1/2)",
+        "columns": ["Chữ và âm Hán Việt", "Từ", "Cách đọc"],
+        "rows": [
+          ["迷 · Mê", "迷子、迷う", "まいご、まよう"],
+          ["老 · Lão", "老人、老後、老いる", "ろうじん、ろうご、おいる"],
+          ["性 · Tính", "性格、女性、男性", "せいかく、じょせい、だんせい"],
+          ["夫 · Phu", "夫、夫婦、工夫", "おっと、ふうふ、くふう"],
+          ["妻 · Thê", "妻、夫妻", "つま、ふさい"],
+          ["婦 · Phụ", "主婦、夫婦", "しゅふ、ふうふ"],
+          ["娘 · Nương", "娘、娘さん", "むすめ、むすめさん"],
+          ["婚 · Hôn", "婚約、新婚、未婚", "こんやく、しんこん、みこん"],
+          ["祖 · Tổ", "祖父、祖母、祖父母", "そふ、そぼ、そふぼ"],
+          ["彼 · Bỉ", "彼、彼女、彼ら", "かれ、かのじょ、かれら"],
+          ["供 · Cung", "子供、お供", "こども、おとも"]
+        ]
+      },
+      {
+        "id": "kanji-2",
+        "type": "table",
+        "title": "Kanji của bài (2/2)",
+        "columns": ["Chữ và âm Hán Việt", "Từ", "Cách đọc"],
+        "rows": [
+          ["交 · Giao", "交際、交通、交番", "こうさい、こうつう、こうばん"],
+          ["助 · Trợ", "助ける、助け合う、助言", "たすける、たすけあう、じょげん"],
+          ["和 · Hòa", "平和、和食、和室", "へいわ、わしょく、わしつ"],
+          ["共 · Cộng", "共働き、共通", "ともばたらき、きょうつう"],
+          ["束 · Thúc", "約束、花束", "やくそく、はなたば"],
+          ["似 · Tự", "似る、似合う", "にる、にあう"],
+          ["緒 · Tự", "一緒", "いっしょ"],
+          ["愛 · Ái", "愛、愛情、愛する", "あい、あいじょう、あいする"],
+          ["抱 · Bão", "抱く、抱っこ、抱える", "だく、だっこ、かかえる"],
+          ["信 · Tín", "信じる、信用、自信", "しんじる、しんよう、じしん"],
+          ["守 · Thủ", "守る、見守る、留守", "まもる、みまもる、るす"]
+        ]
+      },
+      {
+        "id": "slide-each-other",
+        "type": "grammar",
+        "ref": "each-other"
+      },
+      {
+        "id": "example-each-other",
+        "type": "example",
+        "ref": "each-other",
+        "reveal": true
+      },
+      {
+        "id": "slide-even-though-blame",
+        "type": "grammar",
+        "ref": "even-though-blame"
+      },
+      {
+        "id": "example-even-though-blame",
+        "type": "example",
+        "ref": "even-though-blame",
+        "reveal": true
+      },
+      {
+        "id": "slide-no-wonder",
+        "type": "grammar",
+        "ref": "no-wonder"
+      },
+      {
+        "id": "example-no-wonder",
+        "type": "example",
+        "ref": "no-wonder",
+        "reveal": true
+      },
+      {
+        "id": "slide-not-necessarily",
+        "type": "grammar",
+        "ref": "not-necessarily"
+      },
+      {
+        "id": "example-not-necessarily",
+        "type": "example",
+        "ref": "not-necessarily",
+        "reveal": true
+      },
+      {
+        "id": "slide-pretend",
+        "type": "grammar",
+        "ref": "pretend"
+      },
+      {
+        "id": "example-pretend",
+        "type": "example",
+        "ref": "pretend",
+        "reveal": true
+      },
+      {
+        "id": "slide-toward",
+        "type": "grammar",
+        "ref": "toward"
+      },
+      {
+        "id": "example-toward",
+        "type": "example",
+        "ref": "toward",
+        "reveal": true
+      },
+      {
+        "id": "slide-such-a-thing-nante",
+        "type": "grammar",
+        "ref": "such-a-thing-nante"
+      },
+      {
+        "id": "example-such-a-thing-nante",
+        "type": "example",
+        "ref": "such-a-thing-nante",
+        "reveal": true
+      },
+      {
+        "id": "slide-with-feeling",
+        "type": "grammar",
+        "ref": "with-feeling"
+      },
+      {
+        "id": "example-with-feeling",
+        "type": "example",
+        "ref": "with-feeling",
+        "reveal": true
+      },
+      {
+        "id": "contrast",
+        "type": "table",
+        "title": "Phân biệt các mẫu dễ nhầm",
+        "columns": ["Mẫu", "Ý chính", "Ví dụ"],
+        "rows": [
+          [
+            "Vます＋合う",
+            "Làm qua lại với nhau (khác 一緒に: chỉ là cùng làm)",
+            "困ったときは助け合う。"
+          ],
+          [
+            "〜くせに",
+            "Cùng một chủ ngữ; trách móc mạnh, khẩu ngữ",
+            "知っているくせに、教えてくれない。"
+          ],
+          [
+            "〜のに",
+            "Trái ý, tiếc nuối; hai vế khác chủ ngữ cũng được",
+            "約束したのに、雨で中止になった。"
+          ],
+          ["〜わけだ", "Đã biết lý do → thảo nào; tức là", "雪か。寒いわけだ。"],
+          ["〜はずだ", "Suy đoán chắc chắn khi chưa xác nhận", "もう家に着いているはずだ。"],
+          ["〜わけではない", "Không hẳn là (phủ định một phần)", "{嫌|きら}いなわけではない。"],
+          ["〜わけがない", "Không thể nào (phủ định hoàn toàn)", "あの人がうそをつくわけがない。"],
+          ["〜ふりをする", "Cố ý giả vờ (khác まね: bắt chước)", "寝ているふりをする。"],
+          [
+            "〜に対して",
+            "Hành động, thái độ hướng tới ai; đối lập A – B",
+            "客に対してていねいに話す。"
+          ],
+          ["〜にとって", "Xét từ phía ai + lời đánh giá", "わたしにとって大切な人"],
+          [
+            "〜なんて／〜なんか",
+            "なんて: sau cả câu, ngạc nhiên／なんか: sau N, xem nhẹ, khiêm tốn",
+            "合格したなんて！／わたしなんか…"
+          ],
+          [
+            "〜をこめて",
+            "Gửi gắm tình cảm vào việc làm (khác として: với tư cách)",
+            "心をこめて書く。"
+          ]
+        ]
+      },
+      {
+        "id": "reading-center",
+        "type": "table",
+        "title": "Đọc tờ thông báo: みどり市子育て{支援|しえん}センター　４月の教室",
+        "columns": ["教室", "日時", "{対象|たいしょう}", "定員", "参加費"],
+        "rows": [
+          [
+            "{双子|ふたご}・{三|み}つ{子|ご}の会",
+            "4月10日（土）10:00〜11:30",
+            "{双子|ふたご}・{三|み}つ{子|ご}を育てている家族",
+            "10組",
+            "無料"
+          ],
+          ["赤ちゃんとふれあい遊び", "4月13日（火）10:30〜11:30", "0〜1歳の子と親", "15組", "無料"],
+          [
+            "パパの{育児|いくじ}教室",
+            "4月17日（土）10:00〜12:00",
+            "0〜2歳の子と父親",
+            "10組",
+            "無料"
+          ],
+          [
+            "{離乳食|りにゅうしょく}教室",
+            "4月21日（水）10:30〜12:00",
+            "生後5〜8か月の子の親",
+            "12人",
+            "300円"
+          ],
+          [
+            "祖父母のための{孫|まご}育て{講座|こうざ}",
+            "4月24日（土）13:30〜15:00",
+            "{孫|まご}がいる方、もうすぐ{孫|まご}が生まれる方",
+            "20人",
+            "無料"
+          ],
+          [
+            "親子で歌と{体操|たいそう}",
+            "4月28日（水）10:30〜11:15",
+            "1〜3歳の子と親",
+            "15組",
+            "100円"
+          ]
+        ]
+      },
+      {
+        "id": "reading-center-notes",
+        "type": "note",
+        "title": "Tờ thông báo (tiếp): đăng ký và chú ý",
+        "body": "【申し込み】３月１５日（月）午前９時から、電話か窓口で。{先着順|せんちゃくじゅん}です。\n・みどり市に住んでいる方が{対象|たいしょう}です。\n・「祖父母のための{孫|まご}育て{講座|こうざ}」は、お{孫|まご}さんを連れてこなくてもかまいません。\n・「{離乳食|りにゅうしょく}教室」の参加費は{材料費|ざいりょうひ}です。当日、受付で払ってください。\n・子どもと参加する教室では、バスタオルを１{枚|まい}持ってきてください。\n・{駐車場|ちゅうしゃじょう}はありません。バスか電車でお越しください。\n\nĐăng ký từ ngày nào, bằng cách nào? Lớp nào có thu tiền, trả khi nào? Ai phải mang khăn tắm? Đi đến trung tâm bằng gì?"
+      },
+      {
+        "id": "reading-kaji",
+        "type": "note",
+        "title": "Đọc thư gửi mục tư vấn: chia việc nhà",
+        "body": "　{結婚|けっこん}して三年目の会社員です。夫婦共働きで、二人とも帰りは毎日七時ごろです。{結婚|けっこん}したとき、家事は半分ずつにしようと約束しました。でも、実際には、料理も{洗濯|せんたく}もほとんどわたしがしています。夫は「言ってくれれば手伝うよ」と言いますが、こちらが頼まないと、何もしません。\n　先週、わたしが料理をしている間、夫がソファーでテレビを見ていたので、つい大きな声で怒ってしまい、けんかになりました。夫のことが{嫌|きら}いになったわけではありません。どうすれば、お互いに気持ちよく家事を分けられるでしょうか。（３２歳・女性）\n\nHai vợ chồng từng hứa điều gì về việc nhà? Thực tế ra sao? Người viết có ghét chồng không, và muốn hỏi điều gì?"
+      },
+      {
+        "id": "reading-friend",
+        "type": "note",
+        "title": "Đọc bài viết: người bạn thuở nhỏ",
+        "body": "　{幼|おさな}なじみのケンとは、家が{隣|となり}で、兄弟のように育った。子どものころ、わたしは人見知りで、なかなか友達ができなかったが、ケンはいつもわたしを遊びに{誘|さそ}ってくれた。\n　中学生のとき、小さなことで言い争いになり、半年も口をきかなかったことがある。{仲直|なかなお}りのきっかけは、ケンからの短い手紙だった。「ごめん。またサッカーしよう」。\n　今、ケンは{大阪|おおさか}に、わたしは東京に住んでいて、会うのは年に一度だけだ。それでも、会えばすぐに昔のように話せる。そんな友達がいることを、幸せに思う。\n\nHồi nhỏ người viết là người thế nào? Hai người làm lành nhờ việc gì? Bây giờ họ gặp nhau thế nào?"
+      },
+      {
+        "id": "dialogue",
+        "type": "dialogue",
+        "title": "Làm lành sau khi cãi nhau với bạn",
+        "reveal": false,
+        "lines": [
+          {
+            "speaker": "Hân",
+            "jp": "ユイ、この前はごめんね。ひどいことを言っちゃって。",
+            "vi": "Yui, hôm trước tớ xin lỗi nhé. Tớ đã nói những lời quá đáng."
+          },
+          {
+            "speaker": "Yui",
+            "jp": "ううん、わたしこそ。ハンが忙しいって知ってたのに、「最近冷たいね」なんて言って、ごめん。",
+            "vi": "Không, chính tớ mới phải xin lỗi. Biết cậu bận mà tớ còn nói kiểu 「dạo này cậu lạnh nhạt thế」, xin lỗi nhé."
+          },
+          {
+            "speaker": "Hân",
+            "jp": "実はあの日、ユイのメッセージ、読んだのに読んでないふりをしてたんだ。仕事のことで頭がいっぱいで……。",
+            "vi": "Thật ra hôm đó tớ đọc tin nhắn của cậu rồi mà giả vờ như chưa đọc. Đầu tớ toàn chuyện công việc…"
+          },
+          {
+            "speaker": "Yui",
+            "jp": "そうだったんだ。それで返事が来なかったわけだ。",
+            "vi": "Ra là vậy. Thảo nào tớ không nhận được trả lời."
+          },
+          {
+            "speaker": "Hân",
+            "jp": "ユイのことが{嫌|きら}いになったわけじゃないよ。本当にごめん。",
+            "vi": "Không phải tớ ghét cậu đâu. Thật sự xin lỗi."
+          },
+          {
+            "speaker": "Yui",
+            "jp": "うん、分かった。これからは、何かあったら、ちゃんと話し合おうね。",
+            "vi": "Ừ, tớ hiểu rồi. Từ giờ có chuyện gì thì mình nói chuyện với nhau cho rõ nhé."
+          },
+          {
+            "speaker": "Hân",
+            "jp": "うん。これ、{仲直|なかなお}りのしるし。ユイの好きなケーキ。",
+            "vi": "Ừ. Đây là quà làm lành. Bánh ngọt cậu thích đấy."
+          },
+          {
+            "speaker": "Yui",
+            "jp": "わあ、ありがとう！　一緒に食べよう。",
+            "vi": "Ôi, cảm ơn cậu! Mình cùng ăn nhé."
+          }
+        ]
+      },
+      {
+        "id": "dialogue-family",
+        "type": "dialogue",
+        "title": "Vợ chồng bàn chuyện sinh nhật bà và việc nhà",
+        "reveal": false,
+        "lines": [
+          {
+            "speaker": "Misaki",
+            "jp": "ねえ、来週、おばあちゃんの九十歳の{誕生日|たんじょうび}でしょう。何か送らない？",
+            "vi": "Này, tuần sau là sinh nhật chín mươi tuổi của bà đúng không. Mình gửi gì đó cho bà nhé?"
+          },
+          {
+            "speaker": "Kenta",
+            "jp": "そうだね。おばあちゃん、電話では元気なふりをしてるけど、最近、足が痛いみたいなんだ。",
+            "vi": "Ừ. Bà qua điện thoại thì làm như vẫn khỏe, nhưng dạo này hình như bà bị đau chân."
+          },
+          {
+            "speaker": "Misaki",
+            "jp": "じゃ、軽くてあたたかいひざかけはどう？",
+            "vi": "Thế tặng một tấm chăn đắp chân vừa nhẹ vừa ấm thì sao?"
+          },
+          {
+            "speaker": "Kenta",
+            "jp": "いいね。それと、家族みんなで手紙を書こうか。「ありがとう」の気持ちをこめて。",
+            "vi": "Hay đấy. Thêm nữa, cả nhà mình cùng viết thư cho bà nhé. Gửi vào đó lời 「cảm ơn bà」."
+          },
+          {
+            "speaker": "Misaki",
+            "jp": "賛成。おばあちゃんは、うちの子たちに対して、いつも本当に優しいからね。",
+            "vi": "Đồng ý. Bà lúc nào cũng thật hiền với các con mình mà."
+          },
+          {
+            "speaker": "Kenta",
+            "jp": "ところで、来週はぼく、仕事で帰りが遅くなる日が多いんだ。家のこと、任せちゃって悪いね。",
+            "vi": "À mà tuần sau anh nhiều hôm phải làm về muộn. Để hết việc nhà cho em, anh thấy áy náy quá."
+          },
+          {
+            "speaker": "Misaki",
+            "jp": "{大丈夫|だいじょうぶ}。夫婦なんだから、できる人ができるときにすればいいよ。そのかわり、週末の料理はお願いね。",
+            "vi": "Không sao. Vợ chồng mà, ai làm được lúc nào thì làm lúc đó. Bù lại, cuối tuần anh nấu ăn nhé."
+          },
+          {
+            "speaker": "Kenta",
+            "jp": "任せて。おばあちゃんに教わったみそ{汁|しる}、作るよ。",
+            "vi": "Cứ để anh. Anh sẽ nấu món canh miso bà dạy."
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "type": "quiz",
+        "ref": "u10-grammar-no-wonder"
+      },
+      {
+        "id": "quiz-even-though-blame",
+        "type": "quiz",
+        "ref": "u10-grammar-even-though-blame"
+      },
+      {
+        "id": "listening",
+        "type": "note",
+        "title": "Nghe: lý do thật, ý chính, câu đề nghị giúp và lời đáp khi bạn đến muộn",
+        "body": "Ở bài này, câu nghe xoay quanh chuyện chuyển nhà của một gia đình, quan hệ với mẹ chồng, giúp người lớn tuổi và hẹn bạn. Khi nghe lý do, gạch đi những điều hai người khen hoặc thấy ổn (〜し、〜し、いいと思う), rồi chờ câu bắt đầu bằng でも…. Khi nghe một người kể chuyện, chú ý từ chỉ thời gian (最初は／そのとき／今では) để thấy cảm xúc thay đổi ra sao.\n\nỞ đề N3, ポイント理解 hỏi lý do, cảm xúc; {概要理解|がいようりかい} hỏi suy nghĩ chung của người nói, nên nghe hết rồi mới chọn; {発話表現|はつわひょうげん} chọn câu hợp vai (mình làm giúp: お〜しましょうか); {即時応答|そくじおうとう} chọn câu đáp hợp nhất. Khi bạn xin lỗi vì đến muộn, người Nhật thường trấn an: ううん、今来たところ.",
+        "teacherNotes": "Bài có 4 câu nghe N3 (ポイント理解, 概要理解, 発話表現, 即時応答). Kịch bản ở content/listening/n3-units.json; chép vào bài sau khi đã tạo audio."
+      }
+    ],
+    "questions": [
+      {
+        "id": "u10-reading-fuufu",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "となりの[[夫婦]]は、休みの日にいつも二人で散歩している。",
+        "options": ["ふふ", "ふうぶ", "ふうふ", "おっとつま"],
+        "answer": [2],
+        "explain": "夫婦（ふうふ）: vợ chồng. 夫 đọc âm On ふう (như 工夫), 婦 đọc ふ. Câu: Cặp vợ chồng nhà bên ngày nghỉ lúc nào cũng đi dạo cùng nhau. ふふ thiếu trường âm; ふうぶ thêm dấu đục cho 婦; おっとつま ghép âm Kun của từng chữ (夫・妻), không có từ này.",
+        "points": 1,
+        "tags": ["n3-unit-10", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u10-reading-sofubo",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "子どものころ、夏休みはいつも{田舎|いなか}の[[祖父母]]の家で過ごした。",
+        "options": ["そふぼ", "そうふぼ", "そぶぼ", "そふも"],
+        "answer": [0],
+        "explain": "祖父母（そふぼ）: ông bà. 祖 đọc そ (âm ngắn), 父 đọc ふ, 母 đọc ぼ. Câu: Hồi nhỏ, nghỉ hè nào tôi cũng ở nhà ông bà dưới quê. そうふぼ kéo dài sai そ; そぶぼ thêm dấu đục cho 父; そふも đọc sai 母 (も không phải âm của 母 trong từ này).",
+        "points": 1,
+        "tags": ["n3-unit-10", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u10-reading-musume",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "[[娘]]は来年の春、小学生になる。",
+        "options": ["むすこ", "まご", "めい", "むすめ"],
+        "answer": [3],
+        "explain": "娘（むすめ）: con gái. Câu: Mùa xuân năm sau con gái tôi vào tiểu học. むすこ là 息子 (con trai); まご là {孫|まご} (cháu); めい là cháu gái (con của anh chị em). Cả ba đều là từ khác, không phải cách đọc của 娘.",
+        "points": 1,
+        "tags": ["n3-unit-10", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u10-reading-rougo",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "[[老後]]は、海の近くの町でのんびり暮らしたい。",
+        "options": ["ろうこう", "ろうご", "ろご", "おいご"],
+        "answer": [1],
+        "explain": "老後（ろうご）: tuổi già, sau khi về hưu. 老 đọc ろう (trường âm), 後 đọc ご. Câu: Về già, tôi muốn sống thong thả ở một thị trấn gần biển. ろうこう đọc 後 thành こう (như 後半 こうはん), không dùng trong từ này; ろご thiếu trường âm; おいご ghép âm Kun おい (老いる) với ご, không có từ này.",
+        "points": 1,
+        "tags": ["n3-unit-10", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u10-reading-kousai",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "二人は大学のときから五年間[[交際]]して、去年{結婚|けっこん}した。",
+        "options": ["こうざい", "こさい", "こうさい", "きょうさい"],
+        "answer": [2],
+        "explain": "交際（こうさい）: hẹn hò, qua lại. 交 đọc こう (trường âm), 際 đọc さい. Câu: Hai người hẹn hò năm năm từ hồi đại học rồi cưới nhau năm ngoái. こうざい thêm dấu đục; こさい thiếu trường âm; きょうさい đọc 交 thành きょう, sai âm.",
+        "points": 1,
+        "tags": ["n3-unit-10", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u10-reading-shinjiru",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "わたしは、親友の言葉を[[信じて]]待つことにした。",
+        "options": ["しんして", "せんじて", "しじて", "しんじて"],
+        "answer": [3],
+        "explain": "信じる（しんじる）: tin → 信じて. Câu: Tôi quyết định tin lời bạn thân và chờ. しんして thiếu dấu đục; せんじて đọc 信 thành せん, sai âm; しじて thiếu ん.",
+        "points": 1,
+        "tags": ["n3-unit-10", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u10-write-otto",
+        "type": "choice",
+        "instruction": "問題２　＿＿＿のことばを漢字で書くとき、最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "[[おっと]]は料理が得意で、週末はいつも夕食を作ってくれる。",
+        "options": ["天", "夫", "失", "未"],
+        "answer": [1],
+        "explain": "おっと = 夫: chồng (của mình). 夫 = 大 thêm một nét ngang ở trên, và nét dọc nhô lên khỏi nét ngang đó. Câu: Chồng tôi nấu ăn giỏi, cuối tuần lúc nào cũng nấu bữa tối. 天 (Thiên: trời, てん) có nét ngang trên cùng nằm trên đỉnh, nét dọc không nhô lên; 失 (Thất: mất, しつ) có nét phẩy ở trên; 未 (Vị: chưa, み) là 木 thêm một nét ngang. Không chữ nào đọc おっと.",
+        "points": 1,
+        "tags": ["n3-unit-10", "jlpt:n3", "orthography"]
+      },
+      {
+        "id": "u10-write-niru",
+        "type": "choice",
+        "instruction": "問題２　＿＿＿のことばを漢字で書くとき、最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "妹は父に[[にて]]、背が高い。",
+        "options": ["似て", "以て", "他て", "低て"],
+        "answer": [0],
+        "explain": "にる = 似る: giống. 似 = 亻 + 以. Câu: Em gái tôi giống bố, cao người. 以 (Dĩ, như 以上) thiếu bộ 亻 và không dùng làm động từ ở đây; 他 (Tha: khác, ほか) có 也 bên phải; 低 (Đê: thấp, ひくい) có 氐 bên phải. Không chữ nào đọc にる.",
+        "points": 1,
+        "tags": ["n3-unit-10", "jlpt:n3", "orthography"]
+      },
+      {
+        "id": "u10-write-mamoru",
+        "type": "choice",
+        "instruction": "問題２　＿＿＿のことばを漢字で書くとき、最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "親は子どもを{事故|じこ}から[[まもる]]ために、いろいろなことに気をつけている。",
+        "options": ["宇る", "字る", "安る", "守る"],
+        "answer": [3],
+        "explain": "まもる = 守る: bảo vệ. 守 = 宀 + 寸. Câu: Cha mẹ để ý đủ thứ để bảo vệ con khỏi tai nạn. 宇 (Vũ, như {宇宙|うちゅう}: vũ trụ) dưới 宀 là 于; 字 (Tự: chữ) dưới 宀 là 子; 安 (An: rẻ, yên) dưới 宀 là 女. Cả ba đều có bộ 宀 nhưng không đọc まもる.",
+        "points": 1,
+        "tags": ["n3-unit-10", "jlpt:n3", "orthography"]
+      },
+      {
+        "id": "u10-write-aijou",
+        "type": "choice",
+        "instruction": "問題２　＿＿＿のことばを漢字で書くとき、最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "祖母の料理には、家族への[[あいじょう]]がこもっている。",
+        "options": ["受情", "愛清", "愛情", "変情"],
+        "answer": [2],
+        "explain": "あいじょう = 愛情: tình thương. 愛 có 心 ở giữa; 情 có bộ 忄 (tâm đứng). Câu: Món ăn của bà chứa đầy tình thương dành cho gia đình. 受 (Thụ: nhận, うける) không có 心 và không đọc あい; 清 (Thanh: trong sạch, đọc せい／きよい) có bộ 氵 thay vì 忄; 変 (Biến: thay đổi, へん) có 夂 ở dưới.",
+        "points": 1,
+        "tags": ["n3-unit-10", "jlpt:n3", "orthography"]
+      },
+      {
+        "id": "u10-word-hitorikko",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "わたしは（　　）なので、兄弟げんかをしたことがない。",
+        "options": ["一人っ子", "末っ子", "{双子|ふたご}", "{親戚|しんせき}"],
+        "answer": [0],
+        "explain": "一人っ子（ひとりっこ）: con một. Câu: Tôi là con một nên chưa từng cãi nhau với anh chị em. 末っ子 (con út) thì có anh chị; {双子|ふたご} (sinh đôi) thì có anh chị em sinh đôi, đều có thể cãi nhau; {親戚|しんせき} (họ hàng) không dùng để nói mình là ai trong nhà và không giải thích được vì sao không cãi nhau.",
+        "points": 1,
+        "tags": ["n3-unit-10", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u10-word-nakanaori",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "けんかをしてから一週間話していなかった友達と、やっと（　　）できた。",
+        "options": ["言い争い", "{仲直|なかなお}り", "口げんか", "{恩返|おんがえ}し"],
+        "answer": [1],
+        "explain": "{仲直|なかなお}り（なかなおり）: làm lành. Câu: Cuối cùng tôi cũng làm lành được với người bạn đã không nói chuyện suốt một tuần kể từ khi cãi nhau. やっと〜できた chỉ điều mong muốn cuối cùng cũng làm được; 言い争い và 口げんか (cãi nhau) là điều không ai mong, ngược với tình huống; {恩返|おんがえ}し (đền ơn) nhận người được đền ơn bằng に (友達に{恩返|おんがえ}しする), không đi với 友達と, và chuyện cãi nhau cũng không liên quan đến việc đền ơn.",
+        "points": 1,
+        "tags": ["n3-unit-10", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u10-word-kaigo",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "祖父は一人で歩けないので、食事やお{風呂|ふろ}にも（　　）が必要だ。",
+        "options": ["{育児|いくじ}", "老後", "同居", "{介護|かいご}"],
+        "answer": [3],
+        "explain": "{介護|かいご}（かいご）: chăm sóc người già, người bệnh. Câu: Ông tôi không tự đi được nên cả khi ăn uống và tắm cũng cần người chăm sóc. {育児|いくじ} là chăm con nhỏ, không dùng cho ông; 老後 (tuổi già) là một giai đoạn đời người, không phải việc \"cần có\" khi ăn, tắm; 同居 (sống chung) không phải là sự giúp đỡ trong từng việc ăn, tắm.",
+        "points": 1,
+        "tags": ["n3-unit-10", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u10-word-ganko",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "父はとても（　　）で、一度決めたことは、家族が何を言っても変えない。",
+        "options": ["{素直|すなお}", "心配性", "{頑固|がんこ}", "{穏|おだ}やか"],
+        "answer": [2],
+        "explain": "{頑固|がんこ}（がんこ）: cứng đầu, bảo thủ. Câu: Bố tôi rất cứng đầu, đã quyết định điều gì thì cả nhà nói gì cũng không đổi. {素直|すなお} (dễ nghe lời) thì ngược lại; 心配性 (hay lo) nói về việc hay lo lắng, không liên quan đến việc không chịu đổi ý; {穏|おだ}やか (ôn hòa) cũng không giải thích được vì sao không nghe ai.",
+        "points": 1,
+        "tags": ["n3-unit-10", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u10-word-hitomishiri",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "息子は（　　）で、初めて会う人の前では、母親の後ろにかくれてしまう。",
+        "options": ["短気", "人見知り", "{几帳面|きちょうめん}", "意地悪"],
+        "answer": [1],
+        "explain": "人見知り（ひとみしり）: ngại người lạ. Câu: Con trai tôi ngại người lạ, trước mặt người mới gặp lần đầu là nấp sau lưng mẹ. 短気 (nóng tính) là dễ nổi nóng; {几帳面|きちょうめん} (ngăn nắp, chỉn chu) nói về cách làm việc; 意地悪 (xấu bụng) là hay chơi xấu người khác. Không từ nào giải thích việc nấp khi gặp người lạ.",
+        "points": 1,
+        "tags": ["n3-unit-10", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u10-word-amaeru",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "困ったときは、一人で{悩|なや}まないで、家族に（　　）もいいんですよ。",
+        "options": ["{甘|あま}えて", "{励|はげ}まして", "見守って", "{裏切|うらぎ}って"],
+        "answer": [0],
+        "explain": "〜に{甘|あま}える（あまえる）: dựa vào lòng tốt của ai. Câu: Khi gặp khó khăn thì đừng phiền muộn một mình, dựa vào gia đình cũng được mà. Chỗ trống đi sau 家族に, và chỉ {甘|あま}える nhận đối tượng bằng に. {励|はげ}ます, 見守る và {裏切|うらぎ}る đều nhận đối tượng bằng を (家族を{励|はげ}ます…); hơn nữa \"động viên, dõi theo gia đình\" không phải cách giải quyết khi chính mình gặp khó, còn {裏切|うらぎ}る (phản bội) trái hẳn ý câu.",
+        "points": 1,
+        "tags": ["n3-unit-10", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u10-word-tomobataraki",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "うちは（　　）なので、平日の夕食は、早く帰ったほうが作ることにしている。",
+        "options": ["一人っ子", "{独身|どくしん}", "{親孝行|おやこうこう}", "共働き"],
+        "answer": [3],
+        "explain": "共働き（ともばたらき）: cả hai vợ chồng đều đi làm. Câu: Nhà tôi hai vợ chồng cùng đi làm nên ngày thường ai về sớm thì người đó nấu bữa tối. 早く帰ったほうが cho thấy có hai người đều đi làm về. 一人っ子 (con một) không nói gì về việc đi làm; {独身|どくしん} (độc thân) chỉ có một người; {親孝行|おやこうこう} (hiếu thảo) không giải thích việc chia nhau nấu ăn.",
+        "points": 1,
+        "tags": ["n3-unit-10", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u10-para-kigaau",
+        "type": "choice",
+        "instruction": "問題４　＿＿＿に意味が最も近いものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "山田さんとは[[気が合う]]ので、一緒にいて楽だ。",
+        "options": [
+          "年がほとんど同じだ",
+          "子どものころからの知り合いだ",
+          "家がとても近い",
+          "考え方や好きなものが似ている"
+        ],
+        "answer": [3],
+        "explain": "気が合う（きがあう）: hợp tính = 考え方や好きなものが似ている. Câu: Tôi hợp tính với anh Yamada nên ở cùng thấy thoải mái. 年がほとんど同じ là bằng tuổi; 子どものころからの知り合い là quen từ nhỏ ({幼|おさな}なじみ); 家がとても近い là nhà gần. Ba ý đó không nói đến việc hợp tính.",
+        "points": 1,
+        "tags": ["n3-unit-10", "jlpt:n3", "paraphrase"]
+      },
+      {
+        "id": "u10-para-osananajimi",
+        "type": "choice",
+        "instruction": "問題４　＿＿＿に意味が最も近いものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "あの二人は[[{幼|おさな}なじみ]]だ。",
+        "options": [
+          "子どものころからの友達",
+          "同じ会社の友達",
+          "最近知り合った友達",
+          "同じ大学の{先輩|せんぱい}と{後輩|こうはい}"
+        ],
+        "answer": [0],
+        "explain": "{幼|おさな}なじみ（おさななじみ）: bạn từ thuở nhỏ = 子どものころからの友達. Câu: Hai người đó là bạn từ thuở nhỏ. 同じ会社の友達 là bạn cùng công ty; 最近知り合った友達 là bạn mới quen, ngược nghĩa; 同じ大学の{先輩|せんぱい}と{後輩|こうはい} là đàn anh đàn em ở đại học, đều không phải bạn từ nhỏ.",
+        "points": 1,
+        "tags": ["n3-unit-10", "jlpt:n3", "paraphrase"]
+      },
+      {
+        "id": "u10-para-mimamoru",
+        "type": "choice",
+        "instruction": "問題４　＿＿＿に意味が最も近いものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "わたしが一人暮らしを始めてからも、母はいつも[[見守って]]くれている。",
+        "options": [
+          "生活費を送って",
+          "毎日料理を作りに来て",
+          "気にかけて、様子を見て",
+          "{厳|きび}しく注意して"
+        ],
+        "answer": [2],
+        "explain": "見守る（みまもる）: dõi theo, để ý xem có ổn không = 気にかけて、様子を見て. Câu: Kể cả từ khi tôi bắt đầu sống một mình, mẹ vẫn luôn dõi theo tôi. 生活費を送って là gửi tiền sinh hoạt; 毎日料理を作りに来て là ngày nào cũng đến nấu ăn, tức là trực tiếp làm thay; {厳|きび}しく注意して là nhắc nhở nghiêm khắc. Ba cách đó đều là hành động cụ thể, không phải \"dõi theo\".",
+        "points": 1,
+        "tags": ["n3-unit-10", "jlpt:n3", "paraphrase"]
+      },
+      {
+        "id": "u10-para-tewokasu",
+        "type": "choice",
+        "instruction": "問題４　＿＿＿に意味が最も近いものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "兄は、困っている人を見ると、すぐに[[手を貸す]]。",
+        "options": ["声をかける", "手伝う", "お金を貸す", "相談する"],
+        "answer": [1],
+        "explain": "手を貸す（てをかす）: giúp một tay = 手伝う. Câu: Anh tôi hễ thấy người gặp khó là giúp ngay. 声をかける chỉ là bắt chuyện, hỏi han; お金を貸す là cho vay tiền, hiểu 貸す theo nghĩa đen; 相談する là xin ý kiến người khác. Không cái nào có nghĩa \"giúp\".",
+        "points": 1,
+        "tags": ["n3-unit-10", "jlpt:n3", "paraphrase"]
+      },
+      {
+        "id": "u10-usage-sasaeru",
+        "type": "choice",
+        "instruction": "問題５　つぎのことばの使い方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "支える",
+        "options": [
+          "駅で友達を三十分[[支えた]]が、来なかった。",
+          "父が入院している間、家族みんなで母を[[支えた]]。",
+          "テレビの音が大きいので、少し[[支えて]]ください。",
+          "会議の時間を、もう一度[[支えて]]からメールを送った。"
+        ],
+        "answer": [1],
+        "explain": "支える（ささえる）: nâng đỡ, hỗ trợ (về tinh thần, cuộc sống). Câu đúng: Trong thời gian bố nằm viện, cả nhà cùng nâng đỡ mẹ. Chờ bạn ở ga là 待った; vặn nhỏ tiếng TV là 小さくして; xem lại giờ họp là 確かめて／確認して.",
+        "points": 1,
+        "tags": ["n3-unit-10", "jlpt:n3", "usage"]
+      },
+      {
+        "id": "u10-usage-uchiakeru",
+        "type": "choice",
+        "instruction": "問題５　つぎのことばの使い方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "打ち明ける",
+        "options": [
+          "{誕生日|たんじょうび}プレゼントの箱を[[打ち明けて]]、中を見た。",
+          "長い夜が[[打ち明けて]]、空が明るくなってきた。",
+          "駅前に、新しいパン屋が[[打ち明けた]]。",
+          "ずっと一人で{悩|なや}んでいたことを、親友に[[打ち明けた]]。"
+        ],
+        "answer": [3],
+        "explain": "打ち明ける（うちあける）: thổ lộ, kể thật điều giấu kín. Câu đúng: Tôi đã kể với bạn thân điều mình phiền muộn một mình bấy lâu. Mở hộp quà sinh nhật là 開けて; trời sáng là 夜が明けて; tiệm bánh mới khai trương là 開店した／オープンした. Cả ba câu sai chỉ giống 打ち明ける ở chữ 明ける／開ける.",
+        "points": 1,
+        "tags": ["n3-unit-10", "jlpt:n3", "usage"]
+      },
+      {
+        "id": "u10-usage-sunao",
+        "type": "choice",
+        "instruction": "問題５　つぎのことばの使い方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "{素直|すなお}",
+        "options": [
+          "弟は[[{素直|すなお}]]な性格で、注意されると、すぐに「ごめんなさい」と言う。",
+          "この道を[[{素直|すなお}]]に行くと、駅に出ます。",
+          "駅から家まで、[[{素直|すなお}]]に十分かかる。",
+          "この部屋は[[{素直|すなお}]]で、家具が一つもない。"
+        ],
+        "answer": [0],
+        "explain": "{素直|すなお}（すなお）: ngoan, thật thà, dễ tiếp thu. Câu đúng: Em trai tôi tính thật thà, bị nhắc là nói 「con xin lỗi」 ngay. Đi thẳng là まっすぐ行く; đúng mười phút là ちょうど十分; căn phòng trống trơn là がらんとしている／何もない.",
+        "points": 1,
+        "tags": ["n3-unit-10", "jlpt:n3", "usage"]
+      },
+      {
+        "id": "u10-usage-tsukiai",
+        "type": "choice",
+        "instruction": "問題５　つぎのことばの使い方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "付き合い",
+        "options": [
+          "この料理の[[付き合い]]を教えてください。",
+          "この道の[[付き合い]]を右に曲がると、公園がある。",
+          "田中さんとは、もう二十年の[[付き合い]]だ。",
+          "このシャツとズボンは、色の[[付き合い]]がいい。"
+        ],
+        "answer": [2],
+        "explain": "付き合い（つきあい）: quan hệ qua lại, giao du. Câu đúng: Tôi với anh Tanaka đã quen nhau hai mươi năm rồi. Cách nấu món ăn là 作り方; cuối đường là 突き当たり; màu hợp nhau là 色の組み合わせがいい／色が合っている.",
+        "points": 1,
+        "tags": ["n3-unit-10", "jlpt:n3", "usage"]
+      },
+      {
+        "id": "u10-grammar-each-other",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "この町では、困ったときは近所の人どうしで助け（　　）のが当たり前だ。",
+        "options": ["ように", "合う", "ために", "そうな"],
+        "answer": [1],
+        "explain": "Câu: Ở thị trấn này, khi gặp khó khăn thì hàng xóm giúp đỡ lẫn nhau là chuyện đương nhiên. Thân động từ (助け) + 合う: làm qua lại với nhau; 人どうしで cho thấy nhiều người làm cho nhau. ように và ために phải đi sau thể từ điển (助けるように、助けるために), không đi sau thân động từ 助け; 助けそうな (trông có vẻ sắp giúp) là phỏng đoán bề ngoài, không hợp với 〜のが当たり前だ (chuyện đương nhiên).",
+        "points": 1,
+        "tags": ["n3-unit-10", "jlpt:n3", "grammar-form", "grammar:each-other"]
+      },
+      {
+        "id": "u10-grammar-even-though-blame",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "兄は、自分は料理ができない（　　）、母の料理にいつも{文句|もんく}を言う。",
+        "options": ["ように", "おかげで", "ついでに", "くせに"],
+        "answer": [3],
+        "explain": "Câu: Anh tôi tự mình không biết nấu ăn, vậy mà lúc nào cũng chê món mẹ nấu. くせに: cùng một người (兄) ở hoàn cảnh A mà làm B, người nói trách. ように (để cho, giống như) làm câu thành \"chê để không biết nấu\" hoặc \"chê như thể không biết nấu\", không có nghĩa; おかげで (nhờ) dùng cho kết quả tốt, trong khi chê bai là điều người nói bực; ついでに (nhân tiện) cần một việc chính để làm thêm, \"không biết nấu\" không phải là một việc đang làm.",
+        "points": 1,
+        "tags": ["n3-unit-10", "jlpt:n3", "grammar-form", "grammar:even-though-blame"]
+      },
+      {
+        "id": "u10-grammar-no-wonder",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "「リンさん、子どものころ十年も日本に住んでいたんだって。」「そうなんだ。どうりで日本語の発音がきれいな（　　）。」",
+        "options": ["わけだ", "わけではない", "ことはない", "ふりをする"],
+        "answer": [0],
+        "explain": "Câu: 「Nghe nói hồi nhỏ Linh sống ở Nhật tới mười năm đấy.」「Vậy à. Thảo nào phát âm tiếng Nhật đẹp thế.」 Đã biết lý do (sống ở Nhật lâu) nên thấy kết quả là đương nhiên: どうりで〜わけだ. わけではない (không hẳn là) phủ định điều mình vừa thấy hợp lý, trái với どうりで; ことはない (không cần phải) đi sau Vる, không đi sau きれいな; きれいなふりをする về hình thức thì nối được nhưng nghĩa là \"giả vờ phát âm đẹp\", trong khi phát âm đẹp là sự thật và どうりで cần một lời giải thích.",
+        "points": 1,
+        "tags": ["n3-unit-10", "jlpt:n3", "grammar-form", "grammar:no-wonder"]
+      },
+      {
+        "id": "u10-grammar-not-necessarily",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "「料理、残してるけど、おいしくなかった？」「ううん、おいしくない（　　）。さっきお{菓子|かし}を食べたから、おなかがいっぱいなんだ。」",
+        "options": ["わけだよ", "くせにね", "わけじゃないよ", "ふりだよ"],
+        "answer": [2],
+        "explain": "Câu: 「Cậu để thừa đồ ăn, không ngon à?」「Không, đâu phải là không ngon. Lúc nãy tớ ăn bánh rồi nên no thôi.」 わけじゃない (khẩu ngữ của わけではない): phủ định điều người kia suy ra, rồi nêu lý do thật. わけだよ (thảo nào / tức là) lại khẳng định món ăn không ngon, trái với ううん; くせに cần vế trách móc theo sau và không dùng để tự nói về mình như vậy; ふりだよ (là giả vờ thôi) không có nghĩa, vì người nói không giả vờ điều gì.",
+        "points": 1,
+        "tags": ["n3-unit-10", "jlpt:n3", "grammar-form", "grammar:not-necessarily"]
+      },
+      {
+        "id": "u10-grammar-pretend",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "母に「宿題は終わったの？」と聞かれて、弟は本当はしていないのに、した（　　）。",
+        "options": ["ばかりだった", "ふりをした", "ところだった", "ようにした"],
+        "answer": [1],
+        "explain": "Câu: Bị mẹ hỏi 「Làm xong bài tập chưa?」, em tôi thật ra chưa làm mà lại giả vờ là đã làm. Vた + ふりをする: làm như đã làm. したばかりだった (vừa mới làm xong) và したところだった (vừa làm xong) đều khẳng định là đã làm, mâu thuẫn với 本当はしていないのに; ようにする phải đi sau Vる／Vない (するようにした: cố gắng làm), không đi sau Vた.",
+        "points": 1,
+        "tags": ["n3-unit-10", "jlpt:n3", "grammar-form", "grammar:pretend"]
+      },
+      {
+        "id": "u10-grammar-toward",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "祖母は、相手が子どもでも大人でも、だれ（　　）もていねいな言葉で話す。",
+        "options": ["にとって", "として", "によって", "に対して"],
+        "answer": [3],
+        "explain": "Câu: Dù người kia là trẻ con hay người lớn, bà tôi nói với ai cũng bằng lời lẽ lịch sự. だれに対しても: hành động (話す) hướng tới bất kỳ ai. にとって (xét từ phía ai) cần vế sau là tính từ đánh giá, không đi với hành động 話す; だれとしても (với tư cách là ai) không có nghĩa; だれによっても (tùy theo ai / do ai) cũng không có nghĩa trong câu.",
+        "points": 1,
+        "tags": ["n3-unit-10", "jlpt:n3", "grammar-form", "grammar:toward"]
+      },
+      {
+        "id": "u10-grammar-such-a-thing-nante",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "いつも静かな田中さんが、{結婚式|けっこんしき}でみんなの前で歌う（　　）、信じられない。",
+        "options": ["なんか", "こそ", "なんて", "くせに"],
+        "answer": [2],
+        "explain": "Câu: Anh Tanaka lúc nào cũng trầm lặng mà lại hát trước mọi người ở đám cưới, thật không tin nổi. Thể thường + なんて: ngạc nhiên, khó tin; vế sau 信じられない. なんか chủ yếu đi sau danh từ, không đi sau cả mệnh đề 歌う như vậy; こそ không đi thẳng sau thể từ điển (phải là 歌ってこそ); くせに là trách móc người đó, không hợp với 信じられない (ngạc nhiên).",
+        "points": 1,
+        "tags": ["n3-unit-10", "jlpt:n3", "grammar-form", "grammar:such-a-thing-nante"]
+      },
+      {
+        "id": "u10-grammar-with-feeling",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "母の日に、「いつもありがとう」の気持ち（　　）、カードを書いた。",
+        "options": ["をこめて", "にとって", "によって", "に{比|くら}べて"],
+        "answer": [0],
+        "explain": "Câu: Vào Ngày của Mẹ, tôi viết tấm thiệp gửi gắm lời 「cảm ơn mẹ vì mọi điều」. N (tình cảm) + をこめて: dồn tình cảm vào việc làm. 気持ちにとって (xét từ phía cảm xúc) không có nghĩa vì にとって cần một người đứng trước; 気持ちによって (tùy theo cảm xúc / do cảm xúc) không nối được với việc viết thiệp; 気持ちに{比|くら}べて (so với cảm xúc) cần một vật để so sánh, không có trong câu.",
+        "points": 1,
+        "tags": ["n3-unit-10", "jlpt:n3", "grammar-form", "grammar:with-feeling"]
+      },
+      {
+        "id": "u10-comp-pretend",
+        "type": "choice",
+        "instruction": "問題２　つぎの文の＿★＿に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "弟は、＿＿＿＿ ＿＿＿＿ ＿★＿ ＿＿＿＿、ゲームを続けた。",
+        "options": ["母に", "呼ばれても", "聞こえない", "ふりをして"],
+        "answer": [2],
+        "explain": "Câu đúng: 弟は、母に呼ばれても、聞こえないふりをして、ゲームを続けた。（Em trai tôi bị mẹ gọi cũng giả vờ không nghe thấy và tiếp tục chơi game.） Thứ tự: 母に → 呼ばれても → 聞こえない → ふりをして; ô ★ là 聞こえない. 母に là người gọi trong câu bị động 呼ばれる, 聞こえない đứng ngay trước ふり.",
+        "points": 1,
+        "tags": ["n3-unit-10", "jlpt:n3", "composition", "grammar:pretend"]
+      },
+      {
+        "id": "u10-comp-toward",
+        "type": "choice",
+        "instruction": "問題２　つぎの文の＿★＿に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "姉が＿＿＿＿ ＿＿＿＿ ＿★＿ ＿＿＿＿、妹は静かで人見知りだ。",
+        "options": ["明るくて", "の", "話すのが好きな", "に対して"],
+        "answer": [1],
+        "explain": "Câu đúng: 姉が明るくて話すのが好きなのに対して、妹は静かで人見知りだ。（Chị thì vui vẻ, thích nói chuyện, trái lại em gái thì trầm lặng và ngại người lạ.） Thứ tự: 明るくて → 話すのが好きな → の → に対して; ô ★ là の. Aな + な + の + に対して: đối lập hai người; 明るくて nối tiếp sang tính chất thứ hai.",
+        "points": 1,
+        "tags": ["n3-unit-10", "jlpt:n3", "composition", "grammar:toward"]
+      },
+      {
+        "id": "u10-comp-not-necessarily",
+        "type": "choice",
+        "instruction": "問題２　つぎの文の＿★＿に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "わたしは、＿＿＿＿ ＿＿＿＿ ＿★＿ ＿＿＿＿、今は仕事のほうが楽しい。",
+        "options": ["{結婚|けっこん}", "したくない", "ないが", "わけでは"],
+        "answer": [3],
+        "explain": "Câu đúng: わたしは、{結婚|けっこん}したくないわけではないが、今は仕事のほうが楽しい。（Không phải là tôi không muốn kết hôn, chỉ là bây giờ công việc vui hơn.） Thứ tự: {結婚|けっこん} → したくない → わけでは → ないが; ô ★ là わけでは. {結婚|けっこん} + したくない tạo thành {結婚|けっこん}したくない, rồi わけではない được tách thành わけでは / ないが.",
+        "points": 1,
+        "tags": ["n3-unit-10", "jlpt:n3", "composition", "grammar:not-necessarily"]
+      },
+      {
+        "id": "u10-comp-with-feeling",
+        "type": "choice",
+        "instruction": "問題２　つぎの文の＿★＿に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "これは、祖母が一か月かけて＿＿＿＿ ＿＿＿＿ ＿★＿ ＿＿＿＿セーターです。",
+        "options": ["作って", "心を", "こめて", "くれた"],
+        "answer": [0],
+        "explain": "Câu đúng: これは、祖母が一か月かけて心をこめて作ってくれたセーターです。（Đây là chiếc áo len bà dồn cả tấm lòng làm cho tôi suốt một tháng.） Thứ tự: 心を → こめて → 作って → くれた; ô ★ là 作って. 心を là tân ngữ của こめて, 作ってくれた bổ nghĩa cho セーター.",
+        "points": 1,
+        "tags": ["n3-unit-10", "jlpt:n3", "composition", "grammar:with-feeling"]
+      },
+      {
+        "id": "u10-tg-ni-taishite",
+        "type": "choice",
+        "instruction": "問題３　つぎの{文章|ぶんしょう}を読んで、{文章|ぶんしょう}全体の内容を考えて、［　］の中に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "passage": "下の{文章|ぶんしょう}は、留学生が書いた作文です。\n\n父と私\nグエン・ヴァン・ナム\n\n　私の父は、とても{無口|むくち}な人だ。家族［ 1 ］も、あまり{笑顔|えがお}を見せない。子どものころ、私は、父は私に{興味|きょうみ}がないのだと思っていた。\n　日本に来る前の晩、父は何も言わずに、一通の手紙をくれた。飛行機の中で読むと、私が生まれた日のことや、初めて歩いた日のことが、{細|こま}かく書いてあった。父は、口に出さなかっただけで、いつも私を見守っていた［ 2 ］。手紙の最後には、「体に気をつけて」とだけあった。",
+        "prompt": "［ 1 ］",
+        "options": ["にとって", "として", "に対して", "によって"],
+        "answer": [2],
+        "explain": "Câu: Ngay cả với gia đình, bố tôi cũng hiếm khi cười. 家族に対しても: thái độ ({笑顔|えがお}を見せない) hướng tới gia đình. 家族にとっても cần vế đánh giá (家族にとっても大切だ), không đi với hành động 見せない; 家族としても (với tư cách gia đình) làm chủ thể thành gia đình, sai vì người không cười là bố; 家族によっても (tùy theo gia đình) không có nghĩa.",
+        "points": 1,
+        "tags": ["n3-unit-10", "jlpt:n3", "text-grammar"]
+      },
+      {
+        "id": "u10-tg-wake-da",
+        "type": "choice",
+        "instruction": "問題３　つぎの{文章|ぶんしょう}を読んで、{文章|ぶんしょう}全体の内容を考えて、［　］の中に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "passage": "下の{文章|ぶんしょう}は、留学生が書いた作文です。\n\n父と私\nグエン・ヴァン・ナム\n\n　私の父は、とても{無口|むくち}な人だ。家族［ 1 ］も、あまり{笑顔|えがお}を見せない。子どものころ、私は、父は私に{興味|きょうみ}がないのだと思っていた。\n　日本に来る前の晩、父は何も言わずに、一通の手紙をくれた。飛行機の中で読むと、私が生まれた日のことや、初めて歩いた日のことが、{細|こま}かく書いてあった。父は、口に出さなかっただけで、いつも私を見守っていた［ 2 ］。手紙の最後には、「体に気をつけて」とだけあった。",
+        "prompt": "［ 2 ］",
+        "options": ["わけではない", "わけだ", "はずがない", "くせに"],
+        "answer": [1],
+        "explain": "Đọc thư thấy bố ghi lại tỉ mỉ ngày Nam ra đời, ngày Nam biết đi → Nam hiểu ra: bố chỉ không nói ra, chứ lúc nào cũng dõi theo mình. 〜わけだ: rút ra kết luận hợp lý từ điều vừa biết. わけではない phủ định việc bố dõi theo, trái với bức thư; はずがない (không thể nào) cũng phủ định, mâu thuẫn với nội dung thư; くせに là trách móc, không hợp với cảm xúc biết ơn của đoạn văn và câu sẽ bị bỏ lửng.",
+        "points": 1,
+        "tags": ["n3-unit-10", "jlpt:n3", "text-grammar"]
+      },
+      {
+        "id": "u10-read-kaji",
+        "type": "choice",
+        "instruction": "問題４　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（新聞の「人生相談」に{届|とど}いた手紙です。）\n\n　{結婚|けっこん}して三年目の会社員です。夫婦共働きで、二人とも帰りは毎日七時ごろです。{結婚|けっこん}したとき、家事は半分ずつにしようと約束しました。でも、実際には、料理も{洗濯|せんたく}もほとんどわたしがしています。夫は「言ってくれれば手伝うよ」と言いますが、こちらが頼まないと、何もしません。\n　先週、わたしが料理をしている間、夫がソファーでテレビを見ていたので、つい大きな声で怒ってしまい、けんかになりました。夫のことが{嫌|きら}いになったわけではありません。どうすれば、お互いに気持ちよく家事を分けられるでしょうか。（３２歳・女性）",
+        "prompt": "この人が相談したいことは何か。",
+        "options": [
+          "夫と別れたほうがいいかどうか",
+          "夫と二人で、気持ちよく家事を分ける方法",
+          "仕事を早く終わらせて、家に帰る方法",
+          "けんかのとき、夫と自分のどちらが悪かったか"
+        ],
+        "answer": [1],
+        "explain": "Câu cuối: 「どうすれば、お互いに気持ちよく家事を分けられるでしょうか」→ chị muốn hỏi cách để hai vợ chồng chia việc nhà mà cả hai đều thoải mái. Chị nói rõ 「夫のことが{嫌|きら}いになったわけではありません」 nên không hỏi chuyện chia tay; bài không hỏi cách tan làm sớm (cả hai về khoảng bảy giờ là hoàn cảnh, không phải điều chị muốn đổi); chị kể lại trận cãi nhau nhưng không hỏi ai đúng ai sai.",
+        "points": 1,
+        "tags": ["n3-unit-10", "jlpt:n3", "short-reading"]
+      },
+      {
+        "id": "u10-read-friend",
+        "type": "choice",
+        "instruction": "問題４　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（{雑誌|ざっし}の「わたしの友達」というページにある{文章|ぶんしょう}です。）\n\n　{幼|おさな}なじみのケンとは、家が{隣|となり}で、兄弟のように育った。子どものころ、わたしは人見知りで、なかなか友達ができなかったが、ケンはいつもわたしを遊びに{誘|さそ}ってくれた。\n　中学生のとき、小さなことで言い争いになり、半年も口をきかなかったことがある。{仲直|なかなお}りのきっかけは、ケンからの短い手紙だった。「ごめん。またサッカーしよう」。\n　今、ケンは{大阪|おおさか}に、わたしは東京に住んでいて、会うのは年に一度だけだ。それでも、会えばすぐに昔のように話せる。そんな友達がいることを、幸せに思う。",
+        "prompt": "{筆者|ひっしゃ}とケンの今の関係について、合っているものはどれか。",
+        "options": [
+          "中学生のときにけんかをしてから、ほとんど話していない。",
+          "今も家が{隣|となり}なので、よく一緒にサッカーをしている。",
+          "会えない代わりに、毎月手紙を送り合っている。",
+          "遠くに住んでいて会うことは少ないが、会えばすぐに昔のように話せる。"
+        ],
+        "answer": [3],
+        "explain": "「今、ケンは{大阪|おおさか}に、わたしは東京に住んでいて、会うのは年に一度だけだ。それでも、会えばすぐに昔のように話せる」→ sống xa, ít gặp nhưng gặp là nói chuyện như xưa ngay. Hai người đã làm lành nhờ lá thư của Ken nên không phải không nói chuyện; giờ họ ở Osaka và Tokyo, không còn là hàng xóm; bài chỉ nhắc một lá thư hồi cấp hai, không nói gửi thư mỗi tháng.",
+        "points": 1,
+        "tags": ["n3-unit-10", "jlpt:n3", "short-reading"]
+      },
+      {
+        "id": "u10-read-party",
+        "type": "choice",
+        "instruction": "問題４　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（大学生の{健太|けんた}さんが、姉から受け取ったメールです。）\n\n{件名|けんめい}：おばあちゃんの{誕生日|たんじょうび}会\n\n{健太|けんた}へ\n\n３月のおばあちゃんの八十歳の{誕生日|たんじょうび}会のことです。\n場所は駅前のレストランの予定だったけど、おばあちゃんが「家のほうが落ち着く」と言うので、おばあちゃんの家ですることにしました。日にち（３月２０日の土曜日）と時間（昼の１２時から）は、前に{連絡|れんらく}したとおりです。\n料理は、お母さんとわたしで作ります。{健太|けんた}は、みんなで書いたカードと、花束を当日持ってきてくれる？　カードは、わたしが今週中に{健太|けんた}に送るね。\n\n姉より",
+        "prompt": "{健太|けんた}さんがしなければならないことは何か。",
+        "options": [
+          "{誕生日|たんじょうび}会の日に、カードと花束を、おばあちゃんの家に持っていく。",
+          "{誕生日|たんじょうび}会の日に、カードと花束を、駅前のレストランに持っていく。",
+          "今週中に、みんなで書いたカードを姉に送る。",
+          "母と姉と一緒に、{誕生日|たんじょうび}会の料理を作る。"
+        ],
+        "answer": [0],
+        "explain": "Chị nhờ: 「{健太|けんた}は、みんなで書いたカードと、花束を当日持ってきてくれる？」, và tiệc đã chuyển từ nhà hàng trước ga sang nhà bà (おばあちゃんの家ですることにしました) → hôm đó mang thiệp và bó hoa đến nhà bà. Ngày (20/3, thứ Bảy) và giờ (12 giờ trưa) không đổi. Nhà hàng là địa điểm cũ; thiệp do chị gửi cho Kenta trong tuần này, Kenta không phải gửi; món ăn do mẹ và chị nấu.",
+        "points": 1,
+        "tags": ["n3-unit-10", "jlpt:n3", "short-reading"]
+      },
+      {
+        "id": "u10-read-grandma-reason",
+        "type": "choice",
+        "instruction": "問題５　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（会社員の女性が書いた{文章|ぶんしょう}です。）\n\n祖母との三年間\n\n　三年前、一人で暮らしていた祖母が足をけがして、わたしたち家族と同居することになった。祖母は気が強く、何でも自分でしたい人だ。最初のころは、母が手を貸そうとすると、「{年寄|としよ}り{扱|あつか}いしないで」と怒った。\n　ある日、祖母が台所で重い{鍋|なべ}を運ぼうとしていたので、わたしは急いで代わりに持った。すると祖母は、①[[さびしそうな顔をした]]。あとで母に話すと、母は「おばあちゃんは、家族の役に立ちたいのよ」と言った。わたしたちは、祖母のためと思って、祖母の仕事を全部取ってしまっていたのだ。\n　それからは、祖母にできることは祖母に任せることにした。今、夕食のみそ{汁|しる}は祖母の{担当|たんとう}だ。祖母に料理を教えてもらうこともある。\n　何でも代わりにしてあげることだけが、思いやりではない。その人の力を信じて見守ることも、大切な支え方なのだと思う。",
+        "prompt": "祖母が①のようになったのはなぜか。",
+        "options": [
+          "足のけががまだ治っていなくて、痛かったから",
+          "{筆者|ひっしゃ}が、{鍋|なべ}を運ぶのを手伝ってくれなかったから",
+          "家族の役に立ちたかったのに、仕事をさせてもらえなかったから",
+          "母に「{年寄|としよ}り{扱|あつか}いしないで」と言われたから"
+        ],
+        "answer": [2],
+        "explain": "Ngay sau ①, mẹ giải thích: 「おばあちゃんは、家族の役に立ちたいのよ」, và người viết nhận ra 「祖母の仕事を全部取ってしまっていたのだ」→ bà muốn giúp gia đình mà lại không được làm việc gì. Bài không nói lúc đó chân bà còn đau; người viết đã bê nồi thay bà, nên không phải \"không giúp\"; câu 「{年寄|としよ}り{扱|あつか}いしないで」 là bà nói với mẹ, không phải mẹ nói với bà.",
+        "points": 1,
+        "tags": ["n3-unit-10", "jlpt:n3", "mid-reading"]
+      },
+      {
+        "id": "u10-read-grandma-main",
+        "type": "choice",
+        "instruction": "問題５　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（会社員の女性が書いた{文章|ぶんしょう}です。）\n\n祖母との三年間\n\n　三年前、一人で暮らしていた祖母が足をけがして、わたしたち家族と同居することになった。祖母は気が強く、何でも自分でしたい人だ。最初のころは、母が手を貸そうとすると、「{年寄|としよ}り{扱|あつか}いしないで」と怒った。\n　ある日、祖母が台所で重い{鍋|なべ}を運ぼうとしていたので、わたしは急いで代わりに持った。すると祖母は、①[[さびしそうな顔をした]]。あとで母に話すと、母は「おばあちゃんは、家族の役に立ちたいのよ」と言った。わたしたちは、祖母のためと思って、祖母の仕事を全部取ってしまっていたのだ。\n　それからは、祖母にできることは祖母に任せることにした。今、夕食のみそ{汁|しる}は祖母の{担当|たんとう}だ。祖母に料理を教えてもらうこともある。\n　何でも代わりにしてあげることだけが、思いやりではない。その人の力を信じて見守ることも、大切な支え方なのだと思う。",
+        "prompt": "この{文章|ぶんしょう}で{筆者|ひっしゃ}が一番言いたいことは何か。",
+        "options": [
+          "何でも代わりにするのではなく、その人にできることを任せて見守ることも大切だ。",
+          "お{年寄|としよ}りとは、家族が一緒に住んだほうがいい。",
+          "お{年寄|としよ}りに、重い物を持たせてはいけない。",
+          "祖母に料理を教えてもらうのは、とても楽しい。"
+        ],
+        "answer": [0],
+        "explain": "Đoạn cuối: 「何でも代わりにしてあげることだけが、思いやりではない。その人の力を信じて見守ることも、大切な支え方なのだと思う」→ không phải làm thay mọi việc, mà để người đó tự làm điều họ làm được và dõi theo cũng là cách nâng đỡ. Bài kể chuyện sống chung nhưng không khuyên mọi nhà nên sống chung; việc không cho bà bê nồi lại chính là điều người viết thấy chưa đúng; học nấu ăn với bà chỉ là một chi tiết, không phải ý chính.",
+        "points": 1,
+        "tags": ["n3-unit-10", "jlpt:n3", "mid-reading"]
+      },
+      {
+        "id": "u10-read-center-yamada",
+        "type": "choice",
+        "instruction": "問題７　つぎのページは、市の子育て{支援|しえん}センターの教室の{案内|あんない}である。これを読んで、下の質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "みどり市子育て{支援|しえん}センター　４月の教室\n■ {双子|ふたご}・{三|み}つ{子|ご}の会：4月10日（土）10:00〜11:30　{対象|たいしょう}：{双子|ふたご}・{三|み}つ{子|ご}を育てている家族　定員10組　参加費無料\n■ 赤ちゃんとふれあい遊び：4月13日（火）10:30〜11:30　{対象|たいしょう}：0〜1歳の子と親　定員15組　参加費無料\n■ パパの{育児|いくじ}教室：4月17日（土）10:00〜12:00　{対象|たいしょう}：0〜2歳の子と父親　定員10組　参加費無料\n■ {離乳食|りにゅうしょく}教室：4月21日（水）10:30〜12:00　{対象|たいしょう}：生後5〜8か月の子の親　定員12人　参加費300円\n■ 祖父母のための{孫|まご}育て{講座|こうざ}：4月24日（土）13:30〜15:00　{対象|たいしょう}：{孫|まご}がいる方、もうすぐ{孫|まご}が生まれる方　定員20人　参加費無料\n■ 親子で歌と{体操|たいそう}：4月28日（水）10:30〜11:15　{対象|たいしょう}：1〜3歳の子と親　定員15組　参加費100円\n\n【申し込み】３月１５日（月）午前９時から、電話か窓口で。{先着順|せんちゃくじゅん}です。\n・みどり市に住んでいる方が{対象|たいしょう}です。\n・「祖父母のための{孫|まご}育て{講座|こうざ}」は、お{孫|まご}さんを連れてこなくてもかまいません。\n・「{離乳食|りにゅうしょく}教室」の参加費は{材料費|ざいりょうひ}です。当日、受付で払ってください。\n・子どもと参加する教室では、バスタオルを１{枚|まい}持ってきてください。\n・{駐車場|ちゅうしゃじょう}はありません。バスか電車でお越しください。",
+        "prompt": "山田さんはみどり市に住んでいて、妻と、生後六か月の娘がいる。平日は仕事なので、土曜日に娘と二人で参加できる教室を探している。山田さんが選べる教室はどれか。",
+        "options": [
+          "{双子|ふたご}・{三|み}つ{子|ご}の会",
+          "祖父母のための{孫|まご}育て{講座|こうざ}",
+          "{離乳食|りにゅうしょく}教室",
+          "パパの{育児|いくじ}教室"
+        ],
+        "answer": [3],
+        "explain": "Anh Yamada chỉ đi được thứ Bảy, đi cùng con gái 6 tháng tuổi. Lớp thứ Bảy có ba: {双子|ふたご}・{三|み}つ{子|ご}の会 (10/4) dành cho gia đình có con sinh đôi, sinh ba, con anh chỉ có một bé; 祖父母のための{孫|まご}育て{講座|こうざ} (24/4) dành cho ông bà; パパの{育児|いくじ}教室 (17/4) dành cho bố và con 0–2 tuổi, hợp với anh. {離乳食|りにゅうしょく}教室 hợp tuổi con (5–8 tháng) nhưng học thứ Tư (21/4), ngày anh phải đi làm.",
+        "points": 1,
+        "tags": ["n3-unit-10", "jlpt:n3", "info-search"]
+      },
+      {
+        "id": "u10-read-center-hayashi",
+        "type": "choice",
+        "instruction": "問題７　つぎのページは、市の子育て{支援|しえん}センターの教室の{案内|あんない}である。これを読んで、下の質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "みどり市子育て{支援|しえん}センター　４月の教室\n■ {双子|ふたご}・{三|み}つ{子|ご}の会：4月10日（土）10:00〜11:30　{対象|たいしょう}：{双子|ふたご}・{三|み}つ{子|ご}を育てている家族　定員10組　参加費無料\n■ 赤ちゃんとふれあい遊び：4月13日（火）10:30〜11:30　{対象|たいしょう}：0〜1歳の子と親　定員15組　参加費無料\n■ パパの{育児|いくじ}教室：4月17日（土）10:00〜12:00　{対象|たいしょう}：0〜2歳の子と父親　定員10組　参加費無料\n■ {離乳食|りにゅうしょく}教室：4月21日（水）10:30〜12:00　{対象|たいしょう}：生後5〜8か月の子の親　定員12人　参加費300円\n■ 祖父母のための{孫|まご}育て{講座|こうざ}：4月24日（土）13:30〜15:00　{対象|たいしょう}：{孫|まご}がいる方、もうすぐ{孫|まご}が生まれる方　定員20人　参加費無料\n■ 親子で歌と{体操|たいそう}：4月28日（水）10:30〜11:15　{対象|たいしょう}：1〜3歳の子と親　定員15組　参加費100円\n\n【申し込み】３月１５日（月）午前９時から、電話か窓口で。{先着順|せんちゃくじゅん}です。\n・みどり市に住んでいる方が{対象|たいしょう}です。\n・「祖父母のための{孫|まご}育て{講座|こうざ}」は、お{孫|まご}さんを連れてこなくてもかまいません。\n・「{離乳食|りにゅうしょく}教室」の参加費は{材料費|ざいりょうひ}です。当日、受付で払ってください。\n・子どもと参加する教室では、バスタオルを１{枚|まい}持ってきてください。\n・{駐車場|ちゅうしゃじょう}はありません。バスか電車でお越しください。",
+        "prompt": "林さんはみどり市に住んでいて、５月に初めての{孫|まご}が生まれる予定だ。「祖父母のための{孫|まご}育て{講座|こうざ}」に参加したい。林さんはどうすればいいか。",
+        "options": [
+          "{孫|まご}が生まれてから、センターの窓口で申し込む。",
+          "３月１５日に申し込んで、当日、受付で参加費を払う。",
+          "３月１５日から電話か窓口で申し込んで、当日はセンターに一人で行く。",
+          "当日、バスタオルを持って、車でセンターに行く。"
+        ],
+        "answer": [2],
+        "explain": "Lớp dành cho người 「もうすぐ{孫|まご}が生まれる方」 nên Hayashi được tham gia; đăng ký từ 9 giờ sáng 15/3 (thứ Hai) qua điện thoại hoặc ở quầy, theo thứ tự đến trước; không cần dẫn cháu theo. Lớp học ngày 24/4, trước khi cháu ra đời (tháng 5), nên không thể chờ cháu sinh rồi mới đăng ký; lớp này miễn phí, chỉ {離乳食|りにゅうしょく}教室 mới trả 300 yên ở quầy; khăn tắm chỉ cần cho lớp có trẻ đi cùng, và trung tâm không có bãi đỗ xe.",
+        "points": 1,
+        "tags": ["n3-unit-10", "jlpt:n3", "info-search"]
+      },
+      {
+        "id": "n3-u10-l-01",
+        "prompt": "ポイント理解｜二人は、どうしてまだ引っ越しを決めていないのですか。",
+        "explain": "Hai vợ chồng khen căn hộ: gần ga (駅から近いし), phòng rộng (部屋も広いし), tiền thuê gần như không đổi ({家賃|やちん}も今とあまり変わらないしね). Vướng mắc thật là con gái Sakura khóc vì không muốn chuyển trường (転校したくないって{泣|な}いてた): ở trường hiện tại bé có nhiều bạn thân. Hai người định chờ đến khi bé tốt nghiệp tiểu học, nói chuyện lại với bé rồi mới quyết. Đáp án 4.",
+        "points": 1,
+        "tags": ["n3-unit-10", "jlpt:n3", "listening-point"],
+        "audio": "c6e9177fc5bcd99f8376097a566d2e16",
+        "transcript": "ナレーター：家で、夫婦が話しています。二人は、どうしてまだ引っ越しを決めていないのですか。女：ねえ、きのう見に行ったマンション、どうする？男：うん、駅から近いし、部屋も広いし、いいと思うよ。女：{家賃|やちん}も今とあまり変わらないしね。男：うん。でも、さくらが、転校したくないって{泣|な}いてたじゃない。女：そうなのよ。今の学校に、{仲良|なかよ}しの友達がたくさんいるからね。男：さくらが小学校を{卒業|そつぎょう}するまで、あと一年だろう。それまで待ってもいいんじゃないかな。女：そうね。もう一度、さくらとよく話してから決めましょう。ナレーター：二人は、どうしてまだ引っ越しを決めていないのですか。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": [
+          "マンションが駅から遠いから",
+          "{家賃|やちん}が今より高くなるから",
+          "部屋がせまいから",
+          "娘が学校を変わりたくないと言っているから"
+        ],
+        "answer": [3]
+      },
+      {
+        "id": "n3-u10-l-02",
+        "prompt": "概要理解｜女の人は、夫の母親についてどう思っていますか。",
+        "explain": "Lúc mới cưới, chị nghĩ mẹ chồng không ưa mình vì món nào chị nấu bà cũng nói một câu. Khi con ra đời, bà đến gần như mỗi ngày giúp việc nhà và chăm cháu; lúc đó chị hiểu những câu nói ấy là vì bà lo cho mình. Bây giờ bà dạy chị nấu ăn, hai người cùng đi mua sắm, và chị nói bà 「もう一人の母のような人」→ lúc đầu khó gần nhưng nay coi như mẹ ruột (đáp án 2). Chuyện bị nhắc về nấu ăn là chuyện ngày trước (1); bà có giúp chăm con (3); chị từng nghĩ bị ghét nhưng đã hiểu nhầm (4).",
+        "points": 1,
+        "tags": ["n3-unit-10", "jlpt:n3", "listening-summary"],
+        "audio": "187d3dc6b14c5f1d59366e9f48aa348b",
+        "transcript": "ナレーター：ラジオで、女の人が話しています。女：{結婚|けっこん}したばかりのころ、わたしは夫の母とうまく話せませんでした。{義母|ぎぼ}は料理が上手で、わたしが作った料理を見ると、いつも何か一言言うんです。わたしは、きらわれていると思っていました。でも、子どもが生まれたとき、{義母|ぎぼ}は毎日のように来て、家事や{育児|いくじ}を手伝ってくれました。そのとき、あの一言は、わたしのことを心配してくれていたからだと分かったんです。今では、料理を教えてもらったり、二人で買い物に行ったりしています。{義母|ぎぼ}は、わたしにとって、もう一人の母のような人です。ナレーター：女の人は、夫の母親についてどう思っていますか。ナレーター：１、今でも、料理について何か言われるのがいやだ。２、最初はうまく話せなかったが、今は本当の母親のように思っている。３、{育児|いくじ}を手伝ってくれないので、さびしい。４、自分をきらっているので、あまり会いたくない。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": ["1", "2", "3", "4"],
+        "answer": [1]
+      },
+      {
+        "id": "n3-u10-l-03",
+        "prompt": "発話表現｜説明を聞いて、男の人が何と言うか、最もよいものを１から３の中から一つえらんでください。",
+        "explain": "Muốn đề nghị mang giúp đồ cho người lớn tuổi thì dùng khiêm nhường ngữ お＋Vます＋しましょうか: お持ちしましょうか (đáp án 1). お持ちになりますか là kính ngữ hỏi người kia có tự mang không; 持っていただけますか là nhờ người kia mang giúp mình, đều sai vai.",
+        "points": 1,
+        "tags": ["n3-unit-10", "jlpt:n3", "listening-utterance"],
+        "audio": "63de6bd85e924f8af5cc079f49ddfef6",
+        "transcript": "ナレーター：駅の{階段|かいだん}で、お{年寄|としよ}りが、重そうな{荷物|にもつ}を持って、ゆっくり上っています。男の人は、{荷物|にもつ}を持ってあげたいと思っています。何と言いますか。男：１、{荷物|にもつ}、お持ちしましょうか。２、{荷物|にもつ}、お持ちになりますか。３、{荷物|にもつ}、持っていただけますか。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": ["1", "2", "3"],
+        "answer": [0]
+      },
+      {
+        "id": "n3-u10-l-04",
+        "prompt": "即時応答｜文を聞いて、最もよい返事を１から３の中から一つえらんでください。",
+        "explain": "Bạn đến muộn và xin lỗi vì để mình chờ. Đáp tự nhiên nhất là trấn an: ううん、ぼくも今来たところだよ (đáp án 2). お待たせ là câu của người đến muộn, sai vai; じゃ、もう少し待ってるね không hợp vì bạn đã đến nơi rồi.",
+        "points": 1,
+        "tags": ["n3-unit-10", "jlpt:n3", "listening-response"],
+        "audio": "42b6625873559d4b10ee009d1b12dde8",
+        "transcript": "女：ごめん、待たせちゃったね。電車が遅れてて。男：１、うん、お待たせ。２、ううん、ぼくも今来たところだよ。３、じゃ、もう少し待ってるね。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": ["1", "2", "3"],
+        "answer": [1]
+      }
+    ]
+  }
+}

@@ -86,7 +86,11 @@
         ["n3-unit-03:for-someone"],
         ["n3-unit-04:along"],
         ["n3-unit-06:in-role"],
-        ["n3-unit-07:centered-on"]
+        ["n3-unit-07:centered-on"],
+        ["n3-unit-10:each-other"],
+        ["n3-unit-10:toward"],
+        ["n3-unit-10:with-feeling"],
+        ["n3-unit-11:through"]
       ]
     },
     {
@@ -112,7 +116,11 @@
         ["n3-unit-03:as-much-as-possible"],
         ["n3-unit-08:emphasis-koso"],
         ["n3-unit-08:things-like-nanka"],
-        ["n3-unit-07:starting-with"]
+        ["n3-unit-07:starting-with"],
+        ["n3-unit-10:such-a-thing-nante"],
+        ["n3-unit-11:in-addition"],
+        ["n3-unit-11:of-course"],
+        ["n3-unit-11:not-only-bakari"]
       ]
     },
     {
@@ -150,7 +158,8 @@
         ["n3-unit-05:slightly"],
         ["n3-unit-05:tend-to"],
         ["n3-unit-08:nothing-as-much"],
-        ["n3-unit-07:to-the-extent"]
+        ["n3-unit-07:to-the-extent"],
+        ["n3-unit-10:pretend"]
       ]
     },
     {
@@ -297,7 +306,9 @@
         ["n3-unit-04:depending-on"],
         ["n3-unit-04:thanks-to"],
         ["n3-unit-04:because-of-bad"],
-        ["n3-unit-08:triggered-by"]
+        ["n3-unit-08:triggered-by"],
+        ["n3-unit-10:even-though-blame"],
+        ["n3-unit-11:on-top-of"]
       ]
     },
     {
@@ -348,7 +359,10 @@
         ["n3-unit-02:half-done"],
         ["n3-unit-02:do-completely"],
         ["n3-unit-05:left-on"],
-        ["n3-unit-08:as-it-goes"]
+        ["n3-unit-08:as-it-goes"],
+        ["n3-unit-11:gradual-change"],
+        ["n3-unit-11:together-with"],
+        ["n3-unit-11:in-accordance"]
       ]
     },
     {
@@ -417,7 +431,9 @@
         ["n4-grammar-5:n4g-mitai-desu"],
         ["n4-grammar-5:n4g-rashii"],
         ["n3-unit-05:ish"],
-        ["n3-unit-07:was-supposed-to"]
+        ["n3-unit-07:was-supposed-to"],
+        ["n3-unit-10:no-wonder"],
+        ["n3-unit-10:not-necessarily"]
       ]
     },
     {
@@ -439,7 +455,12 @@
         ["n3-unit-06:about-topic"],
         ["n3-unit-06:regarding"],
         ["n3-unit-08:recall-kke"],
-        ["n3-unit-07:speaking-of"]
+        ["n3-unit-07:speaking-of"],
+        ["n3-unit-09:casual-tte"],
+        ["n3-unit-09:hearsay-toka"],
+        ["n3-unit-09:they-say"],
+        ["n3-unit-09:message-relay"],
+        ["n3-unit-09:meaning-of"]
       ]
     },
     {
@@ -518,7 +539,10 @@
         ["minna-2-50:g5001", "n4-grammar-7:n4g-o-suru"],
         ["minna-2-50:g5002", "n4-grammar-7:n4g-kenjou-tokubetsu"],
         ["minna-2-50:g5003"],
-        ["minna-2-50:g5004", "n4-grammar-7:n4g-gozaimasu"]
+        ["minna-2-50:g5004", "n4-grammar-7:n4g-gozaimasu"],
+        ["n3-unit-09:humbly-do"],
+        ["n3-unit-09:receive-favour"],
+        ["n3-unit-09:honorific-state"]
       ]
     }
   ],

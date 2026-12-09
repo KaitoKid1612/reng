@@ -1,0 +1,2141 @@
+{
+  "id": "n3-unit-09",
+  "title": "N3 · Bài 9 – Giao tiếp và phép lịch sự",
+  "titleJa": "第９課　言葉づかいとマナー",
+  "summary": "Nghe và nhắn lại điện thoại ở công ty, viết email lịch sự cho khách, xin lỗi và cảm ơn đúng cách, giữ phép lịch sự trên tàu và giải thích khi bị hiểu lầm; luyện 8 mẫu từ 〜させていただく đến 〜というのは.",
+  "order": 9,
+  "courseId": "n3-unit",
+  "isSample": true,
+  "content": {
+    "schemaVersion": 1,
+    "vocab": [
+      {
+        "id": "word-1",
+        "jp": "けいご",
+        "kanji": "敬語",
+        "romaji": "keigo",
+        "vi": "kính ngữ (cách nói lịch sự nói chung); {敬語|けいご}を使う",
+        "audio": null
+      },
+      {
+        "id": "word-2",
+        "jp": "そんけいご",
+        "kanji": "尊敬語",
+        "romaji": "sonkeigo",
+        "vi": "tôn kính ngữ (nâng hành động của người trên): いらっしゃる、お〜になる",
+        "audio": null
+      },
+      {
+        "id": "word-3",
+        "jp": "けんじょうご",
+        "kanji": "謙譲語",
+        "romaji": "kenjougo",
+        "vi": "khiêm nhường ngữ (hạ hành động của mình): {伺|うかが}う、お〜する",
+        "audio": null
+      },
+      {
+        "id": "word-4",
+        "jp": "ていねいご",
+        "kanji": "丁寧語",
+        "romaji": "teineigo",
+        "vi": "thể lịch sự です／ます (và お茶、ご飯…)",
+        "audio": null
+      },
+      {
+        "id": "word-5",
+        "jp": "ことばづかい",
+        "kanji": "言葉遣い",
+        "romaji": "kotobazukai",
+        "vi": "cách dùng từ, cách ăn nói; {言葉遣|ことばづか}いに気をつける",
+        "audio": null
+      },
+      {
+        "id": "word-6",
+        "jp": "めうえ",
+        "kanji": "目上",
+        "romaji": "meue",
+        "vi": "người trên (về tuổi, địa vị); 目上の人",
+        "audio": null
+      },
+      {
+        "id": "word-7",
+        "jp": "めした",
+        "kanji": "目下",
+        "romaji": "meshita",
+        "vi": "người dưới (về tuổi, địa vị); 目下の人",
+        "audio": null
+      },
+      {
+        "id": "word-8",
+        "jp": "うやまう",
+        "kanji": "敬う",
+        "romaji": "uyamau",
+        "vi": "kính trọng; お年寄りを{敬|うやま}う",
+        "audio": null
+      },
+      {
+        "id": "word-9",
+        "jp": "よびかた",
+        "kanji": "呼び方",
+        "romaji": "yobikata",
+        "vi": "cách gọi, cách xưng hô",
+        "audio": null
+      },
+      {
+        "id": "word-10",
+        "jp": "よびすて",
+        "kanji": "呼び捨て",
+        "romaji": "yobisute",
+        "vi": "gọi trống không tên người (không kèm さん、様…); 呼び{捨|す}てにする",
+        "audio": null
+      },
+      {
+        "id": "word-11",
+        "jp": "おんしゃ",
+        "kanji": "御社",
+        "romaji": "onsha",
+        "vi": "quý công ty (nói khi trò chuyện với công ty đối tác; trong thư, email thì viết {貴社|きしゃ})",
+        "audio": null
+      },
+      {
+        "id": "word-12",
+        "jp": "あらたまる",
+        "kanji": "改まる",
+        "romaji": "aratamaru",
+        "vi": "trang trọng, nghiêm chỉnh: {改|あらた}まった場 (dịp trang trọng); được đổi mới",
+        "audio": null
+      },
+      {
+        "id": "word-13",
+        "jp": "タメぐち",
+        "kanji": "タメ口",
+        "romaji": "tameguchi",
+        "vi": "lối nói trống không, ngang hàng (dùng với bạn bè; dùng với người trên là thất lễ)",
+        "audio": null
+      },
+      {
+        "id": "word-14",
+        "jp": "しょうち",
+        "kanji": "承知",
+        "romaji": "shouchi",
+        "vi": "sự hiểu, sự chấp thuận; {承知|しょうち}しました: tôi đã rõ (lịch sự hơn 分かりました)",
+        "audio": null
+      },
+      {
+        "id": "word-15",
+        "jp": "おそれいる",
+        "kanji": "恐れ入る",
+        "romaji": "osoreiru",
+        "vi": "ngại quá, xin lỗi đã làm phiền (rất lịch sự); {恐|おそ}れ入りますが、…",
+        "audio": null
+      },
+      {
+        "id": "word-16",
+        "jp": "みなさま",
+        "kanji": "皆様",
+        "romaji": "minasama",
+        "vi": "quý vị (lịch sự hơn 皆さん)",
+        "audio": null
+      },
+      {
+        "id": "word-17",
+        "jp": "でんごん",
+        "kanji": "伝言",
+        "romaji": "dengon",
+        "vi": "lời nhắn; 伝言を頼む、伝言を残す",
+        "image": "/icons/vocab/memo.svg",
+        "audio": null
+      },
+      {
+        "id": "word-18",
+        "jp": "おりかえし",
+        "kanji": "折り返し",
+        "romaji": "orikaeshi",
+        "vi": "(gọi) lại sau: {折|お}り{返|かえ}し電話する: gọi lại cho người vừa gọi",
+        "audio": null
+      },
+      {
+        "id": "word-19",
+        "jp": "るすばんでんわ",
+        "kanji": "留守番電話",
+        "romaji": "rusubandenwa",
+        "vi": "hộp thư thoại, máy trả lời tự động; {留守番|るすばん}電話にメッセージを残す",
+        "audio": null
+      },
+      {
+        "id": "word-20",
+        "jp": "かけなおす",
+        "kanji": "掛け直す",
+        "romaji": "kakenaosu",
+        "vi": "gọi điện lại (lần nữa); 後で掛け直します",
+        "audio": null
+      },
+      {
+        "id": "word-21",
+        "jp": "ようけん",
+        "kanji": "用件",
+        "romaji": "youken",
+        "vi": "việc cần nói, nội dung công việc (lý do gọi, đến)",
+        "audio": null
+      },
+      {
+        "id": "word-22",
+        "jp": "とりつぐ",
+        "kanji": "取り次ぐ",
+        "romaji": "toritsugu",
+        "vi": "chuyển máy, chuyển lời cho người khác; 電話を{取|と}り{次|つ}ぐ",
+        "audio": null
+      },
+      {
+        "id": "word-23",
+        "jp": "がいしゅつちゅう",
+        "kanji": "外出中",
+        "romaji": "gaishutsuchuu",
+        "vi": "đang đi ra ngoài (không có mặt ở văn phòng)",
+        "audio": null
+      },
+      {
+        "id": "word-24",
+        "jp": "なのる",
+        "kanji": "名乗る",
+        "romaji": "nanoru",
+        "vi": "xưng tên, tự giới thiệu tên mình",
+        "audio": null
+      },
+      {
+        "id": "word-25",
+        "jp": "ききかえす",
+        "kanji": "聞き返す",
+        "romaji": "kikikaesu",
+        "vi": "hỏi lại (vì nghe không rõ)",
+        "audio": null
+      },
+      {
+        "id": "word-26",
+        "jp": "つうじる",
+        "kanji": "通じる",
+        "romaji": "tsuujiru",
+        "vi": "(điện thoại) thông, liên lạc được; (lời nói) được hiểu: 日本語が通じる",
+        "audio": null
+      },
+      {
+        "id": "word-27",
+        "jp": "よびだす",
+        "kanji": "呼び出す",
+        "romaji": "yobidasu",
+        "vi": "gọi ra, gọi đến (qua loa, điện thoại); 呼び出し",
+        "audio": null
+      },
+      {
+        "id": "word-28",
+        "jp": "しきゅう",
+        "kanji": "至急",
+        "romaji": "shikyuu",
+        "vi": "khẩn cấp, gấp; {至急|しきゅう}ご{連絡|れんらく}ください",
+        "audio": null
+      },
+      {
+        "id": "word-29",
+        "jp": "じゅわき",
+        "kanji": "受話器",
+        "romaji": "juwaki",
+        "vi": "ống nghe điện thoại; {受話器|じゅわき}を取る、{受話器|じゅわき}を置く",
+        "image": "/icons/vocab/telephone.svg",
+        "audio": null
+      },
+      {
+        "id": "word-30",
+        "jp": "おうたい",
+        "kanji": "応対",
+        "romaji": "outai",
+        "vi": "sự tiếp (khách, điện thoại); 電話の{応対|おうたい}",
+        "audio": null
+      },
+      {
+        "id": "word-31",
+        "jp": "せきをはずす",
+        "kanji": "席を外す",
+        "romaji": "seki o hazusu",
+        "vi": "rời khỏi chỗ ngồi một lúc (không có ở bàn làm việc)",
+        "audio": null
+      },
+      {
+        "id": "word-32",
+        "jp": "まちがいでんわ",
+        "kanji": "間違い電話",
+        "romaji": "machigaidenwa",
+        "vi": "cuộc gọi nhầm số",
+        "audio": null
+      },
+      {
+        "id": "word-33",
+        "jp": "けんめい",
+        "kanji": "件名",
+        "romaji": "kenmei",
+        "vi": "tiêu đề (email); 件名を書く",
+        "audio": null
+      },
+      {
+        "id": "word-34",
+        "jp": "あてさき",
+        "kanji": "宛先",
+        "romaji": "atesaki",
+        "vi": "địa chỉ người nhận (email, thư)",
+        "audio": null
+      },
+      {
+        "id": "word-35",
+        "jp": "てんぷ",
+        "kanji": "添付",
+        "romaji": "tenpu",
+        "vi": "sự đính kèm; {添付|てんぷ}ファイル、資料を{添付|てんぷ}する",
+        "image": "/icons/vocab/page-facing-up.svg",
+        "audio": null
+      },
+      {
+        "id": "word-36",
+        "jp": "しょめい",
+        "kanji": "署名",
+        "romaji": "shomei",
+        "vi": "chữ ký; phần chữ ký cuối email",
+        "image": "/icons/vocab/writing-hand.svg",
+        "audio": null
+      },
+      {
+        "id": "word-37",
+        "jp": "じゅしん",
+        "kanji": "受信",
+        "romaji": "jushin",
+        "vi": "sự nhận (email, tín hiệu); 受信する",
+        "audio": null
+      },
+      {
+        "id": "word-38",
+        "jp": "てんそう",
+        "kanji": "転送",
+        "romaji": "tensou",
+        "vi": "sự chuyển tiếp (email, cuộc gọi); 転送する",
+        "audio": null
+      },
+      {
+        "id": "word-39",
+        "jp": "ほんぶん",
+        "kanji": "本文",
+        "romaji": "honbun",
+        "vi": "phần nội dung chính (của email, văn bản)",
+        "audio": null
+      },
+      {
+        "id": "word-40",
+        "jp": "あてな",
+        "kanji": "宛名",
+        "romaji": "atena",
+        "vi": "tên người nhận (ghi trên phong bì, email)",
+        "image": "/icons/vocab/envelope.svg",
+        "audio": null
+      },
+      {
+        "id": "word-41",
+        "jp": "さしだしにん",
+        "kanji": "差出人",
+        "romaji": "sashidashinin",
+        "vi": "người gửi (thư, email)",
+        "audio": null
+      },
+      {
+        "id": "word-42",
+        "jp": "ごじ",
+        "kanji": "誤字",
+        "romaji": "goji",
+        "vi": "chữ viết sai, lỗi chính tả",
+        "audio": null
+      },
+      {
+        "id": "word-43",
+        "jp": "ついしん",
+        "kanji": "追伸",
+        "romaji": "tsuishin",
+        "vi": "tái bút (P.S.)",
+        "audio": null
+      },
+      {
+        "id": "word-44",
+        "jp": "はいけい",
+        "kanji": "拝啓",
+        "romaji": "haikei",
+        "vi": "kính gửi (câu mở đầu thư trang trọng, đi với {敬具|けいぐ})",
+        "audio": null
+      },
+      {
+        "id": "word-45",
+        "jp": "けいぐ",
+        "kanji": "敬具",
+        "romaji": "keigu",
+        "vi": "kính thư (câu kết thư trang trọng, đi với {拝啓|はいけい})",
+        "audio": null
+      },
+      {
+        "id": "word-46",
+        "jp": "ぶんめん",
+        "kanji": "文面",
+        "romaji": "bunmen",
+        "vi": "nội dung, giọng văn của lá thư, email",
+        "audio": null
+      },
+      {
+        "id": "word-47",
+        "jp": "かきだし",
+        "kanji": "書き出し",
+        "romaji": "kakidashi",
+        "vi": "câu mở đầu (bài viết, thư)",
+        "audio": null
+      },
+      {
+        "id": "word-48",
+        "jp": "ひとこと",
+        "kanji": "一言",
+        "romaji": "hitokoto",
+        "vi": "một lời, vài lời ngắn; 一言お礼を言う",
+        "audio": null
+      },
+      {
+        "id": "word-49",
+        "jp": "おわび",
+        "kanji": "お詫び",
+        "romaji": "owabi",
+        "vi": "lời xin lỗi (trang trọng); お{詫|わ}びを申し上げる",
+        "audio": null
+      },
+      {
+        "id": "word-50",
+        "jp": "かんしゃ",
+        "kanji": "感謝",
+        "romaji": "kansha",
+        "vi": "sự biết ơn, cảm tạ; {感謝|かんしゃ}する",
+        "image": "/icons/vocab/folded-hands.svg",
+        "audio": null
+      },
+      {
+        "id": "word-51",
+        "jp": "ことわり",
+        "kanji": "断り",
+        "romaji": "kotowari",
+        "vi": "sự từ chối; sự báo trước, xin phép: 断りなく (không xin phép)",
+        "audio": null
+      },
+      {
+        "id": "word-52",
+        "jp": "いいわけ",
+        "kanji": "言い訳",
+        "romaji": "iiwake",
+        "vi": "lời bào chữa, viện cớ; 言い{訳|わけ}をする",
+        "audio": null
+      },
+      {
+        "id": "word-53",
+        "jp": "おれい",
+        "kanji": "お礼",
+        "romaji": "orei",
+        "vi": "lời cảm ơn; quà cảm ơn; お礼を言う",
+        "audio": null
+      },
+      {
+        "id": "word-54",
+        "jp": "れいぎ",
+        "kanji": "礼儀",
+        "romaji": "reigi",
+        "vi": "lễ nghi, phép lịch sự; {礼儀|れいぎ}を守る",
+        "audio": null
+      },
+      {
+        "id": "word-55",
+        "jp": "しゃざい",
+        "kanji": "謝罪",
+        "romaji": "shazai",
+        "vi": "sự tạ lỗi chính thức (của công ty, người có trách nhiệm); {謝罪|しゃざい}する",
+        "audio": null
+      },
+      {
+        "id": "word-56",
+        "jp": "わびる",
+        "kanji": "詫びる",
+        "romaji": "wabiru",
+        "vi": "xin lỗi, tạ lỗi (văn viết, trang trọng)",
+        "audio": null
+      },
+      {
+        "id": "word-57",
+        "jp": "ゆるす",
+        "kanji": "許す",
+        "romaji": "yurusu",
+        "vi": "tha thứ; cho phép",
+        "audio": null
+      },
+      {
+        "id": "word-58",
+        "jp": "おじぎ",
+        "kanji": "お辞儀",
+        "romaji": "ojigi",
+        "vi": "sự cúi chào; お{辞儀|じぎ}をする",
+        "image": "/icons/vocab/person-bowing.svg",
+        "audio": null
+      },
+      {
+        "id": "word-59",
+        "jp": "れいぎただしい",
+        "kanji": "礼儀正しい",
+        "romaji": "reigitadashii",
+        "vi": "lễ phép, có lễ độ",
+        "audio": null
+      },
+      {
+        "id": "word-60",
+        "jp": "おせじ",
+        "kanji": "お世辞",
+        "romaji": "oseji",
+        "vi": "lời khen xã giao, nịnh; お世辞を言う",
+        "audio": null
+      },
+      {
+        "id": "word-61",
+        "jp": "じたい",
+        "kanji": "辞退",
+        "romaji": "jitai",
+        "vi": "sự khước từ (lời mời, giải thưởng, vị trí) một cách lịch sự; 辞退する",
+        "audio": null
+      },
+      {
+        "id": "word-62",
+        "jp": "もうしわけない",
+        "kanji": "申し訳ない",
+        "romaji": "moushiwakenai",
+        "vi": "thật có lỗi, không biết nói sao cho phải; 申し{訳|わけ}ありません",
+        "audio": null
+      },
+      {
+        "id": "word-63",
+        "jp": "こころづかい",
+        "kanji": "心遣い",
+        "romaji": "kokorozukai",
+        "vi": "sự quan tâm, chu đáo với người khác; お{心遣|こころづか}いありがとうございます",
+        "audio": null
+      },
+      {
+        "id": "word-64",
+        "jp": "ありがたい",
+        "romaji": "arigatai",
+        "vi": "đáng biết ơn, thật quý; そう言っていただけると、ありがたいです",
+        "audio": null
+      },
+      {
+        "id": "word-65",
+        "jp": "わりこむ",
+        "kanji": "割り込む",
+        "romaji": "warikomu",
+        "vi": "chen ngang, chen hàng; 列に割り込む",
+        "audio": null
+      },
+      {
+        "id": "word-66",
+        "jp": "ゆうせんせき",
+        "kanji": "優先席",
+        "romaji": "yuusenseki",
+        "vi": "ghế ưu tiên (cho người già, người khuyết tật, phụ nữ có thai…)",
+        "image": "/icons/vocab/seat.svg",
+        "audio": null
+      },
+      {
+        "id": "word-67",
+        "jp": "つうわ",
+        "kanji": "通話",
+        "romaji": "tsuuwa",
+        "vi": "cuộc gọi, việc nói chuyện điện thoại; 車内での通話",
+        "audio": null
+      },
+      {
+        "id": "word-68",
+        "jp": "おおごえ",
+        "kanji": "大声",
+        "romaji": "oogoe",
+        "vi": "tiếng nói to; 大声で話す",
+        "audio": null
+      },
+      {
+        "id": "word-69",
+        "jp": "しゃない",
+        "kanji": "車内",
+        "romaji": "shanai",
+        "vi": "trong toa tàu, trong xe",
+        "audio": null
+      },
+      {
+        "id": "word-70",
+        "jp": "ゆずる",
+        "kanji": "譲る",
+        "romaji": "yuzuru",
+        "vi": "nhường; 席を{譲|ゆず}る",
+        "audio": null
+      },
+      {
+        "id": "word-71",
+        "jp": "さわぐ",
+        "kanji": "騒ぐ",
+        "romaji": "sawagu",
+        "vi": "làm ồn, nô đùa ầm ĩ",
+        "audio": null
+      },
+      {
+        "id": "word-72",
+        "jp": "まわり",
+        "kanji": "周り",
+        "romaji": "mawari",
+        "vi": "xung quanh; những người xung quanh: {周|まわ}りの人",
+        "audio": null
+      },
+      {
+        "id": "word-73",
+        "jp": "たにん",
+        "kanji": "他人",
+        "romaji": "tanin",
+        "vi": "người khác, người dưng",
+        "audio": null
+      },
+      {
+        "id": "word-74",
+        "jp": "こうきょう",
+        "kanji": "公共",
+        "romaji": "koukyou",
+        "vi": "công cộng; {公共|こうきょう}の場、{公共交通機関|こうきょうこうつうきかん}",
+        "audio": null
+      },
+      {
+        "id": "word-75",
+        "jp": "マナー",
+        "romaji": "manaa",
+        "vi": "phép lịch sự, cách cư xử; マナーを守る",
+        "audio": null
+      },
+      {
+        "id": "word-76",
+        "jp": "マナーモード",
+        "romaji": "manaamoodo",
+        "vi": "chế độ im lặng của điện thoại (rung, không chuông)",
+        "image": "/icons/vocab/mobile-phone.svg",
+        "audio": null
+      },
+      {
+        "id": "word-77",
+        "jp": "けいたいでんわ",
+        "kanji": "携帯電話",
+        "romaji": "keitaidenwa",
+        "vi": "điện thoại di động (nói tắt: {携帯|けいたい}、スマホ)",
+        "audio": null
+      },
+      {
+        "id": "word-78",
+        "jp": "つめる",
+        "kanji": "詰める",
+        "romaji": "tsumeru",
+        "vi": "dồn lại, ngồi xích lại: 席を{詰|つ}める; nhồi, nhét",
+        "audio": null
+      },
+      {
+        "id": "word-79",
+        "jp": "あしもと",
+        "kanji": "足元",
+        "romaji": "ashimoto",
+        "vi": "dưới chân; 足元に{荷物|にもつ}を置く",
+        "audio": null
+      },
+      {
+        "id": "word-80",
+        "jp": "おともれ",
+        "kanji": "音漏れ",
+        "romaji": "otomore",
+        "vi": "tiếng lọt ra ngoài (từ tai nghe)",
+        "audio": null
+      },
+      {
+        "id": "word-81",
+        "jp": "ごかい",
+        "kanji": "誤解",
+        "romaji": "gokai",
+        "vi": "sự hiểu lầm; 誤解する、誤解を解く (giải tỏa hiểu lầm)",
+        "audio": null
+      },
+      {
+        "id": "word-82",
+        "jp": "あいて",
+        "kanji": "相手",
+        "romaji": "aite",
+        "vi": "đối phương, người kia (trong cuộc nói chuyện, trận đấu)",
+        "audio": null
+      },
+      {
+        "id": "word-83",
+        "jp": "ひょうじょう",
+        "kanji": "表情",
+        "romaji": "hyoujou",
+        "vi": "nét mặt, biểu cảm; {表情|ひょうじょう}が明るい",
+        "audio": null
+      },
+      {
+        "id": "word-84",
+        "jp": "たいど",
+        "kanji": "態度",
+        "romaji": "taido",
+        "vi": "thái độ; {態度|たいど}が悪い",
+        "audio": null
+      },
+      {
+        "id": "word-85",
+        "jp": "わだい",
+        "kanji": "話題",
+        "romaji": "wadai",
+        "vi": "đề tài câu chuyện; 話題を変える",
+        "image": "/icons/vocab/speech-balloon.svg",
+        "audio": null
+      },
+      {
+        "id": "word-86",
+        "jp": "つたわる",
+        "kanji": "伝わる",
+        "romaji": "tsutawaru",
+        "vi": "được truyền đạt, (ý, cảm xúc) đến được người kia; 気持ちが伝わる",
+        "audio": null
+      },
+      {
+        "id": "word-87",
+        "jp": "かんちがい",
+        "kanji": "勘違い",
+        "romaji": "kanchigai",
+        "vi": "sự nhầm tưởng, hiểu nhầm (do mình tự đoán sai); {勘違|かんちが}いする",
+        "audio": null
+      },
+      {
+        "id": "word-88",
+        "jp": "おたがい",
+        "kanji": "お互い",
+        "romaji": "otagai",
+        "vi": "lẫn nhau, cả hai bên; お互いに",
+        "audio": null
+      },
+      {
+        "id": "word-89",
+        "jp": "ほんね",
+        "kanji": "本音",
+        "romaji": "honne",
+        "vi": "suy nghĩ thật trong lòng",
+        "audio": null
+      },
+      {
+        "id": "word-90",
+        "jp": "たてまえ",
+        "kanji": "建前",
+        "romaji": "tatemae",
+        "vi": "lời nói ngoài mặt, theo phép tắc (đối lại với 本音)",
+        "audio": null
+      },
+      {
+        "id": "word-91",
+        "jp": "とおまわし",
+        "kanji": "遠回し",
+        "romaji": "toomawashi",
+        "vi": "(nói) vòng vo, gián tiếp; 遠回しに断る",
+        "audio": null
+      },
+      {
+        "id": "word-92",
+        "jp": "くちょう",
+        "kanji": "口調",
+        "romaji": "kuchou",
+        "vi": "giọng điệu, cách nói; きつい口調",
+        "audio": null
+      },
+      {
+        "id": "word-93",
+        "jp": "みぶり",
+        "kanji": "身振り",
+        "romaji": "miburi",
+        "vi": "cử chỉ, điệu bộ; {身振|みぶ}り{手振|てぶ}りで伝える",
+        "audio": null
+      },
+      {
+        "id": "word-94",
+        "jp": "きまずい",
+        "kanji": "気まずい",
+        "romaji": "kimazui",
+        "vi": "ngượng ngùng, khó xử (không khí giữa hai người)",
+        "audio": null
+      },
+      {
+        "id": "word-95",
+        "jp": "ききまちがい",
+        "kanji": "聞き間違い",
+        "romaji": "kikimachigai",
+        "vi": "sự nghe nhầm; 聞き間違える",
+        "audio": null
+      },
+      {
+        "id": "word-96",
+        "jp": "なっとく",
+        "kanji": "納得",
+        "romaji": "nattoku",
+        "vi": "sự hiểu và đồng ý, chấp nhận; {納得|なっとく}できない",
+        "audio": null
+      }
+    ],
+    "grammar": [
+      {
+        "id": "humbly-do",
+        "pattern": "〜(さ)せていただく",
+        "vi": "Xin phép được … (khiêm nhường)",
+        "explain": "Cách nối: thể sai khiến dạng て + いただく. Động từ nhóm 1: Vない bỏ ない + せていただく (休む → 休ませていただく、読む → 読ませていただく); nhóm 2: bỏ る + させていただく (見る → 見させていただく); する → させていただく (説明させていただく、失礼させていただく). Chú ý: không thêm さ vào động từ nhóm 1 (読まさせていただく là lỗi hay gặp). Nghĩa: người nói thông báo một cách khiêm nhường việc mình sẽ làm, coi như mình được người nghe cho phép hoặc được nhờ ơn người nghe mới làm được. Hay gặp: 説明させていただきます、お先に失礼させていただきます, và trong thông báo của cửa hàng: 本日は休業させていただきます. Khác 〜させていただけませんか (N4): mẫu N4 là câu hỏi xin phép, người nghe còn có thể từ chối; させていただきます là câu khẳng định, thông báo việc mình sẽ làm. Dùng trong công việc, phát biểu, thư từ trang trọng. Dùng ở chỗ không liên quan đến sự cho phép hay ơn của ai thì nghe thừa, nên đừng lạm dụng.",
+        "examples": [
+          {
+            "jp": "時間になりましたので、会議を始めさせていただきます。",
+            "vi": "Đã đến giờ, tôi xin phép bắt đầu cuộc họp.",
+            "audio": null
+          },
+          {
+            "jp": "申し{訳|わけ}ありませんが、熱があるので、今日はお先に失礼させていただきます。",
+            "vi": "Xin lỗi, tôi bị sốt nên hôm nay xin phép về trước.",
+            "audio": null
+          },
+          {
+            "jp": "ご注文の商品は、あしたの午前中に発送させていただきます。",
+            "vi": "Chúng tôi xin phép gửi hàng quý khách đã đặt vào sáng mai.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "receive-favour",
+        "pattern": "お〜いただく／ご〜いただく",
+        "vi": "Được (quý khách, người trên) … cho",
+        "explain": "Cách nối: お + Vます bỏ ます + いただく (待つ → お待ちいただく、使う → お使いいただく); ご + danh từ Hán của động từ する + いただく ({連絡|れんらく} → ご{連絡|れんらく}いただく、利用 → ご利用いただく、確認 → ご確認いただく). Nghĩa: người nghe hoặc người trên làm việc gì đó cho mình; người nói hạ mình xuống để cảm ơn hoặc nhờ. Hay gặp ba dạng: cảm ơn 〜いただき、ありがとうございます; nhờ 〜いただけますか／いただけませんか; mềm hơn nữa 〜いただけると、ありがたいです. Khác 〜ていただく (N4): cùng nghĩa (待っていただく) nhưng お〜いただく trang trọng hơn, hợp với công việc, cửa hàng, thư từ. Khác お〜する (N4): お待ちする là mình chờ người kia; お待ちいただく là người kia chờ mình. Động từ có kính ngữ riêng thì dùng dạng đó: 見る → ご{覧|らん}いただく, 来る → お越しいただく; không nói お見いただく.",
+        "examples": [
+          {
+            "jp": "いつも当店をご利用いただき、ありがとうございます。",
+            "vi": "Cảm ơn quý khách đã luôn sử dụng dịch vụ của cửa hàng chúng tôi.",
+            "audio": null
+          },
+          {
+            "jp": "{担当|たんとう}の者が戻るまで、こちらで{少々|しょうしょう}お待ちいただけますか。",
+            "vi": "Phiền quý khách chờ ở đây một chút cho đến khi người phụ trách quay lại được không ạ?",
+            "audio": null
+          },
+          {
+            "jp": "資料を{添付|てんぷ}しましたので、ご確認いただけると、ありがたいです。",
+            "vi": "Tôi đã đính kèm tài liệu, nếu anh/chị xem giúp thì tôi rất cảm kích.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "honorific-state",
+        "pattern": "お〜です",
+        "vi": "(Người trên) đang / sẽ … (kính ngữ)",
+        "explain": "Cách nối: お + Vます bỏ ます + です (お待ちです、お持ちです、お出かけです、お急ぎです); với danh từ Hán: ご + N + です (ご利用です、ご予約ですか). Nghĩa: tôn kính ngữ, nói về trạng thái hiện tại, việc đang làm hoặc sắp làm của người trên, của khách. 社長がお待ちです = 社長が待っていらっしゃいます; {傘|かさ}をお持ちですか = Quý khách có mang ô không ạ? Khác お〜になる (N4): お〜になる chỉ hành động và chia được nhiều thể (お帰りになった、お帰りになれば); お〜です ngắn gọn hơn, chủ yếu mô tả trạng thái lúc nói, hay dùng ở dạng です／ですか／でした. Không dùng cho hành động của mình: mình chờ thì nói お待ちします (khiêm nhường), không nói わたしがお待ちです. Động từ có kính ngữ riêng thì dùng dạng đó: いる → いらっしゃいます, 来る → お見えです／お越しです; không nói おいです hay お来です. Dùng ở công ty, cửa hàng, khách sạn.",
+        "examples": [
+          {
+            "jp": "社長は、三{階|がい}の会議室でお待ちです。",
+            "vi": "Giám đốc đang đợi ở phòng họp tầng ba ạ.",
+            "audio": null
+          },
+          {
+            "jp": "ポイントカードはお持ちですか。",
+            "vi": "Quý khách có thẻ tích điểm không ạ?",
+            "audio": null
+          },
+          {
+            "jp": "お急ぎでしたら、こちらの窓口をご利用ください。",
+            "vi": "Nếu quý khách đang vội, xin mời dùng quầy này.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "casual-tte",
+        "pattern": "〜って",
+        "vi": "… là; nghe nói … (văn nói)",
+        "explain": "Cách nối: thể thường + って; danh từ, tính từ な có thể thêm だ (休みだって). Có bốn cách dùng chính, đều là khẩu ngữ: (1) thay と khi trích lời: 「すぐ行く」って言ってた、何て言ったの？; (2) cuối câu, truyền đạt lại điều nghe được, giống そうだ: 山田さん、来月{結婚|けっこん}するんだって; (3) thay は／というのは khi nêu đề tài để nhận xét, định nghĩa: {敬語|けいご}って難しいね、「御社」ってどういう意味？; (4) thay という khi gọi tên: 田中さんって人から電話があったよ. Khác 〜と言っていた (N4): と言っていた trung tính, dùng được với người trên; って thân mật, dùng với bạn bè, gia đình. Khi báo cáo với người trên, nhất là trong công ty, dùng と言っていました／そうです／とのことです thay cho って.",
+        "examples": [
+          {
+            "jp": "木村さん、今日は来られないって。",
+            "vi": "Chị Kimura nhắn là hôm nay không đến được đấy.",
+            "audio": null
+          },
+          {
+            "jp": "「タメ口」って、どういう話し方のこと？",
+            "vi": "「Tameguchi」 là kiểu nói chuyện thế nào vậy?",
+            "audio": null
+          },
+          {
+            "jp": "部長に「メールの件名は短く書きなさい」って言われちゃった。",
+            "vi": "Tớ bị trưởng phòng nhắc 「Tiêu đề email thì viết ngắn thôi」.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "hearsay-toka",
+        "pattern": "〜とか (nghe đồn)",
+        "vi": "Nghe đâu là …",
+        "explain": "Cách nối: thể thường + とか (来月引っ越すとか、中止だとか). Hay gặp ở cuối câu (〜とか。), trong 〜とか聞いた／〜とか言っていた, và 〜とかで、… (nghe nói vì … nên …: 用事があるとかで、先に帰った). Nghĩa: truyền đạt lại một cách mơ hồ điều mình nghe được, khi người nói không chắc về chi tiết hoặc không muốn khẳng định. Mơ hồ, nhẹ hơn そうだ. Người lớn cũng dùng một cách lịch sự khi nhắc đến chuyện vui của người nghe mà mình nghe được: 来月ご{結婚|けっこん}なさるとか。おめでとうございます. Khác 〜とか〜とか (N4): mẫu N4 là liệt kê ví dụ (お茶とかコーヒーとか); とか nghe đồn đứng sau cả mệnh đề và chỉ một lần. Chủ yếu dùng khi nói chuyện; báo cáo chính thức thì dùng そうです／とのことです.",
+        "examples": [
+          {
+            "jp": "ほかの部の林さん、来月から京都に転勤だとか。",
+            "vi": "Nghe đâu anh Hayashi ở phòng khác từ tháng sau chuyển công tác về Kyoto.",
+            "audio": null
+          },
+          {
+            "jp": "山本さんは、用事があるとかで、先に帰りました。",
+            "vi": "Anh Yamamoto nghe đâu có việc bận nên đã về trước.",
+            "audio": null
+          },
+          {
+            "jp": "息子さん、この春から社会人になられたとか。おめでとうございます。",
+            "vi": "Nghe nói con trai anh từ mùa xuân này đã đi làm rồi. Xin chúc mừng anh.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "they-say",
+        "pattern": "〜ということだ",
+        "vi": "Nghe nói …; tức là …",
+        "explain": "Cách nối: thể thường + ということだ (danh từ, tính từ な thường giữ だ: 中止だということだ, cũng nói 中止ということだ). Nghĩa (1): nghe nói, truyền đạt lại thông tin, thường nêu nguồn bằng 〜によると／〜の話では; hay gặp trong tin tức, thông báo, văn viết. Có thể dùng thể quá khứ ということだった (lúc đó nghe nói là …). Nghĩa (2): tức là, nghĩa là: rút ra kết luận hoặc diễn đạt lại ý vừa nghe, hay đi với つまり (つまり、あしたは休みということですね). Khác 〜そうだ (N4): そうだ chỉ có nghĩa nghe nói, không dùng thể quá khứ hay phủ định cho nghĩa này; ということだ dùng cả để kết luận. Chú ý: ということではない nghĩa là \"không có nghĩa là …\", không phải \"nghe nói không …\". Khác 〜とのことだ: とのことだ chỉ để nhắn lại, truyền lại, không dùng cho nghĩa \"tức là\".",
+        "examples": [
+          {
+            "jp": "ニュースによると、あしたの朝は道が{凍|こお}るかもしれないということだ。",
+            "vi": "Theo bản tin, nghe nói sáng mai đường có thể đóng băng.",
+            "audio": null
+          },
+          {
+            "jp": "部長の話では、来週の会議は中止だということだ。",
+            "vi": "Theo lời trưởng phòng thì cuộc họp tuần sau bị hủy.",
+            "audio": null
+          },
+          {
+            "jp": "「お返事は今週中にいただければ{大丈夫|だいじょうぶ}です。」「つまり、金曜日までにご{連絡|れんらく}すればいいということですね。」",
+            "vi": "「Anh/chị trả lời trong tuần này là được ạ.」「Tức là tôi liên lạc trước thứ Sáu là được, phải không ạ?」",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "message-relay",
+        "pattern": "〜とのことだ",
+        "vi": "(Ai đó) nhắn rằng … (trang trọng)",
+        "explain": "Cách nối: thể thường + とのことだ (danh từ thường bỏ だ: 会議中とのことです). Nghĩa: chuyển lại lời nhắn hoặc thông tin nghe từ người khác, rất hay dùng khi nhắn lại điện thoại, viết giấy nhắn, viết email trong công ty: 山田様から、三時ごろもう一度お電話くださるとのことです. Lời nhắn vừa nhận thường dùng thể quá khứ: 〜とのことでした. Trong thư, dùng để nhắc lại tin vui về người nhận: お元気とのこと、安心しました. Khác 〜そうだ (N4): そうだ trung tính, dùng rộng; とのことだ trang trọng hơn, chủ yếu để nhắn lại lời của một người cụ thể. Khác 〜ということだ: ということだ còn có nghĩa \"tức là\" (つまり〜ということですね), とのことだ thì không. Khác って: って là khẩu ngữ, dùng với bạn bè.",
+        "examples": [
+          {
+            "jp": "みなみ商事の大川様から、会議の資料を明日までに送ってほしいとのことです。",
+            "vi": "Ông Ōkawa bên công ty Minami nhắn là muốn ta gửi tài liệu cuộc họp trước ngày mai.",
+            "audio": null
+          },
+          {
+            "jp": "店長は、駅前の店に寄ってから戻るとのことでした。",
+            "vi": "Cửa hàng trưởng nhắn là sẽ ghé cửa hàng trước ga rồi mới quay về.",
+            "audio": null
+          },
+          {
+            "jp": "お母様もお元気とのこと、安心いたしました。",
+            "vi": "Được biết bác gái vẫn khỏe, cháu rất yên tâm.",
+            "audio": null
+          }
+        ]
+      },
+      {
+        "id": "meaning-of",
+        "pattern": "〜というのは",
+        "vi": "Cái gọi là … nghĩa là …",
+        "explain": "Cách nối: N (hay đặt trong 「」) + というのは, vế sau thường kết bằng 〜という意味だ／〜ということだ／〜のことだ. Nghĩa (1): định nghĩa, giải thích ý nghĩa của một từ, một cách nói: 「目上」というのは、年や立場が自分より上の人のことだ. Nghĩa (2): đứng ở đầu câu, というのは nối với câu trước để giải thích lý do (bởi vì), vế sau thường kết bằng 〜からだ／〜のだ: あしたは行けない。というのは、急に{出張|しゅっちょう}が入ったからだ. Khác 〜とは: とは cùng nghĩa (1) nhưng trang trọng hơn, hay gặp trong văn viết, từ điển; 〜って là cách nói thân mật (「御社」ってどういう意味？). Dùng cả khi nói lẫn viết.",
+        "examples": [
+          {
+            "jp": "「目上」というのは、年や立場が自分より上の人のことです。",
+            "vi": "「Meue」 là người hơn mình về tuổi hoặc địa vị.",
+            "audio": null
+          },
+          {
+            "jp": "「お先に失礼します」というのは、先に帰るときのあいさつです。",
+            "vi": "「Osaki ni shitsurei shimasu」 là câu chào khi mình về trước.",
+            "audio": null
+          },
+          {
+            "jp": "来週の食事会には行けなくなった。というのは、急に{出張|しゅっちょう}が入ったからだ。",
+            "vi": "Tôi không đi bữa tiệc tuần sau được nữa. Bởi vì tự dưng có chuyến công tác.",
+            "audio": null
+          }
+        ]
+      }
+    ],
+    "slides": [
+      {
+        "id": "title",
+        "type": "title",
+        "jp": "{第|だい}９{課|か}　言葉づかいとマナー",
+        "vi": "Bài 9 · Giao tiếp và phép lịch sự"
+      },
+      {
+        "id": "keigo-1",
+        "type": "vocab",
+        "refs": ["word-1", "word-2", "word-3", "word-4", "word-5", "word-6", "word-7", "word-8"]
+      },
+      {
+        "id": "keigo-2",
+        "type": "vocab",
+        "refs": [
+          "word-9",
+          "word-10",
+          "word-11",
+          "word-12",
+          "word-13",
+          "word-14",
+          "word-15",
+          "word-16"
+        ]
+      },
+      {
+        "id": "phone-1",
+        "type": "vocab",
+        "refs": [
+          "word-17",
+          "word-18",
+          "word-19",
+          "word-20",
+          "word-21",
+          "word-22",
+          "word-23",
+          "word-24"
+        ]
+      },
+      {
+        "id": "phone-2",
+        "type": "vocab",
+        "refs": [
+          "word-25",
+          "word-26",
+          "word-27",
+          "word-28",
+          "word-29",
+          "word-30",
+          "word-31",
+          "word-32"
+        ]
+      },
+      {
+        "id": "mail-1",
+        "type": "vocab",
+        "refs": [
+          "word-33",
+          "word-34",
+          "word-35",
+          "word-36",
+          "word-37",
+          "word-38",
+          "word-39",
+          "word-40"
+        ]
+      },
+      {
+        "id": "mail-2",
+        "type": "vocab",
+        "refs": [
+          "word-41",
+          "word-42",
+          "word-43",
+          "word-44",
+          "word-45",
+          "word-46",
+          "word-47",
+          "word-48"
+        ]
+      },
+      {
+        "id": "apology-1",
+        "type": "vocab",
+        "refs": [
+          "word-49",
+          "word-50",
+          "word-51",
+          "word-52",
+          "word-53",
+          "word-54",
+          "word-55",
+          "word-56"
+        ]
+      },
+      {
+        "id": "apology-2",
+        "type": "vocab",
+        "refs": [
+          "word-57",
+          "word-58",
+          "word-59",
+          "word-60",
+          "word-61",
+          "word-62",
+          "word-63",
+          "word-64"
+        ]
+      },
+      {
+        "id": "public-1",
+        "type": "vocab",
+        "refs": [
+          "word-65",
+          "word-66",
+          "word-67",
+          "word-68",
+          "word-69",
+          "word-70",
+          "word-71",
+          "word-72"
+        ]
+      },
+      {
+        "id": "public-2",
+        "type": "vocab",
+        "refs": [
+          "word-73",
+          "word-74",
+          "word-75",
+          "word-76",
+          "word-77",
+          "word-78",
+          "word-79",
+          "word-80"
+        ]
+      },
+      {
+        "id": "misunderstand-1",
+        "type": "vocab",
+        "refs": [
+          "word-81",
+          "word-82",
+          "word-83",
+          "word-84",
+          "word-85",
+          "word-86",
+          "word-87",
+          "word-88"
+        ]
+      },
+      {
+        "id": "misunderstand-2",
+        "type": "vocab",
+        "refs": [
+          "word-89",
+          "word-90",
+          "word-91",
+          "word-92",
+          "word-93",
+          "word-94",
+          "word-95",
+          "word-96"
+        ]
+      },
+      {
+        "id": "kanji",
+        "type": "table",
+        "title": "Kanji của bài (1/2)",
+        "columns": ["Chữ và âm Hán Việt", "Từ", "Cách đọc"],
+        "rows": [
+          ["礼 · Lễ", "失礼、お礼、朝礼", "しつれい、おれい、ちょうれい"],
+          ["表 · Biểu", "表情、発表、表す", "ひょうじょう、はっぴょう、あらわす"],
+          ["談 · Đàm", "相談、面談、会談", "そうだん、めんだん、かいだん"],
+          ["伝 · Truyền", "伝える、伝わる、伝言", "つたえる、つたわる、でんごん"],
+          ["放 · Phóng", "放送、放す", "ほうそう、はなす"],
+          ["辞 · Từ", "辞書、辞める、辞退", "じしょ、やめる、じたい"],
+          ["示 · Thị", "示す、指示、表示", "しめす、しじ、ひょうじ"],
+          ["呼 · Hô", "呼ぶ、呼び出す、呼吸", "よぶ、よびだす、こきゅう"],
+          ["頂 · Đỉnh", "頂く、頂上", "いただく、ちょうじょう"],
+          ["御 · Ngự", "御社、御中", "おんしゃ、おんちゅう"],
+          ["様 · Dạng", "様子、皆様、お客様", "ようす、みなさま、おきゃくさま"]
+        ]
+      },
+      {
+        "id": "kanji-2",
+        "type": "table",
+        "title": "Kanji của bài (2/2)",
+        "columns": ["Chữ và âm Hán Việt", "Từ", "Cách đọc"],
+        "rows": [
+          ["皆 · Giai", "皆、皆さん", "みな、みなさん"],
+          ["君 · Quân", "君、〜君", "きみ、〜くん"],
+          ["他 · Tha", "他人、その他、他の", "たにん、そのた、ほかの"],
+          ["失 · Thất", "失礼、失敗、失う", "しつれい、しっぱい、うしなう"],
+          ["誤 · Ngộ", "誤解、誤り、誤字", "ごかい、あやまり、ごじ"],
+          ["断 · Đoạn", "断る、断り、判断", "ことわる、ことわり、はんだん"],
+          ["許 · Hứa", "許す、特許", "ゆるす、とっきょ"],
+          ["受 · Thụ", "受ける、受付、受信", "うける、うけつけ、じゅしん"],
+          ["相 · Tương, Tướng", "相手、相談", "あいて、そうだん"],
+          ["互 · Hỗ", "お互い、互いに", "おたがい、たがいに"],
+          ["構 · Cấu", "構う、構わない", "かまう、かまわない"]
+        ]
+      },
+      {
+        "id": "slide-humbly-do",
+        "type": "grammar",
+        "ref": "humbly-do"
+      },
+      {
+        "id": "example-humbly-do",
+        "type": "example",
+        "ref": "humbly-do",
+        "reveal": true
+      },
+      {
+        "id": "slide-receive-favour",
+        "type": "grammar",
+        "ref": "receive-favour"
+      },
+      {
+        "id": "example-receive-favour",
+        "type": "example",
+        "ref": "receive-favour",
+        "reveal": true
+      },
+      {
+        "id": "slide-honorific-state",
+        "type": "grammar",
+        "ref": "honorific-state"
+      },
+      {
+        "id": "example-honorific-state",
+        "type": "example",
+        "ref": "honorific-state",
+        "reveal": true
+      },
+      {
+        "id": "slide-casual-tte",
+        "type": "grammar",
+        "ref": "casual-tte"
+      },
+      {
+        "id": "example-casual-tte",
+        "type": "example",
+        "ref": "casual-tte",
+        "reveal": true
+      },
+      {
+        "id": "slide-hearsay-toka",
+        "type": "grammar",
+        "ref": "hearsay-toka"
+      },
+      {
+        "id": "example-hearsay-toka",
+        "type": "example",
+        "ref": "hearsay-toka",
+        "reveal": true
+      },
+      {
+        "id": "slide-they-say",
+        "type": "grammar",
+        "ref": "they-say"
+      },
+      {
+        "id": "example-they-say",
+        "type": "example",
+        "ref": "they-say",
+        "reveal": true
+      },
+      {
+        "id": "slide-message-relay",
+        "type": "grammar",
+        "ref": "message-relay"
+      },
+      {
+        "id": "example-message-relay",
+        "type": "example",
+        "ref": "message-relay",
+        "reveal": true
+      },
+      {
+        "id": "slide-meaning-of",
+        "type": "grammar",
+        "ref": "meaning-of"
+      },
+      {
+        "id": "example-meaning-of",
+        "type": "example",
+        "ref": "meaning-of",
+        "reveal": true
+      },
+      {
+        "id": "contrast",
+        "type": "table",
+        "title": "Phân biệt các mẫu dễ nhầm",
+        "columns": ["Mẫu", "Ý chính", "Ví dụ"],
+        "rows": [
+          [
+            "〜させていただきます",
+            "Thông báo khiêm nhường việc mình sẽ làm",
+            "わたしから説明させていただきます。"
+          ],
+          [
+            "〜させていただけませんか (N4)",
+            "Hỏi xin phép, người nghe có thể từ chối",
+            "早めに帰らせていただけませんか。"
+          ],
+          [
+            "お〜いただく／ご〜いただく",
+            "Người kia làm cho mình (cảm ơn, nhờ)",
+            "ご{連絡|れんらく}いただき、ありがとうございます。"
+          ],
+          ["お〜する (N4)", "Mình làm cho người kia (khiêm nhường)", "資料をお送りします。"],
+          ["お〜です", "Người trên đang／sắp … (trạng thái lúc nói)", "社長がお待ちです。"],
+          [
+            "お〜になる (N4)",
+            "Hành động của người trên, chia nhiều thể",
+            "社長がお帰りになりました。"
+          ],
+          [
+            "〜って",
+            "Khẩu ngữ của と／そうだ／というのは",
+            "少し遅れるって。／{敬語|けいご}って難しいね。"
+          ],
+          [
+            "〜とか (nghe đồn)",
+            "Nghe đâu là … (mơ hồ, chỉ một lần sau mệnh đề)",
+            "来月引っ越すとか。"
+          ],
+          ["〜とか〜とか (N4)", "Liệt kê ví dụ sau danh từ", "お茶とかコーヒーとか"],
+          [
+            "〜ということだ",
+            "Nghe nói (có nguồn); tức là",
+            "つまり、あしたは休みということですね。"
+          ],
+          [
+            "〜とのことだ",
+            "Nhắn lại lời người khác (trang trọng); không có nghĩa \"tức là\"",
+            "三時に来るとのことです。"
+          ],
+          [
+            "〜というのは",
+            "Định nghĩa một từ; ở đầu câu: bởi vì",
+            "「伝言」というのは、人に頼んで伝えてもらう言葉のことだ。"
+          ]
+        ]
+      },
+      {
+        "id": "reading-apology",
+        "type": "note",
+        "title": "Đọc email: cửa hàng xin lỗi vì giao hàng chậm",
+        "body": "件名：【お{詫|わ}び】ご注文の商品のお{届|とど}けについて\n\nグエン・ラン様\nいつも「みどりマート」をご利用いただき、ありがとうございます。\n１月８日（金）にご注文いただいた電気ケトルですが、大雪のため、お{届|とど}けが遅れております。ご{迷惑|めいわく}をおかけして、大変申し{訳|わけ}ございません。\n新しいお{届|とど}け日は、１月１５日（金）です。お{届|とど}けの時間{帯|たい}（午後２時〜４時）とお支払い方法は、ご注文のときと変わりません。\nお{詫|わ}びとして、次回のお買い物で使える５００円のクーポンを送らせていただきます。\nキャンセルをご{希望|きぼう}の場合は、１月１３日（水）までに、このメールにご返信ください。\nみどりマート　お客様係　山口\n\nĐiều gì thay đổi, điều gì giữ nguyên? Cửa hàng làm gì để xin lỗi? Muốn hủy đơn thì phải làm gì, trước ngày nào?"
+      },
+      {
+        "id": "reading-memo",
+        "type": "note",
+        "title": "Đọc giấy nhắn: lời nhắn điện thoại trên bàn trưởng phòng",
+        "body": "田中部長へ　　１２月１５日（火）１０：２０\nさくら商事の木村様からお電話がありました。\n・あした（１６日）の打ち合わせは、予定どおり午後２時からとのことです。\n・場所は、さくら商事の３{階|がい}の会議室から、５{階|かい}の会議室に変わったそうです。\n・新しい{見積書|みつもりしょ}を一部、持ってきてほしいとのことです。\n・今日中に、木村様の{携帯|けいたい}電話に{折|お}り{返|かえ}しお電話をお願いします。番号は、いただいた{名刺|めいし}にあるそうです。\n受けた人：リン\n\nAi gọi, nhắn những gì? Điều gì giữ nguyên, điều gì thay đổi? Người nhận giấy phải làm gì, trước khi nào?"
+      },
+      {
+        "id": "reading-train",
+        "type": "note",
+        "title": "Đọc bài báo: vì sao không nên gọi điện trên tàu",
+        "body": "電車の中の電話は、なぜ{迷惑|めいわく}？\n　日本の電車では、「車内での通話はご{遠慮|えんりょ}ください」という放送がよく流れる。友達{同士|どうし}のおしゃべりはいいのに、なぜ電話はだめなのかと、不思議に思う外国人も多いという。\n　理由の一つは、電話では{片方|かたほう}の声しか聞こえないことだ。話の半分しか分からないと、人はかえってその声が気になってしまう。また、電話の相手には{周|まわ}りの様子が見えないので、つい声が大きくなりやすい。\n　一方、メッセージを送ることは、問題ないとされている。\n\nBài báo nêu những lý do nào? Việc gì trên tàu thì không sao?"
+      },
+      {
+        "id": "reading-support",
+        "type": "table",
+        "title": "Đọc trang hướng dẫn: ひまわり{電器|でんき}オンラインストア　お問い合わせ窓口",
+        "columns": ["窓口", "受付時間", "返事", "できること"],
+        "rows": [
+          [
+            "電話（お客様センター）",
+            "平日　9:00〜18:00",
+            "その場で",
+            "注文の変更・キャンセル、返品の相談"
+          ],
+          [
+            "チャット",
+            "毎日　9:00〜21:00",
+            "その場で",
+            "注文の変更（色・サイズ・数）、商品についての質問"
+          ],
+          ["メール", "24時間", "2{営業日|えいぎょうび}以内", "すべてのお問い合わせ"],
+          [
+            "注文{履歴|りれき}ページ",
+            "24時間",
+            "なし（自分で手続き）",
+            "注文のキャンセル、お{届|とど}け日の変更"
+          ]
+        ]
+      },
+      {
+        "id": "reading-support-notes",
+        "type": "note",
+        "title": "Trang hướng dẫn (tiếp): chú ý",
+        "body": "・注文の変更とキャンセルは、商品の発送前までです。発送のあとは、返品の手続きになります。\n・チャットでは、注文のキャンセルはできません。\n・注文{履歴|りれき}ページでは、色・サイズ・数の変更はできません。\n・「{営業日|えいぎょうび}」は、土曜・日曜・{祝日|しゅくじつ}と年末年始（12月29日〜1月3日）を除く日です。\n\nMuốn đổi màu, hủy đơn vào buổi tối hoặc cuối tuần thì dùng cách nào? Cách nào xong ngay, cách nào phải chờ trả lời? \"Ngày làm việc\" không tính những ngày nào?"
+      },
+      {
+        "id": "dialogue",
+        "type": "dialogue",
+        "title": "Nhận điện thoại và ghi lời nhắn",
+        "reveal": false,
+        "lines": [
+          {
+            "speaker": "リン",
+            "jp": "はい、ひまわり商事、{営業部|えいぎょうぶ}のリンでございます。",
+            "vi": "Vâng, công ty Himawari, phòng kinh doanh, Linh xin nghe ạ."
+          },
+          {
+            "speaker": "木村",
+            "jp": "さくら商事の木村と申します。いつもお世話になっております。田中部長はいらっしゃいますか。",
+            "vi": "Tôi là Kimura bên công ty Sakura. Cảm ơn quý công ty đã luôn giúp đỡ. Trưởng phòng Tanaka có ở đó không ạ?"
+          },
+          {
+            "speaker": "リン",
+            "jp": "申し{訳|わけ}ございません。田中はただいま外出しております。よろしければ、ご用件を{伺|うかが}いましょうか。",
+            "vi": "Thành thật xin lỗi. Anh Tanaka hiện đang ra ngoài. Nếu được, tôi xin phép ghi lại việc anh cần nói nhé."
+          },
+          {
+            "speaker": "木村",
+            "jp": "では、伝言をお願いします。あしたの打ち合わせですが、時間は二時のままで、場所が五{階|かい}の会議室に変わりました。",
+            "vi": "Vậy nhờ chị nhắn giúp. Buổi họp ngày mai vẫn 2 giờ như cũ, nhưng địa điểm đổi sang phòng họp tầng 5."
+          },
+          {
+            "speaker": "リン",
+            "jp": "五{階|かい}の会議室でございますね。かしこまりました。",
+            "vi": "Phòng họp tầng 5, phải không ạ. Tôi rõ rồi."
+          },
+          {
+            "speaker": "木村",
+            "jp": "それから、新しい{見積書|みつもりしょ}を一部お持ちいただけますか。あと、今日中にお電話をいただけると、ありがたいです。",
+            "vi": "Ngoài ra, nhờ anh ấy mang theo một bản báo giá mới. Và nếu trong hôm nay anh ấy gọi lại cho tôi được thì tốt quá."
+          },
+          {
+            "speaker": "リン",
+            "jp": "{承知|しょうち}いたしました。田中に必ず申し伝えます。わたくし、リンが{承|うけたまわ}りました。",
+            "vi": "Tôi đã rõ. Tôi nhất định sẽ chuyển lời lại cho Tanaka (申し伝える: khiêm nhường của 伝える). Tôi là Linh, đã ghi nhận lời nhắn ạ."
+          },
+          {
+            "speaker": "木村",
+            "jp": "よろしくお願いします。失礼いたします。",
+            "vi": "Nhờ chị nhé. Xin phép chào chị."
+          }
+        ]
+      },
+      {
+        "id": "dialogue-ikitara",
+        "type": "dialogue",
+        "title": "「行けたら行く」 nghĩa là gì?",
+        "reveal": false,
+        "lines": [
+          {
+            "speaker": "Minh",
+            "jp": "アオイさん、日曜日のバーベキュー、山田さんも来るって。「行けたら行く」って言ってたよ。",
+            "vi": "Aoi ơi, buổi nướng thịt Chủ nhật, anh Yamada cũng đến đấy. Anh ấy bảo 「Đi được thì đi」."
+          },
+          {
+            "speaker": "Aoi",
+            "jp": "あ、それ、たぶん来ないよ。",
+            "vi": "À, thế thì chắc không đến đâu."
+          },
+          {
+            "speaker": "Minh",
+            "jp": "え？どういうこと？",
+            "vi": "Hả? Nghĩa là sao?"
+          },
+          {
+            "speaker": "Aoi",
+            "jp": "「行けたら行く」というのは、遠回しに断るときによく使う言い方なんだ。",
+            "vi": "「Đi được thì đi」 là cách nói hay dùng khi muốn từ chối khéo đấy."
+          },
+          {
+            "speaker": "Minh",
+            "jp": "そうなの？ぼくは、来るっていう意味だと思ってた。",
+            "vi": "Thật à? Tớ cứ tưởng nghĩa là sẽ đến."
+          },
+          {
+            "speaker": "Aoi",
+            "jp": "もちろん、本当に来る人もいるけどね。それに山田さん、日曜日はアルバイトだとか言ってたし。",
+            "vi": "Tất nhiên cũng có người đến thật. Với lại hình như anh Yamada có nói Chủ nhật đi làm thêm hay sao ấy."
+          },
+          {
+            "speaker": "Minh",
+            "jp": "そっか。じゃ、来られるかどうか、山田さんに{直接|ちょくせつ}聞いてみるよ。",
+            "vi": "Ra vậy. Thế tớ hỏi thẳng anh Yamada xem có đến được không."
+          },
+          {
+            "speaker": "Aoi",
+            "jp": "うん、それがいちばん。誤解がないようにね。",
+            "vi": "Ừ, thế là tốt nhất. Để khỏi hiểu lầm nhau."
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "type": "quiz",
+        "ref": "u09-grammar-honorific-state"
+      },
+      {
+        "id": "quiz-message-relay",
+        "type": "quiz",
+        "ref": "u09-grammar-message-relay"
+      },
+      {
+        "id": "listening",
+        "type": "note",
+        "title": "Nghe: chuyển lời nhắn, lý do thật, câu nói và lời đáp lịch sự",
+        "body": "Ở bài này, câu nghe xoay quanh lời nhắn điện thoại, cách chào hỏi người trên, xin ngồi vào ghế trống và đáp lại lời cảm ơn. Khi nghe hội thoại về lời nhắn, ghi lại từng cách đã được bàn (メモ、{携帯|けいたい}、メール) và gạch đi cách bị gạt bỏ (〜はやめたほうがいい、〜からにしましょう). Khi nghe lý do, chú ý câu sau あとで{先輩|せんぱい}が教えてくれたんだけど….\n\nỞ đề N3, {課題理解|かだいりかい} hỏi việc phải làm hay cách làm; ポイント理解 hỏi lý do, cảm xúc; {発話表現|はつわひょうげん} chọn câu nói hợp với tình huống được mô tả, chú ý ai là người làm hành động; {即時応答|そくじおうとう} chọn câu đáp hợp nhất ngay sau một câu nói. Khi được cảm ơn, người Nhật thường đáp いえいえ、こちらこそ….",
+        "teacherNotes": "Bài có 4 câu nghe N3 (課題理解, ポイント理解, 発話表現, 即時応答). Kịch bản ở content/listening/n3-units.json; chép vào bài sau khi đã tạo audio."
+      }
+    ],
+    "questions": [
+      {
+        "id": "u09-reading-dengon",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "田中さんがいなかったので、ほかの人に[[伝言]]を頼んだ。",
+        "options": ["でんげん", "でんごん", "てんごん", "つたごと"],
+        "answer": [1],
+        "explain": "伝言（でんごん）: lời nhắn. 伝 đọc でん, 言 đọc ごん (như 無言). Câu: Anh Tanaka không có ở đó nên tôi nhờ người khác nhắn lại. でんげん đọc 言 thành げん (như 言語), không dùng trong từ này; てんごん thiếu dấu đục ở でん; つたごと ghép âm Kun つた(える) với ごと, không có từ này.",
+        "points": 1,
+        "tags": ["n3-unit-09", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u09-reading-gokai",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "わたしの言い方が悪くて、友達に[[誤解]]されてしまった。",
+        "options": ["ごげ", "ごうかい", "ごがい", "ごかい"],
+        "answer": [3],
+        "explain": "誤解（ごかい）: hiểu lầm. 誤 đọc ご (âm ngắn), 解 đọc かい. Câu: Tôi nói không khéo nên bị bạn hiểu lầm. ごげ dùng âm げ của 解 (chỉ có trong vài từ như 解熱), không dùng ở đây; ごうかい kéo dài ご thành ごう; ごがい thêm dấu đục cho かい.",
+        "points": 1,
+        "tags": ["n3-unit-09", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u09-reading-aite",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "話すときは、[[相手]]の目を見るようにしている。",
+        "options": ["あいて", "そうて", "そうしゅ", "あいしゅ"],
+        "answer": [0],
+        "explain": "相手（あいて）: người kia, đối phương. Cả hai chữ đọc âm Kun: 相 đọc あい, 手 đọc て. Câu: Khi nói chuyện, tôi cố gắng nhìn vào mắt người đối diện. そうて, そうしゅ, あいしゅ đều trộn âm On そう (như 相談) hoặc しゅ (như 歌手) vào, không có từ nào như vậy.",
+        "points": 1,
+        "tags": ["n3-unit-09", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u09-reading-kotowaru",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "せっかく{誘|さそ}ってもらったが、用事があったので[[断って]]しまった。",
+        "options": ["ことわて", "ことはって", "ことわって", "だんって"],
+        "answer": [2],
+        "explain": "断る（ことわる）: từ chối → 断って. Câu: Được rủ mà tôi có việc bận nên đã từ chối mất. ことわて thiếu っ của thể て (ことわる → ことわって); ことはって viết sai わ thành は; だんって ghép âm On だん (như 判断) với って, không có cách đọc này.",
+        "points": 1,
+        "tags": ["n3-unit-09", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u09-reading-onsha",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "[[御社]]の新しいサービスについて、お話を{伺|うかが}いたいのですが。",
+        "options": ["ごしゃ", "おんしゃ", "ぎょしゃ", "みしゃ"],
+        "answer": [1],
+        "explain": "御社（おんしゃ）: quý công ty (gọi công ty của người mình đang nói chuyện). 御 ở đây đọc おん. Câu: Tôi muốn được nghe về dịch vụ mới của quý công ty. ごしゃ và ぎょしゃ dùng hai âm On khác của 御 (ご như 御飯, ぎょ), không dùng trong từ này; みしゃ không có.",
+        "points": 1,
+        "tags": ["n3-unit-09", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u09-reading-yurusu",
+        "type": "choice",
+        "instruction": "問題１　＿＿＿のことばの読み方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "約束を忘れてしまったが、友達は笑って[[許して]]くれた。",
+        "options": ["ゆろして", "きょして", "ゆうして", "ゆるして"],
+        "answer": [3],
+        "explain": "許す（ゆるす）: tha thứ; cho phép → 許して. Câu: Tôi lỡ quên lời hẹn nhưng bạn tôi cười và bỏ qua cho. ゆろして đọc sai る thành ろ; きょして dùng âm On きょ (như {許可|きょか}), không chia thành động từ như vậy; ゆうして kéo dài ゆ và mất る.",
+        "points": 1,
+        "tags": ["n3-unit-09", "jlpt:n3", "kanji-reading"]
+      },
+      {
+        "id": "u09-write-tsutawaru",
+        "type": "choice",
+        "instruction": "問題２　＿＿＿のことばを漢字で書くとき、最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "気持ちがうまく[[つたわらなくて]]、くやしかった。",
+        "options": ["転わらなくて", "任わらなくて", "伝わらなくて", "代わらなくて"],
+        "answer": [2],
+        "explain": "つたわる = 伝わる: được truyền đạt. 伝 có bộ nhân đứng (người) bên trái. Câu: Tôi không truyền đạt được cảm xúc của mình cho trọn, thật ấm ức. 転 (Chuyển: ころぶ, てん) có bộ 車; 任 (Nhiệm: まかせる) cũng có bộ nhân đứng nhưng phần bên phải khác; 代わる đọc là かわる (thay thế), không đọc つたわる.",
+        "points": 1,
+        "tags": ["n3-unit-09", "jlpt:n3", "orthography"]
+      },
+      {
+        "id": "u09-write-housou",
+        "type": "choice",
+        "instruction": "問題２　＿＿＿のことばを漢字で書くとき、最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "駅の[[ほうそう]]が聞こえなくて、乗りかえをまちがえた。",
+        "options": ["放送", "方送", "放法", "訪送"],
+        "answer": [0],
+        "explain": "ほうそう = 放送: phát thanh, thông báo qua loa. 放 (Phóng) = 方 + bộ phộc bên phải; 送 (Tống: gửi, おくる). Câu: Tôi không nghe được thông báo ở ga nên đổi tàu nhầm. 方 (Phương) cũng đọc ほう nhưng thiếu bộ phộc; 法 (Pháp: phép) cũng đọc ほう nhưng không dùng ở vị trí của 送; 訪 (Phỏng: thăm) cũng đọc ほう nhưng có bộ 言.",
+        "points": 1,
+        "tags": ["n3-unit-09", "jlpt:n3", "orthography"]
+      },
+      {
+        "id": "u09-write-kotowari",
+        "type": "choice",
+        "instruction": "問題２　＿＿＿のことばを漢字で書くとき、最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "パーティーに行けないので、お[[ことわり]]のメールを送った。",
+        "options": ["新り", "料り", "折り", "断り"],
+        "answer": [3],
+        "explain": "ことわり = 断り: lời từ chối. 断 (Đoạn) có 米 trong khung bên trái và bộ cân bên phải (giống phía phải của 新). Câu: Tôi không đi tiệc được nên đã gửi email từ chối. 新 (Tân: mới) cũng có bộ cân bên phải, 料 (Liệu) có phần bên phải gần giống, nhưng cả hai không đọc ことわ(る); 折り đọc là おり (gấp), cũng có bộ cân nhưng nghĩa khác.",
+        "points": 1,
+        "tags": ["n3-unit-09", "jlpt:n3", "orthography"]
+      },
+      {
+        "id": "u09-write-hyouji",
+        "type": "choice",
+        "instruction": "問題２　＿＿＿のことばを漢字で書くとき、最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "電車の中の画面に、次の駅の名前が[[ひょうじ]]されている。",
+        "options": ["表事", "表示", "表次", "表字"],
+        "answer": [1],
+        "explain": "ひょうじ = 表示: hiển thị. 表 (Biểu) + 示 (Thị: chỉ ra). Câu: Tên ga tiếp theo được hiển thị trên màn hình trong toa tàu. 表事, 表次 và 表字 dùng 事 (じ: việc), 次 (じ: tiếp theo) và 字 (じ: chữ), cùng âm じ nhưng không ghép với 表 thành từ này.",
+        "points": 1,
+        "tags": ["n3-unit-09", "jlpt:n3", "orthography"]
+      },
+      {
+        "id": "u09-word-youken",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "仕事の電話では、まず自分の名前を名乗ってから、（　　）を短く伝える。",
+        "options": ["用件", "{署名|しょめい}", "{表情|ひょうじょう}", "{礼儀|れいぎ}"],
+        "answer": [0],
+        "explain": "用件（ようけん）: việc cần nói. Câu: Khi gọi điện công việc, trước hết xưng tên mình rồi nói ngắn gọn việc cần trao đổi. {署名|しょめい} (chữ ký) không thể nói qua điện thoại; {表情|ひょうじょう} (nét mặt) không \"truyền đạt ngắn\" bằng lời; {礼儀|れいぎ} (phép lịch sự) là điều phải giữ, không phải thứ để 短く伝える.",
+        "points": 1,
+        "tags": ["n3-unit-09", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u09-word-orikaeshi",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "{担当|たんとう}者は今、席を外しておりますので、戻りましたら（　　）お電話いたします。",
+        "options": ["呼び{捨|す}て", "遠回し", "{折|お}り{返|かえ}し", "言い{訳|わけ}"],
+        "answer": [2],
+        "explain": "{折|お}り{返|かえ}し（おりかえし）お電話する: gọi lại cho người vừa gọi đến. Câu: Người phụ trách hiện không có ở bàn, khi quay lại sẽ gọi lại cho quý khách. 呼び{捨|す}て (gọi trống không tên) không bổ nghĩa cho 電話する; 遠回し (vòng vo) và 言い{訳|わけ} (bào chữa) cũng không nói về việc gọi lại.",
+        "points": 1,
+        "tags": ["n3-unit-09", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u09-word-yuzuru",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "電車でお年寄りが立っていたので、席を（　　）。",
+        "options": ["割り込んだ", "{譲|ゆず}った", "{騒|さわ}いだ", "{敬|うやま}った"],
+        "answer": [1],
+        "explain": "{譲|ゆず}る（ゆずる）: nhường. 席を{譲|ゆず}る: nhường ghế. Câu: Trên tàu có cụ già đang đứng nên tôi nhường ghế. 割り込む là chen ngang (列に割り込む), không đi với 席を; {騒|さわ}ぐ (làm ồn) là nội động từ, không có tân ngữ 席を; {敬|うやま}う (kính trọng) cần đối tượng là người (お年寄りを{敬|うやま}う), không phải cái ghế.",
+        "points": 1,
+        "tags": ["n3-unit-09", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u09-word-kanchigai",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "会議は３時からだと（　　）していて、１時間も遅れてしまった。",
+        "options": ["{納得|なっとく}", "{承知|しょうち}", "{遠慮|えんりょ}", "{勘違|かんちが}い"],
+        "answer": [3],
+        "explain": "{勘違|かんちが}い（かんちがい）: nhầm tưởng (tự mình đoán sai). Câu: Tôi cứ tưởng cuộc họp bắt đầu từ 3 giờ nên đến muộn tận 1 tiếng. {納得|なっとく} (hiểu và chấp nhận) không dẫn đến việc đến muộn; {承知|しょうち}していた là đã biết rõ, nếu biết đúng giờ thì không muộn; {遠慮|えんりょ} (ngại, khách sáo) không đi với 〜だと.",
+        "points": 1,
+        "tags": ["n3-unit-09", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u09-word-manaamoodo",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "映画が始まる前に、{携帯|けいたい}電話を（　　）にした。",
+        "options": ["{優先席|ゆうせんせき}", "{受話器|じゅわき}", "マナーモード", "車内"],
+        "answer": [2],
+        "explain": "マナーモード: chế độ im lặng của điện thoại. {携帯|けいたい}電話をマナーモードにする: để điện thoại ở chế độ im lặng. Câu: Trước khi phim bắt đầu, tôi chuyển điện thoại sang chế độ im lặng. {優先席|ゆうせんせき} (ghế ưu tiên) và 車内 (trong toa tàu) là nơi chốn; {受話器|じゅわき} (ống nghe) là một bộ phận của điện thoại bàn. Không cái nào là \"chế độ\" để chuyển điện thoại sang.",
+        "points": 1,
+        "tags": ["n3-unit-09", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u09-word-hyoujou",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "彼女は何も言わなかったが、（　　）を見れば、怒っていることがすぐに分かった。",
+        "options": ["{表情|ひょうじょう}", "口調", "話題", "{文面|ぶんめん}"],
+        "answer": [0],
+        "explain": "{表情|ひょうじょう}（ひょうじょう）: nét mặt. Câu: Cô ấy không nói gì nhưng nhìn nét mặt là biết ngay cô ấy đang giận. 口調 (giọng điệu) chỉ có khi người ta nói, mâu thuẫn với 何も言わなかった; 話題 (đề tài) cũng cần có câu chuyện; {文面|ぶんめん} (nội dung lá thư) dùng cho thư, email, không có ở đây.",
+        "points": 1,
+        "tags": ["n3-unit-09", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u09-word-oseji",
+        "type": "choice",
+        "instruction": "問題３　（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "「とても上手ですね」と言われたが、たぶん（　　）だろう。わたしの絵は、まだまだだ。",
+        "options": ["言い{訳|わけ}", "お{詫|わ}び", "本音", "お世辞"],
+        "answer": [3],
+        "explain": "お世辞（おせじ）: lời khen xã giao. Câu: Tôi được khen 「Giỏi quá」 nhưng chắc chỉ là khen xã giao thôi. Tranh của tôi còn kém lắm. 言い{訳|わけ} (bào chữa) và お{詫|わ}び (xin lỗi) không phải là lời khen; 本音 (lời thật lòng) mâu thuẫn với vế sau わたしの絵は、まだまだだ.",
+        "points": 1,
+        "tags": ["n3-unit-09", "jlpt:n3", "contextual"]
+      },
+      {
+        "id": "u09-para-seki",
+        "type": "choice",
+        "instruction": "問題４　＿＿＿に意味が最も近いものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "申し{訳|わけ}ございません。田中は今、[[席を外しております]]。",
+        "options": [
+          "会社をやめております",
+          "今日は休んでおります",
+          "新しい席に{移|うつ}っております",
+          "少しの間、自分の席におりません"
+        ],
+        "answer": [3],
+        "explain": "席を外す: rời chỗ một lúc = 少しの間、自分の席にいない. Câu: Xin lỗi, Tanaka hiện không có ở bàn. (Khi nói với người ngoài công ty, gọi người trong công ty mình, kể cả cấp trên, bằng họ trơn: 田中は.) 会社をやめている là đã nghỉ việc; 今日は休んでいる là nghỉ cả ngày; 新しい席に{移|うつ}っている là đã chuyển sang chỗ ngồi khác. 席を外す chỉ là vắng mặt một lúc rồi sẽ quay lại.",
+        "points": 1,
+        "tags": ["n3-unit-09", "jlpt:n3", "paraphrase"]
+      },
+      {
+        "id": "u09-para-toomawashi",
+        "type": "choice",
+        "instruction": "問題４　＿＿＿に意味が最も近いものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "山田さんは、パーティーの{誘|さそ}いを[[遠回しに断った]]。",
+        "options": ["大きな声で断った", "はっきり言わないで断った", "何度も断った", "すぐに断った"],
+        "answer": [1],
+        "explain": "遠回し（とおまわし）に: vòng vo, gián tiếp = はっきり言わないで. Câu: Anh Yamada đã từ chối lời mời dự tiệc một cách khéo léo, không nói thẳng. 大きな声で là nói to; 何度も là nhiều lần; すぐに là ngay lập tức. Ba cách này không nói đến việc nói vòng vo.",
+        "points": 1,
+        "tags": ["n3-unit-09", "jlpt:n3", "paraphrase"]
+      },
+      {
+        "id": "u09-para-shikyuu",
+        "type": "choice",
+        "instruction": "問題４　＿＿＿に意味が最も近いものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "このメールを読んだら、[[{至急|しきゅう}]]ご{連絡|れんらく}ください。",
+        "options": ["できるだけ早く", "時間があるときに", "必ず電話で", "一度だけ"],
+        "answer": [0],
+        "explain": "{至急|しきゅう}（しきゅう）: khẩn cấp, gấp = できるだけ早く. Câu: Đọc email này xong, xin hãy liên lạc ngay. 時間があるときに (khi rảnh) ngược nghĩa; 必ず電話で nói về cách liên lạc; 一度だけ nói về số lần. Không cái nào nói đến sự gấp gáp.",
+        "points": 1,
+        "tags": ["n3-unit-09", "jlpt:n3", "paraphrase"]
+      },
+      {
+        "id": "u09-para-reigitadashii",
+        "type": "choice",
+        "instruction": "問題４　＿＿＿に意味が最も近いものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "新しく入った山本さんは、とても[[{礼儀|れいぎ}正しい]]人だ。",
+        "options": [
+          "だれにでも{厳|きび}しい",
+          "仕事がとても速い",
+          "あいさつや{言葉遣|ことばづか}いがきちんとしている",
+          "よく{冗談|じょうだん}を言う"
+        ],
+        "answer": [2],
+        "explain": "{礼儀|れいぎ}正しい（れいぎただしい）: lễ phép = あいさつや{言葉遣|ことばづか}いがきちんとしている (chào hỏi, ăn nói đàng hoàng). Câu: Anh Yamamoto mới vào là người rất lễ phép. だれにでも{厳|きび}しい là nghiêm khắc với mọi người; 仕事が速い là làm việc nhanh; よく{冗談|じょうだん}を言う là hay đùa. Các tính chất đó không liên quan đến phép lịch sự.",
+        "points": 1,
+        "tags": ["n3-unit-09", "jlpt:n3", "paraphrase"]
+      },
+      {
+        "id": "u09-usage-gokai",
+        "type": "choice",
+        "instruction": "問題５　つぎのことばの使い方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "誤解",
+        "options": [
+          "テストで[[誤解]]が三つあって、満点が取れなかった。",
+          "説明が足りなかったせいで、お客様に[[誤解]]されてしまった。",
+          "道を[[誤解]]して、駅まで遠回りしてしまった。",
+          "このパソコンは[[誤解]]していて、動かない。"
+        ],
+        "answer": [1],
+        "explain": "誤解（ごかい）: hiểu lầm ý người khác. Câu đúng: Vì giải thích chưa đủ nên tôi đã bị khách hàng hiểu lầm. Câu sai trong bài kiểm tra là 間違い／誤り; đi nhầm đường là 道を間違えて; máy tính hỏng là {壊|こわ}れていて.",
+        "points": 1,
+        "tags": ["n3-unit-09", "jlpt:n3", "usage"]
+      },
+      {
+        "id": "u09-usage-yuzuru",
+        "type": "choice",
+        "instruction": "問題５　つぎのことばの使い方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "{譲|ゆず}る",
+        "options": [
+          "バスで、赤ちゃんを連れた女の人に席を[[{譲|ゆず}った]]。",
+          "友達に本を[[{譲|ゆず}って]]、来週返してもらう約束をした。",
+          "先生の話をよく[[{譲|ゆず}って]]、ノートに書いた。",
+          "毎朝、犬を[[{譲|ゆず}って]]、近くの公園を散歩している。"
+        ],
+        "answer": [0],
+        "explain": "{譲|ゆず}る（ゆずる）: nhường, nhượng lại cho người khác. Câu đúng: Trên xe buýt, tôi nhường ghế cho một phụ nữ dắt theo em bé. Cho bạn mượn sách rồi lấy lại là 貸して ({譲|ゆず}る là cho hẳn, không lấy lại); nghe kỹ lời thầy là 聞いて; dắt chó đi dạo là 連れて.",
+        "points": 1,
+        "tags": ["n3-unit-09", "jlpt:n3", "usage"]
+      },
+      {
+        "id": "u09-usage-kimazui",
+        "type": "choice",
+        "instruction": "問題５　つぎのことばの使い方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "気まずい",
+        "options": [
+          "この料理は{塩|しお}が多すぎて、[[気まずい]]。",
+          "今日は天気が[[気まずくて]]、雨が降りそうだ。",
+          "熱があって、朝から体が[[気まずい]]。",
+          "けんかをした次の日、教室で彼と会って、[[気まずかった]]。"
+        ],
+        "answer": [3],
+        "explain": "気まずい: ngượng ngùng, khó xử giữa hai người. Câu đúng: Hôm sau trận cãi nhau, gặp cậu ấy ở lớp thấy ngượng ghê. Món ăn nhiều muối là しょっぱい／まずい; trời xấu là 天気が悪くて; người mệt vì sốt là だるい.",
+        "points": 1,
+        "tags": ["n3-unit-09", "jlpt:n3", "usage"]
+      },
+      {
+        "id": "u09-usage-tsuujiru",
+        "type": "choice",
+        "instruction": "問題５　つぎのことばの使い方として最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "通じる",
+        "options": [
+          "彼は毎日ジムに[[通じて]]、体をきたえている。",
+          "テストの答えが全部[[通じて]]、満点だった。",
+          "旅行中、英語がなかなか[[通じなくて]]困った。",
+          "雨がやんで、やっと空が[[通じた]]。"
+        ],
+        "answer": [2],
+        "explain": "通じる: (lời nói) được hiểu; (điện thoại, đường) thông. Câu đúng: Trong chuyến du lịch, tiếng Anh mãi không được hiểu nên tôi rất khổ sở. Đi tập đều đặn ở phòng gym là ジムに通って; đáp án đúng hết là 合っていて; trời quang là 空が晴れた.",
+        "points": 1,
+        "tags": ["n3-unit-09", "jlpt:n3", "usage"]
+      },
+      {
+        "id": "u09-grammar-humbly-do",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "それでは、会議の資料について、わたしから説明（　　）。",
+        "options": ["していただきます", "なさいます", "させていただきます", "してくださいます"],
+        "answer": [2],
+        "explain": "Câu: Sau đây, tôi xin phép được trình bày về tài liệu cuộc họp. わたしから cho thấy người nói tự giải thích, nên dùng 説明させていただきます (khiêm nhường, thông báo việc mình sẽ làm). していただきます là để người khác giải thích cho mình; なさいます là tôn kính ngữ, không dùng cho hành động của mình; してくださいます là người khác làm cho mình. Cả ba đều mâu thuẫn với わたしから.",
+        "points": 1,
+        "tags": ["n3-unit-09", "jlpt:n3", "grammar-form", "grammar:humbly-do"]
+      },
+      {
+        "id": "u09-grammar-receive-favour",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "本日は、雨の中ご来店（　　）、まことにありがとうございます。",
+        "options": ["いただき", "いたし", "して", "させ"],
+        "answer": [0],
+        "explain": "Câu: Hôm nay trời mưa mà quý khách vẫn đến cửa hàng, chúng tôi thật sự cảm ơn. ご + N + いただき、ありがとうございます: cảm ơn khách đã làm gì cho mình. ご来店いたし và ご来店して là dạng khiêm nhường ご〜する, dùng cho hành động của chính người nói, trong khi người đến cửa hàng là khách; ご来店させ không có nghĩa (ご không đi với thể sai khiến như vậy).",
+        "points": 1,
+        "tags": ["n3-unit-09", "jlpt:n3", "grammar-form", "grammar:receive-favour"]
+      },
+      {
+        "id": "u09-grammar-honorific-state",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "部長、さくら商事の木村様が、受付で（　　）。",
+        "options": [
+          "お待ちしております",
+          "お待たせしております",
+          "待たせていただきます",
+          "お待ちです"
+        ],
+        "answer": [3],
+        "explain": "Câu: Thưa trưởng phòng, ông Kimura bên công ty Sakura đang đợi ở quầy lễ tân ạ. Chủ ngữ là khách (木村様が) nên dùng tôn kính ngữ お待ちです (= 待っていらっしゃいます). お待ちしております là khiêm nhường, chỉ dùng khi mình chờ khách; お待たせしております là mình đang để người khác phải chờ (câu xin lỗi của người nói); 待たせていただきます là mình xin phép chờ. Ba cách đó đều sai chủ ngữ.",
+        "points": 1,
+        "tags": ["n3-unit-09", "jlpt:n3", "grammar-form", "grammar:honorific-state"]
+      },
+      {
+        "id": "u09-grammar-casual-tte",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "「ねえ、さっき山田さんから電話があったよ。少し遅れる（　　）。」「分かった。ありがとう。」",
+        "options": ["ために", "って", "ばかり", "ほど"],
+        "answer": [1],
+        "explain": "Câu: 「Này, lúc nãy anh Yamada gọi điện đấy. Anh ấy nhắn là sẽ đến muộn một chút.」「Ừ, cảm ơn nhé.」 Cuối câu, って truyền lại điều vừa nghe (= と言っていた). 遅れるために (để mà muộn) chỉ mục đích, không kết thúc được câu nhắn lại; 遅れるばかり là \"chỉ toàn muộn thêm\"; ほど cần vế so sánh theo sau. Cả ba đều không kết thúc câu nhắn lại.",
+        "points": 1,
+        "tags": ["n3-unit-09", "jlpt:n3", "grammar-form", "grammar:casual-tte"]
+      },
+      {
+        "id": "u09-grammar-hearsay-toka",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "林さんは、子どもが熱を出した（　　）、今日は午後から休みだ。",
+        "options": ["とかで", "ように", "くせに", "ところで"],
+        "answer": [0],
+        "explain": "Câu: Nghe đâu con chị Hayashi bị sốt nên hôm nay chị ấy nghỉ từ buổi chiều. 〜とかで: nghe nói vì … nên … (người nói chỉ nghe lại, không chắc chi tiết); vế sau là kết quả của lý do đó. ように ở đây nghĩa là “giống như / như đã …” (熱を出したように: như thể đã sốt), không nêu lý do; くせに (vậy mà còn …) cần hai việc trái ngược và ý trách người làm, còn con sốt nên mẹ nghỉ là chuyện hợp lẽ; 〜たところで nghĩa là “dù có … thì cũng (vô ích)”, không hợp với vế sau là việc nghỉ làm.",
+        "points": 1,
+        "tags": ["n3-unit-09", "jlpt:n3", "grammar-form", "grammar:hearsay-toka"]
+      },
+      {
+        "id": "u09-grammar-they-say",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "天気予報によると、あしたは大雪になる（　　）。",
+        "options": ["ところだ", "ものだ", "ということだ", "べきだ"],
+        "answer": [2],
+        "explain": "Câu: Theo dự báo thời tiết, nghe nói ngày mai tuyết rơi dày. 〜によると đòi hỏi kết câu bằng dạng truyền đạt lại: ということだ (cũng có thể そうだ, nhưng không có trong lựa chọn). ところだ (sắp …, đang …) và ものだ (lẽ thường) không phải dạng nghe nói; べきだ (nên) không dùng cho thời tiết.",
+        "points": 1,
+        "tags": ["n3-unit-09", "jlpt:n3", "grammar-form", "grammar:they-say"]
+      },
+      {
+        "id": "u09-grammar-message-relay",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "（伝言メモ）田中部長へ　木村様からお電話がありました。会議を３時からに変えてほしい（　　）。",
+        "options": ["ことにします", "とのことです", "ところです", "ようにします"],
+        "answer": [1],
+        "explain": "Câu: (Giấy nhắn) Gửi trưởng phòng Tanaka. Ông Kimura gọi điện, nhắn là muốn đổi cuộc họp sang 3 giờ. Nhắn lại lời của người khác trong giấy nhắn, dùng とのことです. ことにします là quyết định của người viết; 変えてほしいところです (〜てほしいところだ) là mong muốn của chính người viết; ようにします là cố gắng làm. Ba cách này biến ý muốn của ông Kimura thành việc của người viết.",
+        "points": 1,
+        "tags": ["n3-unit-09", "jlpt:n3", "grammar-form", "grammar:message-relay"]
+      },
+      {
+        "id": "u09-grammar-meaning-of",
+        "type": "choice",
+        "instruction": "問題１　つぎの文の（　　）に入れるのに最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "「御社」（　　）、話している相手の会社をていねいに言う言葉です。",
+        "options": ["というより", "といっても", "とすれば", "というのは"],
+        "answer": [3],
+        "explain": "Câu: 「Onsha」 là từ dùng để gọi một cách lịch sự công ty của người mình đang nói chuyện. N + というのは … 言葉です: định nghĩa ý nghĩa một từ. というより (nói đúng hơn là) cần một cách nói khác để so; といっても (tuy nói là … nhưng) cần vế trái ý; とすれば (nếu cho là …) là giả định. Không cái nào dùng để định nghĩa.",
+        "points": 1,
+        "tags": ["n3-unit-09", "jlpt:n3", "grammar-form", "grammar:meaning-of"]
+      },
+      {
+        "id": "u09-comp-receive-favour",
+        "type": "choice",
+        "instruction": "問題２　つぎの文の＿★＿に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "本日は、＿＿＿＿ ＿＿＿＿ ＿★＿ ＿＿＿＿、ありがとうございました。",
+        "options": ["お忙しい", "ところ", "ご参加", "いただき"],
+        "answer": [2],
+        "explain": "Câu đúng: 本日は、お忙しいところご参加いただき、ありがとうございました。（Hôm nay, cảm ơn quý vị đã bớt chút thời gian bận rộn đến tham gia.） Thứ tự: お忙しい → ところ → ご参加 → いただき; ô ★ là ご参加. お忙しいところ là cụm cố định (trong lúc bận rộn), ご参加いただき (ご + 参加 + いただく) đứng ngay trước 、ありがとう.",
+        "points": 1,
+        "tags": ["n3-unit-09", "jlpt:n3", "composition", "grammar:receive-favour"]
+      },
+      {
+        "id": "u09-comp-humbly-do",
+        "type": "choice",
+        "instruction": "問題２　つぎの文の＿★＿に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "それでは、＿＿＿＿ ＿＿＿＿ ＿★＿ ＿＿＿＿いただきます。",
+        "options": ["新しい", "説明", "計画について", "させて"],
+        "answer": [1],
+        "explain": "Câu đúng: それでは、新しい計画について説明させていただきます。（Sau đây, tôi xin phép trình bày về kế hoạch mới.） Thứ tự: 新しい → 計画について → 説明 → させて; ô ★ là 説明. 新しい bổ nghĩa cho 計画, và 説明させて phải đứng liền trước いただきます.",
+        "points": 1,
+        "tags": ["n3-unit-09", "jlpt:n3", "composition", "grammar:humbly-do"]
+      },
+      {
+        "id": "u09-comp-message-relay",
+        "type": "choice",
+        "instruction": "問題２　つぎの文の＿★＿に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "田中さんから電話があって、＿＿＿＿ ＿＿＿＿ ＿★＿ ＿＿＿＿とのことです。",
+        "options": ["電車が", "止まって", "少し遅れる", "いるので"],
+        "answer": [3],
+        "explain": "Câu đúng: 田中さんから電話があって、電車が止まっているので少し遅れるとのことです。（Anh Tanaka gọi điện, nhắn là tàu đang dừng nên sẽ đến muộn một chút.） Thứ tự: 電車が → 止まって → いるので → 少し遅れる; ô ★ là いるので. 止まって＋いる thành 止まっている, ので nối lý do, và 少し遅れる là nội dung đứng ngay trước とのことです.",
+        "points": 1,
+        "tags": ["n3-unit-09", "jlpt:n3", "composition", "grammar:message-relay"]
+      },
+      {
+        "id": "u09-comp-meaning-of",
+        "type": "choice",
+        "instruction": "問題２　つぎの文の＿★＿に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "prompt": "＿＿＿＿ ＿＿＿＿ ＿★＿ ＿＿＿＿、少しの間、自分の席にいないという意味だ。",
+        "options": ["という", "席を", "外す", "のは"],
+        "answer": [0],
+        "explain": "Câu đúng: 席を外すというのは、少しの間、自分の席にいないという意味だ。（\"Seki o hazusu\" nghĩa là vắng mặt ở chỗ ngồi của mình một lúc.） Thứ tự: 席を → 外す → という → のは; ô ★ là という. 席を là tân ngữ của 外す, và という＋のは thành というのは để nêu từ cần giải thích.",
+        "points": 1,
+        "tags": ["n3-unit-09", "jlpt:n3", "composition", "grammar:meaning-of"]
+      },
+      {
+        "id": "u09-tg-sokode",
+        "type": "choice",
+        "instruction": "問題３　つぎの{文章|ぶんしょう}を読んで、{文章|ぶんしょう}全体の内容を考えて、［　］の中に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "passage": "下の{文章|ぶんしょう}は、留学生が書いた作文です。\n\n「すみません」は「ありがとう」？\nチャン・ミン・トゥアン\n\n　日本に来たばかりのころ、電車でおばあさんに席を{譲|ゆず}ったら、「すみません」と言われた。わたしは何も悪いことはしていないのに、どうして{謝|あやま}るのだろうと不思議に思った。\n　［ 1 ］、日本語の先生に聞いてみた。先生によると、このときの「すみません」は、{謝|あやま}っているのではなく、{感謝|かんしゃ}の気持ちを表している［ 2 ］。相手に手間をかけて申し{訳|わけ}ないという気持ちと、ありがたいという気持ちが、一つの言葉に入っているのだ。\n　今では、わたしも「すみません」を、お礼の言葉としても使っている。",
+        "prompt": "［ 1 ］",
+        "options": ["ところが", "そこで", "つまり", "たとえば"],
+        "answer": [1],
+        "explain": "Trước chỗ trống: Tuấn thấy lạ vì sao bà cụ lại xin lỗi. Sau chỗ trống: Tuấn đi hỏi cô giáo. Vì có thắc mắc nên làm một việc để giải quyết, dùng そこで (vì vậy, thế là). ところが (thế nhưng) cần một kết quả trái với dự đoán; つまり (tức là) dùng để nói lại ý trước bằng cách khác; たとえば (ví dụ) phải đưa ví dụ cho ý trước. Việc đi hỏi cô giáo không phải là những điều đó.",
+        "points": 1,
+        "tags": ["n3-unit-09", "jlpt:n3", "text-grammar"]
+      },
+      {
+        "id": "u09-tg-toiukotoda",
+        "type": "choice",
+        "instruction": "問題３　つぎの{文章|ぶんしょう}を読んで、{文章|ぶんしょう}全体の内容を考えて、［　］の中に入る最もよいものを、１・２・３・４から一つえらびなさい。",
+        "passage": "下の{文章|ぶんしょう}は、留学生が書いた作文です。\n\n「すみません」は「ありがとう」？\nチャン・ミン・トゥアン\n\n　日本に来たばかりのころ、電車でおばあさんに席を{譲|ゆず}ったら、「すみません」と言われた。わたしは何も悪いことはしていないのに、どうして{謝|あやま}るのだろうと不思議に思った。\n　［ 1 ］、日本語の先生に聞いてみた。先生によると、このときの「すみません」は、{謝|あやま}っているのではなく、{感謝|かんしゃ}の気持ちを表している［ 2 ］。相手に手間をかけて申し{訳|わけ}ないという気持ちと、ありがたいという気持ちが、一つの言葉に入っているのだ。\n　今では、わたしも「すみません」を、お礼の言葉としても使っている。",
+        "prompt": "［ 2 ］",
+        "options": ["というのは", "ところだ", "ばかりだ", "ということだ"],
+        "answer": [3],
+        "explain": "Câu: Theo cô giáo, câu 「すみません」 lúc ấy không phải là xin lỗi mà thể hiện lòng biết ơn. 先生によると đòi hỏi cuối câu là dạng truyền đạt lại: ということだ. というのは dùng để nêu từ cần giải thích hoặc mở đầu câu giải thích lý do, không đứng cuối câu; ところだ (đang, sắp) và ばかりだ (chỉ toàn) không phải dạng nghe nói và không hợp với によると.",
+        "points": 1,
+        "tags": ["n3-unit-09", "jlpt:n3", "text-grammar"]
+      },
+      {
+        "id": "u09-read-apology",
+        "type": "choice",
+        "instruction": "問題４　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（ネットショップから、グエン・ランさんに{届|とど}いたメールです。）\n\n件名：【お{詫|わ}び】ご注文の商品のお{届|とど}けについて\n\nグエン・ラン様\nいつも「みどりマート」をご利用いただき、ありがとうございます。\n１月８日（金）にご注文いただいた電気ケトルですが、大雪のため、お{届|とど}けが遅れております。ご{迷惑|めいわく}をおかけして、大変申し{訳|わけ}ございません。\n新しいお{届|とど}け日は、１月１５日（金）です。お{届|とど}けの時間{帯|たい}（午後２時〜４時）とお支払い方法は、ご注文のときと変わりません。\nお{詫|わ}びとして、次回のお買い物で使える５００円のクーポンを送らせていただきます。\nキャンセルをご{希望|きぼう}の場合は、１月１３日（水）までに、このメールにご返信ください。\nみどりマート　お客様係　山口",
+        "prompt": "このメールの内容と合うものはどれか。",
+        "options": [
+          "商品が{届|とど}く時間{帯|たい}は、注文したときと同じだ。",
+          "今回の商品の代金が、５００円安くなる。",
+          "キャンセルしたいときは、１月１５日までに{連絡|れんらく}する。",
+          "支払い方法を、もう一度選ばなければならない。"
+        ],
+        "answer": [0],
+        "explain": "「お{届|とど}けの時間{帯|たい}（午後２時〜４時）とお支払い方法は、ご注文のときと変わりません」→ chỉ ngày giao thay đổi (sang thứ Sáu 15/1), khung giờ và cách thanh toán giữ nguyên. Phiếu giảm 500 yên dùng cho lần mua sau (次回のお買い物で), không giảm giá đơn hàng này; muốn hủy phải trả lời email trước thứ Tư 13/1, còn 15/1 là ngày giao mới; cách thanh toán không phải chọn lại.",
+        "points": 1,
+        "tags": ["n3-unit-09", "jlpt:n3", "short-reading"]
+      },
+      {
+        "id": "u09-read-memo",
+        "type": "choice",
+        "instruction": "問題４　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（会社で、田中部長の{机|つくえ}の上に置いてあったメモです。）\n\n田中部長へ　　１２月１５日（火）１０：２０\nさくら商事の木村様からお電話がありました。\n・あした（１６日）の打ち合わせは、予定どおり午後２時からとのことです。\n・場所は、さくら商事の３{階|がい}の会議室から、５{階|かい}の会議室に変わったそうです。\n・新しい{見積書|みつもりしょ}を一部、持ってきてほしいとのことです。\n・今日中に、木村様の{携帯|けいたい}電話に{折|お}り{返|かえ}しお電話をお願いします。番号は、いただいた{名刺|めいし}にあるそうです。\n受けた人：リン",
+        "prompt": "田中部長がしなければならないことは何か。",
+        "options": [
+          "あしたの朝、{見積書|みつもりしょ}を木村様にメールで送る。",
+          "打ち合わせの時間が変わったことを、木村様に知らせる。",
+          "今日のうちに、木村様に電話をかける。",
+          "さくら商事の５{階|かい}の会議室を予約する。"
+        ],
+        "answer": [2],
+        "explain": "「今日中に、木村様の{携帯|けいたい}電話に{折|お}り{返|かえ}しお電話をお願いします」→ phải gọi lại cho ông Kimura trong hôm nay. Báo giá mới thì mang theo một bản đến buổi họp (持ってきてほしい), không gửi email; giờ họp vẫn là 2 giờ chiều như dự định (予定どおり), chỉ có phòng họp đổi từ tầng 3 lên tầng 5; phòng họp là của công ty Sakura, Tanaka không cần đặt.",
+        "points": 1,
+        "tags": ["n3-unit-09", "jlpt:n3", "short-reading"]
+      },
+      {
+        "id": "u09-read-train",
+        "type": "choice",
+        "instruction": "問題４　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（新聞の「くらし」のページにあった記事です。）\n\n電車の中の電話は、なぜ{迷惑|めいわく}？\n　日本の電車では、「車内での通話はご{遠慮|えんりょ}ください」という放送がよく流れる。友達{同士|どうし}のおしゃべりはいいのに、なぜ電話はだめなのかと、不思議に思う外国人も多いという。\n　理由の一つは、電話では{片方|かたほう}の声しか聞こえないことだ。話の半分しか分からないと、人はかえってその声が気になってしまう。また、電話の相手には{周|まわ}りの様子が見えないので、つい声が大きくなりやすい。\n　一方、メッセージを送ることは、問題ないとされている。",
+        "prompt": "記事によると、電車の中の電話が{迷惑|めいわく}だと思われる理由の一つは何か。",
+        "options": [
+          "電話の呼び出し音が、車内の放送より大きいから",
+          "話の半分しか聞こえないので、かえって気になるから",
+          "友達{同士|どうし}のおしゃべりより、話す時間が長いから",
+          "電話の相手に、車内の放送が聞こえてしまうから"
+        ],
+        "answer": [1],
+        "explain": "「電話では{片方|かたほう}の声しか聞こえない」「話の半分しか分からないと、人はかえってその声が気になってしまう」→ chỉ nghe được nửa câu chuyện nên người xung quanh càng để ý. Bài không nói chuông điện thoại to hơn thông báo, không so sánh độ dài cuộc nói chuyện, và không nói người ở đầu dây bên kia nghe thấy thông báo trên tàu (bài nói người đó không thấy tình hình xung quanh nên người gọi dễ nói to).",
+        "points": 1,
+        "tags": ["n3-unit-09", "jlpt:n3", "short-reading"]
+      },
+      {
+        "id": "u09-read-daijoubu-reason",
+        "type": "choice",
+        "instruction": "問題５　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（ベトナム{出身|しゅっしん}の会社員、ホアさんが書いた{文章|ぶんしょう}です。）\n\n「{大丈夫|だいじょうぶ}です」のむずかしさ\n\n　日本の会社で働き始めて半年ほどたったころ、こんなことがあった。会議の前、{先輩|せんぱい}の中村さんが「資料、コピーしておこうか」と言ってくれた。わたしは「{大丈夫|だいじょうぶ}です」と答えた。「ありがとうございます、お願いします」という意味のつもりだった。\n　ところが、①[[会議が始まっても、資料はなかった]]。中村さんは、わたしが自分でコピーすると思っていたのだ。わたしも困ったが、中村さんも申し{訳|わけ}なさそうな顔をしていた。\n　あとで日本人の{同僚|どうりょう}に聞くと、「{大丈夫|だいじょうぶ}です」は、ていねいに断るときにもよく使うということだった。同じ言葉でも、聞く人によって、「はい」にも「いいえ」にも聞こえるのだ。\n　それ以来、わたしは、はっきり伝えたいときは「お願いします」や「{結構|けっこう}です。自分でします」のように、言い方を変えるようにしている。そして、相手の{表情|ひょうじょう}を見て、本当に伝わったかどうか確かめるようにしている。",
+        "prompt": "①のようになったのはなぜか。",
+        "options": [
+          "中村さんが、資料をコピーするのを忘れてしまったから",
+          "ホアさんが、会議の時間を{勘違|かんちが}いしていたから",
+          "ホアさんが、資料は自分でコピーすると中村さんに言ったから",
+          "中村さんが、ホアさんの「{大丈夫|だいじょうぶ}です」を断りの意味だと思ったから"
+        ],
+        "answer": [3],
+        "explain": "Ngay sau ①: 「中村さんは、わたしが自分でコピーすると思っていたのだ」, và đoạn sau giải thích 「{大丈夫|だいじょうぶ}です」 cũng dùng khi từ chối lịch sự → anh Nakamura hiểu 「{大丈夫|だいじょうぶ}です」 là lời từ chối. Anh Nakamura không quên mà hiểu khác ý; bài không nói Hòa nhầm giờ họp; Hòa chỉ nói 「{大丈夫|だいじょうぶ}です」, không hề nói sẽ tự photo.",
+        "points": 1,
+        "tags": ["n3-unit-09", "jlpt:n3", "mid-reading"]
+      },
+      {
+        "id": "u09-read-daijoubu-main",
+        "type": "choice",
+        "instruction": "問題５　つぎの{文章|ぶんしょう}を読んで、質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "（ベトナム{出身|しゅっしん}の会社員、ホアさんが書いた{文章|ぶんしょう}です。）\n\n「{大丈夫|だいじょうぶ}です」のむずかしさ\n\n　日本の会社で働き始めて半年ほどたったころ、こんなことがあった。会議の前、{先輩|せんぱい}の中村さんが「資料、コピーしておこうか」と言ってくれた。わたしは「{大丈夫|だいじょうぶ}です」と答えた。「ありがとうございます、お願いします」という意味のつもりだった。\n　ところが、①[[会議が始まっても、資料はなかった]]。中村さんは、わたしが自分でコピーすると思っていたのだ。わたしも困ったが、中村さんも申し{訳|わけ}なさそうな顔をしていた。\n　あとで日本人の{同僚|どうりょう}に聞くと、「{大丈夫|だいじょうぶ}です」は、ていねいに断るときにもよく使うということだった。同じ言葉でも、聞く人によって、「はい」にも「いいえ」にも聞こえるのだ。\n　それ以来、わたしは、はっきり伝えたいときは「お願いします」や「{結構|けっこう}です。自分でします」のように、言い方を変えるようにしている。そして、相手の{表情|ひょうじょう}を見て、本当に伝わったかどうか確かめるようにしている。",
+        "prompt": "この{文章|ぶんしょう}で{筆者|ひっしゃ}が一番言いたいことは何か。",
+        "options": [
+          "大事なことを伝えるときは、誤解されにくい言い方を選んで、相手に伝わったか確かめたほうがいい。",
+          "「{大丈夫|だいじょうぶ}です」は失礼な言葉なので、仕事では使わないほうがいい。",
+          "{先輩|せんぱい}に仕事を頼むと誤解が起きやすいので、自分でしたほうがいい。",
+          "日本人は本音を言わないので、相手の言葉を信じないほうがいい。"
+        ],
+        "answer": [0],
+        "explain": "Đoạn cuối: khi muốn nói rõ thì đổi cách nói (「お願いします」, 「{結構|けっこう}です。自分でします」) và nhìn nét mặt người kia để chắc ý đã truyền đạt được. Bài không nói 「{大丈夫|だいじょうぶ}です」 là thất lễ, chỉ nói nó có hai nghĩa; bài không khuyên tự làm hết thay vì nhờ đàn anh; bài cũng không nói người Nhật không nói thật lòng.",
+        "points": 1,
+        "tags": ["n3-unit-09", "jlpt:n3", "mid-reading"]
+      },
+      {
+        "id": "u09-read-support-color",
+        "type": "choice",
+        "instruction": "問題７　つぎのページは、オンラインストアのお問い合わせ窓口の{案内|あんない}である。これを読んで、下の質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "ひまわり{電器|でんき}オンラインストア　お問い合わせ窓口のご{案内|あんない}\n■ 電話（お客様センター）：受付 平日　9:00〜18:00　返事 その場で　できること：注文の変更・キャンセル、返品の相談\n■ チャット：受付 毎日　9:00〜21:00　返事 その場で　できること：注文の変更（色・サイズ・数）、商品についての質問\n■ メール：受付 24時間　返事 2{営業日|えいぎょうび}以内　できること：すべてのお問い合わせ\n■ 注文{履歴|りれき}ページ：受付 24時間　返事 なし（自分で手続き）　できること：注文のキャンセル、お{届|とど}け日の変更\n\n・注文の変更とキャンセルは、商品の発送前までです。発送のあとは、返品の手続きになります。\n・チャットでは、注文のキャンセルはできません。\n・注文{履歴|りれき}ページでは、色・サイズ・数の変更はできません。\n・「{営業日|えいぎょうび}」は、土曜・日曜・{祝日|しゅくじつ}と年末年始（12月29日〜1月3日）を除く日です。",
+        "prompt": "アンさんは、土曜日の夜８時に、注文したドライヤーの色を変えたいと思った。商品はまだ発送されていない。その日のうちに変更するには、どうすればいいか。",
+        "options": [
+          "お客様センターに電話する。",
+          "メールで{連絡|れんらく}する。",
+          "チャットで{連絡|れんらく}する。",
+          "注文{履歴|りれき}ページで変更する。"
+        ],
+        "answer": [2],
+        "explain": "Đổi màu là 注文の変更（色）. Tối thứ Bảy 8 giờ: điện thoại chỉ nhận ngày thường 9:00–18:00; email trả lời trong 2 ngày làm việc, mà thứ Bảy, Chủ nhật không tính, nên không xong trong ngày; trang lịch sử đơn hàng không đổi được màu, cỡ, số lượng. Chat mở hằng ngày 9:00–21:00, đổi được màu và trả lời ngay, nên An chọn chat.",
+        "points": 1,
+        "tags": ["n3-unit-09", "jlpt:n3", "info-search"]
+      },
+      {
+        "id": "u09-read-support-cancel",
+        "type": "choice",
+        "instruction": "問題７　つぎのページは、オンラインストアのお問い合わせ窓口の{案内|あんない}である。これを読んで、下の質問に答えなさい。答えは、１・２・３・４から最もよいものを一つえらびなさい。",
+        "passage": "ひまわり{電器|でんき}オンラインストア　お問い合わせ窓口のご{案内|あんない}\n■ 電話（お客様センター）：受付 平日　9:00〜18:00　返事 その場で　できること：注文の変更・キャンセル、返品の相談\n■ チャット：受付 毎日　9:00〜21:00　返事 その場で　できること：注文の変更（色・サイズ・数）、商品についての質問\n■ メール：受付 24時間　返事 2{営業日|えいぎょうび}以内　できること：すべてのお問い合わせ\n■ 注文{履歴|りれき}ページ：受付 24時間　返事 なし（自分で手続き）　できること：注文のキャンセル、お{届|とど}け日の変更\n\n・注文の変更とキャンセルは、商品の発送前までです。発送のあとは、返品の手続きになります。\n・チャットでは、注文のキャンセルはできません。\n・注文{履歴|りれき}ページでは、色・サイズ・数の変更はできません。\n・「{営業日|えいぎょうび}」は、土曜・日曜・{祝日|しゅくじつ}と年末年始（12月29日〜1月3日）を除く日です。",
+        "prompt": "ビンさんは、水曜日の夜１０時に、注文をキャンセルしたいと思った。商品はまだ発送されていない。いちばん早くキャンセルできる方法はどれか。",
+        "options": [
+          "すぐにチャットで{連絡|れんらく}する。",
+          "注文{履歴|りれき}ページで手続きする。",
+          "次の日の朝９時に、お客様センターに電話する。",
+          "メールで{連絡|れんらく}する。"
+        ],
+        "answer": [1],
+        "explain": "Trang lịch sử đơn hàng mở 24 giờ và tự hủy được đơn chưa gửi, nên Bình hủy được ngay lúc 10 giờ tối. Chat đã đóng lúc 21:00 và cũng không nhận hủy đơn; gọi điện 9 giờ sáng hôm sau thì hủy được nhưng muộn hơn; email trả lời trong vòng 2 ngày làm việc nên cũng chậm hơn.",
+        "points": 1,
+        "tags": ["n3-unit-09", "jlpt:n3", "info-search"]
+      },
+      {
+        "id": "n3-u09-l-01",
+        "prompt": "課題理解｜男の人は、部長への伝言をどうしますか。",
+        "explain": "Khách hàng nhắn muốn đổi cuộc họp ngày mai từ 2 giờ sang 4 giờ. Trưởng phòng hôm nay đi ra ngoài, không quay lại công ty nên để giấy nhắn trên bàn thì sáng mai mới đọc; đang họp với khách nên không nên gọi di động (電話はやめたほうがいいわ). Chị Mori bảo gửi email (メールで送っておいて) vì họp xong trưởng phòng sẽ xem. Đổi phòng họp và gọi lại cho khách thì để sau khi có trả lời của trưởng phòng. Đáp án 2.",
+        "points": 1,
+        "tags": ["n3-unit-09", "jlpt:n3", "listening-task"],
+        "audio": "36dd10fea08f5ea4df1d7f2292f2d825",
+        "transcript": "ナレーター：会社で、男の人と女の人が話しています。男の人は、部長への伝言をどうしますか。男：森さん、さっき、みなみ商事の大川様からお電話があって、あしたの打ち合わせを、２時から４時に変えていただけないかとのことでした。部長にお伝えしたいんですが……。女：部長、今日は外出で、会社には戻らないのよ。{机|つくえ}にメモを置いても、見るのはあしたの朝ね。男：じゃ、部長の{携帯|けいたい}に電話しましょうか。女：今はお客様と会議中だから、電話はやめたほうがいいわ。メールで送っておいて。会議が終わったら、見てくださるはずだから。男：分かりました。それから、会議室の予約も４時に変えておきましょうか。女：それは、部長のお返事を聞いてからにしましょう。４時は、部長のご都合が悪いかもしれないし。男：はい。じゃ、大川様への{折|お}り{返|かえ}しのお電話も、そのあとですね。女：ええ、お願いね。ナレーター：男の人は、部長への伝言をどうしますか。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": [
+          "メモに書いて、部長の{机|つくえ}に置く",
+          "部長にメールで送る",
+          "部長の{携帯|けいたい}に電話する",
+          "部長が会社に戻ってから話す"
+        ],
+        "answer": [1]
+      },
+      {
+        "id": "n3-u09-l-02",
+        "prompt": "ポイント理解｜女の人は、部長がどうして変な顔をしたと言っていますか。",
+        "explain": "Cô ấy không đến muộn (時間はちゃんと守ったよ) và có chào trưởng phòng. Vấn đề là câu chào: cô nói 「ご苦労さまでした」 với trưởng phòng vừa đi công tác về; đàn chị giải thích 「ご苦労さま」 thường là câu người trên nói với người dưới, với người trên nên nói 「お疲れさまでした」. Tức là cô đã dùng câu không dùng với người trên. Bài không nhắc chuyện cô không biết về chuyến công tác. Đáp án 3.",
+        "points": 1,
+        "tags": ["n3-unit-09", "jlpt:n3", "listening-point"],
+        "audio": "889a88c79bbc23790134ea82f0cf028c",
+        "transcript": "ナレーター：会社で、女の人と男の人が話しています。女の人は、部長がどうして変な顔をしたと言っていますか。女：きのう、部長に変な顔をされちゃった。男：え、どうして？会議に遅れたとか？女：ううん、時間はちゃんと守ったよ。部長が{出張|しゅっちょう}から戻ってきたから、「ご苦労さまでした」ってあいさつしたの。男：ああ、それか。女：あとで{先輩|せんぱい}が教えてくれたんだけど、「ご苦労さま」は、ふつう上の人が下の人に言う言葉なんだって。目上の人には、「お疲れさまでした」のほうがいいって。男：そうなんだ。でも、最近はあまり気にしない人も多いって聞くよ。女：うん。でも、これからは気をつけるよ。ナレーター：女の人は、部長がどうして変な顔をしたと言っていますか。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": [
+          "会議に遅れたから",
+          "部長にあいさつをしなかったから",
+          "目上の人に使わない言葉を使ったから",
+          "部長の{出張|しゅっちょう}のことを知らなかったから"
+        ],
+        "answer": [2]
+      },
+      {
+        "id": "n3-u09-l-03",
+        "prompt": "発話表現｜説明を聞いて、男の人が何と言うか、最もよいものを１から３の中から一つえらんでください。",
+        "explain": "Muốn ngồi vào chỗ trống mà người bên cạnh đang để túi xách, câu tự nhiên là hỏi chỗ đó có trống không: こちら、空いていますか (đáp án 1). こちらにお座りになりますか là hỏi người kia có định ngồi không, không nói lên ý mình muốn ngồi; こちらに座ってもらえますか là nhờ người kia ngồi vào chỗ đó, ngược ý.",
+        "points": 1,
+        "tags": ["n3-unit-09", "jlpt:n3", "listening-utterance"],
+        "audio": "fc1f4ca2e135d2e38233862790ca09b6",
+        "transcript": "ナレーター：電車の中で、男の人は空いている席に座りたいと思っています。でも、その席の上に、となりの人のかばんが置いてあります。何と言いますか。男：１、すみません、こちら、空いていますか。２、すみません、こちらにお座りになりますか。３、すみません、こちらに座ってもらえますか。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": ["1", "2", "3"],
+        "answer": [0]
+      },
+      {
+        "id": "n3-u09-l-04",
+        "prompt": "即時応答｜文を聞いて、最もよい返事を１から３の中から一つえらんでください。",
+        "explain": "Khách cảm ơn vì hôm trước đã giúp mình dù đang bận (お忙しいところ、ありがとうございました). Đáp lại lời cảm ơn một cách khiêm tốn: いえいえ、こちらこそ、ありがとうございました (đáp án 3). 本当に忙しかったんですよ hiểu lời khách theo nghĩa đen và than bận, thất lễ; またお忙しいときにどうぞ (lần sau lúc bận lại mời đến) vô nghĩa.",
+        "points": 1,
+        "tags": ["n3-unit-09", "jlpt:n3", "listening-response"],
+        "audio": "d4b2dbec6c33f96332a23eef32fbcf69",
+        "transcript": "女：先日は、お忙しいところ、いろいろ教えていただいて、ありがとうございました。男：１、ええ、あの日は本当に忙しかったんですよ。２、いえ、またお忙しいときにどうぞ。３、いえいえ、こちらこそ、ありがとうございました。",
+        "maxListens": null,
+        "type": "listen",
+        "responseType": "choice",
+        "options": ["1", "2", "3"],
+        "answer": [2]
+      }
+    ]
+  }
+}
