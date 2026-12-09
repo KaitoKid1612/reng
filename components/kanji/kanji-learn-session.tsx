@@ -133,8 +133,7 @@ export function KanjiLearnSession({
           </li>
         </ol>
         <p className="small muted">
-          Chữ {phase.index + 1} / {batch.length}: xem nét viết, đọc mẹo nhớ, nghe từ ví dụ rồi thử
-          viết.
+          Chữ {phase.index + 1} / {batch.length}
         </p>
         <div key={entry.kanji}>{studyViews[phase.index]}</div>
         <div className="kanji-learn-nav">

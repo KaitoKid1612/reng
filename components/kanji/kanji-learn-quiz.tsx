@@ -176,9 +176,6 @@ export function KanjiLearnQuiz({ questions, onFinish }: KanjiLearnQuizProps) {
             {isCorrect && state.queue.length === 1 ? "Xem kết quả" : "Câu tiếp"}
           </Button>
         )}
-        <p className="practice-keys-hint small muted">
-          Bàn phím: phím 1–4 để chọn, Enter để sang câu tiếp.
-        </p>
       </form>
     </div>
   );

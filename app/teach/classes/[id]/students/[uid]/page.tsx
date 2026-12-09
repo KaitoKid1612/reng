@@ -139,7 +139,6 @@ export default async function StudentDetailPage({ params, searchParams }: Studen
           <DailyStatTiles days={detail.dailyDays} today={toStudyDay(now)} />
           <section className="chart-panel" aria-labelledby="student-daily-chart">
             <h3 id="student-daily-chart">Điểm theo ngày</h3>
-            <p className="small muted">Bấm vào cột hoặc ô ngày để mở câu trả lời của ngày đó.</p>
             <DailyScoreChart
               days={detail.dailyDays}
               selectedDate={selectedDay?.date}

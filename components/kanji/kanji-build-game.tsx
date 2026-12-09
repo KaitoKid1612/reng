@@ -339,9 +339,6 @@ export function KanjiBuildGame({ rounds, strokes, learnHref }: KanjiBuildGamePro
           </>
         )}
       </div>
-      <p className="practice-keys-hint small muted">
-        Bàn phím: phím 1–6 để chọn mảnh, Enter để ghép hoặc sang câu tiếp.
-      </p>
     </section>
   );
 }

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { SubjectStudyNav } from "@/components/self-study/subject-study-nav";
 import { buttonVariants } from "@/components/ui/button";
 import { VocabPractice } from "@/components/vocab/vocab-practice";
-import { isVocabLevel, paperWording, VOCAB_LEVEL_LABELS, VOCAB_LEVELS } from "@/lib/jlpt-vocab";
+import { isVocabLevel, VOCAB_LEVEL_LABELS, VOCAB_LEVELS } from "@/lib/jlpt-vocab";
 import { VOCAB_LEVEL_DATA } from "@/lib/vocab-data";
 
 import type { Metadata } from "next";
@@ -48,12 +48,7 @@ export default async function JlptVocabPracticePage({ params, searchParams }: Pr
           <h1>
             Luyện từ vựng {label}: {group ? group.title : "tất cả chủ đề"}
           </h1>
-          <p>
-            Mặc định luyện như phần Từ vựng của đề, theo tỉ lệ của đề: chọn cách đọc chữ Hán (
-            <span lang="ja">{paperWording(level, "もんだい1")}</span>), điền từ vào câu (
-            <span lang="ja">{paperWording(level, "もんだい3")}</span>), chọn từ gần nghĩa (
-            <span lang="ja">{paperWording(level, "もんだい4")}</span>). {items.length} từ.
-          </p>
+          <p>{items.length} từ.</p>
         </div>
         <Link
           href={`/jlpt-vocab/${level}${group ? `#${group.id}` : ""}`}

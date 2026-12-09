@@ -119,28 +119,17 @@ export default async function NewLessonPage() {
       </nav>
       <section className="section-block" aria-labelledby="starter-lesson-title">
         <h2 id="starter-lesson-title">Bắt đầu từ bài mẫu Minna no Nihongo</h2>
-        <p className="small muted">
-          Reng tự biên soạn bài mẫu theo trình tự bài học của giáo trình (từ vựng, bảng đếm, mẫu
-          câu, hội thoại, luyện tập, câu hỏi), không chép nguyên văn sách. Bạn nhận một bản nháp
-          riêng để kiểm tra, sửa rồi xuất bản; học viên dùng sách của mình để đối chiếu.
-        </p>
         {renderStarters(MINNA_STARTERS)}
       </section>
       <section className="section-block" aria-labelledby="n4-review-title">
         <h2 id="n4-review-title">Tổng ôn ngữ pháp JLPT N4</h2>
         <p className="small muted">
-          Gom ngữ pháp N4 theo chủ đề để ôn và tra khi làm đề: bài 0 là bản đồ mọi mẫu, bài 1–8 giải
-          thích từng nhóm mẫu dễ nhầm, kèm ví dụ và câu luyện kiểu đề JLPT tự biên soạn. Thêm các
-          bài vào lớp ôn N4 để học viên mở được trang Tra ngữ pháp của lớp khi làm bài.
+          Thêm các bài vào lớp ôn N4 để học viên mở được trang Tra ngữ pháp của lớp khi làm bài.
         </p>
         {renderStarters(N4_REVIEW_STARTERS)}
       </section>
       <section className="section-block" aria-labelledby="n4-tips-title">
         <h2 id="n4-tips-title">Mẹo học và thi JLPT N4</h2>
-        <p className="small muted">
-          Cách làm đề, mẹo học kanji, từ vựng, ngữ pháp, đọc, nghe và lịch ôn trước ngày thi; mỗi
-          mẹo có ví dụ và câu luyện để áp dụng ngay. Số liệu đề thi theo trang chính thức JLPT.
-        </p>
         {renderStarters(N4_TIPS_STARTERS)}
       </section>
       <section className="section-block" aria-labelledby="n3-starter-title">

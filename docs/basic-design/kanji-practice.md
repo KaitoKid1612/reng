@@ -72,7 +72,7 @@ Phục vụ kỳ JLPT 06/12/2026: học viên N5 (Nguyên) và N4 (Việt) học
 
 | URL | Hành vi |
 |---|---|
-| `/jlpt-kanji/n5`, `/jlpt-kanji/n4` | Chuyển cấp N5/N4 → hàng nút nhóm, mỗi lần hiện **một** nhóm (như trang từ vựng N4, từ 26/11/2026; ghi chú về danh sách JLPT gập trong **Về danh sách này**) → mỗi nhóm một lưới thẻ chữ: chữ to, âm Hán Việt, nghĩa, âm On, âm Kun, 1–4 từ ví dụ (cách đọc, nghĩa), mẹo nhớ, thẻ **Đã ra đề** kèm từ và năm đề mẫu đã hỏi. Mỗi nhóm có link **Luyện nhóm này** |
+| `/jlpt-kanji/n5`, `/jlpt-kanji/n4` | Chuyển cấp N5/N4 → hàng nút nhóm, mỗi lần hiện **một** nhóm (như trang từ vựng N4, từ 26/11/2026; mục gập **Về danh sách này** bỏ ngày 09/12/2026) → mỗi nhóm một lưới thẻ chữ: chữ to, âm Hán Việt, nghĩa, âm On, âm Kun, 1–4 từ ví dụ (cách đọc, nghĩa), mẹo nhớ, thẻ **Đã ra đề** kèm từ và năm đề mẫu đã hỏi. Mỗi nhóm có link **Luyện nhóm này** |
 | `/jlpt-kanji/[level]/practice?group=` | Chọn nhóm (hoặc Tất cả) → dùng lại màn hình luyện K1 trên từ ví dụ của nhóm: đọc chữ (giống もんだい1), nhận mặt chữ (giống もんだい2), hiểu nghĩa. Mỗi từ một lần (学校 có ở cả 学 và 校). Không lưu điểm |
 
 Dữ liệu và luật:
@@ -166,7 +166,7 @@ Người dùng thấy học kanji trên Reng chán và khó theo: trang cấp gi
 | `/jlpt-kanji/[level]/learn` | **Học chữ mới.** Mỗi lượt 5 chữ, lấy theo thứ tự nhóm chủ đề; học viên đã đăng nhập bỏ qua chữ đã có thẻ ôn (học ở đây hoặc chấm ở flashcard). Hàng ô chữ của lượt, bấm để nhảy giữa các chữ. Mỗi chữ một màn hình: hoạt hình viết từng nét kèm số nét (nút **Xem lại nét viết**), nghĩa (to), âm Hán Việt (một dòng), mẹo nhớ, các từ ví dụ có nút Nghe, ô **Tập viết**, rồi **Xem thêm** gập âm On・Kun, bộ, chữ cùng âm, chữ dễ nhầm, đề đã hỏi. Sau chữ cuối là **Kiểm tra nhanh**, rồi màn kết quả |
 | `?group=<nhóm>` | Chỉ học các chữ của nhóm đó; hàng nút nhóm như trang flashcard, nút đầu là **Theo thứ tự** |
 | `?from=<vị trí>` | Lượt bắt đầu từ vị trí đó trong thứ tự học. Nút **Học 5 chữ tiếp** dùng tham số này nên khách học tiếp được mà không cần lưu gì |
-| `/jlpt-kanji/[level]` | Nút chính **Học chữ mới**, sau đó **Flashcard**, **Luyện dạng đề**. Mỗi nhóm có **Học nhóm này** (nút chính), **Luyện đề**, **Flashcard**. Bỏ nút Theo chủ đề / Theo bộ; link **tra chữ theo bộ thủ** và **đoán âm On từ âm Hán Việt** nằm trong mục gập **Về danh sách này, tra theo bộ thủ**, cùng ghi chú thẻ Đã ra đề. Trang theo bộ (`/radicals`) giữ nguyên |
+| `/jlpt-kanji/[level]` | Nút chính **Học chữ mới**, sau đó **Flashcard**, **Luyện dạng đề**. Mỗi nhóm có **Học nhóm này** (nút chính), **Luyện đề**, **Flashcard**. Bỏ nút Theo chủ đề / Theo bộ; từ 09/12/2026 link **Đoán âm On từ âm Hán Việt** nằm ở dòng **Thêm:** cạnh hai trò chơi; mục gập Về danh sách này đã bỏ. Trang theo bộ (`/radicals`) giữ nguyên |
 | Thẻ chữ (trang cấp và trang theo bộ) | Chỉ hiện chữ, nghĩa (đậm), âm Hán Việt (nhỏ), từ ví dụ, mẹo nhớ, thẻ Đã ra đề. Phần còn lại vào **Xem thêm: âm On・Kun, bộ, chữ dễ nhầm** (`components/kanji/kanji-details.tsx`) |
 
 Kiểm tra nhanh (`lib/kanji-learning.ts`):
@@ -181,7 +181,7 @@ Thứ tự nét và tập viết:
 - Dữ liệu: `content/kanji/strokes.json`, đường nét từng chữ theo thứ tự viết, lấy từ KanjiVG bản r20260714 (CC BY-SA 3.0) bằng `npm run kanji:strokes -- --source <kanjivg-YYYYMMDD.xml.gz>`. Script chỉ đọc file bản phát hành đã tải và chỉ ghi file JSON này; chỉ lấy dạng chuẩn của chữ, bỏ các biến thể. Đủ 628 chữ N5–N3. File khoảng 0,5 MB nên chỉ đọc ở server (`lib/server/kanji-strokes.ts`): trang học chỉ gửi đường nét của 5 chữ trong lượt.
 - Hoạt hình: mỗi nét là một path `pathLength=1`, vẽ dần bằng `stroke-dashoffset`, nét sau chờ nét trước. Số nét đặt ngay sau điểm đầu của nét, ngược hướng viết; số nào chạm số trước thì xoay sang chỗ thoáng, và có viền màu nền để đọc được khi nằm trên nét khác. Khi bật giảm chuyển động (`prefers-reduced-motion`), các nét hiện ngay kèm số.
 - Ô tập viết: viết bằng ngón tay, bút hoặc chuột trên chữ mờ (tắt được). Có **Xoá nét cuối**, **Viết lại**, **So với chữ mẫu** (phủ chữ mẫu có số nét lên nét của học viên). Từ 09/12/2026 mặc định **chấm từng nét** (xem mục dưới); bỏ chọn "Chấm từng nét" thì viết tự do, Reng chỉ đếm số nét so với chữ mẫu ("Bạn viết 2/3 nét").
-- Ghi công: trang /sources (KanjiVG, tác giả, bản, giấy phép, phần dữ liệu trích theo CC BY-SA 3.0) và dòng "Thứ tự nét: KanjiVG" cuối trang học.
+- Ghi công: trang /sources (KanjiVG, tác giả, bản, giấy phép, phần dữ liệu trích theo CC BY-SA 3.0) (link Nguồn dữ liệu ở chân mọi trang; dòng "Thứ tự nét: KanjiVG" cuối trang học bỏ ngày 09/12/2026).
 
 | Tình huống | Kết quả |
 |---|---|

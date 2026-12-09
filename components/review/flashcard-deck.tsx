@@ -206,10 +206,6 @@ export function FlashcardDeck({ source, cards, canSchedule }: FlashcardDeckProps
           Thẻ sau
         </Button>
       </div>
-      <p className="practice-keys-hint small muted">
-        Bàn phím: phím cách để lật thẻ, ← → để chuyển thẻ
-        {canSchedule ? ", sau khi lật bấm 1–4 để chấm Quên, Khó, Nhớ, Dễ" : ""}.
-      </p>
     </section>
   );
 }

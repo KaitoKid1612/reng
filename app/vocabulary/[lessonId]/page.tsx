@@ -40,10 +40,6 @@ export default async function VocabularyPage({ params, searchParams }: Vocabular
         <p className="lesson-language">{deck.languageLabel}</p>
       )}
       <h1>Flashcard: {deck.title}</h1>
-      <p className="muted">
-        Nhìn chữ, đoán nghĩa rồi lật thẻ.{" "}
-        {isStudent ? "Chấm mức nhớ để Reng hẹn ngày ôn lại." : "Không cần tài khoản để lật thẻ."}
-      </p>
       {deck.isSample && (
         <p className="sample-notice">Bài mẫu đang chờ giáo viên duyệt nội dung và phát âm.</p>
       )}

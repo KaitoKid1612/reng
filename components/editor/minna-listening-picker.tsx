@@ -39,9 +39,9 @@ export function MinnaListeningPicker({ content, title, dispatch }: MinnaListenin
     <div className="form-card">
       <h3>Câu nghe Minna có sẵn</h3>
       <p className="small muted">
-        Mỗi bài 1–15 có 6 câu nghe Reng tự biên soạn (3 câu nghe chọn, 2 câu nghe điền, 1 câu chép
-        chính tả), đã có audio. Thêm vào bài này rồi xuất bản: học viên gặp các câu ở bài giao, bài
-        luyện tập hằng ngày và trang Luyện nghe của bài.
+        Mỗi bài 1–15 có 6 câu nghe có audio (3 câu nghe chọn, 2 câu nghe điền, 1 câu chép chính tả).
+        Thêm vào bài này rồi xuất bản: học viên gặp các câu ở bài giao, bài luyện tập hằng ngày và
+        trang Luyện nghe của bài.
       </p>
       <div className="button-row">
         <label htmlFor="minna-listening-lesson">Câu nghe của</label>

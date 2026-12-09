@@ -54,10 +54,7 @@ export default async function KanjiCardsPage({ params, searchParams }: KanjiCard
           Flashcard kanji {label}: {deck.group?.title ?? "tất cả các nhóm"}
         </h1>
         <p className="muted">
-          Nhìn chữ, nhớ âm Hán Việt, nghĩa và cách đọc rồi lật thẻ. {deck.cards.length} chữ
-          {account
-            ? `, ${scheduled} chữ đã có lịch ôn. Chấm mức nhớ để Reng hẹn ngày ôn lại.`
-            : ". Không cần tài khoản để lật thẻ."}
+          {deck.cards.length} chữ{account ? `, ${scheduled} chữ đã có lịch ôn.` : "."}
         </p>
         {/* Eleven to nineteen topics would push the card below the fold, so they fold away. */}
         <details key={deck.group?.id ?? "all"} className="kanji-group-picker">

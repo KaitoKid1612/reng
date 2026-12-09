@@ -46,10 +46,7 @@ export default async function KanjiBuildPage({ params, searchParams }: KanjiBuil
         <h1>
           Ghép chữ {label}: {group?.title ?? "cả cấp"}
         </h1>
-        <p className="muted">
-          Xem nghĩa và âm Hán Việt, chọn các bộ ghép thành chữ rồi bấm Ghép. Mỗi ván {rounds.length}{" "}
-          chữ.
-        </p>
+        <p className="muted">Mỗi ván {rounds.length} chữ.</p>
         <KanjiBuildGame
           key={rounds
             .map((round) => round.kanji + round.tiles.map((tile) => tile.part).join(""))

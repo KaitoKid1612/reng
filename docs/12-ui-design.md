@@ -87,7 +87,11 @@ Phương án duyệt ngày 18/11/2026, lập theo skill `frontend-design`: Reng 
 
 - Trang luyện chọn đáp án (kanji, từ vựng) từ 1024 px xếp đề trái, phương án phải (`.practice-split`), để cả câu và nút Kiểm tra vừa màn 1366×768.
 - Bàn phím: 1–4 chọn phương án (đánh số như đề khi dùng chuột), Enter kiểm tra và sang câu tiếp; flashcard dùng phím cách, ← →, 1–4 để chấm. Phím không tác dụng khi đang gõ trong ô hoặc đứng trên nút. Không tự focus phương án đầu tiên (người dùng chuột sẽ tưởng đã chọn).
-- Dòng gợi ý phím (`.practice-keys-hint`) ẩn trên màn hình cảm ứng.
+- Từ 09/12/2026 màn luyện không còn dòng gợi ý phím: phương án đã đánh số 1–4 trên máy tính, phím tắt ghi ở [Hướng dẫn](/guide#learner-review).
+
+## Ít chú thích (09/12/2026)
+
+Trang không phải trang hướng dẫn chỉ giữ chữ cần để dùng màn hình: số lượng, nhãn, chú giải (ví dụ ý nghĩa số sao), cảnh báo mất dữ liệu hoặc tự nộp bài, và lưu ý giúp giáo viên khỏi làm sai. Không ghi nguồn hay "do Reng biên soạn" trên trang; nguồn và giấy phép ở `/sources` (link ở chân trang). Ngoại lệ: câu lấy từ đề chính thức jlpt.jp vẫn ghi nguồn ngay cạnh câu và trên bản in, theo điều kiện dùng của jlpt.jp. Cách dùng (phím tắt, luyện tự học không lưu điểm) ghi ở `/guide`.
 
 ## Màu và khoảng cách
 

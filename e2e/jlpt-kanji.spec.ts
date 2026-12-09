@@ -187,8 +187,7 @@ test("the exam kinds offer near-miss readings, and the Hán Việt rules are cou
   expect(options.every((option) => /^[ぁ-ゖ]+$/u.test(option.trim()))).toBe(true);
 
   await page.goto("/jlpt-kanji/n5");
-  await page.getByText("Về danh sách này").click();
-  const rulesLink = page.getByRole("link", { name: "đoán âm On từ âm Hán Việt" });
+  const rulesLink = page.getByRole("link", { name: "Đoán âm On từ âm Hán Việt" });
   await expect(rulesLink).toHaveAttribute("href", "/jlpt-kanji/han-viet");
   await page.goto("/jlpt-kanji/han-viet");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Đoán âm On từ âm Hán Việt");

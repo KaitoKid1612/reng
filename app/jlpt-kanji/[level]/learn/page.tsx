@@ -112,10 +112,6 @@ export default async function KanjiLearnPage({ params, searchParams }: KanjiLear
         <h1>
           Học kanji {label}: {title ?? "chữ mới"}
         </h1>
-        <p className="muted">
-          Mỗi lượt 5 chữ: xem nét viết, nghĩa và mẹo nhớ, nghe từ ví dụ, tập viết, rồi làm bài kiểm
-          tra nhanh. Câu sai được hỏi lại đến khi đúng.
-        </p>
         <div className="kanji-learn-progress">
           <span>{progress}</span>
           {account && (
@@ -184,9 +180,6 @@ export default async function KanjiLearnPage({ params, searchParams }: KanjiLear
             </div>
           </div>
         )}
-        <p className="small muted">
-          Thứ tự nét: <Link href="/sources">KanjiVG</Link> (CC BY-SA 3.0).
-        </p>
       </div>
     </>
   );

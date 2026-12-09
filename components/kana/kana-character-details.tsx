@@ -44,10 +44,6 @@ export function KanaCharacterDetails({ script, selectedItem }: KanaCharacterDeta
         <p>Chọn một chữ trong bảng để xem cách đọc và nghe phát âm.</p>
       )}
       <AudioStatus />
-      <p className="small muted">
-        Chữ nào chưa có âm thanh ghi sẵn thì trang đọc bằng giọng tiếng Nhật có sẵn trên thiết bị,
-        nên chất lượng tùy máy.
-      </p>
     </aside>
   );
 }

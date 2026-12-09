@@ -96,15 +96,12 @@ export function PracticeSetup({
         </div>
         <p className="small muted">
           {availableCount > 0
-            ? `Có ${availableCount} chữ trong phạm vi đã chọn. Mỗi chữ xuất hiện một lần trong phiên.`
+            ? `Có ${availableCount} chữ trong phạm vi đã chọn.`
             : "Chọn ít nhất một nhóm để bắt đầu."}
         </p>
         <Button type="submit" disabled={availableCount === 0}>
           Bắt đầu luyện
         </Button>
-        <p className="small muted">
-          Phiên luyện này không lưu tiến độ; tải lại trang sẽ bắt đầu lại.
-        </p>
       </form>
     </>
   );

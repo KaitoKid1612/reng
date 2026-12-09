@@ -4,6 +4,7 @@ Những thay đổi chính theo ngày, mới nhất ở trên. Báo cáo kiểm 
 
 ### 09/12/2026
 
+- **Bớt chú thích:** các trang tự học và bài học bỏ dòng ghi nguồn (KanjiVG, "Reng tự biên soạn"), mục Về danh sách này, đoạn hướng dẫn hiển nhiên và dòng gợi ý phím; nguồn xem ở trang Nguồn dữ liệu, phím tắt ở Hướng dẫn. Câu lấy từ đề jlpt.jp vẫn ghi nguồn ([chi tiết](testing/fewer-notes-2026-12-09.md)).
 - **Soát lần hai nội dung N3:** sửa câu có hai đáp án ở đề thi thử và từ vựng N3, thay phương án sai quá lộ trong 118 câu từ vựng, cập nhật câu nghe về thẻ bảo hiểm (保険証 → 資格確認書). Luyện từ gần nghĩa không còn đưa ra phương án mà nghĩa chồng lên đáp án ([kết quả](testing/n3-second-review-2026-12-09.md)).
 - **Từ vựng N3:** trang `/jlpt-vocab/n3` có 555 từ N3 thường gặp chưa có trong 16 bài N3 hay bài Minna, chia 24 chủ đề. Mỗi từ có nghĩa, âm Hán Việt, câu ví dụ viết như đề N3 (không dấu cách), từ gần nghĩa và mẹo; luyện như phần Từ vựng của đề (問題1, 3, 4). Hai trang từ vựng có nút chuyển N4 / N3 ([thiết kế](basic-design/jlpt-vocab.md#từ-vựng-n3-bổ-sung--09122026), [kiểm chứng](testing/n3-vocab-2026-12-09.md)).
 - **Đề thi thử Reng N3:** hai đề N3 đủ cấu trúc đề thật (102 câu, 140 phút mỗi đề, 56 câu nghe có audio), in được ở trang Luyện đề (**Đề thi thử Reng N3 số 1/2**); lớp làm trực tuyến sau khi nạp ngân hàng `n3-jlpt-mock-standard` vào lớp ([soạn nội dung](content-authoring.md#đề-reng-n3-chuẩn--09122026), [kiểm chứng](testing/n3-reng-exams-2026-12-09.md)).

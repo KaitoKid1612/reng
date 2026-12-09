@@ -356,7 +356,6 @@ export function KanjiChallenge({ questions, labels, bestKey, learnHref }: KanjiC
         <p className="visually-hidden" role="status">
           {picked !== null && (isRightPick ? "Đúng" : "Chưa đúng")}
         </p>
-        <p className="practice-keys-hint small muted">Bàn phím: phím 1–4 để chọn.</p>
       </form>
     </div>
   );

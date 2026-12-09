@@ -18,11 +18,6 @@
   border-color: var(--primary);
   background: var(--primary-soft);
 }
-.kanji-note {
-  max-width: 80ch;
-  margin: 0 0 20px;
-  color: var(--muted);
-}
 .kanji-group-nav ul {
   display: flex;
   flex-wrap: wrap;
@@ -165,9 +160,6 @@
   font-size: 13px;
   font-weight: 600;
   white-space: nowrap;
-}
-.kanji-note .kanji-paper-badge {
-  display: inline-block;
 }
 .kanji-readings {
   display: grid;
@@ -771,20 +763,6 @@
   padding-top: 20px;
   border-top: 1px solid var(--border);
   font-weight: 600;
-}
-.kanji-about {
-  margin: -8px 0 20px;
-  max-width: 72ch;
-  color: var(--muted);
-  font-size: 15px;
-}
-.kanji-about summary {
-  cursor: pointer;
-  color: var(--primary);
-  font-weight: 600;
-}
-.kanji-about p {
-  margin: 8px 0 0;
 }
 
 /* Topic or radical view of a level's kanji (kanji-view-tabs.tsx): a segmented control under the

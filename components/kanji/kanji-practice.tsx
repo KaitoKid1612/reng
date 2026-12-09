@@ -39,7 +39,6 @@ interface KanjiPracticeProps {
 
 interface ScriptSettings {
   title: string;
-  noun: string;
   readingLabel: string;
   inputMode: InputMode;
   readingLang: string;
@@ -50,21 +49,18 @@ interface ScriptSettings {
 const SCRIPT_SETTINGS: Record<CharacterLang, ScriptSettings> = {
   ja: {
     title: "Kanji",
-    noun: "kanji",
     readingLabel: "Cách đọc bằng hiragana",
     inputMode: "hiragana",
     readingLang: "ja",
   },
   "zh-Hans": {
     title: "Chữ Hán",
-    noun: "chữ Hán",
     readingLabel: "Pinyin có dấu thanh",
     inputMode: "pinyin",
     readingLang: "zh-Latn-pinyin",
   },
   "zh-Hant": {
     title: "Chữ Hán",
-    noun: "chữ Hán",
     readingLabel: "Pinyin có dấu thanh",
     inputMode: "pinyin",
     readingLang: "zh-Latn-pinyin",
@@ -242,16 +238,12 @@ export function KanjiPractice({
         </div>
         <p className="small muted">
           {kinds.length
-            ? `Bài có ${words.length} từ viết bằng chữ Hán. Mỗi từ xuất hiện một lần trong phiên.`
+            ? `Bài có ${words.length} từ viết bằng chữ Hán.`
             : "Chọn ít nhất một dạng câu để bắt đầu."}
         </p>
         <Button type="submit" disabled={!kinds.length}>
           Bắt đầu luyện
         </Button>
-        <p className="small muted">
-          Phiên luyện này không lưu điểm. Câu {settings.noun} giáo viên giao trong bài tập vẫn được
-          chấm và vào sổ lỗi như thường.
-        </p>
       </form>
     );
   }
@@ -423,10 +415,6 @@ export function KanjiPractice({
         <Button type="submit" ref={submitRef}>
           {submitLabel}
         </Button>
-        <p className="practice-keys-hint small muted">
-          Bàn phím: {question.kind === "reading" ? "gõ cách đọc" : "phím 1–4 để chọn"}, Enter để
-          kiểm tra và sang câu tiếp.
-        </p>
       </form>
     </div>
   );

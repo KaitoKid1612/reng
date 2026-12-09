@@ -223,15 +223,10 @@ export function VocabPractice({ level, items, pool }: VocabPracticeProps) {
             <option value="all">Tất cả {items.length} từ</option>
           </select>
         </div>
-        <p className="small muted">
-          {canStart
-            ? "Mỗi từ xuất hiện một lần trong phiên. Từ không hỏi được một dạng (không có chữ Hán, không có từ gần nghĩa) được hỏi dạng khác."
-            : "Chọn ít nhất một dạng câu để bắt đầu."}
-        </p>
+        {!canStart && <p className="small muted">Chọn ít nhất một dạng câu để bắt đầu.</p>}
         <Button type="submit" disabled={!canStart}>
           Bắt đầu luyện
         </Button>
-        <p className="small muted">Phiên luyện này không lưu điểm.</p>
       </form>
     );
   }
@@ -396,9 +391,6 @@ export function VocabPractice({ level, items, pool }: VocabPracticeProps) {
         <Button type="submit" ref={submitRef}>
           {submitLabel}
         </Button>
-        <p className="practice-keys-hint small muted">
-          Bàn phím: phím 1–4 để chọn, Enter để kiểm tra và sang câu tiếp.
-        </p>
       </form>
     </div>
   );

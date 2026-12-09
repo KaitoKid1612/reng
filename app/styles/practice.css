@@ -593,15 +593,6 @@ progress::-webkit-progress-value {
     min-height: 320px;
   }
 }
-/* The shortcut line only helps with a keyboard and a pointer; touch screens hide it. */
-.practice-keys-hint {
-  margin: 4px 0 0;
-}
-@media (hover: none), (pointer: coarse) {
-  .practice-keys-hint {
-    display: none;
-  }
-}
 /* On a computer the options carry 1–4, the keys that pick them and the exam's own numbering. */
 @media (hover: hover) and (pointer: fine) {
   .practice-split .choice-list {

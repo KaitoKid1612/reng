@@ -143,9 +143,7 @@ export function LessonReader({ lesson, progress, classId }: LessonReaderProps) {
         </Link>
       </div>
       {lesson.isSample && (
-        <p className="sample-notice">
-          Bài mẫu tự biên soạn, đang chờ giáo viên duyệt nội dung và phát âm.
-        </p>
+        <p className="sample-notice">Bài mẫu đang chờ giáo viên duyệt nội dung và phát âm.</p>
       )}
       <AudioStatus idleMessage="Bấm Nghe cạnh từ hoặc câu để nghe đọc mẫu." />
       {!hasReading && (

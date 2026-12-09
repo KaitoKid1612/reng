@@ -320,9 +320,6 @@ export function ReviewSession({ cards, streak, hasStudiedToday, hasMore }: Revie
               Lật thẻ
             </Button>
           )}
-          <p className="practice-keys-hint small muted">
-            Bàn phím: phím cách để lật thẻ, sau khi lật bấm 1–4 để chấm Quên, Khó, Nhớ, Dễ.
-          </p>
         </>
       ) : (
         // A key per card starts each one fresh: listen count, audio and pieces never carry over.

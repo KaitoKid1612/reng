@@ -60,10 +60,6 @@ export default async function KanjiProgressPage({ params }: KanjiProgressPagePro
       <SubjectStudyNav subjectId="japanese" currentHref="/jlpt-kanji/n5" />
       <div className="narrow-page kanji-progress-page">
         <h1>Hạng thuộc chữ {label}</h1>
-        <p className="muted">
-          Mỗi chữ lên hạng khi bạn ôn đúng và giữ được lâu, tụt hạng khi quên. Hạng tính theo lịch
-          ôn của Reng: học chữ mới hoặc chấm flashcard là chữ vào lịch ôn.
-        </p>
         {account ? (
           <section className="form-card kanji-progress-summary" aria-labelledby="mastery-title">
             <h2 id="mastery-title">
