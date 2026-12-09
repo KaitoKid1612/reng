@@ -41,10 +41,11 @@ export default function SourcesPage() {
         (file <code>content/kanji/strokes.json</code> và <code>content/kanji/parts.json</code>) cũng
         theo giấy phép CC BY-SA 3.0.
       </p>
-      <h2>Từ vựng N4</h2>
+      <h2>Từ vựng N4 và N3</h2>
       <p>
         Danh sách từ, nghĩa, âm Hán Việt, câu ví dụ, phương án luyện và mẹo ở trang{" "}
-        <Link href="/jlpt-vocab/n4">Từ vựng N4</Link> do Reng biên soạn; câu ví dụ không chép từ
+        <Link href="/jlpt-vocab/n4">Từ vựng N4</Link> và{" "}
+        <Link href="/jlpt-vocab/n3">Từ vựng N3</Link> do Reng biên soạn; câu ví dụ không chép từ
         sách hay đề. Thẻ &quot;Đã ra đề&quot; ghi những từ mà phần Từ vựng của hai đề mẫu chính thức
         N4 đã hỏi.
       </p>

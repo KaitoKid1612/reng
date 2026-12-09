@@ -3,7 +3,7 @@ import Link from "next/link";
 import { SubjectStudyNav } from "@/components/self-study/subject-study-nav";
 import { buttonVariants } from "@/components/ui/button";
 import { VocabPractice } from "@/components/vocab/vocab-practice";
-import { isVocabLevel, VOCAB_LEVEL_LABELS, VOCAB_LEVELS } from "@/lib/jlpt-vocab";
+import { isVocabLevel, paperWording, VOCAB_LEVEL_LABELS, VOCAB_LEVELS } from "@/lib/jlpt-vocab";
 import { VOCAB_LEVEL_DATA } from "@/lib/vocab-data";
 
 import type { Metadata } from "next";
@@ -50,8 +50,9 @@ export default async function JlptVocabPracticePage({ params, searchParams }: Pr
           </h1>
           <p>
             Mặc định luyện như phần Từ vựng của đề, theo tỉ lệ của đề: chọn cách đọc chữ Hán (
-            <span lang="ja">もんだい1</span>), điền từ vào câu (<span lang="ja">もんだい3</span>),
-            chọn từ gần nghĩa (<span lang="ja">もんだい4</span>). {items.length} từ.
+            <span lang="ja">{paperWording(level, "もんだい1")}</span>), điền từ vào câu (
+            <span lang="ja">{paperWording(level, "もんだい3")}</span>), chọn từ gần nghĩa (
+            <span lang="ja">{paperWording(level, "もんだい4")}</span>). {items.length} từ.
           </p>
         </div>
         <Link
@@ -61,6 +62,17 @@ export default async function JlptVocabPracticePage({ params, searchParams }: Pr
           Xem danh sách từ
         </Link>
       </div>
+      <nav className="kanji-level-switch" aria-label="Cấp độ">
+        {VOCAB_LEVELS.map((item) => (
+          <Link
+            key={item}
+            href={`/jlpt-vocab/${item}/practice`}
+            aria-current={item === level ? "page" : undefined}
+          >
+            Từ vựng {VOCAB_LEVEL_LABELS[item]}
+          </Link>
+        ))}
+      </nav>
       <nav className="kanji-group-nav" aria-label="Chọn chủ đề để luyện">
         <ul>
           <li>
@@ -80,7 +92,7 @@ export default async function JlptVocabPracticePage({ params, searchParams }: Pr
           ))}
         </ul>
       </nav>
-      <VocabPractice key={group?.id ?? "all"} items={items} pool={data.items} />
+      <VocabPractice key={group?.id ?? "all"} level={level} items={items} pool={data.items} />
     </>
   );
 }

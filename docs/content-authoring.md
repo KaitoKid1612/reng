@@ -220,6 +220,14 @@ Dữ liệu trang `/jlpt-vocab/n4` nằm trong `content/vocab/n4.json`. Sửa fi
 - `hanViet` chỉ ghi cho từ gốc Hán, chữ thường (kinh nghiệm). Không chắc thì bỏ trống.
 - Thêm hoặc bớt từ đề mẫu phải sửa cả `N4_PAPER_WORDS` trong `lib/jlpt-vocab.ts`.
 
+## Từ vựng N3 bổ sung — 09/12/2026
+
+`content/vocab/n3.json` (555 từ, 24 chủ đề) là phần bổ sung cho 16 bài N3, cùng luật với N4 trừ các điểm sau ([BD](basic-design/jlpt-vocab.md#từ-vựng-n3-bổ-sung--09122026)):
+
+- Câu ví dụ viết như đề N3: không dấu cách, kanji N5–N3; chữ ngoài danh sách viết kana, kể cả trong từ cần học (歯みがき).
+- Không thêm từ mà bài mẫu nào đã dạy (Minna 1–50, N3 bài 1–16, so cả chữ lẫn cách đọc) hay từ đã có trong `n4.json`; `npm test` báo lỗi. Thêm từ vào một bài N3 thì xóa từ đó khỏi `n3.json`.
+- Không ghi `paper` cho đến khi có đề mẫu N3 chính thức.
+
 ## Đề Reng N5 theo cấu trúc đề — 19/11/2026
 
 `content/review-banks/n5-jlpt-mock.json` (mã bài `n5-jlpt-mock-bank`, 201 câu) là ngân hàng viết theo dạng đề N5, đủ ghép 3 đề 67 câu không trùng câu ở trang Luyện đề.

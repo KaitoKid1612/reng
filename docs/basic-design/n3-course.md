@@ -68,7 +68,7 @@ Toàn bộ do Reng tự biên soạn như N4, mỗi phần được một agent 
 content/starters/n3-unit-01…16.json   Bài tuần: slide từ, kanji, ngữ pháp, đoạn đọc ngắn, bài tập
                                       (vocab trong bài → flashcard và lịch ôn sẵn có)
 content/kanji/n3.json                 Kanji N3 (đã có, 336 chữ), cùng schema N5/N4; từ ví dụ chỉ dùng kanji N5+N4+N3
-content/vocab/n3.json                 Trang tra cứu và luyện theo chủ đề, cùng schema N4, thêm "unit"
+content/vocab/n3.json                 555 từ N3 chưa có trong bài, tra cứu và luyện theo chủ đề, cùng schema N4 (09/12/2026)
 content/review-banks/n3-daily.json    Ngân hàng câu cộng dồn theo bài, rồi theo cấu trúc đề
 content/review-banks/n3-jlpt-mock.json
 content/listening/n3-*.json           Câu nghe N3, ghi dạng bằng thẻ part (xem dưới), hội thoại hai giọng
@@ -134,7 +134,6 @@ Migration: `20261207090000_jlpt_n3`, `20261207090100_kanji_review_cards` (đã �
 
 | Việc | Chờ gì |
 |---|---|
-| `/jlpt-vocab/n3` | `content/vocab/n3.json`; khi có file thì thêm `n3` vào `VOCAB_LEVELS` |
 | Đề mẫu N3 chính thức, đối chiếu số câu | Người dùng cung cấp đề, hoặc jlpt.jp hết bảo trì |
 | Audio câu nghe N3 | Chọn giữ Unreal Speech (gói miễn phí, hội thoại N3 dài hơn) hay chuyển Azure (cần khóa) |
 | Lời dẫn từng もんだい nghe N3 trên đề và quãng nghỉ trả lời của 概要理解 | Bản ghi hoặc đề N3 thật để chép lời dẫn và đo quãng nghỉ; hiện câu nghe N3 giữ lời hỏi Reng viết và nghỉ mặc định 10 giây |

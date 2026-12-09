@@ -116,5 +116,6 @@ test("the vocabulary list fits a phone and unknown levels are not found", async 
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(
     true,
   );
+  expect((await request.get("/jlpt-vocab/n3")).status()).toBe(200);
   expect((await request.get("/jlpt-vocab/n9")).status()).toBe(404);
 });

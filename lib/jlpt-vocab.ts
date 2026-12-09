@@ -2,12 +2,18 @@ import { z } from "zod";
 
 // JLPT vocabulary by topic for Vietnamese learners. Each word has its reading, meaning, the
 // Sino-Vietnamese reading of a kanji word (経験 → kinh nghiệm), and one sentence written the way
-// the exam writes its "fill the blank" part (もんだい3): mostly kana with spaces, the word in the
-// form the sentence needs, and three wrong words in that same form. A word with a near synonym
-// also feeds the "same meaning" part (もんだい4). Reng writes all of it; nothing is copied.
-export const VOCAB_LEVELS = ["n4"] as const;
+// the exam writes its "fill the blank" part (もんだい3): at N4 mostly kana with spaces, at N3 with the
+// kanji of the level and no spaces; the word in the form the sentence needs, and three wrong words
+// in that same form. A word with a near synonym also feeds the "same meaning" part (もんだい4).
+// Reng writes all of it; nothing is copied.
+export const VOCAB_LEVELS = ["n4", "n3"] as const;
 export type VocabLevel = (typeof VOCAB_LEVELS)[number];
-export const VOCAB_LEVEL_LABELS: Record<VocabLevel, string> = { n4: "N4" };
+export const VOCAB_LEVEL_LABELS: Record<VocabLevel, string> = { n4: "N4", n3: "N3" };
+
+/** The N4 booklet writes the part names in kana (もんだい3); the N3 booklet writes 問題3. */
+export function paperWording(level: VocabLevel, text: string) {
+  return level === "n3" ? text.replaceAll("もんだい", "問題") : text;
+}
 
 export const VOCAB_POS = [
   "noun",
@@ -98,8 +104,8 @@ export function withWord(sentence: string) {
 }
 
 /**
- * Parses one level. `allowedKanji` holds the kanji a sentence may use (the N5 and N4 kanji of
- * Reng's kanji lists), so an example never needs a character the learner has not met.
+ * Parses one level. `allowedKanji` holds the kanji a sentence may use (Reng's kanji lists up to
+ * that level), so an example never needs a character the learner has not met.
  */
 export function parseVocabLevel(input: unknown, allowedKanji: ReadonlySet<string>) {
   return levelSchema
@@ -128,7 +134,7 @@ export function parseVocabLevel(input: unknown, allowedKanji: ReadonlySet<string
         for (const text of [item.example.ja, ...item.example.choices]) {
           for (const character of text.match(HAN) ?? []) {
             if (!allowedKanji.has(character)) {
-              errors.push(`${character} in "${text}" is not an N5/N4 kanji`);
+              errors.push(`${character} in "${text}" is not a kanji of this level or below`);
             }
           }
         }

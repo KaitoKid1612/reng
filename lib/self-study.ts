@@ -46,8 +46,9 @@ export const SELF_STUDY_SUBJECTS: readonly SelfStudySubject[] = [
       },
       {
         href: "/jlpt-vocab/n4",
-        label: "Từ vựng N4",
-        description: "Từ vựng N4 theo chủ đề, câu ví dụ kiểu đề; luyện như phần Từ vựng của đề.",
+        label: "Từ vựng N4–N3",
+        description:
+          "Từ vựng N4 và từ N3 bổ sung theo chủ đề, câu ví dụ kiểu đề; luyện như phần Từ vựng của đề.",
         glyph: { text: "語", lang: "ja" },
       },
       {
@@ -102,5 +103,8 @@ export const SELF_STUDY_PATHS: readonly string[] = [
   "/jlpt-kanji/n4/practice",
   "/jlpt-kanji/n3/practice",
   "/jlpt-kanji/han-viet",
+  // The other pages of the vocabulary tool, whose card links to the N4 list.
   "/jlpt-vocab/n4/practice",
+  "/jlpt-vocab/n3",
+  "/jlpt-vocab/n3/practice",
 ];

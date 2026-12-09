@@ -8,7 +8,7 @@ import { usePracticeKeys } from "@/components/practice-keys";
 import { SoundToggle } from "@/components/sound-toggle";
 import { Button } from "@/components/ui/button";
 import { PracticeScore } from "@/components/ui/score-ring";
-import { withWord } from "@/lib/jlpt-vocab";
+import { paperWording, withWord } from "@/lib/jlpt-vocab";
 import { countPracticeStreak } from "@/lib/practice-streak";
 import {
   createVocabSession,
@@ -17,11 +17,12 @@ import {
   VOCAB_KINDS,
 } from "@/lib/vocab-practice";
 
-import type { JlptVocab } from "@/lib/jlpt-vocab";
+import type { JlptVocab, VocabLevel } from "@/lib/jlpt-vocab";
 import type { VocabKind, VocabQuestion } from "@/lib/vocab-practice";
 import type { FormEvent } from "react";
 
 interface VocabPracticeProps {
+  level: VocabLevel;
   items: JlptVocab[];
   // Wrong options for meanings and synonyms may come from the whole level, not only the group.
   pool: JlptVocab[];
@@ -82,7 +83,7 @@ function Explanation({ item }: ExplanationProps) {
   );
 }
 
-export function VocabPractice({ items, pool }: VocabPracticeProps) {
+export function VocabPractice({ level, items, pool }: VocabPracticeProps) {
   const [mode, setMode] = useState<PracticeMode>("exam");
   const [kinds, setKinds] = useState<VocabKind[]>([...VOCAB_EXAM_KINDS]);
   const canStart = mode === "exam" || kinds.length > 0;
@@ -200,7 +201,7 @@ export function VocabPractice({ items, pool }: VocabPracticeProps) {
                     )
                   }
                 />
-                {VOCAB_KIND_LABELS[kind]}
+                {paperWording(level, VOCAB_KIND_LABELS[kind])}
               </label>
             ))}
           </div>
@@ -302,7 +303,7 @@ export function VocabPractice({ items, pool }: VocabPracticeProps) {
           {mondai && (
             <>
               {" · "}
-              <span lang="ja">{mondai}</span>
+              <span lang="ja">{paperWording(level, mondai)}</span>
             </>
           )}
         </p>

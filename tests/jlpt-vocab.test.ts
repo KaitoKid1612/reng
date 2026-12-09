@@ -1,7 +1,15 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { blankOf, N4_PAPER_WORDS, parseVocabLevel, withBlank, withWord } from "@/lib/jlpt-vocab";
+import {
+  blankOf,
+  N4_PAPER_WORDS,
+  paperWording,
+  parseVocabLevel,
+  withBlank,
+  withWord,
+} from "@/lib/jlpt-vocab";
+import { STARTER_LESSONS } from "@/lib/starter-lessons";
 import { VOCAB_LEVEL_DATA } from "@/lib/vocab-data";
 import { createVocabSession } from "@/lib/vocab-practice";
 
@@ -63,7 +71,7 @@ test("an example has one blank, wrong choices apart from the answer and only N5/
         level({ ...ok, example: { ...ok.example, ja: "夢の [[ゆめ]] です。" } }),
         new Set(),
       ),
-    /not an N5\/N4 kanji/,
+    /not a kanji of this level or below/,
   );
   assert.deepEqual(blankOf("けさ [[ねぼうして]]、"), ["ねぼうして"]);
   assert.equal(withBlank("けさ [[ねぼうして]]、"), "けさ （　　）、");
@@ -151,4 +159,28 @@ test("reading questions change only the kanji part, and the exam mode follows th
   const topic = items.filter((item) => item.group === "katakana");
   // A topic without kanji still gives one question per word.
   assert.equal(createVocabSession(topic, "exam", 99, items, seeded(19)).length, topic.length);
+});
+
+test("the N3 list only adds words the lessons and the N4 list do not teach, written like N3 papers", () => {
+  const data = VOCAB_LEVEL_DATA.n3;
+  assert.ok(data.items.length >= 500, `${data.items.length} words`);
+  const taught = new Set(
+    STARTER_LESSONS.flatMap((starter) =>
+      starter.draft.content.vocab.map((entry) => `${entry.kanji ?? entry.jp}|${entry.jp}`),
+    ),
+  );
+  const n4Words = new Set(VOCAB_LEVEL_DATA.n4.items.map((entry) => entry.word));
+  for (const item of data.items) {
+    assert.ok(!taught.has(`${item.word}|${item.reading}`), `${item.word} is taught in a lesson`);
+    assert.ok(
+      !taught.has(`お${item.word}|お${item.reading}`),
+      `${item.word} is taught in a lesson`,
+    );
+    assert.ok(!n4Words.has(item.word), `${item.word} is in the N4 list`);
+    assert.ok(!/[ 　]/u.test(item.example.ja), `${item.word}: N3 sentences have no spaces`);
+    assert.equal(item.paper, undefined);
+  }
+  assert.equal(new Set(data.items.map((entry) => entry.word)).size, data.items.length);
+  assert.equal(paperWording("n3", "もんだい3"), "問題3");
+  assert.equal(paperWording("n4", "もんだい3"), "もんだい3");
 });

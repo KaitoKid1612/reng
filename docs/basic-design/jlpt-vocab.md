@@ -1,4 +1,4 @@
-# Basic Design — Từ vựng N4 theo chủ đề
+# Basic Design — Từ vựng N4 và N3 theo chủ đề
 
 Ngày 19/11/2026. Bối cảnh: kỳ JLPT 06/12/2026. Từ vựng N5 đã có trong bài Minna 1–25 (flashcard theo bài), còn từ vựng N4 (tương ứng Minna 26–50) chưa có nơi học trên Reng. Trang công khai, không cần tài khoản, thuộc Tự học › Tiếng Nhật.
 
@@ -33,8 +33,20 @@ Bố cục danh sách không dùng lưới card giống thẻ kanji, mà kẻ d�
 
 | Tình huống | Kết quả |
 |---|---|
-| Cấp khác `n4` | 404 |
+| Cấp khác `n4`, `n3` | 404 |
 | `group` không có | Luyện tất cả chủ đề |
 | Chỉ chọn dạng gần nghĩa | Chỉ hỏi các từ có từ gần nghĩa |
 
 Kiểm chứng: `tests/jlpt-vocab.test.ts`, `e2e/jlpt-vocab.spec.ts`; kết quả ở [báo cáo](../testing/jlpt-vocab-2026-11-19.md).
+
+## Từ vựng N3 bổ sung — 09/12/2026
+
+16 bài N3 dạy 1.534 từ mới; N3 giả định người học biết khoảng 3.700 từ. `/jlpt-vocab/n3` bổ sung **555 từ N3 thường gặp chưa có ở bài nào**, chia 24 chủ đề (sinh hoạt, nhà cửa, ăn uống… động từ ghép, phó từ, từ tượng thanh, thời gian và số lượng). Trang và cách luyện giống N4, khác ở:
+
+- `content/vocab/n3.json`, cùng schema N4, không có `paper` (chưa có đề mẫu N3 trong Reng): trang thay dòng "Đã ra đề" bằng một câu nói đây là phần bổ sung cho bài.
+- Câu ví dụ viết như đề N3: chữ Hán và kana bình thường, **không dấu cách**. Kanji trong câu và phương án lấy từ danh sách N5, N4, N3 của Reng; từ có chữ ngoài danh sách viết bằng kana.
+- Tên phần ghi kiểu sách đề N3: 問題1, 問題3, 問題4 (N4 vẫn ghi もんだい). Tỉ lệ Như đề giữ 9 : 10 : 5; đề N3 thật là 8 : 11 : 5, chênh một câu.
+- Không trùng từ của bài mẫu (Minna 1–50 và N3 bài 1–16, so cả chữ viết lẫn cách đọc) hay của danh sách N4; test chặn. Từ đồng âm khác nghĩa vẫn giữ (身長 / 慎重).
+- Hai trang có hàng nút **Từ vựng N4 / Từ vựng N3**. Thẻ Từ vựng ở trang Tự học ghi N4–N3 và vẫn dẫn tới N4.
+
+Soạn: 4 agent mỗi agent 6 chủ đề, mỗi phần một agent khác soát (phương án sai đúng ra cũng điền được, cách đọc, Hán Việt, từ gần nghĩa sai, cấp độ). Gộp bỏ 27 từ trùng giữa các phần và 30 từ đã có trong bài Minna. Kiểm chứng: [báo cáo](../testing/n3-vocab-2026-12-09.md).
