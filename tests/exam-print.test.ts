@@ -104,3 +104,15 @@ test("a test without listening prints no listening script", () => {
   assert.deepEqual(printBookletsOf(written), ["questions", "answer-sheet", "answers"]);
   assert.deepEqual(printBookletsOf(full), [...PRINT_BOOKLETS]);
 });
+
+test("the N3 booklet heads each part 問題 like the real N3 test; N5 and N4 keep もんだい", () => {
+  const headings = (id: string) => {
+    const set = findJlptExamSet(id);
+    assert.ok(set, id);
+    return buildQuestionBooklet(set).flatMap((section) => section.mondai.map((m) => m.heading));
+  };
+  const n3 = headings("reng-n3-1");
+  assert.equal(n3[0], "問題１");
+  assert.ok(n3.every((heading) => heading.startsWith("問題")));
+  assert.ok(headings("reng-n4-1").every((heading) => heading.startsWith("もんだい")));
+});

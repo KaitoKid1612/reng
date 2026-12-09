@@ -5,6 +5,7 @@ import officialN42018 from "@/content/jlpt/official/n4-2018.json";
 import officialN52012 from "@/content/jlpt/official/n5-2012.json";
 import officialN52018 from "@/content/jlpt/official/n5-2018.json";
 import rengExamSets from "@/content/jlpt/reng-exam-sets.json";
+import n3StandardBank from "@/content/review-banks/n3-jlpt-mock-standard.json";
 import n4StandardBank from "@/content/review-banks/n4-jlpt-mock-standard.json";
 import n5MockBank from "@/content/review-banks/n5-jlpt-mock.json";
 import { isOfficialTest, JLPT_LEVELS } from "@/lib/jlpt";
@@ -43,7 +44,7 @@ const bankFileSchema = z.object({
 
 const fixedExamSchema = z
   .object({
-    id: z.string().regex(/^reng-n[45]-\d+$/),
+    id: z.string().regex(/^reng-n[345]-\d+$/),
     title: z.string().min(1),
     level: z.enum(JLPT_LEVELS),
     bank: z.string(),
@@ -59,6 +60,7 @@ const BANKS = new Map(
   [
     ["n5-jlpt-mock", n5MockBank],
     ["n4-jlpt-mock-standard", n4StandardBank],
+    ["n3-jlpt-mock-standard", n3StandardBank],
   ].map(([name, file]) => [name as string, bankFileSchema.parse(file)]),
 );
 

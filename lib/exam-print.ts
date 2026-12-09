@@ -175,10 +175,11 @@ export interface PrintSection<Item> {
   mondai: (Omit<PrintMondai, "blocks"> & { items: Item[] })[];
 }
 
-function headingOf(item: ExamQuestion) {
+// The N5 and N4 booklets write もんだい in kana; the N3 booklet writes 問題.
+function headingOf(item: ExamQuestion, level: JlptExamSet["level"]) {
   const part = jlptPartOf(item.question);
   const label = item.section === "listening" && part ? `（${part.label}）` : "";
-  return `もんだい${fullWidth(item.mondai)}${label}`;
+  return `${level === "N3" ? "問題" : "もんだい"}${fullWidth(item.mondai)}${label}`;
 }
 
 // The もんだい of each section in order, each holding the given view of its questions.
@@ -195,7 +196,7 @@ function groupSections<Item>(
     const mondai: PrintSection<Item>["mondai"] = [];
     for (const item of inSection) {
       const last = mondai.at(-1);
-      const heading = headingOf(item);
+      const heading = headingOf(item, set.level);
       if (last?.heading === heading) {
         last.items.push(view(item));
       } else {

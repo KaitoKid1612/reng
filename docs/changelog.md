@@ -4,6 +4,7 @@ Những thay đổi chính theo ngày, mới nhất ở trên. Báo cáo kiểm 
 
 ### 09/12/2026
 
+- **Đề thi thử Reng N3:** hai đề N3 đủ cấu trúc đề thật (102 câu, 140 phút mỗi đề, 56 câu nghe có audio), in được ở trang Luyện đề (**Đề thi thử Reng N3 số 1/2**); lớp làm trực tuyến sau khi nạp ngân hàng `n3-jlpt-mock-standard` vào lớp ([soạn nội dung](content-authoring.md#đề-reng-n3-chuẩn--09122026), [kiểm chứng](testing/n3-reng-exams-2026-12-09.md)).
 - **N3 bài 15–16, đủ 16 bài:** "Quy định và thủ tục (ôn tập 1)" và "Tổng ôn và chiến lược thi". Mỗi bài 6 mẫu, 14 kanji, có câu ôn mẫu của các bài trước (thẻ `review`); bài 16 thêm 4 slide chiến lược thi (cấu trúc đề 102 câu, điểm đỗ, chia giờ từng もんだい) và một bài đọc dài (長文). Khung N3 giờ đủ 1.534 từ mới, 336 kanji, 124 mẫu. Giáo viên tạo từ **Tạo bài N3 · 15/16 từ mẫu**.
 - **N3 bài 12–14:** "Môi trường và thiên nhiên", "Tin tức và xã hội" và "Cảm xúc và ý kiến", cùng cỡ với bài 6–11. Giáo viên tạo từ **Tạo bài N3 · 12/13/14 từ mẫu**.
 - **N3 bài 9–11:** "Giao tiếp và phép lịch sự", "Gia đình và các mối quan hệ" và "Công nghệ và internet", cùng cỡ với bài 6–8 (40–42 slide). Giáo viên tạo từ **Tạo bài N3 · 9/10/11 từ mẫu**.

@@ -684,6 +684,16 @@ Cùng cuốn sách với Đề 1 ở trên: file "BỘ ĐỀ 2" (đề 40 trang:
 - **Phần nghe:** lời thoại của sách, mọi chữ Hán có cách đọc, đọc bằng Unreal Speech như đề chính thức 2012/2018 (người dẫn Yuki, nữ Sakura, nam Haruto). Lựa chọn của もんだい３ do người được mũi tên chỉ đọc, của もんだい４ do người đáp đọc. もんだい１ 5ばん in tờ tiền quá mờ nên dùng lựa chọn bằng chữ (一万円札 ３枚…); tranh 8ばん được làm đậm.
 - **Đưa lên production:** `npm run audio:upload` (28 file mới) trước khi đẩy code; sau đó chủ lớp bấm **Thêm vào thư viện** ở trang Luyện đề.
 
+## Đề Reng N3 chuẩn — 09/12/2026
+
+`content/review-banks/n3-jlpt-mock-standard.json` (mã bài `n3-jlpt-mock-standard`, 204 câu) là ngân hàng cho hai đề N3 đủ cấu trúc đề thật (102 câu, 140 phút mỗi đề): 70 câu chữ và từ vựng, 46 câu ngữ pháp, 32 câu đọc hiểu, 56 câu nghe.
+- Câu nghe lấy từ `listening/n3-reng-exam-standard.json` (audio Unreal Speech, cùng giọng bộ nghe bài tuần), đăng ký trong `lib/bundled-listening.ts`.
+- Mã câu `n3-rx-std-<dạng>-NN`: nửa đầu mỗi dạng thuộc đề 1, nửa sau đề 2; câu nghe 01–28 đề 1, 29–56 đề 2. Không trùng câu nào với 16 bài tuần, vì lớp N3 luyện hằng ngày từ câu của bài tuần.
+- Hai đề cố định `reng-n3-1`, `reng-n3-2` trong `content/jlpt/reng-exam-sets.json`. Bản in đề N3 ghi tiêu đề phần là 問題 như đề N3 thật; N5, N4 giữ もんだい.
+- Soạn: 5 agent (từ vựng, ngữ pháp, đọc hiểu, nghe đề 1, nghe đề 2), mỗi phần một agent khác soát.
+- Đưa vào lớp: `npm run audio:upload` trước khi đẩy code, rồi `npm run bank:sql -- --file content/review-banks/n3-jlpt-mock-standard.json --language ja-JP --class <mã lớp> --out n3-std.sql` (đọc lại, thêm `--commit`).
+- Kiểm tra: `tests/n3-jlpt-mock-bank.test.ts`, `tests/jlpt-exam-sets.test.ts`. `npm run audit:jlpt-bank` viết cho N4: với N3 nó báo nhầm chữ kanji N3 không furigana, lời dẫn 問題 và 7 câu nghe dùng chung lời hỏi chuẩn.
+
 ## Đề thi thử Reng cố định và bản in (23/11/2026)
 
 Mỗi cấp có 3 đề in được ([BD](basic-design/exam-center.md#bộ-đề-có-bản-in--23112026)): hai đề chính thức ở trên và một đề thi thử Reng cố định, khai báo trong `content/jlpt/reng-exam-sets.json`.
@@ -691,6 +701,7 @@ Mỗi cấp có 3 đề in được ([BD](basic-design/exam-center.md#bộ-đề
 - **Chọn câu:** với mỗi dạng của `jlptTestParts`, lấy câu theo thứ tự ngân hàng, bỏ câu có trong ngân hàng ôn hằng ngày của lớp (N5: `n5-daily-with-listening.json`, `n5-minna-1-25.json`; N4: `n4-daily-with-listening.json`), lấy trọn nhóm câu của một đoạn văn. Danh sách mã câu được ghi cứng: sửa ngân hàng sau này không đổi đề.
   - N5 số 1 (`reng-n5-1`): 67 câu từ `n5-jlpt-mock.json`; phần nghe từ `n5-mock-41`–`70`.
   - N4 số 1 (`reng-n4-1`): 85 câu từ `n4-jlpt-mock-standard.json`.
+  - N3 số 1, số 2 (`reng-n3-1`, `reng-n3-2`): mỗi đề 102 câu từ `n3-jlpt-mock-standard.json`, đáp án 28/27/27/20 và 28/27/25/22 (13 câu nghe chỉ có ba lựa chọn).
   - Đáp án rải đều: N5 14/14/12/16 ở câu bốn phương án; N4 19/18/17/18.
 - **Thêm đề mới:** thêm một mục vào file (mã `reng-n5-2`…, tên "Đề thi thử Reng N5 số 2"), chọn câu chưa dùng ở đề trước. `tests/jlpt-exam-sets.test.ts` kiểm tra cấu trúc, trùng câu, đoạn văn, câu ngân hàng hằng ngày và phân bố đáp án.
 - **Rà ngày 23/11/2026** bằng agent không viết đề, mỗi cấp một agent. Đã sửa trong ngân hàng (và bộ nghe nguồn):

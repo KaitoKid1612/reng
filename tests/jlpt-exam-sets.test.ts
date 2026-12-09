@@ -19,6 +19,7 @@ import type { LessonQuestion } from "@/lib/lesson-schema";
 const BANK_FILES: Partial<Record<JlptLevel, string>> = {
   N5: "content/review-banks/n5-jlpt-mock.json",
   N4: "content/review-banks/n4-jlpt-mock-standard.json",
+  N3: "content/review-banks/n3-jlpt-mock-standard.json",
 };
 
 async function questionIdsOf(path: string) {
@@ -51,14 +52,16 @@ test("each level prints the official tests, then the supplied tests, then Reng's
       "n4-2026-07",
       "n4-2026-07-2",
       "reng-n4-1",
+      "reng-n3-1",
+      "reng-n3-2",
     ],
   );
   assert.deepEqual(
     JLPT_EXAM_SETS.map((set) => set.questions.length),
-    [91, 89, 67, 67, 98, 97, 85, 85, 85, 80, 70, 70, 98, 85],
+    [91, 89, 67, 67, 98, 97, 85, 85, 85, 80, 70, 70, 98, 85, 102, 102],
   );
   for (const set of fixedRengExamSets()) {
-    assert.match(set.title, /^Đề thi thử Reng N[45] số \d+$/);
+    assert.match(set.title, /^Đề thi thử Reng N[345] số \d+$/);
     assert.doesNotMatch(set.title, /tháng|năm|20\d\d|đề thi cũ/i);
   }
 });
@@ -122,6 +125,14 @@ test("fixed Reng exams avoid the questions of the class's daily review banks", a
       ...(await questionIdsOf("content/review-banks/n5-minna-1-25.json")),
     ],
     N4: [...(await questionIdsOf("content/review-banks/n4-daily-with-listening.json"))],
+    // An N3 class practises daily from the questions of its weekly units.
+    N3: (
+      await Promise.all(
+        Array.from({ length: 16 }, (_, index) =>
+          questionIdsOf(`content/starters/n3-unit-${String(index + 1).padStart(2, "0")}.json`),
+        ),
+      )
+    ).flatMap((ids) => [...ids]),
   };
   for (const set of fixedRengExamSets()) {
     const reviewed = new Set(daily[set.level] ?? []);
