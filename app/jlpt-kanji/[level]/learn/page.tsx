@@ -5,8 +5,8 @@ import { KanjiLearnSession } from "@/components/kanji/kanji-learn-session";
 import { KanjiStudyStep } from "@/components/kanji/kanji-study-step";
 import { SubjectStudyNav } from "@/components/self-study/subject-study-nav";
 import { buttonVariants } from "@/components/ui/button";
-import { isKanjiLevel, KANJI_LEVEL_LABELS } from "@/lib/jlpt-kanji";
-import { KANJI_LEVEL_DATA } from "@/lib/kanji-data";
+import { isKanjiLevel, KANJI_LEVEL_LABELS, radicalForms } from "@/lib/jlpt-kanji";
+import { KANJI_LEVEL_DATA, KANJI_RADICALS } from "@/lib/kanji-data";
 import {
   createLearnQuiz,
   learningOrderOf,
@@ -21,7 +21,11 @@ import type { Metadata } from "next";
 
 interface KanjiLearnPageProps {
   params: Promise<{ level: string }>;
-  searchParams: Promise<{ group?: string | string[]; from?: string | string[] }>;
+  searchParams: Promise<{
+    group?: string | string[];
+    radical?: string | string[];
+    from?: string | string[];
+  }>;
 }
 
 // A signed-in learner's next characters depend on the ones already in their review schedule.
@@ -50,25 +54,47 @@ export default async function KanjiLearnPage({ params, searchParams }: KanjiLear
   const query = await searchParams;
   const data = KANJI_LEVEL_DATA[level];
   const label = KANJI_LEVEL_LABELS[level];
-  const group = data.groups.find((item) => item.id === searchValue(query.group));
+  const radicalValue = searchValue(query.radical);
+  const radical = radicalValue ? KANJI_RADICALS.get(Number(radicalValue)) : undefined;
+  if (
+    query.radical !== undefined &&
+    (!radical || !data.items.some((item) => item.radical === radical.number))
+  ) {
+    notFound();
+  }
+  const group = radical
+    ? undefined
+    : data.groups.find((item) => item.id === searchValue(query.group));
   const account = await getCurrentAccount();
   const deck = await getKanjiDeck(account?.id ?? null, level);
   const learned = new Set(
     deck.cards.filter((card) => card.revision !== null).map((card) => card.vocab.id),
   );
-  const order = learningOrderOf(data, group?.id);
+  const learningOrder = learningOrderOf(data, group?.id);
+  const order = radical
+    ? learningOrder.filter((item) => item.radical === radical.number)
+    : learningOrder;
   const batch = pickKanjiBatch(order, learned, Number(searchValue(query.from) ?? 0) || 0);
   const learnedCount = order.filter((item) => learned.has(item.kanji)).length;
   const base = `/jlpt-kanji/${level}/learn`;
-  const groupQuery = group ? `group=${group.id}&` : "";
-  const listHref = `/jlpt-kanji/${level}${group ? `#${group.id}` : ""}`;
-  const scope = group ? group.title : `${order.length} chữ ${label}`;
+  const scopeQuery = new URLSearchParams();
+  if (radical) {
+    scopeQuery.set("radical", String(radical.number));
+  } else if (group) {
+    scopeQuery.set("group", group.id);
+  }
+  const listHref = radical
+    ? `/jlpt-kanji/${level}/radicals#kanji-${order[0].kanji}`
+    : `/jlpt-kanji/${level}${group ? `#${group.id}` : ""}`;
+  const title = radical ? `bộ ${radical.name} (${radicalForms(radical)})` : group?.title;
+  const scope = title ?? `${order.length} chữ ${label}`;
 
   let nextHref: string | null = null;
   if (batch.nextFrom !== null) {
-    nextHref = `${base}?${groupQuery}from=${batch.nextFrom}`;
+    scopeQuery.set("from", String(batch.nextFrom));
+    nextHref = `${base}?${scopeQuery}`;
   } else if (account && learnedCount + batch.items.length < order.length) {
-    nextHref = group ? `${base}?group=${group.id}` : base;
+    nextHref = scopeQuery.size ? `${base}?${scopeQuery}` : base;
   }
 
   let progress = `${order.length} chữ, mỗi lượt ${batch.items.length} chữ. Đăng nhập để Reng nhớ chữ bạn đã học.`;
@@ -84,7 +110,7 @@ export default async function KanjiLearnPage({ params, searchParams }: KanjiLear
       <SubjectStudyNav subjectId="japanese" currentHref="/jlpt-kanji/n5" />
       <div className="kanji-learn-page">
         <h1>
-          Học kanji {label}: {group ? group.title : "chữ mới"}
+          Học kanji {label}: {title ?? "chữ mới"}
         </h1>
         <p className="muted">
           Mỗi lượt 5 chữ: xem nét viết, nghĩa và mẹo nhớ, nghe từ ví dụ, tập viết, rồi làm bài kiểm
@@ -98,14 +124,17 @@ export default async function KanjiLearnPage({ params, searchParams }: KanjiLear
           {account && <Link href={`/jlpt-kanji/${level}/progress`}>Hạng thuộc chữ</Link>}
         </div>
         {/* Up to 19 topics would push the first character below the fold, so they fold away. */}
-        <details key={group?.id ?? "all"} className="kanji-group-picker">
-          <summary>Đang học: {group ? group.title : "theo thứ tự các nhóm"}. Đổi nhóm</summary>
+        <details key={title ?? "all"} className="kanji-group-picker">
+          <summary>Đang học: {title ?? "theo thứ tự các nhóm"}. Đổi nhóm</summary>
           <nav className="kanji-group-nav" aria-label="Chọn nhóm để học">
             <ul>
               <li>
-                <Link href={base} aria-current={group ? undefined : "page"}>
+                <Link href={base} aria-current={title ? undefined : "page"}>
                   Theo thứ tự
                 </Link>
+              </li>
+              <li>
+                <Link href={`/jlpt-kanji/${level}/radicals`}>Chọn bộ thủ</Link>
               </li>
               {data.groups.map((item) => (
                 <li key={item.id}>

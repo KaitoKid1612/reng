@@ -94,6 +94,7 @@ Mới nhất ở trên. Mỗi báo cáo ghi trạng thái lúc viết; phần "c
 
 ### 07/12/2026
 
+- Học Kanji theo bộ thủ và xem màu từng thành phần trên thẻ: [thiết kế chi tiết](detail-design/kanji-learning.md), [kiểm thử](testing/kanji-radical-learning-2026-12-09.md).
 - Học kanji từng lượt 5 chữ, thứ tự nét KanjiVG, ô tập viết và thẻ chữ gọn: [test, mở tay](testing/kanji-learn-2026-12-08.md).
 - Nền N3 (cấu trúc đề 102 câu, chấm ba phần, bài hằng ngày N3, giới hạn 90/120 câu) và flashcard kanji có lịch ôn: [test, mở tay, còn lại](testing/n3-foundation-2026-12-07.md). Rà soát nội dung, logic và giao diện N3 cùng ngày: [báo cáo](testing/n3-review-2026-12-07.md).
 

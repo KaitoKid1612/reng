@@ -17,13 +17,14 @@ interface JlptKanjiListProps {
 interface KanjiCardProps {
   item: JlptKanji;
   showRadical?: boolean;
+  learnHref?: string;
 }
 
 /**
  * One kanji as a learner first meets it: the character, its Sino-Vietnamese name and meaning, its
  * words and a memory tip. Readings, radical, look-alikes and papers wait behind "Xem thêm".
  */
-export function KanjiCard({ item, showRadical = true }: KanjiCardProps) {
+export function KanjiCard({ item, showRadical = true, learnHref }: KanjiCardProps) {
   return (
     <li className="kanji-card" id={`kanji-${item.kanji}`}>
       <div className="kanji-card-head">
@@ -52,6 +53,11 @@ export function KanjiCard({ item, showRadical = true }: KanjiCardProps) {
       <p className="kanji-tip">
         <strong>Mẹo nhớ:</strong> <JapaneseText text={item.tip} />
       </p>
+      {learnHref && (
+        <Link href={learnHref} className="kanji-group-practice">
+          Học bộ này
+        </Link>
+      )}
       <details className="kanji-more">
         <summary>Xem thêm: âm On・Kun, bộ, chữ dễ nhầm</summary>
         <KanjiDetails item={item} showRadical={showRadical} />

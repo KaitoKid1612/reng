@@ -906,15 +906,18 @@
 
 /* The "ghép chữ" game (components/kanji/kanji-build-game.tsx). Each part of the answer has a
    colour, shared by its tile, its slot in the pan and its strokes in the built character. */
-.kanji-build {
+.kanji-build,
+.kanji-study-parts {
   --part-0: #2b6cb0;
   --part-1: #c05621;
   --part-2: #2f855a;
   --part-3: #8e44ad;
+}
+.kanji-build {
   display: grid;
   gap: 12px;
 }
-:root[data-theme="dark"] .kanji-build {
+:root[data-theme="dark"] :is(.kanji-build, .kanji-study-parts) {
   --part-0: #8ec5ff;
   --part-1: #f6ad7b;
   --part-2: #8fdcaa;
@@ -1063,16 +1066,20 @@
   }
 }
 /* An answer part: its tile, slot and strokes take its colour. */
-.kanji-build [data-part="0"] {
+.kanji-build [data-part="0"],
+.kanji-study-parts [data-part="0"] {
   --part: var(--part-0);
 }
-.kanji-build [data-part="1"] {
+.kanji-build [data-part="1"],
+.kanji-study-parts [data-part="1"] {
   --part: var(--part-1);
 }
-.kanji-build [data-part="2"] {
+.kanji-build [data-part="2"],
+.kanji-study-parts [data-part="2"] {
   --part: var(--part-2);
 }
-.kanji-build [data-part="3"] {
+.kanji-build [data-part="3"],
+.kanji-study-parts [data-part="3"] {
   --part: var(--part-3);
 }
 .kanji-build-tile[data-part],
@@ -1385,4 +1392,21 @@
   .kanji-level-actions .button-row {
     justify-content: flex-start;
   }
+}
+
+.kanji-study-parts {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.kanji-study-parts .kanji-build-result {
+  flex: none;
+  width: 3.5rem;
+  height: 3.5rem;
+}
+
+.kanji-study-parts strong {
+  color: var(--part);
 }

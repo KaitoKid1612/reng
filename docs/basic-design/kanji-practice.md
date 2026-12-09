@@ -254,3 +254,7 @@ Mỗi ván Reng chia sẵn 90 câu (30 chữ ngẫu nhiên × 3 dạng, chia l�
 | Thuộc lâu | từ 120 ngày |
 
 Độ ổn định là số ngày ước tính trước khi dễ quên, có sẵn trong `scheduler_state` của `srs_cards` (`lib/kanji-mastery.ts`); không thêm bảng hay migration. Ôn đúng đúng hẹn: chữ chấm Nhớ lần đầu lên Đang nhớ sau lần ôn thứ hai (~ngày 2), Đã thuộc sau ~2 tuần, Thuộc lâu sau ~2 tháng; quên (Quên) thì độ ổn định giảm và chữ tụt hạng. Kiểm tra bằng tài khoản demo trên Supabase local với 12 thẻ N5 chèn tạm (đã xoá sau khi xem).
+
+## Học chữ mới theo bộ thủ
+
+Tab **Theo bộ** trên trang cấp mở danh mục bộ thủ. **Học bộ này** mở lượt tối đa 5 chữ của bộ ở cấp đang xem, kể cả bộ chỉ có một chữ. Lượt tiếp theo giữ bộ đã chọn. Thẻ học liên kết về danh mục và dùng màu để đối chiếu thành phần với nét của chữ khi có dữ liệu KanjiVG. Các chữ còn lại hiện bộ thủ và mẹo nhớ.

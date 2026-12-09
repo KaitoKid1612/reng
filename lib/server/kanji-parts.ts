@@ -22,6 +22,10 @@ for (const radical of KANJI_RADICALS.values()) {
   }
 }
 
+export function partsOf(character: string) {
+  return kanjiParts.parts[character] ?? [];
+}
+
 export function partNameOf(part: string) {
   return partNames.get(part) ?? null;
 }

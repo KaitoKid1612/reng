@@ -187,7 +187,7 @@ test("the exam kinds offer near-miss readings, and the Hán Việt rules are cou
   expect(options.every((option) => /^[ぁ-ゖ]+$/u.test(option.trim()))).toBe(true);
 
   await page.goto("/jlpt-kanji/n5");
-  await page.getByText("Về danh sách này, tra theo bộ thủ").click();
+  await page.getByText("Về danh sách này").click();
   const rulesLink = page.getByRole("link", { name: "đoán âm On từ âm Hán Việt" });
   await expect(rulesLink).toHaveAttribute("href", "/jlpt-kanji/han-viet");
   await page.goto("/jlpt-kanji/han-viet");
@@ -201,8 +201,7 @@ test("learners switch to the radical view, open one radical, see N5 kanji it sha
   page,
 }) => {
   await page.goto("/jlpt-kanji/n4");
-  await page.getByText("Về danh sách này, tra theo bộ thủ").click();
-  await page.getByRole("link", { name: "tra chữ theo bộ thủ" }).click();
+  await page.getByRole("link", { name: "Theo bộ", exact: true }).click();
   await page.waitForURL("**/jlpt-kanji/n4/radicals");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Kanji N4 theo bộ thủ");
   // The person radical leads at N4, with the N5 kanji that share it already learnt.
@@ -384,4 +383,18 @@ test("a guest opens the N5 mastery map: every kanji is a cell, and signing in sh
   // The list opens the character's group and scrolls to its card.
   await expect(page).toHaveURL(`/jlpt-kanji/n5#kanji-${encodeURIComponent("口")}`);
   await expect(page.locator("#kanji-口")).toBeInViewport();
+});
+
+test("learning a radical batch preserves its scope and shows the character's components", async ({
+  page,
+  request,
+}) => {
+  await page.goto("/jlpt-kanji/n4/radicals#bo-9");
+  await page.locator("#bo-9").getByRole("link", { name: "Học bộ này" }).click();
+  await expect(page).toHaveURL(/learn\?radical=9$/);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("bộ Nhân");
+  await expect(page.locator(".kanji-study-parts figcaption")).toContainText("亻");
+  await page.goto("/jlpt-kanji/n4/learn?radical=9&from=5");
+  await expect(page.locator(".kanji-learn-progress")).toContainText("Chữ 6–10 trong 11 chữ");
+  expect((await request.get("/jlpt-kanji/n4/learn?radical=999")).status()).toBe(404);
 });

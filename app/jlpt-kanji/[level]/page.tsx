@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { KanjiViewTabs } from "@/components/kanji/kanji-view-tabs";
 import { JlptKanjiList } from "@/components/kanji/jlpt-kanji-list";
 import { SubjectStudyNav } from "@/components/self-study/subject-study-nav";
 import { buttonVariants } from "@/components/ui/button";
@@ -97,8 +98,9 @@ export default async function JlptKanjiPage({ params }: JlptKanjiPageProps) {
           </Link>
         ))}
       </nav>
+      <KanjiViewTabs level={level} current="topic" />
       <details className="kanji-about">
-        <summary>Về danh sách này, tra theo bộ thủ</summary>
+        <summary>Về danh sách này</summary>
         <p>
           Từ 2010, JLPT không công bố danh sách kanji chính thức; đây là các chữ thường dạy cho{" "}
           {label}
@@ -114,8 +116,7 @@ export default async function JlptKanjiPage({ params }: JlptKanjiPageProps) {
           </p>
         )}
         <p>
-          Muốn đào sâu: <Link href={`/jlpt-kanji/${level}/radicals`}>tra chữ theo bộ thủ</Link>,{" "}
-          <Link href="/jlpt-kanji/han-viet">đoán âm On từ âm Hán Việt</Link> (
+          Muốn đào sâu: <Link href="/jlpt-kanji/han-viet">đoán âm On từ âm Hán Việt</Link> (
           <span lang="ja">学</span> HỌC → <span lang="ja">がく</span>).
         </p>
       </details>

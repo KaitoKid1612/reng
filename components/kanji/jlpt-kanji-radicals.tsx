@@ -91,6 +91,12 @@ export function JlptKanjiRadicals({ level, practiceHref }: JlptKanjiRadicalsProp
               <div className="kanji-radical-actions">
                 <span className="kanji-count">{items.length} chữ</span>
                 <Link
+                  href={`/jlpt-kanji/${level}/learn?radical=${radical.number}`}
+                  className="kanji-group-practice"
+                >
+                  Học bộ này
+                </Link>
+                <Link
                   href={`${practiceHref}?radical=${radical.number}`}
                   className="kanji-group-practice"
                 >
@@ -123,7 +129,11 @@ export function JlptKanjiRadicals({ level, practiceHref }: JlptKanjiRadicalsProp
         </p>
         <ul className="kanji-cards">
           {singleItems.map((item) => (
-            <KanjiCard item={item} key={item.kanji} />
+            <KanjiCard
+              item={item}
+              key={item.kanji}
+              learnHref={`/jlpt-kanji/${level}/learn?radical=${item.radical}`}
+            />
           ))}
         </ul>
       </section>
