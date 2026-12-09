@@ -16,7 +16,7 @@ Học viên luyện chữ Hán của chính các từ đã học trong bài, gi�
 |---|---|---|
 | K1 | Luyện kanji theo bài cho học viên; giáo viên sinh câu kanji vào ngân hàng câu | **Đã triển khai 30/10/2026** |
 | K2 | Thẻ chữ Hán: âm Hán Việt, nghĩa, âm on/kun, từ ví dụ lấy từ các bài đã học; trang kanji theo bài Minna hoặc cấp N5/N4; ôn bằng thẻ SRS loại `kanji` | **Trang cấp N5/N4 đã triển khai 18/11/2026** ([mục dưới](#kanji-n5n4-theo-cấp--18112026)), dữ liệu Reng tự biên soạn; còn trang theo bài Minna và thẻ SRS `kanji` |
-| K3 | Thứ tự nét và tập viết tự đối chiếu | **Đã triển khai 08/12/2026** trong trang Học chữ mới ([mục dưới](#học-chữ-mới-từng-lượt-thứ-tự-nét-và-tập-viết--08122026)), dữ liệu KanjiVG |
+| K3 | Thứ tự nét và tập viết, chấm từng nét | **Đã triển khai 08/12/2026** trong trang Học chữ mới ([mục dưới](#học-chữ-mới-từng-lượt-thứ-tự-nét-và-tập-viết--08122026)), dữ liệu KanjiVG; chấm từng nét từ 09/12/2026 ([mục dưới](#làm-học-kanji-vui-hơn--09122026)) |
 
 ## Màn hình K1
 
@@ -64,7 +64,7 @@ Cùng màn hình và ba dạng câu phục vụ bài tiếng Trung. Từ vựng 
 
 - Lưu kết quả phiên tự luyện, thẻ SRS loại `kanji` (bảng `srs_cards` đã cho phép loại này; RPC ôn tập cần cho tạo thẻ kanji lần đầu và đưa vào hàng ôn) và hiển thị trong lịch sử học tập.
 - Dữ liệu chữ (K2): khuyến nghị giáo viên tự biên soạn âm Hán Việt và nghĩa tiếng Việt (KANJIDIC2 chủ yếu có nghĩa tiếng Anh); nếu dùng KANJIDIC2 cho âm on/kun thì phải duyệt giấy phép CC BY-SA, ghi công trên /sources theo [quy định dữ liệu mở](../10-risks-costs-and-licenses.md).
-- Thứ tự nét (K3): KanjiVG theo CC BY-SA 3.0, chủ dự án chọn dùng ngày 08/12/2026, ghi công trên /sources; tập viết không chấm nét tự động.
+- Thứ tự nét (K3): KanjiVG theo CC BY-SA 3.0, chủ dự án chọn dùng ngày 08/12/2026, ghi công trên /sources; từ 09/12/2026 ô tập viết chấm từng nét bằng chính đường nét KanjiVG.
 
 ## Kanji N5/N4 theo cấp — 18/11/2026
 
@@ -180,7 +180,7 @@ Thứ tự nét và tập viết:
 
 - Dữ liệu: `content/kanji/strokes.json`, đường nét từng chữ theo thứ tự viết, lấy từ KanjiVG bản r20260714 (CC BY-SA 3.0) bằng `npm run kanji:strokes -- --source <kanjivg-YYYYMMDD.xml.gz>`. Script chỉ đọc file bản phát hành đã tải và chỉ ghi file JSON này; chỉ lấy dạng chuẩn của chữ, bỏ các biến thể. Đủ 628 chữ N5–N3. File khoảng 0,5 MB nên chỉ đọc ở server (`lib/server/kanji-strokes.ts`): trang học chỉ gửi đường nét của 5 chữ trong lượt.
 - Hoạt hình: mỗi nét là một path `pathLength=1`, vẽ dần bằng `stroke-dashoffset`, nét sau chờ nét trước. Số nét đặt ngay sau điểm đầu của nét, ngược hướng viết; số nào chạm số trước thì xoay sang chỗ thoáng, và có viền màu nền để đọc được khi nằm trên nét khác. Khi bật giảm chuyển động (`prefers-reduced-motion`), các nét hiện ngay kèm số.
-- Ô tập viết: viết bằng ngón tay, bút hoặc chuột trên chữ mờ (tắt được). Có **Xoá nét cuối**, **Viết lại**, **So với chữ mẫu** (phủ chữ mẫu có số nét lên nét của học viên). Reng không chấm nét, chỉ đếm số nét so với chữ mẫu ("Bạn viết 2/3 nét").
+- Ô tập viết: viết bằng ngón tay, bút hoặc chuột trên chữ mờ (tắt được). Có **Xoá nét cuối**, **Viết lại**, **So với chữ mẫu** (phủ chữ mẫu có số nét lên nét của học viên). Từ 09/12/2026 mặc định **chấm từng nét** (xem mục dưới); bỏ chọn "Chấm từng nét" thì viết tự do, Reng chỉ đếm số nét so với chữ mẫu ("Bạn viết 2/3 nét").
 - Ghi công: trang /sources (KanjiVG, tác giả, bản, giấy phép, phần dữ liệu trích theo CC BY-SA 3.0) và dòng "Thứ tự nét: KanjiVG" cuối trang học.
 
 | Tình huống | Kết quả |
@@ -194,3 +194,25 @@ Thứ tự nét và tập viết:
 Không đổi: trang luyện theo dạng đề, flashcard, trang theo bộ, quy luật Hán Việt, dữ liệu chữ. Không cần migration: thẻ `kanji` và RPC đã có từ 07/12/2026.
 
 Kiểm chứng: [báo cáo](../testing/kanji-learn-2026-12-08.md).
+
+## Làm học kanji vui hơn — 09/12/2026
+
+Người dùng thấy học kanji chưa vui, nhờ tham khảo các app khác. Đã xem: Ringotan (viết từng nét, app chấm ngay và nét "bắt" vào chữ mẫu), Kanji Cook / Kanji Puzzle / Kanji Drop (ghép bộ thành chữ), Kanji Shot / HACK KANJI (thử thách tính giờ, nối đôi), WaniKani (mỗi chữ lên hạng). Người dùng chọn làm cả bốn, theo thứ tự: **chấm nét khi tập viết**, **trò ghép bộ**, **thử thách 60 giây**, **hạng thuộc chữ**.
+
+### Chấm từng nét khi tập viết
+
+Ô tập viết ở trang Học chữ mới chấm mỗi nét ngay khi nhấc tay (`lib/kanji-stroke-grading.ts`):
+
+| Học viên viết | Reng làm |
+|---|---|
+| Đúng nét đang cần viết | Nét "bắt" vào nét mẫu, chuyển màu xanh; thanh tiến độ "n/tổng nét" |
+| Nét ngược chiều | Nét hiện đỏ rồi mờ đi; "Nét n viết ngược chiều…"; vòng tròn nhấp nháy ở chỗ đặt bút |
+| Một nét về sau | "Đó là nét k. Giờ cần viết nét n…"; vòng tròn đặt bút |
+| Nét không khớp | "Nét n chưa khớp…"; vòng tròn đặt bút |
+| Sai lần thứ hai (hoặc bấm **Gợi ý nét**) | Nét cần viết tự vẽ ra mờ trên ô |
+| Xong chữ | "Xong chữ X! Đúng ngay từ lần đầu a/b nét", chữ nảy nhẹ, 1–3 sao: 3 sao nếu nét nào cũng đúng ngay; 2 sao nếu sai lần đầu nhiều nhất 1 nét hoặc đúng ngay từ 70% số nét; còn lại 1 sao |
+
+Cách chấm: nét của học viên bỏ các điểm cách nhau dưới 2 đơn vị (rung tay), rồi lấy 24 điểm đều theo chiều dài, so với nét mẫu KanjiVG trên lưới 109×109. Nét qua khi khoảng cách trung bình ≤ 12, hai đầu nét lệch ≤ 20 và chiều dài bằng 0,4–2,2 lần nét mẫu (nét ngắn hơn 12 tính như dài 12 để chấm được nét chấm). Một nét về sau khớp hơn hẳn (lệch dưới 60% nét đang cần) thì báo sai thứ tự. Đo trên cả 628 chữ: mọi nét mẫu qua; nét viết lệch kiểu tay người (thu nhỏ hoặc phóng to 5–10%, lệch 2–5 đơn vị, rung ±1,5) qua 99,9%; viết nét sau thay cho nét đang cần luôn bị báo sai thứ tự. Unit test giữ các ngưỡng này.
+
+Bỏ chọn **Chấm từng nét** để viết tự do như cũ (đếm số nét, So với chữ mẫu). Ô chữ mờ vẫn tắt được; khi tắt, học viên vẫn phải viết gần đúng vị trí trong ô vì Reng chấm theo vị trí. Kết quả chấm không lưu, chỉ dùng trong lượt viết.
+

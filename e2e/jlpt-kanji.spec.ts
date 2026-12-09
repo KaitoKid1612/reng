@@ -2,6 +2,11 @@ import { readFileSync } from "node:fs";
 
 import { expect, test } from "@playwright/test";
 
+import { pathPoints } from "../lib/kanji-stroke-grading";
+
+const strokesFile = JSON.parse(readFileSync("content/kanji/strokes.json", "utf8")) as {
+  strokes: Record<string, string[]>;
+};
 const n5 = JSON.parse(readFileSync("content/kanji/n5.json", "utf8")) as {
   items: {
     kanji: string;
@@ -90,20 +95,35 @@ test("a guest learns the N5 body kanji: stroke order, writing, then a quiz until
   await expect(page.getByRole("img", { name: "Thứ tự viết chữ 口: 3 nét" })).toBeVisible();
   await expect(page.getByRole("heading", { level: 2 })).toContainText(body[0].meaning);
 
-  // Two strokes written in the square are counted against the character's three.
+  // The square grades each stroke: 口 written from its last stroke is out of order; written in
+  // order along KanjiVG's strokes every stroke snaps, and the character earns its stars.
   const pad = page.getByRole("img", { name: /^Ô tập viết chữ 口/ });
   await pad.scrollIntoViewIfNeeded();
   const box = await pad.boundingBox();
   if (!box) {
     throw new Error("The writing square has no size");
   }
-  for (const y of [0.3, 0.7]) {
-    await page.mouse.move(box.x + box.width * 0.2, box.y + box.height * y);
+  const square = box;
+  const mouth = strokesFile.strokes["口"];
+  async function write(stroke: string) {
+    const points = pathPoints(stroke).map((point) => ({
+      x: square.x + (point.x / 109) * square.width,
+      y: square.y + (point.y / 109) * square.height,
+    }));
+    await page.mouse.move(points[0].x, points[0].y);
     await page.mouse.down();
-    await page.mouse.move(box.x + box.width * 0.8, box.y + box.height * y, { steps: 5 });
+    for (const point of points.slice(1)) {
+      await page.mouse.move(point.x, point.y);
+    }
     await page.mouse.up();
   }
-  await expect(page.getByText("Bạn viết 2/3 nét.")).toBeVisible();
+  await write(mouth[2]);
+  await expect(page.getByText("Đó là nét 3. Giờ cần viết nét 1")).toBeVisible();
+  for (const stroke of mouth) {
+    await write(stroke);
+  }
+  await expect(page.getByText("Xong chữ 口! Đúng ngay từ lần đầu 2/3 nét.")).toBeVisible();
+  await expect(page.getByRole("img", { name: "2 trên 3 sao" })).toBeVisible();
 
   for (let index = 1; index < body.length; index++) {
     await page.getByRole("button", { name: "Chữ tiếp" }).click();

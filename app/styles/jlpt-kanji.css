@@ -471,6 +471,90 @@
 .kanji-writing p {
   margin: 0;
 }
+/* Graded writing: an accepted stroke snaps to the model in the correct colour; after a miss a
+   pulsing ring marks where the due stroke starts, and after two the stroke draws itself (its
+   pathLength is 1, as for the animated strokes above). */
+.kanji-stroke-done path,
+.kanji-stroke-hint {
+  fill: none;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.kanji-stroke-done path {
+  stroke: var(--correct);
+  animation: kanji-stroke-snap 0.25s ease-out;
+}
+@keyframes kanji-stroke-snap {
+  from {
+    stroke-width: 7;
+    opacity: 0.4;
+  }
+}
+.kanji-stroke-hint {
+  stroke: var(--primary);
+  opacity: 0.55;
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1.05;
+  animation: kanji-stroke 0.8s ease-in-out forwards;
+}
+.kanji-stroke-start {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 1.5;
+  animation: kanji-start-pulse 1.2s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes kanji-start-pulse {
+  50% {
+    transform: scale(1.5);
+    opacity: 0.4;
+  }
+}
+.kanji-writing-pad[data-finished="true"] .kanji-stroke-done {
+  animation: kanji-finish 0.5s ease-out;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes kanji-finish {
+  40% {
+    transform: scale(1.08);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kanji-stroke-done path,
+  .kanji-stroke-start,
+  .kanji-writing-pad[data-finished="true"] .kanji-stroke-done {
+    animation: none;
+  }
+  .kanji-stroke-hint {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+.kanji-writing-progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.kanji-writing-progress progress {
+  flex: 1;
+  accent-color: var(--correct);
+}
+.kanji-writing-note[data-tone="miss"] {
+  color: var(--wrong);
+}
+.kanji-writing-stars {
+  display: flex;
+  gap: 4px;
+  color: var(--border);
+}
+.kanji-writing-stars [data-lit="true"] {
+  color: var(--primary);
+}
 .kanji-writing-actions {
   display: flex;
   flex-wrap: wrap;
