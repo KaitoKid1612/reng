@@ -271,7 +271,7 @@ test("a guest builds N4 kanji from their parts: a wrong tile is marked, a right 
   page,
 }) => {
   await page.goto("/jlpt-kanji/n4");
-  await page.getByRole("link", { name: "Ghép chữ", exact: true }).click();
+  await page.getByRole("link", { name: "Ghép chữ từ các bộ" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Ghép chữ N4: cả cấp");
   const tiles = page.locator(".kanji-build-tile");
   for (let round = 0; round < 10; round++) {
@@ -364,4 +364,24 @@ test("a guest plays the N5 sixty-second challenge: time is won and lost, the bes
   await expect(page.locator(".kanji-challenge-missed li")).toHaveCount(1);
   await page.getByRole("button", { name: "Chơi lại" }).click();
   await expect(page.getByText("Kỷ lục của bạn: 1 điểm")).toBeVisible();
+});
+
+test("a guest opens the N5 mastery map: every kanji is a cell, and signing in shows the stages", async ({
+  page,
+}) => {
+  await page.goto("/jlpt-kanji/n5");
+  await page.getByRole("link", { name: "Hạng thuộc chữ" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Hạng thuộc chữ N5");
+  await expect(page.getByRole("link", { name: "Đăng nhập", exact: true }).last()).toHaveAttribute(
+    "href",
+    "/sign-in?next=%2Fjlpt-kanji%2Fn5%2Fprogress",
+  );
+  await expect(page.locator(".kanji-progress-cells a")).toHaveCount(n5.items.length);
+  await expect(page.locator(".kanji-progress-cells a[data-stage='unseen']")).toHaveCount(
+    n5.items.length,
+  );
+  await page.getByRole("link", { name: "口 miệng; cửa: Chưa học" }).click();
+  // The list opens the character's group and scrolls to its card.
+  await expect(page).toHaveURL(`/jlpt-kanji/n5#kanji-${encodeURIComponent("口")}`);
+  await expect(page.locator("#kanji-口")).toBeInViewport();
 });

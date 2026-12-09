@@ -236,3 +236,21 @@ Dữ liệu: `content/kanji/parts.json` (do `npm run kanji:strokes` sinh cùng `
 | Màn kết quả Học chữ mới | Nút **Thử thách 60 giây** |
 
 Mỗi ván Reng chia sẵn 90 câu (30 chữ ngẫu nhiên × 3 dạng, chia lại khi nhóm ít chữ), đủ cho một phút có cộng giờ (`lib/kanji-challenge.ts`). Kỷ lục chỉ tính chế độ 60 giây, lưu trong trình duyệt theo cấp (và nhóm), không lưu lên máy chủ và không vào lịch ôn. Chế độ không tính giờ dành cho ai cần làm chậm (WCAG 2.2.1).
+
+### Hạng thuộc chữ
+
+| Đường dẫn | Nội dung |
+|---|---|
+| `/jlpt-kanji/[level]/progress` | Học viên: khối **Đã thuộc a/b chữ**, thanh màu theo hạng (hạng cao bên trái), chú giải 5 hạng kèm số chữ; **Học chữ mới**, **Ôn tập**. Mỗi nhóm một lưới ô chữ tô màu theo hạng, "x/y đã thuộc", huy hiệu **Thuộc cả nhóm** khi mọi chữ của nhóm từ Đã thuộc trở lên; thuộc cả cấp thì có dòng chúc mừng. Bấm ô chữ mở thẻ chữ ở trang cấp. Khách: lời mời đăng nhập và lưới chữ chưa tô |
+| `/jlpt-kanji/[level]` | Nút **Hạng thuộc chữ**; hai trò chơi chuyển xuống một dòng link **Trò chơi: Ghép chữ từ các bộ · Thử thách 60 giây** |
+| `/jlpt-kanji/[level]/learn` | Học viên có link **Hạng thuộc chữ** cạnh thanh tiến độ |
+
+| Hạng | Điều kiện (độ ổn định FSRS của thẻ ôn) |
+|---|---|
+| Chưa học | Chưa có thẻ trong lịch ôn |
+| Mới học | dưới 7 ngày |
+| Đang nhớ | 7 đến dưới 30 ngày |
+| Đã thuộc | 30 đến dưới 120 ngày |
+| Thuộc lâu | từ 120 ngày |
+
+Độ ổn định là số ngày ước tính trước khi dễ quên, có sẵn trong `scheduler_state` của `srs_cards` (`lib/kanji-mastery.ts`); không thêm bảng hay migration. Ôn đúng đúng hẹn: chữ chấm Nhớ lần đầu lên Đang nhớ sau lần ôn thứ hai (~ngày 2), Đã thuộc sau ~2 tuần, Thuộc lâu sau ~2 tháng; quên (Quên) thì độ ổn định giảm và chữ tụt hạng. Kiểm tra bằng tài khoản demo trên Supabase local với 12 thẻ N5 chèn tạm (đã xoá sau khi xem).

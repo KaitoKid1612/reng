@@ -1236,3 +1236,153 @@
     opacity: 0;
   }
 }
+
+/* Mastery map (app/jlpt-kanji/[level]/progress): each stage has a tint that keeps the character
+   readable in the page's text colour; an unlearned character is only outlined. */
+.kanji-progress-page {
+  --stage-new: #fbdcc6;
+  --stage-learning: #f6e7a6;
+  --stage-known: #c6ead2;
+  --stage-lasting: #c4dafa;
+}
+:root[data-theme="dark"] .kanji-progress-page {
+  --stage-new: #5c3b27;
+  --stage-learning: #544a1f;
+  --stage-known: #22513a;
+  --stage-lasting: #2a4470;
+}
+.kanji-progress-page [data-stage="new"] {
+  --stage: var(--stage-new);
+}
+.kanji-progress-page [data-stage="learning"] {
+  --stage: var(--stage-learning);
+}
+.kanji-progress-page [data-stage="known"] {
+  --stage: var(--stage-known);
+}
+.kanji-progress-page [data-stage="lasting"] {
+  --stage: var(--stage-lasting);
+}
+.kanji-progress-summary h2 {
+  margin-top: 0;
+}
+.kanji-progress-cheer,
+.kanji-progress-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  color: var(--correct);
+}
+.kanji-progress-bar {
+  display: flex;
+  height: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+}
+.kanji-progress-bar span {
+  background: var(--stage, transparent);
+}
+.kanji-progress-legend {
+  display: grid;
+  gap: 6px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.kanji-progress-legend li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.kanji-progress-swatch {
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--stage, transparent);
+}
+.kanji-progress-swatch[data-stage="unseen"] {
+  border-style: dashed;
+}
+.kanji-progress-group {
+  margin-top: 24px;
+}
+.kanji-progress-group-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin-bottom: 8px;
+}
+.kanji-progress-group-head h2 {
+  margin: 0;
+  font-size: 20px;
+}
+.kanji-progress-cells {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.kanji-progress-cells a {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--stage, var(--surface));
+  color: var(--foreground);
+  font-size: 24px;
+  text-decoration: none;
+}
+.kanji-progress-cells a[data-stage="unseen"] {
+  border-style: dashed;
+  color: var(--muted);
+}
+.kanji-progress-cells a[data-mastered="true"] {
+  border-color: var(--correct);
+}
+.kanji-progress-cells a:hover {
+  border-color: var(--primary);
+}
+.kanji-progress-back {
+  margin-top: 24px;
+}
+.kanji-progress-cells a:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* The level page's actions: study buttons, then the games as a line of links. */
+.kanji-level-actions {
+  display: grid;
+  gap: 12px;
+  justify-items: end;
+}
+.kanji-level-actions .button-row {
+  justify-content: flex-end;
+}
+.kanji-games {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+}
+.kanji-games span {
+  color: var(--muted);
+}
+/* The heading stacks on a phone (responsive.css), and the actions line up on the left. */
+@media (max-width: 600px) {
+  .kanji-level-actions {
+    justify-items: start;
+  }
+  .kanji-level-actions .button-row {
+    justify-content: flex-start;
+  }
+}

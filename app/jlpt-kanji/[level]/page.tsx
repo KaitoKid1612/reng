@@ -55,34 +55,35 @@ export default async function JlptKanjiPage({ params }: JlptKanjiPageProps) {
             nghĩa, mẹo nhớ, tập viết rồi làm bài kiểm tra nhanh; chữ đã học tự vào lịch ôn.
           </p>
         </div>
-        <div className="button-row">
-          <Link href={`/jlpt-kanji/${level}/learn`} className={buttonVariants()}>
-            Học chữ mới
-          </Link>
-          <Link
-            href={`/jlpt-kanji/${level}/cards`}
-            className={buttonVariants({ variant: "outline" })}
-          >
-            Flashcard
-          </Link>
-          <Link
-            href={`/jlpt-kanji/${level}/practice`}
-            className={buttonVariants({ variant: "outline" })}
-          >
-            Luyện dạng đề
-          </Link>
-          <Link
-            href={`/jlpt-kanji/${level}/build`}
-            className={buttonVariants({ variant: "outline" })}
-          >
-            Ghép chữ
-          </Link>
-          <Link
-            href={`/jlpt-kanji/${level}/challenge`}
-            className={buttonVariants({ variant: "outline" })}
-          >
-            Thử thách 60 giây
-          </Link>
+        <div className="kanji-level-actions">
+          <div className="button-row">
+            <Link href={`/jlpt-kanji/${level}/learn`} className={buttonVariants()}>
+              Học chữ mới
+            </Link>
+            <Link
+              href={`/jlpt-kanji/${level}/cards`}
+              className={buttonVariants({ variant: "outline" })}
+            >
+              Flashcard
+            </Link>
+            <Link
+              href={`/jlpt-kanji/${level}/practice`}
+              className={buttonVariants({ variant: "outline" })}
+            >
+              Luyện dạng đề
+            </Link>
+            <Link
+              href={`/jlpt-kanji/${level}/progress`}
+              className={buttonVariants({ variant: "outline" })}
+            >
+              Hạng thuộc chữ
+            </Link>
+          </div>
+          <nav className="kanji-games" aria-label="Trò chơi kanji">
+            <span>Trò chơi:</span>
+            <Link href={`/jlpt-kanji/${level}/build`}>Ghép chữ từ các bộ</Link>
+            <Link href={`/jlpt-kanji/${level}/challenge`}>Thử thách 60 giây</Link>
+          </nav>
         </div>
       </div>
       <nav className="kanji-level-switch" aria-label="Cấp độ">

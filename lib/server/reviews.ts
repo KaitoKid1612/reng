@@ -19,6 +19,7 @@ import {
   toKanjiStudyWord,
 } from "@/lib/jlpt-kanji";
 import { KANJI_LEVEL_DATA } from "@/lib/kanji-data";
+import { masteryStageOf } from "@/lib/kanji-mastery";
 import { parseRawAnswer } from "@/lib/grading/raw-answer";
 import { findClassLessonVersions, loadAccessibleLessonVersion } from "@/lib/server/lesson-access";
 import { toStudyWords } from "@/lib/study-words";
@@ -44,6 +45,7 @@ import {
 
 import type { QuestionView } from "@/lib/assignment";
 import type { KanjiLevel } from "@/lib/jlpt-kanji";
+import type { MasteryStage } from "@/lib/kanji-mastery";
 import type { ReviewRating } from "@/lib/review-ratings";
 import type { StudyWord } from "@/lib/study-words";
 
@@ -696,4 +698,30 @@ export async function getKanjiDeck(userId: string | null, level: KanjiLevel, gro
       };
     }),
   };
+}
+
+const masteryRowSchema = z.object({
+  item_id: z.string(),
+  scheduler_version: z.string(),
+  scheduler_state: z.unknown(),
+});
+
+/** Each kanji of a level the learner has in review, with how well they know it now. */
+export async function getKanjiMastery(userId: string, level: KanjiLevel) {
+  const rows = await selectRows(
+    createServiceClient()
+      .from("srs_cards")
+      .select("item_id, scheduler_version, scheduler_state")
+      .eq("user_id", userId)
+      .eq("item_type", "kanji")
+      .eq("source_id", kanjiDeckSource(level)),
+    masteryRowSchema,
+  );
+  const stages: Record<string, MasteryStage> = {};
+  for (const row of rows) {
+    stages[row.item_id] = masteryStageOf(
+      parseSchedulerState(row.scheduler_version, row.scheduler_state),
+    );
+  }
+  return stages;
 }

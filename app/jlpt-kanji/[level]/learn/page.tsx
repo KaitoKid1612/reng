@@ -95,6 +95,7 @@ export default async function KanjiLearnPage({ params, searchParams }: KanjiLear
           {account && (
             <progress value={learnedCount} max={order.length} aria-label={`Tiến độ ${scope}`} />
           )}
+          {account && <Link href={`/jlpt-kanji/${level}/progress`}>Hạng thuộc chữ</Link>}
         </div>
         {/* Up to 19 topics would push the first character below the fold, so they fold away. */}
         <details key={group?.id ?? "all"} className="kanji-group-picker">
