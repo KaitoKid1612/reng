@@ -140,9 +140,7 @@ export default async function NewLessonPage() {
         <section className="section-block" aria-labelledby="detailed-lesson-title">
           <h2 id="detailed-lesson-title">Soạn bài tiếng Nhật từ đầu</h2>
           <p className="small muted">
-            Soạn từ đầu: từ vựng, mẫu câu, câu luyện và slide (tiêu đề, từ vựng, mẫu câu, ví dụ, hội
-            thoại, bảng/luyện thay thế, câu hỏi). Muốn làm bài tiếp theo nhanh hơn, dùng Tạo bản sao
-            của một bài đã có ở trang Giảng dạy.
+            Muốn làm bài tiếp theo nhanh hơn, dùng Tạo bản sao của một bài đã có ở trang Giảng dạy.
           </p>
           <CreateLessonForm suggestedOrder={nextOrder} />
         </section>

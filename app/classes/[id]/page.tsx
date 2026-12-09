@@ -250,10 +250,7 @@ export default async function ClassPage({ params }: ClassPageProps) {
       {weakGrammar.length > 0 && (
         <section className="section-block" aria-labelledby="weak-grammar">
           <h2 id="weak-grammar">Mẫu ngữ pháp hay sai</h2>
-          <p className="small muted">
-            Từ bài đã làm trong {WEAK_GRAMMAR_DAYS} ngày qua (chỉ tính bài đã xem được kết quả). Mẫu
-            còn sai ở lần làm gần nhất đứng trước.
-          </p>
+          <p className="small muted">Từ bài đã làm trong {WEAK_GRAMMAR_DAYS} ngày qua.</p>
           <ul className="item-list weak-grammar-list">
             {weakGrammar.map((point) => (
               <li key={point.id}>

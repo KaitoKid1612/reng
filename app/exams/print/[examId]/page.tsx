@@ -130,10 +130,7 @@ export default async function ExamPrintPage({ params, searchParams }: ExamPrintP
           ))}
         </ul>
         <PrintButton />
-        <p className="small muted">
-          Trong hộp thoại in: khổ A4, hướng dọc, lề mặc định; chọn “Lưu dưới dạng PDF” để lưu file.
-          {isForLearner ? "" : " Tập này có đáp án: chỉ dành cho giáo viên."}
-        </p>
+        {!isForLearner && <p className="small muted">Tập này có đáp án: chỉ dành cho giáo viên.</p>}
       </nav>
       <header className="exam-print-cover">
         <p className="exam-print-level" lang="ja">

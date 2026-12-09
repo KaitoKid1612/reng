@@ -90,8 +90,8 @@ export function LessonClassUsage({ lessonId, usage }: LessonClassUsageProps) {
               </details>
             )}
             <p className="small muted">
-              Đưa vào lớp: bài mở ngay và xếp cuối danh sách bài của lớp. Cập nhật phiên bản giữ
-              nguyên thứ tự và giờ mở. Muốn chọn thứ tự hoặc hẹn giờ mở, vào trang Giao bài của lớp.
+              Bài mở ngay và xếp cuối danh sách của lớp. Muốn chọn thứ tự hoặc hẹn giờ mở, vào trang
+              Giao bài của lớp.
             </p>
           </UsageDisclosure>
         </UsageNoticeArea>

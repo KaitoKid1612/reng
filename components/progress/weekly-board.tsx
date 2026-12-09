@@ -88,8 +88,7 @@ export function WeeklyBoardCard({ board }: { board: WeeklyBoard }) {
         {board.lastWeekLeader
           ? `Tuần trước: ${board.lastWeekLeader.name} dẫn đầu với ${board.lastWeekLeader.points} câu đúng. `
           : ""}
-        Điểm là số câu đúng trong bài nộp tuần này, mỗi bài tính lượt có điểm cao nhất. Bảng chỉ
-        hiện học viên đã có câu đúng trong tuần.{" "}
+        Điểm là số câu đúng trong tuần.{" "}
         <Link href="/settings/account#board-visibility-title">Ẩn tôi khỏi bảng</Link>
       </p>
     </section>

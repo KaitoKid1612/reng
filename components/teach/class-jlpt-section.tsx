@@ -47,8 +47,8 @@ export function ClassJlptSection({ classId, exams, members }: ClassJlptSectionPr
         : {describeLatest(latest, members.length)}
       </p>
       <p className="small muted">
-        Điểm quy đổi từ tỉ lệ đúng của lượt nộp mới nhất, chỉ là ước tính; câu bỏ trống tính sai.
-        {describeFloors(latest.lines)} Bạn yếu nhất xếp trên cùng.
+        Điểm ước tính; câu bỏ trống tính sai.
+        {describeFloors(latest.lines)}
       </p>
       <div className="table-scroll">
         <table className="data-table">

@@ -90,8 +90,7 @@ export function TestQuestionEditor({
             aria-describedby={`${id}-passage-hint`}
           />
           <p id={`${id}-passage-hint`} className="small muted">
-            Học viên đọc đoạn văn ngay trên đề. Các câu có cùng đoạn văn được giao liền nhau trong
-            bài hằng ngày. Xóa hết chữ để bỏ đoạn văn.
+            Các câu cùng đoạn văn được giao liền nhau. Xóa hết chữ để bỏ đoạn văn.
           </p>
         </div>
       )}

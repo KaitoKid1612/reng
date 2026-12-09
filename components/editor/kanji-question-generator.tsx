@@ -32,9 +32,8 @@ export function KanjiQuestionGenerator({ content, dispatch }: KanjiQuestionGener
     <div className="form-card">
       <h3>Câu luyện kanji</h3>
       <p className="small muted">
-        Tạo câu đọc (gõ hiragana) và câu chọn chữ Hán từ các từ có cột kanji. Đáp án lấy từ cột kana
-        bạn đã ghi, không tự suy cách đọc. Câu được gắn nhãn kanji và dùng như câu luyện thường khi
-        giao bài, luyện hằng ngày và vào sổ lỗi.
+        Tạo câu đọc (gõ hiragana) và câu chọn chữ Hán từ các từ có cột kanji; đáp án lấy từ cột kana
+        bạn đã ghi.
       </p>
       <Button type="button" variant="outline" onClick={handleGenerate} disabled={!pendingCount}>
         {pendingCount ? `Tạo câu kanji cho ${pendingCount} từ` : "Mọi từ có kanji đã có câu"}

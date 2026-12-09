@@ -35,3 +35,36 @@ Người dùng thấy nhiều trang có chú thích, hướng dẫn hoặc ghi n
 - `npm run check` 657/657, lint sạch.
 - Chụp ở 1440 px: Kanji N5, Học chữ mới, Flashcard, Ghép chữ, Từ vựng N3, Luyện từ vựng (cả màn câu hỏi), Luyện kanji, Hướng dẫn. Không có lỗi trang; link Đoán âm On từ âm Hán Việt mở đúng trang.
 - `e2e/jlpt-kanji.spec.ts` sửa theo link mới. E2E chưa chạy (đợt tính năng).
+
+## Đợt 2: khu Giảng dạy và phần còn lại
+
+- **Bỏ:**
+  - mục gập "Cách Reng chọn câu mỗi ngày" ở trang lớp (trùng [Hướng dẫn › Bài luyện hằng ngày](/guide#teacher-daily));
+  - mẹo dạy qua Meet ở khối Buổi dạy online và ô link Meet (trùng Hướng dẫn › Dạy qua Google Meet);
+  - mô tả Thi thử JLPT ở trang Giao bài;
+  - ghi chú lọc ngôn ngữ ở trang Giảng dạy;
+  - cách tính bảng tỉ lệ đúng theo dạng câu ở Tiến độ;
+  - hướng dẫn hộp thoại in ở trang in đề (vẫn giữ "Tập này có đáp án: chỉ dành cho giáo viên");
+  - câu nhắc lại cách vào lớp ở trang Vào lớp;
+  - các câu "Bấm tên bài để mở hoặc thu gọn".
+- **Rút gọn:**
+  - Câu cả lớp sai nhiều;
+  - Mẫu ngữ pháp hay sai;
+  - Lịch học;
+  - điểm ước tính ở Thi thử JLPT (trang lớp của giáo viên và Tiến độ học viên);
+  - bảng xếp hạng tuần;
+  - mã lớp và link mời;
+  - Đưa vào lớp;
+  - Câu luyện kanji, Câu nghe Minna;
+  - ô đoạn văn trong trình soạn câu.
+- **Giữ:**
+  - cảnh báo chặn xuất bản (thiếu audio);
+  - quyền xem và giữ kín đáp án;
+  - phiên bản bài đã giao;
+  - lớp tự học;
+  - ghi chú riêng của giáo viên;
+  - định dạng dán bảng;
+  - điều kiện kích hoạt giáo viên.
+- **Kiểm tra:**
+  - `npm run check` 657/657.
+  - Đăng nhập giáo viên thử trên máy, chụp Giảng dạy, trang lớp, Giao bài, Tạo bài, Tiến độ ở 1440 px: không có lỗi trang.

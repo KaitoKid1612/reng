@@ -272,10 +272,6 @@ export default async function ProgressPage() {
                 ))}
               </tbody>
             </table>
-            <p className="small muted">
-              Tính trên tối đa 100 lượt nộp gần nhất. Bài kiểm tra chỉ được tính khi đã tới lúc xem
-              kết quả.
-            </p>
           </>
         ) : (
           <p className="muted">Chưa có câu trả lời nào để thống kê.</p>

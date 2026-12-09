@@ -53,8 +53,7 @@ export function JoinCodeControls({
       {isEnabled ? (
         <>
           <p className="small muted">
-            Gửi link mời bên dưới: học viên mở link, tạo tài khoản hoặc đăng nhập rồi bấm Vào lớp,
-            không phải gõ mã. Học viên cũng có thể mở trang Vào lớp và nhập mã này.
+            Gửi link mời bên dưới: học viên mở link là vào được lớp, không phải gõ mã.
           </p>
           <p className="small join-invite-link">
             <a href={inviteUrl}>{inviteUrl}</a>

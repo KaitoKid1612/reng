@@ -280,9 +280,8 @@ export default async function ClassReportPage({ params, searchParams }: ClassRep
       <section className="section-block" aria-labelledby="hard-questions">
         <h2 id="hard-questions">Câu cả lớp sai nhiều</h2>
         <p className="small muted">
-          Từ 50% học viên trở lên sai, chỉ tính lượt nộp mới nhất của mỗi người; số bên phải là số
-          học viên sai trên số học viên đã nộp. Bấm tên bài để mở hoặc thu gọn. Đây là tín hiệu để
-          xem lại cách giảng, không phải kết luận nguyên nhân.
+          Từ 50% học viên trở lên sai ở lượt nộp mới nhất; số bên phải là số bạn sai trên số bạn đã
+          nộp.
         </p>
         {report.questionStats.length ? (
           <HardQuestionList
@@ -348,29 +347,6 @@ export default async function ClassReportPage({ params, searchParams }: ClassRep
             isOpen: new Date(lesson.availableAt) <= now,
           }))}
         />
-        <details className="help-disclosure">
-          <summary>Cách Reng chọn câu mỗi ngày</summary>
-          <ul>
-            <li>
-              Câu lấy từ bài bạn chọn, ví dụ ngân hàng ôn của lớp. Để Tự động thì Reng lấy bài mới
-              nhất đã mở có câu luyện tự chấm.
-            </li>
-            <li>
-              Câu đổi mỗi ngày, ưu tiên câu chưa giao trong 14 ngày gần đây (kể cả bài giao tay).
-            </li>
-            <li>
-              Mỗi dạng câu giữ tỉ lệ như trong bài: theo nhãn của câu (ví dụ ngữ pháp, từ vựng, chữ
-              Hán) và loại câu (chọn, điền, sắp xếp, ghép đôi, nghe, chính tả).
-            </li>
-            <li>
-              Chọn “Theo cấu trúc đề JLPT” thì mỗi もんだい lấy đúng số câu của đề thật theo thứ tự
-              đề, phần nghe ở cuối. Chọn 67 câu (N4) hoặc 53 câu (N5) để có đủ phần chữ, ngữ pháp,
-              đọc của một đề cùng 10 câu nghe.
-            </li>
-            <li>Nộp muộn vẫn được, tối đa 3 lượt; học viên xem giải thích ngay sau khi nộp.</li>
-            <li>Câu sai vào sổ lỗi và lịch ôn tập của học viên.</li>
-          </ul>
-        </details>
       </section>
       <section className="section-block" aria-labelledby="assignments-title">
         <h2 id="assignments-title">Bài đã giao</h2>
@@ -386,9 +362,7 @@ export default async function ClassReportPage({ params, searchParams }: ClassRep
       </section>
       <section className="section-block" aria-labelledby="class-schedule">
         <h2 id="class-schedule">Lịch học</h2>
-        <p className="small muted">
-          Giờ Việt Nam, lặp lại hằng tuần. Học viên thấy buổi tới ở trang lớp và ở Lớp của tôi.
-        </p>
+        <p className="small muted">Giờ Việt Nam, lặp lại hằng tuần.</p>
         <ClassScheduleForm classId={classRow.id} schedule={schedule} />
       </section>
       {!classRow.self_study && (

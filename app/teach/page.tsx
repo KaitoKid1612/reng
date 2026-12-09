@@ -205,10 +205,6 @@ export default async function TeachPage({ searchParams }: TeachPageProps) {
                 <Link href="/teach">Xóa bộ lọc</Link>
               </div>
             </form>
-            <p className="small muted">
-              Lọc ngôn ngữ theo bản soạn hiện tại. Bản xuất bản và bài đã giao giữ nguyên nội dung
-              của phiên bản đã chọn; xuất bản lại không tự cập nhật lớp.
-            </p>
           </details>
         )}
         {isFilterOpen && (

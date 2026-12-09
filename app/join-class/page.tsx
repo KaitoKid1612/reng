@@ -139,11 +139,6 @@ export default async function JoinClassPage({ searchParams }: JoinClassPageProps
         <p className="muted">Nhập mã lớp giáo viên gửi cho bạn.</p>
       )}
       <JoinClassForm initialCode={code} />
-      {!account && (
-        <p className="small muted">
-          Nhập mã để xem tên lớp, rồi tạo tài khoản học viên hoặc đăng nhập để vào lớp.
-        </p>
-      )}
     </div>
   );
 }

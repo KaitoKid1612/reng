@@ -168,9 +168,7 @@ export default async function StudentDetailPage({ params, searchParams }: Studen
             outcome={outcome}
             counts={countOutcomes(detail.rows.flatMap((row) => row.items))}
           />
-          <p className="small muted">
-            Bộ lọc áp dụng cho mọi bài, chỉ tính lượt nộp mới nhất. Bấm tên bài để mở hoặc thu gọn.
-          </p>
+          <p className="small muted">Bộ lọc áp dụng cho mọi bài, chỉ tính lượt nộp mới nhất.</p>
           {detail.rows.map((row, rowIndex) => {
             const counts = countOutcomes(row.items);
             const visible = numberAnswers(row.items).filter(({ item }) =>

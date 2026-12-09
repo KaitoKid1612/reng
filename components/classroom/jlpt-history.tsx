@@ -30,10 +30,7 @@ export function JlptHistory({ entries, hrefFor, now }: JlptHistoryProps) {
   return (
     <section className="section-block" aria-labelledby="jlpt-history-title">
       <h2 id="jlpt-history-title">Thi thử JLPT</h2>
-      <p className="small muted">
-        Điểm quy đổi thang 180 từ tỉ lệ đúng của lượt nộp mới nhất, chỉ là ước tính. Số trong ngoặc
-        là thay đổi so với lần thi thử trước cùng cấp. {countdown}
-      </p>
+      <p className="small muted">Điểm ước tính trên thang 180. {countdown}</p>
       <div className="table-scroll">
         <table className="data-table">
           <thead>

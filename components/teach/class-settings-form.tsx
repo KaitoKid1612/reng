@@ -114,10 +114,7 @@ export function ClassSettingsForm({ classRow }: ClassSettingsFormProps) {
           defaultValue={typed?.meetingUrl ?? classRow?.meeting_url ?? ""}
           placeholder="https://meet.google.com/abc-defg-hij"
         />
-        <p className="small muted">
-          Chỉ học viên trong lớp thấy link. Khi dạy, chỉ chia sẻ tab slide; cửa sổ Presenter (ghi
-          chú) để riêng.
-        </p>
+        <p className="small muted">Chỉ học viên trong lớp thấy link.</p>
       </div>
       {!classRow && (
         <div className="field">
