@@ -29,7 +29,13 @@ export async function POST(request: Request) {
   if (!isValid) {
     return NextResponse.json({ code: "invalid_signature" }, { status: 401 });
   }
-  const event = eventSchema.safeParse(JSON.parse(body));
+  let payload: unknown;
+  try {
+    payload = JSON.parse(body);
+  } catch {
+    return NextResponse.json({ code: "ignored" });
+  }
+  const event = eventSchema.safeParse(payload);
   if (!event.success) {
     return NextResponse.json({ code: "ignored" });
   }
