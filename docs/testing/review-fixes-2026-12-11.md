@@ -40,3 +40,28 @@ Người dùng yêu cầu rà soát dự án rồi sửa các điểm cần cả
 - **CSP chặt (nonce):** nonce buộc mọi trang render động, mất trang tĩnh và cache vừa thêm. Chưa thấy chỗ nào có thể chèn script.
 - **Đưa MP3 ra khỏi lịch sử git (`.git` 201 MB):** phải viết lại lịch sử và force-push, điều AGENTS.md cấm.
 - **Tách file lớn:** `attempt-runner.tsx` (một component 715 dòng), `lib/server/assignments.ts` (khoảng 1.200 dòng) và `app/actions/classes.ts` (19 action). Đây là màn làm bài và chấm bài, nên tách thành một đợt riêng, có E2E ngay sau mỗi bước.
+
+## Rà soát lần 2 (cùng ngày)
+
+Ba hướng: soát lại các commit ở trên, tính đúng của logic lõi (chấm điểm, vòng đời lượt làm, giờ Việt Nam, điểm JLPT, FSRS), giao diện và trợ năng của các trang khách (33 trang ở 1280/1440/1920/390/360, axe sáng và tối, đi hết bằng bàn phím).
+
+| Vấn đề | Sửa | Commit |
+|---|---|---|
+| Thẻ ôn lỗi gộp nhầm: câu `t1` của hai bài kiểm tra giáo viên tự soạn trên cùng bài nguồn là hai câu khác nhau nhưng thành một thẻ. Câu thật sự sai không vào ôn, thẻ cũ bị mở lại (đã dựng lại trên PGlite) | Migration `20261211031931_merge_only_same_mistake`: chỉ gộp khi snapshot hai câu giống nhau; `tests/same-mistake-merge-migration.test.ts` đỏ khi bỏ migration. **Cần chạy `db push --linked` trên production** | e5c2fe0 |
+| Câu đang gõ romaji kết thúc bằng "n" (`hon` → `ほn`) bị chấm sai khi bài tự nộp lúc hết giờ hoặc tới hạn, khi tạm dừng hay khi phần thi tự chuyển: ô gõ không mất focus nên "n" không thành ん | `finishTyping()` rời ô gõ trước khi nộp, tạm dừng, chuyển phần (cũng đúng cho Safari, vốn không focus nút khi bấm) | cb80117 |
+| Cron push: khi hết 15 giây, những người cuối danh sách (thứ tự cố định) ngày nào cũng mất nhắc | Xáo thứ tự mỗi tối, xử lý 6 người cùng lúc | 53460f7 |
+| Kiểm tra bucket audio: một lỗi mạng làm hỏng cả bản deploy | Thử lại tối đa 4 lần khi lỗi mạng, 429, 5xx; chỉ 400/404 mới tính là thiếu | b31b225 |
+| Trang Học chữ mới trên điện thoại: nút được chọn bằng Tab nằm dưới thanh "Chữ tiếp" dính đáy | `scroll-padding-bottom` khi trang có thanh này | c6f0ea0 |
+| Lật flashcard và bắt đầu luyện kanji/từ vựng làm focus rơi về trang, trình đọc màn hình không đọc gì | Focus sang mặt sau thẻ (`role="group"`, "Mặt sau") và sang ô trả lời đầu; Enter trên ô chọn vẫn kiểm tra câu | c6f0ea0 |
+| Chữ Nhật trong Mẹo của từ vựng, tóm tắt nhóm ngữ pháp và tóm tắt bài ở `/lessons` không có `lang="ja"` | Hiển thị qua `JapaneseText` | f4c1a2b |
+| Trang Điều khoản, Quyền riêng tư và Hướng dẫn khoảng 100 chữ một dòng ở 1440/1920 | Giới hạn 68ch | f4c1a2b |
+| E2E ghép chữ N4 lỗi 2/3 lần: click trước khi trò chơi hydrate | Lặp click đầu đến khi mảnh được chọn (5/5 đạt) | 8307103 |
+
+Kiểm chứng: `npm run check` 662 test; E2E không dịch vụ 49/49; E2E Supabase 54/54; kiểm tra bằng trình duyệt: lật thẻ thì focus ở mặt sau, bắt đầu luyện thì focus ở ô chọn đầu, phím 1 rồi Enter kiểm tra câu, đoạn văn `/privacy` rộng 748px ở 1920.
+
+Không sửa:
+- Slide trên điện thoại dọc nhỏ (reveal.js thu còn 0,29) và nút Nghe trong slide nhỏ hơn 24px. Cách sửa hợp lý là thêm dòng nhắc xoay ngang, trái với hướng bớt chú thích từ 09/12.
+- Thẻ link ở Tự học và Hướng dẫn được đặt tên bằng tiêu đề, phần mô tả là `aria-describedby`; axe báo `label-content-name-mismatch` nhưng đây là thiết kế có chủ đích.
+- Tên bộ thủ trong thanh chọn nhóm (GroupSwitcher) chưa có `lang="ja"`.
+- Trang `/jlpt-kanji/n3` khoảng 15.000 nút DOM (phần lớn trong `<details>` đóng); vẫn tải khoảng 1,8 giây.
+- Logic chấm, khóa lượt làm, giờ Việt Nam, điểm sàn JLPT và FSRS được rà và không thấy lỗi khác.
