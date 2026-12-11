@@ -190,12 +190,15 @@ export async function publishLessonAction(input: unknown): Promise<PublishOutcom
     return { status: "error", message: NOT_FOUND };
   }
   try {
-    return await publishLessonDraft(
+    const result = await publishLessonDraft(
       teacherId,
       parsed.data.lessonId,
       parsed.data.revision,
       parsed.data.draft,
     );
+    // A public lesson's new version replaces the one the cached catalog lists.
+    revalidatePath("/lessons");
+    return result;
   } catch (error) {
     return { status: "error", message: describeFailure(error) };
   }

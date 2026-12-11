@@ -12,7 +12,9 @@ export const metadata: Metadata = {
     "Bài học công khai trên Reng: đọc bài, xem slide và luyện tập theo từng bài, chưa cần vào lớp.",
   alternates: { canonical: "/lessons" },
 };
-export const dynamic = "force-dynamic";
+// Rebuilt at most hourly; publishing, archiving or changing a lesson's visibility rebuilds it at
+// once (revalidatePath("/lessons") in those actions).
+export const revalidate = 3600;
 
 export default async function LessonsPage() {
   const lessons = await listPublicLessons();

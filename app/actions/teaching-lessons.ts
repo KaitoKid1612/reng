@@ -1,5 +1,6 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
@@ -135,7 +136,14 @@ export async function publishTeachingLessonAction(
     return { status: "error", message: NOT_FOUND };
   }
   try {
-    return await publishTeachingLesson(teacherId, parsed.data.lessonId, parsed.data.revision);
+    const result = await publishTeachingLesson(
+      teacherId,
+      parsed.data.lessonId,
+      parsed.data.revision,
+    );
+    // A public lesson's new version replaces the one the cached catalog lists.
+    revalidatePath("/lessons");
+    return result;
   } catch (error) {
     return { status: "error", message: describeSaveError(error) };
   }

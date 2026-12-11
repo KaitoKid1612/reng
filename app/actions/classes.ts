@@ -284,7 +284,8 @@ export async function archiveLessonAction(
   if (status === "in_class" || status === "quota_exceeded") {
     return { error: ARCHIVE_MESSAGES[status] };
   }
-  // An archived public lesson leaves the catalog the teacher page points guests to.
+  // An archived public lesson leaves the public catalog and the teacher page that points to it.
+  revalidatePath("/lessons");
   revalidatePath("/for-teachers");
   refresh();
   return { notice: ARCHIVE_MESSAGES[status] };
