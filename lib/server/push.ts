@@ -234,7 +234,7 @@ export async function sendPushReminders(now: Date, deadline = Date.now() + PUSH_
   );
   const byUser = Map.groupBy(devices, (device) => device.user_id);
   if (!byUser.size) {
-    return { people: 0, sent: 0, skipped: 0 };
+    return { people: 0, sent: 0, skipped: 0, failed: 0 };
   }
   const preferences = await selectRowsIn(
     [...byUser.keys()],
@@ -253,6 +253,7 @@ export async function sendPushReminders(now: Date, deadline = Date.now() + PUSH_
   let people = 0;
   let sent = 0;
   let skipped = 0;
+  let failed = 0;
   async function remind(preference: (typeof preferences)[number]) {
     const work = await describeReminderWork(preference.user_id, preference.reminder_frequency, now);
     if (!work) {
@@ -292,7 +293,19 @@ export async function sendPushReminders(now: Date, deadline = Date.now() + PUSH_
       skipped = queue.length - start;
       break;
     }
-    await Promise.all(queue.slice(start, start + PUSH_PEOPLE_AT_ONCE).map(remind));
+    // One person's failure (a lookup or a log write) must not stop the rest of the evening's run.
+    const results = await Promise.allSettled(
+      queue.slice(start, start + PUSH_PEOPLE_AT_ONCE).map(remind),
+    );
+    for (const result of results) {
+      if (result.status === "rejected") {
+        failed += 1;
+        console.error(
+          "Push reminder failed",
+          result.reason instanceof Error ? result.reason.name : "unknown",
+        );
+      }
+    }
   }
-  return { people, sent, skipped };
+  return { people, sent, skipped, failed };
 }
