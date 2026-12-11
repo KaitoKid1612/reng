@@ -3,8 +3,14 @@ import "server-only";
 import webpush from "web-push";
 import { z } from "zod";
 
-import { emailDateOf } from "@/lib/notifications/schedule";
+import {
+  isKnownPushEndpoint,
+  MAX_PUSH_DEVICES_PER_USER,
+  PUSH_RUN_BUDGET_MS,
+  PUSH_SEND_TIMEOUT_MS,
+} from "@/lib/notifications/push-endpoint";
 import { describeReminderPush, TEST_PUSH_MESSAGE } from "@/lib/notifications/push-message";
+import { emailDateOf } from "@/lib/notifications/schedule";
 import {
   describeReminderWork,
   getNotificationPreferences,
@@ -16,6 +22,7 @@ import {
   runMutation,
   selectEveryPage,
   selectRows,
+  selectRowsIn,
 } from "@/lib/server/supabase";
 
 import type { PushMessage } from "@/lib/notifications/push-message";
@@ -41,7 +48,10 @@ function vapidDetails() {
 
 // PushSubscription.toJSON() from the browser.
 export const pushSubscriptionSchema = z.object({
-  endpoint: z.url({ protocol: /^https$/ }).max(1000),
+  endpoint: z
+    .url({ protocol: /^https$/ })
+    .max(1000)
+    .refine(isKnownPushEndpoint, { message: "unknown_push_service" }),
   keys: z.object({
     p256dh: z.string().min(1).max(200),
     auth: z.string().min(1).max(100),
@@ -93,12 +103,33 @@ export async function savePushSubscription(
         { onConflict: "endpoint" },
       ),
   );
+  await dropOldestDevices(userId, subscription.endpoint);
   const preferences = await getNotificationPreferences(userId);
   if (preferences.reminderFrequency !== "off") {
     return { turnedOnReminders: false };
   }
   await saveNotificationPreferences(userId, role, { ...preferences, reminderFrequency: "daily" });
   return { turnedOnReminders: true };
+}
+
+// Keeps the browser just saved and the newest others, up to MAX_PUSH_DEVICES_PER_USER in all.
+async function dropOldestDevices(userId: string, keptEndpoint: string) {
+  const service = createServiceClient();
+  const devices = await selectRows(
+    service
+      .from("push_subscriptions")
+      .select("id, endpoint")
+      .eq("user_id", userId)
+      .order("created_at", { ascending: false }),
+    z.object({ id: z.uuid(), endpoint: z.string() }),
+  );
+  const extra = devices
+    .filter((device) => device.endpoint !== keptEndpoint)
+    .slice(MAX_PUSH_DEVICES_PER_USER - 1)
+    .map((device) => device.id);
+  if (extra.length) {
+    await runMutation(service.from("push_subscriptions").delete().in("id", extra));
+  }
 }
 
 export async function deletePushSubscription(userId: string, endpoint: string) {
@@ -117,37 +148,50 @@ function isGone(error: unknown) {
   );
 }
 
-// Sends one message to each device; a device the push service no longer knows is removed.
+// Sends one message to each device at once, so one slow push service cannot hold up the rest.
+// A device the push service no longer knows, or one saved before endpoints were checked against
+// the known push services, is removed.
 async function sendToDevices(rows: readonly SubscriptionRow[], message: PushMessage) {
+  const results = await Promise.all(rows.map((row) => sendToDevice(row, message)));
+  return results.filter(Boolean).length;
+}
+
+async function sendToDevice(row: SubscriptionRow, message: PushMessage) {
   const service = createServiceClient();
-  let sent = 0;
-  for (const row of rows) {
-    try {
-      await webpush.sendNotification(
-        { endpoint: row.endpoint, keys: { p256dh: row.p256dh, auth: row.auth } },
-        JSON.stringify(message),
-        { vapidDetails: vapidDetails(), TTL: REMINDER_TTL_SECONDS, urgency: "normal" },
-      );
-      sent += 1;
-      await runMutation(
-        service
-          .from("push_subscriptions")
-          .update({ last_sent_at: new Date().toISOString(), failure_count: 0 })
-          .eq("id", row.id),
-      );
-    } catch (error) {
-      const failures = row.failure_count + 1;
-      if (isGone(error) || failures >= MAX_FAILURES) {
-        await runMutation(service.from("push_subscriptions").delete().eq("id", row.id));
-      } else {
-        console.error("Push delivery failed", row.id, error instanceof Error ? error.name : "");
-        await runMutation(
-          service.from("push_subscriptions").update({ failure_count: failures }).eq("id", row.id),
-        );
-      }
-    }
+  if (!isKnownPushEndpoint(row.endpoint)) {
+    await runMutation(service.from("push_subscriptions").delete().eq("id", row.id));
+    return false;
   }
-  return sent;
+  try {
+    await webpush.sendNotification(
+      { endpoint: row.endpoint, keys: { p256dh: row.p256dh, auth: row.auth } },
+      JSON.stringify(message),
+      {
+        vapidDetails: vapidDetails(),
+        TTL: REMINDER_TTL_SECONDS,
+        urgency: "normal",
+        timeout: PUSH_SEND_TIMEOUT_MS,
+      },
+    );
+  } catch (error) {
+    const failures = row.failure_count + 1;
+    if (isGone(error) || failures >= MAX_FAILURES) {
+      await runMutation(service.from("push_subscriptions").delete().eq("id", row.id));
+    } else {
+      console.error("Push delivery failed", row.id, error instanceof Error ? error.name : "");
+      await runMutation(
+        service.from("push_subscriptions").update({ failure_count: failures }).eq("id", row.id),
+      );
+    }
+    return false;
+  }
+  await runMutation(
+    service
+      .from("push_subscriptions")
+      .update({ last_sent_at: new Date().toISOString(), failure_count: 0 })
+      .eq("id", row.id),
+  );
+  return true;
 }
 
 async function listDevices(userId: string) {
@@ -167,9 +211,10 @@ export async function sendTestPush(userId: string) {
 
 /**
  * The evening job (cron student-reminders): everyone with a device and reminders on gets at
- * most one notification a day, and only when there is work, the same rule as the email.
+ * most one notification a day, and only when there is work, the same rule as the email. Past
+ * the deadline nobody else is claimed, so email delivery keeps its share of the run.
  */
-export async function sendPushReminders(now: Date) {
+export async function sendPushReminders(now: Date, deadline = Date.now() + PUSH_RUN_BUDGET_MS) {
   const service = createServiceClient();
   const devices = await selectEveryPage(
     (from, to) =>
@@ -178,20 +223,27 @@ export async function sendPushReminders(now: Date) {
   );
   const byUser = Map.groupBy(devices, (device) => device.user_id);
   if (!byUser.size) {
-    return { people: 0, sent: 0 };
+    return { people: 0, sent: 0, skipped: 0 };
   }
-  const preferences = await selectRows(
-    service
-      .from("notification_preferences")
-      .select("user_id, reminder_frequency")
-      .in("user_id", [...byUser.keys()])
-      .in("reminder_frequency", ["daily", "due_only"]),
+  const preferences = await selectRowsIn(
+    [...byUser.keys()],
+    (userIds) =>
+      service
+        .from("notification_preferences")
+        .select("user_id, reminder_frequency")
+        .in("user_id", userIds)
+        .in("reminder_frequency", ["daily", "due_only"]),
     z.object({ user_id: z.uuid(), reminder_frequency: z.enum(REMINDER_FREQUENCIES) }),
   );
   const forDate = emailDateOf(now);
   let people = 0;
   let sent = 0;
+  let skipped = 0;
   for (const preference of preferences) {
+    if (Date.now() >= deadline) {
+      skipped += 1;
+      continue;
+    }
     const work = await describeReminderWork(preference.user_id, preference.reminder_frequency, now);
     if (!work) {
       continue;
@@ -225,5 +277,5 @@ export async function sendPushReminders(now: Date) {
         .eq("for_date", forDate),
     );
   }
-  return { people, sent };
+  return { people, sent, skipped };
 }

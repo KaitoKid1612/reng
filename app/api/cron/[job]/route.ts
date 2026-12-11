@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 
-import { isNotificationJob } from "@/lib/notifications/schedule";
+import { PUSH_RUN_BUDGET_MS } from "@/lib/notifications/push-endpoint";
+import { EMAIL_RUN_BUDGET_MS, isNotificationJob } from "@/lib/notifications/schedule";
 import { isCronAuthorized } from "@/lib/server/cron-auth";
 import { deliverPendingEmails, isEmailConfigured, planEmails } from "@/lib/server/notifications";
 import { isPushConfigured, sendPushReminders } from "@/lib/server/push";
@@ -41,13 +42,15 @@ export async function GET(request: Request, { params }: CronRouteContext) {
     "",
   );
   try {
-    // Notifications first: they are quick, and email delivery then uses the time that is left.
-    const push = sendsPush ? await sendPushReminders(now) : null;
+    // Notifications first, within their own budget; email delivery then uses what is left of the
+    // run, and any email it cannot reach stays queued for the next run.
+    const startedAt = Date.now();
+    const push = sendsPush ? await sendPushReminders(now, startedAt + PUSH_RUN_BUDGET_MS) : null;
     if (!sendsEmail) {
       return NextResponse.json({ push }, { headers: NO_STORE });
     }
     const planned = await planEmails(job, now);
-    const delivered = await deliverPendingEmails(now, origin);
+    const delivered = await deliverPendingEmails(now, origin, startedAt + EMAIL_RUN_BUDGET_MS);
     return NextResponse.json({ push, planned, ...delivered }, { headers: NO_STORE });
   } catch (error) {
     console.error("Notification job failed", job, error instanceof Error ? error.name : "unknown");
