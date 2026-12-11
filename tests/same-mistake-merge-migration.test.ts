@@ -108,10 +108,29 @@ test("only the same question missed again reopens a mistake card", async () => {
       { source_id: kanji, item_id: "t1" },
     ]);
 
-    // The same bank question in two daily sets is still one card.
+    // The same bank question in two practice sets is still one card, also after the bank's
+    // question was corrected and a new version pinned.
     const monday = await practice("Luyện tập 24/11");
     await answerWrong(monday, "q1");
     await answerWrong(await practice("Luyện tập 25/11"), "q1");
+    const lesson = await one<{ revision: number }>(
+      "select draft_revision as revision from public.lessons where id = 'bank'",
+    );
+    const corrected = {
+      ...content,
+      questions: [choice("q1", "Câu q1 đã sửa."), choice("q2", "Câu q2.")],
+    };
+    const newVersion = await one<{ id: string }>(
+      "select public.publish_lesson('bank', $1, $2, 'Ngân hàng', '', '', 1, 'n5', $3) as id",
+      [TEACHER, lesson.revision, corrected],
+    );
+    await db.query("select public.upsert_class_lesson($1, $2, 'bank', $3, 1, $4)", [
+      TEACHER,
+      classRow.id,
+      newVersion.id,
+      new Date(Date.now() - 1000),
+    ]);
+    await answerWrong(await practice("Luyện tập 26/11"), "q1");
     assert.deepEqual(
       (await cards()).filter((card) => card.item_id === "q1"),
       [{ source_id: monday, item_id: "q1" }],
