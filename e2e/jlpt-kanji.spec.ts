@@ -284,7 +284,12 @@ test("a guest builds N4 kanji from their parts: a wrong tile is marked, a right 
     if (round === 0) {
       // A tile that is not in the character is marked and taken back.
       const decoy = shown.findIndex((part) => !answer.includes(part));
-      await tiles.nth(decoy).click();
+      // A click made while the game hydrates is dropped in development, so it repeats until the
+      // tile shows as picked.
+      await expect(async () => {
+        await tiles.nth(decoy).click();
+        await expect(tiles.nth(decoy)).toHaveAttribute("aria-pressed", "true", { timeout: 2000 });
+      }).toPass({ timeout: 15_000 });
       await page.getByRole("button", { name: "Ghép", exact: true }).click();
       await expect(page.getByRole("status")).toHaveText(
         `Chưa đúng: ${shown[decoy]} không có trong chữ này.`,
