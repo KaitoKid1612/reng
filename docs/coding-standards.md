@@ -50,7 +50,8 @@ e2e/                        Browser tests without external services
 e2e-supabase/               Browser tests against the local Supabase stack only
 supabase/                   config.toml, email templates and migrations; name a new migration
                             with a 14-digit UTC timestamp (docs/operations.md)
-.github/workflows/          CI: npm run check on every push to main and every pull request
+.github/workflows/          CI: npm run check, data validation and E2E without services on every
+                            push to main and every pull request
 docs/                       Requirements, design, operations and dated test reports
   basic-design/  detail-design/  testing/
 ```

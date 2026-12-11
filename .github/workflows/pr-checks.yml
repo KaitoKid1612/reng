@@ -24,3 +24,25 @@ jobs:
       - run: npm ci
       # Same gate as local hand-off: Prettier, ESLint, typecheck and unit tests.
       - run: npm run check
+      - run: npm run validate:data
+
+  # Browser tests that need no external service (Playwright starts its own dev server). The
+  # Supabase suite needs a local stack and stays a local step before pushing.
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-traces
+          path: test-results/
+          retention-days: 7

@@ -112,7 +112,7 @@ Trước khi push:
 - Migration mới đã áp dụng lên production (mục trên); biến môi trường mới đã đặt trên Vercel cho Production.
 - Xem lại các file sẽ đẩy: không có `.env*`, khóa, `test-results/`, `.next/`.
 
-GitHub Actions ([`.github/workflows/pr-checks.yml`](../.github/workflows/pr-checks.yml)) chạy `npm ci` rồi `npm run check` cho mỗi lần push `main` và mỗi pull request vào `main`. Vercel deploy độc lập với CI, nên CI đỏ không chặn deploy: chạy `npm run check` ở máy trước khi push, và nếu CI báo lỗi sau khi push thì sửa ngay.
+GitHub Actions ([`.github/workflows/pr-checks.yml`](../.github/workflows/pr-checks.yml)) chạy hai job cho mỗi lần push `main` và mỗi pull request vào `main`: `verify` (`npm ci`, `npm run check`, `npm run validate:data`) và `e2e` (cài Chromium, `npm run test:e2e`; lỗi thì tải trace lên mục Artifacts, giữ 7 ngày). Bộ E2E Supabase cần stack local nên vẫn chạy ở máy trước khi push. Vercel deploy độc lập với CI, nên CI đỏ không chặn deploy: chạy `npm run check` ở máy trước khi push, và nếu CI báo lỗi sau khi push thì sửa ngay.
 
 Sau khi deploy:
 
