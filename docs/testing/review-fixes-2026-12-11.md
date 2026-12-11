@@ -76,7 +76,7 @@ Ba hướng: soát lại các commit của lần 2, logic phía giáo viên và 
 | Cron push: một người lỗi (đọc dữ liệu hay ghi nhật ký) làm hỏng cả lượt `Promise.all`, những người còn lại trong nhóm không được nhắc | `Promise.allSettled`, ghi log và đếm `failed` | 810abb2 |
 | Bài luyện tập nộp khi ô gõ còn focus: chọn mở kết quả ở bộ lọc Sai dựa trên bản nháp cũ (trước khi "n" thành ん) | Đọc bản nháp mới nhất sau khi rời ô gõ | 775ac15 |
 | Báo cáo học viên đã rời lớp tính cả bài giao sau ngày rời là "chưa nộp"; báo cáo lớp không tính bài đang làm dở là đã nhận, khác với danh sách của học viên | Bỏ bài giao sau khi rời (trừ bài đã làm); `started` trong `buildMemberReport` | 4e7ba5e |
-| Email nhắc học lỗi lúc 20:00 không bao giờ gửi lại (cron mỗi ngày một lần, hết hạn trong ngày); bản tổng hợp sáng cho giáo viên lỗi lúc 6:00 sẽ đi vào lượt 20:00 | Lần thử lại đầu sau 5 giây, ngay trong lượt chạy; bản tổng hợp quá 12:00 thì hủy | df6c370 |
+| Email nhắc học lỗi lúc 20:00 không bao giờ gửi lại (cron mỗi ngày một lần, hết hạn trong ngày); bản tổng hợp sáng cho giáo viên lỗi lúc 6:00 sẽ đi vào lượt 20:00 | Lần thử lại đầu sau 5 giây, ngay trong lượt chạy; bản tổng hợp còn sót quá 12:00 thì lượt khác hủy, còn lượt tổng hợp (kể cả chạy tay buổi chiều) vẫn gửi | df6c370 |
 | Bảng tuần: làm lại bài của tuần trước được cộng đủ điểm lần nữa; người bằng điểm và số ngày vẫn khác hạng | Chỉ cộng phần cao hơn điểm tốt nhất trước tuần; xếp hạng kiểu 1, 1, 3; câu "Thêm 0 câu đúng" đổi thành "bằng số câu đúng… thêm 1 câu là vượt" | 7e1ae83 |
 | Tệp "Tải dữ liệu của tôi" thiếu những thứ chính sách quyền riêng tư nói là có: lựa chọn ẩn khỏi bảng tuần, link Google Meet, lịch học, bài đã giao, lượt thi đấu đã mở hoặc đã vào | Thêm các mục này (lượt thi đấu không kèm câu hỏi giáo viên soạn) | e254834 |
 | Trang giao bài, chế độ Kiểm tra: ô đề bài, giải thích, lựa chọn không có viền, trông như không có ô | Áp style ô nhập cho `.assignment-form .question-card` | 81ea6af |
@@ -94,3 +94,5 @@ Không sửa:
 - `/mistakes` vẫn có nút "Ôn ngay" khi chưa có câu sai: trang Ôn tập còn thẻ từ vựng và kanji.
 - `/admin/teachers` chưa có tìm kiếm hay phân trang (355 dòng trên máy cục bộ là dữ liệu E2E; production có ít giáo viên).
 - Sau khi nộp, focus ở trang kết quả nằm ở đầu trang (Next.js đọc tên trang qua route announcer).
+
+Kiểm chứng: `npm run check` 666 test; E2E không dịch vụ 49/49; E2E Supabase 48/54 ở lượt đầu: chữ ẩn trong nút "Đóng bài" làm `getByText(tên bài)` khớp hai chỗ, và mốc 12:00 chặn cả lượt tổng hợp chạy tay buổi chiều. Sau khi sửa, chạy lại hai file đó (cùng 4 test chưa chạy) 8/8. Migration `20261211031931` đã áp lên database cục bộ để chạy E2E.

@@ -80,7 +80,7 @@ Khóa `(user_id, email_type, for_date)` của email_log chống tạo trùng cô
 1. Tạo job pending với idempotency_key cố định từ khóa ghép; nếu đã tồn tại thì dùng job đó.
 2. Worker nhận job bằng cập nhật nguyên tử sang sending, tăng attempts và đặt lease_until để hai worker không gửi cùng lúc.
 3. Gửi với cùng idempotency_key khi provider hỗ trợ; thành công lưu provider_message_id, sent_at và status sent.
-4. Lỗi chắc chắn chưa gửi thì đánh failed để retry có backoff và giới hạn số lần. Không xóa lịch sử lỗi. Vì mỗi cron chạy một lần một ngày, lần thử lại đầu là 5 giây sau, ngay trong lượt chạy (`deliverPendingEmails` giành hàng đợi thêm một vòng nếu còn giờ); lần sau chờ 15 phút rồi 60 phút, tức lượt cron kế tiếp (từ 11/12/2026). Bản tổng hợp sáng cho giáo viên quá 12:00 cùng ngày thì hủy, không đi vào lượt 20:00.
+4. Lỗi chắc chắn chưa gửi thì đánh failed để retry có backoff và giới hạn số lần. Không xóa lịch sử lỗi. Vì mỗi cron chạy một lần một ngày, lần thử lại đầu là 5 giây sau, ngay trong lượt chạy (`deliverPendingEmails` giành hàng đợi thêm một vòng nếu còn giờ); lần sau chờ 15 phút rồi 60 phút, tức lượt cron kế tiếp (từ 11/12/2026). Bản tổng hợp sáng cho giáo viên còn sót quá 12:00 cùng ngày thì lượt khác (lượt 20:00) hủy; lượt tổng hợp, kể cả chạy tay, vẫn gửi.
 5. Timeout không rõ provider đã gửi hay chưa: đối soát theo provider_message_id/idempotency key trước khi thử lại. Nếu provider không hỗ trợ chống trùng hoặc hết cửa sổ chống trùng thì cần xử lý thủ công; không hứa exactly-once.
 6. Worker chết được tiếp nhận lại sau khi lease hết hạn, vẫn theo quy tắc đối soát trên.
 
