@@ -30,6 +30,9 @@
 .form-card input:not([type="checkbox"], [type="radio"]),
 .form-card select,
 .form-card textarea,
+.assignment-form .question-card input:not([type="checkbox"], [type="radio"]),
+.assignment-form .question-card select,
+.assignment-form .question-card textarea,
 .admin-plan-form input:not([type="hidden"]),
 .question-fix-form input:not([type="hidden"]),
 .question-fix-form textarea {
@@ -43,9 +46,15 @@
   font: inherit;
 }
 .form-card textarea,
+.assignment-form .question-card textarea,
 .question-fix-form textarea {
   min-height: 88px;
   resize: vertical;
+}
+/* A teacher-written test question sits outside the form card; its choice text fills the row. */
+.assignment-form .question-card .choice-option input:not([type="checkbox"]) {
+  flex: 1;
+  min-width: 0;
 }
 .form-grid {
   display: grid;
