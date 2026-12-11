@@ -195,6 +195,7 @@ export async function getClassReport(teacherId: string, classId: string, now: Da
     dueAt: assignment.dueAt,
     publishedAt: assignment.publishedAt,
   }));
+  const startedBy = Map.groupBy(open, (row) => row.user_id);
   const reports = members.map((member) =>
     buildMemberReport({
       member,
@@ -204,6 +205,7 @@ export async function getClassReport(teacherId: string, classId: string, now: Da
       now,
       listening: listening.get(member.userId),
       lastStudyDay: lastStudyDays.get(member.userId) ?? null,
+      started: new Set((startedBy.get(member.userId) ?? []).map((row) => row.assignment_id)),
     }),
   );
   // One stats call per assignment: with a daily set each morning that grew to dozens of calls
@@ -283,13 +285,15 @@ export async function getStudentDetail(
     assignments.map((assignment) => assignment.id),
   );
   // The same work as the learner's own lists and the "Đã nộp x/y" line: work since the day they
-  // joined, plus earlier work they took up.
-  const assignedWork = assignments.filter((assignment) =>
-    isAssignedToMember(
-      assignment.publishedAt,
-      member.joined_at,
-      attempts.some((attempt) => attempt.assignmentId === assignment.id),
-    ),
+  // joined, plus earlier work they took up. For a former member, work published after they left
+  // was never theirs unless they had taken it up.
+  const takenUp = new Set(attempts.map((attempt) => attempt.assignmentId));
+  const assignedWork = assignments.filter(
+    (assignment) =>
+      isAssignedToMember(assignment.publishedAt, member.joined_at, takenUp.has(assignment.id)) &&
+      (member.left_at === null ||
+        takenUp.has(assignment.id) ||
+        Date.parse(assignment.publishedAt) <= Date.parse(member.left_at)),
   );
   const latestOf = new Map(
     assignedWork.map((assignment) => [
@@ -341,7 +345,7 @@ export async function getStudentDetail(
       email: member.email,
       joinedAt: member.joined_at,
     },
-    assignments: assignments.map((assignment) => ({
+    assignments: assignedWork.map((assignment) => ({
       id: assignment.id,
       title: assignment.title,
       dueAt: assignment.dueAt,
@@ -351,6 +355,11 @@ export async function getStudentDetail(
     passScore: classRow.pass_score,
     now,
     listening: listening.get(member.user_id),
+    started: new Set(
+      attempts
+        .filter((attempt) => attempt.status === "in_progress")
+        .map((attempt) => attempt.assignmentId),
+    ),
   });
   // Teachers see every score straight away, so a day's percent is the latest submission's.
   const dailyDays = buildDailyDays(

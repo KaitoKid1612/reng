@@ -145,6 +145,30 @@ test("reports use the latest attempt and average percentages instead of raw scor
   assert.equal(report.label, "passing");
 });
 
+test("work published before a join counts once the learner has an attempt in progress", () => {
+  const rejoined = { ...member, joinedAt: "2026-10-15T00:00:00Z" };
+  const empty = new Map();
+  const without = buildMemberReport({
+    member: rejoined,
+    assignments,
+    latest: empty,
+    passScore: 70,
+    now,
+  });
+  const started = buildMemberReport({
+    member: rejoined,
+    assignments,
+    latest: empty,
+    passScore: 70,
+    now,
+    started: new Set(["a1"]),
+  });
+  assert.equal(without.assignedCount, 1);
+  assert.equal(started.assignedCount, 2);
+  assert.equal(started.submittedCount, 0);
+  assert.equal(started.percents.a1, null);
+});
+
 test("labels follow abandoned, failing, weak listening, passing and no-data precedence", () => {
   const empty = new Map();
   assert.equal(

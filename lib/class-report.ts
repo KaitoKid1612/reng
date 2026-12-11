@@ -158,11 +158,17 @@ export interface MemberReportInput {
   now: Date;
   listening?: ListeningSummary;
   lastStudyDay?: string | null;
+  /** Assignments the member has an attempt in progress for: taken up, as in their own lists. */
+  started?: ReadonlySet<string>;
 }
 
 export function buildMemberReport(input: MemberReportInput): MemberReport {
-  const assigned = getAssignedWork(input.assignments, input.member, (assignmentId) =>
-    input.latest.has(submissionKey(input.member.userId, assignmentId)),
+  const assigned = getAssignedWork(
+    input.assignments,
+    input.member,
+    (assignmentId) =>
+      input.latest.has(submissionKey(input.member.userId, assignmentId)) ||
+      (input.started?.has(assignmentId) ?? false),
   );
   const percents: Record<string, number | null> = {};
   for (const assignment of assigned) {
