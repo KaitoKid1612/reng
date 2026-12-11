@@ -8,23 +8,39 @@ import { readdir, rm } from "node:fs/promises";
 // Before removing them, every local MP3 must already be in the bucket: a push made before
 // `npm run audio:upload -- --commit` would otherwise deploy lessons whose audio answers 404.
 const FOLDER = "public/audio/lessons";
-const CONCURRENCY = 48;
+const CONCURRENCY = 24;
 const TIMEOUT_MS = 10_000;
+// A network error, a timeout, 429 or 5xx is tried again before the build gives up on the bucket;
+// only a 400 or 404 means the file is not there.
+const ATTEMPTS = 4;
 
 const base = (process.env.NEXT_PUBLIC_LESSON_AUDIO_BASE_URL ?? "").replace(/\/$/, "");
 
+const sleep = (milliseconds) => new Promise((resolve) => setTimeout(resolve, milliseconds));
+
 async function isHosted(name) {
-  const response = await fetch(`${base}/${name}`, {
-    method: "HEAD",
-    signal: AbortSignal.timeout(TIMEOUT_MS),
-  });
-  if (response.ok) {
-    return true;
+  let lastError;
+  for (let attempt = 1; attempt <= ATTEMPTS; attempt += 1) {
+    try {
+      const response = await fetch(`${base}/${name}`, {
+        method: "HEAD",
+        signal: AbortSignal.timeout(TIMEOUT_MS),
+      });
+      if (response.ok) {
+        return true;
+      }
+      if (response.status === 400 || response.status === 404) {
+        return false;
+      }
+      lastError = new Error(`${name}: the bucket answered ${response.status}`);
+    } catch (error) {
+      lastError = error;
+    }
+    if (attempt < ATTEMPTS) {
+      await sleep(500 * 2 ** (attempt - 1));
+    }
   }
-  if (response.status === 400 || response.status === 404) {
-    return false;
-  }
-  throw new Error(`${name}: the bucket answered ${response.status}`);
+  throw lastError;
 }
 
 async function findMissing(names) {
