@@ -28,7 +28,11 @@ function describeViewerPlace(entries: Entries, viewer: Entries[number]) {
   if (viewer.rank === 1) {
     return "Bạn đang dẫn đầu tuần này. Giữ vững nhé!";
   }
+  // The row above the viewer's rank group: more points, or as many over more study days.
   const gap = (entries[viewer.rank - 2]?.points ?? viewer.points) - viewer.points;
+  if (gap === 0) {
+    return `Bạn đang hạng ${viewer.rank}, bằng số câu đúng với hạng trên. Thêm 1 câu đúng nữa là vượt lên.`;
+  }
   return `Bạn đang hạng ${viewer.rank}. Thêm ${gap} câu đúng nữa là bắt kịp hạng trên.`;
 }
 

@@ -3,7 +3,8 @@ import { shiftStudyDay, studyDayStart, studyWeekStart, toStudyDay } from "@/lib/
 /**
  * The weekly board: learners of one teacher's classes that joined it, ranked by correct answers
  * this Vietnam-time week (Monday to Sunday). Each assignment counts once, at the learner's best
- * attempt, so redoing a practice set does not farm points.
+ * attempt, so redoing a practice set does not farm points. Work first done in an earlier week adds
+ * only what the learner gained on their best score from before this week.
  */
 
 export interface BoardSubmission {
@@ -46,14 +47,19 @@ export function rankBoard(
   const from = Date.parse(week.startsAt);
   const to = Date.parse(week.endsAt);
   const best = new Map<string, number>();
+  const bestBefore = new Map<string, number>();
   const days = new Map<string, Set<string>>();
   const memberSet = new Set(members);
   for (const item of submissions) {
     const time = Date.parse(item.submittedAt);
-    if (!memberSet.has(item.userId) || time < from || time >= to) {
+    if (!memberSet.has(item.userId) || time >= to) {
       continue;
     }
     const key = `${item.userId}:${item.assignmentId}`;
+    if (time < from) {
+      bestBefore.set(key, Math.max(bestBefore.get(key) ?? 0, item.score));
+      continue;
+    }
     best.set(key, Math.max(best.get(key) ?? 0, item.score));
     const learnerDays = days.get(item.userId) ?? new Set<string>();
     learnerDays.add(toStudyDay(item.submittedAt));
@@ -62,7 +68,8 @@ export function rankBoard(
   const points = new Map<string, number>();
   for (const [key, score] of best) {
     const userId = key.slice(0, key.indexOf(":"));
-    points.set(userId, (points.get(userId) ?? 0) + score);
+    const gained = Math.max(0, score - (bestBefore.get(key) ?? 0));
+    points.set(userId, (points.get(userId) ?? 0) + gained);
   }
   return members
     .map((userId) => ({
@@ -89,6 +96,21 @@ export function visibleBoardRows(
   isHidden: (userId: string) => boolean,
 ) {
   return rows.filter((row) => row.userId === viewerId || (row.points > 0 && !isHidden(row.userId)));
+}
+
+/** Standard competition ranks (1, 1, 3): learners level on points and active days share one. */
+export function competitionRanks(rows: readonly BoardRow[]) {
+  return rows.map((row, index) => {
+    let first = index;
+    while (
+      first > 0 &&
+      rows[first - 1].points === row.points &&
+      rows[first - 1].activeDays === row.activeDays
+    ) {
+      first -= 1;
+    }
+    return first + 1;
+  });
 }
 
 /** Days left in the week including today, for "còn 3 ngày". */

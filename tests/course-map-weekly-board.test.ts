@@ -2,7 +2,13 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import { buildCourseMap, countStars, stageTag } from "../lib/course-map";
-import { boardWeek, daysLeftInWeek, rankBoard, visibleBoardRows } from "../lib/weekly-board";
+import {
+  boardWeek,
+  competitionRanks,
+  daysLeftInWeek,
+  rankBoard,
+  visibleBoardRows,
+} from "../lib/weekly-board";
 
 const stage = (orderNo: number, isOpen = true) => ({
   lessonId: `l${orderNo}`,
@@ -100,6 +106,36 @@ test("each assignment counts once at its best attempt, and only this week", () =
     { userId: "b", points: 60, activeDays: 1 },
     { userId: "c", points: 0, activeDays: 0 },
   ]);
+});
+
+test("redoing work from an earlier week counts only what it improved", () => {
+  const week = boardWeek(new Date("2026-11-20T03:00:00Z"));
+  const rows = rankBoard(
+    ["a", "b"],
+    [
+      { userId: "a", assignmentId: "x", score: 50, submittedAt: "2026-11-10T10:00:00Z" },
+      { userId: "a", assignmentId: "x", score: 50, submittedAt: "2026-11-17T10:00:00Z" },
+      { userId: "b", assignmentId: "x", score: 30, submittedAt: "2026-11-10T10:00:00Z" },
+      { userId: "b", assignmentId: "x", score: 45, submittedAt: "2026-11-18T10:00:00Z" },
+    ],
+    week,
+  );
+  assert.deepEqual(rows, [
+    { userId: "b", points: 15, activeDays: 1 },
+    { userId: "a", points: 0, activeDays: 1 },
+  ]);
+});
+
+test("learners level on points and active days share a rank", () => {
+  assert.deepEqual(
+    competitionRanks([
+      { userId: "a", points: 20, activeDays: 3 },
+      { userId: "b", points: 20, activeDays: 3 },
+      { userId: "c", points: 20, activeDays: 2 },
+      { userId: "d", points: 5, activeDays: 1 },
+    ]),
+    [1, 1, 3, 4],
+  );
 });
 
 test("the board lists learners with points and the viewer, never others at zero or hidden", () => {

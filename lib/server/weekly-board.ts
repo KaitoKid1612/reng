@@ -12,7 +12,13 @@ import {
   selectRows,
   selectRowsIn,
 } from "@/lib/server/supabase";
-import { boardWeek, daysLeftInWeek, rankBoard, visibleBoardRows } from "@/lib/weekly-board";
+import {
+  boardWeek,
+  competitionRanks,
+  daysLeftInWeek,
+  rankBoard,
+  visibleBoardRows,
+} from "@/lib/weekly-board";
 
 import type { BoardWeek } from "@/lib/weekly-board";
 
@@ -161,7 +167,13 @@ export async function loadWeeklyBoards(userId: string, now: Date): Promise<Weekl
       }),
     ),
   ]);
-  const submissions = await selectEveryPageIn(
+  const submissionSchema = z.object({
+    user_id: z.uuid(),
+    assignment_id: z.uuid(),
+    score: z.number().int().nullable(),
+    submitted_at: timestamp,
+  });
+  const recent = await selectEveryPageIn(
     assignments.map((row) => row.id),
     (chunk, from, to) =>
       service
@@ -172,13 +184,23 @@ export async function loadWeeklyBoards(userId: string, now: Date): Promise<Weekl
         .gte("submitted_at", lastWeek.startsAt)
         .order("id")
         .range(from, to),
-    z.object({
-      user_id: z.uuid(),
-      assignment_id: z.uuid(),
-      score: z.number().int().nullable(),
-      submitted_at: timestamp,
-    }),
+    submissionSchema,
   );
+  // Earlier scores on the same work, so a redo of an old set counts only what it improved.
+  const earlier = await selectEveryPageIn(
+    [...new Set(recent.map((row) => row.assignment_id))],
+    (chunk, from, to) =>
+      service
+        .from("submissions")
+        .select("user_id, assignment_id, score, submitted_at")
+        .in("assignment_id", chunk)
+        .eq("status", "submitted")
+        .lt("submitted_at", lastWeek.startsAt)
+        .order("id")
+        .range(from, to),
+    submissionSchema,
+  );
+  const submissions = [...earlier, ...recent];
   const classOf = new Map(boardClasses.map((row) => [row.id, row]));
   // A test whose results come after its deadline adds nothing before then: a jump on the board
   // would tell the learner and everyone else the score the teacher is holding back.
@@ -227,13 +249,14 @@ export async function loadWeeklyBoards(userId: string, now: Date): Promise<Weekl
     const lastLeader = rankBoard(members, boardSubmissions, lastWeek).find(
       (row) => row.points > 0 && !personOf.get(row.userId)?.hide_from_board,
     );
+    const ranks = competitionRanks(ranked);
     return {
       teacherId,
       teacherName: nameOf(teacherId),
       week,
       daysLeft: daysLeftInWeek(week, now),
       entries: ranked.map((row, index) => ({
-        rank: index + 1,
+        rank: ranks[index],
         name: nameOf(row.userId),
         points: row.points,
         activeDays: row.activeDays,
