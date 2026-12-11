@@ -3,7 +3,7 @@ import "server-only";
 import { z } from "zod";
 
 import { isFeedbackAvailable } from "@/lib/assignment";
-import { jlptScoreSectionOf, jlptSectionOf } from "@/lib/jlpt";
+import { estimateJlptScore, jlptScoreSectionOf, jlptSectionOf } from "@/lib/jlpt";
 import { summarizeClassExam } from "@/lib/jlpt-class";
 import { summarizeJlptHistory } from "@/lib/jlpt-history";
 import {
@@ -11,20 +11,26 @@ import {
   listUserAttempts,
   loadAssignmentItems,
   loadAttemptResultItems,
+  loadAttemptsResultItems,
 } from "@/lib/server/assignments";
 import { listStudentClasses } from "@/lib/server/classes";
 import { createServiceClient, selectEveryPageIn } from "@/lib/server/supabase";
 
-import type { JlptScoredItem } from "@/lib/jlpt";
+import type { JlptLevel, JlptScoredItem } from "@/lib/jlpt";
 import type { ClassExamSummary } from "@/lib/jlpt-class";
 import type { JlptExamResult } from "@/lib/jlpt-history";
 import type { Assignment } from "@/lib/server/assignments";
 
-/**
- * The learner's own mock exams across their classes, once each exam's results may be seen: the
- * same latest attempt and items as the result page, so both show the same numbers.
- */
-export async function listLearnerJlptHistory(userId: string, now: Date) {
+interface VisibleExam {
+  assignmentId: string;
+  title: string;
+  level: JlptLevel;
+  submittedAt: string;
+  submissionId: string;
+}
+
+// The learner's mock exams whose results may be seen, each with its latest submitted attempt.
+async function listVisibleExams(userId: string, now: Date): Promise<VisibleExam[]> {
   // A finished (archived) class keeps its results in the learner's history.
   const classes = await listStudentClasses(userId, { includeArchived: true });
   const exams = (await listClassAssignments(classes.map((item) => item.id))).filter(
@@ -37,31 +43,88 @@ export async function listLearnerJlptHistory(userId: string, now: Date) {
     userId,
     exams.map((assignment) => assignment.id),
   );
-  const results = await Promise.all(
-    exams.map(async (assignment): Promise<JlptExamResult[]> => {
-      const latest = attempts
-        .filter((attempt) => attempt.assignmentId === assignment.id)
-        .filter((attempt) => attempt.status === "submitted")
-        .sort((first, second) => second.attemptNo - first.attemptNo)[0];
-      if (
-        !assignment.exam ||
-        !latest?.submittedAt ||
-        !isFeedbackAvailable(assignment, latest.submittedAt, now)
-      ) {
-        return [];
-      }
-      return [
-        {
-          assignmentId: assignment.id,
-          title: assignment.title,
-          level: assignment.exam.level,
-          submittedAt: latest.submittedAt,
-          items: await loadAttemptResultItems(latest.id, assignment.id),
-        },
-      ];
-    }),
+  return exams.flatMap((assignment): VisibleExam[] => {
+    const latest = attempts
+      .filter((attempt) => attempt.assignmentId === assignment.id)
+      .filter((attempt) => attempt.status === "submitted")
+      .sort((first, second) => second.attemptNo - first.attemptNo)[0];
+    if (
+      !assignment.exam ||
+      !latest?.submittedAt ||
+      !isFeedbackAvailable(assignment, latest.submittedAt, now)
+    ) {
+      return [];
+    }
+    return [
+      {
+        assignmentId: assignment.id,
+        title: assignment.title,
+        level: assignment.exam.level,
+        submittedAt: latest.submittedAt,
+        submissionId: latest.id,
+      },
+    ];
+  });
+}
+
+async function withItems(exam: VisibleExam): Promise<JlptExamResult> {
+  return {
+    assignmentId: exam.assignmentId,
+    title: exam.title,
+    level: exam.level,
+    submittedAt: exam.submittedAt,
+    items: await loadAttemptResultItems(exam.submissionId, exam.assignmentId),
+  };
+}
+
+/**
+ * The learner's own mock exams across their classes, once each exam's results may be seen: the
+ * same latest attempt and items as the result page, so both show the same numbers.
+ */
+export async function listLearnerJlptHistory(userId: string, now: Date) {
+  const exams = await listVisibleExams(userId, now);
+  const items = await loadAttemptsResultItems(exams);
+  return summarizeJlptHistory(
+    exams.map((exam) => ({
+      assignmentId: exam.assignmentId,
+      title: exam.title,
+      level: exam.level,
+      submittedAt: exam.submittedAt,
+      items: items.get(exam.submissionId) ?? [],
+    })),
   );
-  return summarizeJlptHistory(results.flat());
+}
+
+/**
+ * The /180 change of one exam against the learner's previous estimated exam of the same level,
+ * as listLearnerJlptHistory computes it, reading only the items of the exams it compares.
+ */
+export async function findJlptChange(userId: string, assignmentId: string, now: Date) {
+  const exams = await listVisibleExams(userId, now);
+  const target = exams.find((exam) => exam.assignmentId === assignmentId);
+  if (!target) {
+    return null;
+  }
+  const current = await withItems(target);
+  const estimate = estimateJlptScore(current.level, current.items);
+  if (!estimate) {
+    return null;
+  }
+  const earlier = exams
+    .filter(
+      (exam) =>
+        exam.level === target.level &&
+        Date.parse(exam.submittedAt) < Date.parse(target.submittedAt),
+    )
+    .sort((first, second) => Date.parse(second.submittedAt) - Date.parse(first.submittedAt));
+  for (const exam of earlier) {
+    const previous = await withItems(exam);
+    const previousEstimate = estimateJlptScore(previous.level, previous.items);
+    if (previousEstimate) {
+      return estimate.total - previousEstimate.total;
+    }
+  }
+  return null;
 }
 
 /** The newest mock exams the class page scores; older ones stay on each learner's page. */

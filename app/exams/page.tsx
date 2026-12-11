@@ -181,10 +181,8 @@ export default async function ExamsPage({ searchParams }: ExamsPageProps) {
   const account = await requireAccount("/exams");
   const { opened, added, error } = await searchParams;
   const isTeacher = account.role === "teacher";
-  const [classes, ownedClasses] = await Promise.all([
-    loadExamCenter(account.id, isTeacher, new Date()),
-    isTeacher ? listTeacherClasses(account.id) : Promise.resolve([]),
-  ]);
+  const ownedClasses = isTeacher ? await listTeacherClasses(account.id) : [];
+  const classes = await loadExamCenter(account.id, ownedClasses, new Date());
   const canPrint = canPrintJlptExams(account.role, ownedClasses);
   // The "opened" notice sits in the class that received the exam, where the page scrolls to;
   // at the top of a long page it would be out of sight.

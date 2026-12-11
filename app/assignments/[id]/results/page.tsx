@@ -21,7 +21,7 @@ import { describeAttemptTime, isHandedInAtTimeLimit } from "@/lib/jlpt";
 import { describeScoreChange, summarizePracticeResult } from "@/lib/practice-progress";
 import { getCurrentAccount, requireStudent } from "@/lib/server/account";
 import { getStudentResults } from "@/lib/server/assignments";
-import { listLearnerJlptHistory } from "@/lib/server/jlpt-history";
+import { findJlptChange } from "@/lib/server/jlpt-history";
 import { findClassGrammarLinks } from "@/lib/server/class-grammar";
 import { findDailyRunDate } from "@/lib/server/daily-history";
 import { loadOrNotFound } from "@/lib/server/pages";
@@ -105,11 +105,7 @@ export default async function ResultsPage({ params, searchParams }: ResultsPageP
       : null;
   // A mock exam is compared with the learner's previous mock exam of the same level.
   const examChange =
-    exam && view.isFeedbackAvailable
-      ? ((await listLearnerJlptHistory(account.id, now)).find(
-          (entry) => entry.assignmentId === assignment.id,
-        )?.change ?? null)
-      : null;
+    exam && view.isFeedbackAvailable ? await findJlptChange(account.id, assignment.id, now) : null;
   const actions = (
     <div className="button-row">
       {isAccepting && view.hasOpenAttempt && (

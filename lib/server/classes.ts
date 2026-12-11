@@ -49,6 +49,8 @@ export type ClassRow = z.infer<typeof classRowSchema>;
 const CLASS_COLUMNS =
   "id, teacher_id, name, join_code, join_enabled, active, pass_score, capacity, meeting_url, subject, language_tag, revision, daily_practice_size, daily_listening_count, daily_practice_lesson_id, daily_practice_format, self_study, created_at";
 
+export type TeacherClass = Awaited<ReturnType<typeof listTeacherClasses>>[number];
+
 export async function listTeacherClasses(teacherId: string) {
   const service = createServiceClient();
   const classes = await selectRows(

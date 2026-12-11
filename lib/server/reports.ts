@@ -18,7 +18,7 @@ import { toPercent } from "@/lib/grading/grade";
 import {
   listClassAssignments,
   listUserAttempts,
-  loadAttemptResultItems,
+  loadAttemptsResultItems,
 } from "@/lib/server/assignments";
 import { countsAsLearner, getTeacherClass, listClassLessons } from "@/lib/server/classes";
 import { listDailyRuns } from "@/lib/server/daily-history";
@@ -290,25 +290,33 @@ export async function getStudentDetail(
       attempts.some((attempt) => attempt.assignmentId === assignment.id),
     ),
   );
-  const rows = await Promise.all(
-    assignedWork.map(async (assignment) => {
-      const submitted = attempts
+  const latestOf = new Map(
+    assignedWork.map((assignment) => [
+      assignment.id,
+      attempts
         .filter((attempt) => attempt.assignmentId === assignment.id)
         .filter((attempt) => attempt.status === "submitted")
-        .sort((first, second) => second.attemptNo - first.attemptNo);
-      const latestAttempt = submitted[0] ?? null;
-      return {
-        assignment,
-        attemptCount: attempts.filter((attempt) => attempt.assignmentId === assignment.id).length,
-        latest: latestAttempt,
-        percent:
-          latestAttempt && latestAttempt.score !== null && latestAttempt.maxScore
-            ? toPercent(latestAttempt.score, latestAttempt.maxScore)
-            : null,
-        items: latestAttempt ? await loadAttemptResultItems(latestAttempt.id, assignment.id) : [],
-      };
-    }),
+        .sort((first, second) => second.attemptNo - first.attemptNo)[0] ?? null,
+    ]),
   );
+  const resultItems = await loadAttemptsResultItems(
+    [...latestOf].flatMap(([assignmentId, attempt]) =>
+      attempt ? [{ submissionId: attempt.id, assignmentId }] : [],
+    ),
+  );
+  const rows = assignedWork.map((assignment) => {
+    const latestAttempt = latestOf.get(assignment.id) ?? null;
+    return {
+      assignment,
+      attemptCount: attempts.filter((attempt) => attempt.assignmentId === assignment.id).length,
+      latest: latestAttempt,
+      percent:
+        latestAttempt && latestAttempt.score !== null && latestAttempt.maxScore
+          ? toPercent(latestAttempt.score, latestAttempt.maxScore)
+          : null,
+      items: latestAttempt ? (resultItems.get(latestAttempt.id) ?? []) : [],
+    };
+  });
   const latest = selectLatestSubmissions(
     attempts.flatMap((attempt) =>
       attempt.status === "submitted" &&

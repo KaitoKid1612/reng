@@ -27,16 +27,12 @@ import {
 import {
   listExamQuestions,
   listClassAssignments,
+  listVersionExamQuestions,
   listUserAttempts,
   loadAssignment,
   loadAssignmentItems,
 } from "@/lib/server/assignments";
-import {
-  getTeacherClass,
-  listClassLessons,
-  listStudentClasses,
-  listTeacherClasses,
-} from "@/lib/server/classes";
+import { getTeacherClass, listClassLessons, listStudentClasses } from "@/lib/server/classes";
 import { listLearnerJlptHistory } from "@/lib/server/jlpt-history";
 import { listRecentExamUses, publishJlptExam } from "@/lib/server/jlpt-exams";
 import { ServiceError } from "@/lib/server/supabase";
@@ -46,6 +42,7 @@ import type { JlptLevel, JlptSection } from "@/lib/jlpt";
 import type { JlptExamSet } from "@/lib/jlpt-exam-sets";
 import type { JlptHistoryEntry } from "@/lib/jlpt-history";
 import type { Assignment } from "@/lib/server/assignments";
+import type { TeacherClass } from "@/lib/server/classes";
 
 // The "Luyện đề" page: every mock exam of the learner's classes with where they stand, and for a
 // class the user owns (a self-study class, or a class they teach) the exams it can still open.
@@ -124,7 +121,7 @@ async function loadLibrary(classId: string, exams: readonly Assignment[], now: D
   );
   const sources = await Promise.all(
     candidates.map(async (lesson) => {
-      const questions = await listExamQuestions(classId, lesson.lessonId);
+      const questions = await listVersionExamQuestions(lesson.versionId);
       const bank = describeExamSource(
         lesson.lessonId,
         lesson.title,
@@ -196,11 +193,13 @@ function statusOf(
   return mine.length ? { kind: "in-progress" } : { kind: "not-started" };
 }
 
-export async function loadExamCenter(userId: string, isTeacher: boolean, now: Date) {
-  const [learnerClasses, ownedClasses] = await Promise.all([
-    listStudentClasses(userId),
-    isTeacher ? listTeacherClasses(userId) : Promise.resolve([]),
-  ]);
+// ownedClasses: the caller's listTeacherClasses, empty for a learner; the page needs it too.
+export async function loadExamCenter(
+  userId: string,
+  ownedClasses: readonly TeacherClass[],
+  now: Date,
+) {
+  const learnerClasses = await listStudentClasses(userId);
   const japaneseOwned = ownedClasses.filter((item) => item.active && item.language_tag === "ja-JP");
   const classIds = [
     ...new Set([...learnerClasses.map((item) => item.id), ...japaneseOwned.map((item) => item.id)]),

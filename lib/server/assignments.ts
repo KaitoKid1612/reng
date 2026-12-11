@@ -1,5 +1,6 @@
 import "server-only";
 
+import { cache } from "react";
 import { z } from "zod";
 
 import {
@@ -313,7 +314,8 @@ async function loadVersionTitle(versionId: string) {
   return row.title;
 }
 
-async function loadVersionQuestions(versionId: string) {
+// A published version never changes, so one request reads each version's questions once.
+const loadVersionQuestions = cache(async (versionId: string) => {
   const row = await selectOptional(
     createServiceClient()
       .from("lesson_versions")
@@ -327,7 +329,7 @@ async function loadVersionQuestions(versionId: string) {
     throw new ServiceError("not_found");
   }
   return row.questions;
-}
+});
 
 async function loadPinnedVersionId(classId: string, lessonId: string) {
   const row = await selectOptional(
@@ -364,7 +366,15 @@ export async function listAssignablePracticeQuestions(classId: string, lessonId:
 // The questions a mock exam may take from a bank: every one asked as the real JLPT asks it. The
 // exam library, its prints and the published exam all read this, so a print matches the exam.
 export async function listExamQuestions(classId: string, lessonId: string) {
-  return (await listAssignablePracticeQuestions(classId, lessonId)).filter(asksLikeJlptTest);
+  const pinned = await loadPinnedVersionId(classId, lessonId);
+  return listVersionExamQuestions(pinned.lesson_version_id);
+}
+
+// The same questions when the caller already knows the pinned version (listClassLessons).
+export async function listVersionExamQuestions(versionId: string) {
+  return (await loadVersionQuestions(versionId))
+    .filter(isAssignableQuestion)
+    .filter(asksLikeJlptTest);
 }
 
 export interface PublishAssignmentInput {
@@ -1035,6 +1045,70 @@ export async function loadAttemptResultItems(submissionId: string, assignmentId:
       answerRowSchema,
     ),
   ]);
+  return toResultItems(items, answers);
+}
+
+/**
+ * The result items of many attempts in two chunked reads instead of two reads per attempt: the
+ * teacher's page for one learner lists every assignment, and a class gains one a day.
+ */
+export async function loadAttemptsResultItems(
+  attempts: readonly { submissionId: string; assignmentId: string }[],
+): Promise<Map<string, ResultItem[]>> {
+  if (!attempts.length) {
+    return new Map();
+  }
+  const service = createServiceClient();
+  const [itemRows, answerRows] = await Promise.all([
+    selectEveryPageIn(
+      attempts.map((attempt) => attempt.assignmentId),
+      (chunk, from, to) =>
+        service
+          .from("assignment_items")
+          .select("assignment_id, question_id, position, question_snapshot")
+          .in("assignment_id", chunk)
+          .order("assignment_id")
+          .order("position")
+          .range(from, to),
+      z.object({
+        assignment_id: z.uuid(),
+        question_id: z.string(),
+        position: z.number().int(),
+        question_snapshot: z.unknown(),
+      }),
+    ),
+    selectEveryPageIn(
+      attempts.map((attempt) => attempt.submissionId),
+      (chunk, from, to) =>
+        service
+          .from("answers")
+          .select("submission_id, question_id, raw, is_correct, points_earned, listen_count")
+          .in("submission_id", chunk)
+          .order("submission_id")
+          .order("question_id")
+          .range(from, to),
+      answerRowSchema.extend({ submission_id: z.uuid() }),
+    ),
+  ]);
+  const itemsByAssignment = Map.groupBy(itemRows, (row) => row.assignment_id);
+  const answersBySubmission = Map.groupBy(answerRows, (row) => row.submission_id);
+  return new Map(
+    attempts.map((attempt) => [
+      attempt.submissionId,
+      toResultItems(
+        (itemsByAssignment.get(attempt.assignmentId) ?? [])
+          .toSorted((first, second) => first.position - second.position)
+          .map((row) => parseSnapshotQuestion(row.question_snapshot)),
+        answersBySubmission.get(attempt.submissionId) ?? [],
+      ),
+    ]),
+  );
+}
+
+function toResultItems(
+  items: readonly AssignableQuestion[],
+  answers: readonly z.infer<typeof answerRowSchema>[],
+) {
   return items.map((question): ResultItem => {
     const answer = answers.find((item) => item.question_id === question.id);
     const raw = toStoredRawAnswer(answer?.raw);
