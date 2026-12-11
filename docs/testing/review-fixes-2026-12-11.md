@@ -65,3 +65,32 @@ Không sửa:
 - Tên bộ thủ trong thanh chọn nhóm (GroupSwitcher) chưa có `lang="ja"`.
 - Trang `/jlpt-kanji/n3` khoảng 15.000 nút DOM (phần lớn trong `<details>` đóng); vẫn tải khoảng 1,8 giây.
 - Logic chấm, khóa lượt làm, giờ Việt Nam, điểm sàn JLPT và FSRS được rà và không thấy lỗi khác.
+
+## Rà soát lần 3 (cùng ngày)
+
+Ba hướng: soát lại các commit của lần 2, logic phía giáo viên và cron, giao diện khi đã đăng nhập (giáo viên, học viên, quản trị viên trên Supabase cục bộ, 390/1280/1440/1920, axe, đi bằng bàn phím).
+
+| Vấn đề | Sửa | Commit |
+|---|---|---|
+| Migration lần 2 so cả snapshot câu, nên sửa chữ hiển thị hay xuất bản lại ngân hàng làm thẻ ôn lỗi tách đôi | Câu từ ngân hàng (luyện tập, đề thi thử) gộp theo mã câu như trước; chỉ câu giáo viên tự soạn mới so đề (bỏ đáp án, giải thích, điểm, tag). Test thêm: luyện q1 qua 3 bộ, kể cả sau khi xuất bản lại ngân hàng, vẫn 1 thẻ. **Vẫn cần `db push --linked`** | 5568c4f |
+| Cron push: một người lỗi (đọc dữ liệu hay ghi nhật ký) làm hỏng cả lượt `Promise.all`, những người còn lại trong nhóm không được nhắc | `Promise.allSettled`, ghi log và đếm `failed` | 810abb2 |
+| Bài luyện tập nộp khi ô gõ còn focus: chọn mở kết quả ở bộ lọc Sai dựa trên bản nháp cũ (trước khi "n" thành ん) | Đọc bản nháp mới nhất sau khi rời ô gõ | 775ac15 |
+| Báo cáo học viên đã rời lớp tính cả bài giao sau ngày rời là "chưa nộp"; báo cáo lớp không tính bài đang làm dở là đã nhận, khác với danh sách của học viên | Bỏ bài giao sau khi rời (trừ bài đã làm); `started` trong `buildMemberReport` | 4e7ba5e |
+| Email nhắc học lỗi lúc 20:00 không bao giờ gửi lại (cron mỗi ngày một lần, hết hạn trong ngày); bản tổng hợp sáng cho giáo viên lỗi lúc 6:00 sẽ đi vào lượt 20:00 | Lần thử lại đầu sau 5 giây, ngay trong lượt chạy; bản tổng hợp quá 12:00 thì hủy | df6c370 |
+| Bảng tuần: làm lại bài của tuần trước được cộng đủ điểm lần nữa; người bằng điểm và số ngày vẫn khác hạng | Chỉ cộng phần cao hơn điểm tốt nhất trước tuần; xếp hạng kiểu 1, 1, 3; câu "Thêm 0 câu đúng" đổi thành "bằng số câu đúng… thêm 1 câu là vượt" | 7e1ae83 |
+| Tệp "Tải dữ liệu của tôi" thiếu những thứ chính sách quyền riêng tư nói là có: lựa chọn ẩn khỏi bảng tuần, link Google Meet, lịch học, bài đã giao, lượt thi đấu đã mở hoặc đã vào | Thêm các mục này (lượt thi đấu không kèm câu hỏi giáo viên soạn) | e254834 |
+| Trang giao bài, chế độ Kiểm tra: ô đề bài, giải thích, lựa chọn không có viền, trông như không có ô | Áp style ô nhập cho `.assignment-form .question-card` | 81ea6af |
+| Focus rơi về đầu trang sau gần như mọi lần Lưu (nút bị tắt khi đang lưu) | `FocusKeeper` trong layout: nút được bấm hoặc ô gửi form lấy lại focus khi bật lại, nếu người dùng chưa chuyển focus đi chỗ khác. E2E thông báo kiểm nút Lưu cài đặt còn focus sau khi lưu bằng Enter | 19d2d76 |
+| Xác nhận tại chỗ (Đóng bài, Xóa buổi dạy) thay nút đang có focus; nhiều nút "Đóng bài" giống hệt nhau | Focus sang nút xác nhận và trở lại nút mở; tên nút có tên bài hoặc ngày buổi dạy (chữ ẩn) | 3d58fc0 |
+| Trang làm bài: "Làm tiếp" và "Câu trước/Câu sau" ở câu đầu/cuối làm mất focus; Escape không đóng hộp nộp | Focus về nút Nộp bài hoặc nút điều hướng còn lại; Escape đóng hộp | ba68249 |
+| Trang giao bài: mở phần Xem lại và bấm Sửa tiếp làm mất focus; lỗi cũ ("Chọn từ 1 đến 70 câu hỏi") còn sau khi đổi chế độ hay thêm câu; "Sau hạn nộp" mà chưa có hạn chỉ báo khi bấm Xem lại | Focus vào tiêu đề phần Xem lại và trở lại nút; xóa lỗi khi đổi chế độ, thêm câu; dòng nhắc cần đặt hạn ngay dưới ô | f10754d |
+| "Hôm nay học gì": bài không hạn, chưa làm hiện "Tên lớp ·" | Ghép phần bằng bộ lọc rỗng | 504f743 |
+| Lớp tiếng Trung hiện ô "Cách chia câu" với các もんだい JLPT | Chỉ lớp tiếng Nhật (hoặc lớp đã chọn kiểu JLPT) thấy ô này | 6687226 |
+| Nút được focus nằm dưới thanh công cụ dính đáy trang làm bài; trang kết quả lọc còn 1 câu vẫn hiện 4 nút tắt; nhãn "Bắt đầu" ở lịch học lệch 5px; tên nút slide ("Chọn slide 3") khác chữ hiện trên nút | `scroll-padding-bottom`; ẩn nút khi chỉ một câu; cố định chiều cao ô; tên nút là chữ hiện trên nút, slide đang chọn có `aria-current` | b09e4d5 |
+
+Không sửa:
+- Thanh mục ở trang lớp tô "Bài đã giao" khi tiêu đề "Lịch học" còn ở 245px: đúng quy tắc hiện tại (tiêu đề phải qua vạch 120px). Ảnh chụp là sau khi lưu, không phải sau khi bấm link.
+- Dải đếm ngược JLPT trên đầu trang hiện theo tài khoản có lớp tiếng Nhật, nên cũng hiện ở trang bài tiếng Trung của người học cả hai. Đây là thiết kế có chủ đích.
+- `/mistakes` vẫn có nút "Ôn ngay" khi chưa có câu sai: trang Ôn tập còn thẻ từ vựng và kanji.
+- `/admin/teachers` chưa có tìm kiếm hay phân trang (355 dòng trên máy cục bộ là dữ liệu E2E; production có ít giáo viên).
+- Sau khi nộp, focus ở trang kết quả nằm ở đầu trang (Next.js đọc tên trang qua route announcer).
