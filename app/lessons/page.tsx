@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { JapaneseText } from "@/components/lessons/japanese-text";
 import { buttonVariants } from "@/components/ui/button";
 import { listPublicLessons } from "@/lib/lesson-repository";
 import { isPublicTeachingLesson, LANGUAGE_LABELS } from "@/lib/teaching-content";
@@ -45,7 +46,9 @@ export default async function LessonsPage() {
               </p>
             )}
             <h2>{lesson.title}</h2>
-            <p>{lesson.summary}</p>
+            <p>
+              <JapaneseText text={lesson.summary} />
+            </p>
             <p className="small muted">
               {lesson.content.vocab.length} từ vựng, {lesson.content.grammar.length} mẫu câu
             </p>

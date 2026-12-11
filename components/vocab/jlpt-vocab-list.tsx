@@ -1,7 +1,8 @@
 import Link from "next/link";
 
-import { GroupSwitcher } from "@/components/self-study/group-switcher";
+import { JapaneseText } from "@/components/lessons/japanese-text";
 import { VocabPicture } from "@/components/lessons/vocab-picture";
+import { GroupSwitcher } from "@/components/self-study/group-switcher";
 import { VocabViewSwitch } from "@/components/vocab/vocab-view-switch";
 import { VOCAB_POS_LABELS } from "@/lib/jlpt-vocab";
 import { vocabIconPath } from "@/lib/vocab-icons";
@@ -76,7 +77,9 @@ function VocabRow({ item }: VocabRowProps) {
           {item.tip && (
             <div>
               <dt>Mẹo</dt>
-              <dd>{item.tip}</dd>
+              <dd>
+                <JapaneseText text={item.tip} />
+              </dd>
             </div>
           )}
         </dl>

@@ -389,6 +389,8 @@
   outline-offset: 2px;
 }
 .guide-question p {
+  /* About 80 letters a line on a wide screen, as the other reading pages keep. */
+  max-width: calc(68ch + 40px);
   margin: 0;
   padding: 0 20px 18px;
   font-size: 16px;
@@ -635,9 +637,11 @@
   margin-bottom: 0;
 }
 .legal-body p {
+  max-width: 68ch;
   margin: 0 0 10px;
 }
 .legal-body ul {
+  max-width: 68ch;
   margin: 0 0 10px;
   padding-left: 22px;
   list-style: disc;

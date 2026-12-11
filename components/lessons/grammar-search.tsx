@@ -332,7 +332,11 @@ export function GrammarSearch({
             aria-labelledby={`grammar-group-${group.id}`}
           >
             <h2 id={`grammar-group-${group.id}`}>{group.title}</h2>
-            {group.summary && <p className="grammar-ref-group-summary">{group.summary}</p>}
+            {group.summary && (
+              <p className="grammar-ref-group-summary">
+                <JapaneseText text={group.summary} />
+              </p>
+            )}
             {group.comparison && <Comparison comparison={group.comparison} />}
             {group.points.map((point) => (
               // Remounting when the list becomes short (or long) applies the automatic opening
