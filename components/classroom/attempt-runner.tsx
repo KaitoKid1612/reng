@@ -388,6 +388,16 @@ export function AttemptRunner({
     router.refresh();
   }
 
+  // AnswerInput turns a trailing romaji "n" into ん when its field loses focus. A hand-in nobody
+  // clicked (time up, a deadline) keeps the focus in the field, and Safari does not focus a clicked
+  // button, so the field is left first: "nihon" goes in as にほん, not にほn.
+  function finishTyping() {
+    const active = document.activeElement;
+    if (active instanceof HTMLInputElement && active.classList.contains("answer-input")) {
+      active.blur();
+    }
+  }
+
   // The last saved and unsaved answers go in a minute before a deadline that refuses late work.
   function handleAutoSubmit() {
     if (isReadOnly) {
@@ -403,6 +413,7 @@ export function AttemptRunner({
     if (!next) {
       return;
     }
+    finishTyping();
     flushSync(() => {
       setSectionIndex(index);
       setCurrentIndex(next.firstPosition - 1);
@@ -448,6 +459,7 @@ export function AttemptRunner({
     if (!exam || isPausing || isReadOnly) {
       return;
     }
+    finishTyping();
     setIsPausing(true);
     setPauseMessage("");
     const saving = await sync.flush();
@@ -484,6 +496,7 @@ export function AttemptRunner({
   }
 
   async function handleSubmit() {
+    finishTyping();
     setIsSubmitting(true);
     setSubmitMessage("");
     // Practice keys are on the page already; with a wrong answer the review opens on the
