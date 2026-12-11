@@ -266,7 +266,7 @@ test("a Chinese teacher confirms a sentence-order question again after editing a
     await page.getByRole("button", { name: "Áp dụng thay đổi slide", exact: true }).click();
     // Title, goals, the question, then homework.
     await expect(page.locator(".slide-list-item").nth(2)).toContainText("Câu luyện");
-    await page.getByRole("button", { name: "Chọn slide 3", exact: true }).click();
+    await page.locator(".slide-list").getByRole("button", { name: /^3\. / }).click();
     const preview = page.locator(".slide-preview");
     await expect(preview.locator(".slide-passage")).toHaveText("小明：你好！我是学生。");
     const shown = await preview

@@ -299,6 +299,10 @@
   width: 100%;
   font-size: 23px !important;
 }
+/* A control the keyboard focuses is scrolled into view above the sticky toolbar, not under it. */
+html:has(.attempt-toolbar) {
+  scroll-padding-bottom: 112px;
+}
 .attempt-toolbar {
   position: sticky;
   bottom: 0;

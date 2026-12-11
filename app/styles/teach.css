@@ -210,6 +210,10 @@
 .schedule-slots .field {
   margin-bottom: 12px;
 }
+/* A time field draws taller than a select in Chrome; one height keeps the labels in a line. */
+.schedule-slots :is(input, select) {
+  height: 46px;
+}
 .schedule-slots .button {
   margin-bottom: 12px;
 }

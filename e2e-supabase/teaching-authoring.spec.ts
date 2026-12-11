@@ -113,7 +113,7 @@ test("a teacher builds a Vietnamese–Chinese lesson from a template, reviews an
   await page.getByRole("button", { name: "Dựng slide từ nội dung", exact: true }).click();
   await expect(page.getByText("Slide đã khớp với nội dung, không có gì thay đổi.")).toBeVisible();
   await page.getByRole("button", { name: "Đóng", exact: true }).click();
-  await page.getByRole("button", { name: "Chọn slide 3", exact: true }).click();
+  await page.locator(".slide-list").getByRole("button", { name: /^3\. / }).click();
   await expect(page.locator(".slide-preview [lang='zh-Hans']").first()).toHaveText("你好");
   await page.getByLabel("Ghi chú riêng của giáo viên", { exact: true }).fill(`NOTE-${RUN_ID}`);
 
@@ -268,7 +268,7 @@ test("a Chinese teacher writes a matching question, shows it on a slide and a le
   await page
     .locator(".slide-list-item")
     .filter({ hasText: "Câu luyện" })
-    .getByRole("button", { name: /^Chọn slide/ })
+    .getByRole("button", { name: /^\d+\. / })
     .click();
   const slideMatch = page.locator(".slide-preview .slide-match");
   await expect(slideMatch.getByRole("list", { name: "Cột trái" }).locator("li")).toHaveText(

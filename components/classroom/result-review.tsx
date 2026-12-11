@@ -197,20 +197,23 @@ export function ResultReview({ entries }: { entries: readonly ReviewEntry[] }) {
       data-where={where}
       aria-label={`Chuyển câu (${where === "top" ? "trên" : "dưới"})`}
     >
-      <div className="result-review-step">
-        <Button variant="outline" disabled={index === 0} onClick={() => select(index - 1)}>
-          <ChevronLeft size={18} aria-hidden="true" />
-          Câu trước
-        </Button>
-        <Button
-          variant="outline"
-          disabled={index === entries.length - 1}
-          onClick={() => select(index + 1)}
-        >
-          Câu sau
-          <ChevronRight size={18} aria-hidden="true" />
-        </Button>
-      </div>
+      {/* With one question shown (a filter such as Sai), every step button would be off. */}
+      {entries.length > 1 && (
+        <div className="result-review-step">
+          <Button variant="outline" disabled={index === 0} onClick={() => select(index - 1)}>
+            <ChevronLeft size={18} aria-hidden="true" />
+            Câu trước
+          </Button>
+          <Button
+            variant="outline"
+            disabled={index === entries.length - 1}
+            onClick={() => select(index + 1)}
+          >
+            Câu sau
+            <ChevronRight size={18} aria-hidden="true" />
+          </Button>
+        </div>
+      )}
       <p className="result-review-position">
         Câu {current.number}
         {wrongOrdinal > 0 && (
@@ -220,7 +223,7 @@ export function ResultReview({ entries }: { entries: readonly ReviewEntry[] }) {
           </span>
         )}
       </p>
-      {wrongIndexes.length > 0 && (
+      {wrongIndexes.length > 0 && entries.length > 1 && (
         <div className="result-review-wrong">
           <Button
             variant="ghost"

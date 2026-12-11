@@ -209,7 +209,7 @@ export function SlidesStep({ draft, dispatch, lessonId }: SlidesStepProps) {
                   <button
                     type="button"
                     className="slide-list-select"
-                    aria-label={`Chọn slide ${index + 1}`}
+                    aria-current={slide.id === selected?.id ? "true" : undefined}
                     onClick={() => setSelectedId(slide.id)}
                   >
                     <strong>
