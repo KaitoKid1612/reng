@@ -191,10 +191,11 @@ export function AttemptRunner({
   const confirmLabel = isLastSection ? "Xác nhận nộp" : `Nộp phần ${sectionIndex + 1}`;
   const assignmentPath = `/assignments/${assignmentId}`;
 
-  function isAnswerCorrect(item: AttemptItem) {
+  // The rendered draft by default; handing in passes the latest one, which already holds the
+  // field the blur just finished.
+  function isAnswerCorrect(item: AttemptItem, answers = sync.draft.answers) {
     return (
-      item.answerKey !== null &&
-      gradeQuestion(item.answerKey, sync.draft.answers[item.view.id]).isCorrect
+      item.answerKey !== null && gradeQuestion(item.answerKey, answers[item.view.id]).isCorrect
     );
   }
 
@@ -501,8 +502,10 @@ export function AttemptRunner({
     setSubmitMessage("");
     // Practice keys are on the page already; with a wrong answer the review opens on the
     // mistakes. Test answers stay hidden, so their results open unfiltered.
+    const latestAnswers = sync.readDraft().answers;
     const hasWrongPractice =
-      mode === "practice" && items.some((item) => item.answerKey && !isAnswerCorrect(item));
+      mode === "practice" &&
+      items.some((item) => item.answerKey && !isAnswerCorrect(item, latestAnswers));
     const outcome = await sync.submit();
     if (outcome.isSubmitted && outcome.resultsUrl) {
       router.push(hasWrongPractice ? `${outcome.resultsUrl}?outcome=wrong` : outcome.resultsUrl);
