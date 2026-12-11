@@ -2,6 +2,7 @@ import "server-only";
 
 import { z } from "zod";
 
+import { latestSubmittedAttempt } from "@/lib/assignment";
 import {
   buildMemberReport,
   buildReportCsv,
@@ -293,10 +294,7 @@ export async function getStudentDetail(
   const latestOf = new Map(
     assignedWork.map((assignment) => [
       assignment.id,
-      attempts
-        .filter((attempt) => attempt.assignmentId === assignment.id)
-        .filter((attempt) => attempt.status === "submitted")
-        .sort((first, second) => second.attemptNo - first.attemptNo)[0] ?? null,
+      latestSubmittedAttempt(attempts.filter((attempt) => attempt.assignmentId === assignment.id)),
     ]),
   );
   const resultItems = await loadAttemptsResultItems(

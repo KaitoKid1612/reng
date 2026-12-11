@@ -61,6 +61,19 @@ const ASSIGNABLE_TYPES: readonly LessonQuestion["type"][] = [
 ];
 export const MAX_RECORDED_LISTENS = 100;
 
+/** The submitted attempt with the highest number: the one results, reports and history show. */
+export function latestSubmittedAttempt<Attempt extends { status: string; attemptNo: number }>(
+  attempts: readonly Attempt[],
+): Attempt | null {
+  return attempts.reduce<Attempt | null>(
+    (latest, attempt) =>
+      attempt.status === "submitted" && (!latest || attempt.attemptNo > latest.attemptNo)
+        ? attempt
+        : latest,
+    null,
+  );
+}
+
 export function isAssignableQuestion(question: LessonQuestion): question is AssignableQuestion {
   return ASSIGNABLE_TYPES.includes(question.type);
 }

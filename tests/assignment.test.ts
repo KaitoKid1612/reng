@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import {
+  latestSubmittedAttempt,
   answerLang,
   assignmentSettingsSchema,
   classQuestionLang,
@@ -578,4 +579,15 @@ test("a practice handed in below the pass mark keeps its attempts left until it 
     ),
     0,
   );
+});
+
+test("the latest submitted attempt is the highest-numbered one handed in", () => {
+  const attempts = [
+    { attemptNo: 2, status: "submitted" },
+    { attemptNo: 3, status: "in_progress" },
+    { attemptNo: 1, status: "submitted" },
+  ];
+  assert.equal(latestSubmittedAttempt(attempts)?.attemptNo, 2);
+  assert.equal(latestSubmittedAttempt([{ attemptNo: 1, status: "in_progress" }]), null);
+  assert.equal(latestSubmittedAttempt([]), null);
 });

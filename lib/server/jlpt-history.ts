@@ -2,7 +2,7 @@ import "server-only";
 
 import { z } from "zod";
 
-import { isFeedbackAvailable } from "@/lib/assignment";
+import { isFeedbackAvailable, latestSubmittedAttempt } from "@/lib/assignment";
 import { estimateJlptScore, jlptScoreSectionOf, jlptSectionOf } from "@/lib/jlpt";
 import { summarizeClassExam } from "@/lib/jlpt-class";
 import { summarizeJlptHistory } from "@/lib/jlpt-history";
@@ -44,10 +44,9 @@ async function listVisibleExams(userId: string, now: Date): Promise<VisibleExam[
     exams.map((assignment) => assignment.id),
   );
   return exams.flatMap((assignment): VisibleExam[] => {
-    const latest = attempts
-      .filter((attempt) => attempt.assignmentId === assignment.id)
-      .filter((attempt) => attempt.status === "submitted")
-      .sort((first, second) => second.attemptNo - first.attemptNo)[0];
+    const latest = latestSubmittedAttempt(
+      attempts.filter((attempt) => attempt.assignmentId === assignment.id),
+    );
     if (
       !assignment.exam ||
       !latest?.submittedAt ||

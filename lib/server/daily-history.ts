@@ -2,7 +2,7 @@ import "server-only";
 
 import { z } from "zod";
 
-import { isFeedbackAvailable } from "@/lib/assignment";
+import { isFeedbackAvailable, latestSubmittedAttempt } from "@/lib/assignment";
 import { buildDailyDays } from "@/lib/daily-history";
 import { toPercent } from "@/lib/grading/grade";
 import { listAssignmentsByIds, listUserAttempts } from "@/lib/server/assignments";
@@ -79,22 +79,13 @@ export async function hasDailyRuns(classId: string) {
   return rows.length > 0;
 }
 
-function latestSubmitted(attempts: readonly Attempt[]) {
-  return attempts
-    .filter((attempt) => attempt.status === "submitted")
-    .reduce<Attempt | null>(
-      (latest, attempt) => (!latest || attempt.attemptNo > latest.attemptNo ? attempt : latest),
-      null,
-    );
-}
-
 // The learner sees a day's score only once its feedback may be shown, as on the results page.
 function describeLearnerDay(
   assignment: Assignment,
   attempts: readonly Attempt[],
   now: Date,
 ): DailyResult {
-  const latest = latestSubmitted(attempts);
+  const latest = latestSubmittedAttempt(attempts);
   const canShow = latest ? isFeedbackAvailable(assignment, latest.submittedAt, now) : false;
   return {
     title: assignment.title,

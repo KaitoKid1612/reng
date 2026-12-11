@@ -3,6 +3,7 @@ import "server-only";
 import { z } from "zod";
 
 import { findRegradedSubmissions, isTypedQuestion, toAcceptedVariant } from "@/lib/answer-variants";
+import { latestSubmittedAttempt } from "@/lib/assignment";
 import { listUserAttempts, loadAssignment, loadAssignmentItems } from "@/lib/server/assignments";
 import { getTeacherClass } from "@/lib/server/classes";
 import {
@@ -35,9 +36,7 @@ export async function acceptAnswerVariant(teacherId: string, input: AcceptAnswer
   if (!question || !isTypedQuestion(question)) {
     throw new ServiceError("not_typed");
   }
-  const latest = (await listUserAttempts(input.studentId, [assignment.id]))
-    .filter((attempt) => attempt.status === "submitted")
-    .sort((first, second) => second.attemptNo - first.attemptNo)[0];
+  const latest = latestSubmittedAttempt(await listUserAttempts(input.studentId, [assignment.id]));
   if (!latest) {
     throw new ServiceError("not_found");
   }
