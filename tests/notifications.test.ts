@@ -165,7 +165,8 @@ test("jobs use Vietnam dates, stable keys, bounded retries and a calendar due wi
     emailIdempotencyKey("daily_reminder", USER, "2026-10-29"),
     `daily_reminder:${USER}:2026-10-29`,
   );
-  assert.equal(nextRetryAt(1, now).getTime() - now.getTime(), 15 * 60_000);
+  assert.equal(nextRetryAt(1, now).getTime() - now.getTime(), 5_000);
+  assert.equal(nextRetryAt(2, now).getTime() - now.getTime(), 15 * 60_000);
   assert.equal(nextRetryAt(5, now).getTime() - now.getTime(), 60 * 60_000);
   // Due before 30 October ends in Vietnam (17:00 UTC), whatever minute the cron started.
   assert.equal(isDueSoon("2026-10-29T17:30:01Z", now), true);
@@ -191,6 +192,16 @@ test("jobs from an earlier day expire; the weekly summary keeps one more day", (
   assert.equal(isEmailJobExpired("teacher_digest", "2026-11-01", monday), true);
   assert.equal(isEmailJobExpired("weekly_summary", "2026-11-01", monday), false);
   assert.equal(isEmailJobExpired("weekly_summary", "2026-10-31", monday), true);
+});
+
+test("a teacher digest left over from the morning is not sent in the evening", () => {
+  const morning = new Date("2026-11-01T23:00:00Z"); // 06:00 on 2 November in Vietnam.
+  const lateMorning = new Date("2026-11-02T04:59:00Z"); // 11:59.
+  const evening = new Date("2026-11-02T13:00:00Z"); // 20:00.
+  assert.equal(isEmailJobExpired("teacher_digest", "2026-11-02", morning), false);
+  assert.equal(isEmailJobExpired("teacher_digest", "2026-11-02", lateMorning), false);
+  assert.equal(isEmailJobExpired("teacher_digest", "2026-11-02", evening), true);
+  assert.equal(isEmailJobExpired("daily_reminder", "2026-11-02", evening), false);
 });
 
 test("Resend's 409s tell an email already sent apart from one still being sent", () => {

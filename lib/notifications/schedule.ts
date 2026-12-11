@@ -15,7 +15,11 @@ export const EMAIL_SEND_INTERVAL_MS = 600;
 // 60-second limit; whatever is left waits for the next run.
 export const EMAIL_RUN_BUDGET_MS = 45_000;
 
-const RETRY_DELAYS_MINUTES = [15, 60];
+// The crons run once a day each, so a retry that waits for the next run comes too late for the
+// evening reminder. The first retry is due a few seconds later, inside the same run; later ones
+// wait for the next run.
+export const FIRST_RETRY_DELAY_MS = 5_000;
+const RETRY_DELAYS_MS = [FIRST_RETRY_DELAY_MS, 15 * 60_000, 60 * 60_000];
 
 export type EmailType = (typeof EMAIL_TYPES)[number];
 export type NotificationJob = keyof typeof NOTIFICATION_JOBS;
@@ -34,8 +38,8 @@ export function emailDateOf(now: Date) {
 }
 
 export function nextRetryAt(attempts: number, now: Date) {
-  const minutes = RETRY_DELAYS_MINUTES[Math.min(attempts - 1, RETRY_DELAYS_MINUTES.length - 1)];
-  return new Date(now.getTime() + minutes * 60_000);
+  const delay = RETRY_DELAYS_MS[Math.min(attempts - 1, RETRY_DELAYS_MS.length - 1)];
+  return new Date(now.getTime() + delay);
 }
 
 // due_only reminders cover unsubmitted work due before tomorrow ends, in Vietnam time. "The next
@@ -57,6 +61,16 @@ const EMAIL_GRACE_DAYS: Record<EmailType, number> = {
   weekly_summary: 1,
 };
 
+// The teacher digest is a morning email about the night before; the next run is the evening
+// reminders, when it would only arrive after the day's classes.
+const TEACHER_DIGEST_CUTOFF_HOURS = 12;
+
 export function isEmailJobExpired(type: EmailType, forDate: string, now: Date) {
+  if (
+    type === "teacher_digest" &&
+    now.getTime() >= studyDayStart(forDate) + TEACHER_DIGEST_CUTOFF_HOURS * 3_600_000
+  ) {
+    return true;
+  }
   return shiftStudyDay(forDate, EMAIL_GRACE_DAYS[type]) < toStudyDay(now);
 }

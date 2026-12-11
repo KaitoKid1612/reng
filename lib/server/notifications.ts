@@ -16,6 +16,7 @@ import {
   EMAIL_TYPES,
   emailDateOf,
   emailIdempotencyKey,
+  FIRST_RETRY_DELAY_MS,
   isDueSoon,
   isEmailJobExpired,
   MAX_EMAIL_ATTEMPTS,
@@ -614,8 +615,17 @@ async function recordOutcome(job: ClaimedJob, outcome: SendOutcome, now: Date) {
     last_error: outcome.error.slice(0, 300),
     // Rejected requests will not succeed on retry; they wait for manual handling.
     attempts: outcome.status === "rejected" ? MAX_EMAIL_ATTEMPTS : job.attempts,
-    next_attempt_at: nextRetryAt(job.attempts, now).toISOString(),
+    // From the moment of failure, not the run's start, so the short first delay is a real pause.
+    next_attempt_at: nextRetryAt(
+      job.attempts,
+      new Date(Math.max(now.getTime(), Date.now())),
+    ).toISOString(),
   });
+}
+
+// A failure the same run comes back for: the first one, unless the provider refused the request.
+function retriesThisRun(job: ClaimedJob, outcome: SendOutcome) {
+  return outcome.status === "retry" && job.attempts === 1;
 }
 
 // A job claimed but not tried before the run ran out of time goes straight back to the queue,
@@ -627,6 +637,8 @@ function releaseClaimedJob(job: ClaimedJob, now: Date) {
     next_attempt_at: now.toISOString(),
   });
 }
+
+const RETRY_CLOCK_MARGIN_MS = 1_000;
 
 const sleep = (milliseconds: number) => new Promise((resolve) => setTimeout(resolve, milliseconds));
 
@@ -644,6 +656,9 @@ export async function deliverPendingEmails(
   }
   const counts = { sent: 0, cancelled: 0, failed: 0, released: 0 };
   let lastSendAt = 0;
+  // When a first attempt fails, the queue is claimed once more after the short retry delay: the
+  // next cron run is a day away, too late for the evening reminder.
+  let retryAt: number | null = null;
   while (Date.now() < deadline) {
     const jobs = await callRpc(
       "claim_email_jobs",
@@ -670,8 +685,10 @@ export async function deliverPendingEmails(
       try {
         email = await composeEmail(job, recipients.get(job.user_id), { now, origin, secret });
       } catch {
-        await recordOutcome(job, { status: "retry", error: "compose_failed" }, now);
+        const failure: SendOutcome = { status: "retry", error: "compose_failed" };
+        await recordOutcome(job, failure, now);
         counts.failed += 1;
+        retryAt = retriesThisRun(job, failure) ? Date.now() + FIRST_RETRY_DELAY_MS : retryAt;
         continue;
       }
       if (!email) {
@@ -687,9 +704,18 @@ export async function deliverPendingEmails(
       const outcome = await provider.send(email);
       await recordOutcome(job, outcome, now);
       counts[outcome.status === "sent" || outcome.status === "duplicate" ? "sent" : "failed"] += 1;
+      if (retriesThisRun(job, outcome)) {
+        retryAt = Date.now() + FIRST_RETRY_DELAY_MS;
+      }
     }
     if (jobs.length < EMAIL_BATCH_SIZE) {
-      break;
+      // A margin over the delay keeps clear of a database clock a little behind this one.
+      const resumeAt = retryAt === null ? null : retryAt + RETRY_CLOCK_MARGIN_MS;
+      if (resumeAt === null || resumeAt >= deadline) {
+        break;
+      }
+      retryAt = null;
+      await sleep(Math.max(0, resumeAt - Date.now()));
     }
   }
   return counts;
