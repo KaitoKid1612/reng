@@ -157,7 +157,7 @@ const TEACHER_SECTIONS: GuideSection[] = [
     id: "teacher-jlpt-print",
     title: "In đề JLPT ra giấy",
     steps: [
-      "Bấm Luyện đề ở thanh đầu trang, cuộn tới mục Bản in đề JLPT (chỉ giáo viên và chủ lớp tiếng Nhật thấy). Mỗi cấp có hai đề chính thức trên jlpt.jp (tập 2018, 2012) rồi tới Đề thi thử Reng số 1; N4 có thêm hai đề trọn bộ tháng 07/2025 và 12/2025.",
+      "Bấm Luyện đề ở thanh đầu trang, cuộn tới mục Bản in đề JLPT (chỉ giáo viên và chủ lớp tiếng Nhật thấy). Mỗi cấp có hai đề chính thức trên jlpt.jp (tập 2018, 2012) rồi tới Đề thi thử Reng số 1; N4 có thêm hai đề trọn bộ tháng 07/2025 và 12/2025; N3 có Đề thi thử Reng N3 số 1 và số 2.",
       "Mỗi đề in riêng bốn tập: Đề và Phiếu trả lời phát cho học viên; Đáp án và giải thích, Lời thoại nghe chỉ dành cho giáo viên. Bấm tên tập để mở bản xem trước.",
       "Bấm In / Lưu PDF. Trong hộp thoại in chọn khổ giấy A4, hướng dọc, lề Mặc định, tỉ lệ 100%; in đen trắng vẫn đọc rõ. Muốn lưu file thì chọn máy in Lưu dưới dạng PDF.",
       "Mỗi phần thi (文字・語彙, 文法・読解, 聴解) bắt đầu ở trang mới, có số phút như đề thật. Phần nghe in mã QR cạnh từng câu: quét bằng điện thoại để phát audio của câu đó, hoặc phát từ máy giáo viên theo tập Lời thoại nghe.",

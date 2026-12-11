@@ -151,12 +151,13 @@ test("a class owner opens the fixed Reng exam once and prints its booklets; a le
   await expect(page.locator(".exam-print-key-row")).toHaveCount(67);
   await expect(page.getByRole("button", { name: "In / Lưu PDF" })).toBeVisible();
 
-  // The print list on the exam page offers every booklet of the official tests too.
+  // The print list on the exam page offers every booklet of the official tests too: 4 at N5,
+  // 10 at N4 and the two Reng N3 exams.
   await page.goto("/exams");
   const prints = page.locator("section", {
     has: page.getByRole("heading", { name: "Bản in đề JLPT" }),
   });
-  await expect(prints.locator(".exam-library-row")).toHaveCount(14);
+  await expect(prints.locator(".exam-library-row")).toHaveCount(16);
 
   const email = `print-learner-${RUN_ID}-${Date.now()}@reng.local`;
   await createConfirmedStudent(email, "learner-password-1", "Học viên in");
