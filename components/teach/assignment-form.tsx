@@ -2,6 +2,7 @@
 
 import { unstable_rethrow } from "next/navigation";
 import { useRef, useState, useTransition } from "react";
+import { flushSync } from "react-dom";
 
 import { publishAssignmentAction } from "@/app/actions/classes";
 import { MODE_LABELS } from "@/components/classroom/assignment-labels";
@@ -82,6 +83,8 @@ export function AssignmentForm({
   const [invalidField, setInvalidField] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
   const nextKeyRef = useRef(1);
+  const reviewTitleRef = useRef<HTMLHeadingElement>(null);
+  const reviewButtonRef = useRef<HTMLButtonElement>(null);
   // Lessons can arrive after the first render (added to the class on this page), so the
   // selection falls back to the first available lesson instead of an empty value.
   const lesson = lessons.find((item) => item.lessonId === lessonId) ?? lessons[0];
@@ -120,6 +123,9 @@ export function AssignmentForm({
     setMode(nextMode);
     setFeedbackPolicy(nextMode === "test" ? "after_due" : "after_submit");
     setIsReviewing(false);
+    // The last check's message was about the other mode's questions and settings.
+    setError("");
+    setInvalidField(null);
   }
 
   function handleLessonChange(nextLessonId: string) {
@@ -138,6 +144,7 @@ export function AssignmentForm({
     const key = nextKeyRef.current;
     nextKeyRef.current += 1;
     const draft = createQuestionDraft(key, type, languageTag, from?.passage);
+    setError("");
     setTestQuestions((current) => {
       const after = current.findIndex((item) => item.key === from?.key);
       const position = after === -1 ? current.length : after + 1;
@@ -186,15 +193,24 @@ export function AssignmentForm({
     return null;
   }
 
+  // The review panel takes the button's place: the focus goes to its heading, and back to the
+  // button when the teacher keeps editing.
   function handleReview() {
     const problem = findProblem();
     setShowProblems(true);
     setError(problem?.message ?? "");
     setInvalidField(problem?.field ?? null);
-    setIsReviewing(problem === null);
+    flushSync(() => setIsReviewing(problem === null));
     if (problem?.field) {
       document.getElementById(problem.field)?.focus();
+    } else if (!problem) {
+      reviewTitleRef.current?.focus();
     }
+  }
+
+  function handleKeepEditing() {
+    flushSync(() => setIsReviewing(false));
+    reviewButtonRef.current?.focus();
   }
 
   function fieldState(id: string) {
@@ -333,6 +349,11 @@ export function AssignmentForm({
               <label htmlFor="assignment-feedback">Công bố kết quả</label>
               <select
                 id="assignment-feedback"
+                aria-describedby={
+                  feedbackPolicy === "after_due" && !dueInput
+                    ? "assignment-feedback-hint"
+                    : undefined
+                }
                 value={feedbackPolicy}
                 onChange={(event) =>
                   setFeedbackPolicy(
@@ -343,6 +364,11 @@ export function AssignmentForm({
                 <option value="after_due">Sau hạn nộp</option>
                 <option value="after_submit">Ngay sau khi nộp</option>
               </select>
+              {feedbackPolicy === "after_due" && !dueInput && (
+                <p id="assignment-feedback-hint" className="small muted">
+                  Công bố sau hạn cần đặt hạn nộp ở trên.
+                </p>
+              )}
             </div>
           )}
           <label className="choice-label">
@@ -431,7 +457,9 @@ export function AssignmentForm({
       )}
       {isReviewing ? (
         <section className="notice-panel" aria-labelledby="publish-review-title">
-          <h3 id="publish-review-title">Xem lại trước khi giao</h3>
+          <h3 id="publish-review-title" ref={reviewTitleRef} tabIndex={-1}>
+            Xem lại trước khi giao
+          </h3>
           <p>
             “{settings.title}”: {MODE_LABELS[mode]}, {questionCount} câu, đạt từ {passScore}%,{" "}
             {settings.maxAttempts} lượt,{" "}
@@ -447,13 +475,15 @@ export function AssignmentForm({
             <Button onClick={handlePublish} disabled={isPending}>
               {isPending ? "Đang giao bài…" : "Giao bài cho lớp"}
             </Button>
-            <Button variant="ghost" onClick={() => setIsReviewing(false)} disabled={isPending}>
+            <Button variant="ghost" onClick={handleKeepEditing} disabled={isPending}>
               Sửa tiếp
             </Button>
           </div>
         </section>
       ) : (
-        <Button onClick={handleReview}>Xem lại trước khi giao</Button>
+        <Button ref={reviewButtonRef} onClick={handleReview}>
+          Xem lại trước khi giao
+        </Button>
       )}
     </div>
   );
