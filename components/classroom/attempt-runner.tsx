@@ -178,6 +178,9 @@ export function AttemptRunner({
   const [isPausing, setIsPausing] = useState(false);
   const [pauseMessage, setPauseMessage] = useState("");
   const listRef = useRef<HTMLOListElement>(null);
+  const previousRef = useRef<HTMLButtonElement>(null);
+  const nextRef = useRef<HTMLButtonElement>(null);
+  const submitTriggerRef = useRef<HTMLButtonElement>(null);
   const sectionTopRef = useRef<HTMLDivElement>(null);
   const isReadOnly = READ_ONLY_STATUSES.includes(sync.status) || isSubmitting;
   const blankCount = countBlankAnswers(views, sync.draft);
@@ -291,6 +294,23 @@ export function AttemptRunner({
         card.focus({ preventScroll: true });
       }
     });
+  }
+
+  // Câu trước and Câu sau turn off at the first and last question; the focus moves to the other
+  // one rather than drop to the page.
+  function handleNavMove(nextIndex: number) {
+    handleMove(nextIndex);
+    if (nextIndex <= firstShown) {
+      nextRef.current?.focus({ preventScroll: true });
+    } else if (nextIndex >= lastShown) {
+      previousRef.current?.focus({ preventScroll: true });
+    }
+  }
+
+  // Closing the confirm brings the focus back to the button that opened it.
+  function cancelConfirm() {
+    flushSync(() => setIsConfirming(false));
+    submitTriggerRef.current?.focus({ preventScroll: true });
   }
 
   function handleMove(nextIndex: number, focus?: FocusTarget) {
@@ -698,9 +718,10 @@ export function AttemptRunner({
       </ol>
       <div className="question-nav">
         <Button
+          ref={previousRef}
           variant="outline"
           disabled={currentIndex <= firstShown}
-          onClick={() => handleMove(currentIndex - 1)}
+          onClick={() => handleNavMove(currentIndex - 1)}
         >
           Câu trước
         </Button>
@@ -708,9 +729,10 @@ export function AttemptRunner({
           {currentIndex + 1} / {items.length}
         </span>
         <Button
+          ref={nextRef}
           variant="outline"
           disabled={currentIndex >= lastShown}
-          onClick={() => handleMove(currentIndex + 1)}
+          onClick={() => handleNavMove(currentIndex + 1)}
         >
           Câu sau
         </Button>
@@ -718,7 +740,16 @@ export function AttemptRunner({
       <QuestionCredits credits={views.map((view) => view.credit)} />
       <div className="attempt-toolbar">
         {isConfirming && (
-          <section className="submit-confirm" aria-labelledby="confirm-title">
+          <section
+            className="submit-confirm"
+            aria-labelledby="confirm-title"
+            onKeyDown={(event) => {
+              if (event.key === "Escape" && !isSubmitting) {
+                event.preventDefault();
+                cancelConfirm();
+              }
+            }}
+          >
             <h2 id="confirm-title">
               {isLastSection ? "Nộp bài?" : `Nộp phần ${sectionIndex + 1}?`}
             </h2>
@@ -748,11 +779,7 @@ export function AttemptRunner({
                   Đến câu chưa làm
                 </Button>
               )}
-              <Button
-                variant="ghost"
-                disabled={isSubmitting}
-                onClick={() => setIsConfirming(false)}
-              >
+              <Button variant="ghost" disabled={isSubmitting} onClick={cancelConfirm}>
                 Làm tiếp
               </Button>
             </div>
@@ -837,7 +864,11 @@ export function AttemptRunner({
             </Button>
           )}
           {!isConfirming && (
-            <Button disabled={isReadOnly} onClick={() => setIsConfirming(true)}>
+            <Button
+              ref={submitTriggerRef}
+              disabled={isReadOnly}
+              onClick={() => setIsConfirming(true)}
+            >
               {isLastSection ? "Nộp bài" : "Nộp phần này"}
             </Button>
           )}
