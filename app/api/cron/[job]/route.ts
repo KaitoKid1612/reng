@@ -1,7 +1,11 @@
 import { NextResponse } from "next/server";
 
 import { PUSH_RUN_BUDGET_MS } from "@/lib/notifications/push-endpoint";
-import { EMAIL_RUN_BUDGET_MS, isNotificationJob } from "@/lib/notifications/schedule";
+import {
+  EMAIL_RUN_BUDGET_MS,
+  isNotificationJob,
+  NOTIFICATION_JOBS,
+} from "@/lib/notifications/schedule";
 import { isCronAuthorized } from "@/lib/server/cron-auth";
 import { deliverPendingEmails, isEmailConfigured, planEmails } from "@/lib/server/notifications";
 import { isPushConfigured, sendPushReminders } from "@/lib/server/push";
@@ -50,7 +54,12 @@ export async function GET(request: Request, { params }: CronRouteContext) {
       return NextResponse.json({ push }, { headers: NO_STORE });
     }
     const planned = await planEmails(job, now);
-    const delivered = await deliverPendingEmails(now, origin, startedAt + EMAIL_RUN_BUDGET_MS);
+    const delivered = await deliverPendingEmails(
+      now,
+      origin,
+      startedAt + EMAIL_RUN_BUDGET_MS,
+      NOTIFICATION_JOBS[job],
+    );
     return NextResponse.json({ push, planned, ...delivered }, { headers: NO_STORE });
   } catch (error) {
     console.error("Notification job failed", job, error instanceof Error ? error.name : "unknown");

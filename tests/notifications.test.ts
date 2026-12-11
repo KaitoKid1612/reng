@@ -194,13 +194,18 @@ test("jobs from an earlier day expire; the weekly summary keeps one more day", (
   assert.equal(isEmailJobExpired("weekly_summary", "2026-10-31", monday), true);
 });
 
-test("a teacher digest left over from the morning is not sent in the evening", () => {
+test("a teacher digest left over from the morning is not sent by the evening run", () => {
   const morning = new Date("2026-11-01T23:00:00Z"); // 06:00 on 2 November in Vietnam.
   const lateMorning = new Date("2026-11-02T04:59:00Z"); // 11:59.
   const evening = new Date("2026-11-02T13:00:00Z"); // 20:00.
   assert.equal(isEmailJobExpired("teacher_digest", "2026-11-02", morning), false);
-  assert.equal(isEmailJobExpired("teacher_digest", "2026-11-02", lateMorning), false);
-  assert.equal(isEmailJobExpired("teacher_digest", "2026-11-02", evening), true);
+  assert.equal(
+    isEmailJobExpired("teacher_digest", "2026-11-02", lateMorning, "daily_reminder"),
+    false,
+  );
+  assert.equal(isEmailJobExpired("teacher_digest", "2026-11-02", evening, "daily_reminder"), true);
+  // A digest run started by hand in the afternoon still sends the day's digest.
+  assert.equal(isEmailJobExpired("teacher_digest", "2026-11-02", evening, "teacher_digest"), false);
   assert.equal(isEmailJobExpired("daily_reminder", "2026-11-02", evening), false);
 });
 

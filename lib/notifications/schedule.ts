@@ -61,13 +61,20 @@ const EMAIL_GRACE_DAYS: Record<EmailType, number> = {
   weekly_summary: 1,
 };
 
-// The teacher digest is a morning email about the night before; the next run is the evening
-// reminders, when it would only arrive after the day's classes.
+// The teacher digest is a morning email about the night before. One left over from the morning
+// run would otherwise go out with the evening reminders, after the day's classes; a digest run
+// itself (such as one started by hand) still sends the day's digests.
 const TEACHER_DIGEST_CUTOFF_HOURS = 12;
 
-export function isEmailJobExpired(type: EmailType, forDate: string, now: Date) {
+export function isEmailJobExpired(
+  type: EmailType,
+  forDate: string,
+  now: Date,
+  runType: EmailType = type,
+) {
   if (
     type === "teacher_digest" &&
+    runType !== "teacher_digest" &&
     now.getTime() >= studyDayStart(forDate) + TEACHER_DIGEST_CUTOFF_HOURS * 3_600_000
   ) {
     return true;

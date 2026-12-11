@@ -644,10 +644,13 @@ const sleep = (milliseconds: number) => new Promise((resolve) => setTimeout(reso
 
 // Claims and sends batches until the queue is empty or the time budget is spent, one email at a
 // time and no faster than the provider's rate limit.
+// runType is the email the cron job is for: a run claims every queued type, and a digest left
+// over from the morning is not sent by the evening reminder run.
 export async function deliverPendingEmails(
   now: Date,
   origin: string,
   deadline = Date.now() + EMAIL_RUN_BUDGET_MS,
+  runType?: EmailType,
 ) {
   const provider = getEmailProvider();
   const secret = process.env.EMAIL_LINK_SECRET;
@@ -676,7 +679,7 @@ export async function deliverPendingEmails(
         counts.released += 1;
         continue;
       }
-      if (isEmailJobExpired(job.email_type, job.for_date, now)) {
+      if (isEmailJobExpired(job.email_type, job.for_date, now, runType)) {
         await updateClaimedJob(job, { status: "cancelled", last_error: "expired" });
         counts.cancelled += 1;
         continue;
