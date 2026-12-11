@@ -4,24 +4,28 @@ import { useActionState, useState } from "react";
 
 import { closeAssignmentAction } from "@/app/actions/classes";
 import { ActionFeedback } from "@/components/teach/action-feedback";
+import { useConfirmFocus } from "@/components/teach/use-confirm-focus";
 import { Button } from "@/components/ui/button";
 
 interface CloseAssignmentButtonProps {
   assignmentId: string;
+  title: string;
   openAttemptCount: number;
 }
 
 export function CloseAssignmentButton({
   assignmentId,
+  title,
   openAttemptCount,
 }: CloseAssignmentButtonProps) {
   const [state, action, isPending] = useActionState(closeAssignmentAction, {});
   const [isConfirming, setIsConfirming] = useState(false);
+  const { triggerRef, confirmRef } = useConfirmFocus(isConfirming);
   if (!isConfirming) {
     return (
       <>
-        <Button variant="ghost" onClick={() => setIsConfirming(true)}>
-          Đóng bài
+        <Button ref={triggerRef} variant="ghost" onClick={() => setIsConfirming(true)}>
+          Đóng bài<span className="visually-hidden"> {title}</span>
         </Button>
         <ActionFeedback state={state} />
       </>
@@ -37,7 +41,7 @@ export function CloseAssignmentButton({
         Không mở lại được.
       </p>
       <div className="button-row">
-        <Button type="submit" disabled={isPending}>
+        <Button ref={confirmRef} type="submit" disabled={isPending}>
           Xác nhận đóng
         </Button>
         <Button variant="ghost" onClick={() => setIsConfirming(false)}>

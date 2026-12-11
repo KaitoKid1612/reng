@@ -360,7 +360,7 @@ test("teacher report shows labels, frequently missed questions and a safe CSV ex
   expect(csv).toContain('"Chưa đạt"');
 
   const closing = page.getByRole("listitem").filter({ hasText: `Kiểm tra nhanh ${RUN_ID}` });
-  await closing.getByRole("button", { name: "Đóng bài", exact: true }).click();
+  await closing.getByRole("button", { name: /^Đóng bài/ }).click();
   await closing.getByRole("button", { name: "Xác nhận đóng", exact: true }).click();
   await expect(closing).toContainText("đã đóng");
   await page.context().close();

@@ -96,6 +96,7 @@ function AssignmentItem({ classId, assignment, message }: AssignmentItemProps) {
       {assignment.status === "published" && (
         <CloseAssignmentButton
           assignmentId={assignment.id}
+          title={assignment.title}
           openAttemptCount={assignment.openAttemptCount}
         />
       )}

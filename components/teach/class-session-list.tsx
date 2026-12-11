@@ -102,7 +102,11 @@ export function ClassSessionList({ classId, sessions, members }: ClassSessionLis
                   Mở slide {session.slideReached}
                 </Link>
               )}
-              <DeleteSessionButton classId={classId} sessionId={session.id} />
+              <DeleteSessionButton
+                classId={classId}
+                sessionId={session.id}
+                dayLabel={formatStudyDay(session.taughtOn)}
+              />
             </div>
           </li>
         ))}

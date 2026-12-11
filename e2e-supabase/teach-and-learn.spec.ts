@@ -144,7 +144,7 @@ test("the teaching log keeps the last slide and reopens it", async ({ browser })
   await expect(page.getByTestId("slide-counter")).toHaveText("13 / 41");
   await page.goto(`/teach/classes/${state.classId}`);
   // The deleted row, with its button, leaves the list; the empty log is the confirmation.
-  await page.getByRole("button", { name: "Xóa", exact: true }).click();
+  await page.getByRole("button", { name: /^Xóa buổi dạy/ }).click();
   await page.getByRole("button", { name: "Xác nhận xóa", exact: true }).click();
   await expect(page.getByText("Chưa ghi buổi dạy nào.")).toBeVisible();
   await expect(page.getByText(/^Buổi gần nhất/)).toHaveCount(0);
