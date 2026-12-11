@@ -5,6 +5,8 @@ import { test } from "node:test";
 
 import { PGlite } from "@electric-sql/pglite";
 
+import { SUPABASE_SHELL_SQL } from "./helpers/supabase-shell";
+
 const MIGRATION = "20261125_spread_n5_bank_answer_positions";
 const TEACHER = "00000000-0000-4000-8000-0000000000e1";
 const LEARNER = "00000000-0000-4000-8000-0000000000e2";
@@ -86,17 +88,7 @@ async function setUp() {
     .sort();
   const index = files.findIndex((file) => file.includes("spread_n5_bank_answer_positions"));
   assert.ok(index > 0, MIGRATION);
-  await db.exec(`
-    create role anon nologin;
-    create role authenticated nologin;
-    create role service_role nologin bypassrls;
-    create schema auth;
-    create table auth.users(id uuid primary key, email text, email_confirmed_at timestamptz, raw_user_meta_data jsonb default '{}');
-    create function auth.uid() returns uuid language sql stable as $$
-      select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid;
-    $$;
-    grant usage on schema public, auth to anon, authenticated, service_role;
-  `);
+  await db.exec(SUPABASE_SHELL_SQL);
   for (const file of files.slice(0, index)) {
     await db.exec(await readFile(`supabase/migrations/${file}`, "utf8"));
   }

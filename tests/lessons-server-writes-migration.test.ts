@@ -4,6 +4,8 @@ import { test } from "node:test";
 
 import { PGlite } from "@electric-sql/pglite";
 
+import { SUPABASE_SHELL_SQL } from "./helpers/supabase-shell";
+
 const MIGRATION = "20261110085351_lessons_server_writes_only.sql";
 const OWNER = "00000000-0000-4000-8000-0000000000b1";
 const COPIER = "00000000-0000-4000-8000-0000000000b2";
@@ -31,17 +33,7 @@ const content = {
 test("teachers read their lessons directly but change them only through the server", async () => {
   const db = new PGlite();
   try {
-    await db.exec(`
-      create role anon nologin;
-      create role authenticated nologin;
-      create role service_role nologin bypassrls;
-      create schema auth;
-      create table auth.users(id uuid primary key, email text, email_confirmed_at timestamptz, raw_user_meta_data jsonb default '{}');
-      create function auth.uid() returns uuid language sql stable as $$
-        select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid;
-      $$;
-      grant usage on schema public, auth to anon, authenticated, service_role;
-    `);
+    await db.exec(SUPABASE_SHELL_SQL);
     const files = (await readdir("supabase/migrations"))
       .filter((file) => file.endsWith(".sql"))
       .sort();

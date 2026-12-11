@@ -4,6 +4,8 @@ import { test } from "node:test";
 
 import { PGlite } from "@electric-sql/pglite";
 
+import { SUPABASE_SHELL_SQL } from "./helpers/supabase-shell";
+
 const MIGRATION = "20261110112415_web_push.sql";
 const LEARNER = "00000000-0000-4000-8000-0000000000d1";
 const OTHER = "00000000-0000-4000-8000-0000000000d2";
@@ -13,17 +15,7 @@ test("push devices and logs are server-only and go with a deleted account", asyn
   const count = async (sql: string, params: unknown[] = []) =>
     (await db.query<{ n: number }>(`select count(*)::int as n from ${sql}`, params)).rows[0].n;
   try {
-    await db.exec(`
-      create role anon nologin;
-      create role authenticated nologin;
-      create role service_role nologin bypassrls;
-      create schema auth;
-      create table auth.users(id uuid primary key, email text, email_confirmed_at timestamptz, raw_user_meta_data jsonb default '{}');
-      create function auth.uid() returns uuid language sql stable as $$
-        select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid;
-      $$;
-      grant usage on schema public, auth to anon, authenticated, service_role;
-    `);
+    await db.exec(SUPABASE_SHELL_SQL);
     const files = (await readdir("supabase/migrations"))
       .filter((file) => file.endsWith(".sql") && file <= MIGRATION)
       .sort();

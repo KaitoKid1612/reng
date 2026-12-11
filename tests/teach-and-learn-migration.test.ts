@@ -6,6 +6,8 @@ import { PGlite } from "@electric-sql/pglite";
 
 import { endOfVietnamDay, toVietnamDate } from "../lib/daily-practice";
 
+import { SUPABASE_SHELL_SQL } from "./helpers/supabase-shell";
+
 const TEACHER = "00000000-0000-4000-8000-000000000071";
 const LEARNER = "00000000-0000-4000-8000-000000000072";
 const OTHER_LEARNER = "00000000-0000-4000-8000-000000000073";
@@ -35,17 +37,7 @@ const lessonContent = (ids: string[]) => ({
 
 async function openDatabase() {
   const db = new PGlite();
-  await db.exec(`
-    create role anon nologin;
-    create role authenticated nologin;
-    create role service_role nologin bypassrls;
-    create schema auth;
-    create table auth.users(id uuid primary key, email text, email_confirmed_at timestamptz, raw_user_meta_data jsonb default '{}');
-    create function auth.uid() returns uuid language sql stable as $$
-      select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid;
-    $$;
-    grant usage on schema public, auth to anon, authenticated, service_role;
-  `);
+  await db.exec(SUPABASE_SHELL_SQL);
   const files = (await readdir("supabase/migrations")).filter((file) => file.endsWith(".sql"));
   // Applies the migrations a filter selects, in order, so a test can add data in between.
   async function migrate(select: (file: string) => boolean) {

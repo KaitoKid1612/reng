@@ -4,23 +4,15 @@ import { test } from "node:test";
 
 import { PGlite } from "@electric-sql/pglite";
 
+import { SUPABASE_SHELL_SQL } from "./helpers/supabase-shell";
+
 const LEARNER = "00000000-0000-4000-8000-0000000000c1";
 
 // Migration 20261207090100: a first rating of a kanji flashcard starts its card, as a word's does;
 // a mistake card is still made only by graded work.
 test("a first kanji rating starts its review card and a retry is recognized", async () => {
   const db = new PGlite();
-  await db.exec(`
-    create role anon nologin;
-    create role authenticated nologin;
-    create role service_role nologin bypassrls;
-    create schema auth;
-    create table auth.users(id uuid primary key, email text, email_confirmed_at timestamptz, raw_user_meta_data jsonb default '{}');
-    create function auth.uid() returns uuid language sql stable as $$
-      select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid;
-    $$;
-    grant usage on schema public, auth to anon, authenticated, service_role;
-  `);
+  await db.exec(SUPABASE_SHELL_SQL);
   const files = (await readdir("supabase/migrations")).filter((file) => file.endsWith(".sql"));
   for (const file of files.sort()) {
     await db.exec(await readFile(`supabase/migrations/${file}`, "utf8"));

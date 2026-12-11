@@ -4,6 +4,8 @@ import { readFile } from "node:fs/promises";
 
 import { PGlite } from "@electric-sql/pglite";
 
+import { SUPABASE_SHELL_SQL } from "./helpers/supabase-shell";
+
 test("applies grants, RLS, role protection and version immutability on embedded PostgreSQL", async () => {
   const db = new PGlite();
   const teacher = "00000000-0000-4000-8000-000000000001";
@@ -15,17 +17,7 @@ test("applies grants, RLS, role protection and version immutability on embedded 
     await db.exec("set role authenticated;");
   }
   try {
-    await db.exec(`
-      create role anon nologin;
-      create role authenticated nologin;
-      create role service_role nologin bypassrls;
-      create schema auth;
-      create table auth.users(id uuid primary key, raw_user_meta_data jsonb default '{}');
-      create function auth.uid() returns uuid language sql stable as $$
-        select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid;
-      $$;
-      grant usage on schema public, auth to anon, authenticated, service_role;
-    `);
+    await db.exec(SUPABASE_SHELL_SQL);
     await db.exec(await readFile("supabase/migrations/202610280001_foundation.sql", "utf8"));
     await db.query("insert into auth.users(id, raw_user_meta_data) values ($1, $3), ($2, $3)", [
       teacher,

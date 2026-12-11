@@ -4,6 +4,8 @@ import { test } from "node:test";
 
 import { PGlite } from "@electric-sql/pglite";
 
+import { SUPABASE_SHELL_SQL } from "./helpers/supabase-shell";
+
 // Cards are made with the migrations from before the trigger, as production made them.
 const BEFORE_TRIGGER = "20261125082709_delete_unlinked_history_on_account_deletion.sql";
 const MIGRATION = "20261125093714_merge_existing_duplicate_mistakes.sql";
@@ -46,17 +48,7 @@ test("cards made before the trigger leave one open card per lesson and question,
     }
   }
   try {
-    await db.exec(`
-      create role anon nologin;
-      create role authenticated nologin;
-      create role service_role nologin bypassrls;
-      create schema auth;
-      create table auth.users(id uuid primary key, email text, email_confirmed_at timestamptz, raw_user_meta_data jsonb default '{}');
-      create function auth.uid() returns uuid language sql stable as $$
-        select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid;
-      $$;
-      grant usage on schema public, auth to anon, authenticated, service_role;
-    `);
+    await db.exec(SUPABASE_SHELL_SQL);
     await migrate("", BEFORE_TRIGGER);
     for (const [id, name] of [
       [TEACHER, "Cô Lan"],

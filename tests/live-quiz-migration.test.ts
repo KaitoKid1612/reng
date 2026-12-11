@@ -4,6 +4,8 @@ import { test } from "node:test";
 
 import { PGlite } from "@electric-sql/pglite";
 
+import { SUPABASE_SHELL_SQL } from "./helpers/supabase-shell";
+
 const TEACHER = "00000000-0000-4000-8000-0000000000d1";
 const OTHER_TEACHER = "00000000-0000-4000-8000-0000000000d2";
 const LEARNER = "00000000-0000-4000-8000-0000000000d3";
@@ -44,17 +46,7 @@ test("a live round runs only for the class owner and its members, with server-si
     await assert.rejects(db.query(sql, params), (error: Error) => error.message.includes(code));
   }
   try {
-    await db.exec(`
-      create role anon nologin;
-      create role authenticated nologin;
-      create role service_role nologin bypassrls;
-      create schema auth;
-      create table auth.users(id uuid primary key, email text, email_confirmed_at timestamptz, raw_user_meta_data jsonb default '{}');
-      create function auth.uid() returns uuid language sql stable as $$
-        select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid;
-      $$;
-      grant usage on schema public, auth to anon, authenticated, service_role;
-    `);
+    await db.exec(SUPABASE_SHELL_SQL);
     const files = (await readdir("supabase/migrations")).filter((file) => file.endsWith(".sql"));
     for (const file of files.sort()) {
       await db.exec(await readFile(`supabase/migrations/${file}`, "utf8"));
