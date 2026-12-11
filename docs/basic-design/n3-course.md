@@ -69,8 +69,8 @@ content/starters/n3-unit-01…16.json   Bài tuần: slide từ, kanji, ngữ ph
                                       (vocab trong bài → flashcard và lịch ôn sẵn có)
 content/kanji/n3.json                 Kanji N3 (đã có, 336 chữ), cùng schema N5/N4; từ ví dụ chỉ dùng kanji N5+N4+N3
 content/vocab/n3.json                 555 từ N3 chưa có trong bài, tra cứu và luyện theo chủ đề, cùng schema N4 (09/12/2026)
-content/review-banks/n3-daily.json    Ngân hàng câu cộng dồn theo bài, rồi theo cấu trúc đề
-content/review-banks/n3-jlpt-mock.json
+content/review-banks/n3-jlpt-mock-standard.json
+                                      Ngân hàng 204 câu cho hai đề thi thử Reng N3 (lib/jlpt-exam-sets.ts)
 content/listening/n3-*.json           Câu nghe N3, ghi dạng bằng thẻ part (xem dưới), hội thoại hai giọng
 content/jlpt/official/n3-*.json       Đề mẫu chính thức N3 khi người dùng cung cấp
 ```
