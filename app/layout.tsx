@@ -12,6 +12,7 @@ import "./lesson-visuals.css";
 import "./charts.css";
 import { SiteHeader } from "@/components/site-header";
 import { AudioProvider } from "@/components/audio-provider";
+import { FocusKeeper } from "@/components/focus-keeper";
 import { HeadScript } from "@/components/head-script";
 import { ACCOUNT_HINT_SCRIPT } from "@/lib/account-hint";
 import { audioManifest } from "@/lib/data";
@@ -71,6 +72,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
             </nav>
           </div>
         </footer>
+        <FocusKeeper />
       </body>
     </html>
   );
