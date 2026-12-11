@@ -2,6 +2,17 @@
 
 Những thay đổi chính theo ngày, mới nhất ở trên. Báo cáo kiểm thử và rà soát đầy đủ ở [mục lục tài liệu](README.md#báo-cáo-kiểm-thử-và-rà-soát).
 
+### 11/12/2026
+
+- **Rà soát toàn dự án và sửa:**
+  - Nhắc học qua thông báo chỉ gửi tới dịch vụ push của trình duyệt, có giới hạn thời gian, nên một thiết bị lỗi không còn chặn email nhắc học của cả hệ thống.
+  - Tóm tắt lớp cho giáo viên không lỗi khi lớp có nhiều bài.
+  - Trang Luyện đề, trang kết quả đề JLPT và trang chi tiết học viên đọc ít truy vấn hơn; trang Bài học công khai dùng bản đã cache.
+  - Ảnh đề nhẹ còn một nửa.
+  - Build dừng nếu audio chưa có trên bucket.
+  - Có test cho RLS và quyền của mọi bảng; CI chạy thêm E2E.
+  - Chi tiết và các mục cần quyết định ở [báo cáo](testing/review-fixes-2026-12-11.md).
+
 ### 09/12/2026
 
 - **Bớt chú thích:** các trang tự học và bài học bỏ dòng ghi nguồn (KanjiVG, "Reng tự biên soạn"), mục Về danh sách này, đoạn hướng dẫn hiển nhiên và dòng gợi ý phím; nguồn xem ở trang Nguồn dữ liệu, phím tắt ở Hướng dẫn. Câu lấy từ đề jlpt.jp vẫn ghi nguồn. Đợt 2 rút gọn ghi chú ở khu Giảng dạy, bỏ phần trùng Hướng dẫn (cách chọn câu hằng ngày, mẹo dạy qua Meet) ([chi tiết](testing/fewer-notes-2026-12-09.md)).
