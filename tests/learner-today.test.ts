@@ -359,6 +359,9 @@ test("work in the plan says when it is due, in Vietnam time", () => {
     describeTodayAssignment({ ...base, dueAt: iso("2026-11-10T08:00:00"), inProgress: true }, now),
     /^Đang làm dở · Hạn .*08:00/,
   );
+  // Work with no deadline, not yet started, shows the class alone: no trailing separator.
+  const [row] = toTodayRows([{ ...base, dueAt: null }], now, true);
+  assert.equal(row?.meta, "Lớp A");
 });
 
 test("a new lesson says which Vietnam day it opened", () => {

@@ -363,7 +363,9 @@ export interface TodayRow {
 }
 
 export function toTodayRows(items: readonly TodayItem[], now: Date, showClass: boolean) {
-  const classPrefix = (name: string) => (showClass && name ? `${name} · ` : "");
+  // The class name and the detail, without a stray separator when either is empty.
+  const withClass = (name: string, detail: string) =>
+    [showClass ? name : "", detail].filter(Boolean).join(" · ");
   return items.map((item): TodayRow => {
     switch (item.kind) {
       case "session":
@@ -396,7 +398,7 @@ export function toTodayRows(items: readonly TodayItem[], now: Date, showClass: b
           kind: "Bài tập",
           title: item.title,
           href: `/assignments/${item.assignmentId}`,
-          meta: `${classPrefix(item.className)}${describeTodayAssignment(item, now)}`,
+          meta: withClass(item.className, describeTodayAssignment(item, now)),
           action: describeTodayAction(item),
           isAction: true,
         };
@@ -408,7 +410,7 @@ export function toTodayRows(items: readonly TodayItem[], now: Date, showClass: b
           href: `/lessons/${item.lessonId}?version=${item.versionId}`,
           meta: item.isSelfStudy
             ? "Lớp tự học của bạn"
-            : `${classPrefix(item.className)}${describeLessonOpened(item.openedAt, now)}`,
+            : withClass(item.className, describeLessonOpened(item.openedAt, now)),
           action: "Đọc bài",
           isAction: true,
         };
