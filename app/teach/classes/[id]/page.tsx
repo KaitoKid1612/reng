@@ -341,6 +341,7 @@ export default async function ClassReportPage({ params, searchParams }: ClassRep
               : null
           }
           lessonId={classRow.daily_practice_lesson_id}
+          isJapanese={classRow.subject === "japanese"}
           lessons={report.lessons.map((lesson) => ({
             lessonId: lesson.lessonId,
             title: lesson.title,

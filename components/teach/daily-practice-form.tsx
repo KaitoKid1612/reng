@@ -30,6 +30,8 @@ interface DailyPracticeFormProps {
   availableListeningCount: number | null;
   lessonId: string | null;
   lessons: DailyPracticeLessonOption[];
+  /** The JLPT layouts are for Japanese classes; other subjects keep the proportional split. */
+  isJapanese: boolean;
 }
 
 export function DailyPracticeForm({
@@ -40,6 +42,7 @@ export function DailyPracticeForm({
   availableListeningCount,
   lessonId,
   lessons,
+  isJapanese,
 }: DailyPracticeFormProps) {
   const [state, action, isPending] = useActionState(dailyPracticeAction, {});
   // The size menu follows the layout picked but not yet saved, so a teacher can switch to an N3
@@ -80,31 +83,35 @@ export function DailyPracticeForm({
             ))}
           </select>
         </div>
-        <div className="field">
-          <label htmlFor="daily-practice-format">Cách chia câu</label>
-          <select
-            key={format}
-            id="daily-practice-format"
-            name="format"
-            defaultValue={format}
-            onChange={(event) => {
-              const next = DAILY_FORMATS.find((value) => value === event.target.value);
-              if (next) {
-                setPicked((current) => ({ ...current, format: next }));
-              }
-            }}
-          >
-            {DAILY_FORMATS.map((value) => (
-              <option key={value} value={value}>
-                {DAILY_FORMAT_LABELS[value]}
-              </option>
-            ))}
-          </select>
-          <p className="muted">
-            Theo cấu trúc đề: mỗi ngày đủ các もんだい theo thứ tự của đề thật, phần nghe ở cuối.
-            Cần ngân hàng ôn soạn sẵn theo từng もんだい (do quản trị viên Reng nạp).
-          </p>
-        </div>
+        {isJapanese || format !== "balanced" ? (
+          <div className="field">
+            <label htmlFor="daily-practice-format">Cách chia câu</label>
+            <select
+              key={format}
+              id="daily-practice-format"
+              name="format"
+              defaultValue={format}
+              onChange={(event) => {
+                const next = DAILY_FORMATS.find((value) => value === event.target.value);
+                if (next) {
+                  setPicked((current) => ({ ...current, format: next }));
+                }
+              }}
+            >
+              {DAILY_FORMATS.map((value) => (
+                <option key={value} value={value}>
+                  {DAILY_FORMAT_LABELS[value]}
+                </option>
+              ))}
+            </select>
+            <p className="muted">
+              Theo cấu trúc đề: mỗi ngày đủ các もんだい theo thứ tự của đề thật, phần nghe ở cuối.
+              Cần ngân hàng ôn soạn sẵn theo từng もんだい (do quản trị viên Reng nạp).
+            </p>
+          </div>
+        ) : (
+          <input type="hidden" name="format" value={format} />
+        )}
         <div className="field">
           <label htmlFor="daily-listening-count">Số câu nghe mỗi ngày</label>
           {/* Empty keeps the class's rule from before the count existed: listening questions in
