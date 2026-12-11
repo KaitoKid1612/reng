@@ -636,6 +636,10 @@
   .kanji-learn-nav .button {
     flex: 1;
   }
+  /* A field or button reached with Tab scrolls clear of the sticky bar instead of under it. */
+  html:has(.kanji-learn-nav) {
+    scroll-padding-bottom: 76px;
+  }
 }
 
 /* Hán Việt → on reading rules (app/jlpt-kanji/han-viet). */

@@ -114,6 +114,10 @@ export function VocabPractice({ level, items, pool }: VocabPracticeProps) {
   useEffect(() => {
     if (questions.length && index === 0 && !isChecked && !isDone) {
       sessionRef.current?.scrollIntoView({ block: "start" });
+      // "Bắt đầu luyện" is gone with the setup form, so focus goes to the first answer field.
+      sessionRef.current
+        ?.querySelector<HTMLElement>("input:not([disabled]), textarea")
+        ?.focus({ preventScroll: true });
     }
   }, [questions, index, isChecked, isDone]);
 

@@ -158,6 +158,10 @@ export function KanjiPractice({
   useEffect(() => {
     if (state.phase === "answering" && state.index === 0) {
       sessionRef.current?.scrollIntoView({ block: "start" });
+      // "Bắt đầu luyện" is gone with the setup form, so focus goes to the first answer field.
+      sessionRef.current
+        ?.querySelector<HTMLElement>("input:not([disabled]), textarea")
+        ?.focus({ preventScroll: true });
     }
   }, [state.phase, state.index, state.questions]);
 

@@ -95,6 +95,17 @@ export function FlashcardDeck({ source, cards, canSchedule }: FlashcardDeckProps
 
   // On a computer: Space flips, ← → move, 1–4 rate (Quên, Khó, Nhớ, Dễ) once flipped. Keys typed
   // into a field or pressed on a button keep their usual meaning.
+  // "Lật thẻ" leaves the page when the card turns, so focus moves to the back, which a screen
+  // reader then reads, instead of falling to the page.
+  const sectionRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (isFlipped) {
+      sectionRef.current
+        ?.querySelector<HTMLElement>(".flashcard-back")
+        ?.focus({ preventScroll: true });
+    }
+  }, [isFlipped]);
+
   const keys = useRef({ handleMove, handleRate, isFlipped, canRate: canSchedule && !isSending });
   useEffect(() => {
     keys.current = { handleMove, handleRate, isFlipped, canRate: canSchedule && !isSending };
@@ -170,6 +181,7 @@ export function FlashcardDeck({ source, cards, canSchedule }: FlashcardDeckProps
 
   return (
     <section
+      ref={sectionRef}
       className="flashcard-deck"
       data-kind={source.kind}
       aria-label={source.kind === "kanji" ? "Flashcard kanji" : "Flashcard từ vựng"}

@@ -40,8 +40,10 @@ export function usePracticeKeys({ optionCount, onPick, formRef }: PracticeKeysOp
         pick.current(number - 1);
         return;
       }
+      // An option's own radio or checkbox counts as no control: Enter there checks the answer too.
       const onControl =
-        event.target instanceof HTMLElement && event.target.closest("button, a, input, select");
+        event.target instanceof HTMLElement &&
+        event.target.closest("button, a, select, input:not([type='radio']):not([type='checkbox'])");
       if (event.key === "Enter" && !onControl && formRef.current) {
         event.preventDefault();
         formRef.current.requestSubmit();

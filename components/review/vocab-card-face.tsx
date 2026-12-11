@@ -17,7 +17,7 @@ export function VocabCardFace({ deckId, vocab, isFlipped }: VocabCardFaceProps) 
         {vocab.front}
       </span>
       {isFlipped && (
-        <div className="flashcard-back">
+        <div className="flashcard-back" role="group" aria-label="Mặt sau" tabIndex={-1}>
           <VocabPicture src={vocab.image} size={96} className="flashcard-picture" />
           {vocab.reading && (
             <p lang={vocab.readingLang} className="reading-text">
