@@ -74,6 +74,8 @@ type SubscriptionRow = z.infer<typeof subscriptionRowSchema>;
 const SUBSCRIPTION_COLUMNS = "id, user_id, endpoint, p256dh, auth, failure_count";
 // A device that keeps failing for reasons other than "gone" is dropped after this many tries.
 const MAX_FAILURES = 5;
+// People whose work is read and whose devices are sent to at the same time in the evening run.
+const PUSH_PEOPLE_AT_ONCE = 6;
 // A reminder older than this is no longer worth showing when a phone comes back online.
 const REMINDER_TTL_SECONDS = 12 * 60 * 60;
 
@@ -194,6 +196,15 @@ async function sendToDevice(row: SubscriptionRow, message: PushMessage) {
   return true;
 }
 
+function shuffled<Item>(items: readonly Item[]) {
+  const copy = [...items];
+  for (let index = copy.length - 1; index > 0; index -= 1) {
+    const other = Math.floor(Math.random() * (index + 1));
+    [copy[index], copy[other]] = [copy[other], copy[index]];
+  }
+  return copy;
+}
+
 async function listDevices(userId: string) {
   return selectRows(
     createServiceClient()
@@ -236,17 +247,16 @@ export async function sendPushReminders(now: Date, deadline = Date.now() + PUSH_
     z.object({ user_id: z.uuid(), reminder_frequency: z.enum(REMINDER_FREQUENCIES) }),
   );
   const forDate = emailDateOf(now);
+  // A few people at a time, in a new order each evening: when the budget runs out, the people it
+  // leaves out are different ones each day rather than the same end of the list.
+  const queue = shuffled(preferences);
   let people = 0;
   let sent = 0;
   let skipped = 0;
-  for (const preference of preferences) {
-    if (Date.now() >= deadline) {
-      skipped += 1;
-      continue;
-    }
+  async function remind(preference: (typeof preferences)[number]) {
     const work = await describeReminderWork(preference.user_id, preference.reminder_frequency, now);
     if (!work) {
-      continue;
+      return;
     }
     // The day's slot is taken first, so a second run the same evening sends nothing.
     const claimed = await selectRows(
@@ -260,7 +270,7 @@ export async function sendPushReminders(now: Date, deadline = Date.now() + PUSH_
       z.object({ user_id: z.uuid() }),
     );
     if (!claimed.length) {
-      continue;
+      return;
     }
     const count = await sendToDevices(
       byUser.get(preference.user_id) ?? [],
@@ -276,6 +286,13 @@ export async function sendPushReminders(now: Date, deadline = Date.now() + PUSH_
         .eq("kind", "daily_reminder")
         .eq("for_date", forDate),
     );
+  }
+  for (let start = 0; start < queue.length; start += PUSH_PEOPLE_AT_ONCE) {
+    if (Date.now() >= deadline) {
+      skipped = queue.length - start;
+      break;
+    }
+    await Promise.all(queue.slice(start, start + PUSH_PEOPLE_AT_ONCE).map(remind));
   }
   return { people, sent, skipped };
 }
