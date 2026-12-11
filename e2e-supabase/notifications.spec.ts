@@ -102,8 +102,12 @@ test("learners opt in, a rerun sends nothing twice and one-click unsubscribe is 
   await signIn(page, learner.email, PASSWORD, "/settings/notifications");
   await page.getByLabel(/Chỉ khi bài tập sắp hết hạn/).check();
   await page.getByLabel("Tổng kết tuần vào tối Chủ nhật").check();
-  await page.getByRole("button", { name: "Lưu cài đặt", exact: true }).click();
+  // From the keyboard: the button is off while saving, and the focus comes back to it after.
+  const save = page.getByRole("button", { name: "Lưu cài đặt", exact: true });
+  await save.focus();
+  await page.keyboard.press("Enter");
   await expect(page.getByText("Đã lưu cài đặt thông báo.")).toBeVisible();
+  await expect(save).toBeFocused();
 
   await admin.from("notification_preferences").upsert({
     user_id: state.quietId,

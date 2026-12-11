@@ -147,7 +147,7 @@ test("the teacher opens a Japanese class, pins lesson 11 and assigns practice", 
   await expect(page.getByLabel("Mỗi ngày tự giao")).toHaveValue("7");
   await today.click();
   await expect(page.getByText("Đã giao bài luyện hôm nay (7 câu)")).toBeVisible();
-  await expect(page.getByText(DAILY_TITLE)).toBeVisible();
+  await expect(page.getByRole("heading", { name: DAILY_TITLE })).toBeVisible();
   // The morning job reuses today's assignment instead of creating a second one.
   const cron = await page.request.get("/api/cron/daily-practice", {
     headers: { Authorization: `Bearer ${process.env.E2E_CRON_SECRET}` },
@@ -156,7 +156,7 @@ test("the teacher opens a Japanese class, pins lesson 11 and assigns practice", 
   expect(await cron.json()).toMatchObject({ failed: 0 });
   await today.click();
   await expect(page.getByText("Hôm nay lớp đã có bài luyện (7 câu).")).toBeVisible();
-  await expect(page.getByText(DAILY_TITLE)).toHaveCount(1);
+  await expect(page.getByRole("heading", { name: DAILY_TITLE })).toHaveCount(1);
   await page.context().close();
 });
 
