@@ -38,6 +38,7 @@ import {
   runMutation,
   selectOptional,
   selectRows,
+  selectRowsIn,
   ServiceError,
 } from "@/lib/server/supabase";
 import { countStudyStreak } from "@/lib/study-days";
@@ -383,17 +384,18 @@ async function describeDigest(teacherId: string, now: Date, origin: string) {
     classes.map(async (item): Promise<DigestClass | null> => {
       const report = await getClassReport(teacherId, item.id, now);
       const ids = report.assignments.map((assignment) => assignment.id);
-      const recent = ids.length
-        ? await selectRows(
-            createServiceClient()
-              .from("submissions")
-              .select("id")
-              .in("assignment_id", ids)
-              .eq("status", "submitted")
-              .gte("submitted_at", since),
-            z.object({ id: z.uuid() }),
-          )
-        : [];
+      // A class gains a daily-practice assignment each day, so the IDs are read in chunks.
+      const recent = await selectRowsIn(
+        ids,
+        (chunk) =>
+          createServiceClient()
+            .from("submissions")
+            .select("id")
+            .in("assignment_id", chunk)
+            .eq("status", "submitted")
+            .gte("submitted_at", since),
+        z.object({ id: z.uuid() }),
+      );
       const entry: DigestClass = {
         name: item.name,
         url: `${origin}/teach/classes/${item.id}`,
