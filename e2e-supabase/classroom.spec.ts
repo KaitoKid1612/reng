@@ -262,11 +262,14 @@ test("test answers and results stay private until the feedback time", async ({ p
   expect(exported.headers()["cache-control"]).toContain("no-store");
   const text = await exported.text();
   const data = JSON.parse(text) as {
-    account: { email: string };
+    account: { email: string; hide_from_board: boolean };
     classes: { class: string }[];
+    live_quiz_rounds_joined: unknown[];
     attempts: { assignment: string; status: string; results: { answers: unknown[] } | null }[];
   };
   expect(data.account.email).toBe(studentA.email);
+  expect(data.account.hide_from_board).toBe(false);
+  expect(Array.isArray(data.live_quiz_rounds_joined)).toBe(true);
   expect(data.classes.map((item) => item.class)).toContain(`Lớp A ${RUN_ID}`);
   const testAttempts = data.attempts.filter(
     (item) => item.assignment === `Kiểm tra nhanh ${RUN_ID}`,

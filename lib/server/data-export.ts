@@ -183,12 +183,14 @@ export async function buildDataExport(account: Account, now: Date) {
     ownedClasses,
     actions,
     liveAnswers,
+    livePlayed,
+    liveHosted,
   ] = await Promise.all([
     readSignIn(userId),
     selectOptional(
       createServiceClient()
         .from("profiles")
-        .select("full_name, role, created_at")
+        .select("full_name, role, hide_from_board, created_at")
         .eq("id", userId)
         .maybeSingle(),
       anyRow,
@@ -281,10 +283,13 @@ export async function buildDataExport(account: Account, now: Date) {
       userId,
       ["created_at", "id"],
     ),
-    ownRows("classes", "id, name, subject, self_study, active, created_at", "teacher_id", userId, [
-      "created_at",
-      "id",
-    ]),
+    ownRows(
+      "classes",
+      "id, name, subject, self_study, active, meeting_url, weekly_board, created_at",
+      "teacher_id",
+      userId,
+      ["created_at", "id"],
+    ),
     ownRows("audit_events", "action, created_at", "actor_id", userId, ["created_at", "id"]),
     ownRows(
       "live_quiz_answers",
@@ -292,6 +297,15 @@ export async function buildDataExport(account: Account, now: Date) {
       "user_id",
       userId,
       ["answered_at", "question_index"],
+    ),
+    ownRows("live_quiz_players", "quiz_id, joined_at", "user_id", userId, ["joined_at", "quiz_id"]),
+    // Rounds the person ran as a teacher: when and where, not the questions they wrote.
+    ownRows(
+      "live_quizzes",
+      "class_id, phase, seconds_per_question, created_at",
+      "teacher_id",
+      userId,
+      ["created_at", "id"],
     ),
   ]);
 
@@ -329,41 +343,61 @@ export async function buildDataExport(account: Account, now: Date) {
   });
   const sessionIds = attendance.map((row) => String(row.session_id));
   const ownedClassIds = ownedClasses.map((row) => String(row.id));
-  const [questions, answers, sessions, teachingLog, versions] = await Promise.all([
-    loadQuestions([...new Set(shown.map((row) => row.assignment_id))]),
-    loadAnswers(shown.map((row) => row.id)),
-    rowsIn(
-      "class_sessions",
-      "id, class_id, taught_on",
-      "id",
-      sessionIds,
-      z.object({ id: z.uuid(), class_id: z.uuid(), taught_on: z.string() }),
-    ),
-    selectEveryPageIn(
-      ownedClassIds,
-      (chunk, from, to) =>
-        createServiceClient()
-          .from("class_sessions")
-          .select("class_id, taught_on, lesson_id, slide_reached, notes")
-          .in("class_id", chunk)
-          .order("taught_on")
-          .order("id")
-          .range(from, to),
-      anyRow,
-    ),
-    rowsIn(
-      "lesson_versions",
-      "id, title",
-      "id",
-      [
-        ...new Set([
-          ...reading.map((row) => String(row.lesson_version_id)),
-          ...shares.map((row) => String(row.version_id)),
-        ]),
-      ],
-      z.object({ id: z.uuid(), title: z.string() }),
-    ),
-  ]);
+  const [questions, answers, sessions, teachingLog, versions, schedules, ownedAssignments] =
+    await Promise.all([
+      loadQuestions([...new Set(shown.map((row) => row.assignment_id))]),
+      loadAnswers(shown.map((row) => row.id)),
+      rowsIn(
+        "class_sessions",
+        "id, class_id, taught_on",
+        "id",
+        sessionIds,
+        z.object({ id: z.uuid(), class_id: z.uuid(), taught_on: z.string() }),
+      ),
+      selectEveryPageIn(
+        ownedClassIds,
+        (chunk, from, to) =>
+          createServiceClient()
+            .from("class_sessions")
+            .select("class_id, taught_on, lesson_id, slide_reached, notes")
+            .in("class_id", chunk)
+            .order("taught_on")
+            .order("id")
+            .range(from, to),
+        anyRow,
+      ),
+      rowsIn(
+        "lesson_versions",
+        "id, title",
+        "id",
+        [
+          ...new Set([
+            ...reading.map((row) => String(row.lesson_version_id)),
+            ...shares.map((row) => String(row.version_id)),
+          ]),
+        ],
+        z.object({ id: z.uuid(), title: z.string() }),
+      ),
+      rowsIn(
+        "class_schedules",
+        "class_id, slots, note, updated_at",
+        "class_id",
+        ownedClassIds,
+        anyRow,
+      ),
+      selectEveryPageIn(
+        ownedClassIds,
+        (chunk, from, to) =>
+          createServiceClient()
+            .from("assignments")
+            .select("class_id, title, mode, status, due_at, published_at")
+            .in("class_id", chunk)
+            .order("published_at")
+            .order("id")
+            .range(from, to),
+        anyRow,
+      ),
+    ]);
 
   const classIds = new Set([
     ...enrollments.map((row) => String(row.class_id)),
@@ -393,7 +427,12 @@ export async function buildDataExport(account: Account, now: Date) {
     "live_quizzes",
     "id, class_id, phase, current_index, questions, created_at",
     "id",
-    [...new Set(liveAnswers.map((row) => String(row.quiz_id)))],
+    [
+      ...new Set([
+        ...liveAnswers.map((row) => String(row.quiz_id)),
+        ...livePlayed.map((row) => String(row.quiz_id)),
+      ]),
+    ],
     liveRoundSchema,
   );
   const liveRoundById = new Map(liveRounds.map((row) => [row.id, row]));
@@ -421,6 +460,7 @@ export async function buildDataExport(account: Account, now: Date) {
       email: account.email,
       full_name: profile?.full_name ?? account.fullName,
       role: profile?.role ?? account.role,
+      hide_from_board: profile?.hide_from_board ?? false,
       ...signIn,
     },
     teaching_request: teaching,
@@ -505,8 +545,28 @@ export async function buildDataExport(account: Account, now: Date) {
         class: ownedClassName.get(String(classId)) ?? null,
         ...row,
       })),
+      class_schedules: schedules.map(({ class_id: classId, ...row }) => ({
+        class: ownedClassName.get(String(classId)) ?? null,
+        ...row,
+      })),
+      assignments: ownedAssignments.map(({ class_id: classId, ...row }) => ({
+        class: ownedClassName.get(String(classId)) ?? null,
+        ...row,
+      })),
+      live_quiz_rounds: liveHosted.map(({ class_id: classId, ...row }) => ({
+        class: ownedClassName.get(String(classId)) ?? null,
+        ...row,
+      })),
     },
     account_actions: actions,
+    live_quiz_rounds_joined: livePlayed.map((row) => {
+      const round = liveRoundById.get(String(row.quiz_id));
+      return {
+        class: round ? (className.get(round.class_id) ?? null) : null,
+        round_started_at: round?.created_at ?? null,
+        joined_at: row.joined_at,
+      };
+    }),
     live_quiz_answers: liveAnswers.flatMap((row) => {
       const round = liveRoundById.get(String(row.quiz_id));
       const index = Number(row.question_index);
