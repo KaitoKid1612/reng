@@ -1,8 +1,8 @@
 # Tổng quan
 
-## Hiện trạng — 05/11/2026
+## Hiện trạng — 14/12/2026
 
-Reng chạy trên production thử (https://reng-class.vercel.app) từ 29/10/2026 cho lớp pilot. **Pilot ưu tiên dạy tiếng Nhật cho người Việt theo trình tự Minna no Nihongo**: giáo viên tạo bài từ bài mẫu tự biên soạn (không chép sách): Minna 1–50, 9 bộ ôn ngữ pháp N4 và 7 bộ mẹo làm đề N4, sửa trong trình soạn tiếng Nhật, trình chiếu qua Meet, giao bài, bật luyện tập hằng ngày và theo dõi lớp. Luồng Việt–Trung (trình soạn 5 bước, chấm pinyin và giản/phồn thể) vẫn giữ và chạy được; nền tảng giữ khả năng mở rộng sang môn khác. Chưa có: nhập scan/OCR, TTS trên web, gửi email trên production (chưa có tên miền và SMTP riêng), thanh toán. Chưa nghiệm thu đầy đủ với lớp thật. Tính năng theo giai đoạn và nhật ký thay đổi ở [README gốc](../README.md); mức đáp ứng yêu cầu dịch vụ ở [đối chiếu source](source-alignment.md).
+Reng chạy trên production thử (https://reng-class.vercel.app) từ 29/10/2026 cho lớp pilot. **Pilot ưu tiên dạy tiếng Nhật cho người Việt theo trình tự Minna no Nihongo**: giáo viên tạo bài từ bài mẫu tự biên soạn (không chép sách): Minna 1–50, 9 bộ ôn ngữ pháp N4 và 7 bộ mẹo làm đề N4, sửa trong trình soạn tiếng Nhật, trình chiếu qua Meet, giao bài, bật luyện tập hằng ngày và theo dõi lớp. Luồng Việt–Trung (trình soạn 5 bước, chấm pinyin và giản/phồn thể) vẫn giữ và chạy được; nền tảng giữ khả năng mở rộng sang môn khác. Luồng Nhật có thêm luyện đề N5/N4/N3 và học kanji/từ vựng. Nhập scan/OCR, TTS trên web và thanh toán vẫn nằm ngoài pilot. Tài liệu vận hành ghi cấu hình SMTP Gmail cho thư tài khoản; email nhắc học và báo cáo cần cấu hình gửi riêng. Chưa nghiệm thu đầy đủ với lớp thật. Tính năng theo giai đoạn và nhật ký thay đổi ở [README gốc](../README.md); mức đáp ứng yêu cầu dịch vụ ở [đối chiếu source](source-alignment.md).
 
 ## Định hướng dịch vụ — 29/10/2026
 
@@ -45,7 +45,9 @@ Chưa làm: video call nội bộ, tự chấm mọi bài tự luận/viết tay
 
 ## Tiêu chí thành công
 
-Hai giáo viên tiếng Trung độc lập, cùng dạy học sinh Việt Nam, vận hành lớp riêng, không đọc được dữ liệu lớp nhau. Một lớp giới hạn 10 chỗ nhận đủ 10 học sinh và chặn người thứ 11 đúng cả khi vào đồng thời. Giáo viên dạy bằng slide qua Meet, chia sẻ bản sao cho đồng nghiệp, giao bài có chấm/tiến độ/nhắc học. Ảnh bài tập thử được chuyển thành câu tương tác sau duyệt; đo thời gian sửa so với nhập tay trước khi mở OCR rộng rãi.
+Với pilot Nhật, một giáo viên soạn hoặc sao chép bài Minna, trình chiếu qua Meet, giao bài; học viên nộp và xem phản hồi, giáo viên đối chiếu được điểm và xử lý đáp án hợp lệ bị chấm sai. Nghiệm thu cần chạy trọn luồng với lớp thật, gồm cả câu cho phép hiragana và câu yêu cầu kanji. Xem [rà soát hiện trạng](testing/pilot-review-2026-12-14.md).
+
+Với phạm vi dịch vụ Việt–Trung, hai giáo viên độc lập, cùng dạy học sinh Việt Nam, vận hành lớp riêng, không đọc được dữ liệu lớp nhau. Một lớp giới hạn 10 chỗ nhận đủ 10 học sinh và chặn người thứ 11 đúng cả khi vào đồng thời. Giáo viên dạy bằng slide qua Meet, chia sẻ bản sao cho đồng nghiệp, giao bài có chấm/tiến độ/nhắc học. Ảnh bài tập thử được chuyển thành câu tương tác sau duyệt; đo thời gian sửa so với nhập tay trước khi mở OCR rộng rãi.
 
 ## Cách giáo viên chuẩn bị bài
 

@@ -4,7 +4,11 @@ Ngân hàng N4 (02/11/2026): [JSON bổ sung 1–28](../../content/review-banks/
 
 Ngày: 29/10/2026. **Đã triển khai lát A** (migration 202610290001–0002): `teacher_accounts`, kích hoạt giảng dạy sau xác minh email, xuất bản không tự công khai, loader theo owner/lớp/version, sức chứa lớp và link Meet. **Đã triển khai lát B1 bản đầu** (migration 202610290003): schema v2 Việt–Trung, profile chấm `zh-exact-v1`, wizard soạn theo mẫu, xác nhận đáp án phía server. **Đã triển khai lát B2 bản đầu** (migration 202610290004): chia sẻ phiên bản view/copy, thu hồi, sao chép và dùng lại bài. Các phần media riêng tư, scan/OCR và TTS web dưới đây vẫn là hợp đồng dự kiến, **chưa phải schema/API đang chạy**. Hành vi gốc theo [BD](../basic-design/teaching-service.md); cần chi tiết hóa migration/API theo từng lát triển khai trước code.
 
-## Đối chiếu mã nguồn
+## Chấm bài đã giao
+
+Server chấm theo đáp án trong snapshot của bài giao. Ô nhập hiragana hỗ trợ gõ kana; đáp án kana vẫn cần có trong snapshot hoặc được giáo viên chấp nhận sau khi nộp. Với câu bật `kanjiStrict`, trình xác thực yêu cầu mọi phương án chứa kanji. Chi tiết phân quyền, chấm lại và tái sử dụng phương án ở [quy tắc chấm](../07-exercises-and-grading.md#giáo-viên-chấp-nhận-đáp-án-tương-đương-migration-202611030001).
+
+## Mã nguồn nền trước khi triển khai dịch vụ (29/10/2026)
 
 - `lib/server/account.ts`: `requireStudent` chỉ yêu cầu đăng nhập; quyền dạy lấy từ `teacher_accounts` (đồng bộ vào `profiles.role` cho RLS/RPC cũ), quyền học từ enrollment.
 - `lib/server/classes.ts`: owner check, tạo/đổi mã, join qua RPC khóa hàng lớp; settings lưu capacity, meeting URL, ngôn ngữ và revision CAS. `listOwnedLessons` chỉ chọn bài của giáo viên.

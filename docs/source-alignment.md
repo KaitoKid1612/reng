@@ -1,12 +1,14 @@
 # Đối chiếu source với thiết kế dịch vụ
 
+Đây là bản đối chiếu lịch sử của 22 yêu cầu Việt–Trung. Xem [rà soát pilot hiện tại](testing/pilot-review-2026-12-14.md) để đánh giá luồng Nhật và trạng thái tài liệu.
+
 Ngày kiểm tra: 29/10/2026. Source được kiểm tra tại commit `55129ab`; không thay đổi runtime/migration/dependency trong đợt đối chiếu.
 
 **Cập nhật cùng ngày sau khi triển khai lát 1–4** (migration 202610290001–0003): publish không còn tự công khai, loader kiểm tra owner/lớp/version, giáo viên tự kích hoạt sau xác minh email và vẫn học được lớp khác, lớp có sức chứa và link Meet; schema v2 Việt–Trung, profile chấm `zh-exact-v1` và wizard soạn theo mẫu. Sau đó triển khai tiếp chia sẻ/sao chép (migration 202610290004). Ma trận dưới đây ghi trạng thái mới; tỷ lệ tăng từ 23% lên khoảng 70% `(13 + 5 × 0.5) / 22` sau khi thêm quản trị viên duyệt giáo viên (migration 202610290005). Hai yêu cầu mới ADMIN-01 và SEO-01 trong [yêu cầu](01-requirements.md) đã có bản local nhưng không cộng vào mẫu số 22 để giữ so sánh với lúc audit. "Đã có" nghĩa là có bản local và test tự động, chưa thử với giáo viên/lớp thật. Kết quả kiểm thử ở [nghiệm thu dịch vụ](testing/teaching-service.md). Chiều 29/10/2026 pilot chuyển ưu tiên sang dạy tiếng Nhật theo trình tự Minna no Nihongo (bài mẫu 11, slide hội thoại/bảng, furigana, hoàn tất romaji); không đổi điểm 22 yêu cầu Việt–Trung, kết quả ở mục MJ của nghiệm thu. Nguồn yêu cầu: [01](01-requirements.md), [BD dịch vụ](basic-design/teaching-service.md), [DD](detail-design/teaching-service.md), [biên soạn](content-authoring.md).
 
 ## Kết luận và cách hiểu tỷ lệ
 
-**Khoảng 23% theo thang điểm khớp yêu cầu dịch vụ mới có tính phần nền tái sử dụng.** Đây là đánh giá từ source và phép thử cục bộ, không phải phần trăm code đã viết, khối lượng công việc đã xong, test coverage hoặc độ sẵn sàng production.
+**Mốc trước triển khai đạt khoảng 23%; mốc cuối trong đợt 29/10 đạt khoảng 70%.** Đây là đánh giá từ source và phép thử cục bộ, không phải phần trăm code đã viết, khối lượng công việc đã xong, test coverage hoặc độ sẵn sàng production.
 
 Mẫu số là 22 ID: AUTH-01, SERVICE-01/02, CLASS-08/09, LANG-01, SHARE-01/02, SCAN-01–03, GRADE-01, OPS-01/02, AUTHOR-01–08. Không đưa nhiều yêu cầu kana/N5 cũ vào để làm đẹp tỷ lệ Việt–Trung. Mẫu số này bao gồm cả scan/chấm tay giai đoạn sau, không riêng Service A/B1; các yêu cầu giao thoa như AUTH-01/SERVICE-01 vẫn là hai dòng theo docs nên không xem là trọng số công sức độc lập.
 

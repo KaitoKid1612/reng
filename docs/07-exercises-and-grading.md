@@ -32,7 +32,8 @@ function normalizeAnswer(s: string): string {
 - Tiếng Nhật (`ja-default-v1`, hàm trên): giữ dấu `、` giữa câu, âm dài, âm ngắt, âm đục và sự khác nhau hiragana/katakana; không tự sửa lỗi ngữ pháp.
 - Tiếng Trung (`zh-exact-v1`): chỉ chuẩn hóa NFC và khoảng trắng đầu/cuối; giữ dấu thanh, khoảng cách giữa âm tiết pinyin, giản/phồn thể và dấu câu. Đáp án khác cách viết phải khai báo riêng.
 - Hàm trên không chuyển kanji sang kana. Giảng viên phải khai báo rõ các đáp án tương đương, ví dụ `["行きます", "いきます"]`. Không dùng đọc âm tự động để kết luận hai câu cùng nghĩa.
-- `kanjiStrict = true`: validator yêu cầu đáp án chứa dạng kanji mục tiêu; không tự thêm phương án kana. `kanjiStrict = false` vẫn chỉ chấp nhận các phương án được khai báo, không có phép suy diễn vô hạn.
+- `inputMode: "hiragana"` điều khiển cách gõ. Ví dụ, nếu snapshot chỉ lưu `行きます`, gõ `いきます` vẫn bị chấm sai, kể cả khi `kanjiStrict = false`.
+- `kanjiStrict = true`: validator yêu cầu từng đáp án khai báo có kanji. Khi chấm, câu trả lời vẫn phải khớp một đáp án đã khai báo. `kanjiStrict = false` vẫn chỉ chấp nhận các phương án được khai báo, không có phép suy diễn vô hạn.
 - Choice từ chối chỉ số ngoài phạm vi hoặc trùng; match từ chối cặp thiếu/trùng; order từ chối token lạ hoặc thiếu. Giới hạn kích thước câu trả lời tại API theo từng dạng, không chuyển kiểu ngầm từ dữ liệu tùy ý.
 
 ### Giáo viên chấp nhận đáp án tương đương (migration 202611030001)
@@ -49,7 +50,8 @@ function normalizeAnswer(s: string): string {
   - ghi `audit_events` (`answer.variant_accepted`).
 - Bài luyện tập ghi đáp án vào `answer_variants` (theo bài học + câu + đề). `publish_assignment` gộp các đáp án này vào bản chụp của mọi bài luyện sau, kể cả bài hằng ngày. Nếu đề câu hỏi đã đổi ở phiên bản sau thì không gộp. Câu kiểm tra riêng chỉ chấm lại trong bài kiểm tra đó.
 - Lịch sử chấm vẫn bất biến. Trigger chỉ cho đổi đúng các trường trên (thêm đáp án vào bản chụp, câu sai thành đúng, điểm và kết quả đạt), và chỉ trong transaction đã bật `reng.regrade`. Mọi thay đổi khác vẫn bị chặn như trước.
-- Câu `kanjiStrict` vẫn không nhận câu trả lời thiếu kanji.
+- Với bài cũ, vào **Giảng dạy → Lớp → Học viên**, mở bài đã nộp và tìm câu sai. Nếu đề cho phép kana, chọn **Chấp nhận câu trả lời này** trên câu trả lời hợp lệ. Xuất bản lại bài nguồn chỉ thay đổi nội dung dùng cho bài giao sau.
+- Nếu câu được đánh dấu `kanjiStrict` nhầm, giáo viên có thể sửa bài nguồn để giao lại. Việc sửa quy tắc và chấm lại chính bài cũ cần xử lý riêng vì thao tác chấp nhận phương án từ chối chuỗi thiếu kanji.
 
 ## Bài luyện và bài kiểm tra
 

@@ -1,5 +1,7 @@
 # Rà soát và trạng thái bộ tài liệu
 
+Bản ghi lịch sử ngày 29/10/2026. Xem [rà soát pilot ngày 14/12](testing/pilot-review-2026-12-14.md) để biết các điểm đã đồng bộ sau đó.
+
 Ngày: 29/10/2026. Phạm vi công việc: **tài liệu thiết kế**, không coding, không đổi cấu hình dịch vụ thật, không apply migration/deploy. Các quyết định theo yêu cầu người dùng được đồng bộ ở bộ docs; các lựa chọn tích hợp cần thử nghiệm được giữ mở rõ ràng, không tự coi là đã giải quyết.
 
 ## Quyết định sản phẩm đã thống nhất

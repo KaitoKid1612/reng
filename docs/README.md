@@ -1,6 +1,8 @@
 # Reng — Tài liệu dịch vụ hỗ trợ giảng dạy
 
-Reng hướng tới dịch vụ cho nhiều giáo viên: tạo lớp, trình chiếu và chia sẻ học liệu, bài tập, tiến độ và nhắc học; dạy video qua Google Meet bên ngoài. Tiếng Nhật N5 là nền đã có; mốc dịch vụ đầu tiên ưu tiên dạy tiếng Trung cho người Việt (Việt–Trung). Từ 29/10/2026 pilot ưu tiên dạy tiếng Nhật theo trình tự Minna no Nihongo (bài mẫu Minna 1–50, bộ ôn ngữ pháp và mẹo làm đề N4, slide hội thoại/bảng, furigana — xem [biên soạn](content-authoring.md)); luồng Việt–Trung vẫn giữ. Đã có và chạy trên production thử (https://reng-class.vercel.app, từ 29/10/2026): đăng ký giáo viên có quản trị viên duyệt, soạn bài Nhật và Việt–Trung, lớp học, bài tập, luyện tập hằng ngày, ôn tập, chia sẻ/sao chép bài và SEO cho trang công khai; nhập scan và TTS web chưa triển khai. Kiến trúc hướng tới nhiều môn/ngôn ngữ, không triển khai đồng loạt trong MVP.
+Reng hướng tới dịch vụ cho nhiều giáo viên: tạo lớp, trình chiếu và chia sẻ học liệu, bài tập, tiến độ và nhắc học; dạy video qua Google Meet bên ngoài. Pilot ưu tiên dạy tiếng Nhật theo trình tự Minna no Nihongo (bài mẫu Minna 1–50, bộ ôn ngữ pháp và mẹo làm đề N4, slide hội thoại/bảng, furigana — xem [biên soạn](content-authoring.md)); luồng Việt–Trung vẫn giữ. Đã có và chạy trên production thử (https://reng-class.vercel.app, từ 29/10/2026): đăng ký giáo viên có quản trị viên duyệt, soạn bài Nhật và Việt–Trung, lớp học, bài tập, luyện tập hằng ngày, ôn tập, chia sẻ/sao chép bài và SEO cho trang công khai; nhập scan và TTS web chưa triển khai. Kiến trúc hướng tới nhiều môn/ngôn ngữ, không triển khai đồng loạt trong MVP.
+
+[Rà soát hiện trạng ngày 14/12/2026](testing/pilot-review-2026-12-14.md) đối chiếu mục tiêu pilot, tài liệu thiết kế và cách xử lý đáp án hiragana ở bài cũ.
 
 ## Bắt đầu từ đâu
 
