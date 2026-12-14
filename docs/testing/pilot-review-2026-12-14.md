@@ -50,3 +50,10 @@ Hai ca dưới đây đã tái hiện bằng migration hiện tại trên PGlite
 Các ca trên bổ sung vấn đề giữ snapshot cũ của Sổ lỗi đã ghi ở lần hai. Lần này cũng sửa phần mở đầu của tài liệu yêu cầu, thiết kế màn hình và UI để thống nhất ưu tiên pilot Nhật. Kết quả là kiểm chứng cục bộ trên dữ liệu mô phỏng.
 
 `npm run validate:data` đạt cho 208 mục kana và danh mục 5 bài. Lệnh cũng báo manifest kana có 0 MP3. Nút Nghe của phần kana vì vậy phụ thuộc giọng tiếng Nhật trên thiết bị với bản dữ liệu trong repo. Audio bài học và đề nghe có manifest riêng. Đã cập nhật [tài liệu audio](../06-audio.md) về phạm vi này và pipeline Việt–Trung.
+
+## Đối chiếu lần bốn
+
+- **Nhập Sheet có thể gắn nhầm yêu cầu kanji.** Đề mô phỏng “Điền từ, không cần viết kanji” được `importDailySheet` gắn `kanjiStrict = true` do trùng cụm “viết kanji”. Nếu chỉ khai báo `学校` thì nhập thành công nhưng `がっこう` bị chấm sai. Nếu cột **Chấp nhận thêm** có `がっこう`, trình nhập từ chối câu vì cờ bắt buộc vừa được suy ra. Cùng đáp án đó với đề “Điền từ” nhập và chấm đúng.
+- **Câu kiểm tra riêng có thể hiển thị một đáp án nhưng chấm một chuỗi khác.** Bước Xem lại trên trang giao bài và `toTestQuestions` đều nhận đáp án `{学校|がっこう}`. Kết quả hiển thị `学校` kèm furigana, còn bộ chấm từ chối cả `学校` và `がっこう` vì khóa chấm chứa chuỗi đánh dấu đầy đủ. Trình xuất bản bài luyện có kiểm tra furigana trong đáp án gõ. Kiểm tra JSON trong `content/` không tìm thấy đáp án gõ có furigana, nên ca này xác nhận lỗ hổng lúc soạn câu kiểm tra riêng và chưa xác định bài lớp nào bị ảnh hưởng.
+
+Đã chạy lại hai ca mô phỏng bằng chính bộ nhập, bộ tạo câu kiểm tra và bộ chấm trong repo. Xem [cách kiểm tra trước khi giao](../07-exercises-and-grading.md#kiểm-tra-câu-gõ-chữ-trước-khi-giao).
