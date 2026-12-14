@@ -31,3 +31,9 @@ Cách xử lý bài cũ được ghi ở [quy tắc chấm](../07-exercises-and-
 
 - `npm run check` đạt 666/666 khi chạy với quyền thực thi cục bộ. Phép thử audio riêng cũng đạt ở cùng môi trường.
 - `npm run test:e2e` đạt 45/49 ở lần chạy bốn worker. Bốn ca giao diện JLPT hết thời gian khi chuyển trang hoặc kiểm tra URL không tồn tại. Chạy lại bốn ca đó với một worker, đạt 4/4.
+
+## Đối chiếu lần hai
+
+- Nộp tay và nộp tự động đều gọi `gradeAttempt` trên snapshot bài giao. Ôn câu sai gọi `gradeQuestion` trên snapshot của bài gắn với thẻ. Những đường này cùng dùng quy tắc so khớp đáp án đã khai báo.
+- Đã tái hiện trên PGlite với migration của repo. Học viên gõ `いきます` trong nhiều bài luyện có cùng mã câu. Sau khi giáo viên chấp nhận phương án ở bài mới nhất, RPC sửa một lượt nộp và bổ sung phương án vào snapshot bài đó. Thẻ Sổ lỗi vẫn có `source_id` của bài cũ với đáp án duy nhất `行きます`, nên tiếp tục áp dụng đáp án cũ khi ôn. Đây là trường hợp khác với việc xem điểm bài mới vừa được chấm lại.
+- Đã đối chiếu BD Luyện đề với bộ cấu hình điểm trong mã nguồn. Tài liệu chấm điểm nay ghi N3, tách cấu trúc đề theo dạng câu khỏi số câu dự phòng và làm rõ phần nhập scan đang ở thiết kế.

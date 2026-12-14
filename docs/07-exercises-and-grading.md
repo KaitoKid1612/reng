@@ -135,15 +135,25 @@ Hiển thị mẫu số người đã nộp. Ngưỡng 50% là tín hiệu nên 
 
 ## Ôn tập và sổ lỗi
 
-Dùng thư viện FSRS với phiên bản được khóa khi triển khai, lưu đầy đủ scheduler_state và review_events như `03`. Bốn mức: quên, khó, được, dễ. API cập nhật lịch và ghi sự kiện cùng transaction, request_id chống ghi trùng khi retry.
+Dùng `ts-fsrs` 5.4.2, lưu đầy đủ scheduler_state và review_events như `03`. Bốn mức: quên, khó, được, dễ. API cập nhật lịch và ghi sự kiện cùng transaction, request_id chống ghi trùng khi retry.
 
 Câu sai tạo hoặc mở lại thẻ mistake. Ba lần đúng liên tiếp trong ba lượt ôn thì đánh dấu resolved; sai reset chuỗi. Với lỗi từ test, chỉ mở nội dung ôn khi feedback_policy cho phép xem đáp án, tránh lộ trước hạn. Không xóa lịch sử ôn khi giải quyết lỗi.
 
+Khi cùng câu trong ngân hàng xuất hiện ở nhiều bài, thẻ ôn có thể gộp về bài cũ. Chấm ôn lấy đáp án từ bài đang gắn với thẻ. Vì vậy, chấp nhận thêm hiragana ở bài mới có thể sửa được điểm bài mới trong khi thẻ vẫn chấm theo bản đáp án cũ. Xem [ca tái hiện](testing/pilot-review-2026-12-14.md#đối-chiếu-lần-hai).
+
 ## Đề thi thử
 
-Đã làm ngày 09/11/2026 cho N5 và N4 ([BD](basic-design/phase-3.md#thi-thử-jlpt--09112026), [DD](detail-design/phase-3.md#thi-thử-jlpt--09112026)). Đề là bài kiểm tra một lượt, câu lấy từ ngân hàng ôn theo ba phần như đề thật (N5 25/20/20 câu, N4 25/25/20), thời gian mặc định 90 và 115 phút. Mỗi câu chấm như bài thường; điểm quy đổi chỉ là ước lượng theo tỉ lệ điểm: kiến thức ngôn ngữ và đọc hiểu về 120, nghe hiểu về 60, đỗ khi tổng đạt 80 (N5) hoặc 90 (N4) và hai phần đạt sàn 38 và 19 (`estimateJlptScore` trong `lib/jlpt.ts`). Không tuyên bố tái tạo điểm chuẩn hóa của kỳ thi JLPT, vốn tính theo độ khó từng câu; trang kết quả ghi rõ điều này.
+Đề thi thử một lượt hỗ trợ N5, N4 và N3. Ngân hàng đủ dạng tạo đề theo định dạng từng cấp. Khi thiếu dạng, bộ chọn câu dùng số lượng dự phòng trong `JLPT_PRESETS`. Xem [cấu trúc và thời gian](basic-design/exam-center.md).
 
-Từ 30/11/2026 đề làm theo từng phần, mỗi phần một giờ riêng như đề thật và khoá khi hết giờ hoặc khi học viên bấm Nộp phần này; server giữ đáp án đã lưu của phần đã qua và phần chưa tới (`lockExamSections` trong `lib/exam-sections.ts`). Trang kết quả trình bày điểm như phiếu điểm JLPT (hai phần tính điểm với điểm sàn, rồi tổng với mức đỗ). Chủ lớp mở lại được một đề đã ra thành đề mới cùng câu ([BD](basic-design/exam-center.md#giờ-từng-phần-làm-lại-và-phiếu-điểm--30112026)).
+| Cấp | Phần điểm quy đổi | Ngưỡng tổng |
+|---|---|---|
+| N5 | Ngôn ngữ và đọc hiểu /120, sàn 38. Nghe /60, sàn 19. | 80/180 |
+| N4 | Ngôn ngữ và đọc hiểu /120, sàn 38. Nghe /60, sàn 19. | 90/180 |
+| N3 | Ngôn ngữ, đọc hiểu và nghe. Mỗi phần /60, sàn 19. | 95/180 |
+
+Kết quả ước tính theo tỉ lệ điểm của từng phần trong `estimateJlptScore` tại `lib/jlpt.ts`. Học viên phải đạt ngưỡng tổng và mọi sàn phần. Phiếu điểm ghi rõ đây là điểm ước tính.
+
+Mỗi phần làm bài có thời gian riêng và khoá khi hết giờ hoặc khi học viên bấm **Nộp phần này**. Server giữ đáp án đã lưu của phần đã qua và phần chưa tới qua `lockExamSections` tại `lib/exam-sections.ts`. Chủ lớp có thể mở lại một đề thành bài giao mới với cùng câu hỏi.
 
 ## Xuất CSV
 
@@ -170,7 +180,7 @@ Tự luận/ảnh bài làm chưa có chấm tay trong code; ngoài MVP scan. Ch
 
 ## Profile Trung và xác nhận đáp án
 
-Đã triển khai: `lib/language-profile.ts` có `ja-default-v1` (quy tắc Nhật cũ, mặc định khi câu không khai báo) và `zh-exact-v1`; profile nằm trong từng câu của snapshot nên đổi sau này không chấm lại bài cũ. Câu điền chữ Hán/pinyin dùng `zh-exact-v1`; câu test trắc nghiệm trong lớp tiếng Trung cũng gắn profile này (chỉ ảnh hưởng hiển thị). Xác nhận đáp án là hash do server tính trên câu đã lưu. Bài tập từ wizard hoặc scan đi qua cùng validator/review phía server. Mặc định so sánh Unicode NFC và khoảng trắng đầu/cuối cho profile Trung; giữ dấu thanh, khoảng trắng bên trong pinyin, dấu câu, giản/phồn và chữ hoa/thường nếu chưa có quy tắc khác được chụp vào snapshot. Không áp tự động quy tắc xóa mọi khoảng trắng/dấu chấm của normalizeAnswer Nhật cho pinyin. Giáo viên khai báo phương án tương đương; không tự dịch hoặc chuyển pinyin sang chữ Hán để chấm.
+Đã triển khai: `lib/language-profile.ts` có `ja-default-v1` (quy tắc Nhật cũ, mặc định khi câu không khai báo) và `zh-exact-v1`; profile nằm trong từng câu của snapshot nên đổi sau này không chấm lại bài cũ. Câu điền chữ Hán/pinyin dùng `zh-exact-v1`; câu test trắc nghiệm trong lớp tiếng Trung cũng gắn profile này (chỉ ảnh hưởng hiển thị). Xác nhận đáp án là hash do server tính trên câu đã lưu. Bài tập từ wizard đi qua validator và bước duyệt phía server. Luồng nhập từ scan vẫn ở thiết kế. Mặc định so sánh Unicode NFC và khoảng trắng đầu/cuối cho profile Trung; giữ dấu thanh, khoảng trắng bên trong pinyin, dấu câu, giản/phồn và chữ hoa/thường nếu chưa có quy tắc khác được chụp vào snapshot. Không áp tự động quy tắc xóa mọi khoảng trắng/dấu chấm của normalizeAnswer Nhật cho pinyin. Giáo viên khai báo phương án tương đương; không tự dịch hoặc chuyển pinyin sang chữ Hán để chấm.
 
 MVP hỗ trợ yêu cầu điền chữ Hán hoặc pinyin bằng loại câu/input profile rõ; không suy ra từ câu học sinh nhập. Câu thiếu đáp án, choice có lựa chọn trùng hoặc câu chưa được xác nhận ở revision hiện tại bị chặn xuất bản. Sửa nội dung chấm làm mất review cũ. Điểm/đạt/trượt do server tính từ snapshot, feedback_policy không đổi.
 
