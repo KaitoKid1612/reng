@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
+import { toTestQuestions } from "../lib/assignment";
 import {
   createQuestionDraft,
   describeQuestionProblem,
@@ -45,6 +46,9 @@ test("teacher test questions explain the first problem before publishing", () =>
   assert.equal(describeQuestionProblem(relaxed), null);
   const input = toTestQuestionInput(relaxed);
   assert.deepEqual(input.type === "fill" ? input.answer : [], ["私", "わたし"]);
+  const annotated = { ...relaxed, acceptedText: "{私|わたし}" };
+  assert.match(describeQuestionProblem(annotated) ?? "", /không dùng furigana/);
+  assert.throws(() => toTestQuestions([toTestQuestionInput(annotated)]), /không dùng furigana/);
 });
 
 test("datetime inputs use Vietnam time independent of the device time zone", () => {

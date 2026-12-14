@@ -1,4 +1,9 @@
-import { testQuestionInputSchema, toTestQuestions } from "@/lib/assignment";
+import {
+  hasTypedAnswerFurigana,
+  testQuestionInputSchema,
+  toTestQuestions,
+  TYPED_ANSWER_FURIGANA_PROBLEM,
+} from "@/lib/assignment";
 import { describeMatchProblem, filledMatchRows } from "@/lib/match-pairs";
 import {
   describeOrderPiecesProblem,
@@ -154,6 +159,9 @@ export function describeQuestionProblem(draft: TestQuestionDraft) {
   } else if (input.type === "fill") {
     if (!input.answer.length) {
       return "Nhập ít nhất một đáp án được chấp nhận.";
+    }
+    if (hasTypedAnswerFurigana(input.answer)) {
+      return TYPED_ANSWER_FURIGANA_PROBLEM;
     }
     if (input.kanjiStrict && !input.answer.every((answer) => /\p{Script=Han}/u.test(answer))) {
       return "Đã bật kanji bắt buộc nên mọi đáp án phải chứa kanji.";

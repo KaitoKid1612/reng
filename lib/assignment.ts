@@ -8,7 +8,7 @@ import {
   parseTextAnswer,
   parseTokenOrder,
 } from "@/lib/grading/raw-answer";
-import { containsKanji } from "@/lib/japanese-text";
+import { containsKanji, listFuriganaMarks } from "@/lib/japanese-text";
 import { questionSchema } from "@/lib/lesson-schema";
 import {
   describeMatchPairs,
@@ -197,6 +197,13 @@ const pieceId = z
   .regex(/^[a-z0-9][a-z0-9-]*$/)
   .max(20);
 
+export const TYPED_ANSWER_FURIGANA_PROBLEM =
+  "Đáp án học viên gõ không dùng furigana. Chỉ ghi chữ cần gõ.";
+
+export function hasTypedAnswerFurigana(answers: readonly string[]) {
+  return answers.some((answer) => listFuriganaMarks(answer).length > 0);
+}
+
 export const testQuestionInputSchema = z.discriminatedUnion("type", [
   z
     .object({
@@ -215,7 +222,11 @@ export const testQuestionInputSchema = z.discriminatedUnion("type", [
       type: z.literal("fill"),
       passage: passageText,
       prompt: promptText,
-      answer: z.array(optionText).min(1).max(10),
+      answer: z
+        .array(optionText)
+        .min(1)
+        .max(10)
+        .refine((answers) => !hasTypedAnswerFurigana(answers), TYPED_ANSWER_FURIGANA_PROBLEM),
       inputMode: z.enum(INPUT_MODES),
       kanjiStrict: z.boolean(),
       explain: promptText,

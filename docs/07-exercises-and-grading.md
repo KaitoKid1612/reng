@@ -40,7 +40,7 @@ function normalizeAnswer(s: string): string {
 
 - Với câu cho phép cả hai cách viết, khai báo từng phương án, chẳng hạn `行きます` và `いきます`. Với ngân hàng nhập từ Sheet, kiểm tra cột **Chấp nhận thêm**. Công cụ nhập nhận phương án cách nhau bằng xuống dòng, dấu `|` hoặc dấu `/` có khoảng trắng hai bên.
 - Công cụ nhập Sheet suy ra `kanjiStrict` chỉ từ cụm chữ “viết kanji”. Vì vậy một đề như “không cần viết kanji” cũng có thể bị đánh dấu bắt buộc hoặc khiến lượt nhập bị từ chối nếu cột đáp án có kana. Cần kiểm tra cờ và danh sách đáp án của câu trước khi giao bài.
-- Ghi đáp án bằng chữ học viên cần gõ. Furigana dạng `{学校|がっこう}` dùng cho phần đề và giải thích. Trình soạn bài luyện kiểm tra quy tắc này khi xuất bản. Luồng soạn câu kiểm tra riêng hiện vẫn có thể lưu furigana trong đáp án gõ, khiến phần hiển thị đọc như `学校` trong khi bộ chấm so khớp chuỗi chứa cả dấu ngoặc và cách đọc.
+- Ghi đáp án bằng chữ học viên cần gõ. Furigana dạng `{学校|がっこう}` dùng cho phần đề và giải thích. Trình soạn bài luyện kiểm tra quy tắc này khi xuất bản. Luồng soạn câu kiểm tra riêng chặn furigana trong đáp án gõ ở cả bước Xem lại và xác thực phía server. Với câu đã giao từ trước có khóa dạng này, cần kiểm tra chính bài đó.
 
 ### Giáo viên chấp nhận đáp án tương đương (migration 202611030001)
 
