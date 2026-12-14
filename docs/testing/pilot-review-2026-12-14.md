@@ -80,3 +80,12 @@ Các màn đã đo không tràn ngang ở 390 px. Vấn đề tập trung ở vi
 Đối chiếu mã nguồn cũng thấy trang Giao bài đã có danh sách phiên bản được ghim nhưng vẫn truy vấn lại bản ghim và tải câu hỏi của từng bài, ngay trước khi giáo viên chọn bài. Đây là chi phí theo số bài nguồn. Số đo trên chỉ dùng một bài nguồn và chưa đo độ trễ khi lớp đã ghim cả giáo trình.
 
 Chạy Playwright trên Supabase local tại cổng web 3218, đạt 6/6 trong `minna-teaching.spec.ts` và `answer-variants.spec.ts`. Kịch bản bao gồm soạn bài Minna 11, trình chiếu, ghim bài, giao luyện, học viên vào lớp và nộp, giáo viên xem kết quả và duyệt phương án tương đương. Dùng tài khoản sinh riêng cho từng lượt kiểm thử và bỏ bước đặt lại tài khoản giáo viên mặc định.
+
+
+## Điều chỉnh trang chi tiết và khóa đáp án
+
+Trang chỉ dựng câu trả lời của bài đang chọn, tối đa 10 câu mỗi trang và giữ số thứ tự gốc. Bộ lọc giữ bài hoặc ngày đang xem, kể cả khi số câu khớp bằng 0. Liên kết từ lịch luyện ngày và bảng điểm JLPT mở bài tương ứng. Danh sách vẫn hiện số câu sai từ lượt mới nhất và gập các bài cũ.
+
+Câu kiểm tra riêng từ chối khóa đáp án có furigana tại form và schema xuất bản. Phép thử xác nhận khóa kanji và hiragana khai báo riêng vẫn dùng được.
+
+Đo lại trên cùng cấu hình 12 bài nộp, mỗi bài 30 câu sai. Trang lọc Sai ở 390 px giảm từ khoảng 131.400 px xuống 5.300 px, từ 360 xuống 10 dòng câu trả lời. Trang 2 giữ bộ lọc và bắt đầu ở câu 11. `npm run check` đạt 666/666, E2E không dịch vụ đạt 49/49. Sáu ca Supabase local trong `minna-teaching.spec.ts` và `answer-variants.spec.ts` đạt 6/6 trên bản cuối.

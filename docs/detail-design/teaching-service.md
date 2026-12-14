@@ -675,3 +675,10 @@ Xem [slide engine](../05-slide-engine.md#mã-qr-trên-slide--đã-làm-18112026)
   - Phần dưới sàn dùng `.score-below` (`--wrong`, đậm, trong `app/styles/teach.css`) kèm chữ "dưới sàn".
   - Kết quả dùng `describeJlptOutcome` như bảng lịch sử của học viên.
 - **Test:** `tests/jlpt-class.test.ts`.
+
+
+## Chọn bài trong trang chi tiết học viên
+
+Trang nhận `assignment` hoặc `day` để chọn bài trong phạm vi lớp đã kiểm tra quyền. `outcome` lọc câu của bài đang chọn, `page` chọn nhóm 10 câu sau khi lọc. Nếu không chọn, trang mở bài đã nộp mới nhất trong danh sách theo thứ tự bài giao. Các liên kết của lịch luyện ngày và lịch sử JLPT dẫn thẳng tới bài đã chọn.
+
+Server lấy trạng thái đúng/sai của lượt nộp gần nhất mỗi bài để hiện số câu sai. Chỉ tải nội dung trả lời đầy đủ của bài đang xem và các đề thi thử đã nộp cần tính phiếu điểm. Phương án duyệt vẫn đi qua quyền giáo viên và cập nhật kết quả của bài tương ứng.

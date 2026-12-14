@@ -26,12 +26,18 @@ async function newAccount(browser: Browser, suffix: string, teacher: boolean) {
   return { page, id };
 }
 
-async function answerPractice(page: Page, code: string, classId: string, answer: string) {
+async function answerPractice(
+  page: Page,
+  code: string,
+  classId: string,
+  answer: string,
+  title = `Luyện cảm ơn ${RUN_ID}`,
+) {
   await page.goto("/join-class");
   await page.getByLabel("Mã lớp", { exact: true }).fill(code);
   await page.getByRole("button", { name: "Vào lớp", exact: true }).click();
   await page.waitForURL(`**/classes/${classId}`);
-  await page.getByRole("link", { name: `Luyện cảm ơn ${RUN_ID}`, exact: true }).click();
+  await page.getByRole("link", { name: title, exact: true }).click();
   await page.getByRole("button", { name: "Bắt đầu làm bài", exact: true }).click();
   await page.getByLabel(PROMPT).fill(answer);
   await expect(page.locator(".save-status")).toContainText("Đã lưu", { timeout: 10_000 });
@@ -115,7 +121,19 @@ test("a teacher accepts an equivalent answer and every matching learner gets the
     await answerPractice(anna.page, code, classId, "ありがとう");
     const binhResults = await answerPractice(binh.page, code, classId, "ありがとう。");
 
+    const otherTitle = `Luyện thêm ${RUN_ID}`;
+    expect((await publishPractice(otherTitle)).error).toBeNull();
+    await answerPractice(anna.page, code, classId, "どうも", otherTitle);
+
     await owner.page.goto(`/teach/classes/${classId}/students/${anna.id}`);
+    await owner.page.getByRole("link", { name: `Luyện cảm ơn ${RUN_ID}`, exact: true }).click();
+    const selectedAssignment = owner.page.locator(".student-assignment summary");
+    await expect(selectedAssignment).toContainText(`Luyện cảm ơn ${RUN_ID}`);
+    const outcome = owner.page.getByRole("navigation", { name: "Lọc câu theo kết quả" });
+    await outcome.getByRole("link", { name: "Sai 1" }).click();
+    await expect(owner.page.locator(".result-row")).toHaveCount(1);
+    await expect(selectedAssignment).toContainText(`Luyện cảm ơn ${RUN_ID}`);
+    await outcome.getByRole("link", { name: "Tất cả 1" }).click();
     await owner.page
       .getByRole("button", { name: "Chấp nhận câu trả lời này, câu 1", exact: true })
       .click();

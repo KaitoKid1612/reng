@@ -1,51 +1,46 @@
 import { cache } from "react";
 import Link from "next/link";
 
-import {
-  describeAssignmentKind,
-  describeDue,
-  inSentence,
-} from "@/components/classroom/assignment-labels";
-import { PassageDetails } from "@/components/classroom/passage-details";
 import { JlptHistory } from "@/components/classroom/jlpt-history";
 import { DailyDayChips } from "@/components/daily-history/daily-day-chips";
 import { DailyScoreChart } from "@/components/daily-history/daily-score-chart";
 import { DailyStatTiles } from "@/components/daily-history/daily-stat-tiles";
-import { FuriganaText } from "@/components/lessons/japanese-text";
-import { AcceptAnswerForm, AcceptNoticeArea } from "@/components/teach/accept-answer-form";
+import { AcceptNoticeArea } from "@/components/teach/accept-answer-form";
 import { RemoveStudentButton } from "@/components/teach/remove-student-button";
-import { OutcomeFilter } from "@/components/ui/outcome-filter";
 import {
-  ANSWER_OUTCOME_LABELS,
-  countOutcomes,
-  matchesOutcome,
-  numberAnswers,
-  parseAnswerOutcome,
-} from "@/lib/answer-outcome";
-import { isTypedQuestion } from "@/lib/answer-variants";
-import { answerLang, isHandedInAtDeadline } from "@/lib/assignment";
+  describeRowScore,
+  StudentAssignmentAnswers,
+} from "@/components/teach/student-assignment-answers";
+import { parseAnswerOutcome } from "@/lib/answer-outcome";
 import { LEARNER_LABELS } from "@/lib/class-report";
 import { formatDecimal, formatPercent } from "@/lib/grading/grade";
 import { summarizeJlptHistory } from "@/lib/jlpt-history";
 import { getCurrentAccount, requireTeacher } from "@/lib/server/account";
 import { loadOrNotFound } from "@/lib/server/pages";
 import { getStudentDetail } from "@/lib/server/reports";
-import { formatStudyDateTime, toStudyDay } from "@/lib/study-days";
+import { toStudyDay } from "@/lib/study-days";
 
 import type { DailyDay } from "@/lib/daily-history";
 import type { Metadata } from "next";
 
+const RECENT_ASSIGNMENTS = 8;
+
 // Request-scoped, so the tab title and the page share one read.
-const loadDetail = cache((teacherId: string, id: string, uid: string) =>
-  getStudentDetail(teacherId, id, uid, new Date()),
+const loadDetail = cache(
+  (teacherId: string, id: string, uid: string, assignmentId?: string, day?: string) =>
+    getStudentDetail(teacherId, id, uid, new Date(), assignmentId, day),
 );
 
-export async function generateMetadata({ params }: StudentDetailPageProps): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+  searchParams,
+}: StudentDetailPageProps): Promise<Metadata> {
   const { id, uid } = await params;
   const account = await getCurrentAccount();
   if (account?.role === "teacher") {
     try {
-      const detail = await loadDetail(account.id, id, uid);
+      const { assignment, day } = await searchParams;
+      const detail = await loadDetail(account.id, id, uid, assignment, day);
       return {
         title: `${detail.member.full_name || detail.member.email} · ${detail.classRow.name}`,
       };
@@ -56,43 +51,29 @@ export async function generateMetadata({ params }: StudentDetailPageProps): Prom
   return { title: "Chi tiết học viên" };
 }
 
-// An attempt the morning job handed in at the deadline says so, so the teacher does not read
-// a half-finished attempt as the learner's own submission.
-function describeRowScore(percent: number | null, examTotal: number | null | undefined) {
-  if (examTotal !== undefined && examTotal !== null) {
-    return `, ${examTotal}/180 (ước tính)`;
-  }
-  return percent !== null ? `, ${formatPercent(percent)}` : "";
-}
-
-function describeSubmittedAt(submittedAt: string, isLate: boolean | null, dueAt: string | null) {
-  if (isHandedInAtDeadline(submittedAt, dueAt)) {
-    return `, Reng tự nộp lúc hết hạn ${formatStudyDateTime(submittedAt)} (học viên chưa bấm Nộp)`;
-  }
-  return `, nộp lúc ${formatStudyDateTime(submittedAt)}${isLate ? " (muộn)" : ""}`;
-}
-
 interface StudentDetailPageProps {
   params: Promise<{ id: string; uid: string }>;
-  searchParams: Promise<{ outcome?: string; day?: string | string[] }>;
+  searchParams: Promise<{ outcome?: string; day?: string; assignment?: string; page?: string }>;
 }
 
 export default async function StudentDetailPage({ params, searchParams }: StudentDetailPageProps) {
   const { id, uid } = await params;
   const query = await searchParams;
   const outcome = parseAnswerOutcome(query.outcome);
+  const requestedPage = query.page && /^[1-9]\d*$/.test(query.page) ? Number(query.page) : 1;
   const path = `/teach/classes/${id}/students/${uid}`;
   const account = await requireTeacher(path);
   const now = new Date();
-  const detail = await loadOrNotFound(loadDetail(account.id, id, uid));
-  const selectedDay = detail.dailyDays.find((day) => day.date === query.day);
-  // Without a filter only the chosen day's assignment, or else the newest graded one, is open;
-  // with a filter every assignment that has matching answers opens so they read in one pass.
-  const openIndex = selectedDay
-    ? detail.rows.findIndex((row) => row.assignment.id === selectedDay.assignmentId)
-    : detail.rows.findIndex((row) => row.items.length > 0);
-  // A day opens its assignment below, where the answers already are.
-  const hrefForDay = (day: DailyDay) => `${path}?day=${day.date}#assignment-${day.assignmentId}`;
+  const detail = await loadOrNotFound(loadDetail(account.id, id, uid, query.assignment, query.day));
+  const { selectedDay, selectedId } = detail;
+  const selectedRow = detail.rows.find((row) => row.assignment.id === selectedId);
+  const assignmentHref = (assignmentId: string) => `${path}?assignment=${assignmentId}`;
+  const hrefForDay = (day: DailyDay) => `${path}?day=${day.date}#selected-student-assignment`;
+  const selectedPath = selectedId ? assignmentHref(selectedId) : path;
+  const filterPath =
+    selectedDay && selectedDay.assignmentId === selectedId
+      ? `${path}?day=${selectedDay.date}`
+      : selectedPath;
   // The teacher sees each handed-in mock exam at once, like the answers below.
   const jlptHistory = summarizeJlptHistory(
     detail.rows.flatMap(({ assignment, latest, items }) =>
@@ -113,6 +94,24 @@ export default async function StudentDetailPage({ params, searchParams }: Studen
   const examTotals = new Map(
     jlptHistory.map((entry) => [entry.assignmentId, entry.estimate?.total ?? null]),
   );
+  const assignmentLinks = detail.rows.map((row) => {
+    const counts = row.counts;
+    return (
+      <li key={row.assignment.id}>
+        <Link
+          href={`${assignmentHref(row.assignment.id)}#selected-student-assignment`}
+          aria-current={row.assignment.id === selectedId ? "true" : undefined}
+          prefetch={false}
+        >
+          {row.assignment.title}
+        </Link>
+        <span className="item-meta">
+          {row.latest ? `${counts.wrong} sai / ${counts.all} câu` : "chưa nộp"}
+          {describeRowScore(row.percent, examTotals.get(row.assignment.id))}
+        </span>
+      </li>
+    );
+  });
   return (
     <>
       <div className="page-heading">
@@ -156,108 +155,35 @@ export default async function StudentDetailPage({ params, searchParams }: Studen
       {jlptHistory.length > 0 && (
         <JlptHistory
           entries={jlptHistory}
-          hrefFor={(entry) => `#assignment-${entry.assignmentId}`}
+          hrefFor={(entry) => `${assignmentHref(entry.assignmentId)}#selected-student-assignment`}
           now={now}
         />
       )}
       <section className="section-block" aria-labelledby="student-answers">
         <h2 id="student-answers">Bài đã giao và câu trả lời</h2>
         <AcceptNoticeArea>
-          <OutcomeFilter
-            path={path}
-            outcome={outcome}
-            counts={countOutcomes(detail.rows.flatMap((row) => row.items))}
-          />
-          <p className="small muted">Bộ lọc áp dụng cho mọi bài, chỉ tính lượt nộp mới nhất.</p>
-          {detail.rows.map((row, rowIndex) => {
-            const counts = countOutcomes(row.items);
-            const visible = numberAnswers(row.items).filter(({ item }) =>
-              matchesOutcome(item.isCorrect, outcome),
-            );
-            return (
-              <details
-                key={row.assignment.id}
-                id={`assignment-${row.assignment.id}`}
-                className="collapse-card student-assignment"
-                open={outcome ? visible.length > 0 : rowIndex === openIndex}
-              >
-                <summary>
-                  <span>{row.assignment.title}</span>
-                  <span className="item-meta">
-                    {row.items.length ? `${counts.wrong} sai / ${counts.all} câu` : "chưa nộp"}
-                  </span>
-                </summary>
-                <div className="student-assignment-body">
-                  <p className="item-meta">
-                    {describeAssignmentKind(row.assignment)},{" "}
-                    {inSentence(describeDue(row.assignment.dueAt))}, {row.attemptCount} lượt
-                    {row.latest?.submittedAt
-                      ? describeSubmittedAt(
-                          row.latest.submittedAt,
-                          row.latest.isLate,
-                          row.assignment.dueAt,
-                        )
-                      : ", chưa nộp"}
-                    {describeRowScore(row.percent, examTotals.get(row.assignment.id))}
-                  </p>
-                  <p className="small">
-                    <Link href={`/teach/assignments/${row.assignment.id}`}>
-                      Đề sai hoặc khó đọc? Sửa lỗi hiển thị bài này
-                    </Link>
-                  </p>
-                  {outcome && row.items.length > 0 && !visible.length && (
-                    <p className="muted">
-                      Không có câu {ANSWER_OUTCOME_LABELS[outcome].toLowerCase()} trong bài này.
-                    </p>
-                  )}
-                  {visible.map(({ item, number }) => (
-                    <div key={item.view.id} className="result-row" data-correct={item.isCorrect}>
-                      <p className="result-row-meta">
-                        <span
-                          className={`status-badge ${item.isCorrect ? "status-correct" : "status-wrong"}`}
-                        >
-                          {item.isCorrect ? "Đúng" : "Sai"}
-                        </span>{" "}
-                        Câu {number}
-                        {item.listenCount !== null && ` · nghe ${item.listenCount} lần`}
-                      </p>
-                      <PassageDetails passage={item.view.passage} lang={item.view.lang} />
-                      <p lang={item.view.lang} className="result-row-prompt">
-                        <FuriganaText text={item.view.prompt} />
-                      </p>
-                      <p>
-                        Trả lời:{" "}
-                        {/* Red like the learner's own results page, apart from the key below. */}
-                        <strong
-                          lang={answerLang(item.view)}
-                          className={item.isCorrect ? undefined : "answer-wrong"}
-                        >
-                          {item.answerText ? <FuriganaText text={item.answerText} /> : "(bỏ trống)"}
-                        </strong>
-                      </p>
-                      {!item.isCorrect && (
-                        <p>
-                          Đáp án:{" "}
-                          <strong lang={answerLang(item.view)}>
-                            <FuriganaText text={item.correctText} />
-                          </strong>
-                        </p>
-                      )}
-                      {!item.isCorrect && item.answerText && isTypedQuestion(item.view) && (
-                        <AcceptAnswerForm
-                          classId={detail.classRow.id}
-                          studentId={uid}
-                          assignmentId={row.assignment.id}
-                          questionId={item.view.id}
-                          questionNumber={number}
-                        />
-                      )}
-                    </div>
-                  ))}
-                </div>
-              </details>
-            );
-          })}
+          {detail.rows.length === 0 && <p className="muted">Chưa có bài được giao.</p>}
+          {assignmentLinks.length > 0 && (
+            <ul className="item-list">{assignmentLinks.slice(0, RECENT_ASSIGNMENTS)}</ul>
+          )}
+          {assignmentLinks.length > RECENT_ASSIGNMENTS && (
+            <details className="older-assignments">
+              <summary>Bài cũ hơn ({assignmentLinks.length - RECENT_ASSIGNMENTS})</summary>
+              <ul className="item-list">{assignmentLinks.slice(RECENT_ASSIGNMENTS)}</ul>
+            </details>
+          )}
+          {selectedRow && (
+            <StudentAssignmentAnswers
+              key={selectedRow.assignment.id}
+              row={selectedRow}
+              classId={detail.classRow.id}
+              studentId={uid}
+              examTotal={examTotals.get(selectedRow.assignment.id)}
+              outcome={outcome}
+              filterPath={filterPath}
+              requestedPage={requestedPage}
+            />
+          )}
         </AcceptNoticeArea>
       </section>
       {!detail.classRow.self_study && (

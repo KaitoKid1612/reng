@@ -2,6 +2,7 @@ import "server-only";
 
 import { z } from "zod";
 
+import { countOutcomes } from "@/lib/answer-outcome";
 import { latestSubmittedAttempt } from "@/lib/assignment";
 import {
   buildMemberReport,
@@ -268,6 +269,8 @@ export async function getStudentDetail(
   classId: string,
   studentId: string,
   now: Date,
+  assignmentId?: string,
+  day?: string,
 ) {
   const classRow = await getTeacherClass(teacherId, classId);
   const roster = await loadRoster(classId);
@@ -301,11 +304,6 @@ export async function getStudentDetail(
       latestSubmittedAttempt(attempts.filter((attempt) => attempt.assignmentId === assignment.id)),
     ]),
   );
-  const resultItems = await loadAttemptsResultItems(
-    [...latestOf].flatMap(([assignmentId, attempt]) =>
-      attempt ? [{ submissionId: attempt.id, assignmentId }] : [],
-    ),
-  );
   const rows = assignedWork.map((assignment) => {
     const latestAttempt = latestOf.get(assignment.id) ?? null;
     return {
@@ -316,7 +314,6 @@ export async function getStudentDetail(
         latestAttempt && latestAttempt.score !== null && latestAttempt.maxScore
           ? toPercent(latestAttempt.score, latestAttempt.maxScore)
           : null,
-      items: latestAttempt ? (resultItems.get(latestAttempt.id) ?? []) : [],
     };
   });
   const latest = selectLatestSubmissions(
@@ -378,5 +375,53 @@ export async function getStudentDetail(
     toStudyDay(member.joined_at),
     toStudyDay(member.left_at ?? now),
   );
-  return { classRow, member, hasLeft: member.left_at !== null, report, rows, dailyDays };
+  const selectedDay = dailyDays.find((entry) => entry.date === day);
+  const selectedId =
+    rows.find((row) => row.assignment.id === (assignmentId ?? selectedDay?.assignmentId))
+      ?.assignment.id ??
+    rows.find((row) => row.latest)?.assignment.id ??
+    rows[0]?.assignment.id;
+  const service = createServiceClient();
+  const [resultItems, outcomes] = await Promise.all([
+    loadAttemptsResultItems(
+      rows.flatMap(({ assignment, latest }) =>
+        latest && (assignment.id === selectedId || assignment.exam)
+          ? [{ submissionId: latest.id, assignmentId: assignment.id }]
+          : [],
+      ),
+    ),
+    selectEveryPageIn(
+      rows.flatMap(({ latest }) => (latest ? [latest.id] : [])),
+      (chunk, from, to) =>
+        service
+          .from("answers")
+          .select("submission_id, is_correct")
+          .in("submission_id", chunk)
+          .order("submission_id")
+          .order("question_id")
+          .range(from, to),
+      z.object({ submission_id: z.uuid(), is_correct: z.boolean() }),
+    ),
+  ]);
+  const outcomesBySubmission = Map.groupBy(outcomes, (answer) => answer.submission_id);
+  return {
+    classRow,
+    member,
+    hasLeft: member.left_at !== null,
+    report,
+    rows: rows.map((row) => ({
+      ...row,
+      items: row.latest ? (resultItems.get(row.latest.id) ?? []) : [],
+      counts: countOutcomes(
+        row.latest
+          ? (outcomesBySubmission.get(row.latest.id) ?? []).map((answer) => ({
+              isCorrect: answer.is_correct,
+            }))
+          : [],
+      ),
+    })),
+    dailyDays,
+    selectedDay,
+    selectedId,
+  };
 }
