@@ -62,3 +62,21 @@ Các ca trên bổ sung vấn đề giữ snapshot cũ của Sổ lỗi đã ghi
 
 - **Ca từng ảnh hưởng đến điểm thật.** Chạy bộ chấm hiện tại trên 14 cặp câu trả lời và khóa đáp án lưu trong migration sửa bài N5 ngày 01/11. Cả 14 đều sai với khóa cũ và đúng khi ghép phương án đã duyệt. Riêng câu 42 có khóa viết `7じ` hoặc `七時`, trong khi người học dùng `しちじ`. Bộ chấm dựa vào khóa lưu nên câu trả lời cần phương án tương đương. Đây là một trong 14 câu đã được xử lý và ghi nhận điểm từ 23/60 lên 37/60 trong [biên bản sửa điểm](grading-correction-2026-11-02.md). Đối chiếu này chỉ dùng dữ liệu lịch sử đã ghi trong repo.
 - **Giới hạn của thông báo sau khi duyệt đáp án.** Trên PGlite, đổi chữ của câu trong một bài luyện đã giao bằng RPC sửa hiển thị, rồi chấp nhận thêm phương án từ lượt nộp. Lượt nộp được cộng điểm và bản chụp bài đó có phương án mới. Giao bài luyện mới từ cùng bản ngân hàng thì phương án vắng mặt, dù giao diện báo các bài luyện sau cũng chấp nhận. RPC chấp nhận lưu `prompt` đã sửa trên bài giao, còn bài luyện sau tìm theo `prompt` trong ngân hàng. Kết quả vẫn xảy ra khi chỉ thêm furigana, giữ nguyên chữ đề. Phương án từng duyệt trước khi sửa chữ vẫn xuất hiện ở bài giao sau.
+
+## Rà soát luồng và độ dài trang
+
+Đo bằng Chromium trên Supabase local với lớp thử có một giáo viên, một học viên và 14 bài luyện. Trong đó 12 bài đã nộp, mỗi bài 30 câu sai để kiểm tra tình huống lọc hàng loạt. Kích thước màn hình điện thoại là 390 × 844 px. Số đo là chiều cao toàn trang, đã làm tròn.
+
+| Màn hình | Kết quả | Nguyên nhân hoặc hành vi quan trọng |
+|---|---:|---|
+| Chi tiết học viên, vừa mở | 12.600 px | Một bài mở sẵn, nhưng server tải các lượt nộp mới nhất của tất cả bài và dựng đủ 360 dòng kết quả. |
+| Chi tiết học viên, lọc Sai | 131.400 px | Cả 12 bài có câu sai cùng mở. Trên desktop 1440 × 900 px vẫn dài khoảng 100.000 px. |
+| Quản lý lớp giáo viên | 8.300 px | 10 mục cùng trang. Bài đã giao bắt đầu khoảng pixel 3.560. Mục lục dính đầu trang giúp nhảy mục, còn bảng báo cáo, lịch, nhật ký và cài đặt cùng kéo dài trang. |
+| Giao bài | 6.000 px | Cùng trang có quản lý nội dung lớp, giao bài và thi thử JLPT. Nút Giao bài từ trang lớp đã nhảy thẳng đến form; đánh giá chiều dài tính cả ba khối. |
+| Trang lớp, làm bài, kết quả của học viên | Khoảng 1.900 / 1.100 / 1.500 px | Bài cần làm ở gần đầu. Trang làm bài và kết quả mặc định hiển thị từng câu, giúp giới hạn chiều dài trong fixture 30 câu. |
+
+Các màn đã đo không tràn ngang ở 390 px. Vấn đề tập trung ở việc mở và tải quá nhiều kết quả cùng lúc phía giáo viên. Cấu trúc hợp lý cho trang chi tiết học viên là xem danh sách bài với điểm và số câu sai, rồi mở một bài để đọc câu trả lời. Bộ lọc đúng/sai có thể dùng trên một bài đang mở hoặc lọc danh sách bài theo số câu khớp. Tải kết quả của bài được chọn sẽ xử lý cả độ dài và lượng dữ liệu. Trang quản lý lớp và trang giao bài cần giữ các liên kết thẳng đến tác vụ nếu tổ chức lại nội dung.
+
+Đối chiếu mã nguồn cũng thấy trang Giao bài đã có danh sách phiên bản được ghim nhưng vẫn truy vấn lại bản ghim và tải câu hỏi của từng bài, ngay trước khi giáo viên chọn bài. Đây là chi phí theo số bài nguồn. Số đo trên chỉ dùng một bài nguồn và chưa đo độ trễ khi lớp đã ghim cả giáo trình.
+
+Chạy Playwright trên Supabase local tại cổng web 3218, đạt 6/6 trong `minna-teaching.spec.ts` và `answer-variants.spec.ts`. Kịch bản bao gồm soạn bài Minna 11, trình chiếu, ghim bài, giao luyện, học viên vào lớp và nộp, giáo viên xem kết quả và duyệt phương án tương đương. Dùng tài khoản sinh riêng cho từng lượt kiểm thử và bỏ bước đặt lại tài khoản giáo viên mặc định.
