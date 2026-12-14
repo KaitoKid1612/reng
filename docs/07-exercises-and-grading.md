@@ -55,6 +55,7 @@ function normalizeAnswer(s: string): string {
   - đóng thẻ sổ lỗi khi không còn lượt nào sai câu đó;
   - ghi `audit_events` (`answer.variant_accepted`).
 - Bài luyện tập ghi đáp án vào `answer_variants` (theo bài học + câu + đề). `publish_assignment` gộp các đáp án này vào bản chụp của mọi bài luyện sau, kể cả bài hằng ngày. Khi câu đổi chữ trong trường `prompt`, bản sau bỏ qua phương án đó. Nếu chỉ thay đáp án gốc và giữ cùng mã câu lẫn `prompt`, phương án đã duyệt vẫn đi vào bản mới. Câu kiểm tra riêng chỉ chấm lại trong bài kiểm tra đó.
+- Nếu giáo viên sửa chữ đề trên bài đã giao rồi mới chấp nhận một phương án, hệ thống lưu phương án theo đề đã sửa của bài đó. Bài luyện mới lấy đề từ ngân hàng nên có thể thiếu phương án vừa duyệt, dù giao diện báo sẽ áp dụng cho bài luyện sau. Xem [ca tái hiện](testing/pilot-review-2026-12-14.md#đối-chiếu-lần-năm).
 - Lịch sử chấm vẫn bất biến. Trigger chỉ cho đổi đúng các trường trên (thêm đáp án vào bản chụp, câu sai thành đúng, điểm và kết quả đạt), và chỉ trong transaction đã bật `reng.regrade`. Mọi thay đổi khác vẫn bị chặn như trước.
 - Với bài cũ, vào **Giảng dạy → Lớp → Học viên**, mở bài đã nộp và tìm câu sai. Nếu đề cho phép kana, chọn **Chấp nhận câu trả lời này** trên câu trả lời hợp lệ. Xuất bản lại bài nguồn chỉ thay đổi nội dung dùng cho bài giao sau.
 - Nếu lượt nộp đã được máy chủ tính điểm trước khi phương án mới có hiệu lực nhưng lưu sau thao tác duyệt, lượt đó có thể giữ kết quả cũ. Xem [ca tái hiện](testing/pilot-review-2026-12-14.md#đối-chiếu-lần-ba).
