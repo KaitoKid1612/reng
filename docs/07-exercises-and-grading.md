@@ -48,9 +48,10 @@ function normalizeAnswer(s: string): string {
   - tính lại `score`/`passed` theo cùng công thức lúc nộp;
   - đóng thẻ sổ lỗi khi không còn lượt nào sai câu đó;
   - ghi `audit_events` (`answer.variant_accepted`).
-- Bài luyện tập ghi đáp án vào `answer_variants` (theo bài học + câu + đề). `publish_assignment` gộp các đáp án này vào bản chụp của mọi bài luyện sau, kể cả bài hằng ngày. Nếu đề câu hỏi đã đổi ở phiên bản sau thì không gộp. Câu kiểm tra riêng chỉ chấm lại trong bài kiểm tra đó.
+- Bài luyện tập ghi đáp án vào `answer_variants` (theo bài học + câu + đề). `publish_assignment` gộp các đáp án này vào bản chụp của mọi bài luyện sau, kể cả bài hằng ngày. Khi câu đổi chữ trong trường `prompt`, bản sau bỏ qua phương án đó. Nếu chỉ thay đáp án gốc và giữ cùng mã câu lẫn `prompt`, phương án đã duyệt vẫn đi vào bản mới. Câu kiểm tra riêng chỉ chấm lại trong bài kiểm tra đó.
 - Lịch sử chấm vẫn bất biến. Trigger chỉ cho đổi đúng các trường trên (thêm đáp án vào bản chụp, câu sai thành đúng, điểm và kết quả đạt), và chỉ trong transaction đã bật `reng.regrade`. Mọi thay đổi khác vẫn bị chặn như trước.
 - Với bài cũ, vào **Giảng dạy → Lớp → Học viên**, mở bài đã nộp và tìm câu sai. Nếu đề cho phép kana, chọn **Chấp nhận câu trả lời này** trên câu trả lời hợp lệ. Xuất bản lại bài nguồn chỉ thay đổi nội dung dùng cho bài giao sau.
+- Nếu lượt nộp đã được máy chủ tính điểm trước khi phương án mới có hiệu lực nhưng lưu sau thao tác duyệt, lượt đó có thể giữ kết quả cũ. Xem [ca tái hiện](testing/pilot-review-2026-12-14.md#đối-chiếu-lần-ba).
 - Nếu câu được đánh dấu `kanjiStrict` nhầm, giáo viên có thể sửa bài nguồn để giao lại. Việc sửa quy tắc và chấm lại chính bài cũ cần xử lý riêng vì thao tác chấp nhận phương án từ chối chuỗi thiếu kanji.
 
 ## Bài luyện và bài kiểm tra

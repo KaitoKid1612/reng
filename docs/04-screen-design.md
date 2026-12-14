@@ -1,6 +1,6 @@
 # Thiết kế màn hình
 
-Danh sách S/T giai đoạn 1–5 bên dưới là nền Nhật. Màn hình ưu tiên dịch vụ Việt–Trung là SV01–SV07 trong [BD dịch vụ](basic-design/teaching-service.md): đăng ký giáo viên → lớp → soạn theo mẫu → dạy/giao → theo dõi. Wizard soạn bài Việt–Trung năm bước đã có (`/teach/lessons/new`, `components/teaching/`); màn hình nhập scan vẫn là dự kiến, chưa có trong code.
+Danh sách S/T gồm các màn hình nền Nhật và màn hình lớp học dùng trong pilot. Các màn hình SV trong [BD dịch vụ](basic-design/teaching-service.md) mô tả luồng đăng ký giáo viên, tạo lớp, soạn theo mẫu, giao bài và theo dõi. Wizard soạn bài Việt–Trung năm bước đã có (`/teach/lessons/new`, `components/teaching/`); màn hình nhập scan vẫn là dự kiến, chưa có trong code.
 
 Route mới dùng tiếng Anh. Hai URL đã phục vụ trước đây `/kana/luyen` và `/nguon-du-lieu` redirect 308 sang `/kana/practice` và `/sources`; query được giữ. Các màn hình chưa triển khai bên dưới dùng tên tiếng Anh làm baseline.
 

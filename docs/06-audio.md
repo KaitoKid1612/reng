@@ -2,7 +2,9 @@
 
 ## Phạm vi và trạng thái
 
-Hợp đồng dịch vụ Việt–Trung ngày 29/10/2026. Mã nguồn hiện tại có player/pipeline tiếng Nhật và script Azure/local/R2; audio Trung và tác vụ tạo/duyệt audio trên web chưa triển khai. Kết quả cũ ở [phase-1](testing/phase-1.md) và [phase-5](testing/phase-5.md) không chứng minh audio Trung đã đạt. Không dùng giá/quota cũ để chọn gói.
+Player hỗ trợ tiếng Nhật và tiếng Trung. Pipeline Azure/local/R2 có thể sinh audio bài Nhật và bài Việt–Trung. Luồng tạo và duyệt audio ngay trên web ở phần dưới vẫn là thiết kế. [Kiểm thử kana](testing/phase-1.md) và [kiểm thử vận hành](testing/phase-5.md) ghi phạm vi đã nghiệm thu theo từng mốc.
+
+Bản mã nguồn hiện tại có 208 mục kana và manifest kana chứa 0 MP3. Trang kana dùng giọng tiếng Nhật của thiết bị nếu có. Audio bài học và đề nghe dùng dữ liệu riêng.
 
 ## Luồng dành cho giáo viên
 

@@ -37,3 +37,16 @@ Cách xử lý bài cũ được ghi ở [quy tắc chấm](../07-exercises-and-
 - Nộp tay và nộp tự động đều gọi `gradeAttempt` trên snapshot bài giao. Ôn câu sai gọi `gradeQuestion` trên snapshot của bài gắn với thẻ. Những đường này cùng dùng quy tắc so khớp đáp án đã khai báo.
 - Đã tái hiện trên PGlite với migration của repo. Học viên gõ `いきます` trong nhiều bài luyện có cùng mã câu. Sau khi giáo viên chấp nhận phương án ở bài mới nhất, RPC sửa một lượt nộp và bổ sung phương án vào snapshot bài đó. Thẻ Sổ lỗi vẫn có `source_id` của bài cũ với đáp án duy nhất `行きます`, nên tiếp tục áp dụng đáp án cũ khi ôn. Đây là trường hợp khác với việc xem điểm bài mới vừa được chấm lại.
 - Đã đối chiếu BD Luyện đề với bộ cấu hình điểm trong mã nguồn. Tài liệu chấm điểm nay ghi N3, tách cấu trúc đề theo dạng câu khỏi số câu dự phòng và làm rõ phần nhập scan đang ở thiết kế.
+
+## Đối chiếu lần ba
+
+Hai ca dưới đây đã tái hiện bằng migration hiện tại trên PGlite.
+
+| Tình huống | Kết quả |
+|---|---|
+| Nộp bài đồng thời với duyệt đáp án | Bắt đầu lượt nộp và chuẩn bị kết quả chấm theo đáp án cũ. Cho giáo viên duyệt phương án trên một lượt đã nộp rồi mới gửi kết quả đã chuẩn bị vào `submit_attempt`. RPC nhận lượt nộp và lưu câu sai dù snapshot lúc đó đã nhận phương án. Revision của lượt nộp theo dõi bản nháp, nên sửa đáp án bài giao không làm thay đổi revision này. |
+| Thay đáp án gốc nhưng giữ nguyên đề | Sau khi duyệt thêm một phương án, xuất bản bản bài nguồn mới có cùng mã câu và `prompt` nhưng thay toàn bộ đáp án gốc. Bài luyện mới vẫn ghép phương án đã duyệt ở bản trước. Đổi `prompt` thì phương án cũ không đi theo. |
+
+Các ca trên bổ sung vấn đề giữ snapshot cũ của Sổ lỗi đã ghi ở lần hai. Lần này cũng sửa phần mở đầu của tài liệu yêu cầu, thiết kế màn hình và UI để thống nhất ưu tiên pilot Nhật. Kết quả là kiểm chứng cục bộ trên dữ liệu mô phỏng.
+
+`npm run validate:data` đạt cho 208 mục kana và danh mục 5 bài. Lệnh cũng báo manifest kana có 0 MP3. Nút Nghe của phần kana vì vậy phụ thuộc giọng tiếng Nhật trên thiết bị với bản dữ liệu trong repo. Audio bài học và đề nghe có manifest riêng. Đã cập nhật [tài liệu audio](../06-audio.md) về phạm vi này và pipeline Việt–Trung.

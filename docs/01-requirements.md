@@ -1,10 +1,10 @@
 # Yêu cầu
 
-Ngày rà soát: 29/10/2026. Nguồn yêu cầu hiện hành là mô hình dịch vụ ở 00 và các nhóm SERVICE/LANG/SHARE/AUTHOR/SCAN bên dưới. Các nhóm KANA/KANJI/JLPT là module Nhật đã có hoặc từng lên kế hoạch; không chặn MVP Việt–Trung. Mức ưu tiên khác mốc bàn giao; thứ tự lấy theo 09.
+Pilot hiện tại ưu tiên tiếng Nhật cho người Việt theo Minna no Nihongo. Yêu cầu cho nền tảng nhiều môn và luồng Việt–Trung nằm trong các nhóm SERVICE/LANG/SHARE/AUTHOR/SCAN. Các nhóm KANA/KANJI/JLPT áp dụng cho module Nhật. Mức ưu tiên và mốc bàn giao được mô tả trong [lộ trình](09-roadmap.md).
 
 Ký hiệu mức ưu tiên: **P0** là tính năng cốt lõi của sản phẩm, **P1** cần cho vận hành đầy đủ, **P2** mở rộng. Mốc giao cụ thể theo `09-roadmap.md`; bản chạy đầu tiên chỉ gồm nền và kana, không gom mọi P0 vào giai đoạn 1.
 
-Phạm vi dịch vụ cập nhật ngày 29/10/2026: nền tảng mở cho nhiều môn/ngôn ngữ, ưu tiên MVP dạy tiếng Trung cho người Việt (Việt–Trung); đăng ký giáo viên, lớp riêng, chia sẻ và nhập scan theo phần yêu cầu dịch vụ cuối file. Các mục kana/N5 bên dưới thuộc module tiếng Nhật; mức P0 của chúng không bắt buộc xuất hiện trong lớp tiếng Trung.
+Phần yêu cầu dịch vụ ghi cả chức năng đã có như đăng ký giáo viên, lớp riêng và chia sẻ học liệu, cùng phần nhập scan đang ở thiết kế. Xem [trạng thái triển khai](00-overview.md) và [đối chiếu pilot](testing/pilot-review-2026-12-14.md).
 
 ## Yêu cầu chức năng
 
