@@ -6,7 +6,14 @@ import { importDailySheet } from "../lib/daily-sheet-import";
 const KINDS = ["Ngữ pháp", "Từ vựng", "Kanji", "Tổng hợp"];
 
 // Fictional rows laid out like the teacher's sheet: title rows, then the header row.
-function sheet(options: { answeredRow?: number; missingKey?: string } = {}) {
+function sheet(
+  options: {
+    answeredRow?: number;
+    missingKey?: string;
+    history?: unknown[][];
+    keys?: unknown[][];
+  } = {},
+) {
   const todayIds = Array.from({ length: 60 }, (_, index) => `T-${index + 1}`);
   const today: unknown[][] = [
     ["Bài hôm nay"],
@@ -35,6 +42,7 @@ function sheet(options: { answeredRow?: number; missingKey?: string } = {}) {
     ["2026-10-29", "Bài 2", 2, "H-3", "Kanji", "Đọc 学校", "", "", ""],
     // Already in today's set.
     ["2026-10-29", "Bài 2", 3, "T-1", "Ngữ pháp", "Câu hỏi tự soạn 1", "", "", ""],
+    ...(options.history ?? []),
   ];
   const keys: unknown[][] = [
     ["Đáp án"],
@@ -45,6 +53,7 @@ function sheet(options: { answeredRow?: number; missingKey?: string } = {}) {
       .map((id) => [id, "Bài 1", "がっこう", "学校 / ガッコウ"]),
     ["H-1", "Bài 1", "thứ hai", ""],
     ["H-2", "Bài 2", "は", ""],
+    ...(options.keys ?? []),
   ];
   return { today, history, keys };
 }
@@ -117,4 +126,40 @@ test("question IDs match across tabs whatever their letter case, and a class get
   assert.equal(new Set(ids).size, ids.length, "no question appears twice");
   assert.ok(ids.includes("h-1"));
   assert.equal(result.draft.id, "n4-sheet-review-bank-ac4b473b");
+});
+
+test("only a prompt that asks for kanji, with kanji in every answer, makes a question kanji-strict", () => {
+  const row = (id: string, prompt: string) => [
+    "2026-10-29",
+    "Bài 2",
+    9,
+    id,
+    "Kanji",
+    prompt,
+    "",
+    "",
+    "",
+  ];
+  const result = importDailySheet(
+    sheet({
+      history: [
+        row("K-1", "Viết kanji: がっこう"),
+        row("K-2", "Điền từ, không cần viết kanji: がっこう"),
+        row("K-3", "Viết bằng kanji: がっこう"),
+      ],
+      keys: [
+        ["K-1", "Bài 2", "学校", ""],
+        ["K-2", "Bài 2", "学校", ""],
+        ["K-3", "Bài 2", "学校", "がっこう"],
+      ],
+    }),
+  );
+  const strictOf = (id: string) => {
+    const question = result.draft.content.questions.find((item) => item.id === id);
+    assert.ok(question?.type === "fill", id);
+    return question.kanjiStrict;
+  };
+  assert.equal(strictOf("k-1"), true);
+  assert.equal(strictOf("k-2"), false, "không cần viết kanji is not a request for kanji");
+  assert.equal(strictOf("k-3"), false, "an accepted kana answer keeps the import working");
 });

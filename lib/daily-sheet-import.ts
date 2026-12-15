@@ -3,6 +3,20 @@ import { z } from "zod";
 import { parseAssignableQuestion } from "@/lib/assignment";
 import { lessonDraftSchema } from "@/lib/lesson-schema";
 
+// "Viết kanji" in a prompt marks the question kanji-strict, unless the prompt says it is not
+// needed ("không cần viết kanji"). A kana answer the teacher also accepts wins over the flag: the
+// question then takes it instead of the whole import failing on a strict question without kanji.
+const ASKS_FOR_KANJI =
+  /(?<!(?:(?:không|ko|k|chẳng|chưa)\s+(?:cần|phải)|khỏi(?:\s+cần)?)\s+)viết\s+(?:bằng\s+)?(?:chữ\s+)?kanji/iu;
+
+function asksForKanji(prompt: string) {
+  return ASKS_FOR_KANJI.test(prompt);
+}
+
+function containsHan(answer: string) {
+  return /\p{Script=Han}/u.test(answer);
+}
+
 interface DailySheetSource {
   today: unknown[][];
   history: unknown[][];
@@ -192,7 +206,7 @@ export function importDailySheet(
       explain:
         "Đáp án lấy từ ngân hàng của giáo viên. Hệ thống đối chiếu các dạng đã khai báo; cách diễn đạt khác cần giáo viên xem lại.",
       inputMode: isVietnamese ? "text" : "japanese",
-      kanjiStrict: /viết kanji/i.test(item.prompt),
+      kanjiStrict: asksForKanji(item.prompt) && answers.every(containsHan),
       answer: answers,
     });
   });
