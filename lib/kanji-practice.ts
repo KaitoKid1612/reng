@@ -263,6 +263,8 @@ export const initialKanjiPractice: KanjiPracticeState = {
 export type KanjiPracticeAction =
   | { type: "start"; questions: KanjiQuestion[] }
   | { type: "submit"; answer: string }
+  // "Không biết": the learner sees the answer and the word counts as a mistake to practise again.
+  | { type: "giveUp" }
   | { type: "next" }
   | { type: "reset" };
 
@@ -277,9 +279,15 @@ export function kanjiPracticeReducer(
         : initialKanjiPractice;
     case "reset":
       return initialKanjiPractice;
-    case "submit": {
+    case "submit":
+    case "giveUp": {
       const question = state.questions[state.index];
-      if (state.phase !== "answering" || !question || !action.answer.trim()) {
+      const answer = action.type === "submit" ? action.answer : "";
+      if (
+        state.phase !== "answering" ||
+        !question ||
+        (action.type === "submit" && !answer.trim())
+      ) {
         return state;
       }
       return {
@@ -289,8 +297,8 @@ export function kanjiPracticeReducer(
           ...state.records,
           {
             questionId: question.id,
-            answer: action.answer,
-            correct: isCorrectKanjiAnswer(question, action.answer),
+            answer,
+            correct: action.type === "submit" && isCorrectKanjiAnswer(question, answer),
           },
         ],
       };
@@ -317,7 +325,11 @@ export function getKanjiMistakes(state: KanjiPracticeState): KanjiMistake[] {
   });
 }
 
+// An empty answer is a "Không biết", never option 0 (Number("") is 0).
 export function describeKanjiAnswer(question: KanjiQuestion, answer: string) {
+  if (answer === "") {
+    return "";
+  }
   return question.kind === "reading" ? answer : (question.options[Number(answer)] ?? answer);
 }
 

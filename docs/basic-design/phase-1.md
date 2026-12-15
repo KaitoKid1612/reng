@@ -53,6 +53,7 @@ S03 mặc định Hiragana/cơ bản/10 câu, có lựa chọn 10/20/toàn bộ;
 | Audio lỗi/không có giọng Nhật | Báo rõ, cho thử lại, không chặn luyện |
 | Gửi câu rỗng | Yêu cầu nhập, không tính lượt |
 | Gửi romaji | Chấm ngay; hiện đúng/sai và đáp án, khóa tới câu kế |
+| Bấm Không biết (từ 15/12/2026) | Hiện cách đọc, tính sai và đưa vào câu sai để luyện lại; Enter sang câu kế như sau khi chấm |
 | Enter khi đã chấm | Chuyển câu kế, không cộng kết quả trùng |
 | Hết phiên | Tổng đúng, danh sách sai, luyện lại lỗi hoặc cấu hình phiên mới |
 | Tải lại trang | Phiên trong bộ nhớ kết thúc; hướng dẫn nêu rõ chưa lưu tiến độ |

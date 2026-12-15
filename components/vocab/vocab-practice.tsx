@@ -30,6 +30,7 @@ interface VocabPracticeProps {
 
 interface Answer {
   question: VocabQuestion;
+  // -1: the learner pressed "Không biết".
   choice: number;
 }
 
@@ -163,6 +164,18 @@ export function VocabPractice({ level, items, pool }: VocabPracticeProps) {
     setIsChecked(true);
   }
 
+  // The right option is shown and the word counts as a mistake to practise again.
+  function handleGiveUp() {
+    const question = questions[index];
+    if (!question || isChecked) {
+      return;
+    }
+    setChosen(null);
+    setInputError("");
+    setAnswers([...answers, { question, choice: -1 }]);
+    setIsChecked(true);
+  }
+
   if (!questions.length) {
     return (
       <form className="practice-setup" onSubmit={handleStart}>
@@ -262,8 +275,14 @@ export function VocabPractice({ level, items, pool }: VocabPracticeProps) {
                 <span lang="ja">{question.item.word}</span>
                 <span>
                   <span className="muted">
-                    Bạn chọn:{" "}
-                    <span lang={optionLang(question.kind)}>{question.options[choice]}</span>
+                    {choice < 0 ? (
+                      "Bạn chọn Không biết"
+                    ) : (
+                      <>
+                        Bạn chọn:{" "}
+                        <span lang={optionLang(question.kind)}>{question.options[choice]}</span>
+                      </>
+                    )}
                   </span>
                   <br />
                   <Explanation item={question.item} />
@@ -392,9 +411,16 @@ export function VocabPractice({ level, items, pool }: VocabPracticeProps) {
             </span>
           </div>
         )}
-        <Button type="submit" ref={submitRef}>
-          {submitLabel}
-        </Button>
+        <div className="button-row">
+          <Button type="submit" ref={submitRef}>
+            {submitLabel}
+          </Button>
+          {!isChecked && (
+            <Button type="button" variant="outline" onClick={handleGiveUp}>
+              Không biết
+            </Button>
+          )}
+        </div>
       </form>
     </div>
   );

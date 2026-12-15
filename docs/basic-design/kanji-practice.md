@@ -50,6 +50,7 @@ Nút của giáo viên tạo cho mỗi từ chưa có câu kanji: một câu đi
 | Bài tiếng Trung hoặc bài chưa có từ viết bằng chữ Hán | Trang luyện báo chưa có từ để luyện; reader và trang lớp tiếng Trung không hiện link |
 | Học viên không thuộc lớp, bài/phiên bản không đọc được | 404 như các trang bài học khác |
 | Bấm Kiểm tra khi chưa nhập/chọn | Nhắc nhập cách đọc hoặc chọn đáp án, không chấm |
+| Không nhớ cách đọc hoặc chữ (từ 15/12/2026) | Nút **Không biết** cạnh Kiểm tra: hiện đáp án đúng (bỏ lựa chọn đang chọn), tính câu sai, đưa vào danh sách câu sai với dòng "Bạn chọn Không biết" để luyện lại. Cùng nút ở Luyện kana và Luyện từ vựng N4–N3 |
 | Bài đã đủ 200 câu luyện | Không thêm câu, báo cho giáo viên |
 
 ## Luyện chữ Hán cho lớp tiếng Trung — 03/11/2026

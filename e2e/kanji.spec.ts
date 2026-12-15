@@ -61,4 +61,11 @@ test("choice questions offer other kanji from the same lesson", async ({ page })
   }
   await page.getByRole("button", { name: "Kiểm tra" }).click();
   await expect(page.locator("#kanji-input-error")).toContainText("chọn một đáp án");
+  // Không biết marks only the right option, even after one was picked.
+  await options.first().click();
+  await page.getByRole("button", { name: "Không biết" }).click();
+  await expect(page.locator(".answer-feedback")).toContainText("Chưa đúng.");
+  await expect(page.locator('.choice-option[data-result="correct"]')).toHaveCount(1);
+  await expect(page.locator('.choice-option[data-result="wrong"]')).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Không biết" })).toHaveCount(0);
 });

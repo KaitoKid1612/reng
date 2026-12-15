@@ -205,6 +205,13 @@ export function KanjiPractice({
     dispatch({ type: "submit", answer });
   }
 
+  // A picked option is dropped so the feedback marks only the right one.
+  function handleGiveUp() {
+    setAnswer("");
+    setInputError("");
+    dispatch({ type: "giveUp" });
+  }
+
   if (state.phase === "idle") {
     return (
       <form className="practice-setup" onSubmit={handleStart}>
@@ -276,7 +283,11 @@ export function KanjiPractice({
                   {question.word.written}
                 </span>
                 <span>
-                  <span className="muted">Bạn trả lời: {describeKanjiAnswer(question, given)}</span>
+                  <span className="muted">
+                    {given
+                      ? `Bạn trả lời: ${describeKanjiAnswer(question, given)}`
+                      : "Bạn chọn Không biết"}
+                  </span>
                   <br />
                   <span lang={settings.readingLang}>{question.word.reading}</span>:{" "}
                   {question.word.meaning}
@@ -416,9 +427,16 @@ export function KanjiPractice({
             </span>
           </div>
         )}
-        <Button type="submit" ref={submitRef}>
-          {submitLabel}
-        </Button>
+        <div className="button-row">
+          <Button type="submit" ref={submitRef}>
+            {submitLabel}
+          </Button>
+          {!feedback && (
+            <Button type="button" variant="outline" onClick={handleGiveUp}>
+              Không biết
+            </Button>
+          )}
+        </div>
       </form>
     </div>
   );

@@ -9,6 +9,7 @@ import {
   createSession,
   practiceReducer,
   initialPractice,
+  getPracticeMistakes,
 } from "../lib/kana";
 
 const items = kanaSchema.parse(rawData).items;
@@ -47,6 +48,18 @@ test("creates unique sessions without mutating input or exceeding the available 
     copy,
   );
   assert.equal(createSession(items.slice(0, 5), 20).length, 5);
+});
+test("Không biết records the item as a mistake to practise again", () => {
+  let state = practiceReducer(initialPractice, { type: "start", items: items.slice(0, 1) });
+  state = practiceReducer(state, { type: "giveUp" });
+  assert.equal(state.phase, "feedback");
+  assert.deepEqual(state.records, [{ itemId: items[0].id, raw: "", correct: false }]);
+  assert.equal(practiceReducer(state, { type: "giveUp" }), state, "only while answering");
+  state = practiceReducer(state, { type: "next" });
+  assert.deepEqual(
+    getPracticeMistakes(state).map((mistake) => mistake.raw),
+    [""],
+  );
 });
 test("ignores blank or duplicate submissions and records each question once", () => {
   let state = practiceReducer(initialPractice, {

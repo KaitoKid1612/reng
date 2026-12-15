@@ -43,7 +43,9 @@ export function PracticeResult({
                 {item.kana}
               </span>
               <strong>{item.acceptedRomaji.join(" / ")}</strong>
-              <span className="small muted">Bạn nhập: {raw}</span>
+              <span className="small muted">
+                {raw ? `Bạn nhập: ${raw}` : "Bạn chọn Không biết"}
+              </span>
             </li>
           ))}
         </ul>

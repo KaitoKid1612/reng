@@ -130,6 +130,8 @@ export const initialPractice: PracticeState = {
 export type PracticeAction =
   | { type: "start"; items: KanaItem[] }
   | { type: "submit"; raw: string }
+  // "Không biết": the learner sees the answer and the item counts as a mistake to practise again.
+  | { type: "giveUp" }
   | { type: "next" }
   | { type: "reset" };
 export function practiceReducer(state: PracticeState, action: PracticeAction): PracticeState {
@@ -140,8 +142,10 @@ export function practiceReducer(state: PracticeState, action: PracticeAction): P
         : initialPractice;
     case "reset":
       return initialPractice;
-    case "submit": {
-      if (state.phase !== "answering" || !normalizeRomaji(action.raw)) {
+    case "submit":
+    case "giveUp": {
+      const raw = action.type === "submit" ? action.raw : "";
+      if (state.phase !== "answering" || (action.type === "submit" && !normalizeRomaji(raw))) {
         return state;
       }
       const item = state.items[state.index];
@@ -152,8 +156,8 @@ export function practiceReducer(state: PracticeState, action: PracticeAction): P
           ...state.records,
           {
             itemId: item.id,
-            raw: action.raw,
-            correct: isCorrect(item, action.raw),
+            raw,
+            correct: action.type === "submit" && isCorrect(item, raw),
           },
         ],
       };

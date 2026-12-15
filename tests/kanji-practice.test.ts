@@ -5,6 +5,7 @@ import { test } from "node:test";
 import {
   buildKanjiQuestions,
   createKanjiSession,
+  describeKanjiAnswer,
   extractHanziWords,
   extractKanjiWords,
   findWordsWithoutKanjiQuestions,
@@ -160,6 +161,22 @@ test("the practice reducer grades answers and lists the mistakes", () => {
     getKanjiMistakes(state).map((mistake) => mistake.question.word.id),
     [questions[1].word.id],
   );
+});
+
+test("Không biết records a mistake with no answer, never the first option", () => {
+  const words = extractKanjiWords([
+    { id: "v1", jp: "わたし", kanji: "私", vi: "tôi" },
+    { id: "v2", jp: "なまえ", kanji: "名前", vi: "tên" },
+    { id: "v3", jp: "がくせい", kanji: "学生", vi: "sinh viên" },
+  ]);
+  const questions = createKanjiSession(words, ["written"], 1, seeded(4));
+  let state = kanjiPracticeReducer(initialKanjiPractice, { type: "start", questions });
+  state = kanjiPracticeReducer(state, { type: "giveUp" });
+  assert.equal(state.phase, "feedback");
+  assert.deepEqual(state.records[0], { questionId: questions[0].id, answer: "", correct: false });
+  assert.equal(kanjiPracticeReducer(state, { type: "giveUp" }), state, "only while answering");
+  assert.equal(describeKanjiAnswer(questions[0], ""), "");
+  assert.equal(getKanjiMistakes(state).length, 1);
 });
 
 test("generated question-bank items are valid drafts and are not generated twice", () => {

@@ -20,6 +20,7 @@ interface PracticeQuestionProps {
   inputRef: RefObject<HTMLInputElement | null>;
   onAnswerChange: (answer: string) => void;
   onSubmit: (event: FormEvent<HTMLFormElement>) => void;
+  onGiveUp: () => void;
 }
 
 export function PracticeQuestion({
@@ -34,6 +35,7 @@ export function PracticeQuestion({
   inputRef,
   onAnswerChange,
   onSubmit,
+  onGiveUp,
 }: PracticeQuestionProps) {
   const audio = useAudio();
   let submitLabel = "Kiểm tra";
@@ -115,7 +117,14 @@ export function PracticeQuestion({
             </span>
           </div>
         )}
-        <Button type="submit">{submitLabel}</Button>
+        <div className="button-row">
+          <Button type="submit">{submitLabel}</Button>
+          {!feedback && (
+            <Button type="button" variant="outline" onClick={onGiveUp}>
+              Không biết
+            </Button>
+          )}
+        </div>
       </form>
       {feedback && (
         <div className="practice-audio">

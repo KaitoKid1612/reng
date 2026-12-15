@@ -81,6 +81,13 @@ export function KanaPractice({ items, initialScript }: KanaPracticeProps) {
     dispatch({ type: "submit", raw: answer });
   }
 
+  // The input stays focused (read-only) so Enter moves on, as after a checked answer.
+  function handleGiveUp() {
+    setInputError("");
+    dispatch({ type: "giveUp" });
+    inputRef.current?.focus();
+  }
+
   function handleReset() {
     audio.reset();
     dispatch({ type: "reset" });
@@ -137,6 +144,7 @@ export function KanaPractice({ items, initialScript }: KanaPracticeProps) {
       inputRef={inputRef}
       onAnswerChange={setAnswer}
       onSubmit={handleSubmit}
+      onGiveUp={handleGiveUp}
     />
   );
 }

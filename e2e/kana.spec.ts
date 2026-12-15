@@ -49,10 +49,13 @@ test("completes ten questions, shows feedback and retries incorrect answers", as
     if (!item) {
       throw new Error(`No kana fixture matches ${character}`);
     }
-    await page
-      .getByLabel("Cách đọc bằng romaji", { exact: true })
-      .fill(i === 0 ? "wrong" : item.acceptedRomaji[0]);
-    await page.getByLabel("Cách đọc bằng romaji", { exact: true }).press("Enter");
+    if (i === 0) {
+      // Không biết shows the reading without typing anything and keeps Enter for moving on.
+      await page.getByRole("button", { name: "Không biết", exact: true }).click();
+    } else {
+      await page.getByLabel("Cách đọc bằng romaji", { exact: true }).fill(item.acceptedRomaji[0]);
+      await page.getByLabel("Cách đọc bằng romaji", { exact: true }).press("Enter");
+    }
     await expect(page.getByRole("status").first()).toContainText(
       i === 0 ? "Chưa đúng" : "Đúng rồi",
     );
@@ -60,6 +63,7 @@ test("completes ten questions, shows feedback and retries incorrect answers", as
   }
   await expect(page.getByRole("heading", { name: "Bạn đã hoàn thành phiên luyện" })).toBeVisible();
   await expect(page.locator(".result-score")).toContainText("9");
+  await expect(page.locator(".mistake-tiles")).toContainText("Bạn chọn Không biết");
   await page.getByRole("button", { name: "Luyện lại câu sai" }).click();
   await expect(page.locator(".practice-top")).toContainText("Câu 1 / 1");
 });
