@@ -209,6 +209,7 @@ Dữ liệu trang `/jlpt-kanji/n5` và `/jlpt-kanji/n4` nằm trong `content/kan
 - `lookalikes`: chỉ ghi chữ thật sự trông giống (không ghi chữ chỉ giống nghĩa), tối đa 3. `note` bắt đầu bằng chính chữ đó, kèm âm Hán Việt, nghĩa và một nét phân biệt đúng với mặt chữ Nhật. Trang luyện dùng các chữ này làm phương án sai cho câu chọn mặt chữ.
 - Đổi âm Hán Việt hoặc âm On có thể làm đổi tỉ lệ trên trang `/jlpt-kanji/han-viet`; test báo lỗi nếu một quy luật tụt dưới 3/4.
 - Không sửa tay `paper`. Sau khi đổi danh sách chữ hoặc đề mẫu, chạy `npm run kanji:paper` rồi `npm run format`.
+- Sau khi đổi danh sách chữ, từ vựng hoặc từ vựng bài học, chạy `npm run kanji:readings` để đáp án kanji tiếng Nhật tiếp tục nhận đúng cách đọc kana.
 - `npm test` báo lỗi khi từ dùng chữ cấp cao hơn, chữ trùng, chữ có trong đề mẫu bị thiếu khỏi danh sách, hoặc `paper` lệch với đề.
 
 ## Từ vựng N4 (trang Tự học)

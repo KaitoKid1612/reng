@@ -122,7 +122,9 @@ test("a kana answer accepted before a question became kanji-strict is left out, 
   const question = parseSnapshotQuestion(snapshot);
   assert.ok(question.type === "fill");
   assert.deepEqual(question.answer, ["学校"]);
-  assert.equal(gradeQuestion(question, "がっこう").isCorrect, false);
+  // Since 15/12/2026 a kanji answer also takes its reading typed in kana, kanji-strict or not.
+  assert.equal(gradeQuestion(question, "がっこう").isCorrect, true);
+  assert.equal(gradeQuestion(question, "がこう").isCorrect, false);
   // A question whose answers are all kana is still an authoring error.
   assert.throws(() => parseSnapshotQuestion({ ...snapshot, answer: ["がっこう"] }));
 });

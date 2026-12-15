@@ -20,7 +20,7 @@ Chưa đủ bằng chứng để kết luận nghiệm thu trọn luồng với 
 
 ## Tái hiện chấm hiragana
 
-- Khi snapshot chỉ lưu `行きます`, ô nhập hiragana vẫn chấm sai `いきます` dù `kanjiStrict = false`.
+- Khi snapshot chỉ lưu `行きます`, ô nhập hiragana vẫn chấm sai `いきます` dù `kanjiStrict = false`. Đã đổi ngày 15/12/2026: lượt chấm mới nhận cách đọc kana (xem [quy tắc chấm](../07-exercises-and-grading.md)).
 - Khi giáo viên chấp nhận `いきます`, phép thử chấm lại nhận `いきます。` và vẫn từ chối `いけます`.
 - Khi bật `kanjiStrict` cho cùng câu đó, thao tác chấp nhận từ chối phương án toàn kana.
 - Đợt [sửa điểm N5 ngày 01/11](grading-correction-2026-11-02.md) là tiền lệ đã ghi nhận. Bài cụ thể được báo lần này chưa xác định được từ tên bài, số câu hoặc liên kết kết quả.

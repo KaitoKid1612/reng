@@ -1,3 +1,5 @@
+import readingTable from "@/content/kanji/readings.json";
+import { createReadingMatcher } from "@/lib/grading/kana-reading";
 import { normalizeAnswer } from "@/lib/grading/normalize";
 import { isBlankAnswer } from "@/lib/grading/raw-answer";
 
@@ -39,6 +41,10 @@ function matchesChoice(accepted: readonly number[], raw: RawAnswer) {
   );
 }
 
+const matchesReading = createReadingMatcher(readingTable);
+
+// A Japanese answer declared in kanji also takes its reading typed in kana (行きます: いきます),
+// since switching to a Japanese IME to pick kanji is slow; the feedback still shows the kanji.
 function matchesText(
   accepted: readonly string[],
   raw: RawAnswer,
@@ -49,7 +55,11 @@ function matchesText(
   }
   const normalized = normalizeAnswer(raw, profile);
   return (
-    normalized !== "" && accepted.some((answer) => normalizeAnswer(answer, profile) === normalized)
+    normalized !== "" &&
+    accepted.some((answer) => {
+      const key = normalizeAnswer(answer, profile);
+      return key === normalized || (profile === "ja-default-v1" && matchesReading(key, normalized));
+    })
   );
 }
 

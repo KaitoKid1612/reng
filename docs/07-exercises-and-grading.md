@@ -31,9 +31,13 @@ function normalizeAnswer(s: string): string {
 
 - Tiếng Nhật (`ja-default-v1`, hàm trên): giữ dấu `、` giữa câu, âm dài, âm ngắt, âm đục và sự khác nhau hiragana/katakana; không tự sửa lỗi ngữ pháp.
 - Tiếng Trung (`zh-exact-v1`): chỉ chuẩn hóa NFC và khoảng trắng đầu/cuối; giữ dấu thanh, khoảng cách giữa âm tiết pinyin, giản/phồn thể và dấu câu. Đáp án khác cách viết phải khai báo riêng.
-- Hàm trên không chuyển kanji sang kana. Giảng viên phải khai báo rõ các đáp án tương đương, ví dụ `["行きます", "いきます"]`. Không dùng đọc âm tự động để kết luận hai câu cùng nghĩa.
-- `inputMode: "hiragana"` điều khiển cách gõ. Ví dụ, nếu snapshot chỉ lưu `行きます`, gõ `いきます` vẫn bị chấm sai, kể cả khi `kanjiStrict = false`.
-- `kanjiStrict = true`: validator yêu cầu từng đáp án khai báo có kanji. Khi chấm, câu trả lời vẫn phải khớp một đáp án đã khai báo. `kanjiStrict = false` vẫn chỉ chấp nhận các phương án được khai báo, không có phép suy diễn vô hạn.
+- Từ 15/12/2026, đáp án tiếng Nhật có kanji nhận cả cách đọc gõ bằng kana, vì học viên dùng bàn phím tiếng Việt khó đổi sang bộ gõ Nhật để chọn kanji. Ví dụ snapshot chỉ lưu `行きます` thì `いきます` đúng; `学校へ行きます` nhận `がっこうへいきます` hoặc `学こうへいきます`. Áp dụng cho điền, chép chính tả và nghe gõ theo profile `ja-default-v1`, kể cả câu `kanjiStrict`. Phản hồi vẫn hiện đáp án kanji.
+  - Chỉ kanji được thay bằng cách đọc. Kana viết sẵn trong đáp án (okurigana, trợ từ) vẫn phải gõ đúng: `いきました` sai với `行きます`, `がっこうえいきます` sai với `学校へ行きます`. Katakana vẫn khác hiragana (`テレビ` không nhận `てれび`).
+  - Cách đọc lấy từ `content/kanji/readings.json` (`npm run kanji:readings`, `lib/grading/kanji-reading-table.ts`): âm on/kun của 628 kanji N5–N3 trong `content/kanji/*.json`, cùng các từ đọc khác từng chữ (今日 きょう, 大人 おとな, 日本 にほん) lấy từ danh sách kanji, từ vựng N4/N3 và từ vựng bài Minna/N3. Chạy lại script khi sửa các tệp đó; test `tests/kana-reading.test.ts` báo khi tệp cũ.
+  - `lib/grading/kana-reading.ts` ghép từng kanji với một cách đọc, có âm đục sau kanji khác (人々 ひとびと, 散歩 さんぽ) và âm ngắt trước kanji khác (学校 がっこう, 十分 じゅっぷん). Cách đọc âm đục chỉ có khi đứng cuối từ ghép (会社 がいしゃ) không được nhận khi đứng riêng. Một chữ có nhiều âm thì âm nào cũng được nhận, nên `こうきます` cũng khớp `行きます`; đây là chấp nhận rộng có chủ ý.
+  - Kanji ngoài bảng (không thuộc N5–N3 và không có trong từ vựng) vẫn phải gõ đúng chữ, hoặc giáo viên khai báo/chấp nhận phương án kana như trước.
+  - Bài đã nộp giữ kết quả cũ; quy tắc mới áp dụng cho lượt chấm sau, gồm cả lượt ôn sổ lỗi.
+- `kanjiStrict = true`: validator yêu cầu từng đáp án khai báo có kanji. Khi chấm, câu trả lời phải khớp một đáp án đã khai báo hoặc cách đọc của nó như trên.
 - Choice từ chối chỉ số ngoài phạm vi hoặc trùng; match từ chối cặp thiếu/trùng; order từ chối token lạ hoặc thiếu. Giới hạn kích thước câu trả lời tại API theo từng dạng, không chuyển kiểu ngầm từ dữ liệu tùy ý.
 
 ### Kiểm tra câu gõ chữ trước khi giao
@@ -59,7 +63,7 @@ function normalizeAnswer(s: string): string {
 - Lịch sử chấm vẫn bất biến. Trigger chỉ cho đổi đúng các trường trên (thêm đáp án vào bản chụp, câu sai thành đúng, điểm và kết quả đạt), và chỉ trong transaction đã bật `reng.regrade`. Mọi thay đổi khác vẫn bị chặn như trước.
 - Với bài cũ, vào **Giảng dạy → Lớp → Học viên**, mở bài đã nộp và tìm câu sai. Nếu đề cho phép kana, chọn **Chấp nhận câu trả lời này** trên câu trả lời hợp lệ. Xuất bản lại bài nguồn chỉ thay đổi nội dung dùng cho bài giao sau.
 - Nếu lượt nộp đã được máy chủ tính điểm trước khi phương án mới có hiệu lực nhưng lưu sau thao tác duyệt, lượt đó có thể giữ kết quả cũ. Xem [ca tái hiện](testing/pilot-review-2026-12-14.md#đối-chiếu-lần-ba).
-- Nếu câu được đánh dấu `kanjiStrict` nhầm, giáo viên có thể sửa bài nguồn để giao lại. Việc sửa quy tắc và chấm lại chính bài cũ cần xử lý riêng vì thao tác chấp nhận phương án từ chối chuỗi thiếu kanji.
+- Nếu câu được đánh dấu `kanjiStrict` nhầm, giáo viên có thể sửa bài nguồn để giao lại. Việc sửa quy tắc và chấm lại chính bài cũ cần xử lý riêng vì thao tác chấp nhận phương án từ chối chuỗi thiếu kanji. Từ 15/12/2026 lượt chấm mới đã nhận cách đọc kana của đáp án kanji nên ít cần đến thao tác này.
 
 ## Bài luyện và bài kiểm tra
 
@@ -146,6 +150,8 @@ Hiển thị mẫu số người đã nộp. Ngưỡng 50% là tín hiệu nên 
 Dùng `ts-fsrs` 5.4.2, lưu đầy đủ scheduler_state và review_events như `03`. Bốn mức: quên, khó, được, dễ. API cập nhật lịch và ghi sự kiện cùng transaction, request_id chống ghi trùng khi retry.
 
 Câu sai tạo hoặc mở lại thẻ mistake. Ba lần đúng liên tiếp trong ba lượt ôn thì đánh dấu resolved; sai reset chuỗi. Với lỗi từ test, chỉ mở nội dung ôn khi feedback_policy cho phép xem đáp án, tránh lộ trước hạn. Không xóa lịch sử ôn khi giải quyết lỗi.
+
+Trong phiên ôn, câu sai có nút **Bỏ qua câu này** (15/12/2026): không ghi gì, thẻ vẫn đến hạn và quay lại ở phiên sau; màn hình cuối phiên ghi số câu đã bỏ qua. Câu nghe và chép chính tả trong phiên ôn nghe không giới hạn số lần, dù bài gốc đặt `maxListens`.
 
 Khi cùng câu trong ngân hàng xuất hiện ở nhiều bài, thẻ ôn có thể gộp về bài cũ. Chấm ôn lấy đáp án từ bài đang gắn với thẻ. Vì vậy, chấp nhận thêm hiragana ở bài mới có thể sửa được điểm bài mới trong khi thẻ vẫn chấm theo bản đáp án cũ. Xem [ca tái hiện](testing/pilot-review-2026-12-14.md#đối-chiếu-lần-hai).
 

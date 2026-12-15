@@ -6,7 +6,7 @@ Ngày: 29/10/2026. **Đã triển khai lát A** (migration 202610290001–0002):
 
 ## Chấm bài đã giao
 
-Server chấm theo đáp án trong snapshot của bài giao. Ô nhập hiragana hỗ trợ gõ kana; đáp án kana vẫn cần có trong snapshot hoặc được giáo viên chấp nhận sau khi nộp. Với câu bật `kanjiStrict`, trình xác thực yêu cầu mọi phương án chứa kanji. Chi tiết phân quyền, chấm lại và tái sử dụng phương án ở [quy tắc chấm](../07-exercises-and-grading.md#giáo-viên-chấp-nhận-đáp-án-tương-đương-migration-202611030001).
+Server chấm theo đáp án trong snapshot của bài giao. Ô nhập hiragana hỗ trợ gõ kana; từ 15/12/2026 đáp án kanji tiếng Nhật nhận cả cách đọc kana theo `content/kanji/readings.json`, còn kanji ngoài bảng vẫn cần phương án kana trong snapshot hoặc được giáo viên chấp nhận sau khi nộp. Với câu bật `kanjiStrict`, trình xác thực yêu cầu mọi phương án chứa kanji. Chi tiết phân quyền, chấm lại và tái sử dụng phương án ở [quy tắc chấm](../07-exercises-and-grading.md#giáo-viên-chấp-nhận-đáp-án-tương-đương-migration-202611030001).
 
 ## Mã nguồn nền trước khi triển khai dịch vụ (29/10/2026)
 
