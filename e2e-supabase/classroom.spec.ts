@@ -160,6 +160,10 @@ test("practice feedback, mistake book, two-tab conflict and offline saving", asy
   await page.goto("/mistakes");
   await expect(page.getByText(PRACTICE_PROMPT)).toBeVisible();
   await page.goto("/review");
+  // Skipping records nothing: the mistake stays due and comes back in the next session.
+  await page.getByRole("button", { name: "Bỏ qua câu này", exact: true }).click();
+  await expect(page.getByText("Bỏ qua 1 câu: các câu này sẽ quay lại ở lần ôn sau.")).toBeVisible();
+  await page.goto("/review");
   await page.getByRole("radio", { name: "です", exact: true }).check();
   // The answer reaches the server but its response is lost. The answer stays locked for the retry,
   // and a replay of that request with another answer still gets the stored result.

@@ -187,6 +187,12 @@ async function loadMistakeSources(assignmentIds: readonly string[], now: Date) {
   return sources;
 }
 
+// Reviewing a mistake is practice: its clip plays as often as needed, whatever the assignment
+// allowed, so a learner who could not make it out can listen again before answering.
+function withoutListenLimit(view: QuestionView): QuestionView {
+  return view.type === "listen" || view.type === "dictation" ? { ...view, maxListens: null } : view;
+}
+
 async function toReviewCards(userId: string, rows: readonly CardRow[], now: Date) {
   const decks = await loadVocabDecks(
     userId,
@@ -234,7 +240,7 @@ async function toReviewCards(userId: string, rows: readonly CardRow[], now: Date
         kind: "mistake",
         assignmentId: source.assignmentId,
         assignmentTitle: source.title,
-        view: toQuestionView(question),
+        view: withoutListenLimit(toQuestionView(question)),
         revision: row.revision,
         correctStreak: row.correct_streak,
       });

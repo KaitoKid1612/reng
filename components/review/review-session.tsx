@@ -82,6 +82,7 @@ export function ReviewSession({ cards, streak, hasStudiedToday, hasMore }: Revie
   const [reviewedCount, setReviewedCount] = useState(0);
   const [correctCount, setCorrectCount] = useState(0);
   const [answeredMistakeCount, setAnsweredMistakeCount] = useState(0);
+  const [skippedCount, setSkippedCount] = useState(0);
   const requestIdRef = useRef<string | null>(null);
   // Enter finishes a pending romaji "n" right before answering, so the answer sent is read from
   // here rather than from state that has not re-rendered yet.
@@ -154,6 +155,13 @@ export function ReviewSession({ cards, streak, hasStudiedToday, hasMore }: Revie
     setOutcome(null);
     setIsAnswerSent(false);
     setMessage("");
+  }
+
+  // A mistake the learner cannot answer now (a clip they could not make out) is left as it is:
+  // nothing is recorded, it stays due and comes back in the next session.
+  function handleSkip() {
+    setSkippedCount((value) => value + 1);
+    handleNext();
   }
 
   async function send(request: ReviewRequest) {
@@ -243,6 +251,9 @@ export function ReviewSession({ cards, streak, hasStudiedToday, hasMore }: Revie
           {correctCount > 0 ? `, trả lời đúng ${correctCount} câu trong sổ lỗi` : ""}.
           {hasMore && " Vẫn còn thẻ cần ôn hôm nay."}
         </p>
+        {skippedCount > 0 && (
+          <p className="muted">Bỏ qua {skippedCount} câu: các câu này sẽ quay lại ở lần ôn sau.</p>
+        )}
         <div className="stat-tiles review-done-tiles">
           <div className="stat-tile">
             <strong>{reviewedCount}</strong>
@@ -354,9 +365,16 @@ export function ReviewSession({ cards, streak, hasStudiedToday, hasMore }: Revie
               </Button>
             </>
           ) : (
-            <Button disabled={isSending || isBlankAnswer(answer)} onClick={handleAnswer}>
-              {answerButtonLabel}
-            </Button>
+            <div className="button-row">
+              <Button disabled={isSending || isBlankAnswer(answer)} onClick={handleAnswer}>
+                {answerButtonLabel}
+              </Button>
+              {!isAnswerSent && (
+                <Button variant="outline" disabled={isSending} onClick={handleSkip}>
+                  Bỏ qua câu này
+                </Button>
+              )}
+            </div>
           )}
         </div>
       )}
