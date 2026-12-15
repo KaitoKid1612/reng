@@ -122,7 +122,8 @@ test("a teacher accepts an equivalent answer and every matching learner gets the
     const binhResults = await answerPractice(binh.page, code, classId, "ありがとう。");
 
     const otherTitle = `Luyện thêm ${RUN_ID}`;
-    expect((await publishPractice(otherTitle)).error).toBeNull();
+    const other = await publishPractice(otherTitle);
+    expect(other.error).toBeNull();
     await answerPractice(anna.page, code, classId, "どうも", otherTitle);
 
     await owner.page.goto(`/teach/classes/${classId}/students/${anna.id}`);
@@ -158,6 +159,23 @@ test("a teacher accepts an equivalent answer and every matching learner gets the
       .eq("assignment_id", next.data)
       .single();
     expect(item?.question_snapshot.answer).toEqual(["ありがとうございます", "ありがとう"]);
+
+    // Anna's two wrong answers share one mistake card, kept on the first set. An answer accepted
+    // on the newer set counts when she reviews that card.
+    const accepted = await adminClient().from("answer_variants").insert({
+      lesson_id: lessonId,
+      question_id: "q-thanks",
+      prompt: PROMPT,
+      variant: "どうもありがとう",
+      accepted_by: owner.id,
+      source_assignment_id: other.data,
+    });
+    expect(accepted.error).toBeNull();
+    await anna.page.goto("/review");
+    await expect(anna.page.locator(".review-card")).toContainText(`Luyện cảm ơn ${RUN_ID}`);
+    await anna.page.getByLabel(PROMPT).fill("どうもありがとう");
+    await anna.page.getByRole("button", { name: "Trả lời", exact: true }).click();
+    await expect(anna.page.getByText("Đúng rồi!")).toBeVisible();
   } finally {
     await Promise.all([owner, anna, binh].map((account) => account.page.context().close()));
   }

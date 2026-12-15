@@ -283,3 +283,68 @@ test("accepting an answer in a private test regrades the test only", async () =>
     "a private test question does not change later practice",
   );
 });
+
+test("accepting an answer closes a merged mistake card only once every set it gathers is right", async () => {
+  const { db, one } = await openDatabase();
+  const version = await one<{ id: string }>(
+    "select public.publish_lesson('bank', $1, 0, 'Ôn', '', '', 1, 'n5', $2) as id",
+    [TEACHER, content("Viết “cảm ơn” lịch sự.")],
+  );
+  const classRow = await one<{ id: string }>(
+    "insert into public.classes(teacher_id, name, join_code) values ($1, 'N5', 'ABCDEFGH') returning id",
+    [TEACHER],
+  );
+  await db.query("select * from public.join_class($1, 'ABCDEFGH')", [ANNA]);
+  await db.query("select public.upsert_class_lesson($1, $2, 'bank', $3, 1, $4)", [
+    TEACHER,
+    classRow.id,
+    version.id,
+    new Date(Date.now() - 1000),
+  ]);
+  const publishPractice = async () =>
+    (
+      await one<{ id: string }>(
+        "select public.publish_assignment($1, $2, 'bank', 'Luyện', 'practice', null, true, 70, 3, 'after_submit', $3, null) as id",
+        [TEACHER, classRow.id, ["q-thanks"]],
+      )
+    ).id;
+  const submitWrong = async (assignment: string, thanks: string) => {
+    const started = await one<{ submission_id: string }>(
+      "select * from public.start_attempt($1, $2)",
+      [ANNA, assignment],
+    );
+    const results = [{ question_id: "q-thanks", raw: thanks, is_correct: false, points_earned: 0 }];
+    await one(
+      "select * from public.submit_attempt($1, $2, 0, '{}', $3, 0, 2, '{\"reps\":0}', 'ts-fsrs-5.4.2')",
+      [ANNA, started.submission_id, JSON.stringify(results)],
+    );
+    return started.submission_id;
+  };
+  const first = await publishPractice();
+  const firstAnswer = await submitWrong(first, "ありがとう");
+  const second = await publishPractice();
+  const secondAnswer = await submitWrong(second, "どうも");
+  const card = () =>
+    one<{ source_id: string; resolved: boolean }>(
+      "select source_id, resolved_at is not null as resolved from public.srs_cards where user_id = $1 and item_type = 'mistake'",
+      [ANNA],
+    );
+  assert.deepEqual(
+    await card(),
+    { source_id: first, resolved: false },
+    "one card, on the first set",
+  );
+
+  const accept = (assignment: string, variant: string, ids: string[]) =>
+    one("select public.accept_answer_variant($1, $2, 'q-thanks', $3, $4)", [
+      TEACHER,
+      assignment,
+      variant,
+      ids,
+    ]);
+  await accept(first, "ありがとう", [firstAnswer]);
+  assert.equal((await card()).resolved, false, "どうも on the second set is still wrong");
+  // Accepted on the second set, the last wrong answer of the card is right: the card closes.
+  await accept(second, "どうも", [secondAnswer]);
+  assert.equal((await card()).resolved, true);
+});

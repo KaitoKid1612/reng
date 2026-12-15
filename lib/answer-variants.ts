@@ -48,3 +48,43 @@ export function findRegradedSubmissions(
     })
     .map((row) => row.submission_id);
 }
+
+export interface AcceptedVariant {
+  questionId: string;
+  prompt: string;
+  variant: string;
+}
+
+/**
+ * A stored practice snapshot with the answers teachers accepted later for the same lesson
+ * question, as public.with_answer_variants adds them to new practice: only for typed questions
+ * whose prompt is still the one the answer was accepted for. A mistake card stays on the
+ * assignment it came from, so without this an answer accepted on a newer set would still be
+ * marked wrong when the learner reviews the old card.
+ */
+export function withAcceptedVariants(snapshot: unknown, variants: readonly AcceptedVariant[]) {
+  if (!snapshot || typeof snapshot !== "object") {
+    return snapshot;
+  }
+  const question = snapshot as Record<string, unknown>;
+  const answer = question.answer;
+  if (
+    typeof question.type !== "string" ||
+    !isTypedQuestion({
+      type: question.type,
+      ...(typeof question.responseType === "string" ? { responseType: question.responseType } : {}),
+    }) ||
+    !Array.isArray(answer)
+  ) {
+    return snapshot;
+  }
+  const added = variants
+    .filter(
+      (item) =>
+        item.questionId === question.id &&
+        item.prompt === question.prompt &&
+        !answer.includes(item.variant),
+    )
+    .map((item) => item.variant);
+  return added.length ? { ...question, answer: [...answer, ...new Set(added)] } : snapshot;
+}

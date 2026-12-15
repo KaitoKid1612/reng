@@ -5,8 +5,10 @@ import {
   findRegradedSubmissions,
   isTypedQuestion,
   toAcceptedVariant,
+  withAcceptedVariants,
 } from "../lib/answer-variants";
 import { parseAssignableQuestion } from "../lib/assignment";
+import { gradeQuestion } from "../lib/grading/grade";
 
 const japanese = parseAssignableQuestion({
   id: "q-thanks",
@@ -73,4 +75,29 @@ test("only typed answers can be accepted, and a kanji-strict question keeps need
   assert.equal(toAcceptedVariant("   "), null);
   assert.equal(toAcceptedVariant([1]), null);
   assert.equal(toAcceptedVariant("あ".repeat(201)), null);
+});
+
+test("a mistake card of an older practice set takes answers accepted on a newer one", () => {
+  const accepted = [
+    { questionId: "q-thanks", prompt: japanese.prompt, variant: "ありがとう" },
+    // Accepted for another wording of the question: a rewritten question does not inherit it.
+    { questionId: "q-thanks", prompt: "Viết “cảm ơn”.", variant: "どうも" },
+    { questionId: "q-other", prompt: japanese.prompt, variant: "すみません" },
+    { questionId: "q-thanks", prompt: japanese.prompt, variant: "ありがとうございます" },
+  ];
+  const merged = parseAssignableQuestion(withAcceptedVariants(japanese, accepted));
+  assert.ok(merged.type === "fill");
+  assert.deepEqual(merged.answer, ["ありがとうございます", "ありがとう"]);
+  assert.equal(gradeQuestion(merged, "ありがとう。").isCorrect, true);
+  assert.equal(gradeQuestion(merged, "どうも").isCorrect, false);
+
+  const choice = {
+    id: "q-thanks",
+    type: "choice",
+    prompt: japanese.prompt,
+    options: ["a", "b"],
+    answer: [0],
+  };
+  assert.equal(withAcceptedVariants(choice, accepted), choice, "only typed answers take variants");
+  assert.equal(withAcceptedVariants(japanese, []), japanese);
 });

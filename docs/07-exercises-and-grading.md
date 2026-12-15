@@ -56,7 +56,7 @@ function normalizeAnswer(s: string): string {
   - thêm đáp án vào bản chụp câu hỏi của bài giao;
   - đổi các câu trả lời đó thành đúng và cộng điểm;
   - tính lại `score`/`passed` theo cùng công thức lúc nộp;
-  - đóng thẻ sổ lỗi khi không còn lượt nào sai câu đó;
+  - đóng thẻ sổ lỗi khi không còn lượt nào sai câu đó. Từ 15/12/2026 (migration `20261215080000_accept_variant_closes_merged_cards`) xét mọi bài mà thẻ gộp lại theo quy tắc của `merge_repeated_mistake`: mọi bài luyện và đề thi thử cùng bài nguồn khi câu lấy từ ngân hàng, hoặc bài cùng bài nguồn có đúng câu đó. Trước đó chỉ xét bài đang duyệt, nên duyệt ở bài cũ đóng cả thẻ còn câu sai ở bài mới hơn, còn duyệt ở bài mới không chạm tới thẻ gắn với bài cũ;
   - ghi `audit_events` (`answer.variant_accepted`).
 - Bài luyện tập ghi đáp án vào `answer_variants` (theo bài học + câu + đề). `publish_assignment` gộp các đáp án này vào bản chụp của mọi bài luyện sau, kể cả bài hằng ngày. Khi câu đổi chữ trong trường `prompt`, bản sau bỏ qua phương án đó. Nếu chỉ thay đáp án gốc và giữ cùng mã câu lẫn `prompt`, phương án đã duyệt vẫn đi vào bản mới. Câu kiểm tra riêng chỉ chấm lại trong bài kiểm tra đó.
 - Nếu giáo viên sửa chữ đề trên bài đã giao rồi mới chấp nhận một phương án, hệ thống lưu phương án theo đề đã sửa của bài đó. Bài luyện mới lấy đề từ ngân hàng nên có thể thiếu phương án vừa duyệt, dù giao diện báo sẽ áp dụng cho bài luyện sau. Xem [ca tái hiện](testing/pilot-review-2026-12-14.md#đối-chiếu-lần-năm).
@@ -153,7 +153,7 @@ Câu sai tạo hoặc mở lại thẻ mistake. Ba lần đúng liên tiếp tro
 
 Trong phiên ôn, câu sai có nút **Bỏ qua câu này** (15/12/2026): không ghi gì, thẻ vẫn đến hạn và quay lại ở phiên sau; màn hình cuối phiên ghi số câu đã bỏ qua. Câu nghe và chép chính tả trong phiên ôn nghe không giới hạn số lần, dù bài gốc đặt `maxListens`.
 
-Khi cùng câu trong ngân hàng xuất hiện ở nhiều bài, thẻ ôn có thể gộp về bài cũ. Chấm ôn lấy đáp án từ bài đang gắn với thẻ. Vì vậy, chấp nhận thêm hiragana ở bài mới có thể sửa được điểm bài mới trong khi thẻ vẫn chấm theo bản đáp án cũ. Xem [ca tái hiện](testing/pilot-review-2026-12-14.md#đối-chiếu-lần-hai).
+Khi cùng câu trong ngân hàng xuất hiện ở nhiều bài, thẻ ôn có thể gộp về bài cũ. Chấm ôn lấy đáp án từ bài đang gắn với thẻ. Từ 15/12/2026, với bài luyện, thẻ ôn và Sổ lỗi còn gộp thêm phương án giáo viên đã duyệt cho cùng bài nguồn, mã câu và đề (`answer_variants`, `withAcceptedVariants` trong `lib/answer-variants.ts`), như `with_answer_variants` làm cho bài luyện mới. Trước ngày này, chấp nhận một phương án ở bài mới sửa được điểm bài mới, nhưng thẻ vẫn chấm theo bản đáp án cũ. Xem [ca tái hiện](testing/pilot-review-2026-12-14.md#đối-chiếu-lần-hai).
 
 ## Đề thi thử
 

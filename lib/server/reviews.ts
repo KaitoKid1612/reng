@@ -2,6 +2,7 @@ import "server-only";
 
 import { z } from "zod";
 
+import { withAcceptedVariants } from "@/lib/answer-variants";
 import {
   describeCorrectAnswer,
   describeRawAnswer,
@@ -43,6 +44,7 @@ import {
   updateMistakeProgress,
 } from "@/lib/srs";
 
+import type { AcceptedVariant } from "@/lib/answer-variants";
 import type { QuestionView } from "@/lib/assignment";
 import type { KanjiLevel } from "@/lib/jlpt-kanji";
 import type { MasteryStage } from "@/lib/kanji-mastery";
@@ -156,6 +158,23 @@ interface MistakeSource {
 }
 
 // Mistakes from tests stay hidden until the assignment's feedback time.
+// Answers teachers accepted on any practice set of the lesson (public.answer_variants).
+async function loadAcceptedVariants(lessonId: string): Promise<AcceptedVariant[]> {
+  const rows = await selectRows(
+    createServiceClient()
+      .from("answer_variants")
+      .select("question_id, prompt, variant")
+      .eq("lesson_id", lessonId)
+      .order("accepted_at"),
+    z.object({ question_id: z.string(), prompt: z.string(), variant: z.string() }),
+  );
+  return rows.map((row) => ({
+    questionId: row.question_id,
+    prompt: row.prompt,
+    variant: row.variant,
+  }));
+}
+
 async function loadMistakeSources(assignmentIds: readonly string[], now: Date) {
   const sources = new Map<string, MistakeSource>();
   await Promise.all(
@@ -165,6 +184,10 @@ async function loadMistakeSources(assignmentIds: readonly string[], now: Date) {
         return;
       }
       const isVisible = hasFeedbackTimeArrived(assignment, now);
+      const variants =
+        isVisible && assignment.mode === "practice"
+          ? await loadAcceptedVariants(assignment.lessonId)
+          : [];
       const rows = isVisible
         ? await selectRows(
             createServiceClient()
@@ -180,7 +203,9 @@ async function loadMistakeSources(assignmentIds: readonly string[], now: Date) {
         title: assignment.title,
         isVisible,
         feedbackAt: assignment.feedbackPolicy === "after_due" ? assignment.dueAt : null,
-        questions: rows.map((row) => parseSnapshotQuestion(row.question_snapshot)),
+        questions: rows.map((row) =>
+          parseSnapshotQuestion(withAcceptedVariants(row.question_snapshot, variants)),
+        ),
       });
     }),
   );
