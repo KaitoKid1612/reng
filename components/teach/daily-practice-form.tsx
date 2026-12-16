@@ -149,7 +149,7 @@ export function DailyPracticeForm({
             name="lessonId"
             defaultValue={lessonId ?? ""}
           >
-            <option value="">Tự động: bài mới nhất đã mở có câu hỏi</option>
+            <option value="">Tự động: bài học viên đang học tới</option>
             {lessons.map((lesson) => (
               <option key={lesson.lessonId} value={lesson.lessonId}>
                 {lesson.title}

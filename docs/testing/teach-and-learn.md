@@ -16,14 +16,14 @@ Dữ liệu kiểm thử là dữ liệu tự soạn hoặc bài mẫu của rep
 
 | Kiểm tra | Bằng chứng |
 |---|---|
-| Ghim nguồn đứng trước bài mới nhất; tự động/ghim/tạm dùng bài khác; cảnh báo khi số câu ít hơn số câu mỗi ngày | `tests/daily-practice.test.ts` |
+| Ghim nguồn đứng trước bài mới nhất; tự động/ghim/tạm dùng bài khác; cảnh báo khi số câu ít hơn số câu mỗi ngày; không ghim thì không vượt quá bài xa nhất lớp đã bắt đầu học | `tests/daily-practice.test.ts` |
 | Migration ghim lớp đang chạy vào bài của lần luyện gần nhất (dữ liệu tạo trước migration), đổi/bỏ ghim, bài ngoài lớp, giáo viên khác, lời gọi 3 tham số cũ, khóa ngoại | `tests/teach-and-learn-migration.test.ts` trên PostgreSQL nhúng |
 | Lớp tự học tự thêm chủ lớp; chủ lớp nhập mã lớp dạy nhận `own_class`; mã lớp tự học vô hiệu với người khác kể cả khi bật nhận mã; chủ lớp đã lỡ vào không chiếm chỗ; câu sai nhiều không tính chủ lớp lớp dạy nhưng tính ở lớp tự học | `tests/teach-and-learn-migration.test.ts` |
 | Dữ liệu trước nâng cấp: lớp chỉ có chủ lớp thành lớp tự học (1 chỗ, ngừng nhận mã), lớp có học viên giữ nguyên; bản sao bài chia sẻ đang công khai về riêng tư, RPC từ chối công khai lại | `tests/teach-and-learn-migration.test.ts` |
 | Nhật ký: khóa ngoại bài/phiên bản trong lớp, slide cần bài, authenticated không đọc được | `tests/teach-and-learn-migration.test.ts`; schema form, ngày tương lai, link slide ở `tests/class-sessions.test.ts` |
 | Ngân hàng N4 riêng, chế độ chỉ nhập ngân hàng với ngày đã làm dở và câu thiếu đáp án | `tests/daily-sheet-import.test.ts` |
 | Nhận diện bài tạo từ mẫu và đếm slide/câu/hình trước–sau | `tests/starter-refresh.test.ts` |
-| Trình duyệt: ghim bài 11 với 60 câu/ngày → cảnh báo lặp; thêm bài 12 vẫn giữ bài 11; về Tự động thì nguồn thành bài 12 | `e2e-supabase/teach-and-learn.spec.ts` |
+| Trình duyệt: ghim bài 11 với 60 câu/ngày → cảnh báo lặp; thêm bài 12 vẫn giữ bài 11; về Tự động thì nguồn vẫn là bài 11 vì chưa ai học bài 12 | `e2e-supabase/teach-and-learn.spec.ts` |
 | Trình duyệt: ghi buổi dạy (bài, slide 12, ghi chú), dòng Buổi gần nhất, form trống lại, 360px không tràn, Mở slide 12 hiện 12 / 38, xóa buổi | như trên |
 | Trình duyệt: nhập mã lớp mình dạy bị từ chối; tạo lớp tự học không có mã/ô sức chứa/nhật ký, chủ lớp nằm trong bảng học viên; bài hôm nay đến Lớp của tôi với nhãn "Lớp tự học của bạn"; lớp dạy không hiện ở Lớp của tôi | như trên |
 | Trình duyệt: bài 12 có nháp mất hình → trang Cập nhật từ mẫu cho số liệu khác mẫu; thay nháp rồi về editor, phiên bản xuất bản vẫn là 1; số liệu nháp bằng mẫu | như trên |

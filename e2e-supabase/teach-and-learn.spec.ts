@@ -58,12 +58,10 @@ test("a pinned daily source stays when the next lesson opens in the class", asyn
 
   await page.goto(`/teach/classes/${state.classId}`);
   // Daily practice is off, so the page does not look for a source yet.
-  await expect(page.getByText("tự động từ bài mới nhất đã mở có câu hỏi")).toHaveCount(0);
+  await expect(page.getByText("tự động theo tiến độ của lớp")).toHaveCount(0);
   await page.getByLabel("Mỗi ngày tự giao").selectOption("60");
   await page.getByRole("button", { name: "Lưu", exact: true }).click();
-  await expect(
-    page.getByText(`tự động từ bài mới nhất đã mở có câu hỏi: “${LESSON_11}”`),
-  ).toBeVisible();
+  await expect(page.getByText(`tự động theo tiến độ của lớp: “${LESSON_11}”`)).toBeVisible();
   await page.getByLabel("Lấy câu từ").selectOption({ label: LESSON_11 });
   await page.getByRole("button", { name: "Lưu", exact: true }).click();
   await expect(page.getByText("Đã bật: mỗi sáng 6:00 Reng tự giao 60 câu")).toBeVisible();
@@ -90,7 +88,8 @@ test("a pinned daily source stays when the next lesson opens in the class", asyn
   await expect(page.getByLabel("Lấy câu từ")).toHaveValue(state.lesson11);
   await page.getByLabel("Lấy câu từ").selectOption("");
   await page.getByRole("button", { name: "Lưu", exact: true }).click();
-  await expect(page.getByText(`từ bài mới nhất đã mở có câu hỏi: “${LESSON_12}”`)).toBeVisible();
+  // Lesson 12 is open, but nobody has started it yet, so the automatic source stays on lesson 11.
+  await expect(page.getByText(`tự động theo tiến độ của lớp: “${LESSON_11}”`)).toBeVisible();
   await page.context().close();
 });
 

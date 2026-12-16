@@ -6,6 +6,7 @@ import {
   dailySourceState,
   daysBefore,
   endOfVietnamDay,
+  followClassProgress,
   isDailyQuestionType,
   openN3UnitTags,
   orderDailySourceLessons,
@@ -198,6 +199,36 @@ test("a pinned review bank stays the daily source when the next lesson opens", (
   assert.equal(dailySourceState(null, "minna-12"), "automatic");
   assert.equal(dailySourceState("n5-bank", "n5-bank"), "pinned");
   assert.equal(dailySourceState("n5-bank", "minna-12"), "fallback");
+});
+
+test("without a pin the daily set follows the furthest lesson the class has started", () => {
+  const units = Array.from({ length: 16 }, (_, index) => ({
+    lessonId: `n3-${index + 1}`,
+    orderNo: index + 1,
+    isCourseLesson: true,
+  }));
+  const bank = { lessonId: "n3-bank", orderNo: 17, isCourseLesson: false };
+  const open = [...units, bank];
+  // Opened all at once: newest first is the bank, then unit 16 down to unit 1.
+  const newest = ["n3-bank", ...units.map((unit) => unit.lessonId).reverse()];
+  // Nobody has started yet: the course starts at its first lesson, never its last.
+  assert.deepEqual(followClassProgress(newest, open, new Set()), ["n3-bank", "n3-1"]);
+  // Unit 3 started (slides opened): units 1–3 stay, unit 3 first among them.
+  assert.deepEqual(followClassProgress(newest, open, new Set(["n3-1", "n3-3"])), [
+    "n3-bank",
+    "n3-3",
+    "n3-2",
+    "n3-1",
+  ]);
+  // A lesson the class does not hold, or one not open, never moves the progress.
+  assert.deepEqual(followClassProgress(["n3-2", "n3-1"], units.slice(0, 2), new Set(["n3-9"])), [
+    "n3-1",
+  ]);
+  // A weekly class whose learners opened this week's lesson keeps the calendar order.
+  assert.deepEqual(followClassProgress(["n3-2", "n3-1"], units.slice(0, 2), new Set(["n3-2"])), [
+    "n3-2",
+    "n3-1",
+  ]);
 });
 
 test("a source no larger than the daily size repeats every question each day", () => {

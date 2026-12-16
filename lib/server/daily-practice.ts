@@ -6,6 +6,7 @@ import {
   DAILY_PRACTICE_HISTORY_DAYS,
   daysBefore,
   endOfVietnamDay,
+  followClassProgress,
   isDailyQuestionType,
   n3UnitTags,
   openN3UnitTags,
@@ -50,8 +51,6 @@ const classSchema = z.object({
   daily_practice_format: z.enum(DAILY_FORMATS),
 });
 
-const lessonIdRowSchema = z.object({ lesson_id: z.string() });
-
 export async function setDailyPractice(
   teacherId: string,
   classId: string,
@@ -74,55 +73,89 @@ export async function setDailyPractice(
   );
 }
 
-// The pinned lesson is used while it is open and has questions for daily sets; otherwise the
+// Teaching lessons a current learner of the class has started (a saved slide position or a read
+// mark) or the class has taught in a logged session: how far the class has really got.
+async function listReachedLessonIds(classId: string, lessonIds: readonly string[]) {
+  if (!lessonIds.length) {
+    return new Set<string>();
+  }
+  const service = createServiceClient();
+  const [members, sessions] = await Promise.all([
+    selectRows(
+      service.from("enrollments").select("user_id").eq("class_id", classId).is("left_at", null),
+      z.object({ user_id: z.uuid() }),
+    ),
+    selectRows(
+      service
+        .from("class_sessions")
+        .select("lesson_id")
+        .eq("class_id", classId)
+        .not("lesson_id", "is", null),
+      z.object({ lesson_id: z.string() }),
+    ),
+  ]);
+  const reached = new Set(sessions.map((row) => row.lesson_id));
+  if (members.length) {
+    const progress = await selectRows(
+      service
+        .from("lesson_progress")
+        .select("lesson_id")
+        .in(
+          "user_id",
+          members.map((row) => row.user_id),
+        )
+        .in("lesson_id", [...lessonIds]),
+      z.object({ lesson_id: z.string() }),
+    );
+    for (const row of progress) {
+      reached.add(row.lesson_id);
+    }
+  }
+  return reached;
+}
+
+// The pinned lesson is used while it is open and has questions for daily sets. Otherwise the
 // newest open lesson with such questions keeps the daily habit going, because the newest lesson
-// may still be slides only. Listening questions join in their share of the set.
+// may still be slides only; teaching lessons beyond the class's progress are skipped, so a
+// course opened all at once is practised in step with the learners. Listening questions join in
+// their share of the set.
 export async function findDailyPracticeSource(
   classId: string,
   pinnedLessonId: string | null,
   now: Date,
 ): Promise<DailyPracticeSource> {
-  const service = createServiceClient();
-  const openLessons = () =>
-    service
-      .from("class_lessons")
-      .select("lesson_id")
-      .eq("class_id", classId)
-      .lte("available_at", now.toISOString());
-  const [newest, pinned] = await Promise.all([
-    selectRows(
-      openLessons()
-        .order("available_at", { ascending: false })
-        .order("order_no", { ascending: false })
-        .limit(MAX_SOURCE_LESSONS),
-      lessonIdRowSchema,
-    ),
-    pinnedLessonId
-      ? selectOptional(
-          openLessons().eq("lesson_id", pinnedLessonId).maybeSingle(),
-          lessonIdRowSchema,
-        )
-      : null,
-  ]);
+  const lessons = await listClassLessons(classId);
+  const open = lessons.filter((lesson) => Date.parse(lesson.availableAt) <= now.getTime());
+  const newestFirst = open
+    .toSorted(
+      (first, second) =>
+        Date.parse(second.availableAt) - Date.parse(first.availableAt) ||
+        second.orderNo - first.orderNo,
+    )
+    .map((lesson) => lesson.lessonId);
+  const reached = await listReachedLessonIds(
+    classId,
+    open.filter((lesson) => lesson.isCourseLesson).map((lesson) => lesson.lessonId),
+  );
+  const isPinnedOpen = open.some((lesson) => lesson.lessonId === pinnedLessonId);
   const candidates = orderDailySourceLessons(
-    newest.map((row) => row.lesson_id),
-    pinned?.lesson_id ?? null,
+    followClassProgress(newestFirst, open, reached).slice(0, MAX_SOURCE_LESSONS),
+    isPinnedOpen ? pinnedLessonId : null,
   );
   if (!candidates.length) {
     return { status: "no_lesson" };
   }
-  let openUnits: ReadonlySet<string> | undefined;
+  const openUnits = openN3UnitTags(lessons, now);
   for (const lessonId of candidates) {
     const questions = (await listAssignablePracticeQuestions(classId, lessonId)).filter(
       (question) => isDailyQuestionType(question.type),
     );
     if (questions.some((question) => n3UnitTags(question.tags).length > 0)) {
-      openUnits ??= openN3UnitTags(await listClassLessons(classId), now);
       const eligible = questionsForOpenN3Units(questions, openUnits);
       if (eligible.length) {
         return { status: "found", lessonId, questions: eligible };
       }
-      if (lessonId === pinned?.lesson_id) {
+      if (isPinnedOpen && lessonId === pinnedLessonId) {
         return { status: "no_questions" };
       }
       continue;

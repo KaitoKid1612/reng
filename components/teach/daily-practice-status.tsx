@@ -27,8 +27,9 @@ export function DailyPracticeStatus({
     <>
       {state === "automatic" && (
         <p className="small muted">
-          Đang lấy câu tự động từ bài mới nhất đã mở có câu hỏi: {described}. Thêm bài mới vào lớp
-          sẽ đổi nguồn; chọn một bài ở ô Lấy câu từ để giữ cố định.
+          Đang lấy câu tự động theo tiến độ của lớp: {described}. Reng chuyển sang bài sau khi học
+          viên bắt đầu học bài đó (mở slide hoặc bấm đã học), không nhảy tới bài chưa ai học dù bài
+          đã mở; chọn một bài ở ô Lấy câu từ để giữ cố định.
         </p>
       )}
       {state === "pinned" && (

@@ -690,3 +690,9 @@ Server lấy trạng thái đúng/sai của lượt nộp gần nhất mỗi bà
 - `addStarterCourseAction` (`app/actions/classes.ts`): Zod kiểm tra `classId`, `courseId`, `startsAt` (ISO có múi giờ) và `spacingDays` ∈ {0, 1, 7}; trả `notice` khi có bài được thêm hoặc không có gì bị bỏ qua, ngược lại trả `error` liệt kê bài bị bỏ qua. `StarterCourseForm` (`components/teach/`) nằm trên `ClassLessonForm` ở `/teach/classes/[id]/assign`, gửi bằng `submitKeepingFields`.
 - Không có migration: chỉ dùng các RPC `insert_lesson_copy`, `publish_lesson`, `upsert_class_lesson` sẵn có. Khoá 25 bài chạy khoảng 5 giây trên Supabase local.
 - E2E: `e2e-supabase/n3-course.spec.ts` › "a whole N3 course joins a new class in one click, one unit a week".
+
+## Bài hằng ngày theo tiến độ của lớp — 16/12/2026
+
+- `followClassProgress(newestFirst, openLessons, reached)` (`lib/daily-practice.ts`): trong các bài dạy đang mở (`isCourseLesson`), xếp theo `order_no`, tìm bài xa nhất có trong `reached`; bỏ các bài dạy đứng sau nó (không có bài nào thì chỉ giữ bài dạy đầu tiên). Bài không phải bài dạy (ngân hàng ôn, đề) giữ nguyên vị trí.
+- `findDailyPracticeSource` (`lib/server/daily-practice.ts`) đọc mọi bài của lớp bằng `listClassLessons` (trước đây truy vấn 20 bài mở mới nhất), xếp mới nhất trước theo `available_at` rồi `order_no`, lọc bằng `followClassProgress`, cắt `MAX_SOURCE_LESSONS`, rồi đặt bài ghim đang mở lên đầu như cũ. `listReachedLessonIds` lấy học viên đang trong lớp (`enrollments.left_at is null`), các bài họ có dòng `lesson_progress` (vị trí slide hoặc `read_completed_at`) và các bài trong `class_sessions` của lớp. Chủ lớp dạy không phải thành viên nên việc giáo viên xem slide không đẩy tiến độ.
+- Không có migration. Ngày 16/12/2026 chỉ hai lớp N3 trên production để Tự động; lớp Minna và lớp N4 ghim nguồn nên chỉ bị ảnh hưởng khi bài ghim không dùng được.

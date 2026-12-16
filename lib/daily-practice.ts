@@ -82,6 +82,29 @@ export function orderDailySourceLessons(
   return [openPinnedLessonId, ...newestFirst.filter((id) => id !== openPinnedLessonId)];
 }
 
+interface ProgressLesson {
+  lessonId: string;
+  orderNo: number;
+  isCourseLesson: boolean;
+}
+
+// Without a pin, daily sets follow the class's progress rather than the calendar: teaching lessons
+// after the furthest one a learner has started (slides opened or marked read) or the class has
+// taught are left out, even when open. A course opened all at once therefore starts at its first
+// lesson instead of its last. Banks and exams are not teaching lessons and always stay.
+export function followClassProgress(
+  newestFirst: readonly string[],
+  openLessons: readonly ProgressLesson[],
+  reachedLessonIds: ReadonlySet<string>,
+) {
+  const course = openLessons
+    .filter((lesson) => lesson.isCourseLesson)
+    .toSorted((first, second) => first.orderNo - second.orderNo);
+  const furthest = course.findLastIndex((lesson) => reachedLessonIds.has(lesson.lessonId));
+  const beyond = new Set(course.slice(Math.max(furthest, 0) + 1).map((lesson) => lesson.lessonId));
+  return newestFirst.filter((lessonId) => !beyond.has(lessonId));
+}
+
 export function n3UnitTags(tags: readonly string[]) {
   return tags.filter((tag) => /^n3-unit-\d{2}$/.test(tag));
 }
