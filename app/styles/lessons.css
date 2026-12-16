@@ -127,6 +127,36 @@
     font-size: 18px;
   }
 }
+/* On a phone a word takes two short lines (word, reading and romaji, then the meaning) beside an
+   icon-only Nghe button, so a 96-word lesson is not a 19,000px list. The button's label still
+   reads "Nghe …" to screen readers. */
+@media (max-width: 600px) {
+  .lesson-reader .vocabulary-list > li {
+    gap: 2px 8px;
+    padding: 12px 0;
+  }
+  .lesson-reader .vocabulary-list > li > div {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 8px;
+  }
+  .lesson-reader .vocabulary-list .japanese-text {
+    line-height: 1.5;
+  }
+  .lesson-reader .vocabulary-list .reading-text {
+    font-size: 18px;
+  }
+  .lesson-reader .vocabulary-list .pronunciation-button {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 8px;
+    justify-content: center;
+  }
+  .lesson-reader .vocabulary-list .pronunciation-button > span {
+    display: none;
+  }
+}
 /* Example sentences: the Nghe button sits beside the sentence instead of on its own row. */
 .lesson-reader .example-block {
   display: grid;
