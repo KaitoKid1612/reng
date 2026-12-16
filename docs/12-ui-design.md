@@ -37,6 +37,7 @@ Gắn lang đúng cho từng vùng, hỗ trợ IME và composition. Font lớp n
 |---|---|
 | Chữ Hán chính trên slide | 72 px trên khung 1280×720; nội dung dài chia slide, không tự cắt ý |
 | Pinyin/nghĩa trên slide | 28–32 px, dễ đọc khi share tab/máy chiếu |
+| Slide trên điện thoại cầm dọc (≤700px) | Từ 16/12/2026 khung rộng 780px, cao theo màn (1080–1800px) thay cho 1280×720 thu nhỏ; ví dụ, đáp án, cặp nối xếp một cột; câu Nhật ví dụ 46px, nghĩa và giải thích 32px, nút 88px. Đo bài N3-1 ở 390×844: chữ Nhật khoảng 20–28px, nghĩa khoảng 15px trên màn. Điện thoại xoay ngang vẫn dùng khung 16:9 |
 | Chữ Hán ở reader | 22 px trở lên; pinyin/nghĩa có thứ bậc rõ |
 | UI thường | 16–17 px, nhãn phụ ít nhất 14 px; focus không che chữ/dấu |
 | Tiêu đề trang/mục | 32/24 px theo token nền, điều chỉnh responsive |

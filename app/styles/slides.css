@@ -662,3 +662,57 @@ rt {
   color: var(--primary);
   font-size: 15px;
 }
+
+/* A phone held upright gets a slide 780 pixels across and as tall as its screen allows
+   (components/slides/slide-deck.tsx), shown at about half size: what sits side by side on the 16:9
+   slide stacks into one column, and the smallest type grows so it stays readable at that size. */
+.reveal[data-layout="portrait"] .slides .slide-page {
+  padding: 32px 28px;
+}
+.reveal[data-layout="portrait"] .slide-examples .slide-japanese {
+  font-size: 46px;
+}
+.reveal[data-layout="portrait"] .slide-examples .slide-translation {
+  font-size: 32px;
+}
+.reveal[data-layout="portrait"] .slide-vocabulary[data-size="compact"],
+.reveal[data-layout="portrait"] .slide-options,
+.reveal[data-layout="portrait"] .slide-match {
+  grid-template-columns: minmax(0, 1fr);
+}
+.reveal[data-layout="portrait"] .slide-options {
+  padding-left: 0;
+}
+.reveal[data-layout="portrait"] .slide-vocabulary[data-size="compact"] > div > span:not([lang]) {
+  font-size: 32px;
+}
+.reveal[data-layout="portrait"] .slide-dialogue.slide-dialogue-ja > li {
+  grid-template-columns: 80px minmax(0, 1fr) auto;
+  gap: 12px;
+}
+/* In a dialogue the Japanese line leads and its translation follows a step smaller. */
+.reveal[data-layout="portrait"] .slide-dialogue-ja .slide-dialogue-line {
+  font-size: 34px;
+}
+.reveal[data-layout="portrait"] .slide-dialogue.slide-dialogue-ja .slide-translation {
+  font-size: 28px;
+}
+/* Nghe, Hiện đáp án and the other slide buttons keep a finger-sized target at half size. */
+.reveal[data-layout="portrait"] .slide-page .button {
+  min-height: 88px;
+  padding: 16px 28px;
+  gap: 12px;
+  font-size: 30px;
+}
+.reveal[data-layout="portrait"] .slide-page .button svg {
+  width: 34px;
+  height: 34px;
+}
+.reveal[data-layout="portrait"] .slide-table,
+.reveal[data-layout="portrait"] .slide-table[data-size="compact"] {
+  font-size: 32px;
+}
+.reveal[data-layout="portrait"] .slide-grammar .slide-translation,
+.reveal[data-layout="portrait"] .slide-grammar .slide-explanation {
+  font-size: 32px;
+}

@@ -16,15 +16,28 @@ import type { LiveQuizSetup } from "@/components/live/live-quiz-host";
 import type { SlideQrLink } from "@/components/slides/slide-qr-panel";
 import type { PublicAnyLesson } from "@/lib/teaching-content";
 
-const SLIDE_HEIGHT = 720;
+const LANDSCAPE = { width: 1280, height: 720 };
+// A phone held upright gets a tall slide shaped like its screen: the 16:9 slide fitted to the
+// phone's width leaves the text a few pixels high. 780 slide pixels across show the slide at about
+// half size on a phone, and the layouts read data-layout="portrait" to stack into one column.
+const PORTRAIT_WIDTH = 780;
+const PORTRAIT_QUERY = "(max-width: 700px) and (orientation: portrait)";
+
+function slideGeometry(isPortrait: boolean, stage: Element | null) {
+  if (!isPortrait || !stage?.clientWidth) {
+    return LANDSCAPE;
+  }
+  const height = Math.round((PORTRAIT_WIDTH * stage.clientHeight) / stage.clientWidth);
+  return { width: PORTRAIT_WIDTH, height: Math.min(1800, Math.max(1080, height)) };
+}
 // Below this the text gets hard to read; content that still does not fit scrolls off as before.
 const MIN_FIT_ZOOM = 0.6;
 const FIT_SPARE_PIXELS = 4;
 
 // The slide layouts already switch to denser type for long content. Anything still taller than
-// the 1280×720 slide (a teacher's very long note, say) is zoomed out here so nothing is cut off in
-// class. Sizes are CSS pixels, so the deck's own scaling of the stage does not affect them.
-function fitSlide(section: Element | undefined) {
+// the slide (a teacher's very long note, say) is zoomed out here so nothing is cut off in class.
+// Sizes are CSS pixels, so the deck's own scaling of the stage does not affect them.
+function fitSlide(section: Element | undefined, slideHeight: number) {
   if (!(section instanceof HTMLElement)) {
     return;
   }
@@ -33,10 +46,10 @@ function fitSlide(section: Element | undefined) {
     return;
   }
   content.style.removeProperty("zoom");
-  if (section.scrollHeight <= SLIDE_HEIGHT || !content.offsetHeight) {
+  if (section.scrollHeight <= slideHeight || !content.offsetHeight) {
     return;
   }
-  const available = SLIDE_HEIGHT - (section.scrollHeight - content.offsetHeight);
+  const available = slideHeight - (section.scrollHeight - content.offsetHeight);
   // Zoomed line boxes round their heights, so a few pixels are kept spare.
   const zoom = Math.max(
     MIN_FIT_ZOOM,
@@ -79,6 +92,7 @@ export function SlideDeck({
   const [notice, setNotice] = useState("");
   const [isReady, setIsReady] = useState(false);
   const [isQrOpen, setIsQrOpen] = useState(false);
+  const [isPortrait, setIsPortrait] = useState(false);
   // An open round comes back up when the slides are reloaded mid-game.
   const [isLiveOpen, setIsLiveOpen] = useState(Boolean(liveSetup?.openQuizId));
   // The running round outlives its overlay: closing it to show a slide must not lose the room.
@@ -100,13 +114,28 @@ export function SlideDeck({
     let saveTimer: ReturnType<typeof setTimeout> | null = null;
     let layoutObserver: MutationObserver | null = null;
     let fitFrame = 0;
+    const portraitQuery = window.matchMedia(PORTRAIT_QUERY);
+    let geometry = slideGeometry(portraitQuery.matches, root.parentElement);
+    setIsPortrait(portraitQuery.matches);
 
     function fitCurrentSlide() {
       if (!deck || cancelled) {
         return;
       }
-      fitSlide(deck.getCurrentSlide());
+      fitSlide(deck.getCurrentSlide(), geometry.height);
       deck.layout();
+    }
+
+    // Turning the phone (or a browser bar that shows or hides) changes the slide's shape; the
+    // layouts restack before the slide is refitted.
+    function handleResize() {
+      const next = slideGeometry(portraitQuery.matches, root.parentElement);
+      setIsPortrait(portraitQuery.matches);
+      if (next.width !== geometry.width || next.height !== geometry.height) {
+        geometry = next;
+        deck?.configure(geometry);
+      }
+      scheduleSlideFit();
     }
 
     function scheduleSlideFit() {
@@ -168,8 +197,7 @@ export function SlideDeck({
           return;
         }
         deck = new Reveal(root, {
-          width: 1280,
-          height: 720,
+          ...geometry,
           margin: 0.04,
           embedded: true,
           hash: false,
@@ -221,7 +249,7 @@ export function SlideDeck({
           characterData: true,
           subtree: true,
         });
-        window.addEventListener("resize", scheduleSlideFit);
+        window.addEventListener("resize", handleResize);
         if ("BroadcastChannel" in window) {
           channel = new BroadcastChannel(slideChannelName(lesson.lessonId, lesson.id));
           channel.onmessage = (event: MessageEvent<unknown>) => {
@@ -254,7 +282,7 @@ export function SlideDeck({
         clearTimeout(saveTimer);
       }
       window.removeEventListener("hashchange", handleHashChange);
-      window.removeEventListener("resize", scheduleSlideFit);
+      window.removeEventListener("resize", handleResize);
       layoutObserver?.disconnect();
       cancelAnimationFrame(fitFrame);
       channel?.close();
@@ -380,7 +408,12 @@ export function SlideDeck({
         )}
       </div>
       <div className="slide-stage">
-        <div className="reveal" ref={rootRef} data-ready={isReady}>
+        <div
+          className="reveal"
+          ref={rootRef}
+          data-ready={isReady}
+          data-layout={isPortrait ? "portrait" : "landscape"}
+        >
           <div className="slides">
             {slideIds.map((id, index) => (
               <section key={id} className="slide-page">
