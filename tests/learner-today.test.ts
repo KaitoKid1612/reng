@@ -191,7 +191,7 @@ test("a daily set from an earlier day is skipped unless started, and today's wor
   assert.equal(moreAssignmentCount, MAX_TODAY_ASSIGNMENTS - 1);
 });
 
-test("unread lessons a teacher opened this week are new; read, old and future lessons are not", () => {
+test("a teacher's class offers its earliest unread lesson opened this week, one at a time", () => {
   const plan = buildTodayPlan(
     {
       ...empty,
@@ -209,8 +209,32 @@ test("unread lessons a teacher opened this week are new; read, old and future le
   );
   assert.deepEqual(
     plan.items.map((item) => (item.kind === "lesson" ? item.lessonId : item.kind)),
-    ["today", "monday"],
+    ["monday"],
   );
+});
+
+test("a course opened at once keeps offering the lesson after the furthest one read", () => {
+  // All 16 units opened three weeks ago; the learner has read units 1 and 2.
+  const units = Array.from({ length: 16 }, (_, index) =>
+    lesson({
+      lessonId: `unit-${index + 1}`,
+      orderNo: index + 1,
+      availableAt: iso("2026-10-13T08:00:00"),
+    }),
+  );
+  const offered = (read: string[]) =>
+    buildTodayPlan(
+      {
+        ...empty,
+        classes: [{ ...teacherClass, slots: [] }],
+        lessons: units,
+        readLessonIds: new Set(read),
+      },
+      now,
+    ).items.map((item) => (item.kind === "lesson" ? item.lessonId : item.kind));
+  assert.deepEqual(offered(["unit-1", "unit-2"]), ["unit-3"]);
+  // Nothing read and the week is over: an old course is not pushed again.
+  assert.deepEqual(offered([]), []);
 });
 
 test("a self-study class suggests only its next unread lesson, after a teacher's new lessons", () => {
@@ -283,13 +307,18 @@ test("question banks and exams are never offered as lessons to read", () => {
 });
 
 test("new lessons are capped, and due review cards close the list", () => {
-  const lessons = Array.from({ length: MAX_TODAY_LESSONS + 2 }, (_, index) =>
-    lesson({ lessonId: `lesson-${index}`, orderNo: index + 1 }),
+  const classes = Array.from({ length: MAX_TODAY_LESSONS + 2 }, (_, index) => ({
+    ...teacherClass,
+    id: `class-${index}`,
+    slots: [],
+  }));
+  const lessons = classes.map((item, index) =>
+    lesson({ classId: item.id, lessonId: `lesson-${index}`, orderNo: 1 }),
   );
   const plan = buildTodayPlan(
     {
       ...empty,
-      classes: [{ ...teacherClass, slots: [] }],
+      classes,
       lessons,
       dueCardCount: 50,
       dueMistakeCount: 12,

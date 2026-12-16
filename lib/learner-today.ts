@@ -214,25 +214,25 @@ function todayAssignments(input: TodayInput, names: Map<string, string>, now: Da
   return { items, hiddenCount: due.length - items.length };
 }
 
-// A teacher's class: unread lessons opened this week, newest first. A self-study class holds the
-// learner's own pick of lessons, often added at once, so only its next unread lesson counts.
+// One lesson per class: the next one to read, in course order. A teacher's class offers its
+// earliest unread lesson opened this week; past that week, a learner who has read on still gets
+// the lesson right after the furthest one read, so a course opened at once for self-paced study
+// keeps going. A self-study class holds the learner's own pick of lessons, often added at once,
+// so its next unread lesson counts whenever it opened.
 function todayLessons(input: TodayInput, now: Date) {
   const weekAgo = now.getTime() - NEW_LESSON_DAYS * 24 * 60 * 60 * 1000;
-  const unread = input.lessons.filter(
-    (lesson) =>
-      lesson.isCourseLesson &&
-      !input.readLessonIds.has(lesson.lessonId) &&
-      Date.parse(lesson.availableAt) <= now.getTime(),
-  );
+  const open = input.lessons
+    .filter((lesson) => lesson.isCourseLesson && Date.parse(lesson.availableAt) <= now.getTime())
+    .toSorted((first, second) => first.orderNo - second.orderNo);
   const picks = input.classes.flatMap((item) => {
-    const own = unread.filter((lesson) => lesson.classId === item.id);
-    if (item.isSelfStudy) {
-      const next = own.toSorted((first, second) => first.orderNo - second.orderNo)[0];
-      return next ? [{ item, lesson: next }] : [];
-    }
-    return own
-      .filter((lesson) => Date.parse(lesson.availableAt) >= weekAgo)
-      .map((lesson) => ({ item, lesson }));
+    const own = open.filter((lesson) => lesson.classId === item.id);
+    const unread = own.filter((lesson) => !input.readLessonIds.has(lesson.lessonId));
+    const furthestRead = own.findLast((lesson) => input.readLessonIds.has(lesson.lessonId));
+    const next = item.isSelfStudy
+      ? unread[0]
+      : (unread.find((lesson) => Date.parse(lesson.availableAt) >= weekAgo) ??
+        (furthestRead && unread.find((lesson) => lesson.orderNo > furthestRead.orderNo)));
+    return next ? [{ item, lesson: next }] : [];
   });
   return picks
     .toSorted(
