@@ -50,6 +50,30 @@ body:has(.presenter-view) .site-footer {
 .slide-toolbar .button-row {
   align-items: center;
 }
+.slide-toolbar-icon {
+  display: none;
+  width: 20px;
+  height: 20px;
+}
+/* A phone, upright or sideways, keeps the toolbar to one short row so the slide gets the room:
+   full screen becomes an icon and the PDF link stays on computers. */
+@media (max-width: 700px), (max-height: 520px) {
+  .slide-toolbar {
+    min-height: 48px;
+    padding: 4px 12px;
+    gap: 4px 8px;
+  }
+  .slide-toolbar .button-row {
+    gap: 4px;
+  }
+  .slide-toolbar-icon {
+    display: block;
+  }
+  .slide-toolbar-label,
+  .slide-toolbar-wide {
+    display: none;
+  }
+}
 .slide-stage {
   position: relative;
   flex: 1;
@@ -314,10 +338,6 @@ body:has(.presenter-view) .site-footer {
   .slide-toolbar {
     padding: 8px 12px;
     gap: 8px;
-  }
-  .slide-toolbar > .button-row:last-child {
-    width: 100%;
-    justify-content: space-between;
   }
   .slide-qr-main {
     flex-direction: column;
@@ -715,4 +735,42 @@ rt {
 .reveal[data-layout="portrait"] .slide-grammar .slide-translation,
 .reveal[data-layout="portrait"] .slide-grammar .slide-explanation {
   font-size: 32px;
+}
+
+/* A slide too long for a phone scrolls inside the deck at full size (swiping sideways still turns
+   the slide); a faded line at the bottom says there is more until the end is reached. */
+.reveal .slides > section[data-scroll] {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.reveal .slides > section[data-scroll]::after {
+  content: "Kéo lên để xem tiếp ↓";
+  position: sticky;
+  bottom: 0;
+  display: block;
+  margin: 0 -28px;
+  padding: 56px 0 8px;
+  background: linear-gradient(transparent, var(--surface) 55%);
+  color: var(--muted);
+  font-size: 26px;
+  text-align: center;
+  pointer-events: none;
+}
+.reveal .slides > section[data-scroll="end"]::after {
+  visibility: hidden;
+}
+/* Sideways the strip is short, so the hint takes less of it. */
+.reveal[data-layout="short"] .slides > section[data-scroll]::after {
+  padding: 32px 0 4px;
+  font-size: 20px;
+}
+/* Upright, a dialogue's Nghe button keeps only its speaker icon so the lines get the width; the
+   button's label still reads "Nghe …" to screen readers. */
+.reveal[data-layout="portrait"] .slide-dialogue-ja .pronunciation-button {
+  min-width: 88px;
+  padding: 16px;
+  justify-content: center;
+}
+.reveal[data-layout="portrait"] .slide-dialogue-ja .pronunciation-button > span {
+  display: none;
 }

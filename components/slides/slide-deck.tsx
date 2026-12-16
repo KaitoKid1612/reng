@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import { Maximize } from "lucide-react";
 
 import { LessonProgressButton } from "@/components/lessons/lesson-progress-button";
 import { LiveQuizHost } from "@/components/live/live-quiz-host";
@@ -22,22 +23,50 @@ const LANDSCAPE = { width: 1280, height: 720 };
 // half size on a phone, and the layouts read data-layout="portrait" to stack into one column.
 const PORTRAIT_WIDTH = 780;
 const PORTRAIT_QUERY = "(max-width: 700px) and (orientation: portrait)";
+// A phone turned sideways leaves a strip a few hundred pixels high: the slide keeps its 1280
+// width, takes the strip's shape and lets a long slide scroll, rather than shrinking to fit.
+const SHORT_QUERY = "(max-height: 520px) and (orientation: landscape)";
 
-function slideGeometry(isPortrait: boolean, stage: Element | null) {
-  if (!isPortrait || !stage?.clientWidth) {
+type SlideLayout = "landscape" | "portrait" | "short";
+
+function currentLayout(): SlideLayout {
+  if (window.matchMedia(PORTRAIT_QUERY).matches) {
+    return "portrait";
+  }
+  return window.matchMedia(SHORT_QUERY).matches ? "short" : "landscape";
+}
+
+function slideGeometry(layout: SlideLayout, stage: Element | null) {
+  if (layout === "landscape" || !stage?.clientWidth || !stage.clientHeight) {
     return LANDSCAPE;
   }
-  const height = Math.round((PORTRAIT_WIDTH * stage.clientHeight) / stage.clientWidth);
-  return { width: PORTRAIT_WIDTH, height: Math.min(1800, Math.max(1080, height)) };
+  const ratio = stage.clientHeight / stage.clientWidth;
+  if (layout === "portrait") {
+    const height = Math.round(PORTRAIT_WIDTH * ratio);
+    return { width: PORTRAIT_WIDTH, height: Math.min(1800, Math.max(1080, height)) };
+  }
+  return { width: LANDSCAPE.width, height: Math.max(360, Math.round(LANDSCAPE.width * ratio)) };
 }
 // Below this the text gets hard to read; content that still does not fit scrolls off as before.
 const MIN_FIT_ZOOM = 0.6;
+// On a phone a slide is shrunk only a little; a longer one scrolls at full size instead.
+const PHONE_MIN_FIT_ZOOM = 0.92;
 const FIT_SPARE_PIXELS = 4;
+
+// A sideways swipe at least this long, and mostly sideways, turns a scrolling slide.
+const SWIPE_PIXELS = 50;
+
+// data-scroll is "end" once the learner has reached the bottom, which hides the "more below" hint.
+function markScrollEnd(section: HTMLElement) {
+  const isAtEnd = section.scrollTop + section.clientHeight >= section.scrollHeight - 8;
+  section.dataset.scroll = isAtEnd ? "end" : "more";
+}
 
 // The slide layouts already switch to denser type for long content. Anything still taller than
 // the slide (a teacher's very long note, say) is zoomed out here so nothing is cut off in class.
+// On a phone, where zooming out leaves the text too small to read, the slide scrolls instead.
 // Sizes are CSS pixels, so the deck's own scaling of the stage does not affect them.
-function fitSlide(section: Element | undefined, slideHeight: number) {
+function fitSlide(section: Element | undefined, slideHeight: number, canScroll: boolean) {
   if (!(section instanceof HTMLElement)) {
     return;
   }
@@ -45,17 +74,28 @@ function fitSlide(section: Element | undefined, slideHeight: number) {
   if (!(content instanceof HTMLElement)) {
     return;
   }
+  // Tapping Nghe or Hiện đáp án refits the slide; a learner part way down a long one stays there.
+  const scrolledTo = section.scrollTop;
   content.style.removeProperty("zoom");
+  section.removeAttribute("data-scroll");
+  section.removeAttribute("data-prevent-swipe");
+  section.style.removeProperty("height");
   if (section.scrollHeight <= slideHeight || !content.offsetHeight) {
     return;
   }
   const available = slideHeight - (section.scrollHeight - content.offsetHeight);
   // Zoomed line boxes round their heights, so a few pixels are kept spare.
-  const zoom = Math.max(
-    MIN_FIT_ZOOM,
-    Math.floor(((available - FIT_SPARE_PIXELS) / content.offsetHeight) * 1000) / 1000,
-  );
-  content.style.setProperty("zoom", String(zoom));
+  const zoom = Math.floor(((available - FIT_SPARE_PIXELS) / content.offsetHeight) * 1000) / 1000;
+  if (canScroll && zoom < PHONE_MIN_FIT_ZOOM) {
+    section.style.height = `${slideHeight}px`;
+    // The browser takes a touch on a scrolling slide for itself, so reveal never sees the swipe;
+    // the deck turns these slides on its own (handleTouchEnd).
+    section.setAttribute("data-prevent-swipe", "");
+    section.scrollTop = scrolledTo;
+    markScrollEnd(section);
+    return;
+  }
+  content.style.setProperty("zoom", String(Math.max(MIN_FIT_ZOOM, zoom)));
 }
 
 interface SlideDeckProps {
@@ -92,7 +132,9 @@ export function SlideDeck({
   const [notice, setNotice] = useState("");
   const [isReady, setIsReady] = useState(false);
   const [isQrOpen, setIsQrOpen] = useState(false);
-  const [isPortrait, setIsPortrait] = useState(false);
+  const [layout, setLayout] = useState<SlideLayout>("landscape");
+  // iPhones cannot put a page in full screen, so the button is left out there.
+  const [canFullscreen, setCanFullscreen] = useState(true);
   // An open round comes back up when the slides are reloaded mid-game.
   const [isLiveOpen, setIsLiveOpen] = useState(Boolean(liveSetup?.openQuizId));
   // The running round outlives its overlay: closing it to show a slide must not lose the room.
@@ -114,23 +156,75 @@ export function SlideDeck({
     let saveTimer: ReturnType<typeof setTimeout> | null = null;
     let layoutObserver: MutationObserver | null = null;
     let fitFrame = 0;
-    const portraitQuery = window.matchMedia(PORTRAIT_QUERY);
-    let geometry = slideGeometry(portraitQuery.matches, root.parentElement);
-    setIsPortrait(portraitQuery.matches);
+    let layout = currentLayout();
+    let geometry = slideGeometry(layout, root.parentElement);
+    setLayout(layout);
+    setCanFullscreen(document.fullscreenEnabled);
 
     function fitCurrentSlide() {
       if (!deck || cancelled) {
         return;
       }
-      fitSlide(deck.getCurrentSlide(), geometry.height);
+      fitSlide(deck.getCurrentSlide(), geometry.height, layout !== "landscape");
       deck.layout();
+    }
+
+    // A slide long enough to scroll opens at its top, and a row revealed below the fold (a
+    // substitution drill shows one row per tap) scrolls into view.
+    function handleSlideChanged() {
+      deck?.getCurrentSlide()?.scrollTo({ top: 0 });
+      scheduleSlideFit();
+    }
+
+    function handleSlideScroll(event: Event) {
+      if (event.target instanceof HTMLElement && event.target.dataset.scroll) {
+        markScrollEnd(event.target);
+      }
+    }
+
+    let touchStart: { x: number; y: number } | null = null;
+
+    function handleTouchStart(event: TouchEvent) {
+      const touch = event.touches[0];
+      const onScrollingSlide =
+        event.target instanceof Element && event.target.closest("section[data-scroll]");
+      touchStart =
+        onScrollingSlide && event.touches.length === 1 && touch
+          ? { x: touch.clientX, y: touch.clientY }
+          : null;
+    }
+
+    function handleTouchEnd(event: TouchEvent) {
+      const touch = event.changedTouches[0];
+      if (!touchStart || !touch || !deck) {
+        return;
+      }
+      const dx = touch.clientX - touchStart.x;
+      const dy = touch.clientY - touchStart.y;
+      touchStart = null;
+      if (Math.abs(dx) >= SWIPE_PIXELS && Math.abs(dx) > 2 * Math.abs(dy)) {
+        if (dx < 0) {
+          deck.next();
+        } else {
+          deck.prev();
+        }
+      }
+    }
+
+    function handleFragmentShown(event: Event) {
+      const fragment = (event as Event & { fragment?: Element }).fragment;
+      if (fragment?.closest("[data-scroll]")) {
+        fragment.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      }
+      scheduleSlideFit();
     }
 
     // Turning the phone (or a browser bar that shows or hides) changes the slide's shape; the
     // layouts restack before the slide is refitted.
     function handleResize() {
-      const next = slideGeometry(portraitQuery.matches, root.parentElement);
-      setIsPortrait(portraitQuery.matches);
+      layout = currentLayout();
+      const next = slideGeometry(layout, root.parentElement);
+      setLayout(layout);
       if (next.width !== geometry.width || next.height !== geometry.height) {
         geometry = next;
         deck?.configure(geometry);
@@ -218,7 +312,7 @@ export function SlideDeck({
           return;
         }
         deckRef.current = deck;
-        deck.on("slidechanged", scheduleSlideFit);
+        deck.on("slidechanged", handleSlideChanged);
         // Only a teacher presents; a learner reading the slides has no presenter window.
         if (canPresent) {
           deck.addKeyBinding({ keyCode: 83, key: "S", description: "Open presenter" }, () => {
@@ -240,7 +334,7 @@ export function SlideDeck({
         deck.on("slidechanged", publishPosition);
         deck.on("fragmentshown", publishPosition);
         deck.on("fragmenthidden", publishPosition);
-        deck.on("fragmentshown", scheduleSlideFit);
+        deck.on("fragmentshown", handleFragmentShown);
         deck.on("fragmenthidden", scheduleSlideFit);
         // Quiz feedback and other React content can grow after the slide has opened.
         layoutObserver = new MutationObserver(scheduleSlideFit);
@@ -250,6 +344,10 @@ export function SlideDeck({
           subtree: true,
         });
         window.addEventListener("resize", handleResize);
+        // Scroll events do not bubble, so the deck listens for its slides' in the capture phase.
+        root.addEventListener("scroll", handleSlideScroll, true);
+        root.addEventListener("touchstart", handleTouchStart, { passive: true });
+        root.addEventListener("touchend", handleTouchEnd, { passive: true });
         if ("BroadcastChannel" in window) {
           channel = new BroadcastChannel(slideChannelName(lesson.lessonId, lesson.id));
           channel.onmessage = (event: MessageEvent<unknown>) => {
@@ -283,6 +381,9 @@ export function SlideDeck({
       }
       window.removeEventListener("hashchange", handleHashChange);
       window.removeEventListener("resize", handleResize);
+      root.removeEventListener("scroll", handleSlideScroll, true);
+      root.removeEventListener("touchstart", handleTouchStart);
+      root.removeEventListener("touchend", handleTouchEnd);
       layoutObserver?.disconnect();
       cancelAnimationFrame(fitFrame);
       channel?.close();
@@ -356,9 +457,12 @@ export function SlideDeck({
           </Button>
         </div>
         <div className="button-row">
-          <Button variant="ghost" onClick={handleFullscreen}>
-            Toàn màn hình
-          </Button>
+          {canFullscreen && (
+            <Button variant="ghost" onClick={handleFullscreen} aria-label="Toàn màn hình">
+              <Maximize aria-hidden="true" className="slide-toolbar-icon" />
+              <span className="slide-toolbar-label">Toàn màn hình</span>
+            </Button>
+          )}
           {canPresent && (
             <Button variant="ghost" onClick={handlePresenter}>
               Presenter
@@ -385,7 +489,13 @@ export function SlideDeck({
               Mã QR
             </Button>
           )}
-          <Link href={`${base}/slide?version=${lesson.id}&print-pdf`}>PDF</Link>
+          {/* Printing slides is a computer task; a phone's toolbar keeps to one row without it. */}
+          <Link
+            className="slide-toolbar-wide"
+            href={`${base}/slide?version=${lesson.id}&print-pdf`}
+          >
+            PDF
+          </Link>
           {/* A new tab: this tab is the one shared in Meet, and the class page shows learners'
               names and scores. */}
           {canPresent && classId && (
@@ -408,12 +518,7 @@ export function SlideDeck({
         )}
       </div>
       <div className="slide-stage">
-        <div
-          className="reveal"
-          ref={rootRef}
-          data-ready={isReady}
-          data-layout={isPortrait ? "portrait" : "landscape"}
-        >
+        <div className="reveal" ref={rootRef} data-ready={isReady} data-layout={layout}>
           <div className="slides">
             {slideIds.map((id, index) => (
               <section key={id} className="slide-page">

@@ -37,7 +37,9 @@ Gắn lang đúng cho từng vùng, hỗ trợ IME và composition. Font lớp n
 |---|---|
 | Chữ Hán chính trên slide | 72 px trên khung 1280×720; nội dung dài chia slide, không tự cắt ý |
 | Pinyin/nghĩa trên slide | 28–32 px, dễ đọc khi share tab/máy chiếu |
-| Slide trên điện thoại cầm dọc (≤700px) | Từ 16/12/2026 khung rộng 780px, cao theo màn (1080–1800px) thay cho 1280×720 thu nhỏ; ví dụ, đáp án, cặp nối xếp một cột; câu Nhật ví dụ 46px, nghĩa và giải thích 32px, nút 88px. Đo bài N3-1 ở 390×844: chữ Nhật khoảng 20–28px, nghĩa khoảng 15px trên màn. Điện thoại xoay ngang vẫn dùng khung 16:9 |
+| Slide trên điện thoại cầm dọc (≤700px) | Từ 16/12/2026 khung rộng 780px, cao theo màn (1080–1800px) thay cho 1280×720 thu nhỏ; ví dụ, đáp án, cặp nối xếp một cột; câu Nhật ví dụ 46px, nghĩa và giải thích 32px, nút 88px, nút Nghe của hội thoại chỉ còn biểu tượng. Slide dài hơn màn (bảng phân biệt mẫu, hội thoại 7 lượt) không thu nhỏ quá 0,92 mà cuộn trong slide, có dòng "Kéo lên để xem tiếp ↓" tới khi hết; vuốt ngang vẫn chuyển slide. Đo bài N3 1, 5, 9, 13, 16 ở 390×844: chữ nhỏ nhất khoảng 13px trên màn |
+| Slide trên điện thoại xoay ngang (cao ≤520px) | Khung giữ rộng 1280px, cao theo dải màn; slide dài cuộn như trên. Đo ở 844×390: chữ Nhật khoảng 26px, nghĩa khoảng 15px (trước đó khoảng 10px). Thanh công cụ trên điện thoại một dòng: Toàn màn hình thành biểu tượng (ẩn khi trình duyệt không hỗ trợ, như iPhone), PDF chỉ hiện trên máy tính |
+| Danh sách từ ở trang đọc trên điện thoại (≤600px) | Mỗi từ hai dòng: chữ, cách đọc, romaji; rồi nghĩa; nút Nghe chỉ còn biểu tượng 44px. Bài N3-1 trên 390px: trang từ 38.649px còn 29.719px |
 | Chữ Hán ở reader | 22 px trở lên; pinyin/nghĩa có thứ bậc rõ |
 | UI thường | 16–17 px, nhãn phụ ít nhất 14 px; focus không che chữ/dấu |
 | Tiêu đề trang/mục | 32/24 px theo token nền, điều chỉnh responsive |
