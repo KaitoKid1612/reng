@@ -424,6 +424,16 @@ Mục ưu tiên số 1 của giai đoạn 6: trong buổi học online, giáo vi
 
 Chi tiết: [DD](../detail-design/teaching-service.md#thi-đấu-cả-lớp--18112026), [kiểm chứng](../testing/teaching-service.md#thi-đấu-cả-lớp--18112026).
 
+## Thêm cả khoá từ bài mẫu — 16/12/2026
+
+Lớp mới tạo không có bài nào; trước đây giáo viên phải tạo từng bài từ mẫu, xuất bản rồi lưu từng bài vào lớp (16 lần cho khoá N3). Mục **Nội dung lớp** của lớp tiếng Nhật đang hoạt động nay có khối **Thêm cả khoá từ bài mẫu**:
+
+- Chọn khoá (mỗi `courseId` có bài mẫu là một khoá: Minna Sơ cấp I, Minna Sơ cấp II, Tổng ôn ngữ pháp N4, Mẹo học và thi N4, JLPT N3). Lớp có `N1`–`N5` trong tên thì chọn sẵn khoá của cấp đó, không thì chọn khoá đầu tiên lớp chưa có đủ. Mỗi lựa chọn ghi số bài và số bài lớp đã có.
+- Chọn giờ mở bài đầu và nhịp mở: cùng lúc, mỗi ngày hoặc mỗi tuần một bài. Bài thứ k mở sau bài đầu k − 1 nhịp, nên khoá N3 theo tuần giữ bài k ở tuần k.
+- Bài giáo viên đã tạo từ mẫu được dùng lại; bản đã xuất bản được dùng như hiện tại. Bài chưa có thì Reng tạo từ mẫu rồi xuất bản nguyên bản mẫu. Bản nháp tạo từ mẫu mà chưa xuất bản thì được xuất bản nếu chưa sửa gì; nếu giáo viên đã sửa thì Reng bỏ qua và báo tên bài, không tự xuất bản phần đang sửa. Bài không xuất bản được (nháp lỗi, thiếu audio) cũng chỉ được báo tên.
+- Bài đã có trong lớp giữ nguyên thứ tự và giờ mở; bài mới xếp sau bài cuối của lớp. Bấm lại không tạo bài trùng và không đổi gì.
+- Lớp tiếng Trung không có khối này vì bài mẫu đều là tiếng Nhật.
+
 ## Ma trận quyền sản phẩm và vòng đời
 
 | Người dùng | Học liệu | Lớp và kết quả |

@@ -122,3 +122,41 @@ test("N3 week one goes from a starter through flashcards, daily practice and a p
   ).toContainText("1 bài nộp");
   await learner.context().close();
 });
+
+test("a whole N3 course joins a new class in one click, one unit a week", async ({ page }) => {
+  test.setTimeout(180_000);
+  await signIn(page, TEACHER.email, TEACHER.password, "/teach/classes");
+  await page.getByLabel("Tên lớp", { exact: true }).fill(`Ôn N3 cả khoá ${RUN_ID}`);
+  await page.getByRole("button", { name: "Tạo lớp", exact: true }).click();
+  await page.waitForURL(/\/teach\/classes\/[0-9a-f-]{36}$/);
+  const classId = page.url().split("/").at(-1) ?? "";
+  await page.goto(`/teach/classes/${classId}/assign`);
+  // The class name says N3, so the N3 course is already chosen.
+  await expect(page.getByLabel("Khoá học")).toHaveValue("n3-unit");
+  const startsAt = new Date(Date.now() + 86_400_000);
+  await page
+    .getByLabel("Bài đầu mở từ (giờ Việt Nam)")
+    .fill(toVietnamInput(startsAt.toISOString()));
+  await page.getByLabel("Các bài sau mở").selectOption("7");
+  await page.getByRole("button", { name: "Thêm cả khoá vào lớp", exact: true }).click();
+  await expect(page.getByText(/^Đã thêm 16 bài vào lớp/)).toBeVisible({ timeout: 120_000 });
+  await expect(page.getByLabel("Khoá học").locator("option:checked")).toHaveText(
+    "JLPT N3 — 16 bài (lớp đã có 16)",
+  );
+
+  const { data: rows, error } = await adminClient()
+    .from("class_lessons")
+    .select("order_no, available_at")
+    .eq("class_id", classId)
+    .order("order_no");
+  expect(error).toBeNull();
+  expect(rows).toHaveLength(16);
+  const opens = (rows ?? []).map((row) => new Date(row.available_at).getTime());
+  expect(opens[15] - opens[0]).toBe(15 * 7 * 86_400_000);
+
+  // A second click adds nothing and moves nothing.
+  await page.getByRole("button", { name: "Thêm cả khoá vào lớp", exact: true }).click();
+  await expect(
+    page.getByText("Không có bài mới nào cần thêm. 16 bài đã có trong lớp nên giữ nguyên."),
+  ).toBeVisible({ timeout: 60_000 });
+});

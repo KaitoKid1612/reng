@@ -4,6 +4,7 @@ import { AssignmentForm } from "@/components/teach/assignment-form";
 import { ClassLessonForm } from "@/components/teach/class-lesson-form";
 import { JlptExamForm } from "@/components/teach/jlpt-exam-form";
 import { PinVersionButton } from "@/components/teach/pin-version-button";
+import { StarterCourseForm } from "@/components/teach/starter-course-form";
 import n3WeekOne from "@/content/assessments/n3-weekly-check-01.json";
 import { testQuestionInputSchema } from "@/lib/assignment";
 import { N3_UNIT_COURSE_ID } from "@/lib/course-map";
@@ -21,6 +22,7 @@ import { asksLikeJlptTest } from "@/lib/jlpt-parts";
 import { listAssignablePracticeQuestions } from "@/lib/server/assignments";
 import { getTeacherClass, listClassLessons, listOwnedLessons } from "@/lib/server/classes";
 import { loadOrNotFound } from "@/lib/server/pages";
+import { STARTER_COURSES, starterFingerprint } from "@/lib/starter-lessons";
 import { formatStudyDateTime, shiftStudyDay, toStudyDay } from "@/lib/study-days";
 
 import type { Metadata } from "next";
@@ -99,6 +101,31 @@ export default async function AssignPage({ params }: AssignPageProps) {
       };
     }),
   );
+  // How much of each starter course the class already has, from the lessons' starter fingerprints.
+  const classLessonIds = new Set(classLessons.map((lesson) => lesson.lessonId));
+  const fingerprintsInClass = new Set(
+    ownedLessons.flatMap((lesson) =>
+      classLessonIds.has(lesson.id) && lesson.creationFingerprint
+        ? [lesson.creationFingerprint]
+        : [],
+    ),
+  );
+  const starterCourses = STARTER_COURSES.map((course) => ({
+    courseId: course.courseId,
+    label: course.label,
+    total: course.starters.length,
+    inClass: course.starters.filter((starter) =>
+      fingerprintsInClass.has(starterFingerprint(starter)),
+    ).length,
+  }));
+  // A class named for a level ("Ôn N3") starts on that level's course, else on the first course
+  // the class has not finished.
+  const level = /\bN[1-5]\b/i.exec(classRow.name)?.[0].toUpperCase();
+  const defaultCourseId = (
+    (level && starterCourses.find((course) => course.label.includes(level))) ||
+    starterCourses.find((course) => course.inClass < course.total) ||
+    starterCourses[0]
+  ).courseId;
   const now = new Date();
   // A mock exam stays open a week by default, until 23:59 Vietnam time.
   const examDueAt = new Date(`${shiftStudyDay(toStudyDay(now), 7)}T23:59:00+07:00`).toISOString();
@@ -146,6 +173,14 @@ export default async function AssignPage({ params }: AssignPageProps) {
               </li>
             ))}
           </ul>
+        )}
+        {classRow.language_tag === "ja-JP" && classRow.active && (
+          <StarterCourseForm
+            classId={classRow.id}
+            courses={starterCourses}
+            defaultCourseId={defaultCourseId}
+            defaultStartsAt={now.toISOString()}
+          />
         )}
         <ClassLessonForm
           classId={classRow.id}

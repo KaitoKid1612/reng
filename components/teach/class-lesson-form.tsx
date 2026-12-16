@@ -64,8 +64,11 @@ export function ClassLessonForm({
   if (!lessons.length) {
     return (
       <p className="notice-panel">
-        Bạn chưa có bài học nào. <Link href="/teach/lessons/new">Tạo bài đầu tiên</Link> từ mẫu hoặc
-        soạn mới, kiểm tra rồi xuất bản. Sau đó quay lại đây để lưu bài vào lớp.
+        Bạn chưa có bài học nào.{" "}
+        {classLanguageTag === "ja-JP" &&
+          "Bấm Thêm cả khoá vào lớp ở trên để dùng ngay bài mẫu, hoặc "}
+        <Link href="/teach/lessons/new">tạo bài đầu tiên</Link> từ mẫu hoặc soạn mới, kiểm tra rồi
+        xuất bản. Sau đó quay lại đây để lưu bài vào lớp.
       </p>
     );
   }

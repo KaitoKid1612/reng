@@ -41,6 +41,7 @@ import {
   setJoinEnabled,
   updateClassSettings,
 } from "@/lib/server/classes";
+import { addStarterCourseToClass } from "@/lib/server/starter-courses";
 import { ServiceError } from "@/lib/server/supabase";
 
 import type { PublishAssignmentInput } from "@/lib/server/assignments";
@@ -501,6 +502,58 @@ export async function setClassLessonAction(
   }
   refresh();
   return { notice: "Đã cập nhật nội dung lớp." };
+}
+
+const starterCourseSchema = z.object({
+  classId: z.uuid(),
+  courseId: z.string().min(1).max(40),
+  startsAt: z.iso.datetime({ offset: true }),
+  spacingDays: z.coerce.number().pipe(z.union([z.literal(0), z.literal(1), z.literal(7)])),
+});
+
+export async function addStarterCourseAction(
+  _state: ActionState,
+  formData: FormData,
+): Promise<ActionState> {
+  const account = await requireTeacherAction();
+  if (!account) {
+    return { error: ERROR_MESSAGES.not_found };
+  }
+  let result;
+  try {
+    const input = starterCourseSchema.parse({
+      classId: readField(formData, "classId"),
+      courseId: readField(formData, "courseId"),
+      startsAt: readField(formData, "startsAt"),
+      spacingDays: readField(formData, "spacingDays"),
+    });
+    result = await addStarterCourseToClass(account.id, input.classId, input.courseId, input);
+  } catch (error) {
+    return { error: describeError(error) };
+  }
+  refresh();
+  const parts = [
+    result.added.length
+      ? `Đã thêm ${result.added.length} bài vào lớp; học viên thấy mỗi bài từ giờ mở của bài đó.`
+      : "Không có bài mới nào cần thêm.",
+  ];
+  if (result.alreadyInClass) {
+    parts.push(`${result.alreadyInClass} bài đã có trong lớp nên giữ nguyên.`);
+  }
+  if (result.editedDrafts.length) {
+    parts.push(
+      `Chưa thêm ${result.editedDrafts.join(", ")}: bạn đang sửa bản nháp, hãy xuất bản trong trình soạn rồi bấm lại.`,
+    );
+  }
+  if (result.notPublishable.length) {
+    parts.push(
+      `Chưa xuất bản được ${result.notPublishable.join(", ")}: mở bài trong trình soạn để xem lỗi.`,
+    );
+  }
+  const notice = parts.join(" ");
+  return result.added.length || !(result.editedDrafts.length || result.notPublishable.length)
+    ? { notice }
+    : { error: notice };
 }
 
 export async function publishAssignmentAction(input: PublishAssignmentInput): Promise<ActionState> {

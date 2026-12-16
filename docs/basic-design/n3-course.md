@@ -58,7 +58,7 @@ Việt vừa soạn vừa làm đề: để agent soạn và soát ngân hàng c
 
 ## Cấu trúc nội dung
 
-Bài tuần 1 theo chủ đề **Kế hoạch và thói quen học tập** (bản đầy đủ từ 08/12/2026, làm mẫu cho bài 2–16) có 96 từ, 22 kanji, 8 mẫu ngữ pháp, 40 slide (3 bài đọc, 2 hội thoại), 43 câu luyện theo các もんだい của đề và 6 câu nghe: 2 câu chuyển tiếp dùng bản thu bộ ôn N4, 4 câu N3 (課題理解, ポイント理解, 概要理解, 即時応答) từ `content/listening/n3-units.json`. Tạo bản nháp từ **Giảng dạy → Tạo bài mới → Ôn JLPT N3 theo tuần**, xuất bản và ghim cùng bài vào hai lớp. Trong giai đoạn thử luồng, ghim chính bài tuần 1 làm nguồn câu hằng ngày.
+Bài tuần 1 theo chủ đề **Kế hoạch và thói quen học tập** (bản đầy đủ từ 08/12/2026, làm mẫu cho bài 2–16) có 96 từ, 22 kanji, 8 mẫu ngữ pháp, 40 slide (3 bài đọc, 2 hội thoại), 43 câu luyện theo các もんだい của đề và 6 câu nghe: 2 câu chuyển tiếp dùng bản thu bộ ôn N4, 4 câu N3 (課題理解, ポイント理解, 概要理解, 即時応答) từ `content/listening/n3-units.json`. Ở trang **Giao bài** của mỗi lớp, mục **Thêm cả khoá từ bài mẫu** chọn khoá JLPT N3 (lớp có "N3" trong tên thì chọn sẵn), giờ mở bài 1 và nhịp **Mỗi tuần một bài**, rồi bấm **Thêm cả khoá vào lớp**: Reng tạo, xuất bản và ghim cả 16 bài theo đúng thứ tự ([BD](teaching-service.md#thêm-cả-khoá-từ-bài-mẫu--16122026)). Vẫn tạo được từng bài ở **Giảng dạy → Tạo bài mới → Ôn JLPT N3 theo tuần**. Trong giai đoạn thử luồng, ghim chính bài tuần 1 làm nguồn câu hằng ngày.
 
 Ở lớp đã ghim bài 1, chọn **Giao bài → Kiểm tra → Dùng đề kiểm tra N3 tuần 1** để nạp 8 câu mới vào trình soạn đề riêng. Giáo viên có thể sửa câu, đặt hạn và công bố điểm sau hạn. Bài kiểm tra không xuất hiện trong bộ câu luyện của bài tuần.
 

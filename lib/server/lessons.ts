@@ -20,7 +20,11 @@ import {
   selectRows,
   ServiceError,
 } from "@/lib/server/supabase";
-import { compareWithStarter, findStarterForLesson } from "@/lib/starter-lessons";
+import {
+  compareWithStarter,
+  findStarterForLesson,
+  starterFingerprint,
+} from "@/lib/starter-lessons";
 import { parseVocabularyCsv } from "@/lib/vocab-csv";
 
 import type { LessonDraftState, PublishProblem } from "@/lib/lesson-draft";
@@ -219,7 +223,7 @@ export async function createLessonFromStarter(
     {
       p_teacher_id: teacherId,
       p_request_id: requestId,
-      p_fingerprint: `starter:${starter.id}`,
+      p_fingerprint: starterFingerprint(starter),
       p_title: draft.title,
       p_title_ja: draft.titleJa,
       p_summary: draft.summary,

@@ -603,11 +603,44 @@ export const N3_STARTERS = STARTER_LESSONS.filter(
   (starter) => starter.draft.courseId === N3_UNIT_COURSE_ID,
 );
 
+const STARTER_FINGERPRINT = "starter:";
+
+export interface StarterCourse {
+  courseId: string;
+  label: string;
+  starters: readonly StarterLesson[];
+}
+
+// Every course that has starters, in the order the new-lesson page lists them; a class can take a
+// whole course at once.
+export const STARTER_COURSES: readonly StarterCourse[] = STARTER_LESSONS.reduce<StarterCourse[]>(
+  (courses, starter) => {
+    const course = courses.find((item) => item.courseId === starter.draft.courseId);
+    if (course) {
+      course.starters = [...course.starters, starter];
+    } else {
+      courses.push({
+        courseId: starter.draft.courseId,
+        label: starter.course,
+        starters: [starter],
+      });
+    }
+    return courses;
+  },
+  [],
+);
+
+export function findStarterCourse(courseId: string) {
+  return STARTER_COURSES.find((course) => course.courseId === courseId);
+}
+
+export function starterFingerprint(starter: StarterLesson) {
+  return `${STARTER_FINGERPRINT}${starter.id}`;
+}
+
 export function findStarterLesson(id: string) {
   return STARTER_LESSONS.find((starter) => starter.id === id);
 }
-
-const STARTER_FINGERPRINT = "starter:";
 
 // A lesson made from a starter keeps the fingerprint of that copy request.
 export function findStarterForLesson(creationFingerprint: string | null) {
