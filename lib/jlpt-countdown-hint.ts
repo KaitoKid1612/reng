@@ -9,4 +9,11 @@ export const HIDDEN_KEY = "reng-jlpt-countdown-hidden";
 export const SHOWN_KEY = "reng-jlpt-countdown-shown";
 export const JLPT_ATTRIBUTE = "data-jlpt-countdown";
 
-export const JLPT_COUNTDOWN_SCRIPT = `try{var h=localStorage.getItem(${JSON.stringify(HIDDEN_KEY)});if(localStorage.getItem(${JSON.stringify(SHOWN_KEY)})==="1"&&!(h&&h>=new Date().toISOString().slice(0,10))){document.documentElement.setAttribute(${JSON.stringify(JLPT_ATTRIBUTE)},"")}}catch(e){}`;
+// The page that asks the questions, often with a clock of its own: no countdown there.
+const QUESTION_PATH = /^\/assignments\/[^/]+$/;
+
+export function isJlptCountdownPage(pathname: string) {
+  return !QUESTION_PATH.test(pathname);
+}
+
+export const JLPT_COUNTDOWN_SCRIPT = `try{var h=localStorage.getItem(${JSON.stringify(HIDDEN_KEY)});if(localStorage.getItem(${JSON.stringify(SHOWN_KEY)})==="1"&&!${String(QUESTION_PATH)}.test(location.pathname)&&!(h&&h>=new Date().toISOString().slice(0,10))){document.documentElement.setAttribute(${JSON.stringify(JLPT_ATTRIBUTE)},"")}}catch(e){}`;

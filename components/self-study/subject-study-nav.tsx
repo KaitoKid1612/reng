@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 
+import { useCurrentInSight } from "@/components/ui/use-current-in-sight";
 import { getSelfStudySubject } from "@/lib/self-study";
 
 import type { SelfStudySubjectId } from "@/lib/self-study";
@@ -17,14 +18,7 @@ export function SubjectStudyNav({ subjectId, currentHref }: SubjectStudyNavProps
   const subject = getSelfStudySubject(subjectId);
   const listRef = useRef<HTMLUListElement>(null);
 
-  // On a phone the tools are one row that scrolls sideways; keep the open one in sight.
-  useEffect(() => {
-    const list = listRef.current;
-    const link = list?.querySelector<HTMLElement>("[aria-current]");
-    if (list && link && list.scrollWidth > list.clientWidth) {
-      list.scrollLeft = link.offsetLeft - (list.clientWidth - link.offsetWidth) / 2;
-    }
-  }, [currentHref]);
+  useCurrentInSight(listRef, currentHref);
 
   return (
     <nav className="subject-nav" aria-label={`Tự học: ${subject.name}`}>

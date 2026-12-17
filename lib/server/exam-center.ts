@@ -44,8 +44,8 @@ import type { JlptHistoryEntry } from "@/lib/jlpt-history";
 import type { Assignment } from "@/lib/server/assignments";
 import type { TeacherClass } from "@/lib/server/classes";
 
-// The "Luyện đề" page: every mock exam of the learner's classes with where they stand, and for a
-// class the user owns (a self-study class, or a class they teach) the exams it can still open.
+// The "Luyện đề" page: a tab per class, and for the open one every mock exam with where the learner
+// stands; for a class the user owns (a self-study class, or a class they teach) the exams it can still open.
 export type ExamStatus =
   | { kind: "not-started" }
   | { kind: "in-progress" }
@@ -85,6 +85,27 @@ export interface ClassExams {
   library: LibraryEntry[];
   // For the owner: the whole tests that ship with Reng and the class has not added yet.
   addable: AddableTest[];
+}
+
+export interface ExamClassTab {
+  classId: string;
+  className: string;
+  // Exams this person can still take or finish.
+  toDo: number;
+}
+
+export interface ExamCenter {
+  tabs: ExamClassTab[];
+  // The class asked for, or the first with an exam waiting; null when another view is asked for or
+  // no class has exams.
+  selected: ClassExams | null;
+}
+
+// What the address asks for: a class, the class of an exam just opened, or no class at all.
+export interface ExamCenterChoice {
+  classId?: string;
+  assignmentId?: string;
+  isPrintView?: boolean;
 }
 
 export interface AddableTest {
@@ -197,8 +218,9 @@ function statusOf(
 export async function loadExamCenter(
   userId: string,
   ownedClasses: readonly TeacherClass[],
+  choice: ExamCenterChoice,
   now: Date,
-) {
+): Promise<ExamCenter> {
   const learnerClasses = await listStudentClasses(userId);
   const japaneseOwned = ownedClasses.filter((item) => item.active && item.language_tag === "ja-JP");
   const classIds = [
@@ -214,21 +236,6 @@ export async function loadExamCenter(
   ]);
   const results = new Map(history.map((entry) => [entry.assignmentId, entry]));
   const owned = new Map(japaneseOwned.map((item) => [item.id, item]));
-  const libraries = new Map(
-    await Promise.all(
-      japaneseOwned.map(
-        async (item) =>
-          [
-            item.id,
-            await loadLibrary(
-              item.id,
-              assignments.filter((exam) => exam.classId === item.id),
-              now,
-            ),
-          ] as const,
-      ),
-    ),
-  );
   const learnerIds = new Set(learnerClasses.map((item) => item.id));
   const summaries = [
     ...learnerClasses.map((item) => ({
@@ -240,8 +247,8 @@ export async function loadExamCenter(
       .filter((item) => !learnerIds.has(item.id))
       .map((item) => ({ id: item.id, name: item.name, isSelfStudy: item.self_study })),
   ];
-  return summaries
-    .map((item): ClassExams => {
+  const classes = summaries
+    .map((item) => {
       const isLearner = learnerIds.has(item.id);
       return {
         classId: item.id,
@@ -259,11 +266,42 @@ export async function loadExamCenter(
             dueAt: exam.dueAt,
             status: isLearner ? statusOf(exam, attempts, results, now) : null,
           })),
-        library: libraries.get(item.id) ?? [],
-        addable: owned.has(item.id) ? addableTests(libraries.get(item.id) ?? []) : [],
       };
     })
-    .filter((item) => item.exams.length || item.library.length || item.addable.length);
+    // An owned class always has something: exams in its library, or the ones it can add.
+    .filter((item) => item.exams.length || item.isOwner);
+  const tabs = classes.map((item) => ({
+    classId: item.classId,
+    className: item.className,
+    toDo: item.exams.filter(isExamToDo).length,
+  }));
+  if (choice.isPrintView || !classes.length) {
+    return { tabs, selected: null };
+  }
+  const chosen =
+    classes.find((item) => item.classId === choice.classId) ??
+    classes.find((item) => item.exams.some((exam) => exam.assignmentId === choice.assignmentId)) ??
+    classes.find((item) => item.exams.some(isExamToDo)) ??
+    classes[0];
+  // Reading a library opens every question bank of the class, so only the shown class pays for it.
+  const library = chosen.isOwner
+    ? await loadLibrary(
+        chosen.classId,
+        assignments.filter((exam) => exam.classId === chosen.classId),
+        now,
+      )
+    : [];
+  return {
+    tabs,
+    selected: { ...chosen, library, addable: chosen.isOwner ? addableTests(library) : [] },
+  };
+}
+
+/** An exam the learner can still take or finish. */
+export function isExamToDo(exam: Pick<ExamRow, "status">) {
+  return Boolean(
+    exam.status && ["not-started", "in-progress", "paused", "time-up"].includes(exam.status.kind),
+  );
 }
 
 // A self-study learner has a month to start an exam they open; a class gets a week.

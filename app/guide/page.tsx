@@ -154,7 +154,7 @@ const TEACHER_SECTIONS: GuideSection[] = [
     id: "teacher-jlpt-print",
     title: "In đề JLPT ra giấy",
     steps: [
-      "Bấm Luyện đề ở thanh đầu trang, cuộn tới mục Bản in đề JLPT (chỉ giáo viên và chủ lớp tiếng Nhật thấy). Mỗi cấp có hai đề chính thức trên jlpt.jp (tập 2018, 2012) rồi tới Đề thi thử Reng số 1; N4 có thêm hai đề trọn bộ tháng 07/2025 và 12/2025; N3 có Đề thi thử Reng N3 số 1 và số 2.",
+      "Bấm Luyện đề ở thanh đầu trang, mở tab Bản in (chỉ giáo viên và chủ lớp tiếng Nhật thấy). Mỗi cấp có hai đề chính thức trên jlpt.jp (tập 2018, 2012) rồi tới Đề thi thử Reng số 1; N4 có thêm hai đề trọn bộ tháng 07/2025 và 12/2025; N3 có Đề thi thử Reng N3 số 1 và số 2.",
       "Mỗi đề in riêng bốn tập: Đề và Phiếu trả lời phát cho học viên; Đáp án và giải thích, Lời thoại nghe chỉ dành cho giáo viên. Bấm tên tập để mở bản xem trước.",
       "Bấm In / Lưu PDF. Trong hộp thoại in chọn khổ giấy A4, hướng dọc, lề Mặc định, tỉ lệ 100%; in đen trắng vẫn đọc rõ. Muốn lưu file thì chọn máy in Lưu dưới dạng PDF.",
       "Mỗi phần thi (文字・語彙, 文法・読解, 聴解) bắt đầu ở trang mới, có số phút như đề thật. Phần nghe in mã QR cạnh từng câu: quét bằng điện thoại để phát audio của câu đó, hoặc phát từ máy giáo viên theo tập Lời thoại nghe.",
@@ -244,7 +244,7 @@ const LEARNER_SECTIONS: GuideSection[] = [
     id: "learner-jlpt",
     title: "Làm đề thi thử JLPT",
     steps: [
-      "Khi bạn có lớp tiếng Nhật (đang học, đang dạy hoặc lớp tự học), ngay dưới thanh đầu trang có dòng đếm ngược tới kỳ thi JLPT tiếp theo (Chủ nhật đầu tháng 7 và tháng 12); bấm Ẩn để ẩn tới hết kỳ đó. Đề thi thử ghi Thi thử JLPT N5 (hoặc N4) và số phút làm bài, trang đề cũng cho biết còn bao nhiêu ngày tới kỳ thi.",
+      "Khi bạn có lớp tiếng Nhật (đang học, đang dạy hoặc lớp tự học), ngay dưới thanh đầu trang có đồng hồ đếm ngược tới kỳ thi JLPT tiếp theo (Chủ nhật đầu tháng 7 và tháng 12); bấm dấu × để ẩn tới hết kỳ đó. Đề thi thử ghi Thi thử JLPT N5 (hoặc N4) và số phút làm bài.",
       "Đồng hồ bắt đầu khi bạn bấm Bắt đầu thi và vẫn chạy khi đóng trang hay mất mạng; nếu bắt đầu sát hạn thì lượt kết thúc ở hạn. Cần nghỉ giữa chừng thì bấm Tạm dừng cạnh đồng hồ: Reng lưu bài, dừng đồng hồ và ẩn câu hỏi; mở lại đề (ở Luyện đề hoặc trang lớp), bấm Làm tiếp là đồng hồ chạy tiếp từ chỗ đã dừng. Giờ đóng đề của lớp không dừng theo. Phần nghe thì không tạm dừng được, như ở phòng thi, nên hãy nghỉ trước khi sang phần nghe. Mỗi đề có một lượt, nên làm ở nơi yên tĩnh và có tai nghe cho phần nghe. Phần nghe phát liền một mạch như phòng thi: mỗi câu một lần, không dừng, tua hay nghe chậm; hết mỗi câu có vài giây chọn đáp án rồi câu sau tự phát, nên đọc trước các lựa chọn của câu sắp tới.",
       "Đề làm theo từng phần như đề thật, mỗi phần một giờ riêng (N4: chữ Hán – từ vựng 25 phút, ngữ pháp – đọc hiểu 55 phút, nghe hiểu 35 phút; N5: 20, 40, 30 phút). Trang chỉ hiện câu của phần đang làm. Hết giờ phần nào thì phần đó khoá và tự sang phần sau; làm xong sớm thì bấm Nộp phần này để sang phần sau ngay với đủ giờ của nó. Không quay lại phần đã qua.",
       "Hết giờ phần cuối, trang tự nộp. Nếu bạn đã đóng trang, Reng nộp các câu đã lưu khi bạn mở lại đề hoặc vào khoảng 6 giờ sáng hôm sau.",

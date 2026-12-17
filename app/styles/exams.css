@@ -1,13 +1,7 @@
-/* "Luyện đề" (app/exams): per class, a ruled table of opened mock exams and, for the class owner,
-   the exam library. Tables and rules rather than cards: it is a list to scan and act on. */
-.exam-class {
-  padding: 24px 0;
-  border-top: 1px solid var(--border);
-}
+/* "Luyện đề" (app/exams): a tab per class with its opened mock exams and, for the class owner,
+   the exam library. Ruled rows rather than cards: it is a list to scan and act on. */
 .exam-class h2 {
-  margin: 0 0 12px;
-  /* "Mở đề này" lands here; keep a little air above the heading. */
-  scroll-margin-top: 24px;
+  margin: 0 0 8px;
 }
 .exam-class h3 {
   margin: 24px 0 8px;
@@ -19,41 +13,44 @@
   font-size: 16px;
   font-weight: 400;
 }
-.exam-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 16px;
+.exam-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
-.exam-table th,
-.exam-table td {
-  padding: 10px 12px;
+/* Title and details to the left, where the learner stands to the right. */
+.exam-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+  align-items: center;
+  gap: 4px 24px;
+  padding: 12px 0;
   border-bottom: 1px solid var(--border);
-  text-align: left;
-  vertical-align: middle;
-}
-.exam-table thead th {
-  color: var(--muted);
-  font-size: 14px;
-  font-weight: 600;
 }
 .exam-title {
   margin: 0;
   font-weight: 600;
 }
-/* Minutes and the closing time are short: they never break, the title and outcome wrap. */
-.exam-meta,
-.exam-table thead th {
-  white-space: nowrap;
+.exam-row-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 16px;
 }
-.exam-due-label {
-  display: none;
+.exam-row-main .exam-title {
+  flex-basis: 100%;
 }
-.exam-date {
-  white-space: nowrap;
+.exam-meta {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
 }
-/* A long outcome ("Chưa ước tính được …") wraps; the link or button beside it stays whole. */
 .exam-result {
-  min-width: 180px;
+  display: grid;
+  justify-items: end;
+}
+.exam-result .exam-outcome {
+  width: 100%;
 }
 /* Score first, the outcome and its reasons smaller below, "Xem kết quả" to the right. */
 .exam-outcome {
@@ -76,9 +73,11 @@
   color: var(--muted);
   font-size: 14px;
   line-height: 1.45;
+  text-wrap: balance;
 }
 /* The exam just opened from the library. */
-.exam-row-new > * {
+.exam-row-new {
+  padding-inline: 12px;
   background: var(--primary-soft);
 }
 .exam-action,
@@ -125,24 +124,17 @@
 .exam-print-links a {
   white-space: nowrap;
 }
-/* An exam opened once (a whole test) says so where its button was. */
-.exam-library-opened {
-  color: var(--muted);
-  font-size: 0.875rem;
-  white-space: nowrap;
-}
 .exam-row-print {
   font-size: 0.875rem;
   font-weight: 400;
   white-space: nowrap;
 }
-/* The owner's Bản in and Mở lại: one small line under the exam's title. */
+/* The owner's Bản in and Mở lại: small, beside the minutes and the closing time. */
 .exam-row-tools {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0 16px;
-  margin-top: 2px;
 }
 .exam-row-reopen {
   display: inline;
@@ -154,61 +146,13 @@
   font-size: 0.875rem;
   font-weight: 400;
 }
-/* On a desktop every class's table shares the same columns, so a long page scans straight down. */
-@media (min-width: 1100px) {
-  .exam-table {
-    table-layout: fixed;
-  }
-  .exam-table thead th:nth-child(2) {
-    width: 110px;
-  }
-  .exam-table thead th:nth-child(3) {
-    width: 170px;
-  }
-  .exam-table thead th:nth-child(4) {
-    width: 36%;
-  }
-}
-/* On a phone each exam becomes a block: title, then its details and the action. */
+/* On a phone a button stays beside the title; a score with its outcome goes under it. */
 @media (max-width: 720px) {
-  .exam-table thead {
-    display: none;
+  .exam-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 12px;
   }
-  .exam-table tr,
-  .exam-table th,
-  .exam-table td {
-    display: block;
-  }
-  .exam-table tr {
-    padding: 12px 0;
-    border-bottom: 1px solid var(--border);
-  }
-  .exam-table th,
-  .exam-table td {
-    padding: 2px 0;
-    border: 0;
-  }
-  /* Minutes · closing time on one line under the title. */
-  .exam-table .exam-meta {
-    display: inline;
-    color: var(--muted);
-    font-size: 14px;
-    white-space: normal;
-  }
-  .exam-table .exam-meta + .exam-meta::before {
-    content: " · ";
-  }
-  .exam-due-label {
-    display: inline;
-  }
-  .exam-result {
-    padding-top: 8px;
-  }
-  .exam-row-new {
-    padding-inline: 8px;
-    background: var(--primary-soft);
-  }
-  .exam-row-new > * {
-    background: none;
+  .exam-row:has(.exam-outcome) {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

@@ -43,10 +43,10 @@ export async function openLibraryExamAction(formData: FormData) {
   } catch (error) {
     const code =
       error instanceof ServiceError && KNOWN_ERRORS.has(error.code) ? error.code : "failed";
-    redirect(`/exams?error=${code}`);
+    redirect(`/exams?class=${encodeURIComponent(classId)}&error=${code}`);
   }
-  // Land on the class heading: its notice and the new, highlighted row sit right below it.
-  redirect(`/exams?opened=${assignmentId}#exams-${classId}`);
+  // Its tab opens with the notice and the new, highlighted row.
+  redirect(`/exams?class=${classId}&opened=${assignmentId}`);
 }
 
 /**
@@ -67,7 +67,7 @@ export async function reopenExamAction(formData: FormData) {
       error instanceof ServiceError && KNOWN_ERRORS.has(error.code) ? error.code : "failed";
     redirect(`/exams?error=${code}`);
   }
-  redirect(`/exams?opened=${reopened.assignmentId}#exams-${reopened.classId}`);
+  redirect(`/exams?class=${reopened.classId}&opened=${reopened.assignmentId}`);
 }
 
 /**
@@ -86,7 +86,7 @@ export async function addWholeTestAction(formData: FormData) {
   } catch (error) {
     const code =
       error instanceof ServiceError && KNOWN_ERRORS.has(error.code) ? error.code : "failed";
-    redirect(`/exams?error=${code}#exams-${classId}`);
+    redirect(`/exams?class=${encodeURIComponent(classId)}&error=${code}`);
   }
-  redirect(`/exams?added=${encodeURIComponent(setId)}#exams-${classId}`);
+  redirect(`/exams?class=${classId}&added=${encodeURIComponent(setId)}`);
 }

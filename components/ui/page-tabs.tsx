@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 
+import { useCurrentInSight } from "@/components/ui/use-current-in-sight";
 import { showHash, useHash, useHashHolder } from "@/components/ui/url-hash";
 
 import type { MouseEvent, ReactNode } from "react";
@@ -58,14 +59,7 @@ export function PageTabs({ label, tabs, startTab, children }: PageTabsProps) {
     target?.scrollIntoView({ block: "start" });
   }, [hash, holder, named]);
 
-  // On a narrow screen the bar scrolls sideways; keep the chosen tab in sight.
-  useEffect(() => {
-    const nav = navRef.current;
-    const link = nav?.querySelector<HTMLElement>("[aria-current]");
-    if (nav && link && nav.scrollWidth > nav.clientWidth) {
-      nav.scrollLeft = link.offsetLeft - (nav.clientWidth - link.offsetWidth) / 2;
-    }
-  }, [active]);
+  useCurrentInSight(navRef, active);
 
   function handleClick(event: MouseEvent<HTMLAnchorElement>, id: string) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {

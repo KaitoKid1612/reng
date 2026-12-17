@@ -68,6 +68,9 @@ test("a self-study learner opens Reng's N5 exams from the library and starts one
   // The first visit compiles the page on the dev server.
   await page.waitForURL(/\/exams$/, { timeout: 60_000 });
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Luyện đề JLPT");
+  // Each class has its own tab, so the page stays short however many classes there are.
+  const tabs = page.getByRole("navigation", { name: "Lớp và bản in" });
+  await tabs.getByRole("link", { name: className }).click();
   const section = page.locator("section", { has: page.getByRole("heading", { name: className }) });
   await expect(section).toContainText("Lớp chưa mở đề nào.");
   // The bank offers Reng's fixed exam and the exams composed from it, each on its own row.
@@ -81,23 +84,23 @@ test("a self-study learner opens Reng's N5 exams from the library and starts one
   const questions = page.locator(".exam-print .exam-print-question");
   await expect(questions).toHaveCount(67);
   const printedBeforeOpening = await questions.allInnerTexts();
-  await page.goto("/exams");
+  await page.goto(`/exams?class=${classId}`);
   // A double click opens one exam, not two: the library below still counts 2 left.
   await library.getByRole("button", { name: "Mở đề này" }).dblclick();
-  await page.waitForURL(/\/exams\?(opened|error)=/, { timeout: 60_000 });
+  await page.waitForURL(/\/exams\?.*(opened|error)=/, { timeout: 60_000 });
   expect(new URL(page.url()).searchParams.get("error")).toBeNull();
   // The notice sits in the class the page lands on, not at the top of a long page.
   await expect(section.getByText("Đã mở đề mới.")).toBeInViewport();
 
-  const row = section.getByRole("row", { name: /Đề Reng N5 số 1/ });
+  const row = section.locator(".exam-row", { hasText: /Đề Reng N5 số 1/ });
   await expect(row).toContainText("Đề Reng N5");
   await expect(row).toContainText("90 phút");
   await expect(library).toContainText("Đề Reng N5 số 2");
-  await expect(section.locator("tbody tr")).toHaveCount(1);
+  await expect(section.locator(".exam-row")).toHaveCount(1);
   await row.getByRole("link", { name: "Bản in" }).click();
   await expect(questions).toHaveCount(67);
   expect(await questions.allInnerTexts()).toEqual(printedBeforeOpening);
-  await page.goto("/exams");
+  await page.goto(`/exams?class=${classId}`);
 
   await row.getByRole("link", { name: "Làm đề" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Đề Reng N5 số 1");
@@ -123,22 +126,22 @@ test("a class owner opens the fixed Reng exam once and prints its booklets; a le
   await page.getByRole("button", { name: "Lưu vào lớp", exact: true }).click();
   await expect(page.getByText("Đã cập nhật nội dung lớp.")).toBeVisible();
 
-  await page.goto("/exams", { timeout: 60_000 });
+  await page.goto(`/exams?class=${classId}`, { timeout: 60_000 });
   const section = page.locator("section", { has: page.getByRole("heading", { name: className }) });
   const fixed = section.locator(".exam-library-row", { hasText: "Đề thi thử Reng N5 số 1" });
   await fixed.getByRole("button", { name: "Mở đề này" }).click();
-  await page.waitForURL(/\/exams\?(opened|error)=/, { timeout: 60_000 });
+  await page.waitForURL(/\/exams\?.*(opened|error)=/, { timeout: 60_000 });
   expect(new URL(page.url()).searchParams.get("error")).toBeNull();
-  await expect(section.getByRole("row", { name: /Đề thi thử Reng N5 số 1/ })).toContainText(
+  await expect(section.locator(".exam-row", { hasText: /Đề thi thử Reng N5 số 1/ })).toContainText(
     "90 phút",
   );
-  // Opened once: no second button; its 67 questions count as asked, so the bank keeps 2 exams
+  // Opened once: it leaves the library; its 67 questions count as asked, so the bank keeps 2 exams
   // and still numbers its own exams from 1.
-  await expect(fixed.getByRole("button", { name: "Mở đề này" })).toHaveCount(0);
+  await expect(fixed).toHaveCount(0);
   const bank = section.locator(".exam-library-row", { hasText: /Đề Reng N5 số \d/ });
   await expect(bank).toContainText("Đề Reng N5 số 1");
 
-  await fixed.getByRole("link", { name: "Bản in" }).click();
+  await page.goto("/exams/print/reng-n5-1");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Đề thi thử Reng N5 số 1");
   const sheet = page.locator(".exam-print");
   await expect(sheet).toContainText("Đề thi thử do Reng biên soạn, không phải đề thi thật.");
@@ -155,10 +158,16 @@ test("a class owner opens the fixed Reng exam once and prints its booklets; a le
   // The print list on the exam page offers every booklet of the official tests too: 4 at N5,
   // 10 at N4 and the two Reng N3 exams.
   await page.goto("/exams");
+  const tabs = page.getByRole("navigation", { name: "Lớp và bản in" });
+  await tabs.getByRole("link", { name: "Bản in", exact: true }).click();
+  await page.waitForURL(/\/exams\?view=print$/, { timeout: 30_000 });
   const prints = page.locator("section", {
     has: page.getByRole("heading", { name: "Bản in đề JLPT" }),
   });
   await expect(prints.locator(".exam-library-row")).toHaveCount(16);
+  await expect(prints.locator(".exam-library-row:visible")).toHaveCount(8);
+  await prints.getByRole("searchbox").fill("N4 2025");
+  await expect(prints.locator(".exam-library-row:visible")).toHaveCount(2);
 
   const email = `print-learner-${RUN_ID}-${Date.now()}@reng.local`;
   await createConfirmedStudent(email, "learner-password-1", "Học viên in");
@@ -188,13 +197,13 @@ test("a self-study learner takes an exam part by part, then takes it again as a 
   await page.getByRole("button", { name: "Lưu vào lớp", exact: true }).click();
   await expect(page.getByText("Đã cập nhật nội dung lớp.")).toBeVisible();
 
-  await page.goto("/exams", { timeout: 60_000 });
+  await page.goto(`/exams?class=${classId}`, { timeout: 60_000 });
   const section = page.locator("section", { has: page.getByRole("heading", { name: className }) });
   const bank = section.locator(".exam-library-row", { hasText: /Đề Reng N5 số \d/ });
   await bank.getByRole("button", { name: "Mở đề này" }).click();
-  await page.waitForURL(/\/exams\?(opened|error)=/, { timeout: 60_000 });
+  await page.waitForURL(/\/exams\?.*(opened|error)=/, { timeout: 60_000 });
   expect(new URL(page.url()).searchParams.get("error")).toBeNull();
-  const first = section.getByRole("row", { name: /Đề Reng N5 số 1/ });
+  const first = section.locator(".exam-row", { hasText: /Đề Reng N5 số 1/ });
   // Not taken yet: no second copy on offer.
   await expect(first.getByRole("button", { name: "Mở lại" })).toHaveCount(0);
 
@@ -218,11 +227,11 @@ test("a self-study learner takes an exam part by part, then takes it again as a 
   await page.goto(examPath);
   await expect(page.getByText("Bạn đã nộp đề này.")).toBeVisible();
   await page.getByRole("button", { name: "Làm lại đề này", exact: true }).click();
-  await page.waitForURL(/\/exams\?(opened|error)=/, { timeout: 60_000 });
+  await page.waitForURL(/\/exams\?.*(opened|error)=/, { timeout: 60_000 });
   expect(new URL(page.url()).searchParams.get("error")).toBeNull();
-  const retake = section.getByRole("row", { name: /Đề Reng N5 số 1 — lần 2/ });
+  const retake = section.locator(".exam-row", { hasText: /Đề Reng N5 số 1 — lần 2/ });
   await expect(retake.getByRole("link", { name: "Làm đề" })).toBeVisible();
-  const original = section.locator("tbody tr").filter({ hasNotText: "lần 2" });
+  const original = section.locator(".exam-row").filter({ hasNotText: "lần 2" });
   await expect(original).toContainText("/180");
   await expect(original.getByRole("button", { name: "Mở lại" })).toBeVisible();
   // A retake is not a new exam from the bank: the bank still offers its second exam next.
@@ -239,18 +248,18 @@ test("a class owner adds a whole JLPT test that ships with Reng and opens it, wi
   await page.waitForURL(/\/teach\/classes\/[0-9a-f-]{36}$/);
   const classId = page.url().split("/").at(-1) ?? "";
 
-  await page.goto("/exams", { timeout: 60_000 });
+  await page.goto(`/exams?class=${classId}`, { timeout: 60_000 });
   const section = page.locator("section", { has: page.getByRole("heading", { name: className }) });
   // An empty library shows the tests it can add, unfolded.
-  await expect(section).toContainText("Thư viện chưa có đề.");
   const addable = section.locator(".exam-library-add");
   await expect(addable.locator("summary")).toHaveText("Thêm đề có sẵn của Reng (12 đề)");
   const test202407 = addable.locator(".exam-library-row", {
     hasText: "Đề JLPT N4 tháng 07/2024",
   });
+  await addable.getByRole("searchbox").fill("N4 07/2024");
   // A double click adds the test once.
   await test202407.getByRole("button", { name: "Thêm vào thư viện" }).dblclick();
-  await page.waitForURL(/\/exams\?(added|error)=/, { timeout: 60_000 });
+  await page.waitForURL(/\/exams\?.*(added|error)=/, { timeout: 60_000 });
   expect(new URL(page.url()).searchParams.get("error")).toBeNull();
   await expect(section.getByText("Đã thêm đề vào thư viện của lớp.")).toBeVisible();
   await expect(addable.locator("summary")).toHaveText("Thêm đề có sẵn của Reng (11 đề)");
@@ -266,13 +275,11 @@ test("a class owner adds a whole JLPT test that ships with Reng and opens it, wi
     creation_fingerprint: "jlpt-official:jlpt-n4-2024-07",
   });
 
-  const row = section
-    .locator("ul.exam-library > .exam-library-row", { hasText: "Đề JLPT N4 tháng 07/2024" })
-    .first();
+  const row = section.locator(".exam-library-row", { hasText: "Đề JLPT N4 tháng 07/2024" }).first();
   await row.getByRole("button", { name: "Mở đề này" }).click();
-  await page.waitForURL(/\/exams\?(opened|error)=/, { timeout: 60_000 });
+  await page.waitForURL(/\/exams\?.*(opened|error)=/, { timeout: 60_000 });
   expect(new URL(page.url()).searchParams.get("error")).toBeNull();
-  await expect(section.getByRole("row", { name: /Đề JLPT N4 tháng 07\/2024/ })).toContainText(
-    "115 phút",
-  );
+  await expect(
+    section.locator(".exam-row", { hasText: /Đề JLPT N4 tháng 07\/2024/ }),
+  ).toContainText("115 phút");
 });

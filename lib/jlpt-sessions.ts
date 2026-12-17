@@ -8,7 +8,10 @@ import { formatStudyDay, toStudyDay } from "@/lib/study-days";
 // here (a published date that is not the first Sunday replaces that month's expected one).
 const CONFIRMED_JLPT_SESSIONS: readonly string[] = ["2026-12-06"];
 
-const DAY_MS = 24 * 60 * 60 * 1000;
+const MINUTE_SECONDS = 60;
+const HOUR_SECONDS = 60 * MINUTE_SECONDS;
+const DAY_SECONDS = 24 * HOUR_SECONDS;
+const DAY_MS = DAY_SECONDS * 1000;
 const JLPT_MONTHS = [7, 12] as const;
 
 function firstSunday(year: number, month: number) {
@@ -50,4 +53,15 @@ export function describeJlptCountdown(now: Date) {
   return session.daysLeft === 0
     ? `Hôm nay là ngày thi JLPT, ${date}.`
     : `Còn ${session.daysLeft} ngày tới kỳ thi JLPT, ${date}.`;
+}
+
+/** The parts a countdown clock shows; a time already past stands at zero. */
+export function splitTimeLeft(milliseconds: number) {
+  const seconds = Math.max(0, Math.ceil(milliseconds / 1000));
+  return {
+    days: Math.floor(seconds / DAY_SECONDS),
+    hours: Math.floor((seconds % DAY_SECONDS) / HOUR_SECONDS),
+    minutes: Math.floor((seconds % HOUR_SECONDS) / MINUTE_SECONDS),
+    seconds: seconds % MINUTE_SECONDS,
+  };
 }

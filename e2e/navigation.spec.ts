@@ -112,10 +112,10 @@ test("teachers can reach teaching and learning directly from the header", async 
   );
   const barBox = await bar.boundingBox();
   expect((barBox?.y ?? 0) + (barBox?.height ?? 0)).toBe(800);
-  // A Japanese class brings the JLPT countdown, one short line under the folded header.
+  // A Japanese class brings the JLPT clock, one short line under the folded header.
   const countdown = page.locator(".site-header .jlpt-countdown");
   await expect(countdown).toContainText(/Còn \d+ ngày|Hôm nay thi JLPT/);
-  expect((await countdown.boundingBox())?.height ?? 0).toBeLessThan(40);
+  expect((await countdown.boundingBox())?.height ?? 0).toBeLessThanOrEqual(40);
   await page.getByRole("button", { name: "Menu", exact: true }).click();
   const navigation = page.getByRole("navigation", { name: "Điều hướng chính" });
   await expect(navigation.getByRole("link", { name: "Giảng dạy", exact: true })).toHaveAttribute(

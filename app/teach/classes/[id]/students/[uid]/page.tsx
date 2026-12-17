@@ -211,7 +211,6 @@ export default async function StudentDetailPage({ params, searchParams }: Studen
               hrefFor={(entry) =>
                 `${assignmentHref(entry.assignmentId)}#selected-student-assignment`
               }
-              now={now}
             />
           )}
         </PageTabPanel>

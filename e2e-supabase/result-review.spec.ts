@@ -44,13 +44,13 @@ async function openExam(page: Page, className: string) {
   await page.locator("#class-lesson").selectOption(BANK_ID);
   await page.getByRole("button", { name: "Lưu vào lớp", exact: true }).click();
   await expect(page.getByText("Đã cập nhật nội dung lớp.")).toBeVisible();
-  await page.goto("/exams", { timeout: 60_000 });
+  await page.goto(`/exams?class=${classId}`, { timeout: 60_000 });
   const section = page.locator("section", { has: page.getByRole("heading", { name: className }) });
   await section
     .locator(".exam-library-row", { hasText: "Đề thi thử Reng N5 số 1" })
     .getByRole("button", { name: "Mở đề này" })
     .click();
-  await page.waitForURL(/\/exams\?(opened|error)=/, { timeout: 60_000 });
+  await page.waitForURL(/\/exams\?.*(opened|error)=/, { timeout: 60_000 });
   expect(new URL(page.url()).searchParams.get("error")).toBeNull();
   return section;
 }
@@ -73,7 +73,7 @@ test("a learner reviews a finished exam one question at a time, starting from th
   test.setTimeout(300_000);
   await publishBank();
   const section = await openExam(page, `Xem lại N5 ${RUN_ID}`);
-  const row = section.getByRole("row", { name: /Đề thi thử Reng N5 số 1/ });
+  const row = section.locator(".exam-row", { hasText: /Đề thi thử Reng N5 số 1/ });
   await row.getByRole("link", { name: "Làm đề" }).click();
   await page.getByRole("button", { name: "Bắt đầu thi", exact: true }).click();
   // Part 1 answered (some right, some wrong), the other parts left blank (wrong).

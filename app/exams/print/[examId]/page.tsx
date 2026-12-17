@@ -116,7 +116,7 @@ export default async function ExamPrintPage({ params, searchParams }: ExamPrintP
   return (
     <div className="exam-print">
       <nav className="exam-print-toolbar" aria-label="Bản in">
-        <Link href="/exams#exam-print-sets">← Luyện đề</Link>
+        <Link href="/exams?view=print">← Luyện đề</Link>
         <ul className="exam-print-tabs">
           {booklets.map((item) => (
             <li key={item}>

@@ -33,7 +33,8 @@ import {
   jlptSectionQuestionCount,
   jlptTestParts,
 } from "@/lib/jlpt-parts";
-import { describeJlptCountdown, findNextJlptSession } from "@/lib/jlpt-sessions";
+import { isJlptCountdownPage } from "@/lib/jlpt-countdown-hint";
+import { describeJlptCountdown, findNextJlptSession, splitTimeLeft } from "@/lib/jlpt-sessions";
 
 import type { JlptExamCandidate, JlptScoredItem, JlptSection } from "@/lib/jlpt";
 import type { JlptScoreSection } from "@/lib/jlpt-parts";
@@ -361,6 +362,21 @@ test("the countdown names the next JLPT Sunday in Vietnam time", () => {
     describeJlptCountdown(new Date("2026-12-07T01:00:00Z")),
     "Còn 209 ngày tới kỳ thi JLPT, Chủ nhật 04/07/2027 (dự kiến).",
   );
+});
+
+test("the countdown clock splits the time left and stops at zero", () => {
+  const start = Date.parse("2027-07-03T17:00:00Z");
+  const at = (instant: string) => splitTimeLeft(start - Date.parse(instant));
+  assert.deepEqual(at("2026-12-17T09:54:33Z"), { days: 198, hours: 7, minutes: 5, seconds: 27 });
+  assert.deepEqual(at("2027-07-03T16:59:59Z"), { days: 0, hours: 0, minutes: 0, seconds: 1 });
+  assert.deepEqual(at("2027-07-03T17:00:01Z"), { days: 0, hours: 0, minutes: 0, seconds: 0 });
+  assert.equal(
+    isJlptCountdownPage("/assignments/abc"),
+    false,
+    "the questions have their own clock",
+  );
+  assert.equal(isJlptCountdownPage("/assignments/abc/results"), true);
+  assert.equal(isJlptCountdownPage("/exams"), true);
 });
 
 test("the countdown keeps rolling to the next July or December first Sunday, year after year", () => {

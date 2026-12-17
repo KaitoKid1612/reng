@@ -214,7 +214,6 @@ export default async function ProgressPage() {
             <JlptHistory
               entries={jlptHistory}
               hrefFor={(entry) => `/assignments/${entry.assignmentId}/results`}
-              now={now}
             />
           )}
         </PageTabPanel>

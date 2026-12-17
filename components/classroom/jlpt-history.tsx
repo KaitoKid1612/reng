@@ -1,6 +1,5 @@
 import Link from "next/link";
 
-import { describeJlptCountdown } from "@/lib/jlpt-sessions";
 import { describeJlptOutcome } from "@/lib/jlpt-history";
 import { formatStudyDateTime } from "@/lib/study-days";
 
@@ -10,7 +9,6 @@ interface JlptHistoryProps {
   entries: readonly JlptHistoryEntry[];
   // Where an exam's answers are read: the learner's result page, or the teacher's list below.
   hrefFor: (entry: JlptHistoryEntry) => string;
-  now: Date;
 }
 
 function formatChange(change: number | null) {
@@ -25,12 +23,11 @@ function formatChange(change: number | null) {
 
 // Every mock exam on one table, newest first, so a learner and their teacher see whether the
 // 180-point estimate is moving toward the pass mark before the exam day.
-export function JlptHistory({ entries, hrefFor, now }: JlptHistoryProps) {
-  const countdown = describeJlptCountdown(now);
+export function JlptHistory({ entries, hrefFor }: JlptHistoryProps) {
   return (
     <section className="section-block" aria-labelledby="jlpt-history-title">
       <h2 id="jlpt-history-title">Thi thử JLPT</h2>
-      <p className="small muted">Điểm ước tính trên thang 180. {countdown}</p>
+      <p className="small muted">Điểm ước tính trên thang 180.</p>
       <div className="table-scroll">
         <table className="data-table">
           <thead>

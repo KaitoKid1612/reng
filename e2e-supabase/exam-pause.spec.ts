@@ -44,13 +44,13 @@ async function openExam(page: Page, className: string) {
   await page.locator("#class-lesson").selectOption(BANK_ID);
   await page.getByRole("button", { name: "Lưu vào lớp", exact: true }).click();
   await expect(page.getByText("Đã cập nhật nội dung lớp.")).toBeVisible();
-  await page.goto("/exams", { timeout: 60_000 });
+  await page.goto(`/exams?class=${classId}`, { timeout: 60_000 });
   const section = page.locator("section", { has: page.getByRole("heading", { name: className }) });
   await section
     .locator(".exam-library-row", { hasText: "Đề thi thử Reng N5 số 1" })
     .getByRole("button", { name: "Mở đề này" })
     .click();
-  await page.waitForURL(/\/exams\?(opened|error)=/, { timeout: 60_000 });
+  await page.waitForURL(/\/exams\?.*(opened|error)=/, { timeout: 60_000 });
   expect(new URL(page.url()).searchParams.get("error")).toBeNull();
   return section;
 }
@@ -67,7 +67,7 @@ test("a learner pauses an exam, finds it waiting and goes on with the clock wher
 }) => {
   await publishBank();
   const section = await openExam(page, `Tạm dừng N5 ${RUN_ID}`);
-  const row = section.getByRole("row", { name: /Đề thi thử Reng N5 số 1/ });
+  const row = section.locator(".exam-row", { hasText: /Đề thi thử Reng N5 số 1/ });
   await row.getByRole("link", { name: "Làm đề" }).click();
   // The start page tells how to rest before the exam begins.
   await expect(page.locator(".exam-rules")).toContainText("Cần nghỉ giữa chừng: bấm Tạm dừng");
@@ -116,6 +116,10 @@ test("a learner pauses an exam, finds it waiting and goes on with the clock wher
   );
   // The exam list says it waits, and offers Làm tiếp.
   await page.goto("/exams");
+  await page
+    .getByRole("navigation", { name: "Lớp và bản in" })
+    .getByRole("link", { name: `Tạm dừng N5 ${RUN_ID}` })
+    .click();
   await expect(row).toContainText("Đang tạm dừng, đồng hồ chưa chạy");
   await row.getByRole("link", { name: "Làm tiếp" }).click();
 
