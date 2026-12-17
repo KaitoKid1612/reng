@@ -92,9 +92,12 @@ test("reports unavailable Japanese speech instead of using another language", as
     });
   });
   await page.goto("/kana");
-  // A click made while the page hydrates is dropped, so it repeats until the chart answers.
+  // A click made while the page hydrates is dropped, so it repeats until the chart reacts. The
+  // answer itself comes later, after the wait for device voices, so it is checked outside the retry.
+  const status = page.getByRole("status");
   await expect(async () => {
     await page.getByRole("button", { name: "あ, a", exact: true }).click();
-    await expect(page.getByRole("status")).toContainText("chưa có giọng Nhật", { timeout: 1_000 });
+    await expect(status).not.toHaveText("Chọn một chữ để nghe cách đọc.", { timeout: 1_000 });
   }).toPass({ timeout: 15_000 });
+  await expect(status).toContainText("chưa có giọng Nhật", { timeout: 10_000 });
 });
