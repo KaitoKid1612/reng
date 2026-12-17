@@ -105,8 +105,11 @@ test("the vocabulary list fits a phone and unknown levels are not found", async 
   await expect(page.locator(".vocab-entry").first()).toBeVisible();
   await expect(page.locator(".vocab-entry").first()).toBeInViewport();
   // The brief view keeps the word and meaning, hides the example, and is remembered.
-  await page.getByRole("button", { name: "Chỉ từ và nghĩa" }).click();
-  await expect(page.locator(".vocab-example").first()).toBeHidden();
+  // A click made while the page hydrates is dropped, so it repeats until the view changes.
+  await expect(async () => {
+    await page.getByRole("button", { name: "Chỉ từ và nghĩa" }).click();
+    await expect(page.locator(".vocab-example").first()).toBeHidden({ timeout: 1_000 });
+  }).toPass({ timeout: 15_000 });
   await page.reload();
   await expect(page.getByRole("button", { name: "Chỉ từ và nghĩa" })).toHaveAttribute(
     "aria-pressed",
