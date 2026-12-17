@@ -4,6 +4,11 @@ Những thay đổi chính theo ngày, mới nhất ở trên. Báo cáo kiểm 
 
 ### 17/12/2026
 
+- **Sửa và xóa bài đã giao ngay trên trang lớp:** đổi tên, hạn nộp, cho nộp muộn, đóng và mở lại; bài xóa vào Thùng rác và khôi phục được cùng bài nộp, điểm.
+- **Trang quản trị đủ dùng, không cần SQL:** tìm và sửa lớp, bài tập, tài khoản; khóa tài khoản; mọi thao tác ghi vào nhật ký.
+- **Trang chính mới:** thẻ chuyên cần đóng dấu hoa đỏ mỗi ngày học, một việc chính thật rõ, thanh mục dưới đáy trên điện thoại, dấu hoa ở kết quả đạt.
+- **Nhanh hơn:** Lớp của tôi, Ôn tập, Sổ lỗi đọc dữ liệu ít hơn 5–18 lần; trang chủ không còn giật khi tải ([số đo](testing/manage-and-engage-2026-12-17.md)).
+- **Quyền riêng tư:** cập nhật việc quản trị viên xem được email tài khoản, khóa tài khoản và Thùng rác.
 - **Trang ngắn lại, tìm bài bằng ô tìm kiếm:** trang lớp, Giao bài, Tiến độ, Tạo bài mới, Hướng dẫn và trang đọc bài chia tab; danh sách bài học, bài giao, sổ lỗi, từ vựng, kanji chia trang và có ô tìm không cần gõ dấu. Trang Bài học trên điện thoại còn 3,6 màn hình (trước 27), trang đọc bài N3 còn 3,9 (trước 35). Chi tiết ở [báo cáo](testing/shorter-pages-2026-12-17.md).
 - **Bớt chữ lặp:** Lớp của tôi không liệt kê hai lần một bài tập; Hướng dẫn và trang Sửa lỗi hiển thị bỏ các đoạn giải thích trùng.
 

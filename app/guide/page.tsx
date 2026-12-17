@@ -121,8 +121,9 @@ const TEACHER_SECTIONS: GuideSection[] = [
       "Ở Giảng dạy, tìm bài theo tên, ngôn ngữ và trạng thái. Bộ lọc ngôn ngữ dùng bản soạn hiện tại; bài đã có bản xuất bản vẫn có thể đang được sửa nháp.",
       "Trong trang lớp, ở mục Nội dung lớp bấm Thêm bài hoặc đổi phiên bản, lịch mở, kiểm tra nhãn ngôn ngữ của bài và phiên bản, bấm Lưu vào lớp để học viên đọc được bài. Mỗi lần xuất bản tạo một phiên bản mới; ô phiên bản chỉ hiện bản mới nhất và bản lớp đang dùng, đánh dấu Hiện phiên bản cũ khi cần bản khác. Phiên bản cũ không xóa được vì bài đã giao và bài học viên đã nộp vẫn dùng nó. Xuất bản lại không tự đổi phiên bản lớp đang dùng; cách nhanh nhất là mục Dùng bài trong lớp của trình soạn. Ở đây bạn chọn được thứ tự và hẹn giờ mở.",
       "Lớp tiếng Nhật mới có thể nhận cả một khoá bài mẫu (Minna Sơ cấp I, Minna Sơ cấp II, Tổng ôn ngữ pháp N4, Mẹo học và thi N4, JLPT N3) bằng mục Thêm cả khoá từ bài mẫu trong Nội dung lớp: chọn khoá, giờ mở bài đầu và nhịp mở các bài sau (cùng lúc, mỗi ngày hoặc mỗi tuần một bài), bấm Thêm cả khoá vào lớp. Reng tạo và xuất bản các bài còn thiếu rồi xếp theo thứ tự của khoá. Bài bạn đã tạo từ mẫu được dùng lại; bài đang sửa nháp chưa xuất bản thì Reng bỏ qua và báo tên để bạn xuất bản trước.",
-      'Tạo bài giao (nút Giao bài ở đầu trang lớp): Luyện tập cho làm nhiều lượt và xem giải thích ngay; Kiểm tra chỉ một lượt với câu hỏi riêng, chọn Công bố kết quả Ngay sau khi nộp hoặc Sau hạn nộp. Chọn câu (bài có câu nghe thì có nút Chỉ chọn câu nghe), đặt hạn nộp và Cho phép nộp muộn hay không, bấm Xem lại trước khi giao rồi Giao bài cho lớp. Bài không cho nộp muộn mà học viên bỏ dở (chưa bấm Nộp) được Reng tự nộp khoảng 6 giờ sáng sau hạn với các câu đã lưu; trang học viên ghi rõ "Reng tự nộp". Giao xong, bấm Sao chép tin nhắn cho nhóm lớp để dán tên bài, hạn nộp và link vào nhóm Zalo/Messenger; mỗi bài còn mở trong mục Bài đã giao có nút Sao chép tin nhắn giao bài để nhắc lại. Nút Đóng bài kết thúc bài sớm: sau Xác nhận đóng, không ai nộp được nữa, kể cả lượt đang làm.',
-      "Đề bị sai hoặc khó đọc sau khi đã giao (kể cả bài luyện hằng ngày): ở trang lớp bấm Xem câu hỏi, sửa lỗi hiển thị cạnh bài, rồi bấm Sửa ở câu cần sửa: khung Trước là câu học viên đang thấy, khung Sau là bản sửa (trên điện thoại hai khung xếp trên dưới). Sửa được đề bài và giải thích; furigana thì gõ cách đọc vào ô cạnh từng chữ Hán (gõ romaji tự ra hiragana). Đáp án, lựa chọn và thứ tự câu giữ nguyên nên bài học viên đang làm và điểm không đổi. Sửa cả trong bài nguồn để các bài giao sau không lặp lỗi.",
+      'Tạo bài giao (nút Giao bài ở đầu trang lớp): Luyện tập cho làm nhiều lượt và xem giải thích ngay; Kiểm tra chỉ một lượt với câu hỏi riêng, chọn Công bố kết quả Ngay sau khi nộp hoặc Sau hạn nộp. Chọn câu (bài có câu nghe thì có nút Chỉ chọn câu nghe), đặt hạn nộp và Cho phép nộp muộn hay không, bấm Xem lại trước khi giao rồi Giao bài cho lớp. Bài không cho nộp muộn mà học viên bỏ dở (chưa bấm Nộp) được Reng tự nộp khoảng 6 giờ sáng sau hạn với các câu đã lưu; trang học viên ghi rõ "Reng tự nộp". Giao xong, bấm Sao chép tin nhắn cho nhóm lớp để dán tên bài, hạn nộp và link vào nhóm Zalo/Messenger; mỗi bài còn mở trong mục Bài đã giao có nút Sao chép tin nhắn giao bài để nhắc lại. ',
+      "Giao nhầm hay muốn đổi hạn? Ở mục Bài đã giao bấm Sửa hoặc xóa cạnh bài. Đổi tên bài, hạn nộp và Cho nộp muộn rồi Lưu thay đổi; dời hạn ra sau thì bài nộp trước hạn mới không còn tính muộn. Đóng bài kết thúc sớm, không ai nộp được nữa kể cả lượt đang làm; Mở lại bài khi cần. Xóa bài đưa bài vào Thùng rác ở cuối danh sách: bài biến mất với học viên, còn bài nộp và điểm vẫn giữ và trở lại đủ khi bấm Khôi phục.",
+      "Đề bị sai hoặc khó đọc sau khi đã giao (kể cả bài luyện hằng ngày): ở trang lớp bấm Xem câu hỏi cạnh bài, rồi bấm Sửa ở câu cần sửa: khung Trước là câu học viên đang thấy, khung Sau là bản sửa (trên điện thoại hai khung xếp trên dưới). Sửa được đề bài và giải thích; furigana thì gõ cách đọc vào ô cạnh từng chữ Hán (gõ romaji tự ra hiragana). Đáp án, lựa chọn và thứ tự câu giữ nguyên nên bài học viên đang làm và điểm không đổi. Sửa cả trong bài nguồn để các bài giao sau không lặp lỗi.",
     ],
   },
   {
@@ -212,7 +213,7 @@ const LEARNER_SECTIONS: GuideSection[] = [
     id: "learner-study",
     title: "Học bài",
     steps: [
-      "Mở Lớp của tôi (hoặc trang chủ khi đã đăng nhập) để xem Hôm nay học gì: buổi học hôm nay, bài đang làm dở, bài đến hạn hôm nay, bài mới mở trong tuần và thẻ đến hạn ôn. Bấm nút ở từng dòng để làm ngay; xong việc nào thì việc đó rời danh sách. Bài mới mở rời danh sách khi bạn bấm Đánh dấu đã đọc xong ở cuối bài hoặc ở slide cuối. Trang chủ còn có chuỗi ngày học: chỉ cần ôn một thẻ hoặc nộp một bài mỗi ngày là giữ được chuỗi; Lớp của tôi cho biết mỗi lớp bạn đã nộp bao nhiêu bài.",
+      "Mở Lớp của tôi (hoặc trang chủ khi đã đăng nhập) để xem Hôm nay học gì: buổi học hôm nay, bài đang làm dở, bài đến hạn hôm nay, bài mới mở trong tuần và thẻ đến hạn ôn. Bấm nút ở từng dòng để làm ngay; xong việc nào thì việc đó rời danh sách. Bài mới mở rời danh sách khi bạn bấm Đánh dấu đã đọc xong ở cuối bài hoặc ở slide cuối. Trang chủ còn có thẻ chuyên cần: ngày nào bạn ôn một thẻ hoặc nộp một bài thì ngày đó được đóng dấu hoa đỏ, các ngày liền nhau thành chuỗi; Lớp của tôi cho biết mỗi lớp bạn đã nộp bao nhiêu bài.",
       "Lớp của tôi và trang lớp hiện buổi học tới theo lịch giáo viên đặt; tới giờ thì bấm Vào Google Meet ở trang lớp.",
       "Vào Lớp của tôi → chọn lớp → Đọc bài: từ vựng có nút Nghe, mẫu câu có furigana, hội thoại và bảng luyện tập (bấm Xem câu mẫu để kiểm tra mình).",
       "Cuối trang bài học có Flashcard từ vựng, Luyện nghe và Luyện kanji (lớp tiếng Trung: Luyện chữ Hán) khi bài có từ và câu nghe; trang lớp có các nút này cạnh từng bài. Ở Flashcard, chấm Quên, Khó, Nhớ hoặc Dễ để Reng hẹn ngày ôn ở mục Ôn tập. Trên máy tính: phím cách để lật thẻ, ← → để chuyển thẻ, 1–4 để chấm; ở trang luyện kanji và từ vựng, phím 1–4 để chọn và Enter để kiểm tra, sang câu tiếp.",
@@ -268,7 +269,7 @@ const LEARNER_SECTIONS: GuideSection[] = [
       "Ôn tập đưa ra từ vựng và câu đã sai khi tới lịch ôn.",
       "Sổ lỗi gom câu sai theo từng bài giao, lọc được câu Đến hạn ôn; câu đúng 3 lần liên tiếp khi ôn được tính là đã thuộc. Câu nghe sai có nút Nghe lại ngay dưới câu để nghe đối chiếu với đáp án và lời nghe.",
       "Tiến độ của tôi cho thấy chuỗi ngày học với các mốc và lịch 12 tuần, bài đã đọc, kết quả bài tập, tỉ lệ đúng theo dạng câu và thẻ ôn tập.",
-      "Ba nút Ôn tập, Sổ lỗi và Tiến độ của tôi nằm ở mục Ôn lại và tiến độ trong Lớp của tôi và ở mục Lối tắt trên trang chủ.",
+      "Ba nút Ôn tập, Sổ lỗi và Tiến độ của tôi nằm ở mục Ôn lại và tiến độ trong Lớp của tôi và ở mục Đi tới trên trang chủ. Trên điện thoại, thanh dưới đáy có sẵn Hôm nay, Lớp, Ôn tập, Tiến độ và Tự học.",
       "Các bài luyện tự học (kana, kanji, từ vựng, trò chơi kanji) không lưu điểm; câu giáo viên giao trong bài tập vẫn được chấm và vào sổ lỗi. Flashcard chỉ lưu lịch ôn khi bạn đã đăng nhập.",
       "Phím tắt trên máy tính: ở bài luyện và trò chơi, bấm 1–4 (Ghép chữ: 1–6) để chọn, Enter để kiểm tra và sang câu tiếp. Ở flashcard và Ôn tập, phím cách để lật thẻ, ← → để chuyển thẻ, sau khi lật bấm 1–4 để chấm Quên, Khó, Nhớ, Dễ.",
     ],
@@ -462,9 +463,12 @@ export default function GuidePage() {
               <p>
                 Tài khoản quản trị thấy mục Quản trị trên thanh đầu trang: bật hoặc tắt Duyệt giáo
                 viên mới trước khi cho dạy; duyệt, tạm dừng hoặc từ chối giáo viên; ghi hạn thuê và
-                xem nhật ký thao tác. Hết hạn thuê không tự khóa giáo viên: trang Quản trị đếm số
-                giáo viên quá hạn để bạn xử lý. Quyền quản trị do người vận hành cấp trực tiếp trong
-                cơ sở dữ liệu, không đăng ký được trên trang.
+                xem nhật ký thao tác. Mục Lớp học, Bài tập và Tài khoản có ô tìm không cần gõ dấu:
+                đổi tên, lưu trữ lớp, đưa học viên ra khỏi lớp, sửa hoặc xóa bài đã giao và khôi
+                phục từ Thùng rác, đổi họ tên, khóa tài khoản. Mọi thao tác đều hỏi lại trước và ghi
+                vào nhật ký. Hết hạn thuê không tự khóa giáo viên: trang Quản trị đếm số giáo viên
+                quá hạn để bạn xử lý. Quyền quản trị do người vận hành cấp trực tiếp trong cơ sở dữ
+                liệu, không đăng ký được trên trang.
               </p>
             </div>
           </section>

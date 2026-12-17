@@ -96,6 +96,7 @@ Mới nhất ở trên. Mỗi báo cáo ghi trạng thái lúc viết; phần "c
 
 ### 17/12/2026
 
+- Sửa, xóa bài đã giao, trang quản trị, trang chính mới và tốc độ: [số đo trước/sau, kiểm chứng](testing/manage-and-engage-2026-12-17.md).
 - Trang ngắn lại bằng tab, danh sách chia trang và ô tìm: [số đo trước/sau, lỗi đã sửa](testing/shorter-pages-2026-12-17.md).
 
 ### 07/12/2026

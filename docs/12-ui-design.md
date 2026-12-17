@@ -78,6 +78,18 @@ Phương án duyệt ngày 18/11/2026, lập theo skill `frontend-design`: Reng 
 - Năm công cụ tiếng Nhật ở Tự học nằm trên một hàng ở PC, không để thẻ thứ năm đứng riêng.
 - Trang 404: hai lối ra là nút; các đoạn liên tiếp trong `.prose-page` cách nhau 12px.
 
+## Trang chính giữ người học (17/12/2026)
+
+Mục tiêu: mở app là biết ngay làm gì, và có lý do quay lại ngày mai.
+
+- **Dấu hoa đỏ** (`components/ui/study-stamp.tsx`) theo 花丸 giáo viên Nhật vẽ lên bài làm tốt. Đây là chi tiết trang trí duy nhất được nổi bật. Màu `--stamp` chỉ dùng cho dấu này: một dấu cho mỗi ngày có học và một dấu ở kết quả đạt. Không dùng làm hình nền hay biểu tượng thường.
+- **Thẻ chuyên cần** (`StreakCard`): bảy ô thứ Hai đến Chủ nhật, ngày đã học có dấu, hôm nay viền đứt. Một câu nói việc cần làm để có dấu. Chuỗi bằng 0 thì không ghi "0 ngày".
+- **Một việc chính**: việc đầu tiên của Hôm nay học gì là khối màu `--feature` với nút màu chuông `--brand-bell`; mỗi trang chỉ có một khối như vậy. Việc còn lại là dòng gọn bên dưới. Trang chủ của giáo viên không có khối này cho phần học.
+- **Hết việc** thì hiện dấu lớn và hai gợi ý ngắn, không để trống. Chưa có lớp thì mời nhập mã lớp.
+- **Thanh dưới đáy trên điện thoại** (`components/bottom-nav.tsx`, dưới 601px, khi đã đăng nhập): năm mục dùng hằng ngày. Ẩn ở trang làm bài, luyện tập, trình chiếu, thi đấu, soạn bài và bản in vì các trang đó có nút riêng ở đáy.
+- **Chuyển động**: chỉ dấu ở trang kết quả đóng xuống một lần; tắt khi người dùng chọn giảm chuyển động.
+- **Hộp thoại** (`Dialog`) cho một việc ngắn trên một dòng của danh sách, thay cho form mở bung làm danh sách nhảy. **Toast** báo kết quả khi dòng đó đã đổi hoặc biến mất; có cách hoàn tác thì để ngay trong toast. Nút xóa dùng `danger-ghost`, nút xác nhận xóa dùng `danger`.
+
 ## Trang dài, nhiều chữ (26/11/2026, 17/12/2026)
 
 Quy tắc từ 17/12/2026, áp dụng cho trang mới và trang sửa lại:

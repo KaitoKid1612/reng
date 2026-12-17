@@ -64,7 +64,7 @@ Hai mức giá trị: ảnh trong slide giúp chiếu/đọc; bài tương tác 
 | SV04 | `/teach/library` | Bài của tôi/được chia sẻ, ngôn ngữ và nguồn |
 | SV05 | `/teach/lessons/[id]/sharing` | Chọn version, người nhận, quyền, thu hồi |
 | SV06 | `/teach/imports`, `/teach/imports/[id]` | Upload, tiến trình, ảnh và câu draft, duyệt |
-| SV08 | `/admin`, `/admin/teachers`, `/admin/activity` | Quản trị: tổng quan, duyệt/tạm dừng giáo viên, hạn thuê, cài đặt duyệt, nhật ký |
+| SV08 | `/admin`, `/admin/teachers`, `/admin/classes`, `/admin/assignments`, `/admin/accounts`, `/admin/activity` | Quản trị: tổng quan, duyệt/tạm dừng giáo viên, hạn thuê, cài đặt duyệt; tìm và sửa lớp, bài đã giao, tài khoản; nhật ký (xem [Quản lý từ trang web](#quản-lý-từ-trang-web--17122026)) |
 | SV09 | `/for-teachers` | Trang giới thiệu công khai cho giáo viên, tối ưu SEO |
 | SV10 | `/guide` | Hướng dẫn sử dụng công khai cho giáo viên, học viên và quản trị viên; link ở thanh đầu trang, chân trang, trang Giảng dạy và Lớp của tôi |
 | SV11 | `/teach/lessons/[id]/starter` | So sánh bản nháp với bài mẫu mới nhất và thay nội dung nháp bằng mẫu |
@@ -389,7 +389,7 @@ Người dùng đồng ý làm cả sáu đề xuất ở cuối [báo cáo rà 
 3. **Làm bài trên PC theo từng câu.** Bài nhiều câu mặc định hiện từng câu như trên điện thoại, có Câu trước, Câu sau và số câu. Nút **Từng câu / Cả bài** ở trên danh sách câu đổi cách hiện; trình duyệt nhớ lựa chọn. Điện thoại luôn hiện từng câu.
 4. **Ôn tập**: chỉ còn một bộ đếm "Thẻ x / y" kèm thanh tiến độ (câu trong sổ lỗi không còn ghi "Câu x / y" và điểm). Màn kết thúc có số thẻ đã ôn, số câu sổ lỗi trả lời đúng, thẻ chuỗi ngày, nút Về lớp của tôi và Xem tiến độ; phiên đầu tiên trong ngày đưa chuỗi tới một mốc thì có lời chúc và pháo giấy.
 5. **Tiến độ**: mục **Chuỗi ngày học** gồm thẻ chuỗi ngày, các mốc (3, 7, 14, 30, 60, 100, 180, 365 ngày; mốc đã đạt tô màu) và lịch 12 tuần: mỗi ô một ngày, càng học nhiều càng đậm, rê chuột thấy số lượt học. Ô đầu bảng nay là số ngày có học trong 12 tuần. Bảng Theo dạng câu có thanh phần trăm theo màu mức điểm.
-6. **Mục tiêu mỗi ngày là giữ chuỗi.** Trang chủ có thẻ chuỗi ngày: số ngày liên tiếp, "Đã giữ chuỗi hôm nay" (ngọn lửa sáng) hoặc "Học một việc hôm nay để giữ chuỗi", và thanh tới mốc tiếp theo. Một lượt ôn thẻ hoặc một bài nộp là đã học trong ngày, như cách tính chuỗi sẵn có. Không cần bảng hay cột mới. **Âm thanh**: trả lời đúng/sai phát một tiếng ngắn (luyện kana, kanji, pinyin, kiểm tra câu của bài luyện tập, ôn sổ lỗi); đúng hết phiên luyện có đoạn nhạc ngắn. Nút loa cạnh các màn đó bật/tắt, trình duyệt nhớ lựa chọn; mặc định bật. Bài kiểm tra không phát âm thanh vì không chấm từng câu.
+6. **Mục tiêu mỗi ngày là giữ chuỗi.** Từ 17/12/2026 thẻ này là thẻ chuyên cần đóng dấu theo tuần ([thiết kế](../12-ui-design.md#trang-chính-giữ-người-học-17122026)). Trước đó trang chủ có thẻ chuỗi ngày: số ngày liên tiếp, "Đã giữ chuỗi hôm nay" (ngọn lửa sáng) hoặc "Học một việc hôm nay để giữ chuỗi", và thanh tới mốc tiếp theo. Một lượt ôn thẻ hoặc một bài nộp là đã học trong ngày, như cách tính chuỗi sẵn có. Không cần bảng hay cột mới. **Âm thanh**: trả lời đúng/sai phát một tiếng ngắn (luyện kana, kanji, pinyin, kiểm tra câu của bài luyện tập, ôn sổ lỗi); đúng hết phiên luyện có đoạn nhạc ngắn. Nút loa cạnh các màn đó bật/tắt, trình duyệt nhớ lựa chọn; mặc định bật. Bài kiểm tra không phát âm thanh vì không chấm từng câu.
 
 ## Phiên bản cũ gọn hơn — 11/11/2026
 
@@ -470,3 +470,25 @@ Phạm vi vận hành và phần còn mở xem [nghiệm thu quản lý Nhật�
 ## Địa chỉ truy cập — 30/10/2026
 
 Địa chỉ chính của pilot là https://reng-class.vercel.app. Link lớp và link mới do hệ thống tạo dùng địa chỉ này. Địa chỉ cũ `reng-cyan.vercel.app` tiếp tục hoạt động để giữ link đã gửi; người dùng có thể cần đăng nhập lại khi đổi domain vì cookie thuộc từng domain. Đổi địa chỉ không chuyển hoặc nhân bản tài khoản, lớp và lịch sử.
+
+## Quản lý từ trang web — 17/12/2026
+
+Trước đó sửa hạn, xóa bài giao nhầm hay đổi tên lớp phải chạy SQL. Nay làm được trên trang, và mọi thao tác đều hỏi lại trước, giữ dữ liệu và ghi vào nhật ký.
+
+**Giáo viên, tab Bài đã giao:** mỗi bài có một nút **Sửa hoặc xóa** mở hộp thoại.
+
+| Thao tác | Hành vi |
+|---|---|
+| Lưu thay đổi | Tên bài, hạn nộp, Cho nộp muộn. Hạn mới phải ở tương lai; bài công bố kết quả sau hạn thì bắt buộc có hạn. Dời hạn ra sau thì bài nộp trước hạn mới không còn tính muộn |
+| Đóng bài / Mở lại bài | Như trước, thêm mở lại. Bài đã quá hạn và không cho nộp muộn thì nhắc đổi hạn |
+| Xóa bài | Vào **Thùng rác** cuối danh sách. Học viên không còn thấy bài ở lớp, Hôm nay học gì, sổ lỗi, tiến độ, bảng xếp hạng. Thông báo có nút Khôi phục; khôi phục trả lại bài nộp, điểm, câu sai và trạng thái cũ |
+
+Câu hỏi, mốc đạt, số lượt của bài đã giao không sửa được vì học viên đã làm theo đó. Không có xóa vĩnh viễn.
+
+**Quản trị viên:** thanh mục Tổng quan, Giáo viên, Lớp học, Bài tập, Tài khoản, Nhật ký ở mọi trang quản trị.
+
+- Ô tìm không phân biệt dấu, khớp từng từ; bộ lọc và số trang nằm trong địa chỉ nên nút Quay lại giữ đúng kết quả.
+- Lớp: đổi tên, lưu trữ, mở lại, đưa học viên ra khỏi lớp (điểm vẫn giữ), sửa hoặc xóa bài của lớp.
+- Bài tập: mọi bài của mọi lớp, kể cả Thùng rác.
+- Tài khoản: đổi họ tên, khóa và mở khóa. Người bị khóa bị đưa ra ở lần chuyển trang tiếp theo và thấy lý do ở trang Đăng nhập. Không khóa được quản trị viên.
+- Trang quản trị hiện họ tên và email, không hiện bài làm hay điểm từng người. Quản trị viên không xóa được tài khoản: học viên tự xóa ở trang Tài khoản.

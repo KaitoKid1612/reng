@@ -164,8 +164,12 @@ const SECTIONS: LegalSection[] = [
             khoản, mục Bảng xếp hạng tuần; khi đó chỉ bạn thấy điểm của mình.
           </li>
           <li>
-            <strong>Quản trị viên nền tảng:</strong> số liệu tổng hợp và thông tin tài khoản giáo
-            viên để duyệt; trang quản trị không cho đọc bài làm hay email của học viên.
+            <strong>Quản trị viên nền tảng:</strong> họ tên, email, lớp tham gia, ngày tạo tài khoản
+            và lần hoạt động gần nhất của mọi tài khoản, cùng số liệu tổng hợp của từng lớp, để hỗ
+            trợ người dùng và xử lý vi phạm. Trang quản trị không hiện bài làm, điểm hay ghi chú
+            riêng. Quản trị viên có thể khóa một tài khoản; dữ liệu của tài khoản bị khóa vẫn được
+            giữ và mỗi lần khóa đều ghi vào nhật ký. Người bị khóa muốn lấy hoặc xóa dữ liệu thì gửi
+            yêu cầu qua <ContactEmail />.
           </li>
           <li>
             <strong>Nhà cung cấp xử lý dữ liệu thay chúng tôi:</strong> Supabase (cơ sở dữ liệu và
@@ -193,6 +197,11 @@ const SECTIONS: LegalSection[] = [
           <li>
             Khi bạn rời lớp hoặc được giáo viên xóa khỏi lớp, kết quả đã nộp vẫn được giữ để giáo
             viên xem báo cáo và để khôi phục nếu bạn vào lại lớp.
+          </li>
+          <li>
+            Khi giáo viên xóa một bài tập, bài nằm trong Thùng rác của lớp: bạn không còn thấy bài
+            đó, còn bài đã nộp và điểm được giữ để khôi phục được. Tệp Tải dữ liệu của tôi vẫn có
+            các bài nộp này.
           </li>
           <li>
             Tài khoản và dữ liệu được giữ cho tới khi bạn xóa tài khoản. Khi xóa, họ tên, email,
