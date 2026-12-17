@@ -54,6 +54,18 @@ const AUDIT_ACTION_LABELS: Record<string, string> = {
   "answer.variant_accepted": "Chấp nhận câu trả lời tương đương",
   "answer.reviewed_correct": "Chấm lại câu trả lời thành đúng",
   "assignment.question_fixed": "Sửa câu của bài đã giao",
+  "assignment.updated": "Sửa tên hoặc hạn nộp bài đã giao",
+  "assignment.close": "Đóng bài đã giao",
+  "assignment.reopen": "Mở lại bài đã giao",
+  "assignment.delete": "Chuyển bài đã giao vào thùng rác",
+  "assignment.restore": "Khôi phục bài từ thùng rác",
+  "admin.class.renamed": "Quản trị viên đổi tên lớp",
+  "admin.class.archived": "Quản trị viên lưu trữ lớp",
+  "admin.class.reopened": "Quản trị viên mở lại lớp",
+  "admin.student.removed": "Quản trị viên đưa học viên ra khỏi lớp",
+  "admin.account.renamed": "Quản trị viên đổi họ tên",
+  "admin.account.locked": "Quản trị viên khóa tài khoản",
+  "admin.account.unlocked": "Quản trị viên mở khóa tài khoản",
   "account.anonymized": "Học viên tự xóa tài khoản",
 };
 

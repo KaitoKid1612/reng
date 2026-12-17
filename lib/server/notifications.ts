@@ -6,6 +6,7 @@ import { FEEDBACK_POLICIES, isFeedbackAvailable } from "@/lib/assignment";
 import { toPercent } from "@/lib/grading/grade";
 import { toPlainJapanese } from "@/lib/japanese-text";
 import { isStaleDailySet } from "@/lib/learner-today";
+import { GIVEN_STATUSES } from "@/lib/server/assignments";
 import { loadAccessibleLessonVersion } from "@/lib/server/lesson-access";
 import { toStudyWords } from "@/lib/study-words";
 import {
@@ -338,7 +339,11 @@ async function describeWeeks(userId: string, now: Date) {
   const assignmentIds = [...new Set(submissions.map((row) => row.assignment_id))];
   const rules = assignmentIds.length
     ? await selectRows(
-        service.from("assignments").select("id, feedback_policy, due_at").in("id", assignmentIds),
+        service
+          .from("assignments")
+          .select("id, feedback_policy, due_at")
+          .in("id", assignmentIds)
+          .in("status", GIVEN_STATUSES),
         z.object({
           id: z.uuid(),
           feedback_policy: z.enum(FEEDBACK_POLICIES),

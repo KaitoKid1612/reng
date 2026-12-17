@@ -1,6 +1,7 @@
 import "server-only";
 
 import { notFound } from "next/navigation";
+import { cache } from "react";
 import { z } from "zod";
 
 import { listAllAuthUsers } from "@/lib/auth-users";
@@ -16,7 +17,8 @@ import {
 
 const timestamp = z.iso.datetime({ offset: true });
 
-export async function isPlatformAdmin(userId: string) {
+// Read once per request: the admin layout and its page both ask.
+export const isPlatformAdmin = cache(async (userId: string) => {
   const row = await selectOptional(
     createServiceClient()
       .from("platform_admins")
@@ -26,7 +28,7 @@ export async function isPlatformAdmin(userId: string) {
     z.object({ user_id: z.uuid() }),
   );
   return row !== null;
-}
+});
 
 // Non-admins get the same 404 as a missing page, so the console is not advertised.
 export async function requireAdmin(nextPath: string) {

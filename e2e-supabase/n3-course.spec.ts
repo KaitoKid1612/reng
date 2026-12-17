@@ -123,7 +123,7 @@ test("N3 week one goes from a starter through flashcards, daily practice and a p
     page.getByRole("listitem").filter({
       has: page.getByRole("heading", { name: "N3 · Kiểm tra tuần 1", exact: true }),
     }),
-  ).toContainText("1 bài nộp");
+  ).toContainText("học viên đã nộp");
   await learner.context().close();
 });
 

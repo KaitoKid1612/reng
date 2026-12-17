@@ -376,9 +376,53 @@ test("teacher report shows labels, frequently missed questions and a safe CSV ex
 
   await openTab(page, "Bài đã giao");
   const closing = page.getByRole("listitem").filter({ hasText: `Kiểm tra nhanh ${RUN_ID}` });
-  await closing.getByRole("button", { name: /^Đóng bài/ }).click();
-  await closing.getByRole("button", { name: "Xác nhận đóng", exact: true }).click();
-  await expect(closing).toContainText("đã đóng");
+  await closing.getByRole("button", { name: /^Sửa hoặc xóa/ }).click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("button", { name: "Đóng bài", exact: true }).click();
+  await dialog.getByRole("button", { name: "Xác nhận đóng", exact: true }).click();
+  await expect(dialog).toHaveCount(0);
+  await expect(closing).toContainText("Đã đóng");
+  await page.context().close();
+});
+
+test("a teacher renames an assignment, moves its deadline, deletes it and takes it back", async ({
+  browser,
+}) => {
+  const page = await (await browser.newContext()).newPage();
+  await signIn(page, TEACHER.email, TEACHER.password);
+  await page.goto(`/teach/classes/${state.classA}#bai-da-giao`);
+  const oldTitle = `Kiểm tra nhanh ${RUN_ID}`;
+  const newTitle = `Kiểm tra lại ${RUN_ID}`;
+  const row = (title: string) =>
+    page.locator("#main-content").getByRole("listitem").filter({ hasText: title });
+  const dialog = page.getByRole("dialog");
+  await row(oldTitle)
+    .getByRole("button", { name: /^Sửa hoặc xóa/ })
+    .click();
+  await dialog.getByLabel("Tên bài", { exact: true }).fill(newTitle);
+  await dialog.getByLabel("Hạn nộp (giờ Việt Nam)", { exact: true }).fill("2030-01-05T20:00");
+  await dialog.getByRole("button", { name: "Lưu thay đổi", exact: true }).click();
+  await expect(dialog).toHaveCount(0);
+  await expect(row(newTitle)).toContainText("hạn 20:00 05/01/2030");
+
+  // Esc leaves everything as it is and gives the focus back.
+  const manage = row(newTitle).getByRole("button", { name: /^Sửa hoặc xóa/ });
+  await manage.click();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+  await expect(manage).toBeFocused();
+
+  await manage.click();
+  await dialog.getByRole("button", { name: "Xóa bài", exact: true }).click();
+  await dialog.getByRole("button", { name: "Xác nhận xóa", exact: true }).click();
+  await expect(row(newTitle).getByRole("button", { name: /^Sửa hoặc xóa/ })).toHaveCount(0);
+  await page.reload();
+  await page.getByText("Thùng rác (1)", { exact: true }).click();
+  await row(newTitle)
+    .getByRole("button", { name: /^Khôi phục/ })
+    .click();
+  await expect(row(newTitle).getByRole("button", { name: /^Sửa hoặc xóa/ })).toBeVisible();
+  await expect(page.getByText(/^Thùng rác/)).toHaveCount(0);
   await page.context().close();
 });
 

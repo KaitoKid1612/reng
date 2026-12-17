@@ -20,6 +20,7 @@ interface SignInPageProps {
 const SIGN_IN_ERRORS: Record<SignInError, string> = {
   link: "Link trong email đã hết hạn hoặc đã được dùng. Đăng nhập lại; quên mật khẩu thì bấm Quên mật khẩu? để nhận link mới.",
   google: "Chưa đăng nhập được bằng Google. Bạn thử lại, hoặc dùng email và mật khẩu.",
+  locked: "Tài khoản này đang bị khóa. Nhắn giáo viên hoặc người quản lý Reng để được mở lại.",
   "google-cancelled": "Bạn đã dừng đăng nhập bằng Google. Thử lại hoặc dùng email và mật khẩu.",
 };
 

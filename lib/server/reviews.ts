@@ -25,7 +25,7 @@ import { parseRawAnswer } from "@/lib/grading/raw-answer";
 import { findClassLessonVersions, loadAccessibleLessonVersion } from "@/lib/server/lesson-access";
 import { toStudyWords } from "@/lib/study-words";
 import { isTeachingVersion, LANGUAGE_LABELS } from "@/lib/teaching-content";
-import { loadAssignment } from "@/lib/server/assignments";
+import { listAssignmentsByIds } from "@/lib/server/assignments";
 import {
   callRpc,
   createServiceClient,
@@ -157,59 +157,92 @@ interface MistakeSource {
   questions: ReturnType<typeof parseSnapshotQuestion>[];
 }
 
-// Mistakes from tests stay hidden until the assignment's feedback time.
-// Answers teachers accepted on any practice set of the lesson (public.answer_variants).
-async function loadAcceptedVariants(lessonId: string): Promise<AcceptedVariant[]> {
-  const rows = await selectRows(
-    createServiceClient()
-      .from("answer_variants")
-      .select("question_id, prompt, variant")
-      .eq("lesson_id", lessonId)
-      .order("accepted_at"),
-    z.object({ question_id: z.string(), prompt: z.string(), variant: z.string() }),
-  );
-  return rows.map((row) => ({
-    questionId: row.question_id,
-    prompt: row.prompt,
-    variant: row.variant,
-  }));
-}
-
-async function loadMistakeSources(assignmentIds: readonly string[], now: Date) {
-  const sources = new Map<string, MistakeSource>();
-  await Promise.all(
-    [...new Set(assignmentIds)].map(async (assignmentId) => {
-      const assignment = await loadAssignment(assignmentId).catch(() => null);
-      if (!assignment) {
-        return;
-      }
-      const isVisible = hasFeedbackTimeArrived(assignment, now);
-      const variants =
-        isVisible && assignment.mode === "practice"
-          ? await loadAcceptedVariants(assignment.lessonId)
-          : [];
-      const rows = isVisible
-        ? await selectRows(
-            createServiceClient()
-              .from("assignment_items")
-              .select("question_snapshot")
-              .eq("assignment_id", assignmentId)
-              .order("position"),
-            z.object({ question_snapshot: z.unknown() }),
-          )
-        : [];
-      sources.set(assignmentId, {
-        assignmentId,
-        title: assignment.title,
-        isVisible,
-        feedbackAt: assignment.feedbackPolicy === "after_due" ? assignment.dueAt : null,
-        questions: rows.map((row) =>
-          parseSnapshotQuestion(withAcceptedVariants(row.question_snapshot, variants)),
-        ),
-      });
+// Answers teachers accepted on any practice set of these lessons (public.answer_variants).
+async function loadAcceptedVariants(lessonIds: readonly string[]) {
+  const rows = await selectEveryPageIn(
+    lessonIds,
+    (chunk, from, to) =>
+      createServiceClient()
+        .from("answer_variants")
+        .select("lesson_id, question_id, prompt, variant")
+        .in("lesson_id", chunk)
+        .order("accepted_at")
+        .order("question_id")
+        .order("variant")
+        .range(from, to),
+    z.object({
+      lesson_id: z.string(),
+      question_id: z.string(),
+      prompt: z.string(),
+      variant: z.string(),
     }),
   );
-  return sources;
+  const variants = new Map<string, AcceptedVariant[]>();
+  for (const row of rows) {
+    const ofLesson = variants.get(row.lesson_id) ?? [];
+    ofLesson.push({ questionId: row.question_id, prompt: row.prompt, variant: row.variant });
+    variants.set(row.lesson_id, ofLesson);
+  }
+  return variants;
+}
+
+interface MistakeCardKey {
+  assignmentId: string;
+  questionId: string;
+}
+
+function toMistakeKey(row: Pick<CardRow, "source_id" | "item_id">): MistakeCardKey {
+  return { assignmentId: row.source_id, questionId: row.item_id };
+}
+
+// The assignments of some mistake cards with the questions of those cards, in three reads however
+// many assignments there are: a learner with a daily set each morning has cards from dozens.
+// Mistakes from tests stay hidden until the assignment's feedback time.
+async function loadMistakeSources(keys: readonly MistakeCardKey[], now: Date) {
+  const assignments = await listAssignmentsByIds([...new Set(keys.map((key) => key.assignmentId))]);
+  const visible = new Map(
+    assignments
+      .filter((assignment) => hasFeedbackTimeArrived(assignment, now))
+      .map((assignment) => [assignment.id, assignment]),
+  );
+  const wanted = keys.filter((key) => visible.has(key.assignmentId));
+  const practiceLessons = [...visible.values()]
+    .filter((assignment) => assignment.mode === "practice")
+    .map((assignment) => assignment.lessonId);
+  const [rows, variants] = await Promise.all([
+    wanted.length
+      ? callRpc(
+          "mistake_questions",
+          {
+            p_cards: wanted.map((key) => ({
+              assignment_id: key.assignmentId,
+              question_id: key.questionId,
+            })),
+          },
+          z.array(z.object({ assignment_id: z.uuid(), question_snapshot: z.unknown() })),
+        )
+      : [],
+    loadAcceptedVariants(practiceLessons),
+  ]);
+  const snapshots = Map.groupBy(rows, (row) => row.assignment_id);
+  return new Map<string, MistakeSource>(
+    assignments.map((assignment) => {
+      const accepted =
+        assignment.mode === "practice" ? (variants.get(assignment.lessonId) ?? []) : [];
+      return [
+        assignment.id,
+        {
+          assignmentId: assignment.id,
+          title: assignment.title,
+          isVisible: visible.has(assignment.id),
+          feedbackAt: assignment.feedbackPolicy === "after_due" ? assignment.dueAt : null,
+          questions: (snapshots.get(assignment.id) ?? []).map((row) =>
+            parseSnapshotQuestion(withAcceptedVariants(row.question_snapshot, accepted)),
+          ),
+        },
+      ];
+    }),
+  );
 }
 
 // Reviewing a mistake is practice: its clip plays as often as needed, whatever the assignment
@@ -219,15 +252,14 @@ function withoutListenLimit(view: QuestionView): QuestionView {
 }
 
 async function toReviewCards(userId: string, rows: readonly CardRow[], now: Date) {
-  const decks = await loadVocabDecks(
-    userId,
-    rows.filter((row) => row.item_type === "vocab").map((row) => row.source_id),
-    now,
-  );
-  const sources = await loadMistakeSources(
-    rows.filter((row) => row.item_type === "mistake").map((row) => row.source_id),
-    now,
-  );
+  const [decks, sources] = await Promise.all([
+    loadVocabDecks(
+      userId,
+      rows.filter((row) => row.item_type === "vocab").map((row) => row.source_id),
+      now,
+    ),
+    loadMistakeSources(rows.filter((row) => row.item_type === "mistake").map(toMistakeKey), now),
+  ]);
   const cards: ReviewCard[] = [];
   for (const row of rows) {
     if (row.item_type === "vocab") {
@@ -480,7 +512,7 @@ export async function recordMistakeReview(userId: string, input: MistakeReviewIn
   if (!card) {
     throw new ServiceError("not_found");
   }
-  const sources = await loadMistakeSources([input.assignmentId], now);
+  const sources = await loadMistakeSources([input], now);
   const question = sources
     .get(input.assignmentId)
     ?.questions.find((item) => item.id === input.questionId);
@@ -569,10 +601,7 @@ export async function listMistakes(userId: string, now: Date): Promise<MistakeBo
       .limit(500),
     cardRowSchema,
   );
-  const sources = await loadMistakeSources(
-    cards.map((card) => card.source_id),
-    now,
-  );
+  const sources = await loadMistakeSources(cards.map(toMistakeKey), now);
   const visibleIds = [...sources.values()]
     .filter((source) => source.isVisible)
     .map((source) => source.assignmentId);

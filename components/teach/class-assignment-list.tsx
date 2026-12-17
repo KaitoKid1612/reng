@@ -5,7 +5,7 @@ import {
   describeDue,
   inSentence,
 } from "@/components/classroom/assignment-labels";
-import { CloseAssignmentButton } from "@/components/teach/close-assignment-button";
+import { AssignmentManager } from "@/components/teach/assignment-manager";
 import { CopyMessageButton } from "@/components/teach/copy-message-button";
 import { PagedList } from "@/components/ui/paged-list";
 import { formatPercent } from "@/lib/grading/grade";
@@ -20,21 +20,21 @@ const MISSING_NAMES = 5;
 
 interface AssignmentResultLineProps {
   result: AssignmentResult;
+  openAttemptCount: number;
 }
 
-// Current members only, latest attempt each, so it can differ from the raw submission count.
-function AssignmentResultLine({ result }: AssignmentResultLineProps) {
-  const submitted = `${result.submittedCount}/${result.assignedCount} học viên đã nộp`;
-  if (result.averagePercent === null) {
-    return <p className="item-meta">Chưa có điểm · {submitted}</p>;
-  }
+// How many have handed in, then how well. Current members only, latest attempt each.
+function AssignmentResultLine({ result, openAttemptCount }: AssignmentResultLineProps) {
+  const { submittedCount, assignedCount, averagePercent } = result;
   return (
     <div className="score-meter-row">
       <span className="score-meter" aria-hidden="true">
-        <span style={{ width: `${result.averagePercent}%` }} />
+        <span style={{ width: `${(submittedCount / assignedCount) * 100}%` }} />
       </span>
       <span className="item-meta">
-        Điểm TB {formatPercent(result.averagePercent)} · {submitted}
+        {submittedCount}/{assignedCount} học viên đã nộp
+        {averagePercent !== null && `, điểm trung bình ${formatPercent(averagePercent)}`}
+        {openAttemptCount > 0 && `, ${openAttemptCount} đang làm`}
       </span>
     </div>
   );
@@ -75,32 +75,46 @@ function AssignmentItem({ classId, assignment, message }: AssignmentItemProps) {
   return (
     <>
       <div>
-        <h3>{assignment.title}</h3>
+        <h3>
+          {assignment.title}
+          {assignment.status === "closed" && (
+            <>
+              {" "}
+              <span className="status-badge status-neutral">Đã đóng</span>
+            </>
+          )}
+        </h3>
         <p className="item-meta">
-          {describeAssignmentKind(assignment)}, {inSentence(describeDue(assignment.dueAt))},{" "}
-          {assignment.submittedCount} bài nộp, {assignment.openAttemptCount} đang làm
-          {assignment.status === "closed" ? ", đã đóng" : ""}
+          {describeAssignmentKind(assignment)}, {inSentence(describeDue(assignment.dueAt))}
         </p>
         {assignment.result && assignment.result.assignedCount > 0 && (
-          <AssignmentResultLine result={assignment.result} />
+          <AssignmentResultLine
+            result={assignment.result}
+            openAttemptCount={assignment.openAttemptCount}
+          />
         )}
         {assignment.missing.length > 0 && (
           <MissingLearners classId={classId} learners={assignment.missing} />
         )}
         <div className="button-row assignment-links">
-          <Link href={`/teach/assignments/${assignment.id}`}>Xem câu hỏi, sửa lỗi hiển thị</Link>
+          <Link href={`/teach/assignments/${assignment.id}`}>Xem câu hỏi</Link>
           {message && assignment.status === "published" && (
             <CopyMessageButton message={message} isCompact />
           )}
         </div>
       </div>
-      {assignment.status === "published" && (
-        <CloseAssignmentButton
-          assignmentId={assignment.id}
-          title={assignment.title}
-          openAttemptCount={assignment.openAttemptCount}
-        />
-      )}
+      <AssignmentManager
+        assignment={{
+          id: assignment.id,
+          title: assignment.title,
+          status: assignment.status,
+          dueAt: assignment.dueAt,
+          allowLate: assignment.allowLate,
+          feedbackPolicy: assignment.feedbackPolicy,
+          submittedCount: assignment.submittedCount,
+          openAttemptCount: assignment.openAttemptCount,
+        }}
+      />
     </>
   );
 }

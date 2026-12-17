@@ -39,7 +39,12 @@ import {
 } from "@/lib/jlpt";
 import { asksLikeJlptTest, dailyFormatLevel } from "@/lib/jlpt-parts";
 import { questionSchema } from "@/lib/lesson-schema";
-import { listAssignmentExams } from "@/lib/server/assignment-exams";
+import {
+  EXAM_COLUMNS,
+  examColumnsSchema,
+  listAssignmentExams,
+  toAssignmentExam,
+} from "@/lib/server/assignment-exams";
 import { getTeacherClass, requireMembership } from "@/lib/server/classes";
 import {
   callRpc,
@@ -83,10 +88,13 @@ const assignmentRowSchema = z.object({
   max_attempts: z.number().int(),
   feedback_policy: z.enum(FEEDBACK_POLICIES),
   published_at: timestamp.nullable(),
+  ...examColumnsSchema.shape,
 });
 
-const ASSIGNMENT_COLUMNS =
-  "id, class_id, lesson_id, lesson_version_id, title, mode, status, due_at, allow_late, pass_score, max_attempts, feedback_policy, published_at";
+// What a class sees: not a draft, and not in the trash (migration 20261217120000).
+export const GIVEN_STATUSES = ["published", "closed"] as const;
+
+const ASSIGNMENT_COLUMNS = `id, class_id, lesson_id, lesson_version_id, title, mode, status, due_at, allow_late, pass_score, max_attempts, feedback_policy, published_at, ${EXAM_COLUMNS}`;
 
 const submissionRowSchema = z.object({
   id: z.uuid(),
@@ -145,10 +153,7 @@ export interface Attempt {
   submittedAt: string | null;
 }
 
-function toAssignment(
-  row: z.infer<typeof assignmentRowSchema>,
-  exam: AssignmentExam | null = null,
-): Assignment {
+function toAssignment(row: z.infer<typeof assignmentRowSchema>): Assignment {
   if (row.status === "draft" || !row.published_at) {
     throw new ServiceError("not_found");
   }
@@ -166,13 +171,8 @@ function toAssignment(
     maxAttempts: row.max_attempts,
     feedbackPolicy: row.feedback_policy,
     publishedAt: row.published_at,
-    exam,
+    exam: toAssignmentExam(row.assignment_exams),
   };
-}
-
-async function toAssignments(rows: readonly z.infer<typeof assignmentRowSchema>[]) {
-  const exams = await listAssignmentExams(rows.map((row) => row.id));
-  return rows.map((row) => toAssignment(row, exams.get(row.id) ?? null));
 }
 
 function toAttempt(row: z.infer<typeof submissionRowSchema>): Attempt {
@@ -202,15 +202,14 @@ export async function loadAssignment(assignmentId: string) {
       .from("assignments")
       .select(ASSIGNMENT_COLUMNS)
       .eq("id", assignmentId)
-      .neq("status", "draft")
+      .in("status", GIVEN_STATUSES)
       .maybeSingle(),
     assignmentRowSchema,
   );
   if (!row) {
     throw new ServiceError("not_found");
   }
-  const [assignment] = await toAssignments([row]);
-  return assignment;
+  return toAssignment(row);
 }
 
 // A teacher's start page asks for every class at once: the ids go in chunks (one long filter
@@ -227,7 +226,7 @@ export async function listClassAssignments(classIds: readonly string[]) {
         .from("assignments")
         .select(ASSIGNMENT_COLUMNS)
         .in("class_id", chunk)
-        .neq("status", "draft")
+        .in("status", GIVEN_STATUSES)
         .order("published_at", { ascending: false })
         .order("id")
         .range(from, to),
@@ -238,7 +237,7 @@ export async function listClassAssignments(classIds: readonly string[]) {
   const newestFirst = rows.toSorted(
     (first, second) => publishedTime(second) - publishedTime(first),
   );
-  return toAssignments(newestFirst);
+  return newestFirst.map(toAssignment);
 }
 
 // Published or closed assignments by ID, in chunks so a long daily history stays one URL each.
@@ -250,10 +249,10 @@ export async function listAssignmentsByIds(assignmentIds: readonly string[]) {
         .from("assignments")
         .select(ASSIGNMENT_COLUMNS)
         .in("id", chunk)
-        .neq("status", "draft"),
+        .in("status", GIVEN_STATUSES),
     assignmentRowSchema,
   );
-  return toAssignments(rows);
+  return rows.map(toAssignment);
 }
 
 export async function loadAssignmentItems(assignmentId: string): Promise<AssignableQuestion[]> {
@@ -426,14 +425,6 @@ export async function publishAssignment(teacherId: string, input: PublishAssignm
       p_test_questions: testQuestions,
     },
     z.uuid(),
-  );
-}
-
-export async function closeAssignment(teacherId: string, assignmentId: string) {
-  await callRpc(
-    "close_assignment",
-    { p_teacher_id: teacherId, p_assignment_id: assignmentId },
-    z.unknown(),
   );
 }
 

@@ -324,11 +324,20 @@ export async function listOwnedLessons(teacherId: string): Promise<OwnedLesson[]
   }));
 }
 
+// A lesson of a class with the version the class pins, in one read.
 const classLessonSchema = z.object({
   lesson_id: z.string(),
   lesson_version_id: z.uuid(),
   order_no: z.number().int(),
   available_at: timestamp,
+  version: z.object({
+    version_no: z.number().int(),
+    title: z.string(),
+    course_id: z.string(),
+    lesson_order: z.number().int(),
+    first_word: z.unknown(),
+    first_grammar: z.unknown(),
+  }),
 });
 
 export interface ClassLesson {
@@ -347,60 +356,33 @@ export interface ClassLesson {
   lessonOrder: number;
 }
 
-const classVersionSchema = versionSummarySchema.extend({
-  first_word: z.unknown(),
-  first_grammar: z.unknown(),
-  course_id: z.string(),
-  lesson_order: z.number().int(),
-});
-
 function isPresent(value: unknown) {
   return value !== null && value !== undefined;
 }
 
 export async function listClassLessons(classId: string): Promise<ClassLesson[]> {
-  const service = createServiceClient();
   const rows = await selectRows(
-    service
+    createServiceClient()
       .from("class_lessons")
-      .select("lesson_id, lesson_version_id, order_no, available_at")
+      .select(
+        "lesson_id, lesson_version_id, order_no, available_at, version:lesson_versions!inner(version_no, title, course_id, lesson_order:order_no, first_word:content->vocab->0, first_grammar:content->grammar->0)",
+      )
       .eq("class_id", classId)
       .order("order_no"),
     classLessonSchema,
   );
-  if (!rows.length) {
-    return [];
-  }
-  const versions = await selectRows(
-    service
-      .from("lesson_versions")
-      .select(
-        "id, lesson_id, version_no, title, published_at, course_id, lesson_order:order_no, schema_version:content->>schemaVersion, language_tag:content->context->>languageTag, first_word:content->vocab->0, first_grammar:content->grammar->0",
-      )
-      .in(
-        "id",
-        rows.map((row) => row.lesson_version_id),
-      ),
-    classVersionSchema,
-  );
-  return rows.map((row) => {
-    const version = versions.find((item) => item.id === row.lesson_version_id);
-    if (!version) {
-      throw new ServiceError("database_error");
-    }
-    return {
-      lessonId: row.lesson_id,
-      versionId: row.lesson_version_id,
-      versionNo: version.version_no,
-      title: version.title,
-      orderNo: row.order_no,
-      availableAt: row.available_at,
-      hasVocab: isPresent(version.first_word),
-      isCourseLesson: isPresent(version.first_word) || isPresent(version.first_grammar),
-      courseId: version.course_id,
-      lessonOrder: version.lesson_order,
-    };
-  });
+  return rows.map(({ version, ...row }) => ({
+    lessonId: row.lesson_id,
+    versionId: row.lesson_version_id,
+    versionNo: version.version_no,
+    title: version.title,
+    orderNo: row.order_no,
+    availableAt: row.available_at,
+    hasVocab: isPresent(version.first_word),
+    isCourseLesson: isPresent(version.first_word) || isPresent(version.first_grammar),
+    courseId: version.course_id,
+    lessonOrder: version.lesson_order,
+  }));
 }
 
 // Lesson versions with at least one listening question, decided by the database (jsonb
@@ -594,54 +576,30 @@ export async function listStudentClasses(
   userId: string,
   { includeArchived = false }: StudentClassOptions = {},
 ): Promise<StudentClassSummary[]> {
-  const service = createServiceClient();
-  const enrollments = await selectRows(
-    service
-      .from("enrollments")
-      .select("class_id, joined_at")
-      .eq("user_id", userId)
-      .is("left_at", null)
-      .order("joined_at", { ascending: false }),
-    z.object({ class_id: z.uuid(), joined_at: timestamp }),
+  const query = createServiceClient()
+    .from("enrollments")
+    .select(
+      `joined_at, class:classes!inner(${CLASS_COLUMNS}, teacher:profiles!classes_teacher_id_fkey(full_name))`,
+    )
+    .eq("user_id", userId)
+    .is("left_at", null)
+    .order("joined_at", { ascending: false });
+  const rows = await selectRows(
+    includeArchived ? query : query.eq("class.active", true),
+    z.object({
+      joined_at: timestamp,
+      class: classRowSchema.extend({ teacher: z.object({ full_name: z.string() }).nullable() }),
+    }),
   );
-  if (!enrollments.length) {
-    return [];
-  }
-  const query = service
-    .from("classes")
-    .select(CLASS_COLUMNS)
-    .in(
-      "id",
-      enrollments.map((item) => item.class_id),
-    );
-  const classes = await selectRows(
-    includeArchived ? query : query.eq("active", true),
-    classRowSchema,
-  );
-  const teachers = await selectRows(
-    service
-      .from("profiles")
-      .select("id, full_name")
-      .in("id", [...new Set(classes.map((item) => item.teacher_id))]),
-    z.object({ id: z.uuid(), full_name: z.string() }),
-  );
-  return enrollments.flatMap((enrollment) => {
-    const row = classes.find((item) => item.id === enrollment.class_id);
-    if (!row) {
-      return [];
-    }
-    return [
-      {
-        id: row.id,
-        name: row.name,
-        teacherName: teachers.find((teacher) => teacher.id === row.teacher_id)?.full_name ?? "",
-        isSelfStudy: row.self_study,
-        meetingUrl: row.meeting_url,
-        joinedAt: enrollment.joined_at,
-        isArchived: !row.active,
-      },
-    ];
-  });
+  return rows.map((row) => ({
+    id: row.class.id,
+    name: row.class.name,
+    teacherName: row.class.teacher?.full_name ?? "",
+    isSelfStudy: row.class.self_study,
+    meetingUrl: row.class.meeting_url,
+    joinedAt: row.joined_at,
+    isArchived: !row.class.active,
+  }));
 }
 
 // Membership gate for every learner-facing class read.
@@ -649,26 +607,18 @@ export async function requireMembership(userId: string, classId: string) {
   if (!z.uuid().safeParse(classId).success) {
     throw new ServiceError("not_found");
   }
-  const service = createServiceClient();
   const enrollment = await selectOptional(
-    service
+    createServiceClient()
       .from("enrollments")
-      .select("joined_at")
+      .select(`joined_at, class:classes!inner(${CLASS_COLUMNS})`)
       .eq("class_id", classId)
       .eq("user_id", userId)
       .is("left_at", null)
       .maybeSingle(),
-    z.object({ joined_at: timestamp }),
+    z.object({ joined_at: timestamp, class: classRowSchema }),
   );
   if (!enrollment) {
     throw new ServiceError("not_found");
   }
-  const row = await selectOptional(
-    service.from("classes").select(CLASS_COLUMNS).eq("id", classId).maybeSingle(),
-    classRowSchema,
-  );
-  if (!row) {
-    throw new ServiceError("not_found");
-  }
-  return { classRow: row, joinedAt: enrollment.joined_at };
+  return { classRow: enrollment.class, joinedAt: enrollment.joined_at };
 }

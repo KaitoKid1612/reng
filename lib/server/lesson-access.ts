@@ -57,36 +57,15 @@ export async function findClassLessonVersions(
   if (!lessonIds.length || !isDatabaseLessonSource()) {
     return versions;
   }
-  const service = createServiceClient();
-  const enrollments = await selectRows(
-    service.from("enrollments").select("class_id").eq("user_id", userId).is("left_at", null),
-    z.object({ class_id: z.uuid() }),
-  );
-  if (!enrollments.length) {
-    return versions;
-  }
-  const classes = await selectRows(
-    service
-      .from("classes")
-      .select("id")
-      .in(
-        "id",
-        enrollments.map((row) => row.class_id),
-      )
-      .eq("active", true),
-    z.object({ id: z.uuid() }),
-  );
-  if (!classes.length) {
-    return versions;
-  }
   const rows = await selectRows(
-    service
+    createServiceClient()
       .from("class_lessons")
-      .select("lesson_id, lesson_version_id")
-      .in(
-        "class_id",
-        classes.map((row) => row.id),
+      .select(
+        "lesson_id, lesson_version_id, class:classes!class_lessons_class_id_fkey!inner(id, enrollments!inner(user_id))",
       )
+      .eq("class.active", true)
+      .eq("class.enrollments.user_id", userId)
+      .is("class.enrollments.left_at", null)
       .in("lesson_id", [...new Set(lessonIds)])
       .lte("available_at", now.toISOString())
       .order("available_at", { ascending: false })

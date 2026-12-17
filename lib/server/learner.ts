@@ -13,13 +13,14 @@ import { isAssignedToMember } from "@/lib/class-report";
 import { toPercent } from "@/lib/grading/grade";
 import { countClassWork } from "@/lib/learner-class-progress";
 import { questionKind, summarizeQuestionKinds } from "@/lib/question-kinds";
-import { listClassAssignments, listUserAttempts } from "@/lib/server/assignments";
+import { GIVEN_STATUSES, listClassAssignments, listUserAttempts } from "@/lib/server/assignments";
 import {
   findListeningVersionIds,
   listClassLessons,
   listStudentClasses,
   requireMembership,
 } from "@/lib/server/classes";
+import { listClassSchedules } from "@/lib/server/class-schedule";
 import { listDailyAssignmentIds } from "@/lib/server/daily-history";
 import { loadAccessibleLessonVersion } from "@/lib/server/lesson-access";
 import { listDueCards, MAX_SESSION_CARDS } from "@/lib/server/reviews";
@@ -230,12 +231,13 @@ export async function getLearnerAgenda(userId: string, now: Date) {
     .sort((first, second) =>
       compareDueUrgency(first.assignment.dueAt, second.assignment.dueAt, now),
     );
-  const [readLessonIds, dailyAssignmentIds] = await Promise.all([
+  const [readLessonIds, dailyAssignmentIds, schedules] = await Promise.all([
     listReadLessonIds(
       userId,
       openLessons.map((lesson) => lesson.lessonId),
     ),
     listDailyAssignmentIds(candidates.map((item) => item.assignment.id)),
+    listClassSchedules(classes.map((item) => item.id)),
   ]);
   // A failed practice stays as work to do; a daily set below the pass mark does not come back.
   const openAssignments = candidates.filter(
@@ -243,6 +245,7 @@ export async function getLearnerAgenda(userId: string, now: Date) {
   );
   return {
     classes,
+    schedules,
     classProgress: countClassWork(
       assignments.map((item) => ({ classId: item.assignment.classId, status: item.status })),
     ),
@@ -309,7 +312,7 @@ export async function getStudyActivity(
 // calendarSince: the first day of the study calendar, whose activity is read in full.
 export async function getProgressSummary(userId: string, now: Date, calendarSince: Date) {
   const service = createServiceClient();
-  const [{ classes, assignments }, activity, reading, cards] = await Promise.all([
+  const [{ classes, assignments }, activity, reading, cards, trashed] = await Promise.all([
     listLearnerAssignments(userId, now, { includeArchived: true }),
     getStudyActivity(userId, now, calendarSince),
     selectRows(
@@ -330,15 +333,30 @@ export async function getProgressSummary(userId: string, now: Date, calendarSinc
       (from, to) =>
         service
           .from("srs_cards")
-          .select("item_type, due, resolved_at")
+          .select("item_type, source_id, due, resolved_at")
           .eq("user_id", userId)
           .order("item_type")
           .order("source_id")
           .order("item_id")
           .range(from, to),
-      z.object({ item_type: z.string(), due: timestamp, resolved_at: timestamp.nullable() }),
+      z.object({
+        item_type: z.string(),
+        source_id: z.string(),
+        due: timestamp,
+        resolved_at: timestamp.nullable(),
+      }),
+    ),
+    // Mistakes from an assignment in the trash wait there with it.
+    selectRows(
+      service
+        .from("assignments")
+        .select("id, submissions!inner(user_id)")
+        .eq("status", "deleted")
+        .eq("submissions.user_id", userId),
+      z.object({ id: z.uuid() }),
     ),
   ]);
+  const trashedIds = new Set(trashed.map((row) => row.id));
   const titles = reading.length
     ? await selectRows(
         service
@@ -356,7 +374,9 @@ export async function getProgressSummary(userId: string, now: Date, calendarSinc
   const vocabCards = cards.filter(
     (card) => card.item_type === "vocab" || card.item_type === "kanji",
   );
-  const mistakes = cards.filter((card) => card.item_type === "mistake");
+  const mistakes = cards.filter(
+    (card) => card.item_type === "mistake" && !trashedIds.has(card.source_id),
+  );
   const today = toStudyDay(now);
   return {
     classes,
@@ -483,7 +503,12 @@ export async function getQuestionKindStats(userId: string, now: Date) {
   }
   const rules = await selectRowsIn(
     submissions.map((row) => row.assignment_id),
-    (chunk) => service.from("assignments").select("id, feedback_policy, due_at").in("id", chunk),
+    (chunk) =>
+      service
+        .from("assignments")
+        .select("id, feedback_policy, due_at")
+        .in("id", chunk)
+        .in("status", GIVEN_STATUSES),
     z.object({
       id: z.uuid(),
       feedback_policy: z.enum(FEEDBACK_POLICIES),

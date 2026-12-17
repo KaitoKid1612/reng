@@ -21,7 +21,7 @@ import { DAILY_FORMATS } from "@/lib/jlpt-parts";
 import { isJoinCode, normalizeJoinCode, UNKNOWN_JOIN_CODE } from "@/lib/join-code";
 import { getCurrentAccount } from "@/lib/server/account";
 import { acceptAnswerVariant } from "@/lib/server/answer-variants";
-import { closeAssignment, publishAssignment } from "@/lib/server/assignments";
+import { publishAssignment } from "@/lib/server/assignments";
 import { publishJlptExam, publishJlptExamSchema } from "@/lib/server/jlpt-exams";
 import { saveClassSchedule } from "@/lib/server/class-schedule";
 import { pinLatestVersion, removeClassLesson, setLessonArchived } from "@/lib/server/lesson-usage";
@@ -75,7 +75,6 @@ const ERROR_MESSAGES: Record<string, string> = {
   lesson_not_in_class: "Thêm bài học vào lớp trước khi giao bài.",
   due_in_past: "Hạn nộp phải ở sau thời điểm hiện tại.",
   invalid_items: "Chọn ít nhất một câu hỏi hợp lệ (tối đa 70 câu).",
-  assignment_not_found: "Bài giao không còn mở để đóng.",
   not_typed: "Chỉ chấp nhận thêm được câu trả lời gõ chữ (câu điền, nghe gõ, chính tả).",
   already_correct: "Câu trả lời này đã được tính đúng.",
   invalid_answer: "Câu trả lời trống hoặc quá dài nên không chấp nhận thêm được.",
@@ -229,7 +228,7 @@ const REMOVE_MESSAGES = {
   removed: "Đã gỡ bài khỏi lớp. Học viên không còn thấy bài này.",
   not_in_class: "Bài này không còn trong lớp.",
   has_assignments:
-    "Lớp đã có bài tập giao từ bài này nên không gỡ được. Muốn học viên tạm không thấy bài, đặt giờ mở bài vào tương lai ở trang Giao bài.",
+    "Lớp đã có bài tập giao từ bài này (kể cả bài trong Thùng rác) nên không gỡ được. Muốn học viên tạm không thấy bài, đặt giờ mở bài vào tương lai ở trang Giao bài.",
 } as const;
 
 export async function removeClassLessonAction(
@@ -660,23 +659,6 @@ export async function acceptAnswerAction(
   return {
     notice: `Đã chấp nhận “${result.variant}”: ${result.regraded} bài làm được cộng điểm.${later}`,
   };
-}
-
-export async function closeAssignmentAction(
-  _state: ActionState,
-  formData: FormData,
-): Promise<ActionState> {
-  const account = await requireTeacherAction();
-  if (!account) {
-    return { error: ERROR_MESSAGES.not_found };
-  }
-  try {
-    await closeAssignment(account.id, readField(formData, "assignmentId"));
-  } catch (error) {
-    return { error: describeError(error) };
-  }
-  refresh();
-  return { notice: "Đã đóng bài. Học viên không bắt đầu hoặc nộp thêm được." };
 }
 
 export async function classSessionAction(

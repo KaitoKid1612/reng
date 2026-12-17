@@ -32,8 +32,8 @@ export function signInPath(nextPath: string) {
 }
 
 // Reasons the sign-in page explains: an expired email link, or a Google sign-in that failed or
-// that the person cancelled.
-export type SignInError = "link" | "google" | "google-cancelled";
+// that the person cancelled, or an account an admin locked.
+export type SignInError = "link" | "google" | "google-cancelled" | "locked";
 
 export function signInErrorPath(error: SignInError, nextPath: string) {
   const query = new URLSearchParams({ error });

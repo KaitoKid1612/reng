@@ -4,6 +4,7 @@ import { z } from "zod";
 
 import { FEEDBACK_POLICIES, isFeedbackAvailable } from "@/lib/assignment";
 import { WEAK_GRAMMAR_DAYS } from "@/lib/grammar-weak-points";
+import { GIVEN_STATUSES } from "@/lib/server/assignments";
 import { createServiceClient, selectEveryPage, selectRowsIn } from "@/lib/server/supabase";
 
 import type { GrammarAnswer } from "@/lib/grammar-weak-points";
@@ -55,7 +56,8 @@ export async function listClassTaggedAnswers(
         .from("assignments")
         .select("id, feedback_policy, due_at")
         .eq("class_id", classId)
-        .in("id", chunk),
+        .in("id", chunk)
+        .in("status", GIVEN_STATUSES),
     z.object({
       id: z.uuid(),
       feedback_policy: z.enum(FEEDBACK_POLICIES),

@@ -47,6 +47,13 @@ const rosterSchema = z.array(
   }),
 );
 
+// A malformed ID in the address is an unknown class; the database would call it an error.
+function requireClassId(classId: string) {
+  if (!z.uuid().safeParse(classId).success) {
+    throw new ServiceError("not_found");
+  }
+}
+
 async function loadRoster(classId: string) {
   return callRpc("class_roster", { p_class_id: classId }, rosterSchema);
 }
@@ -132,16 +139,27 @@ const statsSchema = z.array(
 export const HARD_QUESTION_ASSIGNMENTS = 10;
 
 export async function getClassReport(teacherId: string, classId: string, now: Date) {
-  const classRow = await getTeacherClass(teacherId, classId);
-  const [roster, assignments, lessons, listening] = await Promise.all([
+  requireClassId(classId);
+  // The ownership check runs beside the reads: when it fails, everything read is thrown away.
+  const [classRow, roster, assignments, lessons, listening] = await Promise.all([
+    getTeacherClass(teacherId, classId),
     loadRoster(classId),
     listClassAssignments([classId]),
     listClassLessons(classId),
     loadListening(classId),
   ]);
+  const isLearner = (userId: string) => countsAsLearner(classRow, userId);
+  const members: ReportMember[] = roster
+    .filter((row) => row.left_at === null && isLearner(row.user_id))
+    .map((row) => ({
+      userId: row.user_id,
+      fullName: row.full_name,
+      email: row.email,
+      joinedAt: row.joined_at,
+    }));
   const assignmentIds = assignments.map((assignment) => assignment.id);
   const service = createServiceClient();
-  const [submitted, inProgress] = await Promise.all([
+  const [submitted, inProgress, lastStudyDays] = await Promise.all([
     selectEveryPageIn(
       assignmentIds,
       (chunk, from, to) =>
@@ -166,8 +184,8 @@ export async function getClassReport(teacherId: string, classId: string, now: Da
           .range(from, to),
       z.object({ assignment_id: z.uuid(), user_id: z.uuid() }),
     ),
+    loadLastStudyDays(members.map((member) => member.userId)),
   ]);
-  const isLearner = (userId: string) => countsAsLearner(classRow, userId);
   const open = inProgress.filter((row) => isLearner(row.user_id));
   const latest = selectLatestSubmissions(
     submitted
@@ -181,15 +199,6 @@ export async function getClassReport(teacherId: string, classId: string, now: Da
         submittedAt: row.submitted_at,
       })),
   );
-  const members: ReportMember[] = roster
-    .filter((row) => row.left_at === null && isLearner(row.user_id))
-    .map((row) => ({
-      userId: row.user_id,
-      fullName: row.full_name,
-      email: row.email,
-      joinedAt: row.joined_at,
-    }));
-  const lastStudyDays = await loadLastStudyDays(members.map((member) => member.userId));
   const reportAssignments = assignments.map((assignment) => ({
     id: assignment.id,
     title: assignment.title,
@@ -272,17 +281,18 @@ export async function getStudentDetail(
   assignmentId?: string,
   day?: string,
 ) {
-  const classRow = await getTeacherClass(teacherId, classId);
-  const roster = await loadRoster(classId);
-  const member = roster.find((row) => row.user_id === studentId);
-  if (!member) {
-    throw new ServiceError("not_found");
-  }
-  const [assignments, listening, dailyRuns] = await Promise.all([
+  requireClassId(classId);
+  const [classRow, roster, assignments, listening, dailyRuns] = await Promise.all([
+    getTeacherClass(teacherId, classId),
+    loadRoster(classId),
     listClassAssignments([classId]),
     loadListening(classId),
     listDailyRuns(classId),
   ]);
+  const member = roster.find((row) => row.user_id === studentId);
+  if (!member) {
+    throw new ServiceError("not_found");
+  }
   const attempts = await listUserAttempts(
     studentId,
     assignments.map((assignment) => assignment.id),

@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Link from "next/link";
 
 import { SignOutButton } from "@/components/auth/sign-out-button";
@@ -29,14 +30,21 @@ export const metadata: Metadata = { title: "Lớp của tôi" };
 // The full work list stays short on a phone; less urgent work folds below it.
 const LISTED_WORK = 3;
 
+interface BoardTeasersProps {
+  userId: string;
+  now: Date;
+}
+
+async function BoardTeasers({ userId, now }: BoardTeasersProps) {
+  const boards = await loadWeeklyBoardsSafely(userId, now);
+  return boards.map((board) => <WeeklyBoardTeaser key={board.teacherId} board={board} />);
+}
+
 export default async function ClassesPage() {
   const account = await requireStudent("/classes");
   const now = new Date();
-  const [agenda, boards] = await Promise.all([
-    getLearnerAgenda(account.id, now),
-    loadWeeklyBoardsSafely(account.id, now),
-  ]);
-  const { schedules, plan: today } = await planLearnerToday(agenda, now);
+  const agenda = await getLearnerAgenda(account.id, now);
+  const today = planLearnerToday(agenda, now);
   // With work from several classes, each item says which class it belongs to.
   const classNames = new Map(agenda.classes.map((item) => [item.id, item.name]));
   const hasSeveralClasses = agenda.classes.length > 1;
@@ -143,9 +151,10 @@ export default async function ClassesPage() {
           </p>
         </section>
       )}
-      {boards.map((board) => (
-        <WeeklyBoardTeaser key={board.teacherId} board={board} />
-      ))}
+      {/* The board reads every class of the teacher, so the day's work does not wait for it. */}
+      <Suspense fallback={<p className="weekly-board-teaser" aria-hidden="true" />}>
+        <BoardTeasers userId={account.id} now={now} />
+      </Suspense>
       {/* Classes come before the full work list, which can run long, so opening a class to read a
           lesson or check the timetable never means scrolling past every open assignment. */}
       {hasClass && (
@@ -163,7 +172,7 @@ export default async function ClassesPage() {
                       ? "Lớp tự học của bạn"
                       : `Giáo viên: ${item.teacherName || "chưa cập nhật"}`}
                   </p>
-                  <UpcomingSession slots={schedules.get(item.id)?.slots ?? []} now={now} />
+                  <UpcomingSession slots={agenda.schedules.get(item.id)?.slots ?? []} now={now} />
                 </div>
                 <ClassWorkMeter progress={agenda.classProgress.get(item.id)} />
               </li>

@@ -14,7 +14,11 @@ import {
   officialTestLevel,
 } from "@/lib/jlpt";
 import { listAssignmentExams } from "@/lib/server/assignment-exams";
-import { listAssignablePracticeQuestions, listExamQuestions } from "@/lib/server/assignments";
+import {
+  GIVEN_STATUSES,
+  listAssignablePracticeQuestions,
+  listExamQuestions,
+} from "@/lib/server/assignments";
 import { getTeacherClass } from "@/lib/server/classes";
 import {
   callRpc,
@@ -49,7 +53,7 @@ export async function listRecentExamUses(classId: string): Promise<DailyQuestion
       .select("id, published_at")
       .eq("class_id", classId)
       .eq("mode", "test")
-      .neq("status", "draft")
+      .in("status", GIVEN_STATUSES)
       .order("published_at", { ascending: false })
       .limit(RECENT_EXAMS * 4),
     z.object({ id: z.uuid(), published_at: z.iso.datetime({ offset: true }) }),

@@ -1,0 +1,191 @@
+/* What opens over the page: the dialog (components/ui/dialog.tsx), the toast
+   (components/ui/toaster.tsx) and the buttons that delete. */
+.dialog {
+  width: min(520px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--foreground);
+  box-shadow: 0 24px 64px rgb(12 18 28 / 28%);
+}
+.dialog::backdrop {
+  background: rgb(18 24 34 / 48%);
+}
+.dialog[open] {
+  animation: dialog-in 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+.dialog-body {
+  padding: 24px 28px 28px;
+}
+.dialog-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.dialog-heading h2 {
+  margin: 0;
+  font-size: 21px;
+}
+.dialog-close,
+.toast-close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  color: var(--muted);
+}
+.dialog-close {
+  margin: -8px -12px -8px 0;
+}
+.dialog-close:hover,
+.toast-close:hover {
+  background: var(--background);
+  color: var(--foreground);
+}
+.dialog-form > .button {
+  width: 100%;
+  margin-top: 20px;
+}
+.check-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+.check-field input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--primary);
+}
+.dialog-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 20px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.dialog-footer .button {
+  padding-inline: 12px;
+}
+.dialog-subject {
+  margin-bottom: 8px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* The bottom edge, in reach of a thumb and off what the person was looking at. */
+.toaster {
+  position: fixed;
+  inset: auto 16px calc(20px + env(safe-area-inset-bottom)) 16px;
+  z-index: 60;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 560px;
+  padding: 6px 6px 6px 18px;
+  border-radius: 12px;
+  background: var(--foreground);
+  color: var(--background);
+  box-shadow: 0 12px 32px rgb(12 18 28 / 30%);
+  pointer-events: auto;
+  animation: dialog-in 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.toast p {
+  margin: 0;
+  padding-block: 8px;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.toast-action {
+  flex: none;
+  min-height: 44px;
+  margin-left: 8px;
+  padding: 4px 12px;
+  border-radius: 8px;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.toast-close {
+  color: inherit;
+}
+.toast-action:hover,
+.toast-close:hover {
+  background: color-mix(in srgb, var(--background) 18%, transparent);
+  color: inherit;
+}
+
+.button-compact {
+  flex: none;
+  padding: 6px 14px;
+  font-size: 14px;
+}
+.button-danger {
+  background: var(--wrong);
+  color: var(--surface);
+}
+.button-danger:hover:not(:disabled) {
+  filter: brightness(0.94);
+}
+.button-danger-ghost {
+  background: transparent;
+  color: var(--wrong);
+}
+.button-danger-ghost:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--wrong) 10%, transparent);
+}
+/* Alone in a card it needs an edge to read as a button. */
+.form-card > .button-danger-ghost {
+  border-color: currentColor;
+}
+
+/* Deleted assignments, folded below the class's list. */
+.trash {
+  margin-top: 32px;
+}
+.trash > summary {
+  width: fit-content;
+  padding: 10px 0;
+  color: var(--muted);
+  font-weight: 600;
+  cursor: pointer;
+}
+.trash > summary:hover {
+  color: var(--primary);
+}
+@media (max-width: 600px) {
+  .dialog-body {
+    padding: 20px 18px 22px;
+  }
+  /* A row's own button goes under its text instead of squeezing it into a column. */
+  .item-list > li:has(> .button-compact) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .item-list > li > .button-danger-ghost {
+    margin-left: -14px;
+  }
+}

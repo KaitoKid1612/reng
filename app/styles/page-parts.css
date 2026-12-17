@@ -230,8 +230,14 @@
 .collapse-card.lesson-group[open] .lesson-group-title::before {
   content: "▾ ";
 }
+.assignment-links > a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 .assignment-links {
-  margin-top: 4px;
+  align-items: baseline;
+  gap: 4px 20px;
+  margin-top: 6px;
   font-size: 15px;
 }
 @media (max-width: 600px) {

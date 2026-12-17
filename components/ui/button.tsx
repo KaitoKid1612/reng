@@ -10,6 +10,8 @@ export const buttonVariants = cva("button", {
       default: "button-primary",
       outline: "button-outline",
       ghost: "button-ghost",
+      danger: "button-danger",
+      "danger-ghost": "button-danger-ghost",
     },
   },
   defaultVariants: { variant: "default" },

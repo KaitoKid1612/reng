@@ -1,6 +1,7 @@
 import { cache } from "react";
 import Link from "next/link";
 
+import { AssignmentTrash } from "@/components/teach/assignment-trash";
 import { ClassAssignmentList } from "@/components/teach/class-assignment-list";
 import { ClassJlptSection } from "@/components/teach/class-jlpt-section";
 import { ClassLessonList } from "@/components/teach/class-lesson-list";
@@ -32,7 +33,8 @@ import { getClassSchedule } from "@/lib/server/class-schedule";
 import { listClassSessions } from "@/lib/server/class-sessions";
 import { findDailyPracticeSource } from "@/lib/server/daily-practice";
 import { listClassJlptExams } from "@/lib/server/jlpt-history";
-import { loadOrNotFound } from "@/lib/server/pages";
+import { listTrashedAssignments } from "@/lib/server/assignment-management";
+import { loadOrNotFound, startRead } from "@/lib/server/pages";
 import { getClassReport, HARD_QUESTION_ASSIGNMENTS } from "@/lib/server/reports";
 import { isClassOnWeeklyBoard } from "@/lib/server/weekly-board";
 import { absoluteUrl } from "@/lib/site";
@@ -68,6 +70,13 @@ export default async function ClassReportPage({ params, searchParams }: ClassRep
   const { id } = await params;
   const account = await requireTeacher(`/teach/classes/${id}`);
   const now = new Date();
+  // Started beside the report, which checks that the class is this teacher's: a class that is not
+  // ends in a 404 before any of these is used.
+  const loadSessions = startRead(listClassSessions(id));
+  const loadSchedule = startRead(getClassSchedule(id));
+  const loadTrash = startRead(listTrashedAssignments(id));
+  // Before the board's migration the flag cannot be read; the form then shows it off.
+  const loadIsOnBoard = isClassOnWeeklyBoard(id).catch(() => false);
   const report = await loadOrNotFound(loadReport(account.id, id));
   const { classRow, summary, week } = report;
   const query = await searchParams;
@@ -94,14 +103,14 @@ export default async function ClassReportPage({ params, searchParams }: ClassRep
     message: messageFor(assignment),
   }));
   // The source lookup reads question lists, so it only runs while daily practice is on.
-  const [sessions, dailySource, schedule, isOnBoard, jlptExams] = await Promise.all([
-    classRow.self_study ? [] : listClassSessions(classRow.id),
+  const [sessions, dailySource, schedule, isOnBoard, trash, jlptExams] = await Promise.all([
+    classRow.self_study ? [] : loadSessions,
     classRow.daily_practice_size
       ? findDailyPracticeSource(classRow.id, classRow.daily_practice_lesson_id, now)
       : null,
-    getClassSchedule(classRow.id),
-    // Before the board's migration the flag cannot be read; the form then shows it off.
-    isClassOnWeeklyBoard(classRow.id).catch(() => false),
+    loadSchedule,
+    loadIsOnBoard,
+    loadTrash,
     listClassJlptExams(
       report.assignments,
       report.reports.map(({ member }) => member.userId),
@@ -260,6 +269,7 @@ export default async function ClassReportPage({ params, searchParams }: ClassRep
               </div>
             )}
             <ClassAssignmentList classId={classRow.id} items={assignmentItems} />
+            <AssignmentTrash items={trash} />
           </section>
         </PageTabPanel>
         <PageTabPanel id="luyen-hang-ngay">

@@ -14,28 +14,26 @@ export default async function AdminPage() {
     loadPlatformSettings(),
   ]);
   const stats = [
-    { label: "Giáo viên đang dạy", value: overview.teachers.active },
-    { label: "Yêu cầu chờ duyệt", value: overview.teachers.pending },
-    { label: "Giáo viên tạm dừng", value: overview.teachers.suspended },
-    { label: "Học viên đang trong lớp", value: overview.activeLearners },
-    { label: "Lớp đang hoạt động", value: overview.activeClasses },
-    { label: "Bài học", value: overview.lessons },
-    { label: "Phiên bản đã xuất bản", value: overview.publishedVersions },
-    { label: "Bài nộp 7 ngày qua", value: overview.submissionsLastWeek },
-    { label: "Tổng tài khoản", value: overview.accounts },
+    { label: "Giáo viên đang dạy", value: overview.teachers.active, href: "/admin/teachers" },
+    {
+      label: "Học viên đang trong lớp",
+      value: overview.activeLearners,
+      href: "/admin/accounts?state=student",
+    },
+    { label: "Lớp đang hoạt động", value: overview.activeClasses, href: "/admin/classes" },
+    {
+      label: "Bài nộp 7 ngày qua",
+      value: overview.submissionsLastWeek,
+      href: "/admin/assignments",
+    },
+    { label: "Tổng tài khoản", value: overview.accounts, href: "/admin/accounts" },
+    { label: "Giáo viên tạm dừng", value: overview.teachers.suspended, href: "/admin/teachers" },
+    { label: "Bài học", value: overview.lessons, href: null },
+    { label: "Phiên bản đã xuất bản", value: overview.publishedVersions, href: null },
   ];
   return (
     <>
-      <div className="page-heading">
-        <div>
-          <h1>Quản trị</h1>
-          <p>Theo dõi giáo viên thuê, lớp học và hoạt động của nền tảng.</p>
-        </div>
-        <div className="button-row">
-          <Link href="/admin/teachers">Giáo viên</Link>
-          <Link href="/admin/activity">Nhật ký hoạt động</Link>
-        </div>
-      </div>
+      <h1>Quản trị</h1>
       {overview.teachers.pending > 0 && (
         <p className="notice-panel">
           Có {overview.teachers.pending} yêu cầu giảng dạy đang chờ.{" "}
@@ -53,7 +51,7 @@ export default async function AdminPage() {
         <dl className="admin-stats">
           {stats.map((stat) => (
             <div key={stat.label}>
-              <dt>{stat.label}</dt>
+              <dt>{stat.href ? <Link href={stat.href}>{stat.label}</Link> : stat.label}</dt>
               <dd>{stat.value}</dd>
             </div>
           ))}

@@ -33,6 +33,7 @@
 .assignment-form .question-card input:not([type="checkbox"], [type="radio"]),
 .assignment-form .question-card select,
 .assignment-form .question-card textarea,
+.dialog-form input:not([type="checkbox"], [type="hidden"]),
 .admin-plan-form input:not([type="hidden"]),
 .question-fix-form input:not([type="hidden"]),
 .question-fix-form textarea {

@@ -3,6 +3,7 @@ import "server-only";
 import { z } from "zod";
 
 import { FEEDBACK_POLICIES, hasFeedbackTimeArrived } from "@/lib/assignment";
+import { GIVEN_STATUSES } from "@/lib/server/assignments";
 import { countsAsLearner, getTeacherClass } from "@/lib/server/classes";
 import {
   createServiceClient,
@@ -156,7 +157,7 @@ export async function loadWeeklyBoards(userId: string, now: Date): Promise<Weekl
           .from("assignments")
           .select("id, class_id, feedback_policy, due_at")
           .in("class_id", chunk)
-          .neq("status", "draft")
+          .in("status", GIVEN_STATUSES)
           .order("id")
           .range(from, to),
       z.object({

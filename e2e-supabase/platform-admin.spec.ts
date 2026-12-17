@@ -69,6 +69,8 @@ test("an admin approves, tracks and suspends rented teachers; others cannot open
     await expect(admin.page.getByText(/yêu cầu giảng dạy đang chờ/)).toBeVisible();
     await expect(admin.page.getByRole("link", { name: "Quản trị", exact: true })).toBeVisible();
     await admin.page.getByRole("link", { name: "Giáo viên", exact: true }).click();
+    const search = admin.page.getByLabel("Tìm tên hoặc email giáo viên", { exact: true });
+    await search.fill(applicant.email);
     const row = admin.page.getByRole("listitem").filter({ hasText: applicant.email });
     await expect(row.getByText("Chờ duyệt", { exact: true })).toBeVisible();
     await row.getByRole("button", { name: `Duyệt ${applicantName}`, exact: true }).click();
@@ -88,6 +90,7 @@ test("an admin approves, tracks and suspends rented teachers; others cannot open
     ).toBeVisible();
 
     const rejectedRow = admin.page.getByRole("listitem").filter({ hasText: rejected.email });
+    await search.fill(rejected.email);
     await rejectedRow.getByRole("button", { name: `Từ chối ${rejectedName}`, exact: true }).click();
     await rejectedRow
       .getByRole("button", { name: `Xác nhận từ chối ${rejectedName}`, exact: true })
@@ -102,6 +105,7 @@ test("an admin approves, tracks and suspends rented teachers; others cannot open
     await rejected.page.goto("/teach/start");
     await expect(rejected.page.getByText(/Yêu cầu giảng dạy chưa được chấp nhận/)).toBeVisible();
 
+    await search.fill(applicant.email);
     await row.getByRole("button", { name: `Tạm dừng ${applicantName}`, exact: true }).click();
     await row
       .getByRole("button", { name: `Xác nhận tạm dừng ${applicantName}`, exact: true })
@@ -137,7 +141,15 @@ test("an admin approves, tracks and suspends rented teachers; others cannot open
       await browser.newContext({ viewport: { width: 360, height: 780 } })
     ).newPage();
     await signIn(narrow, admin.email, PASSWORD);
-    for (const path of ["/admin", "/admin/teachers", "/admin/activity"]) {
+    for (const path of [
+      "/admin",
+      "/admin/teachers",
+      "/admin/classes",
+      "/admin/assignments",
+      "/admin/accounts",
+      `/admin/accounts/${applicant.id}`,
+      "/admin/activity",
+    ]) {
       await narrow.goto(path);
       const fits = await narrow.evaluate(
         () => document.documentElement.scrollWidth <= window.innerWidth,
@@ -150,5 +162,104 @@ test("an admin approves, tracks and suspends rented teachers; others cannot open
     await Promise.all(
       [admin, applicant, rejected, waiting].map((account) => account.page.context().close()),
     );
+  }
+});
+
+test("an admin finds a class and an account, changes them, and every change is in the log", async ({
+  browser,
+}) => {
+  const admin = await newAccount(browser, "operator", `Điều hành ${RUN_ID}`);
+  const learner = await newAccount(browser, "learner", `Đỗ Thị Hà ${RUN_ID}`);
+  const owner = await newAccount(browser, "owner", `Cô Thu ${RUN_ID}`);
+  const service = adminClient();
+  expect((await service.from("platform_admins").insert({ user_id: admin.id })).error).toBeNull();
+  expect(
+    (await service.from("profiles").update({ role: "teacher" }).eq("id", owner.id)).error,
+  ).toBeNull();
+  const created = await service
+    .from("classes")
+    .insert({
+      teacher_id: owner.id,
+      name: `Lớp tối ${RUN_ID}`,
+      join_code: RUN_ID.toUpperCase()
+        .replace(/[^A-HJKMNP-Z2-9]/g, "Z")
+        .padStart(8, "Q")
+        .slice(-8),
+    })
+    .select("id")
+    .single<{ id: string }>();
+  expect(created.error).toBeNull();
+  const classId = created.data?.id ?? "";
+  expect(
+    (await service.from("enrollments").insert({ class_id: classId, user_id: learner.id })).error,
+  ).toBeNull();
+  const { page } = admin;
+  const toast = page.locator(".toaster");
+  try {
+    // Nobody else learns that the pages exist.
+    for (const path of ["/admin/classes", `/admin/classes/${classId}`, "/admin/accounts"]) {
+      await owner.page.goto(path);
+      await expect(owner.page.getByRole("navigation", { name: "Các mục quản trị" })).toHaveCount(0);
+      await expect(owner.page.getByText(`Lớp tối ${RUN_ID}`)).toHaveCount(0);
+    }
+
+    await page.goto("/admin");
+    await page
+      .getByRole("navigation", { name: "Các mục quản trị" })
+      .getByRole("link", { name: "Lớp học", exact: true })
+      .click();
+    // Without accents and in lower case.
+    await page
+      .getByLabel("Tìm tên lớp, giáo viên hoặc mã lớp", { exact: true })
+      .fill(`lop toi ${RUN_ID}`);
+    await page.getByRole("button", { name: "Tìm", exact: true }).click();
+    await expect(page.getByText("1 lớp", { exact: true })).toBeVisible();
+    await page.getByRole("link", { name: `Lớp tối ${RUN_ID}`, exact: true }).click();
+
+    await page.getByRole("link", { name: /^Học viên/ }).click();
+    await page.getByRole("button", { name: `Đưa ra khỏi lớp Đỗ Thị Hà ${RUN_ID}` }).click();
+    await page
+      .getByRole("dialog")
+      .getByRole("button", { name: "Đưa ra khỏi lớp", exact: true })
+      .click();
+    await expect(toast).toContainText("ra khỏi lớp");
+    await expect(page.getByText("Lớp chưa có học viên.")).toBeVisible();
+
+    await page.getByRole("link", { name: "Tên và trạng thái", exact: true }).click();
+    await page.getByLabel("Tên học viên và giáo viên thấy").fill(`Lớp sáng ${RUN_ID}`);
+    await page.getByRole("button", { name: "Lưu tên", exact: true }).click();
+    await expect(page.getByRole("heading", { name: `Lớp sáng ${RUN_ID}`, level: 1 })).toBeVisible();
+    await page.getByRole("button", { name: /^Lưu trữ lớp/ }).click();
+    await page.getByRole("dialog").getByRole("button", { name: "Lưu trữ", exact: true }).click();
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Đã lưu trữ");
+
+    // A locked account is out at once and told why; unlocking lets it back in.
+    await page.goto(`/admin/accounts?q=${encodeURIComponent(learner.email)}`);
+    await page.getByRole("link", { name: `Đỗ Thị Hà ${RUN_ID}`, exact: true }).click();
+    await page.getByRole("button", { name: /^Khóa tài khoản/ }).click();
+    await page.getByRole("dialog").getByRole("button", { name: "Khóa", exact: true }).click();
+    await expect(toast).toContainText("Đã khóa");
+    await learner.page.goto("/classes");
+    await expect(learner.page).toHaveURL(/\/sign-in\?error=locked/);
+    await expect(learner.page.getByText(/khóa/).first()).toBeVisible();
+    expect(await (await learner.page.request.get("/api/me")).json()).toMatchObject({ user: null });
+    await page.getByRole("button", { name: /^Mở khóa/ }).click();
+    await page.getByRole("dialog").getByRole("button", { name: "Mở khóa", exact: true }).click();
+    await expect(toast).toContainText("Đã mở khóa");
+    await learner.page.goto("/classes");
+    await expect(learner.page).toHaveURL(/\/classes$/);
+
+    await page.goto("/admin/activity");
+    for (const action of [
+      "Quản trị viên đổi tên lớp",
+      "Quản trị viên lưu trữ lớp",
+      "Quản trị viên đưa học viên ra khỏi lớp",
+      "Quản trị viên khóa tài khoản",
+      "Quản trị viên mở khóa tài khoản",
+    ]) {
+      await expect(page.getByText(action, { exact: true }).first()).toBeVisible();
+    }
+  } finally {
+    await Promise.all([admin, learner, owner].map((account) => account.page.context().close()));
   }
 });
