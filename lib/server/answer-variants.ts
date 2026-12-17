@@ -15,6 +15,9 @@ import {
   ServiceError,
 } from "@/lib/server/supabase";
 
+// Once for the attempts handed in so far, once for those handed in meanwhile.
+const REGRADE_ROUNDS = 2;
+
 export interface AcceptAnswerInput {
   classId: string;
   studentId: string;
@@ -57,41 +60,63 @@ export async function acceptAnswerVariant(teacherId: string, input: AcceptAnswer
   if (!variant) {
     throw new ServiceError("invalid_answer");
   }
+  // Attempts handed in while this answer was being accepted were graded without it, so the list is
+  // read again once it is accepted; from then on the database refuses grades that lack it.
+  let regraded = 0;
+  for (let round = 1; round <= REGRADE_ROUNDS; round += 1) {
+    const submissionIds = findRegraded(
+      question,
+      variant,
+      await listWrongAnswers(assignment.id, question.id),
+    );
+    if (round > 1 && !submissionIds.length) {
+      break;
+    }
+    regraded += await callRpc(
+      "accept_answer_variant",
+      {
+        p_teacher_id: teacherId,
+        p_assignment_id: assignment.id,
+        p_question_id: question.id,
+        p_variant: variant,
+        p_submission_ids: submissionIds,
+      },
+      z.number().int(),
+    );
+  }
+  return { variant, regraded, isPractice: assignment.mode === "practice" };
+}
+
+async function listWrongAnswers(assignmentId: string, questionId: string) {
+  const service = createServiceClient();
   const submissions = await selectRows(
     service
       .from("submissions")
       .select("id")
-      .eq("assignment_id", assignment.id)
-      .eq("status", "submitted"),
+      .eq("assignment_id", assignmentId)
+      .eq("status", "submitted")
+      // A signal of its own keeps Next.js from handing the second read the first one's answer.
+      .abortSignal(new AbortController().signal),
     z.object({ id: z.uuid() }),
   );
-  const wrong = await selectRowsIn(
+  return selectRowsIn(
     submissions.map((row) => row.id),
     (chunk) =>
       service
         .from("answers")
         .select("submission_id, raw")
         .in("submission_id", chunk)
-        .eq("question_id", question.id)
-        .eq("is_correct", false),
+        .eq("question_id", questionId)
+        .eq("is_correct", false)
+        .abortSignal(new AbortController().signal),
     z.object({ submission_id: z.uuid(), raw: z.unknown() }),
   );
-  let submissionIds: string[];
+}
+
+function findRegraded(...input: Parameters<typeof findRegradedSubmissions>) {
   try {
-    submissionIds = findRegradedSubmissions(question, variant, wrong);
+    return findRegradedSubmissions(...input);
   } catch {
     throw new ServiceError("kanji_required");
   }
-  const regraded = await callRpc(
-    "accept_answer_variant",
-    {
-      p_teacher_id: teacherId,
-      p_assignment_id: assignment.id,
-      p_question_id: question.id,
-      p_variant: variant,
-      p_submission_ids: submissionIds,
-    },
-    z.number().int(),
-  );
-  return { variant, regraded, isPractice: assignment.mode === "practice" };
 }

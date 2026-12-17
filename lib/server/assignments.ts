@@ -21,6 +21,7 @@ import {
   toStoredRawAnswer,
   toTestQuestions,
 } from "@/lib/assignment";
+import { isTypedQuestion } from "@/lib/answer-variants";
 import { describeParticleSlip, gradeAttempt } from "@/lib/grading/grade";
 import { isBlankAnswer } from "@/lib/grading/raw-answer";
 import { grammarRefs } from "@/lib/grammar-links";
@@ -255,13 +256,18 @@ export async function listAssignmentsByIds(assignmentIds: readonly string[]) {
   return rows.map(toAssignment);
 }
 
-export async function loadAssignmentItems(assignmentId: string): Promise<AssignableQuestion[]> {
+// `fresh` as in listUserAttempts: without it a second read in the same render repeats the first.
+export async function loadAssignmentItems(
+  assignmentId: string,
+  fresh = false,
+): Promise<AssignableQuestion[]> {
+  const query = createServiceClient()
+    .from("assignment_items")
+    .select("question_id, position, question_snapshot")
+    .eq("assignment_id", assignmentId)
+    .order("position");
   const rows = await selectRows(
-    createServiceClient()
-      .from("assignment_items")
-      .select("question_id, position, question_snapshot")
-      .eq("assignment_id", assignmentId)
-      .order("position"),
+    fresh ? query.abortSignal(new AbortController().signal) : query,
     z.object({
       question_id: z.string(),
       position: z.number().int(),
@@ -834,6 +840,7 @@ const submitResultSchema = z
         "past_due",
         "paused",
         "not_found",
+        "answers_changed",
         "invalid_results",
       ]),
     }),
@@ -841,7 +848,48 @@ const submitResultSchema = z
   .length(1)
   .transform((rows) => rows[0]);
 
+// Accepting an answer is a rare click by one teacher: grading again once is normally enough.
+const GRADING_ROUNDS = 3;
+
+/** Grades as submit_attempt and submit_expired_attempt store them, one entry per question. */
+function toStoredResults(
+  items: readonly AssignableQuestion[],
+  grade: ReturnType<typeof gradeAttempt>,
+  draft: AttemptDraft,
+) {
+  const answerCounts = new Map(
+    items.filter(isTypedQuestion).map((item) => [item.id, item.answer.length]),
+  );
+  return grade.results.map((item) => ({
+    question_id: item.questionId,
+    raw: item.raw,
+    is_correct: item.isCorrect,
+    points_earned: item.pointsEarned,
+    listen_count: draft.listens[item.questionId] ?? 0,
+    // How many answers the typed question had here: the database sends the attempt back when the
+    // teacher has accepted one more since.
+    ...(answerCounts.has(item.questionId)
+      ? { answer_count: answerCounts.get(item.questionId) }
+      : {}),
+  }));
+}
+
 export async function submitAttempt(
+  userId: string,
+  submissionId: string,
+  revision: number,
+  rawDraft: unknown,
+) {
+  for (let round = 1; round <= GRADING_ROUNDS; round += 1) {
+    const result = await gradeAndSubmit(userId, submissionId, revision, rawDraft);
+    if (result.status !== "answers_changed") {
+      return { ...result, status: result.status };
+    }
+  }
+  throw new ServiceError("answers_changed");
+}
+
+async function gradeAndSubmit(
   userId: string,
   submissionId: string,
   revision: number,
@@ -851,7 +899,7 @@ export async function submitAttempt(
   if (submission.status === "submitted") {
     return { status: "already_submitted" as const, assignmentId: submission.assignment_id };
   }
-  const items = await loadAssignmentItems(submission.assignment_id);
+  const items = await loadAssignmentItems(submission.assignment_id, true);
   const draft = await keepClosedSections(
     submission,
     items,
@@ -867,13 +915,7 @@ export async function submitAttempt(
       p_submission_id: submissionId,
       p_expected_revision: revision,
       p_draft: draft,
-      p_results: grade.results.map((item) => ({
-        question_id: item.questionId,
-        raw: item.raw,
-        is_correct: item.isCorrect,
-        points_earned: item.pointsEarned,
-        listen_count: draft.listens[item.questionId] ?? 0,
-      })),
+      p_results: toStoredResults(items, grade, draft),
       p_score: grade.score,
       p_max_score: grade.maxScore,
       p_mistake_state: createSchedulerState(new Date()),
@@ -910,6 +952,7 @@ const expiredSubmitSchema = z
         "not_expired",
         "conflict",
         "not_found",
+        "answers_changed",
         "invalid_results",
       ]),
     }),
@@ -924,7 +967,7 @@ type ExpiredAttempt = z.infer<typeof expiredAttemptSchema>[number];
  * it in through submit_expired_attempt, which checks again under a row lock that the attempt is
  * really closed. Returns that function's status.
  */
-async function handInExpiredAttempt(
+async function gradeAndHandIn(
   attempt: ExpiredAttempt,
   items: readonly AssignableQuestion[],
   now: Date,
@@ -937,13 +980,7 @@ async function handInExpiredAttempt(
     {
       p_submission_id: attempt.submission_id,
       p_expected_revision: attempt.draft_revision,
-      p_results: grade.results.map((item) => ({
-        question_id: item.questionId,
-        raw: item.raw,
-        is_correct: item.isCorrect,
-        points_earned: item.pointsEarned,
-        listen_count: draft.listens[item.questionId] ?? 0,
-      })),
+      p_results: toStoredResults(items, grade, draft),
       p_score: grade.score,
       p_max_score: grade.maxScore,
       p_mistake_state: createSchedulerState(now),
@@ -955,6 +992,22 @@ async function handInExpiredAttempt(
     throw new ServiceError("invalid_results");
   }
   return result.status;
+}
+
+async function handInExpiredAttempt(
+  attempt: ExpiredAttempt,
+  items: readonly AssignableQuestion[],
+  now: Date,
+) {
+  let status = await gradeAndHandIn(attempt, items, now);
+  for (let round = 2; status === "answers_changed" && round <= GRADING_ROUNDS; round += 1) {
+    status = await gradeAndHandIn(
+      attempt,
+      await loadAssignmentItems(attempt.assignment_id, true),
+      now,
+    );
+  }
+  return status;
 }
 
 /**

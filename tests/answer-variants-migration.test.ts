@@ -467,3 +467,93 @@ test("answers accepted before the migration gain their lesson's wording", async 
     ].sort(),
   );
 });
+
+test("an attempt graded before an answer was accepted is sent back to be graded again", async () => {
+  const { db, one } = await openDatabase();
+  const version = await one<{ id: string }>(
+    "select public.publish_lesson('bank', $1, 0, 'Ôn', '', '', 1, 'n5', $2) as id",
+    [TEACHER, content("丁寧に「Cảm ơn」")],
+  );
+  const classRow = await one<{ id: string }>(
+    "insert into public.classes(teacher_id, name, join_code) values ($1, 'N5', 'ABCDEFGH') returning id",
+    [TEACHER],
+  );
+  for (const learner of [ANNA, BINH, CHAU]) {
+    await db.query("select * from public.join_class($1, 'ABCDEFGH')", [learner]);
+  }
+  await db.query("select public.upsert_class_lesson($1, $2, 'bank', $3, 1, $4)", [
+    TEACHER,
+    classRow.id,
+    version.id,
+    new Date(Date.now() - 1000),
+  ]);
+  // A deadline that refuses late work, so the attempt left open can be handed in by the server.
+  const practice = await one<{ id: string }>(
+    "select public.publish_assignment($1, $2, 'bank', 'Luyện', 'practice', now() + interval '1 hour', false, 70, 3, 'after_submit', $3, null) as id",
+    [TEACHER, classRow.id, ["q-thanks"]],
+  );
+  const start = async (learner: string) =>
+    (
+      await one<{ submission_id: string }>("select * from public.start_attempt($1, $2)", [
+        learner,
+        practice.id,
+      ])
+    ).submission_id;
+  const results = (isCorrect: boolean, answerCount?: number) =>
+    JSON.stringify([
+      {
+        question_id: "q-thanks",
+        raw: "ありがとう",
+        is_correct: isCorrect,
+        points_earned: isCorrect ? 2 : 0,
+        ...(answerCount === undefined ? {} : { answer_count: answerCount }),
+      },
+    ]);
+  const submit = async (learner: string, submission: string, isCorrect: boolean, count?: number) =>
+    (
+      await one<{ status: string }>(
+        "select * from public.submit_attempt($1, $2, 0, '{}', $3, $4, 2, '{\"reps\":0}', 'ts-fsrs-5.4.2')",
+        [learner, submission, results(isCorrect, count), isCorrect ? 2 : 0],
+      )
+    ).status;
+  const statusOf = async (submission: string) =>
+    (
+      await one<{ status: string }>("select status from public.submissions where id = $1", [
+        submission,
+      ])
+    ).status;
+
+  const [anna, binh, chau] = [await start(ANNA), await start(BINH), await start(CHAU)];
+  // Anna's answers were graded with one accepted answer; the teacher adds the second just then.
+  await one("select public.accept_answer_variant($1, $2, 'q-thanks', 'ありがとう', '{}')", [
+    TEACHER,
+    practice.id,
+  ]);
+  assert.equal(await submit(ANNA, anna, false, 1), "answers_changed");
+  assert.equal(await statusOf(anna), "in_progress", "nothing is stored");
+  const cards = await one<{ count: number }>(
+    "select count(*)::integer as count from public.srs_cards where user_id = $1",
+    [ANNA],
+  );
+  assert.equal(cards.count, 0, "no mistake card for a grade that was refused");
+  assert.equal(await submit(ANNA, anna, true, 2), "submitted");
+
+  // The app deployed before this migration sends no count: stored as before.
+  assert.equal(await submit(BINH, binh, true), "submitted");
+
+  await db.exec("reset role; set session_replication_role = replica;");
+  await db.query(
+    "update public.assignments set due_at = now() - interval '1 minute' where id = $1",
+    [practice.id],
+  );
+  await db.exec("set session_replication_role = origin; set role service_role;");
+  const handIn = async (isCorrect: boolean, count: number) =>
+    (
+      await one<{ status: string }>(
+        "select * from public.submit_expired_attempt($1, 0, $2, $3, 2, '{\"reps\":0}', 'ts-fsrs-5.4.2')",
+        [chau, results(isCorrect, count), isCorrect ? 2 : 0],
+      )
+    ).status;
+  assert.equal(await handIn(false, 1), "answers_changed");
+  assert.equal(await handIn(true, 2), "submitted");
+});
