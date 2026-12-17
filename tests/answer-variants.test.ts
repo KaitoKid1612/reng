@@ -91,6 +91,16 @@ test("a mistake card of an older practice set takes answers accepted on a newer 
   assert.equal(gradeQuestion(merged, "ありがとう。").isCorrect, true);
   assert.equal(gradeQuestion(merged, "どうも").isCorrect, false);
 
+  // Furigana added to a set already given does not make it another question.
+  const readable = { ...japanese, prompt: "{丁寧|ていねい}に「Cảm ơn」" };
+  assert.deepEqual(
+    withAcceptedVariants(readable, [
+      { questionId: "q-thanks", prompt: "丁寧に「Cảm ơn」", variant: "ありがとう" },
+      { questionId: "q-thanks", prompt: readable.prompt, variant: "ありがとう" },
+    ]),
+    { ...readable, answer: ["ありがとうございます", "ありがとう"] },
+  );
+
   const choice = {
     id: "q-thanks",
     type: "choice",

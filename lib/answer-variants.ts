@@ -1,5 +1,6 @@
 import { parseAssignableQuestion, toStoredRawAnswer } from "@/lib/assignment";
 import { gradeQuestion } from "@/lib/grading/grade";
+import { toPlainJapanese } from "@/lib/japanese-text";
 
 import type { AssignableQuestion } from "@/lib/assignment";
 
@@ -58,7 +59,7 @@ export interface AcceptedVariant {
 /**
  * A stored practice snapshot with the answers teachers accepted later for the same lesson
  * question, as public.with_answer_variants adds them to new practice: only for typed questions
- * whose prompt is still the one the answer was accepted for. A mistake card stays on the
+ * whose prompt is still the one the answer was accepted for, furigana aside. A mistake card stays on the
  * assignment it came from, so without this an answer accepted on a newer set would still be
  * marked wrong when the learner reviews the old card.
  */
@@ -74,15 +75,17 @@ export function withAcceptedVariants(snapshot: unknown, variants: readonly Accep
       type: question.type,
       ...(typeof question.responseType === "string" ? { responseType: question.responseType } : {}),
     }) ||
+    typeof question.prompt !== "string" ||
     !Array.isArray(answer)
   ) {
     return snapshot;
   }
+  const prompt = toPlainJapanese(question.prompt);
   const added = variants
     .filter(
       (item) =>
         item.questionId === question.id &&
-        item.prompt === question.prompt &&
+        toPlainJapanese(item.prompt) === prompt &&
         !answer.includes(item.variant),
     )
     .map((item) => item.variant);

@@ -42,11 +42,15 @@ const content = (prompt: string) => ({
   questions: [fill(prompt), choice],
 });
 
-async function openDatabase() {
+// With a migration named, the database stops just before it.
+async function openDatabase(stopBefore?: string) {
   const db = new PGlite();
   await db.exec(SUPABASE_SHELL_SQL);
   const files = (await readdir("supabase/migrations")).filter((file) => file.endsWith(".sql"));
   for (const file of files.sort()) {
+    if (file === stopBefore) {
+      break;
+    }
     await db.exec(await readFile(`supabase/migrations/${file}`, "utf8"));
   }
   for (const id of [TEACHER, OTHER_TEACHER, ANNA, BINH, CHAU]) {
@@ -347,4 +351,119 @@ test("accepting an answer closes a merged mistake card only once every set it ga
   // Accepted on the second set, the last wrong answer of the card is right: the card closes.
   await accept(second, "どうも", [secondAnswer]);
   assert.equal((await card()).resolved, true);
+});
+
+test("an answer accepted after the set's wording was fixed still reaches later practice", async () => {
+  const { db, one } = await openDatabase();
+  const publishLesson = async (revision: number, prompt: string) =>
+    (
+      await one<{ id: string }>(
+        "select public.publish_lesson('bank', $1, $2, 'Ôn', '', '', 1, 'n5', $3) as id",
+        [TEACHER, revision, content(prompt)],
+      )
+    ).id;
+  const version = await publishLesson(0, "丁寧に「Cảm ơn」");
+  const classRow = await one<{ id: string }>(
+    "insert into public.classes(teacher_id, name, join_code) values ($1, 'N5', 'ABCDEFGH') returning id",
+    [TEACHER],
+  );
+  const pin = (versionId: string) =>
+    db.query("select public.upsert_class_lesson($1, $2, 'bank', $3, 1, $4)", [
+      TEACHER,
+      classRow.id,
+      versionId,
+      new Date(Date.now() - 1000),
+    ]);
+  await pin(version);
+  const publishPractice = async () =>
+    (
+      await one<{ id: string }>(
+        "select public.publish_assignment($1, $2, 'bank', 'Luyện', 'practice', null, true, 70, 3, 'after_submit', $3, null) as id",
+        [TEACHER, classRow.id, ["q-thanks"]],
+      )
+    ).id;
+  const snapshotOf = async (assignment: string) =>
+    (
+      await one<{ snapshot: { prompt: string; answer: string[] } }>(
+        "select question_snapshot as snapshot from public.assignment_items where assignment_id = $1",
+        [assignment],
+      )
+    ).snapshot;
+  const fixPrompt = async (assignment: string, prompt: string) => {
+    const before = await snapshotOf(assignment);
+    const fixed = await one<{ status: string }>(
+      "select public.fix_assignment_question($1, $2, 'q-thanks', $3, $4) as status",
+      [TEACHER, assignment, before, { ...before, prompt }],
+    );
+    assert.equal(fixed.status, "fixed");
+  };
+  const accept = (assignment: string, variant: string) =>
+    one("select public.accept_answer_variant($1, $2, 'q-thanks', $3, '{}')", [
+      TEACHER,
+      assignment,
+      variant,
+    ]);
+
+  const furigana = await publishPractice();
+  await fixPrompt(furigana, "{丁寧|ていねい}に「Cảm ơn」");
+  await accept(furigana, "ありがとう");
+  const reworded = await publishPractice();
+  await fixPrompt(reworded, "Viết “cảm ơn” thật lịch sự.");
+  await accept(reworded, "どうもありがとう");
+  // Both wordings of one answer add it once.
+  assert.deepEqual((await snapshotOf(await publishPractice())).answer, [
+    "ありがとうございます",
+    "ありがとう",
+    "どうもありがとう",
+  ]);
+
+  // Rewritten in the lesson, the question starts over; the same answer can be accepted again.
+  await pin(await publishLesson(1, "Viết “cảm ơn” với người lớn tuổi."));
+  const rewritten = await publishPractice();
+  assert.deepEqual((await snapshotOf(rewritten)).answer, ["ありがとうございます"]);
+  await accept(rewritten, "ありがとう");
+  assert.deepEqual((await snapshotOf(await publishPractice())).answer, [
+    "ありがとうございます",
+    "ありがとう",
+  ]);
+});
+
+test("answers accepted before the migration gain their lesson's wording", async () => {
+  const migration = "20261217080000_accepted_answers_follow_fixed_prompts.sql";
+  const { db, one } = await openDatabase(migration);
+  const version = await one<{ id: string }>(
+    "select public.publish_lesson('bank', $1, 0, 'Ôn', '', '', 1, 'n5', $2) as id",
+    [TEACHER, content("Viết “cảm ơn” lịch sự.")],
+  );
+  const classRow = await one<{ id: string }>(
+    "insert into public.classes(teacher_id, name, join_code) values ($1, 'N5', 'ABCDEFGH') returning id",
+    [TEACHER],
+  );
+  await db.query("select public.upsert_class_lesson($1, $2, 'bank', $3, 1, $4)", [
+    TEACHER,
+    classRow.id,
+    version.id,
+    new Date(Date.now() - 1000),
+  ]);
+  const practice = await one<{ id: string }>(
+    "select public.publish_assignment($1, $2, 'bank', 'Luyện', 'practice', null, true, 70, 3, 'after_submit', $3, null) as id",
+    [TEACHER, classRow.id, ["q-thanks"]],
+  );
+  await db.query(
+    "insert into public.answer_variants(lesson_id, question_id, prompt, variant, accepted_by, source_assignment_id) values ('bank', 'q-thanks', 'Đề đã sửa', 'ありがとう', $1, $2), ('bank', 'q-thanks', 'Viết “cảm ơn” lịch sự.', 'どうも', $1, $2)",
+    [TEACHER, practice.id],
+  );
+  await db.exec("reset role;");
+  await db.exec(await readFile(`supabase/migrations/${migration}`, "utf8"));
+  const rows = await db.query<{ prompt: string; variant: string }>(
+    "select prompt, variant from public.answer_variants order by variant, prompt",
+  );
+  assert.deepEqual(
+    rows.rows.map((row) => `${row.variant}: ${row.prompt}`).sort(),
+    [
+      "ありがとう: Viết “cảm ơn” lịch sự.",
+      "ありがとう: Đề đã sửa",
+      "どうも: Viết “cảm ơn” lịch sự.",
+    ].sort(),
+  );
 });
