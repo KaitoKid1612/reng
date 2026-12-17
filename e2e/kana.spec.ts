@@ -92,6 +92,9 @@ test("reports unavailable Japanese speech instead of using another language", as
     });
   });
   await page.goto("/kana");
-  await page.getByRole("button", { name: "あ, a", exact: true }).click();
-  await expect(page.getByRole("status")).toContainText("chưa có giọng Nhật");
+  // A click made while the page hydrates is dropped, so it repeats until the chart answers.
+  await expect(async () => {
+    await page.getByRole("button", { name: "あ, a", exact: true }).click();
+    await expect(page.getByRole("status")).toContainText("chưa có giọng Nhật", { timeout: 1_000 });
+  }).toPass({ timeout: 15_000 });
 });
