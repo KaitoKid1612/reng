@@ -1,0 +1,259 @@
+/* The parts that keep a page short: tabs (components/ui/page-tabs.tsx), lists in pages with a
+   search box (components/ui/paged-list.tsx) and blocks folded to their title. */
+
+/* The bar sticks to the top of the window and scrolls sideways when the tabs do not fit. */
+.page-tabs {
+  scroll-margin-top: 8px;
+}
+.page-tabs-bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  gap: 4px;
+  margin: 0 0 24px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  background: var(--background);
+  border-bottom: 1px solid var(--border);
+}
+.page-tabs-bar::-webkit-scrollbar {
+  display: none;
+}
+.page-tabs-bar a {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  min-height: 48px;
+  padding: 4px 16px;
+  border-bottom: 3px solid transparent;
+  color: var(--muted);
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.page-tabs-bar a:hover {
+  color: var(--primary);
+}
+.page-tabs-bar a[aria-current] {
+  border-bottom-color: var(--primary);
+  color: var(--primary);
+}
+.page-tabs-bar a:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+.page-tabs-count {
+  margin-left: 4px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+/* The tab names the part, so its first block needs no space of its own above it. */
+.page-tabs-panel > .section-block:first-child {
+  margin-top: 0;
+}
+/* A jump lands below the bar. */
+.page-tabs-panel :is(h2, h3, section, details, li, div)[id] {
+  scroll-margin-top: 72px;
+}
+/* The assign form's own sticky row stays below the bar instead of under it. */
+.page-tabs-panel .question-pick-actions {
+  top: 48px;
+}
+
+.paged-list {
+  scroll-margin-top: 72px;
+}
+.paged-list-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 420px;
+  margin: 0 0 16px;
+  padding: 0 12px;
+  border: 1px solid var(--muted);
+  border-radius: 6px;
+  background: var(--surface);
+}
+.paged-list-search svg {
+  flex: none;
+  color: var(--muted);
+}
+.paged-list-search input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--foreground);
+  font: inherit;
+}
+.paged-list-search input:focus-visible {
+  outline: none;
+}
+.paged-list-search:focus-within {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+.paged-list-pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.paged-list-pager button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 4px 14px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--primary);
+  font-weight: 600;
+}
+.paged-list-pager button:hover:not(:disabled) {
+  border-color: var(--primary);
+}
+.paged-list-pager button:disabled {
+  color: var(--muted);
+  opacity: 0.55;
+}
+:is(.lesson-list, .mistake-groups, .mistake-cards) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Folded blocks: a title line that opens the rest. */
+:is(.reader-fold, .grammar-ref-group, .guide-section) > summary {
+  position: relative;
+  cursor: pointer;
+  list-style: none;
+}
+:is(.reader-fold, .grammar-ref-group, .guide-section) > summary::-webkit-details-marker {
+  display: none;
+}
+:is(.reader-fold, .grammar-ref-group, .guide-section) > summary:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+}
+.reader-fold.grammar-block {
+  padding: 0;
+}
+.reader-fold > summary {
+  padding: 16px 36px 16px 0;
+}
+.reader-fold > summary :is(h3, p) {
+  margin: 0;
+}
+.reader-fold[open] {
+  padding-bottom: 20px;
+}
+:is(.reader-fold, .grammar-ref-group) > summary::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 7px);
+  right: 8px;
+  width: 9px;
+  height: 9px;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: rotate(45deg);
+}
+:is(.reader-fold, .grammar-ref-group)[open] > summary::after {
+  transform: translateY(5px) rotate(225deg);
+}
+.grammar-ref-group {
+  margin-top: 0;
+  border-bottom: 1px solid var(--border);
+}
+.grammar-ref-group > summary {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 36px 14px 0;
+}
+.grammar-ref-group > summary h2 {
+  margin: 0;
+  font-size: 18px;
+}
+.grammar-ref-group > summary .item-meta {
+  flex: none;
+  margin: 0;
+}
+.grammar-ref-group[open] {
+  padding-bottom: 24px;
+}
+.guide-section > summary {
+  margin: 0;
+}
+.guide-section {
+  margin-top: 12px;
+  padding: 14px 20px;
+}
+.guide-section[open] > summary {
+  margin-bottom: 16px;
+}
+.guide-section-chevron {
+  flex: none;
+  margin-left: auto;
+  color: var(--muted);
+}
+.guide-section[open] .guide-section-chevron {
+  transform: rotate(180deg);
+}
+
+/* A course of the teacher's own lessons on Giảng dạy. */
+.collapse-card.lesson-group {
+  margin-top: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.collapse-card.lesson-group > .paged-list {
+  padding: 0 16px 16px;
+}
+.collapse-card.lesson-group .lesson-group-title {
+  margin: 0;
+  font-size: 18px;
+}
+.collapse-card.lesson-group .lesson-group-title::before {
+  content: "▸ ";
+  color: var(--muted);
+}
+.collapse-card.lesson-group[open] .lesson-group-title::before {
+  content: "▾ ";
+}
+.assignment-links {
+  margin-top: 4px;
+  font-size: 15px;
+}
+@media (max-width: 600px) {
+  .page-tabs-bar {
+    margin-inline: -16px;
+    padding-inline: 8px;
+  }
+  .page-tabs-bar a {
+    padding-inline: 12px;
+  }
+  .paged-list-search {
+    max-width: none;
+  }
+}
+
+/* A class of twenty on a phone: each learner's numbers sit in pairs, not one per line. */
+@media (max-width: 600px) {
+  .data-table.student-table tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .student-table td:is(:first-child, :last-child) {
+    grid-column: 1 / -1;
+  }
+}

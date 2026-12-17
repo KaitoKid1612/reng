@@ -1,3 +1,4 @@
+import { expect } from "@playwright/test";
 import { createClient } from "@supabase/supabase-js";
 
 import { findAuthUserByEmail } from "../lib/auth-users";
@@ -115,11 +116,36 @@ export async function becomeTeacher(page: Page, email: string) {
   await page.goto("/teach");
 }
 
+/** Opens one part of a page split into tabs. */
+export async function openTab(page: Page, label: string) {
+  const tab = page.locator(".page-tabs-bar").getByRole("link", {
+    name: new RegExp(`^${label}( \\(\\d+\\))?$`),
+  });
+  await tab.click();
+  await expect(tab).toHaveAttribute("aria-current", "true");
+}
+
+/** Goes from adding a lesson to the class to giving its questions, with every group unfolded. */
+export async function openAssignForm(page: Page) {
+  await openTab(page, "Giao bài tập");
+  await page
+    .locator("details.question-group")
+    .evaluateAll((groups) => groups.forEach((group) => group.setAttribute("open", "")));
+}
+
+/** Makes a lesson from a Minna starter, found by the search box among the fifty. */
+export async function createFromMinnaStarter(page: Page, lesson: number) {
+  const panel = page.locator('[data-page-tab="minna"]');
+  await panel.getByRole("searchbox").fill(`Bài ${lesson}`);
+  await panel.getByRole("button", { name: `Tạo bài ${lesson} từ mẫu`, exact: true }).click();
+}
+
 /**
  * Fills "Soạn bài tiếng Nhật từ đầu" on /teach/lessons/new and returns the new lesson's ID, which
  * the server makes from the course and order (the form has no ID field).
  */
 export async function createBlankLesson(page: Page, order: number, title: string) {
+  await openTab(page, "Soạn tiếng Nhật từ đầu");
   await page.getByLabel("Thứ tự trong khóa", { exact: true }).fill(String(order));
   await page.getByLabel("Tiêu đề tiếng Việt", { exact: true }).fill(title);
   await page.getByRole("button", { name: "Tạo bài và mở trình soạn", exact: true }).click();

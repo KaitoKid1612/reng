@@ -91,7 +91,7 @@ test("teacher builds a lesson from scratch and learners can read the published v
 
   const visitor = await (await browser.newContext()).newPage();
   await visitor.goto("/lessons");
-  await expect(visitor.getByRole("heading", { name: LESSON_TITLE })).toHaveCount(0);
+  await expect(visitor.locator("main li").filter({ hasText: LESSON_TITLE })).toHaveCount(0);
   await page.getByText(/^Quyền đọc: /).click();
   await page.getByLabel("Ai có thể đọc bản đã xuất bản?").selectOption("public");
   await page.getByLabel(/Nếu chọn công khai/).check();
@@ -99,7 +99,8 @@ test("teacher builds a lesson from scratch and learners can read the published v
   await expect(page.getByText(/Đã cập nhật quyền đọc/)).toBeVisible();
   await expect(page.getByText("Quyền đọc: Công khai trên website")).toBeVisible();
   await visitor.reload();
-  await expect(visitor.getByRole("heading", { name: LESSON_TITLE })).toBeVisible();
+  // The list is split into pages, so the new lesson may sit on a later one.
+  await expect(visitor.locator("main li").filter({ hasText: LESSON_TITLE })).toBeAttached();
   await visitor.goto(`/lessons/${LESSON_ID}`);
   await expect(visitor.getByText("bao nhiêu tiền", { exact: true })).toBeVisible();
   await expect(visitor.locator(".sample-notice")).toHaveCount(0);

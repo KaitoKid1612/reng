@@ -1,6 +1,13 @@
 import { expect, test } from "@playwright/test";
 
-import { becomeTeacher, createConfirmedStudent, RUN_ID, signIn } from "./support";
+import {
+  RUN_ID,
+  becomeTeacher,
+  createConfirmedStudent,
+  openAssignForm,
+  openTab,
+  signIn,
+} from "./support";
 
 import type { Browser } from "@playwright/test";
 
@@ -39,6 +46,7 @@ test("a teacher makes an N4 review deck from its starter and gives the class pra
   await becomeTeacher(page, teacher.email);
 
   await page.goto("/teach/lessons/new");
+  await openTab(page, "Tổng ôn ngữ pháp N4");
   await expect(page.getByRole("heading", { name: "Tổng ôn ngữ pháp JLPT N4" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Tạo bản đồ ngữ pháp N4" })).toBeVisible();
   await page.getByRole("button", { name: "Tạo tổng ôn N4 · 4", exact: true }).click();
@@ -59,6 +67,7 @@ test("a teacher makes an N4 review deck from its starter and gives the class pra
   await page.locator("#class-lesson").selectOption(state.lessonId);
   await page.getByRole("button", { name: "Lưu vào lớp", exact: true }).click();
   await expect(page.getByText("Đã cập nhật nội dung lớp.")).toBeVisible();
+  await openAssignForm(page);
   await page.getByLabel("Tiêu đề", { exact: true }).fill(ASSIGNMENT_TITLE);
   await page
     .locator("label.choice-option")
@@ -85,7 +94,9 @@ test("a learner who forgets a pattern looks it up, then a checked answer links t
   await page.waitForURL(`**/classes/${state.classId}`);
 
   // The class page and the assignment both offer the class's grammar.
+  await openTab(page, "Bài học");
   await expect(page.getByRole("link", { name: "Tra ngữ pháp các bài của lớp" })).toBeVisible();
+  await openTab(page, "Bài tập");
   await page.getByRole("link", { name: ASSIGNMENT_TITLE, exact: true }).click();
   const lookup = page.getByRole("link", { name: "Tra ngữ pháp của lớp", exact: true });
   await expect(lookup).toHaveAttribute("href", `/grammar?class=${state.classId}`);
@@ -135,6 +146,7 @@ test("a learner who forgets a pattern looks it up, then a checked answer links t
 
   // Back on the class page, the point answered wrong is listed with a way back to it.
   await page.goto(`/classes/${state.classId}`);
+  await openTab(page, "Mẫu ngữ pháp hay sai");
   const weak = page.getByRole("region", { name: "Mẫu ngữ pháp hay sai" });
   await expect(weak.getByText(/^Sai 1\/2 lần · lần gần nhất (đúng|sai) · /)).toBeVisible();
   await expect(weak.getByRole("link", { name: "Ôn lại mẫu", exact: true })).toHaveAttribute(

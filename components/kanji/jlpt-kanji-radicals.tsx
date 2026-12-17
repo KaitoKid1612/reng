@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { KanjiCard } from "@/components/kanji/jlpt-kanji-list";
+import { KanjiCardList } from "@/components/kanji/jlpt-kanji-list";
 import { GroupSwitcher } from "@/components/self-study/group-switcher";
 import { groupByRadical, KANJI_LEVELS, radicalForms } from "@/lib/jlpt-kanji";
 import { KANJI_LEVEL_DATA, KANJI_RADICALS } from "@/lib/kanji-data";
@@ -54,7 +54,7 @@ export function JlptKanjiRadicals({ level, practiceHref }: JlptKanjiRadicalsProp
           <section
             className="kanji-group"
             id={id}
-            data-switcher-group
+            data-switcher-group={id}
             key={id}
             aria-labelledby={`${id}-title`}
           >
@@ -104,18 +104,14 @@ export function JlptKanjiRadicals({ level, practiceHref }: JlptKanjiRadicalsProp
                 </Link>
               </div>
             </div>
-            <ul className="kanji-cards">
-              {items.map((item) => (
-                <KanjiCard item={item} key={item.kanji} showRadical={false} />
-              ))}
-            </ul>
+            <KanjiCardList items={items} showRadical={false} />
           </section>
         );
       })}
       <section
         className="kanji-group"
         id={OTHER_ID}
-        data-switcher-group
+        data-switcher-group={OTHER_ID}
         aria-labelledby={`${OTHER_ID}-title`}
       >
         <div className="kanji-group-head">
@@ -127,15 +123,10 @@ export function JlptKanjiRadicals({ level, practiceHref }: JlptKanjiRadicalsProp
           Nhiều chữ ở đây chính là một bộ (山 Sơn, 川 Xuyên, 火 Hỏa, 魚 Ngư): học chữ là học luôn
           bộ.
         </p>
-        <ul className="kanji-cards">
-          {singleItems.map((item) => (
-            <KanjiCard
-              item={item}
-              key={item.kanji}
-              learnHref={`/jlpt-kanji/${level}/learn?radical=${item.radical}`}
-            />
-          ))}
-        </ul>
+        <KanjiCardList
+          items={singleItems}
+          learnHrefOf={(item) => `/jlpt-kanji/${level}/learn?radical=${item.radical}`}
+        />
       </section>
     </GroupSwitcher>
   );

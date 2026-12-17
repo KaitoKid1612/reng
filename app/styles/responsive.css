@@ -114,16 +114,6 @@
     padding: 8px 10px;
     gap: 8px;
   }
-  .kana-cell .kana-font {
-    font-size: 36px;
-  }
-  .kana-grid-yoon .kana-font {
-    font-size: 40px;
-  }
-  .kana-cell,
-  .kana-empty {
-    aspect-ratio: 0.85;
-  }
   .cell-romaji {
     font-size: 12px;
   }

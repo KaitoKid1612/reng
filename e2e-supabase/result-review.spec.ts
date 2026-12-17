@@ -149,6 +149,14 @@ test("a learner reviews a finished exam one question at a time, starting from th
   const resultsUrl = page.url().split("?")[0].split("#")[0];
   // The mistake book plays a listening question's clip again too, beside its answer.
   await page.goto("/mistakes");
+  // A group shows a few mistakes at a time; the listening ones come last.
+  const nextPage = page.locator(".mistake-group[open]").getByRole("button", { name: "Sau" });
+  while (
+    !(await page.locator(".mistake-card .listening-player").first().isVisible()) &&
+    (await nextPage.isEnabled())
+  ) {
+    await nextPage.click();
+  }
   await expect(page.locator(".mistake-card .listening-player").first()).toBeVisible();
   await expect(
     page.locator(".mistake-card").getByRole("button", { name: "Nghe lại" }).first(),

@@ -9,6 +9,7 @@ import { TeacherTodayPanel } from "@/components/teach/teacher-today";
 import { ArchiveLessonButton } from "@/components/teach/archive-lesson-button";
 import { LessonCopyForm } from "@/components/teach/lesson-copy-form";
 import { buttonVariants } from "@/components/ui/button";
+import { PagedList } from "@/components/ui/paged-list";
 import { filterManagedLessons, parseLessonFilters } from "@/lib/lesson-management";
 import { courseGroupLabel } from "@/lib/lesson-order";
 import { TEACHING_LANGUAGE_LABELS, teachingLanguageLabel } from "@/lib/teaching-language";
@@ -25,8 +26,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = { title: "Giảng dạy" };
 
-// With a handful of lessons the filter form would fill the first screen, so it starts folded.
-const OPEN_FILTER_LESSONS = 6;
+const LESSONS_PER_PAGE = 6;
 
 interface TeachPageProps {
   searchParams: Promise<{ q?: string; language?: string; status?: string }>;
@@ -96,7 +96,6 @@ export default async function TeachPage({ searchParams }: TeachPageProps) {
   const visibleLessons = filterManagedLessons(lessons, filters);
   const hasActiveFilter =
     filters.query !== "" || filters.language !== "all" || filters.status !== "all";
-  const isFilterOpen = hasActiveFilter || lessons.length > OPEN_FILTER_LESSONS;
   return (
     <>
       <div className="page-heading">
@@ -155,7 +154,7 @@ export default async function TeachPage({ searchParams }: TeachPageProps) {
           <Link href="/teach/import-csv">Nhập từ vựng tiếng Nhật từ CSV/Excel</Link>
         </p>
         {lessons.length > 0 && (
-          <details className="help-disclosure lesson-filter" open={isFilterOpen}>
+          <details className="help-disclosure lesson-filter" open={hasActiveFilter}>
             <summary>Lọc bài học</summary>
             <form
               key={`${filters.query}:${filters.language}:${filters.status}`}
@@ -207,62 +206,73 @@ export default async function TeachPage({ searchParams }: TeachPageProps) {
             </form>
           </details>
         )}
-        {isFilterOpen && (
+        {hasActiveFilter && (
           <p role="status" className="small muted">
             Hiển thị {visibleLessons.length} / {lessons.length} bài học.
           </p>
         )}
         {visibleLessons.length ? (
-          groupByCourse(visibleLessons).map((group) => (
-            <div key={group.courseId} className="lesson-group">
-              <h3 className="lesson-group-title">
-                {courseGroupLabel(group.courseId)}{" "}
-                <span className="muted">({group.lessons.length} bài)</span>
-              </h3>
-              <ul className="item-list">
-                {group.lessons.map((lesson) => (
-                  <li key={lesson.id}>
-                    <div>
-                      <h4>{lesson.title}</h4>
-                      <p className="item-meta">
-                        Bản soạn: {teachingLanguageLabel(lesson.languageTag)} ·{" "}
-                        {lesson.publishedVersionId && lesson.versions[0]
-                          ? "Đã xuất bản"
-                          : "Chỉ có bản nháp"}
-                      </p>
-                      {lesson.copyAttribution && (
-                        <p className="item-meta">{lesson.copyAttribution}</p>
-                      )}
-                    </div>
-                    <div className="button-row">
-                      <Link
-                        href={`/teach/lessons/${lesson.id}/edit`}
-                        className={buttonVariants({ variant: "outline" })}
-                      >
-                        Soạn bài
-                      </Link>
-                      {lesson.publishedVersionId && (
+          groupByCourse(visibleLessons).map((group, index) => (
+            <details
+              key={group.courseId}
+              className="collapse-card lesson-group"
+              open={index === 0 || hasActiveFilter}
+            >
+              <summary>
+                <h3 className="lesson-group-title">{courseGroupLabel(group.courseId)}</h3>
+                <span className="item-meta">{group.lessons.length} bài</span>
+              </summary>
+              <PagedList
+                pageSize={LESSONS_PER_PAGE}
+                unit="bài"
+                searchLabel="Tìm bài"
+                items={group.lessons.map((lesson) => ({
+                  key: lesson.id,
+                  text: lesson.title,
+                  content: (
+                    <>
+                      <div>
+                        <h4>{lesson.title}</h4>
+                        <p className="item-meta">
+                          {teachingLanguageLabel(lesson.languageTag)} ·{" "}
+                          {lesson.publishedVersionId && lesson.versions[0]
+                            ? "Đã xuất bản"
+                            : "Chỉ có bản nháp"}
+                        </p>
+                        {lesson.copyAttribution && (
+                          <p className="item-meta">{lesson.copyAttribution}</p>
+                        )}
+                      </div>
+                      <div className="button-row">
                         <Link
-                          href={`/lessons/${lesson.id}/slide?version=${lesson.publishedVersionId}#1`}
+                          href={`/teach/lessons/${lesson.id}/edit`}
+                          className={buttonVariants({ variant: "outline" })}
                         >
-                          Trình chiếu
+                          Soạn bài
                         </Link>
-                      )}
-                      {!lesson.copyAttribution && (
-                        <Link href={`/teach/lessons/${lesson.id}/sharing`}>Chia sẻ</Link>
-                      )}
-                      <LessonCopyForm
-                        source={{ kind: "own", lessonId: lesson.id }}
-                        requestId={randomUUID()}
-                        label="Tạo bản sao"
-                        variant="link"
-                      />
-                      <ArchiveLessonButton lessonId={lesson.id} title={lesson.title} />
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </div>
+                        {lesson.publishedVersionId && (
+                          <Link
+                            href={`/lessons/${lesson.id}/slide?version=${lesson.publishedVersionId}#1`}
+                          >
+                            Trình chiếu
+                          </Link>
+                        )}
+                        {!lesson.copyAttribution && (
+                          <Link href={`/teach/lessons/${lesson.id}/sharing`}>Chia sẻ</Link>
+                        )}
+                        <LessonCopyForm
+                          source={{ kind: "own", lessonId: lesson.id }}
+                          requestId={randomUUID()}
+                          label="Tạo bản sao"
+                          variant="link"
+                        />
+                        <ArchiveLessonButton lessonId={lesson.id} title={lesson.title} />
+                      </div>
+                    </>
+                  ),
+                }))}
+              />
+            </details>
           ))
         ) : (
           <p className="muted">

@@ -137,27 +137,39 @@ test("the user guide is linked from every page, covers both roles and fits a 360
   await page.reload();
   await expect(page.getByRole("heading", { level: 1, name: "Hướng dẫn sử dụng" })).toBeVisible();
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `${ORIGIN}/guide`);
-  await expect(page.getByRole("heading", { name: "Dành cho giáo viên" })).toBeVisible();
+  // One role at a time; the first tab is the learner's.
   await expect(page.getByRole("heading", { name: "Dành cho học viên" })).toBeVisible();
-  // On a wide screen the contents stay beside the text and mark the section being read.
-  const contents = page.getByRole("navigation", { name: "Mục lục hướng dẫn" });
-  const daily = contents.getByRole("link", { name: "Bài luyện hằng ngày" });
-  await daily.click();
-  await expect(page).toHaveURL(/#teacher-daily$/);
-  await expect(daily).toHaveAttribute("aria-current", "location");
+  await expect(page.getByRole("heading", { name: "Dành cho giáo viên" })).toBeHidden();
+  const tabs = page.getByRole("navigation", { name: "Chọn phần hướng dẫn" });
+  await tabs.getByRole("link", { name: /^Giáo viên/ }).click();
+  await expect(page).toHaveURL(/#giao-vien$/);
+  await expect(page.getByRole("heading", { name: "Dành cho giáo viên" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Dành cho học viên" })).toBeHidden();
   await page.setViewportSize({ width: 360, height: 780 });
   const fits = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
   expect(fits).toBe(true);
-  // On a phone they fold into a bar that names the section being read and opens the list.
+  // A link from elsewhere to one topic opens its tab and its folded block.
+  await page.goto("/");
+  await page.goto("/guide#learner-practice");
+  await expect(page.locator("#learner-practice")).toHaveAttribute("open", "");
+  await expect(page.locator("#learner-practice")).toBeInViewport();
+});
+
+test("a legal page keeps its contents beside the text, and in a bar on a phone", async ({
+  page,
+}) => {
+  await page.goto("/terms");
+  const contents = page.getByRole("navigation", { name: "Mục lục điều khoản sử dụng" });
+  const links = contents.getByRole("link");
+  await links.nth(2).click();
+  await expect(links.nth(2)).toHaveAttribute("aria-current", "location");
+  await page.setViewportSize({ width: 360, height: 780 });
   const toggle = contents.getByRole("button", { name: /^Mục lục/ });
-  await expect(contents.getByRole("link", { name: "Làm bài tập" })).toBeHidden();
+  await expect(links.nth(4)).toBeHidden();
   // From the top of the page the bar sits low on the screen; the list must still open in view.
   await page.evaluate(() => window.scrollTo(0, 0));
   await toggle.click();
   await expect(page.locator("#guide-toc-list")).toBeInViewport({ ratio: 1 });
-  await contents.getByRole("link", { name: "Làm bài tập" }).click();
-  await expect(page).toHaveURL(/#learner-practice$/);
+  await links.nth(4).click();
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
-  await expect(toggle).toContainText("Làm bài tập");
-  await expect(page.getByRole("heading", { name: "Làm bài tập" })).toBeInViewport();
 });

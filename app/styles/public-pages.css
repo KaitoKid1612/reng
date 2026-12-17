@@ -131,39 +131,6 @@
   font-size: 17px;
   color: var(--muted);
 }
-.link-cards.guide-roles {
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-}
-.guide-roles .link-card {
-  gap: 6px;
-}
-.guide-role-count {
-  margin-top: auto;
-  padding-top: 6px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--primary);
-}
-.guide-tips {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 12px 28px;
-  margin: 28px 0 0;
-  padding: 0;
-  list-style: none;
-  font-size: 14px;
-  line-height: 1.6;
-}
-.guide-tips li {
-  display: flex;
-  gap: 12px;
-  align-items: flex-start;
-}
-.guide-tips svg {
-  flex-shrink: 0;
-  margin-top: 2px;
-  color: var(--primary);
-}
 .guide-layout {
   display: grid;
   grid-template-columns: 230px minmax(0, 1fr);

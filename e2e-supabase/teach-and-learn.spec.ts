@@ -1,6 +1,14 @@
 import { expect, test } from "@playwright/test";
 
-import { adminClient, becomeTeacher, createConfirmedStudent, RUN_ID, signIn } from "./support";
+import {
+  RUN_ID,
+  adminClient,
+  becomeTeacher,
+  createConfirmedStudent,
+  createFromMinnaStarter,
+  openTab,
+  signIn,
+} from "./support";
 
 import type { Browser, Page } from "@playwright/test";
 
@@ -23,9 +31,9 @@ async function teacherPage(browser: Browser) {
   return page;
 }
 
-async function createFromStarter(page: Page, label: string) {
+async function createFromStarter(page: Page, lesson: number) {
   await page.goto("/teach/lessons/new");
-  await page.getByRole("button", { name: label, exact: true }).click();
+  await createFromMinnaStarter(page, lesson);
   await page.waitForURL(/\/teach\/lessons\/[a-z0-9-]+-[0-9]+-[0-9a-f]{6}\/edit$/);
   const lessonId = page.url().split("/").at(-2) ?? "";
   await page.getByRole("button", { name: "Xuất bản", exact: true }).click();
@@ -35,6 +43,7 @@ async function createFromStarter(page: Page, label: string) {
 
 async function addToClass(page: Page, classId: string, lessonId: string) {
   await page.goto(`/teach/classes/${classId}/assign`);
+  await openTab(page, "Nội dung lớp");
   await page.locator("#class-lesson").selectOption(lessonId);
   await page.getByRole("button", { name: "Lưu vào lớp", exact: true }).click();
   await expect(page.getByText("Đã cập nhật nội dung lớp.")).toBeVisible();
@@ -45,8 +54,8 @@ test("a pinned daily source stays when the next lesson opens in the class", asyn
   const page = await (await browser.newContext()).newPage();
   await signIn(page, teacher.email, teacher.password, "/teach/start");
   await becomeTeacher(page, teacher.email);
-  state.lesson11 = await createFromStarter(page, "Tạo bài 11 từ mẫu");
-  state.lesson12 = await createFromStarter(page, "Tạo bài 12 từ mẫu");
+  state.lesson11 = await createFromStarter(page, 11);
+  state.lesson12 = await createFromStarter(page, 12);
 
   await page.goto("/teach/classes");
   await page.getByLabel("Tên lớp", { exact: true }).fill(CLASS_NAME);
@@ -57,6 +66,7 @@ test("a pinned daily source stays when the next lesson opens in the class", asyn
   await addToClass(page, state.classId, state.lesson11);
 
   await page.goto(`/teach/classes/${state.classId}`);
+  await openTab(page, "Luyện tập hằng ngày");
   // Daily practice is off, so the page does not look for a source yet.
   await expect(page.getByText("tự động theo tiến độ của lớp")).toHaveCount(0);
   await page.getByLabel("Mỗi ngày tự giao").selectOption("60");
@@ -84,6 +94,7 @@ test("a pinned daily source stays when the next lesson opens in the class", asyn
 
   await addToClass(page, state.classId, state.lesson12);
   await page.goto(`/teach/classes/${state.classId}`);
+  await openTab(page, "Luyện tập hằng ngày");
   await expect(page.getByText(`Đang lấy câu từ “${LESSON_11}”`)).toBeVisible();
   await expect(page.getByLabel("Lấy câu từ")).toHaveValue(state.lesson11);
   await page.getByLabel("Lấy câu từ").selectOption("");
@@ -100,6 +111,7 @@ test("a pinned daily source stays when the next lesson opens in the class", asyn
 test("the teaching log keeps the last slide and reopens it", async ({ browser }) => {
   const page = await teacherPage(browser);
   await page.goto(`/teach/classes/${state.classId}`);
+  await openTab(page, "Lịch và nhật ký");
   await expect(page.getByText("Chưa ghi buổi dạy nào.")).toBeVisible();
   await page.getByLabel("Bài đã dạy").selectOption(state.lesson11);
   await page.getByLabel("Dạy đến slide số").fill("12");
@@ -108,7 +120,6 @@ test("the teaching log keeps the last slide and reopens it", async ({ browser })
   await expect(page.getByText("Đã ghi buổi dạy vào nhật ký.")).toBeVisible();
   await expect(page.getByText(`${LESSON_11}, đến slide 12`, { exact: true })).toBeVisible();
   await expect(page.getByText("Học viên còn nhầm 〜つ và 〜人.")).toBeVisible();
-  await expect(page.getByText(/^Buổi gần nhất/)).toContainText(`${LESSON_11}, đến slide 12`);
   // The form starts empty again for the next session.
   await expect(page.getByLabel("Dạy đến slide số")).toHaveValue("");
 
@@ -117,8 +128,11 @@ test("the teaching log keeps the last slide and reopens it", async ({ browser })
   expect(fits, "the class page with the teaching log fits a 360px screen").toBe(true);
   await page.setViewportSize({ width: 1280, height: 720 });
 
+  await openTab(page, "Tổng quan");
+  await expect(page.getByText(/^Buổi gần nhất/)).toContainText(`${LESSON_11}, đến slide 12`);
   // The panel resumes the logged slide; the slides then fill the next log entry in.
   await expect(page.getByRole("link", { name: "Trình chiếu tiếp từ slide 12" })).toBeVisible();
+  await openTab(page, "Lịch và nhật ký");
   await page.getByRole("link", { name: "Mở slide 12" }).first().click();
   await expect(page.getByTestId("slide-counter")).toHaveText("12 / 41");
   await page.getByRole("button", { name: "Tiếp", exact: true }).click();
@@ -146,6 +160,7 @@ test("the teaching log keeps the last slide and reopens it", async ({ browser })
   await expect(qr).toHaveCount(0);
   await expect(page.getByTestId("slide-counter")).toHaveText("13 / 41");
   await page.goto(`/teach/classes/${state.classId}`);
+  await openTab(page, "Lịch và nhật ký");
   // The deleted row, with its button, leaves the list; the empty log is the confirmation.
   await page.getByRole("button", { name: /^Xóa buổi dạy/ }).click();
   await page.getByRole("button", { name: "Xác nhận xóa", exact: true }).click();
@@ -237,6 +252,7 @@ test("a teacher studies in a self-study class, never as a learner of their own c
   await addToClass(page, selfStudyId, state.lesson12);
   await page.goto(`/teach/classes/${selfStudyId}`);
   await expect(page.getByRole("heading", { name: "Nhật ký buổi dạy" })).toHaveCount(0);
+  await openTab(page, "Luyện tập hằng ngày");
   await page.getByLabel("Mỗi ngày tự giao").selectOption("7");
   await page.getByRole("button", { name: "Lưu", exact: true }).click();
   await expect(page.getByText("Đã bật: mỗi sáng 6:00 Reng tự giao 7 câu")).toBeVisible();
@@ -248,7 +264,7 @@ test("a teacher studies in a self-study class, never as a learner of their own c
   const selfStudyItem = page.locator(".item-list li").filter({ hasText: SELF_STUDY_NAME });
   await expect(selfStudyItem).toContainText("Lớp tự học của bạn");
   await expect(page.locator(".item-list li").filter({ hasText: CLASS_NAME })).toHaveCount(0);
-  // Today's daily set leads "Hôm nay học gì" and stays in the full list below.
+  // Today's daily set leads "Hôm nay học gì" and is not repeated in the list below.
   await expect(
     page.locator("section.today-plan .today-first-action").getByRole("link", {
       name: /Luyện tập hằng ngày/,
@@ -261,7 +277,7 @@ test("a teacher studies in a self-study class, never as a learner of their own c
     page.locator("section[aria-labelledby=open-work]").getByRole("link", {
       name: /Luyện tập hằng ngày/,
     }),
-  ).toBeVisible();
+  ).toHaveCount(0);
   // The self-study class page leads back to where its owner assigns work to themselves.
   await page.goto(`/classes/${selfStudyId}`);
   await page.getByRole("link", { name: "Giao bài cho mình", exact: true }).click();

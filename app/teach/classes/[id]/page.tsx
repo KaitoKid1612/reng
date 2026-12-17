@@ -5,7 +5,6 @@ import { ClassAssignmentList } from "@/components/teach/class-assignment-list";
 import { ClassJlptSection } from "@/components/teach/class-jlpt-section";
 import { ClassLessonList } from "@/components/teach/class-lesson-list";
 import { ClassScheduleForm } from "@/components/teach/class-schedule-form";
-import { ClassSectionNav } from "@/components/teach/class-section-nav";
 import { ClassSessionForm } from "@/components/teach/class-session-form";
 import { ClassSessionList } from "@/components/teach/class-session-list";
 import { ClassSettingsForm } from "@/components/teach/class-settings-form";
@@ -21,6 +20,7 @@ import { StartChecklist } from "@/components/teach/start-checklist";
 import { TeachingPanel } from "@/components/teach/teaching-panel";
 import { WeeklyBoardForm } from "@/components/teach/weekly-board-form";
 import { buttonVariants } from "@/components/ui/button";
+import { PageTabPanel, PageTabs } from "@/components/ui/page-tabs";
 import { classQuestionLang } from "@/lib/assignment";
 import { buildAssignmentMessage } from "@/lib/assignment-message";
 import { describeUpcomingSession } from "@/lib/class-schedule";
@@ -62,36 +62,6 @@ interface ClassReportPageProps {
   params: Promise<{ id: string }>;
   // Set by the "Ghi buổi dạy" link on the slides.
   searchParams: Promise<{ lesson?: string; slide?: string; assigned?: string }>;
-}
-
-interface ClassSectionOptions {
-  hasJoinCode: boolean;
-  hasLearners: boolean;
-  hasJlptExams: boolean;
-  isSelfStudy: boolean;
-}
-
-// The sections in page order; the join code sits at the top until the first learner joins.
-function listClassSections({
-  hasJoinCode,
-  hasLearners,
-  hasJlptExams,
-  isSelfStudy,
-}: ClassSectionOptions) {
-  const joinCode = { id: "join-code", label: "Mã lớp" };
-  return [
-    ...(hasJoinCode && !hasLearners ? [joinCode] : []),
-    { id: "students-title", label: "Học viên" },
-    ...(hasJlptExams ? [{ id: "class-jlpt", label: "Thi thử JLPT" }] : []),
-    { id: "hard-questions", label: "Câu sai nhiều" },
-    { id: "daily-practice-title", label: "Luyện tập hằng ngày" },
-    { id: "assignments-title", label: "Bài đã giao" },
-    { id: "class-schedule", label: "Lịch học" },
-    ...(isSelfStudy ? [] : [{ id: "class-sessions", label: "Nhật ký buổi dạy" }]),
-    { id: "class-content", label: "Nội dung lớp" },
-    ...(hasJoinCode && hasLearners ? [joinCode] : []),
-    { id: "class-settings", label: "Cài đặt lớp" },
-  ];
 }
 
 export default async function ClassReportPage({ params, searchParams }: ClassReportPageProps) {
@@ -232,184 +202,204 @@ export default async function ClassReportPage({ params, searchParams }: ClassRep
             Xuất CSV
           </a>
           {hasLearners && joinCodeControls && (
-            <Link href="#join-code" className={buttonVariants({ variant: "ghost" })}>
+            <a href="#join-code" className={buttonVariants({ variant: "ghost" })}>
               Mời thêm học viên
-            </Link>
+            </a>
           )}
         </div>
       </div>
-      <ClassSectionNav
-        sections={listClassSections({
-          hasJoinCode: joinCodeControls !== null,
-          hasLearners,
-          hasJlptExams: jlptExams.length > 0,
-          isSelfStudy: classRow.self_study,
-        })}
-      />
-      {showsSetup && <StartChecklist steps={setupSteps} title="Các bước tiếp theo cho lớp" />}
-      {!hasLearners && joinCodeControls}
-      {!classRow.self_study && (
-        <TeachingPanel
-          classId={classRow.id}
-          meetingUrl={classRow.meeting_url}
-          latestSession={latestSession}
-          currentVersionId={
-            report.lessons.find((lesson) => lesson.lessonId === latestSession?.lesson?.id)
-              ?.versionId
-          }
-          nextSession={nextSessionText}
-        />
-      )}
-      <ClassStatTiles week={week} summary={summary} />
-      <section className="section-block" aria-labelledby="students-title">
-        <h2 id="students-title">Học viên</h2>
-        <ClassStudentTable
-          classId={classRow.id}
-          reports={report.reports}
-          formerMemberCount={report.formerMemberCount}
-        />
-      </section>
-      <ClassJlptSection
-        classId={classRow.id}
-        exams={jlptExams}
-        members={report.reports.map(({ member }) => ({
-          userId: member.userId,
-          name: member.fullName || member.email,
-        }))}
-      />
-      <section className="section-block" aria-labelledby="hard-questions">
-        <h2 id="hard-questions">Câu cả lớp sai nhiều</h2>
-        <p className="small muted">
-          Từ 50% học viên trở lên sai ở lượt nộp mới nhất; số bên phải là số bạn sai trên số bạn đã
-          nộp.
-        </p>
-        {report.questionStats.length ? (
-          <HardQuestionList
-            groups={report.questionStats}
-            lang={classQuestionLang(classRow.language_tag)}
-          />
-        ) : (
-          <p className="muted">Chưa có câu nào bị sai từ 50% trở lên.</p>
-        )}
-        {report.olderStatsCount > 0 && (
-          <p className="small muted">
-            Tính trên {HARD_QUESTION_ASSIGNMENTS} bài giao gần nhất có bài nộp;{" "}
-            {report.olderStatsCount} bài cũ hơn xem ở trang từng học viên.
-          </p>
-        )}
-      </section>
-      <section className="section-block" aria-labelledby="daily-practice-title">
-        <h2 id="daily-practice-title">Luyện tập hằng ngày</h2>
-        <p className="small muted">
-          Mỗi sáng từ 6:00 (giờ Việt Nam) Reng tự giao một bài luyện tập, hạn 23:59 cùng ngày.
-        </p>
-        {dailySource && (
-          <div className="daily-practice-status">
-            <DailyPracticeStatus
-              size={classRow.daily_practice_size}
-              pinnedLessonId={classRow.daily_practice_lesson_id}
-              pinnedTitle={
-                classRow.daily_practice_lesson_id
-                  ? lessonTitle(classRow.daily_practice_lesson_id)
-                  : null
+      <PageTabs
+        label="Các phần của trang lớp"
+        tabs={[
+          { id: "tong-quan", label: "Tổng quan" },
+          { id: "bai-da-giao", label: "Bài đã giao", count: report.assignments.length },
+          { id: "luyen-hang-ngay", label: "Luyện tập hằng ngày" },
+          { id: "ket-qua", label: jlptExams.length ? "Thi thử và câu sai nhiều" : "Câu sai nhiều" },
+          { id: "bai-hoc", label: "Nội dung lớp", count: report.lessons.length },
+          { id: "lich-day", label: classRow.self_study ? "Lịch học" : "Lịch và nhật ký" },
+          { id: "cai-dat", label: "Cài đặt lớp" },
+        ]}
+      >
+        <PageTabPanel id="tong-quan">
+          {showsSetup && <StartChecklist steps={setupSteps} title="Các bước tiếp theo cho lớp" />}
+          {!hasLearners && joinCodeControls}
+          {!classRow.self_study && (
+            <TeachingPanel
+              classId={classRow.id}
+              meetingUrl={classRow.meeting_url}
+              latestSession={latestSession}
+              currentVersionId={
+                report.lessons.find((lesson) => lesson.lessonId === latestSession?.lesson?.id)
+                  ?.versionId
               }
-              source={
-                dailySource.status === "found"
-                  ? {
-                      lessonId: dailySource.lessonId,
-                      title: lessonTitle(dailySource.lessonId) ?? dailySource.lessonId,
-                      questionCount: dailySource.questions.length,
-                    }
-                  : null
-              }
+              nextSession={nextSessionText}
             />
-            {dailyLevel && jlptCoverage && (
-              <DailyJlptCoverage level={dailyLevel} rows={jlptCoverage} />
+          )}
+          <ClassStatTiles week={week} summary={summary} />
+          <section className="section-block" aria-labelledby="students-title">
+            <h2 id="students-title">Học viên</h2>
+            <ClassStudentTable
+              classId={classRow.id}
+              reports={report.reports}
+              formerMemberCount={report.formerMemberCount}
+            />
+          </section>
+        </PageTabPanel>
+        <PageTabPanel id="bai-da-giao">
+          <section className="section-block" aria-labelledby="assignments-title">
+            <h2 id="assignments-title" className="visually-hidden">
+              Bài đã giao
+            </h2>
+            {justAssigned && (
+              <div className="notice-panel">
+                <p role="status">
+                  Đã giao “{justAssigned.title}”. Học viên thấy bài ngay ở trang lớp và ở Lớp của
+                  tôi.
+                </p>
+                {justAssignedMessage && <CopyMessageButton message={justAssignedMessage} />}
+              </div>
             )}
-          </div>
-        )}
-        <DailyPracticeForm
-          classId={classRow.id}
-          size={classRow.daily_practice_size}
-          format={classRow.daily_practice_format}
-          listeningCount={classRow.daily_listening_count}
-          availableListeningCount={
-            dailySource?.status === "found"
-              ? dailySource.questions.filter(
-                  (question) => question.type === "listen" || question.type === "dictation",
-                ).length
-              : null
-          }
-          lessonId={classRow.daily_practice_lesson_id}
-          isJapanese={classRow.subject === "japanese"}
-          lessons={report.lessons.map((lesson) => ({
-            lessonId: lesson.lessonId,
-            title: lesson.title,
-            isOpen: new Date(lesson.availableAt) <= now,
-          }))}
-        />
-      </section>
-      <section className="section-block" aria-labelledby="assignments-title">
-        <h2 id="assignments-title">Bài đã giao</h2>
-        {justAssigned && (
-          <div className="notice-panel">
-            <p role="status">
-              Đã giao “{justAssigned.title}”. Học viên thấy bài ngay ở trang lớp và ở Lớp của tôi.
+            <ClassAssignmentList classId={classRow.id} items={assignmentItems} />
+          </section>
+        </PageTabPanel>
+        <PageTabPanel id="luyen-hang-ngay">
+          <section className="section-block" aria-labelledby="daily-practice-title">
+            <h2 id="daily-practice-title" className="visually-hidden">
+              Luyện tập hằng ngày
+            </h2>
+            <p className="small muted">
+              Mỗi sáng từ 6:00 (giờ Việt Nam) Reng tự giao một bài luyện tập, hạn 23:59 cùng ngày.
             </p>
-            {justAssignedMessage && <CopyMessageButton message={justAssignedMessage} />}
-          </div>
-        )}
-        <ClassAssignmentList classId={classRow.id} items={assignmentItems} />
-      </section>
-      <section className="section-block" aria-labelledby="class-schedule">
-        <h2 id="class-schedule">Lịch học</h2>
-        <p className="small muted">Giờ Việt Nam, lặp lại hằng tuần.</p>
-        <ClassScheduleForm classId={classRow.id} schedule={schedule} />
-      </section>
-      {!classRow.self_study && (
-        <section className="section-block" aria-labelledby="class-sessions">
-          <h2 id="class-sessions">Nhật ký buổi dạy</h2>
-          <ClassSessionForm
-            // A new prefill from the slides must replace the defaults of a form already shown.
-            key={`${prefill?.lessonId ?? ""}:${prefill?.slide ?? ""}`}
+            {dailySource && (
+              <div className="daily-practice-status">
+                <DailyPracticeStatus
+                  size={classRow.daily_practice_size}
+                  pinnedLessonId={classRow.daily_practice_lesson_id}
+                  pinnedTitle={
+                    classRow.daily_practice_lesson_id
+                      ? lessonTitle(classRow.daily_practice_lesson_id)
+                      : null
+                  }
+                  source={
+                    dailySource.status === "found"
+                      ? {
+                          lessonId: dailySource.lessonId,
+                          title: lessonTitle(dailySource.lessonId) ?? dailySource.lessonId,
+                          questionCount: dailySource.questions.length,
+                        }
+                      : null
+                  }
+                />
+                {dailyLevel && jlptCoverage && (
+                  <DailyJlptCoverage level={dailyLevel} rows={jlptCoverage} />
+                )}
+              </div>
+            )}
+            <DailyPracticeForm
+              classId={classRow.id}
+              size={classRow.daily_practice_size}
+              format={classRow.daily_practice_format}
+              listeningCount={classRow.daily_listening_count}
+              availableListeningCount={
+                dailySource?.status === "found"
+                  ? dailySource.questions.filter(
+                      (question) => question.type === "listen" || question.type === "dictation",
+                    ).length
+                  : null
+              }
+              lessonId={classRow.daily_practice_lesson_id}
+              isJapanese={classRow.subject === "japanese"}
+              lessons={report.lessons.map((lesson) => ({
+                lessonId: lesson.lessonId,
+                title: lesson.title,
+                isOpen: new Date(lesson.availableAt) <= now,
+              }))}
+            />
+          </section>
+        </PageTabPanel>
+        <PageTabPanel id="ket-qua">
+          <ClassJlptSection
             classId={classRow.id}
-            languageTag={classRow.language_tag}
-            today={toVietnamDate(now)}
-            lessons={report.lessons.map((lesson) => ({
-              lessonId: lesson.lessonId,
-              title: lesson.title,
-            }))}
-            defaultLessonId={
-              prefill?.lessonId ?? latestSession?.lesson?.id ?? openLessons[0]?.lessonId ?? ""
-            }
-            defaultSlide={prefill?.slide}
-          />
-          <ClassSessionList
-            classId={classRow.id}
-            sessions={sessions}
+            exams={jlptExams}
             members={report.reports.map(({ member }) => ({
               userId: member.userId,
-              fullName: member.fullName,
-              joinedAt: member.joinedAt,
+              name: member.fullName || member.email,
             }))}
           />
-        </section>
-      )}
-      <section className="section-block" aria-labelledby="class-content">
-        <h2 id="class-content">Nội dung lớp</h2>
-        <p className="small">
-          <Link href={`/teach/classes/${classRow.id}/assign#class-content-title`}>
-            Thêm bài hoặc đổi phiên bản, lịch mở
-          </Link>
-        </p>
-        <ClassLessonList classId={classRow.id} lessons={report.lessons} />
-      </section>
-      {hasLearners && joinCodeControls}
-      <section className="section-block" aria-labelledby="class-settings">
-        <h2 id="class-settings">Cài đặt lớp</h2>
-        <ClassSettingsForm classRow={classRow} />
-        <WeeklyBoardForm classId={classRow.id} isOnBoard={isOnBoard} />
-      </section>
+          <section className="section-block" aria-labelledby="hard-questions">
+            <h2 id="hard-questions">Câu cả lớp sai nhiều</h2>
+            <p className="small muted">
+              Từ 50% học viên sai ở lượt mới nhất, tính trên {HARD_QUESTION_ASSIGNMENTS} bài có bài
+              nộp gần nhất.
+            </p>
+            {report.questionStats.length ? (
+              <HardQuestionList
+                groups={report.questionStats}
+                lang={classQuestionLang(classRow.language_tag)}
+              />
+            ) : (
+              <p className="muted">Chưa có câu nào bị sai từ 50% trở lên.</p>
+            )}
+          </section>
+        </PageTabPanel>
+        <PageTabPanel id="bai-hoc">
+          <section className="section-block" aria-labelledby="class-content">
+            <h2 id="class-content" className="visually-hidden">
+              Nội dung lớp
+            </h2>
+            <p className="small">
+              <Link href={`/teach/classes/${classRow.id}/assign#class-content-title`}>
+                Thêm bài hoặc đổi phiên bản, lịch mở
+              </Link>
+            </p>
+            <ClassLessonList classId={classRow.id} lessons={report.lessons} />
+          </section>
+        </PageTabPanel>
+        <PageTabPanel id="lich-day">
+          <section className="section-block" aria-labelledby="class-schedule">
+            <h2 id="class-schedule">Lịch học</h2>
+            <p className="small muted">Giờ Việt Nam, lặp lại hằng tuần.</p>
+            <ClassScheduleForm classId={classRow.id} schedule={schedule} />
+          </section>
+          {!classRow.self_study && (
+            <section className="section-block" aria-labelledby="class-sessions">
+              <h2 id="class-sessions">Nhật ký buổi dạy</h2>
+              <ClassSessionForm
+                // A new prefill from the slides must replace the defaults of a form already shown.
+                key={`${prefill?.lessonId ?? ""}:${prefill?.slide ?? ""}`}
+                classId={classRow.id}
+                languageTag={classRow.language_tag}
+                today={toVietnamDate(now)}
+                lessons={report.lessons.map((lesson) => ({
+                  lessonId: lesson.lessonId,
+                  title: lesson.title,
+                }))}
+                defaultLessonId={
+                  prefill?.lessonId ?? latestSession?.lesson?.id ?? openLessons[0]?.lessonId ?? ""
+                }
+                defaultSlide={prefill?.slide}
+              />
+              <ClassSessionList
+                classId={classRow.id}
+                sessions={sessions}
+                members={report.reports.map(({ member }) => ({
+                  userId: member.userId,
+                  fullName: member.fullName,
+                  joinedAt: member.joinedAt,
+                }))}
+              />
+            </section>
+          )}
+        </PageTabPanel>
+        <PageTabPanel id="cai-dat">
+          {hasLearners && joinCodeControls}
+          <section className="section-block" aria-labelledby="class-settings">
+            <h2 id="class-settings">Cài đặt lớp</h2>
+            <ClassSettingsForm classRow={classRow} />
+            <WeeklyBoardForm classId={classRow.id} isOnBoard={isOnBoard} />
+          </section>
+        </PageTabPanel>
+      </PageTabs>
     </>
   );
 }

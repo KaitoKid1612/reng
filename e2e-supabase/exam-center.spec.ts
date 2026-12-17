@@ -3,12 +3,13 @@ import { readFile } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
 
 import {
+  RUN_ID,
+  TEACHER,
   adminClient,
   createConfirmedStudent,
   findUserId,
-  RUN_ID,
+  openTab,
   signIn,
-  TEACHER,
 } from "./support";
 
 const BANK_ID = `n5-mock-${RUN_ID}`;
@@ -55,7 +56,7 @@ test("a self-study learner opens Reng's N5 exams from the library and starts one
   await page.getByRole("button", { name: "Lưu vào lớp", exact: true }).click();
   await expect(page.getByText("Đã cập nhật nội dung lớp.")).toBeVisible();
   // The exam form previews the real N5 test for a bank written in its parts.
-  await page.getByRole("link", { name: "Tạo đề thi thử JLPT" }).click();
+  await openTab(page, "Thi thử JLPT");
   const form = page.locator("section", {
     has: page.getByRole("heading", { name: "Thi thử JLPT", exact: true }),
   });

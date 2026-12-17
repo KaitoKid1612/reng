@@ -7,13 +7,14 @@ import {
 } from "@/components/classroom/assignment-labels";
 import { CloseAssignmentButton } from "@/components/teach/close-assignment-button";
 import { CopyMessageButton } from "@/components/teach/copy-message-button";
+import { PagedList } from "@/components/ui/paged-list";
 import { formatPercent } from "@/lib/grading/grade";
 
 import type { AssignmentResult } from "@/lib/class-report";
 import type { ClassReportAssignment } from "@/lib/server/reports";
 
-// A daily set arrives every morning; the newest stay in view and older ones fold away.
-const RECENT_ASSIGNMENTS = 5;
+// A daily set arrives every morning, so the list comes in short pages with a search box.
+const ASSIGNMENTS_PER_PAGE = 6;
 // A few names are enough to message the learners; the rest are counted.
 const MISSING_NAMES = 5;
 
@@ -72,7 +73,7 @@ interface AssignmentItemProps extends ClassAssignmentItem {
 
 function AssignmentItem({ classId, assignment, message }: AssignmentItemProps) {
   return (
-    <li>
+    <>
       <div>
         <h3>{assignment.title}</h3>
         <p className="item-meta">
@@ -80,18 +81,18 @@ function AssignmentItem({ classId, assignment, message }: AssignmentItemProps) {
           {assignment.submittedCount} bài nộp, {assignment.openAttemptCount} đang làm
           {assignment.status === "closed" ? ", đã đóng" : ""}
         </p>
-        <p className="small">
-          <Link href={`/teach/assignments/${assignment.id}`}>Xem câu hỏi, sửa lỗi hiển thị</Link>
-        </p>
-        {message && assignment.status === "published" && (
-          <CopyMessageButton message={message} isCompact />
-        )}
         {assignment.result && assignment.result.assignedCount > 0 && (
           <AssignmentResultLine result={assignment.result} />
         )}
         {assignment.missing.length > 0 && (
           <MissingLearners classId={classId} learners={assignment.missing} />
         )}
+        <div className="button-row assignment-links">
+          <Link href={`/teach/assignments/${assignment.id}`}>Xem câu hỏi, sửa lỗi hiển thị</Link>
+          {message && assignment.status === "published" && (
+            <CopyMessageButton message={message} isCompact />
+          )}
+        </div>
       </div>
       {assignment.status === "published" && (
         <CloseAssignmentButton
@@ -100,7 +101,7 @@ function AssignmentItem({ classId, assignment, message }: AssignmentItemProps) {
           openAttemptCount={assignment.openAttemptCount}
         />
       )}
-    </li>
+    </>
   );
 }
 
@@ -109,7 +110,7 @@ interface ClassAssignmentListProps {
   items: readonly ClassAssignmentItem[];
 }
 
-/** The class's assignments, newest first: the latest few open, older ones folded away. */
+/** The class's assignments, newest first, a page at a time. */
 export function ClassAssignmentList({ classId, items }: ClassAssignmentListProps) {
   if (!items.length) {
     return (
@@ -123,22 +124,15 @@ export function ClassAssignmentList({ classId, items }: ClassAssignmentListProps
     );
   }
   return (
-    <>
-      <ul className="item-list">
-        {items.slice(0, RECENT_ASSIGNMENTS).map((item) => (
-          <AssignmentItem key={item.assignment.id} classId={classId} {...item} />
-        ))}
-      </ul>
-      {items.length > RECENT_ASSIGNMENTS && (
-        <details className="older-assignments">
-          <summary>Bài cũ hơn ({items.length - RECENT_ASSIGNMENTS})</summary>
-          <ul className="item-list">
-            {items.slice(RECENT_ASSIGNMENTS).map((item) => (
-              <AssignmentItem key={item.assignment.id} classId={classId} {...item} />
-            ))}
-          </ul>
-        </details>
-      )}
-    </>
+    <PagedList
+      pageSize={ASSIGNMENTS_PER_PAGE}
+      unit="bài"
+      searchLabel="Tìm bài đã giao, ví dụ 15/12"
+      items={items.map((item) => ({
+        key: item.assignment.id,
+        text: item.assignment.title,
+        content: <AssignmentItem classId={classId} {...item} />,
+      }))}
+    />
   );
 }

@@ -36,12 +36,12 @@ export function TeachingPanel({
       <p className="small">
         {nextSession ? (
           <>
-            Buổi tới: <strong>{nextSession}</strong>. <Link href="#class-schedule">Sửa lịch</Link>
+            Buổi tới: <strong>{nextSession}</strong>. <a href="#class-schedule">Sửa lịch</a>
           </>
         ) : (
           <>
-            Chưa có lịch học. <Link href="#class-schedule">Đặt lịch hằng tuần</Link> để học viên
-            thấy buổi tới.
+            Chưa có lịch học. <a href="#class-schedule">Đặt lịch hằng tuần</a> để học viên thấy buổi
+            tới.
           </>
         )}
       </p>
@@ -67,9 +67,9 @@ export function TeachingPanel({
             Mở Google Meet
           </a>
         ) : (
-          <Link href="#class-settings" className={buttonVariants({ variant: "outline" })}>
+          <a href="#class-settings" className={buttonVariants({ variant: "outline" })}>
             Thêm link Google Meet
-          </Link>
+          </a>
         )}
         {sessionLesson ? (
           <Link
@@ -86,11 +86,11 @@ export function TeachingPanel({
               : `Trình chiếu “${sessionLesson.title}”`}
           </Link>
         ) : (
-          <Link href="#class-content" className={buttonVariants({ variant: "outline" })}>
+          <a href="#class-content" className={buttonVariants({ variant: "outline" })}>
             Chọn bài để trình chiếu
-          </Link>
+          </a>
         )}
-        <Link href="#class-sessions">Ghi buổi dạy</Link>
+        <a href="#class-sessions">Ghi buổi dạy</a>
       </div>
     </section>
   );

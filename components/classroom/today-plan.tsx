@@ -24,8 +24,7 @@ export function TodayPlan({ plan, now, showClass }: TodayPlanProps) {
       )}
       {plan.moreAssignmentCount > 0 && (
         <p className="small today-more">
-          Còn {plan.moreAssignmentCount} bài tập khác cần làm, xem ở mục{" "}
-          <a href="#open-work">Bài tập cần làm</a>.
+          <a href="#open-work">Còn {plan.moreAssignmentCount} bài tập khác</a>
         </p>
       )}
     </section>

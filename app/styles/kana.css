@@ -100,7 +100,7 @@
   border-bottom: 1px solid var(--grid);
   border-radius: 2px;
   min-width: 0;
-  aspect-ratio: 1.15;
+  height: 76px;
 }
 .kana-cell {
   display: flex;
@@ -109,11 +109,11 @@
   flex-direction: column;
   gap: 0;
   color: var(--foreground);
-  padding: 8px 0;
+  padding: 4px 0;
 }
 .kana-cell .kana-font {
-  font-size: clamp(36px, 4.2vw, 52px);
-  line-height: 1.35;
+  font-size: 36px;
+  line-height: 1.25;
 }
 .cell-romaji {
   font-size: 14px;
@@ -132,9 +132,6 @@
 }
 .kana-empty {
   background: var(--background);
-}
-.kana-grid-yoon .kana-cell {
-  aspect-ratio: 1.6;
 }
 .audio-status {
   display: flex;

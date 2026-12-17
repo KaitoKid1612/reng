@@ -25,7 +25,7 @@ export function ClassStudentTable({ classId, reports, formerMemberCount }: Class
   return (
     <>
       {reports.length ? (
-        <table className="data-table">
+        <table className="data-table student-table">
           <thead>
             <tr>
               <th scope="col">Học viên</th>

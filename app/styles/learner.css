@@ -1108,6 +1108,19 @@ p + .course-map {
   font-weight: 500;
 }
 
+@media (max-width: 600px) {
+  .weekly-board-table th,
+  .weekly-board-table td {
+    padding: 0.5rem 0.25rem;
+  }
+  .weekly-board-table td:first-child {
+    width: 2.5rem;
+  }
+  .weekly-board-table thead th:nth-child(n) {
+    white-space: normal;
+  }
+}
+
 .weekly-board-table tr[data-viewer] {
   background: var(--primary-soft);
 }

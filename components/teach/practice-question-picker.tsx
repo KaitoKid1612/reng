@@ -11,9 +11,9 @@ import type { TeachingLanguageTag } from "@/lib/teaching-language";
 
 type PickableQuestion = AssignableLesson["questions"][number];
 
-// A starter lesson's 50 questions read well as one list; a bank of hundreds is picked by group,
-// each group folded until the teacher opens it.
-const GROUPED_FROM = 60;
+// More questions than this are picked by group, each group folded until the teacher opens it: the
+// 50 of one lesson are already six phone screens as one list.
+const GROUPED_FROM = 20;
 
 interface PracticeQuestionPickerProps {
   questions: readonly PickableQuestion[];

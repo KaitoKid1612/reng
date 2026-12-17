@@ -1,6 +1,13 @@
 import { expect, test } from "@playwright/test";
 
-import { becomeTeacher, createConfirmedStudent, RUN_ID, signIn } from "./support";
+import {
+  RUN_ID,
+  becomeTeacher,
+  createConfirmedStudent,
+  openAssignForm,
+  openTab,
+  signIn,
+} from "./support";
 
 import type { Browser, Locator, Page } from "@playwright/test";
 
@@ -63,6 +70,7 @@ test("a teacher builds a Vietnamese–Chinese lesson from a template, reviews an
 }) => {
   const page = await newAccount(browser, "teacher");
   await page.goto("/teach/lessons/new");
+  await openTab(page, "Soạn tiếng Trung");
   await page.getByRole("radio", { name: /Dạy từ mới/ }).check();
   await page.getByLabel("Tên bài", { exact: true }).fill(LESSON_TITLE);
   await page.getByLabel("Mục tiêu nhỏ đầu tiên", { exact: true }).fill("Chào và cảm ơn");
@@ -145,6 +153,7 @@ test("a teacher builds a Vietnamese–Chinese lesson from a template, reviews an
   await page.locator("#class-lesson").selectOption(state.lessonId);
   await page.getByRole("button", { name: "Lưu vào lớp", exact: true }).click();
   await expect(page.getByText("Đã cập nhật nội dung lớp.")).toBeVisible();
+  await openAssignForm(page);
   await page.getByLabel("Tiêu đề", { exact: true }).fill(ASSIGNMENT_TITLE);
   await page.getByRole("checkbox", { name: HANZI_PROMPT }).check();
   await page.getByRole("checkbox", { name: MEANING_PROMPT }).check();
@@ -162,6 +171,7 @@ test("a learner reads the Chinese lesson, sees the slides and is graded with exa
   await page.getByLabel("Mã lớp", { exact: true }).fill(state.code);
   await page.getByRole("button", { name: "Vào lớp", exact: true }).click();
   await page.waitForURL(`**/classes/${state.classId}`);
+  await openTab(page, "Bài học");
   await page.getByRole("link", { name: "Đọc bài", exact: true }).click();
   await expect(page.getByRole("heading", { name: LESSON_TITLE, exact: true })).toBeVisible();
   await expect(page.getByText("Chào và cảm ơn", { exact: true })).toBeVisible();
@@ -225,6 +235,7 @@ test("a Chinese teacher writes a matching question, shows it on a slide and a le
 }) => {
   const page = await newAccount(browser, "teacher", "match-teacher");
   await page.goto("/teach/lessons/new");
+  await openTab(page, "Soạn tiếng Trung");
   await page.getByRole("radio", { name: /Dạy từ mới/ }).check();
   await page.getByLabel("Tên bài", { exact: true }).fill(`Ghép đôi tiếng Trung ${RUN_ID}`);
   await page.getByLabel("Mục tiêu nhỏ đầu tiên", { exact: true }).fill("Nhớ nghĩa từ mới");
@@ -296,6 +307,7 @@ test("a Chinese teacher writes a matching question, shows it on a slide and a le
   await page.locator("#class-lesson").selectOption(lessonId);
   await page.getByRole("button", { name: "Lưu vào lớp", exact: true }).click();
   await expect(page.getByText("Đã cập nhật nội dung lớp.")).toBeVisible();
+  await openAssignForm(page);
   const assignmentTitle = `Ghép đôi ${RUN_ID}`;
   await page.getByLabel("Tiêu đề", { exact: true }).fill(assignmentTitle);
   await page.getByRole("checkbox", { name: MATCH_PROMPT }).check();

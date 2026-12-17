@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 import { toVietnamInput } from "../lib/vietnam-time";
 
-import { adminClient, createConfirmedStudent, RUN_ID, signIn, TEACHER } from "./support";
+import { RUN_ID, TEACHER, adminClient, createConfirmedStudent, openTab, signIn } from "./support";
 
 import type { Page } from "@playwright/test";
 
@@ -36,6 +36,7 @@ test("N3 week one goes from a starter through flashcards, daily practice and a p
 }) => {
   test.setTimeout(180_000);
   await signIn(page, TEACHER.email, TEACHER.password, "/teach/lessons/new");
+  await openTab(page, "Ôn JLPT N3");
   await page.getByRole("button", { name: "Tạo bài N3 · 1 từ mẫu", exact: true }).click();
   await page.waitForURL(/\/teach\/lessons\/[^/]+\/edit$/);
   const lessonId = page.url().split("/").at(-2) ?? "";
@@ -46,6 +47,7 @@ test("N3 week one goes from a starter through flashcards, daily practice and a p
   const selfStudy = await createClassWithLesson(page, `N3 tự học ${RUN_ID}`, lessonId, true);
   for (const { classId } of [teaching, selfStudy]) {
     await page.goto(`/teach/classes/${classId}`);
+    await openTab(page, "Luyện tập hằng ngày");
     await page.getByLabel("Mỗi ngày tự giao").selectOption("20");
     await page.getByLabel("Lấy câu từ").selectOption(lessonId);
     await page.getByRole("button", { name: "Lưu", exact: true }).click();
@@ -83,6 +85,7 @@ test("N3 week one goes from a starter through flashcards, daily practice and a p
   await signIn(learner, student.email, student.password, `/join-class?code=${teaching.code}`);
   await learner.getByRole("button", { name: "Vào lớp", exact: true }).click();
   await learner.waitForURL(`**/classes/${teaching.classId}`);
+  await openTab(learner, "Bài học");
   await learner.getByRole("link", { name: "Flashcard", exact: true }).click();
   await expect(learner.getByRole("heading", { name: /Flashcard: N3 · Bài 1/ })).toBeVisible();
   await learner.getByRole("button", { name: "Lật thẻ", exact: true }).click();
@@ -115,6 +118,7 @@ test("N3 week one goes from a starter through flashcards, daily practice and a p
   await expect(learner.locator(".score-ring")).toHaveCount(0);
   await page.goto(`/teach/classes/${teaching.classId}`);
   await expect(page.getByRole("row").filter({ hasText: student.name })).toBeVisible();
+  await openTab(page, "Bài đã giao");
   await expect(
     page.getByRole("listitem").filter({
       has: page.getByRole("heading", { name: "N3 · Kiểm tra tuần 1", exact: true }),

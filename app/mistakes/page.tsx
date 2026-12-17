@@ -5,7 +5,9 @@ import { replayAudioOf } from "@/components/classroom/result-row";
 import { ReviewAudio } from "@/components/classroom/review-audio";
 import { FuriganaText } from "@/components/lessons/japanese-text";
 import { buttonVariants } from "@/components/ui/button";
+import { PagedList } from "@/components/ui/paged-list";
 import { answerLang } from "@/lib/assignment";
+import { toPlainJapanese } from "@/lib/japanese-text";
 import { requireStudent } from "@/lib/server/account";
 import { listMistakes } from "@/lib/server/reviews";
 import { formatStudyDateTime } from "@/lib/study-days";
@@ -13,6 +15,9 @@ import { formatStudyDateTime } from "@/lib/study-days";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = { title: "Sổ lỗi" };
+
+const GROUPS_PER_PAGE = 8;
+const MISTAKES_PER_PAGE = 4;
 
 interface MistakesPageProps {
   searchParams: Promise<{ filter?: string | string[] }>;
@@ -80,94 +85,130 @@ export default async function MistakesPage({ searchParams }: MistakesPageProps) 
         {onlyDue && open.length > 0 && dueCount === 0 && (
           <p className="muted">Chưa có câu nào đến hạn ôn. Quay lại sau nhé.</p>
         )}
-        {groups.map((group, index) => (
-          <details
-            key={group.assignmentId}
-            className="collapse-card mistake-group"
-            open={index === 0 || onlyDue}
-          >
-            <summary>
-              <span>{group.title}</span>
-              <span className="item-meta">
-                {group.entries.length} câu
-                {!onlyDue && group.entries.some(isDue)
-                  ? `, ${group.entries.filter(isDue).length} đến hạn`
-                  : ""}
-              </span>
-            </summary>
-            {group.entries.map((entry) => (
-              <article key={`${entry.assignmentId}:${entry.view.id}`} className="mistake-card">
-                <PassageDetails passage={entry.view.passage} lang={entry.view.lang} />
-                <p lang={entry.view.lang} className="mistake-prompt">
-                  <FuriganaText text={entry.view.prompt} />
-                </p>
-                {/* The clip to hear again beside the answer and the transcript below. */}
-                {replayAudioOf(entry) && <ReviewAudio audio={replayAudioOf(entry)} />}
-                <dl className="mistake-answers">
-                  <div className="mistake-answer" data-kind="wrong">
-                    <dt>Bạn trả lời</dt>
-                    {entry.lastAnswerText ? (
-                      <dd lang={answerLang(entry.view)}>
-                        <FuriganaText text={entry.lastAnswerText} />
-                      </dd>
-                    ) : (
-                      <dd className="mistake-blank">Bỏ trống</dd>
-                    )}
-                  </div>
-                  <div className="mistake-answer" data-kind="right">
-                    <dt>Đáp án</dt>
-                    <dd lang={answerLang(entry.view)}>
-                      <FuriganaText text={entry.correctText} />
-                    </dd>
-                  </div>
-                </dl>
-                {entry.lastAnswerHint && <p className="answer-hint">{entry.lastAnswerHint}</p>}
-                {(entry.explain || entry.transcript) && (
-                  <details className="result-passage mistake-more">
-                    <summary>{entry.transcript ? "Giải thích và lời nghe" : "Giải thích"}</summary>
-                    {entry.explain && (
-                      <p>
-                        <FuriganaText text={entry.explain} />
-                      </p>
-                    )}
-                    {entry.transcript && (
-                      <p className="transcript">
-                        <strong>Lời nghe: </strong>
-                        <span lang={entry.view.lang}>
-                          <FuriganaText text={entry.transcript} />
-                        </span>
-                      </p>
-                    )}
-                  </details>
-                )}
-                {(entry.correctStreak > 0 || !isDue(entry)) && (
-                  <p className="small muted">
-                    {entry.correctStreak > 0 ? `Đúng ${entry.correctStreak}/3 lần ôn` : ""}
-                    {entry.correctStreak > 0 && !isDue(entry) ? " · " : ""}
-                    {isDue(entry) ? "" : `Ôn lại lúc ${formatStudyDateTime(entry.due)}`}
-                  </p>
-                )}
-              </article>
-            ))}
-          </details>
-        ))}
+        {groups.length > 0 && (
+          <PagedList
+            // The filter changes the list, so it starts again from the first page.
+            key={onlyDue ? "due" : "all"}
+            className="mistake-groups"
+            pageSize={GROUPS_PER_PAGE}
+            unit="bài"
+            searchLabel="Tìm theo tên bài, câu hỏi hoặc đáp án"
+            items={groups.map((group, index) => ({
+              key: group.assignmentId,
+              text: [
+                group.title,
+                ...group.entries.flatMap((entry) => [
+                  toPlainJapanese(entry.view.prompt),
+                  toPlainJapanese(entry.correctText),
+                ]),
+              ].join(" "),
+              content: (
+                <details className="collapse-card mistake-group" open={index === 0}>
+                  <summary>
+                    <span>{group.title}</span>
+                    <span className="item-meta">
+                      {group.entries.length} câu
+                      {!onlyDue && group.entries.some(isDue)
+                        ? `, ${group.entries.filter(isDue).length} đến hạn`
+                        : ""}
+                    </span>
+                  </summary>
+                  <PagedList
+                    className="mistake-cards"
+                    pageSize={MISTAKES_PER_PAGE}
+                    unit="câu"
+                    items={group.entries.map((entry) => ({
+                      key: entry.view.id,
+                      className: "mistake-card",
+                      content: (
+                        <>
+                          <PassageDetails passage={entry.view.passage} lang={entry.view.lang} />
+                          <p lang={entry.view.lang} className="mistake-prompt">
+                            <FuriganaText text={entry.view.prompt} />
+                          </p>
+                          {/* The clip to hear again beside the answer and the transcript below. */}
+                          {replayAudioOf(entry) && <ReviewAudio audio={replayAudioOf(entry)} />}
+                          <dl className="mistake-answers">
+                            <div className="mistake-answer" data-kind="wrong">
+                              <dt>Bạn trả lời</dt>
+                              {entry.lastAnswerText ? (
+                                <dd lang={answerLang(entry.view)}>
+                                  <FuriganaText text={entry.lastAnswerText} />
+                                </dd>
+                              ) : (
+                                <dd className="mistake-blank">Bỏ trống</dd>
+                              )}
+                            </div>
+                            <div className="mistake-answer" data-kind="right">
+                              <dt>Đáp án</dt>
+                              <dd lang={answerLang(entry.view)}>
+                                <FuriganaText text={entry.correctText} />
+                              </dd>
+                            </div>
+                          </dl>
+                          {entry.lastAnswerHint && (
+                            <p className="answer-hint">{entry.lastAnswerHint}</p>
+                          )}
+                          {(entry.explain || entry.transcript) && (
+                            <details className="result-passage mistake-more">
+                              <summary>
+                                {entry.transcript ? "Giải thích và lời nghe" : "Giải thích"}
+                              </summary>
+                              {entry.explain && (
+                                <p>
+                                  <FuriganaText text={entry.explain} />
+                                </p>
+                              )}
+                              {entry.transcript && (
+                                <p className="transcript">
+                                  <strong>Lời nghe: </strong>
+                                  <span lang={entry.view.lang}>
+                                    <FuriganaText text={entry.transcript} />
+                                  </span>
+                                </p>
+                              )}
+                            </details>
+                          )}
+                          {(entry.correctStreak > 0 || !isDue(entry)) && (
+                            <p className="small muted">
+                              {entry.correctStreak > 0
+                                ? `Đúng ${entry.correctStreak}/3 lần ôn`
+                                : ""}
+                              {entry.correctStreak > 0 && !isDue(entry) ? " · " : ""}
+                              {isDue(entry) ? "" : `Ôn lại lúc ${formatStudyDateTime(entry.due)}`}
+                            </p>
+                          )}
+                        </>
+                      ),
+                    }))}
+                  />
+                </details>
+              ),
+            }))}
+          />
+        )}
       </section>
       {resolved.length > 0 && (
         <details className="section-block older-assignments">
           <summary>Đã thuộc ({resolved.length})</summary>
-          <ul className="item-list">
-            {resolved.map((entry) => (
-              <li key={`${entry.assignmentId}:${entry.view.id}`}>
-                <div>
-                  <p lang={entry.view.lang}>
-                    <FuriganaText text={entry.view.prompt} />
-                  </p>
-                  <p className="item-meta">{entry.assignmentTitle}</p>
-                </div>
-                <span className="status-badge status-correct">Đã thuộc</span>
-              </li>
-            ))}
-          </ul>
+          <PagedList
+            pageSize={GROUPS_PER_PAGE}
+            unit="câu"
+            items={resolved.map((entry) => ({
+              key: `${entry.assignmentId}:${entry.view.id}`,
+              content: (
+                <>
+                  <div>
+                    <p lang={entry.view.lang}>
+                      <FuriganaText text={entry.view.prompt} />
+                    </p>
+                    <p className="item-meta">{entry.assignmentTitle}</p>
+                  </div>
+                  <span className="status-badge status-correct">Đã thuộc</span>
+                </>
+              ),
+            }))}
+          />
         </details>
       )}
     </div>

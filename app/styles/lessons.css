@@ -61,24 +61,6 @@
 .vocab-note {
   display: block;
 }
-/* Jump links under a lesson's title (components/lessons/lesson-reader.tsx). */
-.reader-jump {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 8px 0 0;
-}
-.reader-jump a {
-  padding: 4px 12px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--surface);
-  color: var(--foreground);
-  text-decoration: none;
-}
-.reader-jump a:hover {
-  border-color: var(--primary);
-}
 .lesson-reader h2[id] {
   scroll-margin-top: 24px;
 }
@@ -92,12 +74,12 @@
     column-gap: 40px;
   }
   .lesson-reader .vocabulary-list > li,
-  .lesson-reader .vocabulary-list[data-pictures="true"] > li {
+  .lesson-reader .vocabulary-list.has-pictures > li {
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 2px 12px;
     padding: 14px 0;
   }
-  .lesson-reader .vocabulary-list[data-pictures="true"] > li {
+  .lesson-reader .vocabulary-list.has-pictures > li {
     grid-template-columns: 48px minmax(0, 1fr) auto;
   }
   .lesson-reader .vocabulary-list > li > .vocab-picture-cell {
@@ -113,10 +95,7 @@
   .lesson-reader .vocabulary-list > li > :is(div, span:not(.vocab-picture-cell)) {
     grid-column: 1;
   }
-  .lesson-reader
-    .vocabulary-list[data-pictures="true"]
-    > li
-    > :is(div, span:not(.vocab-picture-cell)) {
+  .lesson-reader .vocabulary-list.has-pictures > li > :is(div, span:not(.vocab-picture-cell)) {
     grid-column: 2;
   }
   .lesson-reader .vocabulary-list > li > .pronunciation-button {

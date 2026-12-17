@@ -3,8 +3,11 @@ import Link from "next/link";
 import { KanjiDetails } from "@/components/kanji/kanji-details";
 import { JapaneseText } from "@/components/lessons/japanese-text";
 import { GroupSwitcher } from "@/components/self-study/group-switcher";
+import { PagedList } from "@/components/ui/paged-list";
 
 import type { JlptKanji, JlptKanjiLevelData } from "@/lib/jlpt-kanji";
+
+const CARDS_PER_PAGE = 6;
 
 interface JlptKanjiListProps {
   data: JlptKanjiLevelData;
@@ -24,9 +27,9 @@ interface KanjiCardProps {
  * One kanji as a learner first meets it: the character, its Sino-Vietnamese name and meaning, its
  * words and a memory tip. Readings, radical, look-alikes and papers wait behind "Xem thêm".
  */
-export function KanjiCard({ item, showRadical = true, learnHref }: KanjiCardProps) {
+function KanjiCard({ item, showRadical = true, learnHref }: KanjiCardProps) {
   return (
-    <li className="kanji-card" id={`kanji-${item.kanji}`}>
+    <>
       <div className="kanji-card-head">
         <span className="kanji-glyph writing-square" lang="ja">
           {item.kanji}
@@ -62,7 +65,34 @@ export function KanjiCard({ item, showRadical = true, learnHref }: KanjiCardProp
         <summary>Xem thêm: âm On・Kun, bộ, chữ dễ nhầm</summary>
         <KanjiDetails item={item} showRadical={showRadical} />
       </details>
-    </li>
+    </>
+  );
+}
+
+interface KanjiCardListProps {
+  items: readonly JlptKanji[];
+  showRadical?: boolean;
+  learnHrefOf?: (item: JlptKanji) => string;
+}
+
+/** The cards of one group, a page at a time; a link to #kanji-<chữ> opens the page with it. */
+export function KanjiCardList({ items, showRadical, learnHrefOf }: KanjiCardListProps) {
+  return (
+    <PagedList
+      className="kanji-cards"
+      pageSize={CARDS_PER_PAGE}
+      unit="chữ"
+      searchLabel="Tìm chữ, âm Hán Việt hoặc nghĩa"
+      items={items.map((item) => ({
+        key: item.kanji,
+        text: `${item.kanji} ${item.hanViet} ${item.meaning}`,
+        id: `kanji-${item.kanji}`,
+        className: "kanji-card",
+        content: (
+          <KanjiCard item={item} showRadical={showRadical} learnHref={learnHrefOf?.(item)} />
+        ),
+      }))}
+    />
   );
 }
 
@@ -86,7 +116,7 @@ export function JlptKanjiList({ data, practiceHref, cardsHref, learnHref }: Jlpt
             <section
               className="kanji-group"
               id={group.id}
-              data-switcher-group
+              data-switcher-group={group.id}
               key={group.id}
               aria-labelledby={`${group.id}-title`}
             >
@@ -103,11 +133,7 @@ export function JlptKanjiList({ data, practiceHref, cardsHref, learnHref }: Jlpt
                   Flashcard
                 </Link>
               </div>
-              <ul className="kanji-cards">
-                {items.map((item) => (
-                  <KanjiCard item={item} key={item.kanji} />
-                ))}
-              </ul>
+              <KanjiCardList items={items} />
             </section>
           );
         })}

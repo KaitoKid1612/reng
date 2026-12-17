@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { SubjectStudyNav } from "@/components/self-study/subject-study-nav";
 import { buttonVariants } from "@/components/ui/button";
+import { PageTabPanel, PageTabs } from "@/components/ui/page-tabs";
 import { summarizeHanVietRules } from "@/lib/han-viet-rules";
 import { KANJI_LEVEL_DATA, PHONETIC_FAMILIES } from "@/lib/kanji-data";
 
@@ -114,88 +115,108 @@ export default function HanVietRulesPage() {
         </Link>
       </div>
 
-      <section className="han-viet-section" aria-labelledby="endings">
-        <h2 id="endings">1. Âm cuối: chắc nhất, học trước</h2>
-        <p>
-          Nhìn chữ cái cuối của âm Hán Việt (bỏ dấu thanh). Quy luật này còn cho biết âm On có
-          trường âm hay không, đúng chỗ đề <span lang="ja">もんだい1</span> hay gài bẫy (
-          <span lang="ja">せんしゅう</span> hay <span lang="ja">せんしゅ</span>): CHU có âm cuối là
-          nguyên âm nhưng 週 vẫn là <span lang="ja">しゅう</span>, nên vẫn phải nhớ từ.
-        </p>
-        <RuleTable rows={endings} caption="Âm cuối Hán Việt → đuôi âm On" />
-      </section>
+      <PageTabs
+        label="Quy luật Hán Việt"
+        tabs={[
+          { id: "am-cuoi", label: "1. Âm cuối" },
+          { id: "phu-am-dau", label: "2. Phụ âm đầu" },
+          { id: "ghep-chu", label: "3. Khi ghép hai chữ" },
+          { id: "phan-am", label: "4. Chữ cùng phần âm" },
+        ]}
+      >
+        <PageTabPanel id="am-cuoi">
+          <section className="han-viet-section" aria-labelledby="endings">
+            <h2 id="endings">1. Âm cuối: chắc nhất, học trước</h2>
+            <p>
+              Nhìn chữ cái cuối của âm Hán Việt (bỏ dấu thanh). Quy luật này còn cho biết âm On có
+              trường âm hay không, đúng chỗ đề <span lang="ja">もんだい1</span> hay gài bẫy (
+              <span lang="ja">せんしゅう</span> hay <span lang="ja">せんしゅ</span>): CHU có âm cuối
+              là nguyên âm nhưng 週 vẫn là <span lang="ja">しゅう</span>, nên vẫn phải nhớ từ.
+            </p>
+            <RuleTable rows={endings} caption="Âm cuối Hán Việt → đuôi âm On" />
+          </section>
+        </PageTabPanel>
 
-      <section className="han-viet-section" aria-labelledby="starts">
-        <h2 id="starts">2. Phụ âm đầu: đoán hàng kana</h2>
-        <p>
-          Phụ âm đầu cho biết âm On bắt đầu bằng hàng kana nào. Âm đục hay trong (
-          <span lang="ja">か</span> hay <span lang="ja">が</span>) thì không đoán được: 学 HỌC là{" "}
-          <span lang="ja">がく</span>, 高 CAO là <span lang="ja">こう</span>. Chưa đưa vào bảng các
-          phụ âm d, v, g, n, r vì trên dữ liệu chúng không theo một hàng ổn định.
-        </p>
-        <RuleTable rows={starts} caption="Phụ âm đầu Hán Việt → hàng kana đầu âm On" />
-      </section>
+        <PageTabPanel id="phu-am-dau">
+          <section className="han-viet-section" aria-labelledby="starts">
+            <h2 id="starts">2. Phụ âm đầu: đoán hàng kana</h2>
+            <p>
+              Phụ âm đầu cho biết âm On bắt đầu bằng hàng kana nào. Âm đục hay trong (
+              <span lang="ja">か</span> hay <span lang="ja">が</span>) thì không đoán được: 学 HỌC
+              là <span lang="ja">がく</span>, 高 CAO là <span lang="ja">こう</span>. Chưa đưa vào
+              bảng các phụ âm d, v, g, n, r vì trên dữ liệu chúng không theo một hàng ổn định.
+            </p>
+            <RuleTable rows={starts} caption="Phụ âm đầu Hán Việt → hàng kana đầu âm On" />
+          </section>
+        </PageTabPanel>
 
-      <section className="han-viet-section" aria-labelledby="joining">
-        <h2 id="joining">3. Khi ghép hai chữ</h2>
-        <ul className="han-viet-joining">
-          <li>
-            Đuôi <span lang="ja">つ</span>/<span lang="ja">ち</span> (âm cuối -t, -p) gặp âm k, s,
-            t, h phía sau thường thành <span lang="ja">っ</span>, và h thành p:{" "}
-            <span lang="ja">一回 いっかい</span>, <span lang="ja">一歩 いっぽ</span>,{" "}
-            <span lang="ja">出発 しゅっぱつ</span>, <span lang="ja">八百 はっぴゃく</span>.
-          </li>
-          <li>
-            Đuôi <span lang="ja">く</span> (âm cuối -c) chỉ hay thành <span lang="ja">っ</span>{" "}
-            trước âm k: <span lang="ja">学校 がっこう</span>, <span lang="ja">六百 ろっぴゃく</span>
-            ; còn <span lang="ja">学生</span> vẫn là <span lang="ja">がくせい</span>.
-          </li>
-          <li>
-            Sau <span lang="ja">ん</span> (âm cuối -n, -m), âm h hay thành b hoặc p, âm s có khi
-            thành z: <span lang="ja">三百 さんびゃく</span>, <span lang="ja">三千 さんぜん</span>.
-          </li>
-        </ul>
-        <p>
-          Đây là quy luật thường gặp, không phải luật tuyệt đối. Khi học từ mới, đoán trước bằng quy
-          luật rồi đối chiếu với cách đọc thật: chữ nào lệch thì đó là chữ cần nhớ kỹ.
-        </p>
-      </section>
+        <PageTabPanel id="ghep-chu">
+          <section className="han-viet-section" aria-labelledby="joining">
+            <h2 id="joining">3. Khi ghép hai chữ</h2>
+            <ul className="han-viet-joining">
+              <li>
+                Đuôi <span lang="ja">つ</span>/<span lang="ja">ち</span> (âm cuối -t, -p) gặp âm k,
+                s, t, h phía sau thường thành <span lang="ja">っ</span>, và h thành p:{" "}
+                <span lang="ja">一回 いっかい</span>, <span lang="ja">一歩 いっぽ</span>,{" "}
+                <span lang="ja">出発 しゅっぱつ</span>, <span lang="ja">八百 はっぴゃく</span>.
+              </li>
+              <li>
+                Đuôi <span lang="ja">く</span> (âm cuối -c) chỉ hay thành <span lang="ja">っ</span>{" "}
+                trước âm k: <span lang="ja">学校 がっこう</span>,{" "}
+                <span lang="ja">六百 ろっぴゃく</span>; còn <span lang="ja">学生</span> vẫn là{" "}
+                <span lang="ja">がくせい</span>.
+              </li>
+              <li>
+                Sau <span lang="ja">ん</span> (âm cuối -n, -m), âm h hay thành b hoặc p, âm s có khi
+                thành z: <span lang="ja">三百 さんびゃく</span>,{" "}
+                <span lang="ja">三千 さんぜん</span>.
+              </li>
+            </ul>
+            <p>
+              Đây là quy luật thường gặp, không phải luật tuyệt đối. Khi học từ mới, đoán trước bằng
+              quy luật rồi đối chiếu với cách đọc thật: chữ nào lệch thì đó là chữ cần nhớ kỹ.
+            </p>
+          </section>
+        </PageTabPanel>
 
-      <section className="han-viet-section" aria-labelledby="cung-phan-am">
-        <h2 id="cung-phan-am">4. Chữ cùng phần âm</h2>
-        <p>
-          Nhiều chữ gồm một bộ chỉ nghĩa và một phần chỉ âm. Chữ có chung phần chỉ âm thường đọc
-          giống nhau, nên thuộc một chữ là đoán được chữ kia. Dưới đây là các nhóm trong kanji N5,
-          N4 mà mọi chữ đều có chung âm On; bộ chỉ nghĩa xem ở trang{" "}
-          <Link href="/jlpt-kanji/n5/radicals">Kanji theo bộ</Link>.
-        </p>
-        <ul className="phonetic-families">
-          {PHONETIC_FAMILIES.map((family) => (
-            <li key={family.component}>
-              <p className="phonetic-family-head">
-                <span lang="ja" className="phonetic-family-component">
-                  {family.component}
-                </span>{" "}
-                cùng đọc <strong lang="ja">{family.reading}</strong>
-              </p>
-              <p className="phonetic-family-members">
-                {family.members.map((member, index) => {
-                  const item = byKanji.get(member);
-                  return (
-                    <span key={member}>
-                      {index > 0 && " · "}
-                      {item ? <KanjiReading item={item} /> : member}
-                    </span>
-                  );
-                })}
-              </p>
-              <p className="small muted">
-                <span lang="ja">{family.note}</span>
-              </p>
-            </li>
-          ))}
-        </ul>
-      </section>
+        <PageTabPanel id="phan-am">
+          <section className="han-viet-section" aria-labelledby="cung-phan-am">
+            <h2 id="cung-phan-am">4. Chữ cùng phần âm</h2>
+            <p>
+              Nhiều chữ gồm một bộ chỉ nghĩa và một phần chỉ âm. Chữ có chung phần chỉ âm thường đọc
+              giống nhau, nên thuộc một chữ là đoán được chữ kia. Dưới đây là các nhóm trong kanji
+              N5, N4 mà mọi chữ đều có chung âm On; bộ chỉ nghĩa xem ở trang{" "}
+              <Link href="/jlpt-kanji/n5/radicals">Kanji theo bộ</Link>.
+            </p>
+            <ul className="phonetic-families">
+              {PHONETIC_FAMILIES.map((family) => (
+                <li key={family.component}>
+                  <p className="phonetic-family-head">
+                    <span lang="ja" className="phonetic-family-component">
+                      {family.component}
+                    </span>{" "}
+                    cùng đọc <strong lang="ja">{family.reading}</strong>
+                  </p>
+                  <p className="phonetic-family-members">
+                    {family.members.map((member, index) => {
+                      const item = byKanji.get(member);
+                      return (
+                        <span key={member}>
+                          {index > 0 && " · "}
+                          {item ? <KanjiReading item={item} /> : member}
+                        </span>
+                      );
+                    })}
+                  </p>
+                  <p className="small muted">
+                    <span lang="ja">{family.note}</span>
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </PageTabPanel>
+      </PageTabs>
     </>
   );
 }

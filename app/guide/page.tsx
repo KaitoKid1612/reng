@@ -7,21 +7,17 @@ import {
   ChevronDown,
   CircleHelp,
   ClipboardList,
-  Compass,
   FileText,
   GraduationCap,
   Info,
   KeyRound,
   Languages,
-  Menu,
   PencilLine,
   Printer,
   Presentation,
   RotateCcw,
   Share2,
   ShieldCheck,
-  Smartphone,
-  SunMoon,
   UserCog,
   UserPlus,
   Users,
@@ -29,10 +25,9 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 
-import { GuideToc } from "@/components/guide/guide-toc";
+import { PageTabPanel, PageTabs } from "@/components/ui/page-tabs";
 import { isGoogleAuthEnabled } from "@/lib/server/supabase";
 
-import type { GuideTocGroup } from "@/components/guide/guide-toc";
 import type { LucideIcon } from "lucide-react";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
@@ -83,7 +78,7 @@ const TEACHER_SECTIONS: GuideSection[] = [
       "Vào Giảng dạy → Tạo bài mới. Chọn bài mẫu (bài 1 đến 50) và bấm Tạo bài từ mẫu để có sẵn bài theo trình tự Minna no Nihongo Sơ cấp I: từ vựng, mẫu câu, hội thoại, luyện thay thế và 50 câu luyện.",
       "Bài mẫu là bản nháp riêng của bạn. Đọc lại, sửa theo lớp mình rồi bấm Xuất bản; học viên dùng sách của mình để đối chiếu.",
       "Xuất bản xong, mục Dùng bài trong lớp phía trên trình soạn liệt kê các lớp của bạn: bấm Đưa vào lớp (bài mở ngay, xếp cuối danh sách bài của lớp) hoặc Cập nhật lên bản mới nhất cho lớp đang dùng bản cũ.",
-      "Bài tiếp theo: bấm Tạo bản sao ở bài đã có rồi sửa nội dung, hoặc dùng mục Soạn bài tiếng Nhật từ đầu ở trang Tạo bài mới.",
+      "Bài tiếp theo: bấm Tạo bản sao ở bài đã có rồi sửa nội dung, hoặc dùng mục Soạn tiếng Nhật từ đầu ở trang Tạo bài mới.",
       "Bài mẫu được bổ sung dần (hình, slide, câu luyện) nhưng bài đã tạo không tự cập nhật. Khi bản nháp khác bài mẫu mới nhất, đầu trình soạn có link so sánh và cập nhật từ mẫu: trang so sánh ghi từng phần (từ vựng, mẫu câu, slide, câu luyện, hình) giống hay khác mẫu, rồi cho thay bản nháp bằng mẫu mới nhất; chỉnh sửa riêng trong nháp sẽ mất, phiên bản đã xuất bản và lớp đang dùng giữ nguyên.",
     ],
   },
@@ -91,7 +86,7 @@ const TEACHER_SECTIONS: GuideSection[] = [
     id: "teacher-chinese",
     title: "Soạn bài tiếng Trung",
     steps: [
-      "Ở Tạo bài mới, chọn Soạn bài tiếng Trung. Chọn giản thể hoặc phồn thể, mẫu bài và mục tiêu nhỏ đầu tiên.",
+      "Ở Tạo bài mới, chọn mục Soạn tiếng Trung. Chọn giản thể hoặc phồn thể, mẫu bài và mục tiêu nhỏ đầu tiên.",
       "Đi qua năm bước: mục tiêu, từ vựng, mẫu câu và hội thoại, câu luyện, slide và xuất bản. Bước Từ vựng cho dán bảng chữ Hán – pinyin – nghĩa Việt từ Excel; CSV tiếng Nhật là công cụ riêng.",
       "Duyệt từng đáp án trước khi xuất bản. Pinyin cần đúng dấu thanh và khoảng trắng; giản thể và phồn thể không tự đổi cho nhau.",
       "Ngoài câu tạo từ từ vựng, bấm Thêm câu sắp xếp để học viên xếp các mảnh thành câu, Thêm câu ghép đôi để học viên ghép từng mục cột trái với mục cột phải (gõ hai cột, cùng dòng là một cặp), hoặc thêm đoạn văn cho một câu để luyện đọc hiểu.",
@@ -116,7 +111,7 @@ const TEACHER_SECTIONS: GuideSection[] = [
       "Ở trang lớp, bấm Sao chép link mời rồi gửi cho học viên qua Zalo/Messenger; học viên mở link là mã lớp được điền sẵn. Vẫn có thể gửi riêng mã lớp. Đổi mã mới hoặc Ngừng nhận học viên khi cần.",
       "Xóa học viên khỏi lớp: bấm tên học viên ở trang lớp, rồi Xóa khỏi lớp và Xác nhận xóa. Bài đã nộp không bị xóa, nhưng học viên không còn trong bảng học viên và file CSV của lớp. Học viên còn mã lớp thì vào lại được; muốn chặn thì đổi mã lớp.",
       "Ở mục Cài đặt lớp: đổi Điểm đạt của lớp (%), link Google Meet, hoặc bỏ chọn Lớp đang hoạt động để lưu trữ lớp (học viên không vào lớp và không bắt đầu bài mới được nữa).",
-      "Đặt lịch học: ở mục Lịch học của trang lớp, bấm Thêm buổi trong tuần, chọn thứ, giờ bắt đầu và thời lượng (giờ Việt Nam), thêm ghi chú nếu nghỉ hoặc học bù, rồi bấm Lưu lịch học. Học viên thấy buổi tới ở trang lớp và ở Lớp của tôi.",
+      "Đặt lịch học: ở mục Lịch và nhật ký của trang lớp, bấm Thêm buổi trong tuần, chọn thứ, giờ bắt đầu và thời lượng (giờ Việt Nam), thêm ghi chú nếu nghỉ hoặc học bù, rồi bấm Lưu lịch học. Học viên thấy buổi tới ở trang lớp và ở Lớp của tôi.",
     ],
   },
   {
@@ -134,7 +129,7 @@ const TEACHER_SECTIONS: GuideSection[] = [
     id: "teacher-daily",
     title: "Bài luyện hằng ngày",
     steps: [
-      "Trong trang lớp, mục Bài luyện hằng ngày: chọn 5, 7, 10, 15, 20, 30, 40, 60 hoặc 70 câu và bài ở ô Lấy câu từ (ví dụ ngân hàng ôn), rồi bấm Lưu. Để Tự động thì Reng lấy câu theo tiến độ: bài xa nhất học viên đã bắt đầu học (mở slide hoặc bấm đã học) hoặc lớp đã dạy tới; chưa ai học bài nào thì lấy bài đầu tiên. Vì vậy mở sẵn cả khoá cho học viên tự học vẫn không bị nhảy tới bài cuối.",
+      "Trong trang lớp, mục Luyện tập hằng ngày: chọn 5, 7, 10, 15, 20, 30, 40, 60 hoặc 70 câu và bài ở ô Lấy câu từ (ví dụ ngân hàng ôn), rồi bấm Lưu. Để Tự động thì Reng lấy câu theo tiến độ: bài xa nhất học viên đã bắt đầu học (mở slide hoặc bấm đã học) hoặc lớp đã dạy tới; chưa ai học bài nào thì lấy bài đầu tiên. Vì vậy mở sẵn cả khoá cho học viên tự học vẫn không bị nhảy tới bài cuối.",
       "Ô Cách chia câu: để Theo tỉ lệ thì mỗi dạng câu giữ tỉ lệ như trong bài nguồn. Lớp ôn thi chọn Theo cấu trúc đề JLPT N4 hoặc N5: mỗi もんだい lấy đúng số câu của đề thật theo thứ tự đề, phần nghe ở cuối. Chọn 67 câu (N4) hoặc 53 câu (N5) để có đủ phần chữ, ngữ pháp, đọc của một đề cùng 10 câu nghe. Trang lớp có bảng cho biết câu của mỗi もんだい đủ dùng bao nhiêu ngày.",
       "Ô Số câu nghe mỗi ngày: để Theo tỉ lệ của bài thì câu nghe xuất hiện theo tỉ lệ có trong bài nguồn; chọn 0 để bỏ câu nghe (ví dụ học viên không nghe được ở lớp); chọn 1–10 để mỗi ngày có tối đa chừng ấy câu nghe, nằm trong tổng số câu. Bài nguồn ít câu nghe hơn số đã chọn thì Reng bù bằng câu thường.",
       "Khoảng 6:00 sáng mỗi ngày, Reng tự giao một bài từ bài đã chọn, hạn 23:59 cùng ngày; học viên nộp muộn vẫn được, tối đa 3 lượt. Câu đổi mỗi ngày và ưu tiên câu học viên chưa gặp gần đây. Nếu bài nguồn có ít câu hơn số câu mỗi ngày, trang lớp sẽ cảnh báo vì học viên gặp lại toàn bộ câu mỗi ngày.",
@@ -146,7 +141,7 @@ const TEACHER_SECTIONS: GuideSection[] = [
     title: "Giao đề thi thử JLPT",
     steps: [
       "Lớp tiếng Nhật cần có ngân hàng ôn N5 hoặc N4 trong Nội dung lớp: câu có nhãn chữ Hán, từ vựng, ngữ pháp hoặc đọc hiểu, và câu nghe có audio. Ngân hàng ôn do quản trị viên nạp vào tài khoản của bạn; chưa có thì liên hệ quản trị viên trước. Bài mẫu 1–15 không đủ làm đề: chỉ câu kanji và câu nghe Minna của bài có nhãn phần.",
-      "Mở Giao bài, bấm Tạo đề thi thử JLPT ở đầu trang (hoặc cuộn tới mục Thi thử JLPT).",
+      "Mở Giao bài, chọn mục Thi thử JLPT.",
       "Chọn cấp N5 hoặc N4 và bài ở ô Lấy câu từ. Reng ghi trước đề sẽ có bao nhiêu câu mỗi phần (chữ Hán – từ vựng, ngữ pháp – đọc hiểu, nghe hiểu) và báo khi bài có ít câu hơn đề thật; đề sau ưu tiên câu chưa ra ở các đề trước của lớp.",
       "Thời gian làm bài mặc định như đề thật (N5 90 phút, N4 115 phút) và tính riêng cho từng học viên từ lúc bấm Bắt đầu thi. Ô Mở đến là giờ đóng đề: lượt đang làm tự nộp lúc đó, nên học viên cần bắt đầu sớm để đủ giờ; Công bố điểm chọn ngay sau khi nộp hoặc sau hạn để cả lớp xem cùng lúc. Bấm Giao đề thi thử.",
       "Đề là bài kiểm tra một lượt, không nộp muộn. Như đề thật, phần nghe phát liền một mạch: mỗi câu một lần, không dừng, tua hay nghe chậm, sau mỗi câu vài giây để chọn đáp án. Kết quả của học viên có điểm từng phần và điểm ước tính trên thang 180.",
@@ -186,7 +181,7 @@ const TEACHER_SECTIONS: GuideSection[] = [
     title: "Theo dõi lớp",
     steps: [
       "Trang lớp cho thấy từng học viên đã nộp bao nhiêu bài, điểm trung bình, lần học gần nhất và nhãn cần chú ý.",
-      "Mục Câu cả lớp sai nhiều gợi ý phần cần giảng lại: mỗi bài giao là một nhóm, bài mới nhất mở sẵn, bấm tên bài để xem các bài trước; số bên phải là số học viên sai trên số học viên đã nộp. Mục Bài đã giao hiện 5 bài mới nhất, bài cũ hơn nằm trong Bài cũ hơn. Bấm tên học viên để xem từng bài đã giao (mỗi bài một nhóm, lọc Sai/Đúng cho mọi bài). Nút Xuất CSV ở đầu trang lớp lưu điểm cả lớp.",
+      "Mục Câu cả lớp sai nhiều gợi ý phần cần giảng lại: mỗi bài giao là một nhóm, bài mới nhất mở sẵn, bấm tên bài để xem các bài trước; số bên phải là số học viên sai trên số học viên đã nộp. Mục Bài đã giao có ô tìm bài; bấm Sau để xem bài cũ hơn. Bấm tên học viên để xem từng bài đã giao (mỗi bài một nhóm, lọc Sai/Đúng cho mọi bài). Nút Xuất CSV ở đầu trang lớp lưu điểm cả lớp.",
       "Mỗi bài trong mục Bài đã giao ghi tên học viên chưa nộp; bấm tên để mở trang của học viên đó.",
       "Ở trang một học viên: mục Luyện tập hằng ngày có điểm từng ngày (bấm một ngày để mở câu trả lời của ngày đó); câu điền đúng ý nhưng khác chữ có nút Chấp nhận câu trả lời này để cộng điểm cho mọi học viên trả lời giống vậy.",
     ],
@@ -345,51 +340,6 @@ const SECTION_ICONS: Record<string, LucideIcon> = {
   "learner-review": RotateCcw,
 };
 
-const TOC_GROUPS: GuideTocGroup[] = [
-  { id: "teacher", title: "Giáo viên", items: TEACHER_SECTIONS },
-  { id: "learner", title: "Học viên", items: LEARNER_SECTIONS },
-  {
-    id: "common",
-    title: "Chung",
-    items: [
-      { id: "admin-title", title: "Dành cho quản trị viên" },
-      { id: "faq", title: "Câu hỏi thường gặp" },
-    ],
-  },
-];
-
-interface RoleCard {
-  href: string;
-  title: string;
-  description: string;
-  count: string;
-  Icon: LucideIcon;
-}
-
-const ROLE_CARDS: RoleCard[] = [
-  {
-    href: "#teacher-title",
-    title: "Dành cho giáo viên",
-    description: "Đăng ký, soạn bài, mở lớp, dạy qua Google Meet, giao bài và theo dõi lớp.",
-    count: `${TEACHER_SECTIONS.length} mục`,
-    Icon: Presentation,
-  },
-  {
-    href: "#learner-title",
-    title: "Dành cho học viên",
-    description: "Vào lớp bằng mã, học bài, làm bài tập, thi thử JLPT, ôn tập và xem tiến độ.",
-    count: `${LEARNER_SECTIONS.length} mục`,
-    Icon: GraduationCap,
-  },
-  {
-    href: "#faq",
-    title: "Câu hỏi thường gặp",
-    description: "Quên mật khẩu, không vào được lớp, nút Nghe không có tiếng…",
-    count: `${QUESTIONS.length} câu`,
-    Icon: CircleHelp,
-  },
-];
-
 interface GuideSectionCardProps {
   section: GuideSection;
 }
@@ -397,13 +347,14 @@ interface GuideSectionCardProps {
 function GuideSectionCard({ section }: GuideSectionCardProps) {
   const Icon = SECTION_ICONS[section.id] ?? Info;
   return (
-    <section id={section.id} className="guide-section" aria-labelledby={`${section.id}-heading`}>
-      <div className="guide-section-head">
+    <details id={section.id} className="guide-section">
+      <summary className="guide-section-head">
         <span className="guide-section-icon" aria-hidden="true">
           <Icon size={20} />
         </span>
-        <h3 id={`${section.id}-heading`}>{section.title}</h3>
-      </div>
+        <h3>{section.title}</h3>
+        <ChevronDown size={20} aria-hidden="true" className="guide-section-chevron" />
+      </summary>
       <ol className="guide-steps">
         {section.steps.map((step) => (
           <li key={step}>{step}</li>
@@ -415,7 +366,7 @@ function GuideSectionCard({ section }: GuideSectionCardProps) {
           <span>{section.note}</span>
         </p>
       )}
-    </section>
+    </details>
   );
 }
 
@@ -445,66 +396,27 @@ export default function GuidePage() {
     <article className="guide-page">
       <header className="guide-hero">
         <h1>Hướng dẫn sử dụng</h1>
-        <p className="guide-lead">
-          Reng là nơi giáo viên soạn slide, mở lớp, giao bài và theo dõi học viên. Chọn phần của bạn
-          để xem từng bước.
-        </p>
-        <div className="link-cards guide-roles">
-          {ROLE_CARDS.map(({ href, title, description, count, Icon }, index) => (
-            <a
-              key={href}
-              href={href}
-              className="link-card"
-              aria-labelledby={`role-${index}-title`}
-              aria-describedby={`role-${index}-description`}
-            >
-              <span className="shortcut-icon" aria-hidden="true">
-                <Icon size={22} />
-              </span>
-              <span id={`role-${index}-title`} className="link-card-title">
-                {title}
-              </span>
-              <span id={`role-${index}-description`} className="small muted">
-                {description}
-              </span>
-              <span className="guide-role-count">{count}</span>
-            </a>
-          ))}
-        </div>
-        <ul className="guide-tips" aria-label="Mẹo dùng Reng">
-          <li>
-            <Smartphone size={20} aria-hidden="true" />
-            <span>
-              <strong>Điện thoại hay máy tính đều được.</strong> Học viên chỉ cần trình duyệt; buổi
-              học video vẫn diễn ra trên Google Meet.
-            </span>
-          </li>
-          <li>
-            <Menu size={20} aria-hidden="true" />
-            <span>
-              <strong>Trên điện thoại</strong>, các mục nằm trong nút Menu ở góc trên; Lớp của tôi
-              (giáo viên: Giảng dạy) luôn ở ngay cạnh nút đó.
-            </span>
-          </li>
-          <li>
-            <Compass size={20} aria-hidden="true" />
-            <span className="inline-links">
-              <strong>Không cần tài khoản</strong> để vào <Link href="/self-study">Tự học</Link>:
-              bài học công khai và công cụ luyện tập của từng môn.
-            </span>
-          </li>
-          <li>
-            <SunMoon size={20} aria-hidden="true" />
-            <span>
-              <strong>Nền sáng hoặc tối:</strong> ba nút Giao diện ở góc phải thanh đầu trang (màn
-              hình, mặt trời, mặt trăng); slide luôn giữ nền sáng.
-            </span>
-          </li>
-        </ul>
       </header>
-      <div className="guide-layout">
-        <GuideToc groups={TOC_GROUPS} />
-        <div className="guide-content">
+      <PageTabs
+        label="Chọn phần hướng dẫn"
+        tabs={[
+          { id: "hoc-vien", label: "Học viên", count: LEARNER_SECTIONS.length },
+          { id: "giao-vien", label: "Giáo viên", count: TEACHER_SECTIONS.length },
+          { id: "cau-hoi", label: "Câu hỏi thường gặp", count: QUESTIONS.length },
+          { id: "quan-tri", label: "Quản trị viên" },
+        ]}
+      >
+        <PageTabPanel id="hoc-vien">
+          <section className="guide-role" aria-labelledby="learner-title">
+            <RoleHeader id="learner-title" title="Dành cho học viên" Icon={GraduationCap}>
+              Bắt đầu ở <Link href="/join-class">Vào lớp</Link> với mã giáo viên gửi.
+            </RoleHeader>
+            {withGoogleNote(LEARNER_SECTIONS).map((section) => (
+              <GuideSectionCard key={section.id} section={section} />
+            ))}
+          </section>
+        </PageTabPanel>
+        <PageTabPanel id="giao-vien">
           <section className="guide-role" aria-labelledby="teacher-title">
             <RoleHeader id="teacher-title" title="Dành cho giáo viên" Icon={Presentation}>
               Bắt đầu ở <Link href="/sign-up/teacher">Đăng ký giáo viên</Link>; nếu đã có tài khoản,
@@ -514,31 +426,8 @@ export default function GuidePage() {
               <GuideSectionCard key={section.id} section={section} />
             ))}
           </section>
-          <section className="guide-role" aria-labelledby="learner-title">
-            <RoleHeader id="learner-title" title="Dành cho học viên" Icon={GraduationCap}>
-              Bắt đầu ở <Link href="/join-class">Vào lớp</Link> với mã giáo viên gửi.
-            </RoleHeader>
-            {withGoogleNote(LEARNER_SECTIONS).map((section) => (
-              <GuideSectionCard key={section.id} section={section} />
-            ))}
-          </section>
-          <section id="admin-title" className="guide-role" aria-labelledby="admin-heading">
-            <div className="guide-section guide-admin">
-              <div className="guide-section-head">
-                <span className="guide-section-icon" aria-hidden="true">
-                  <ShieldCheck size={20} />
-                </span>
-                <h2 id="admin-heading">Dành cho quản trị viên</h2>
-              </div>
-              <p>
-                Tài khoản quản trị thấy mục Quản trị trên thanh đầu trang: bật hoặc tắt Duyệt giáo
-                viên mới trước khi cho dạy; duyệt, tạm dừng hoặc từ chối giáo viên; ghi hạn thuê và
-                xem nhật ký thao tác. Hết hạn thuê không tự khóa giáo viên: trang Quản trị đếm số
-                giáo viên quá hạn để bạn xử lý. Quyền quản trị do người vận hành cấp trực tiếp trong
-                cơ sở dữ liệu, không đăng ký được trên trang.
-              </p>
-            </div>
-          </section>
+        </PageTabPanel>
+        <PageTabPanel id="cau-hoi">
           <section id="faq" className="guide-role" aria-labelledby="faq-title">
             <div className="guide-role-head">
               <span className="guide-role-icon" aria-hidden="true">
@@ -560,8 +449,27 @@ export default function GuidePage() {
               ))}
             </div>
           </section>
-        </div>
-      </div>
+        </PageTabPanel>
+        <PageTabPanel id="quan-tri">
+          <section id="admin-title" className="guide-role" aria-labelledby="admin-heading">
+            <div className="guide-section guide-admin">
+              <div className="guide-section-head">
+                <span className="guide-section-icon" aria-hidden="true">
+                  <ShieldCheck size={20} />
+                </span>
+                <h2 id="admin-heading">Dành cho quản trị viên</h2>
+              </div>
+              <p>
+                Tài khoản quản trị thấy mục Quản trị trên thanh đầu trang: bật hoặc tắt Duyệt giáo
+                viên mới trước khi cho dạy; duyệt, tạm dừng hoặc từ chối giáo viên; ghi hạn thuê và
+                xem nhật ký thao tác. Hết hạn thuê không tự khóa giáo viên: trang Quản trị đếm số
+                giáo viên quá hạn để bạn xử lý. Quyền quản trị do người vận hành cấp trực tiếp trong
+                cơ sở dữ liệu, không đăng ký được trên trang.
+              </p>
+            </div>
+          </section>
+        </PageTabPanel>
+      </PageTabs>
     </article>
   );
 }

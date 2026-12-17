@@ -8,6 +8,7 @@ import { FuriganaText } from "@/components/lessons/japanese-text";
 import { ActionFeedback } from "@/components/teach/action-feedback";
 import { QuestionFixForm, toFixDrafts } from "@/components/teach/question-fix-form";
 import { Button } from "@/components/ui/button";
+import { ListPager } from "@/components/ui/list-pager";
 import { formatStudyDateTime } from "@/lib/study-days";
 
 import type { FixQuestionState } from "@/app/actions/assignment-fixes";
@@ -35,6 +36,8 @@ export interface FixRow {
 }
 
 type Filter = "all" | "unread" | "edited";
+
+const ROWS_PER_PAGE = 8;
 
 interface CurrentQuestionProps {
   row: FixRow;
@@ -77,9 +80,11 @@ function CurrentQuestion({ row }: CurrentQuestionProps) {
 interface FixRowItemsProps {
   assignmentId: string;
   row: FixRow;
+  // On another page of the list; the row stays mounted so an unfinished fix is kept.
+  isHidden: boolean;
 }
 
-function FixRowItems({ assignmentId, row }: FixRowItemsProps) {
+function FixRowItems({ assignmentId, row, isHidden }: FixRowItemsProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [openedHash, setOpenedHash] = useState(row.hash);
   const [drafts, setDrafts] = useState<FixDrafts>(() => toFixDrafts(row.current));
@@ -124,7 +129,7 @@ function FixRowItems({ assignmentId, row }: FixRowItemsProps) {
   const lastEdit = row.edits.at(-1);
   return (
     <>
-      <tr className="fix-row" data-open={isEditorOpen} id={`question-${row.questionId}`}>
+      <tr className="fix-row" data-open={isEditorOpen} hidden={isHidden}>
         <th scope="row" className="fix-cell-number">
           {row.position}
         </th>
@@ -167,7 +172,7 @@ function FixRowItems({ assignmentId, row }: FixRowItemsProps) {
         </td>
       </tr>
       {isEditorOpen && (
-        <tr className="fix-editor-row" id={editorId}>
+        <tr className="fix-editor-row" id={editorId} hidden={isHidden}>
           <td colSpan={4}>
             <div className="fix-compare">
               <section className="fix-before" aria-label={`Câu ${row.position}, trước khi sửa`}>
@@ -234,6 +239,8 @@ interface AssignmentFixTableProps {
 
 /** Every question of a given assignment in one compact table; a row opens Trước | Sau below it. */
 export function AssignmentFixTable({ assignmentId, rows }: AssignmentFixTableProps) {
+  const topRef = useRef<HTMLDivElement>(null);
+  const [page, setPage] = useState(0);
   const [filter, setFilter] = useState<Filter>("all");
   // The rows a filter matched when it was chosen: a question fixed meanwhile stays in view, so
   // the teacher sees the result instead of the row vanishing.
@@ -247,11 +254,12 @@ export function AssignmentFixTable({ assignmentId, rows }: AssignmentFixTablePro
 
   function choose(next: Filter) {
     setFilter(next);
+    setPage(0);
     setShown(next === "all" ? null : rows.filter(matches[next]).map((row) => row.questionId));
   }
   return (
     <>
-      <div className="filter-pills" role="group" aria-label="Lọc câu">
+      <div ref={topRef} className="filter-pills" role="group" aria-label="Lọc câu">
         {(Object.keys(FILTER_LABELS) as Filter[]).map((key) => (
           <button key={key} type="button" aria-pressed={filter === key} onClick={() => choose(key)}>
             {FILTER_LABELS[key]}{" "}
@@ -275,14 +283,26 @@ export function AssignmentFixTable({ assignmentId, rows }: AssignmentFixTablePro
             </tr>
           </thead>
           <tbody>
-            {visible.map((row) => (
-              <FixRowItems key={row.questionId} assignmentId={assignmentId} row={row} />
+            {visible.map((row, index) => (
+              <FixRowItems
+                key={row.questionId}
+                assignmentId={assignmentId}
+                row={row}
+                isHidden={Math.floor(index / ROWS_PER_PAGE) !== page}
+              />
             ))}
           </tbody>
         </table>
       ) : (
         <p className="muted">Không có câu nào trong nhóm này.</p>
       )}
+      <ListPager
+        page={page}
+        pageCount={Math.ceil(visible.length / ROWS_PER_PAGE)}
+        onPageChange={setPage}
+        topRef={topRef}
+        unit="câu"
+      />
     </>
   );
 }

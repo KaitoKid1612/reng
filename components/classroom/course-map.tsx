@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+import { PagedList } from "@/components/ui/paged-list";
+
 import type { Stage } from "@/lib/course-map";
 import type { ClassLesson } from "@/lib/server/classes";
 
@@ -11,6 +13,8 @@ interface CourseMapProps {
   stages: readonly Stage[];
   lessons: readonly MapLesson[];
 }
+
+const STAGES_PER_PAGE = 8;
 
 const STATUS_LABELS: Record<Stage["status"], string> = {
   done: "Đã học",
@@ -77,53 +81,65 @@ export function CourseMap({ classId, isJapanese, stages, lessons }: CourseMapPro
         >
           <span style={{ width: `${percent}%` }} />
         </div>
-        <p className="small muted">
-          Số sao cho biết bạn làm đúng bao nhiêu câu của bài trong 30 ngày qua: ★★★ khi đúng từ 90%
-          và làm ít nhất 10 câu.
-        </p>
+        <p className="small muted">★ theo tỉ lệ đúng 30 ngày qua; ★★★ là từ 90%, ít nhất 10 câu.</p>
       </div>
-      <ol className="course-stages">
-        {stages.map((stage) => {
+      <PagedList
+        ordered
+        className="course-stages"
+        pageSize={STAGES_PER_PAGE}
+        unit="bài"
+        searchLabel="Tìm bài học"
+        // Opens on the lesson to study now, not on lesson 1 of fifty.
+        startKey={(stages.find((stage) => stage.status === "next") ?? stages[0])?.lessonId}
+        items={stages.flatMap((stage) => {
           const lesson = byId.get(stage.lessonId);
           if (!lesson) {
-            return null;
+            return [];
           }
           const isLocked = stage.status === "locked";
           const query = `version=${lesson.versionId}`;
-          return (
-            <li key={stage.lessonId} className="course-stage" data-status={stage.status}>
-              <span className="course-stage-node" aria-hidden="true">
-                {stageMark(stage, lesson.title)}
-              </span>
-              <div className="course-stage-body">
-                <h3>{lesson.title}</h3>
-                <p className="item-meta">
-                  <span className="course-stage-status">{STATUS_LABELS[stage.status]}</span>
-                  <StageStars stage={stage} />
-                </p>
-                {!isLocked && (
-                  <p className="course-stage-links">
-                    <Link href={`/lessons/${lesson.lessonId}?${query}&class=${classId}`}>
-                      Đọc bài
-                    </Link>
-                    {lesson.hasListening && (
-                      <Link href={`/listening/${lesson.lessonId}?${query}`}>Luyện nghe</Link>
-                    )}
-                    {lesson.hasVocab && (
-                      <>
-                        <Link href={`/vocabulary/${lesson.lessonId}?${query}`}>Flashcard</Link>
-                        <Link href={`/kanji/${lesson.lessonId}?${query}`}>
-                          {isJapanese ? "Luyện kanji" : "Luyện chữ Hán"}
+          return [
+            {
+              key: stage.lessonId,
+              text: lesson.title,
+              className: "course-stage",
+              status: stage.status,
+              content: (
+                <>
+                  <span className="course-stage-node" aria-hidden="true">
+                    {stageMark(stage, lesson.title)}
+                  </span>
+                  <div className="course-stage-body">
+                    <h3>{lesson.title}</h3>
+                    <p className="item-meta">
+                      <span className="course-stage-status">{STATUS_LABELS[stage.status]}</span>
+                      <StageStars stage={stage} />
+                    </p>
+                    {!isLocked && (
+                      <p className="course-stage-links">
+                        <Link href={`/lessons/${lesson.lessonId}?${query}&class=${classId}`}>
+                          Đọc bài
                         </Link>
-                      </>
+                        {lesson.hasListening && (
+                          <Link href={`/listening/${lesson.lessonId}?${query}`}>Luyện nghe</Link>
+                        )}
+                        {lesson.hasVocab && (
+                          <>
+                            <Link href={`/vocabulary/${lesson.lessonId}?${query}`}>Flashcard</Link>
+                            <Link href={`/kanji/${lesson.lessonId}?${query}`}>
+                              {isJapanese ? "Luyện kanji" : "Luyện chữ Hán"}
+                            </Link>
+                          </>
+                        )}
+                      </p>
                     )}
-                  </p>
-                )}
-              </div>
-            </li>
-          );
+                  </div>
+                </>
+              ),
+            },
+          ];
         })}
-      </ol>
+      />
     </div>
   );
 }

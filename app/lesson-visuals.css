@@ -60,7 +60,7 @@
 }
 
 /* Reader word list. */
-.vocabulary-list[data-pictures="true"] > li {
+.vocabulary-list.has-pictures > li {
   grid-template-columns: 48px minmax(0, 1.1fr) minmax(0, 1fr) auto;
 }
 .vocabulary-list .vocab-picture {
@@ -68,18 +68,18 @@
   height: 44px;
 }
 @media (max-width: 600px) {
-  .vocabulary-list[data-pictures="true"] > li {
+  .vocabulary-list.has-pictures > li {
     grid-template-columns: 44px minmax(0, 1fr) auto;
   }
-  .vocabulary-list[data-pictures="true"] > li > .vocab-picture-cell {
+  .vocabulary-list.has-pictures > li > .vocab-picture-cell {
     grid-column: 1;
     grid-row: 1 / span 2;
   }
-  .vocabulary-list[data-pictures="true"] > li > div,
-  .vocabulary-list[data-pictures="true"] > li > span:not(.vocab-picture-cell) {
+  .vocabulary-list.has-pictures > li > div,
+  .vocabulary-list.has-pictures > li > span:not(.vocab-picture-cell) {
     grid-column: 2;
   }
-  .vocabulary-list[data-pictures="true"] .pronunciation-button {
+  .vocabulary-list.has-pictures .pronunciation-button {
     grid-column: 3;
     grid-row: 1 / span 2;
   }

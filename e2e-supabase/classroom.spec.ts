@@ -2,7 +2,15 @@ import { expect, test } from "@playwright/test";
 
 import { toVietnamInput } from "../lib/vietnam-time";
 
-import { createConfirmedStudent, readEmailLink, RUN_ID, signIn, TEACHER } from "./support";
+import {
+  RUN_ID,
+  TEACHER,
+  createConfirmedStudent,
+  openAssignForm,
+  openTab,
+  readEmailLink,
+  signIn,
+} from "./support";
 
 import type { Browser, Page } from "@playwright/test";
 
@@ -77,6 +85,7 @@ test("teacher creates classes, adds a pinned lesson and publishes practice and t
   await page.getByRole("button", { name: "Lưu vào lớp", exact: true }).click();
   await expect(page.getByText("Đã cập nhật nội dung lớp.")).toBeVisible();
   await expect(page.locator("#assignment-lesson")).toContainText("Làm quen và chào hỏi");
+  await openAssignForm(page);
 
   await page.getByLabel("Tiêu đề", { exact: true }).fill(`Luyện です ${RUN_ID}`);
   await page.getByRole("checkbox", { name: new RegExp(PRACTICE_PROMPT) }).check();
@@ -122,6 +131,7 @@ test("a new learner joins through sign-up, email confirmation and the class code
   await page.waitForURL(`**/classes/${state.classA}`);
   await expect(page.getByRole("heading", { name: `Lớp A ${RUN_ID}` })).toBeVisible();
   // The lesson is the first stage of the course map: not yet taught, so it is the one to learn next.
+  await openTab(page, "Bài học");
   const firstStage = page.locator(".course-stage").first();
   await expect(firstStage.getByRole("heading", { name: "Làm quen và chào hỏi" })).toBeVisible();
   await expect(firstStage).toHaveAttribute("data-status", "next");
@@ -350,6 +360,7 @@ test("teacher report shows labels, frequently missed questions and a safe CSV ex
   await expect(row).toContainText("2/2");
   await expect(row).toContainText("50%");
   await expect(row).toContainText("Chưa đạt");
+  await openTab(page, "Câu sai nhiều");
   await expect(page.getByText("1/1 học viên sai")).toBeVisible();
   await page.screenshot({
     path: "test-results/classroom-report-desktop.png",
@@ -363,6 +374,7 @@ test("teacher report shows labels, frequently missed questions and a safe CSV ex
   expect(csv).toContain(`"${studentA.name}"`);
   expect(csv).toContain('"Chưa đạt"');
 
+  await openTab(page, "Bài đã giao");
   const closing = page.getByRole("listitem").filter({ hasText: `Kiểm tra nhanh ${RUN_ID}` });
   await closing.getByRole("button", { name: /^Đóng bài/ }).click();
   await closing.getByRole("button", { name: "Xác nhận đóng", exact: true }).click();

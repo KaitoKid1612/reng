@@ -9,6 +9,7 @@ import { JapaneseText } from "@/components/lessons/japanese-text";
 import { PronunciationButton } from "@/components/lessons/pronunciation-button";
 import { groupByTopic, topicTitleOf } from "@/lib/grammar-topics";
 import { toPlainJapanese, toSpeechText } from "@/lib/japanese-text";
+import { normalizeSearch } from "@/lib/search-text";
 
 import type { GrammarEntry } from "@/lib/grammar-search";
 import type { TopicComparison } from "@/lib/grammar-topics";
@@ -58,15 +59,6 @@ function chooseView(next: View) {
   for (const listener of viewListeners) {
     listener();
   }
-}
-
-function normalizeSearch(value: string) {
-  return value
-    .normalize("NFKC")
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .replace(/[đĐ]/g, "d")
-    .toLowerCase();
 }
 
 function searchText(entry: GrammarEntry) {
@@ -267,6 +259,8 @@ export function GrammarSearch({
       : groupByLesson(matches.filter((entry) => !filter || entry.lessonId === filter));
   const count = groups.reduce((total, group) => total + group.points.length, 0);
   const autoOpen = count <= AUTO_OPEN_LIMIT;
+  // Nothing typed or chosen yet: the topics are a table of contents, each opened by a tap.
+  const isFolded = !needle && !filter && groups.length > 1;
   const filterLabel = view === "topic" ? "Chủ đề" : "Bài";
   return (
     <>
@@ -274,7 +268,7 @@ export function GrammarSearch({
         <div>
           <h1>{heading}</h1>
           <p>
-            {intro} Bấm vào một mẫu để xem cách dùng và ví dụ.
+            {intro}
             {backHref && (
               <>
                 {" "}
@@ -326,12 +320,11 @@ export function GrammarSearch({
       </p>
       <div className="grammar-ref-groups">
         {groups.map((group) => (
-          <section
-            key={group.id}
-            className="grammar-ref-group"
-            aria-labelledby={`grammar-group-${group.id}`}
-          >
-            <h2 id={`grammar-group-${group.id}`}>{group.title}</h2>
+          <details key={`${group.id}:${isFolded}`} className="grammar-ref-group" open={!isFolded}>
+            <summary>
+              <h2>{group.title}</h2>
+              <span className="item-meta">{group.points.length} mẫu</span>
+            </summary>
             {group.summary && (
               <p className="grammar-ref-group-summary">
                 <JapaneseText text={group.summary} />
@@ -348,7 +341,7 @@ export function GrammarSearch({
                 showLesson={view === "topic"}
               />
             ))}
-          </section>
+          </details>
         ))}
       </div>
       {count === 0 && <p>Chưa tìm thấy mẫu phù hợp. Thử một từ khóa ngắn hơn nhé.</p>}

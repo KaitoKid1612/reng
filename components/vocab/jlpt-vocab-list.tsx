@@ -3,11 +3,14 @@ import Link from "next/link";
 import { JapaneseText } from "@/components/lessons/japanese-text";
 import { VocabPicture } from "@/components/lessons/vocab-picture";
 import { GroupSwitcher } from "@/components/self-study/group-switcher";
+import { PagedList } from "@/components/ui/paged-list";
 import { VocabViewSwitch } from "@/components/vocab/vocab-view-switch";
 import { VOCAB_POS_LABELS } from "@/lib/jlpt-vocab";
 import { vocabIconPath } from "@/lib/vocab-icons";
 
 import type { JlptVocab, JlptVocabLevelData } from "@/lib/jlpt-vocab";
+
+const WORDS_PER_PAGE = 8;
 
 interface JlptVocabListProps {
   data: JlptVocabLevelData;
@@ -44,7 +47,7 @@ function Example({ sentence }: ExampleProps) {
 // example in its own box), then the notes, labelled and quieter, for a second read.
 function VocabRow({ item }: VocabRowProps) {
   return (
-    <li className="vocab-entry" id={`vocab-${item.reading}`}>
+    <>
       <div className="vocab-head">
         {item.icon && <VocabPicture src={vocabIconPath(item.icon)} size={40} />}
         <span className="vocab-word" lang="ja">
@@ -84,7 +87,7 @@ function VocabRow({ item }: VocabRowProps) {
           )}
         </dl>
       )}
-    </li>
+    </>
   );
 }
 
@@ -108,7 +111,7 @@ export function JlptVocabList({ data, practiceHref }: JlptVocabListProps) {
             <section
               className="kanji-group"
               id={group.id}
-              data-switcher-group
+              data-switcher-group={group.id}
               key={group.id}
               aria-labelledby={`${group.id}-title`}
             >
@@ -119,11 +122,19 @@ export function JlptVocabList({ data, practiceHref }: JlptVocabListProps) {
                   Luyện chủ đề này
                 </Link>
               </div>
-              <ul className="vocab-list">
-                {items.map((item) => (
-                  <VocabRow item={item} key={`${item.word}|${item.reading}`} />
-                ))}
-              </ul>
+              <PagedList
+                className="vocab-list"
+                pageSize={WORDS_PER_PAGE}
+                unit="từ"
+                searchLabel="Tìm từ trong chủ đề"
+                items={items.map((item) => ({
+                  key: `${item.word}|${item.reading}`,
+                  text: `${item.word} ${item.reading} ${item.meaning} ${item.hanViet ?? ""}`,
+                  id: `vocab-${item.reading}`,
+                  className: "vocab-entry",
+                  content: <VocabRow item={item} />,
+                }))}
+              />
             </section>
           );
         })}

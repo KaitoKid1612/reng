@@ -1,10 +1,22 @@
 import Link from "next/link";
 
 import type { StartStep } from "@/lib/teaching-start";
+import type { ReactNode } from "react";
 
 interface StartChecklistProps {
   steps: StartStep[];
   title?: string;
+}
+
+interface StepLinkProps {
+  href: string;
+  className?: string;
+  children: ReactNode;
+}
+
+// A step on this page is a plain anchor: the tabs open on the browser's own hash change.
+function StepLink({ href, ...props }: StepLinkProps) {
+  return href.startsWith("#") ? <a href={href} {...props} /> : <Link href={href} {...props} />;
 }
 
 // The page decides whether to show it (showsStartSteps); established teachers never see it.
@@ -30,12 +42,12 @@ export function StartChecklist({ steps, title = "Các bước bắt đầu dạy
                   <span className="visually-hidden"> (đã xong)</span>
                 </span>
               ) : (
-                <Link
+                <StepLink
                   href={step.href}
                   className={index === nextIndex ? "start-step-next" : undefined}
                 >
                   {step.label}
-                </Link>
+                </StepLink>
               )}
               <p className="item-meta">{step.hint}</p>
             </div>

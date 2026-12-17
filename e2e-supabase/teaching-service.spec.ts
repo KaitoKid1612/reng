@@ -121,6 +121,7 @@ test("teachers activate, learn in other classes and keep private lessons scoped 
       "href",
       "https://meet.google.com/abc-defg-hij",
     );
+    // Nothing to hand in yet, so the class page opens on its lessons.
     await learner.page.getByRole("link", { name: "Đọc bài", exact: true }).click();
     await expect(
       learner.page.getByRole("heading", { name: `Riêng ${RUN_ID}`, exact: true }),

@@ -17,6 +17,8 @@ import {
   mainJlptLevel,
   officialTestLevel,
 } from "@/lib/jlpt";
+import { PageTabPanel, PageTabs } from "@/components/ui/page-tabs";
+import { PagedList } from "@/components/ui/paged-list";
 import { requireTeacher } from "@/lib/server/account";
 import { asksLikeJlptTest } from "@/lib/jlpt-parts";
 import { listVersionPracticeQuestions } from "@/lib/server/assignments";
@@ -28,6 +30,8 @@ import { formatStudyDateTime, shiftStudyDay, toStudyDay } from "@/lib/study-days
 import type { Metadata } from "next";
 
 export const metadata: Metadata = { title: "Giao bài" };
+
+const LESSONS_PER_PAGE = 8;
 
 interface AssignPageProps {
   params: Promise<{ id: string }>;
@@ -136,95 +140,121 @@ export default async function AssignPage({ params }: AssignPageProps) {
           <h1>Giao bài: {classRow.name}</h1>
           <p>
             <Link href={`/teach/classes/${classRow.id}`}>Theo dõi lớp</Link>
-            {classRow.language_tag === "ja-JP" && (
-              <>
-                {" · "}
-                <a href="#jlpt-exam-title">Tạo đề thi thử JLPT</a>
-              </>
-            )}
           </p>
         </div>
       </div>
-      <section className="section-block" aria-labelledby="class-content-title">
-        <h2 id="class-content-title">Nội dung lớp</h2>
-        {classLessons.length > 0 && (
-          <ul className="item-list">
-            {classLessons.map((lesson) => (
-              <li key={lesson.lessonId}>
-                <div>
-                  <span>
-                    {lesson.orderNo}. {lesson.title}
-                  </span>
-                  <span className="item-meta">
-                    {" "}
-                    Mở từ {formatStudyDateTime(lesson.availableAt)}
-                    {newerVersion(lesson) !== null && " · đã có bản mới hơn, lớp chưa dùng"}
-                  </span>
-                </div>
-                {newerVersion(lesson) !== null && (
-                  <PinVersionButton
-                    classId={classRow.id}
-                    className={classRow.name}
-                    lessonId={lesson.lessonId}
-                    label="Cập nhật lớp lên bản mới nhất"
-                    isPrimary
-                  />
-                )}
-              </li>
-            ))}
-          </ul>
-        )}
-        {classRow.language_tag === "ja-JP" && classRow.active && (
-          <StarterCourseForm
-            classId={classRow.id}
-            courses={starterCourses}
-            defaultCourseId={defaultCourseId}
-            defaultStartsAt={now.toISOString()}
-          />
-        )}
-        <ClassLessonForm
-          classId={classRow.id}
-          lessons={ownedLessons}
-          classLessons={classLessons}
-          classLanguageTag={classRow.language_tag}
-          nextOrderNo={Math.max(0, ...classLessons.map((lesson) => lesson.orderNo)) + 1}
-          defaultAvailableAt={new Date().toISOString()}
-        />
-      </section>
-      <section className="section-block" aria-labelledby="new-assignment-title">
-        <h2 id="new-assignment-title">Giao bài tập</h2>
-        <AssignmentForm
-          classId={classRow.id}
-          classPassScore={classRow.pass_score}
-          languageTag={classRow.language_tag}
-          lessons={assignableLessons}
-        />
-      </section>
-      {classRow.language_tag === "ja-JP" && (
-        <section className="section-block" aria-labelledby="jlpt-exam-title">
-          <h2 id="jlpt-exam-title">Thi thử JLPT</h2>
-          <JlptExamForm
-            classId={classRow.id}
-            lessons={assignableLessons
-              .filter((lesson) => lesson.questions.length > 0)
-              .map((lesson) => ({
-                lessonId: lesson.lessonId,
-                title: lesson.title,
-                label: lesson.label,
-                sections: lesson.jlptSections,
-                officialLevel: lesson.officialLevel,
-                taggedLevel: lesson.taggedLevel,
-                fullTestLevels: lesson.fullTestLevels,
-              }))}
-            defaultDueAt={examDueAt}
-            defaultTitles={{
-              N5: examTitle("N5", now),
-              N4: examTitle("N4", now),
-              N3: examTitle("N3", now),
-            }}
-          />
-        </section>
-      )}
+      <PageTabs
+        label="Giao bài và nội dung lớp"
+        // A class without lessons has nothing to assign from yet.
+        startTab={classLessons.length ? "giao-bai" : "noi-dung-lop"}
+        tabs={[
+          { id: "giao-bai", label: "Giao bài tập" },
+          { id: "noi-dung-lop", label: "Nội dung lớp", count: classLessons.length },
+          ...(classRow.language_tag === "ja-JP"
+            ? [{ id: "thi-thu-jlpt", label: "Thi thử JLPT" }]
+            : []),
+        ]}
+      >
+        <PageTabPanel id="giao-bai">
+          <section className="section-block" aria-labelledby="new-assignment-title">
+            <h2 id="new-assignment-title" className="visually-hidden">
+              Giao bài tập
+            </h2>
+            <AssignmentForm
+              classId={classRow.id}
+              classPassScore={classRow.pass_score}
+              languageTag={classRow.language_tag}
+              lessons={assignableLessons}
+            />
+          </section>
+        </PageTabPanel>
+        <PageTabPanel id="noi-dung-lop">
+          <section className="section-block" aria-labelledby="class-content-title">
+            <h2 id="class-content-title" className="visually-hidden">
+              Nội dung lớp
+            </h2>
+            {classLessons.length > 0 && (
+              <PagedList
+                pageSize={LESSONS_PER_PAGE}
+                unit="bài"
+                searchLabel="Tìm bài trong lớp"
+                items={classLessons.map((lesson) => ({
+                  key: lesson.lessonId,
+                  text: `${lesson.orderNo}. ${lesson.title}`,
+                  content: (
+                    <>
+                      <div>
+                        <span>
+                          {lesson.orderNo}. {lesson.title}
+                        </span>
+                        <span className="item-meta">
+                          {" "}
+                          Mở từ {formatStudyDateTime(lesson.availableAt)}
+                          {newerVersion(lesson) !== null && " · đã có bản mới hơn, lớp chưa dùng"}
+                        </span>
+                      </div>
+                      {newerVersion(lesson) !== null && (
+                        <PinVersionButton
+                          classId={classRow.id}
+                          className={classRow.name}
+                          lessonId={lesson.lessonId}
+                          label="Cập nhật lớp lên bản mới nhất"
+                          isPrimary
+                        />
+                      )}
+                    </>
+                  ),
+                }))}
+              />
+            )}
+            {classRow.language_tag === "ja-JP" && classRow.active && (
+              <StarterCourseForm
+                classId={classRow.id}
+                courses={starterCourses}
+                defaultCourseId={defaultCourseId}
+                defaultStartsAt={now.toISOString()}
+              />
+            )}
+            <ClassLessonForm
+              classId={classRow.id}
+              lessons={ownedLessons}
+              classLessons={classLessons}
+              classLanguageTag={classRow.language_tag}
+              nextOrderNo={Math.max(0, ...classLessons.map((lesson) => lesson.orderNo)) + 1}
+              defaultAvailableAt={new Date().toISOString()}
+            />
+          </section>
+        </PageTabPanel>
+        <PageTabPanel id="thi-thu-jlpt">
+          {classRow.language_tag === "ja-JP" && (
+            <section className="section-block" aria-labelledby="jlpt-exam-title">
+              <h2 id="jlpt-exam-title" className="visually-hidden">
+                Thi thử JLPT
+              </h2>
+              <JlptExamForm
+                classId={classRow.id}
+                lessons={assignableLessons
+                  .filter((lesson) => lesson.questions.length > 0)
+                  .map((lesson) => ({
+                    lessonId: lesson.lessonId,
+                    title: lesson.title,
+                    label: lesson.label,
+                    sections: lesson.jlptSections,
+                    officialLevel: lesson.officialLevel,
+                    taggedLevel: lesson.taggedLevel,
+                    fullTestLevels: lesson.fullTestLevels,
+                  }))}
+                defaultDueAt={examDueAt}
+                defaultTitles={{
+                  N5: examTitle("N5", now),
+                  N4: examTitle("N4", now),
+                  N3: examTitle("N3", now),
+                }}
+              />
+            </section>
+          )}
+        </PageTabPanel>
+      </PageTabs>
     </>
   );
 }

@@ -16,7 +16,7 @@ import {
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { ArrowDown, ArrowUp, GripVertical } from "lucide-react";
-import { useId } from "react";
+import { useEffect, useId, useRef } from "react";
 
 import { SLIDE_TYPE_LABELS, summarizeSlide } from "@/components/editor/slide-labels";
 import { Button } from "@/components/ui/button";
@@ -106,6 +106,23 @@ function SortableSlide({
 export function SlideList({ content, selectedSlideId, onSelect, onMove }: SlideListProps) {
   // A stable ID keeps dnd-kit's screen-reader descriptions identical on server and client.
   const dndId = useId();
+  const listRef = useRef<HTMLOListElement>(null);
+  // The list scrolls in its own box; a slide just added at the end, or moved, comes into view
+  // there without moving the page.
+  useEffect(() => {
+    const list = listRef.current;
+    const item = list?.querySelector<HTMLElement>('[data-selected="true"]');
+    if (!list || !item) {
+      return;
+    }
+    const box = list.getBoundingClientRect();
+    const row = item.getBoundingClientRect();
+    if (row.top < box.top) {
+      list.scrollTop -= box.top - row.top;
+    } else if (row.bottom > box.bottom) {
+      list.scrollTop += row.bottom - box.bottom;
+    }
+  }, [selectedSlideId, content.slides]);
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
     useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
@@ -145,7 +162,7 @@ export function SlideList({ content, selectedSlideId, onSelect, onMove }: SlideL
       }}
     >
       <SortableContext items={ids} strategy={verticalListSortingStrategy}>
-        <ol className="slide-list">
+        <ol ref={listRef} className="slide-list">
           {content.slides.map((slide, index) => (
             <SortableSlide
               key={slide.id}

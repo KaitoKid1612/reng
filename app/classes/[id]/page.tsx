@@ -14,6 +14,8 @@ import { LeaveClassButton } from "@/components/classroom/leave-class-button";
 import { JapaneseText } from "@/components/lessons/japanese-text";
 import { buttonVariants } from "@/components/ui/button";
 import { LinkPending } from "@/components/ui/link-pending";
+import { PagedList } from "@/components/ui/paged-list";
+import { PageTabPanel, PageTabs } from "@/components/ui/page-tabs";
 import { compareDueUrgency, practiceRetriesLeft } from "@/lib/assignment";
 import { describeSlot, describeUpcomingSession } from "@/lib/class-schedule";
 import { formatPercent } from "@/lib/grading/grade";
@@ -53,8 +55,9 @@ interface ClassPageProps {
   params: Promise<{ id: string }>;
 }
 
-// A daily set arrives every morning, so finished work folds away after the newest few.
-const RECENT_DONE_ASSIGNMENTS = 5;
+// A daily set arrives every morning, so both lists come in short pages.
+const WORK_PER_PAGE = 5;
+const REVIEW_PER_PAGE = 8;
 
 function isOpenWork(item: LearnerAssignment) {
   return item.status === "not_started" || item.status === "in_progress";
@@ -81,7 +84,7 @@ function LearnerAssignmentItem({
       ? `/assignments/${item.assignment.id}/results`
       : `/assignments/${item.assignment.id}`;
   return (
-    <li>
+    <>
       <div>
         <h3>
           <Link href={path}>{item.assignment.title}</Link>
@@ -108,7 +111,7 @@ function LearnerAssignmentItem({
           </Link>
         )}
       </div>
-    </li>
+    </>
   );
 }
 
@@ -200,165 +203,216 @@ export default async function ClassPage({ params }: ClassPageProps) {
           )}
         </section>
       )}
-      <section className="section-block" aria-labelledby="class-assignments">
-        <h2 id="class-assignments">Bài tập cần làm</h2>
-        {openWork.length || missedDailyCount ? (
-          <ul className="item-list">
-            {openWork.map((item, index) => (
-              <LearnerAssignmentItem
-                key={item.assignment.id}
-                item={item}
-                now={now}
-                isFirst={index === 0}
-                retriesLeft={retriesOf(item)}
+      <PageTabs
+        label="Các phần của lớp"
+        // With nothing to hand in, the lesson to learn next is what the learner came for.
+        startTab={openWork.length || missedDailyCount ? "bai-tap" : "bai-hoc"}
+        tabs={[
+          { id: "bai-tap", label: "Bài tập" },
+          { id: "bai-hoc", label: "Bài học", count: view.lessons.length },
+          ...(weakGrammar.length ? [{ id: "hay-sai", label: "Mẫu ngữ pháp hay sai" }] : []),
+        ]}
+      >
+        <PageTabPanel id="bai-tap">
+          <section className="section-block" aria-labelledby="class-assignments">
+            <h2 id="class-assignments">Bài tập cần làm</h2>
+            {openWork.length || missedDailyCount ? (
+              <PagedList
+                pageSize={WORK_PER_PAGE}
+                unit="bài"
+                searchLabel="Tìm bài cần làm"
+                items={[
+                  ...openWork.map((item, index) => ({
+                    key: item.assignment.id,
+                    text: item.assignment.title,
+                    content: (
+                      <LearnerAssignmentItem
+                        item={item}
+                        now={now}
+                        isFirst={index === 0}
+                        retriesLeft={retriesOf(item)}
+                      />
+                    ),
+                  })),
+                  ...(missedDailyCount > 0
+                    ? [
+                        {
+                          key: "missed-daily",
+                          text: "Luyện tập hằng ngày đã lỡ",
+                          content: (
+                            <>
+                              <div>
+                                <h3>
+                                  <Link href={`/classes/${view.classRow.id}/daily-practice`}>
+                                    Luyện tập hằng ngày đã lỡ
+                                  </Link>
+                                </h3>
+                                <p className="item-meta">
+                                  {missedDailyCount} ngày chưa làm, vẫn nộp muộn được
+                                </p>
+                              </div>
+                              <div className="button-row item-actions">
+                                <Link
+                                  href={`/classes/${view.classRow.id}/daily-practice`}
+                                  className={buttonVariants({ variant: "outline" })}
+                                >
+                                  Xem các ngày
+                                </Link>
+                              </div>
+                            </>
+                          ),
+                        },
+                      ]
+                    : []),
+                ]}
               />
-            ))}
-            {missedDailyCount > 0 && (
-              <li>
-                <div>
-                  <h3>
-                    <Link href={`/classes/${view.classRow.id}/daily-practice`}>
-                      Luyện tập hằng ngày đã lỡ
-                    </Link>
-                  </h3>
-                  <p className="item-meta">{missedDailyCount} ngày chưa làm, vẫn nộp muộn được</p>
-                </div>
-                <div className="button-row item-actions">
-                  <Link
-                    href={`/classes/${view.classRow.id}/daily-practice`}
-                    className={buttonVariants({ variant: "outline" })}
-                  >
-                    Xem các ngày
-                  </Link>
-                </div>
-              </li>
-            )}
-          </ul>
-        ) : (
-          <p className="muted">
-            {view.assignments.length ? (
-              <>
-                Bạn đã làm hết bài đang mở. Ôn lại câu sai trong{" "}
-                <Link href="/mistakes">sổ lỗi</Link> nhé.
-              </>
             ) : (
-              "Chưa có bài tập nào được giao."
+              <p className="muted">
+                {view.assignments.length ? (
+                  <>
+                    Bạn đã làm hết bài đang mở. Ôn lại câu sai trong{" "}
+                    <Link href="/mistakes">sổ lỗi</Link> nhé.
+                  </>
+                ) : (
+                  "Chưa có bài tập nào được giao."
+                )}
+              </p>
             )}
-          </p>
-        )}
-      </section>
-      {weakGrammar.length > 0 && (
-        <section className="section-block" aria-labelledby="weak-grammar">
-          <h2 id="weak-grammar">Mẫu ngữ pháp hay sai</h2>
-          <p className="small muted">Từ bài đã làm trong {WEAK_GRAMMAR_DAYS} ngày qua.</p>
-          <ul className="item-list weak-grammar-list">
-            {weakGrammar.map((point) => (
-              <li key={point.id}>
-                <div>
-                  <h3>
-                    <JapaneseText text={point.link.pattern} />
-                  </h3>
-                  <p className="small muted">
-                    Sai {point.wrong}/{point.attempts} lần · lần gần nhất{" "}
-                    {point.isLastCorrect ? "đúng" : "sai"} · {point.link.lessonTitle}
-                  </p>
-                </div>
-                <div className="button-row">
-                  <Link href={point.link.href}>Ôn lại mẫu</Link>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-      {courseMap.stages.length > 0 && (
-        <section className="section-block" aria-labelledby="class-course-map">
-          <h2 id="class-course-map">Lộ trình khóa học</h2>
-          {hasGrammar && (
-            <p className="small">
-              <Link href={`/grammar?class=${view.classRow.id}`}>Tra ngữ pháp các bài của lớp</Link>
-            </p>
+          </section>
+          {otherWork.length > 0 && (
+            <section className="section-block" aria-labelledby="done-assignments">
+              <h2 id="done-assignments">Bài đã làm và bài khác</h2>
+              <PagedList
+                pageSize={WORK_PER_PAGE}
+                unit="bài"
+                searchLabel="Tìm bài đã làm, ví dụ 15/12"
+                items={otherWork.map((item) => ({
+                  key: item.assignment.id,
+                  text: item.assignment.title,
+                  content: <LearnerAssignmentItem item={item} now={now} />,
+                }))}
+              />
+            </section>
           )}
-          <CourseMap
-            classId={view.classRow.id}
-            isJapanese={view.classRow.language_tag === "ja-JP"}
-            stages={courseMap.stages}
-            // Open lessons know their listening sets, so they come last and win.
-            lessons={[...view.allLessons, ...view.lessons]}
-          />
-        </section>
-      )}
-      {/* With a course map, the review list only shows when the class has banks or exams. */}
-      {(reviewLessons.length > 0 || !courseMap.stages.length) && (
-        <section className="section-block" aria-labelledby="class-lessons">
-          <h2 id="class-lessons">
-            {courseMap.stages.length ? "Tài liệu ôn tập" : "Bài học đã mở"}
-          </h2>
-          {!courseMap.stages.length && hasGrammar && (
-            <p className="small">
-              <Link href={`/grammar?class=${view.classRow.id}`}>Tra ngữ pháp các bài của lớp</Link>
-            </p>
+        </PageTabPanel>
+        <PageTabPanel id="bai-hoc">
+          {courseMap.stages.length > 0 && (
+            <section className="section-block" aria-labelledby="class-course-map">
+              <h2 id="class-course-map">Lộ trình khóa học</h2>
+              {hasGrammar && (
+                <p className="small">
+                  <Link href={`/grammar?class=${view.classRow.id}`}>
+                    Tra ngữ pháp các bài của lớp
+                  </Link>
+                </p>
+              )}
+              <CourseMap
+                classId={view.classRow.id}
+                isJapanese={view.classRow.language_tag === "ja-JP"}
+                stages={courseMap.stages}
+                // Open lessons know their listening sets, so they come last and win.
+                lessons={[...view.allLessons, ...view.lessons]}
+              />
+            </section>
           )}
-          {reviewLessons.length ? (
-            <ul className="item-list">
-              {reviewLessons.map((lesson) => (
-                <li key={lesson.lessonId}>
-                  <div>
-                    <h3>{lesson.title}</h3>
-                  </div>
-                  <div className="button-row">
-                    <Link
-                      href={`/lessons/${lesson.lessonId}?version=${lesson.versionId}&class=${view.classRow.id}`}
-                    >
-                      {lesson.isCourseLesson ? "Đọc bài" : "Xem bộ câu"}
-                    </Link>
-                    {lesson.hasListening && (
-                      <Link href={`/listening/${lesson.lessonId}?version=${lesson.versionId}`}>
-                        Luyện nghe
-                      </Link>
-                    )}
-                    {lesson.hasVocab && (
+          {/* With a course map, the review list only shows when the class has banks or exams. */}
+          {(reviewLessons.length > 0 || !courseMap.stages.length) && (
+            <section className="section-block" aria-labelledby="class-lessons">
+              <h2 id="class-lessons">
+                {courseMap.stages.length ? "Tài liệu ôn tập" : "Bài học đã mở"}
+              </h2>
+              {!courseMap.stages.length && hasGrammar && (
+                <p className="small">
+                  <Link href={`/grammar?class=${view.classRow.id}`}>
+                    Tra ngữ pháp các bài của lớp
+                  </Link>
+                </p>
+              )}
+              {reviewLessons.length ? (
+                <PagedList
+                  pageSize={REVIEW_PER_PAGE}
+                  unit="tài liệu"
+                  searchLabel="Tìm tài liệu"
+                  items={reviewLessons.map((lesson) => ({
+                    key: lesson.lessonId,
+                    text: lesson.title,
+                    content: (
                       <>
-                        <Link href={`/vocabulary/${lesson.lessonId}?version=${lesson.versionId}`}>
-                          Flashcard
-                        </Link>
-                        <Link href={`/kanji/${lesson.lessonId}?version=${lesson.versionId}`}>
-                          {view.classRow.language_tag === "ja-JP" ? "Luyện kanji" : "Luyện chữ Hán"}
-                        </Link>
+                        <div>
+                          <h3>{lesson.title}</h3>
+                        </div>
+                        <div className="button-row">
+                          <Link
+                            href={`/lessons/${lesson.lessonId}?version=${lesson.versionId}&class=${view.classRow.id}`}
+                          >
+                            {lesson.isCourseLesson ? "Đọc bài" : "Xem bộ câu"}
+                          </Link>
+                          {lesson.hasListening && (
+                            <Link
+                              href={`/listening/${lesson.lessonId}?version=${lesson.versionId}`}
+                            >
+                              Luyện nghe
+                            </Link>
+                          )}
+                          {lesson.hasVocab && (
+                            <>
+                              <Link
+                                href={`/vocabulary/${lesson.lessonId}?version=${lesson.versionId}`}
+                              >
+                                Flashcard
+                              </Link>
+                              <Link href={`/kanji/${lesson.lessonId}?version=${lesson.versionId}`}>
+                                {view.classRow.language_tag === "ja-JP"
+                                  ? "Luyện kanji"
+                                  : "Luyện chữ Hán"}
+                              </Link>
+                            </>
+                          )}
+                        </div>
                       </>
-                    )}
-                  </div>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="muted">Giáo viên chưa mở bài học nào cho lớp.</p>
+                    ),
+                  }))}
+                />
+              ) : (
+                <p className="muted">Giáo viên chưa mở bài học nào cho lớp.</p>
+              )}
+              {!courseMap.stages.length && view.upcomingLessonCount > 0 && (
+                <p className="small muted">
+                  {view.upcomingLessonCount} bài sẽ mở theo lịch của lớp.
+                </p>
+              )}
+            </section>
           )}
-          {!courseMap.stages.length && view.upcomingLessonCount > 0 && (
-            <p className="small muted">{view.upcomingLessonCount} bài sẽ mở theo lịch của lớp.</p>
-          )}
-        </section>
-      )}
-      {otherWork.length > 0 && (
-        <section className="section-block" aria-labelledby="done-assignments">
-          <h2 id="done-assignments">Bài đã làm và bài khác</h2>
-          <ul className="item-list">
-            {otherWork.slice(0, RECENT_DONE_ASSIGNMENTS).map((item) => (
-              <LearnerAssignmentItem key={item.assignment.id} item={item} now={now} />
-            ))}
-          </ul>
-          {otherWork.length > RECENT_DONE_ASSIGNMENTS && (
-            <details className="older-assignments">
-              <summary>Bài cũ hơn ({otherWork.length - RECENT_DONE_ASSIGNMENTS})</summary>
-              <ul className="item-list">
-                {otherWork.slice(RECENT_DONE_ASSIGNMENTS).map((item) => (
-                  <LearnerAssignmentItem key={item.assignment.id} item={item} now={now} />
+        </PageTabPanel>
+        <PageTabPanel id="hay-sai">
+          {weakGrammar.length > 0 && (
+            <section className="section-block" aria-labelledby="weak-grammar">
+              <h2 id="weak-grammar" className="visually-hidden">
+                Mẫu ngữ pháp hay sai
+              </h2>
+              <p className="small muted">Từ bài đã làm trong {WEAK_GRAMMAR_DAYS} ngày qua.</p>
+              <ul className="item-list weak-grammar-list">
+                {weakGrammar.map((point) => (
+                  <li key={point.id}>
+                    <div>
+                      <h3>
+                        <JapaneseText text={point.link.pattern} />
+                      </h3>
+                      <p className="small muted">
+                        Sai {point.wrong}/{point.attempts} lần · lần gần nhất{" "}
+                        {point.isLastCorrect ? "đúng" : "sai"} · {point.link.lessonTitle}
+                      </p>
+                    </div>
+                    <div className="button-row">
+                      <Link href={point.link.href}>Ôn lại mẫu</Link>
+                    </div>
+                  </li>
                 ))}
               </ul>
-            </details>
+            </section>
           )}
-        </section>
-      )}
+        </PageTabPanel>
+      </PageTabs>
       {!view.classRow.self_study && (
         <section className="section-block" aria-label="Rời lớp">
           <LeaveClassButton classId={view.classRow.id} />

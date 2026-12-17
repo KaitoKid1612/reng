@@ -3,13 +3,15 @@ import { expect, test } from "@playwright/test";
 import { toVietnamInput } from "../lib/vietnam-time";
 
 import {
+  RUN_ID,
+  TEACHER,
   adminClient,
   becomeTeacher,
   createBlankLesson,
   createConfirmedStudent,
-  RUN_ID,
+  openAssignForm,
+  openTab,
   signIn,
-  TEACHER,
 } from "./support";
 
 import type { Browser, Page } from "@playwright/test";
@@ -120,6 +122,7 @@ test("a Japanese teacher writes sentence-order and reading questions and a learn
   await page.locator("#class-lesson").selectOption(LESSON_ID);
   await page.getByRole("button", { name: "Lưu vào lớp", exact: true }).click();
   await expect(page.getByText("Đã cập nhật nội dung lớp.")).toBeVisible();
+  await openAssignForm(page);
   state.practiceTitle = `Luyện đọc hiểu ${RUN_ID}`;
   await page.getByLabel("Tiêu đề", { exact: true }).fill(state.practiceTitle);
   for (const prompt of [ORDER_PROMPT, FIRST_READING, SECOND_READING]) {
@@ -153,6 +156,7 @@ test("a Japanese teacher writes sentence-order and reading questions and a learn
     await student.getByLabel("Mã lớp", { exact: true }).fill(state.code);
     await student.getByRole("button", { name: "Vào lớp", exact: true }).click();
     await student.waitForURL(`**/classes/${state.classId}`);
+    await openTab(student, "Bài học");
     // The lesson has questions but no words: it opens as a question set, with no empty
     // flashcard or kanji practice.
     await expect(student.getByRole("link", { name: "Xem bộ câu", exact: true })).toBeVisible();
@@ -238,6 +242,7 @@ test("a Chinese teacher confirms a sentence-order question again after editing a
   const page = await newTeacher(browser);
   try {
     await page.goto("/teach/lessons/new");
+    await openTab(page, "Soạn tiếng Trung");
     await page.getByRole("radio", { name: /Dạy từ mới/ }).check();
     await page.getByLabel("Tên bài", { exact: true }).fill(`Sắp xếp câu ${RUN_ID}`);
     await page.getByLabel("Mục tiêu nhỏ đầu tiên", { exact: true }).fill("Giới thiệu bản thân");

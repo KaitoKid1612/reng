@@ -3,12 +3,13 @@ import { readFile } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
 
 import {
+  RUN_ID,
+  TEACHER,
   adminClient,
   createConfirmedStudent,
   findUserId,
-  RUN_ID,
+  openTab,
   signIn,
-  TEACHER,
 } from "./support";
 
 const BANK_ID = `jlpt-n5-${RUN_ID}`;
@@ -62,7 +63,7 @@ test("a teacher gives a timed N5 mock exam and a learner sees section results", 
   await page.locator("#class-lesson").selectOption(BANK_ID);
   await page.getByRole("button", { name: "Lưu vào lớp", exact: true }).click();
   await expect(page.getByText("Đã cập nhật nội dung lớp.")).toBeVisible();
-  await page.getByRole("link", { name: "Tạo đề thi thử JLPT" }).click();
+  await openTab(page, "Thi thử JLPT");
   const exam = page.locator("section", {
     has: page.getByRole("heading", { name: "Thi thử JLPT", exact: true }),
   });
@@ -170,6 +171,7 @@ test("a teacher gives a timed N5 mock exam and a learner sees section results", 
       has: target.getByRole("heading", { name: "Thi thử JLPT", exact: true }),
     });
   await learnerPage.goto("/progress");
+  await openTab(learnerPage, "Thi thử JLPT");
   const learnerRow = historyOf(learnerPage).locator("tbody tr");
   await expect(learnerRow).toHaveCount(1);
   await expect(learnerRow.locator('[data-label="Tổng"]')).toHaveText(`${total.trim()}/180`);
@@ -185,6 +187,8 @@ test("a teacher gives a timed N5 mock exam and a learner sees section results", 
     .getByRole("row", { name: new RegExp(learner.name) })
     .getByRole("link", { name: learner.name })
     .click();
+  await page.waitForURL(/\/students\//);
+  await openTab(page, "Thi thử JLPT");
   await expect(historyOf(page).locator('tbody [data-label="Tổng"]')).toHaveText(
     `${total.trim()}/180`,
   );

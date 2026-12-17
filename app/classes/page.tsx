@@ -27,7 +27,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = { title: "Lớp của tôi" };
 
 // The full work list stays short on a phone; less urgent work folds below it.
-const LISTED_WORK = 5;
+const LISTED_WORK = 3;
 
 export default async function ClassesPage() {
   const account = await requireStudent("/classes");
@@ -46,6 +46,11 @@ export default async function ClassesPage() {
     now,
   );
   const hasOpenWork = agenda.openAssignments.length > 0;
+  // The list below "Hôm nay học gì" holds the rest, so no assignment shows twice on the page.
+  const todayIds = new Set(
+    today.items.flatMap((item) => (item.kind === "assignment" ? [item.assignmentId] : [])),
+  );
+  const otherWork = openWork.filter((item) => !todayIds.has(item.assignment.id));
   // "Hôm nay học gì" holds the page's main button whenever it lists something to do.
   const todayHasAction = today.items.some((item) => item.kind !== "session" || item.isLive);
   const hasClass = agenda.classes.length > 0;
@@ -54,7 +59,7 @@ export default async function ClassesPage() {
     agenda.dailyAssignmentIds.has(item.assignment.id) ? 0 : practiceRetriesLeft(item, now);
   // Most urgent first: open work, then each class's missed daily sets as one row.
   const workRows = [
-    ...openWork.map((item, index) => (
+    ...otherWork.map((item, index) => (
       <li key={item.assignment.id}>
         <div>
           <h3>
@@ -166,9 +171,9 @@ export default async function ClassesPage() {
           </ul>
         </section>
       )}
-      {hasClass && (
+      {hasClass && (workRows.length > 0 || !hasOpenWork) && (
         <section className="section-block" aria-labelledby="open-work">
-          <h2 id="open-work">Bài tập cần làm</h2>
+          <h2 id="open-work">{todayIds.size ? "Bài tập khác" : "Bài tập cần làm"}</h2>
           {hasOpenWork ? (
             <>
               <ul className="item-list">{workRows.slice(0, LISTED_WORK)}</ul>

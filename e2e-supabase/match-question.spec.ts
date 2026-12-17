@@ -3,12 +3,13 @@ import { expect, test } from "@playwright/test";
 import { toVietnamInput } from "../lib/vietnam-time";
 
 import {
+  RUN_ID,
+  TEACHER,
   adminClient,
   createBlankLesson,
   createConfirmedStudent,
-  RUN_ID,
+  openAssignForm,
   signIn,
-  TEACHER,
 } from "./support";
 
 import type { Locator, Page } from "@playwright/test";
@@ -107,6 +108,7 @@ test("a teacher writes matching questions and a learner pairs them on a phone", 
   await page.locator("#class-lesson").selectOption(LESSON_ID);
   await page.getByRole("button", { name: "Lưu vào lớp", exact: true }).click();
   await expect(page.getByText("Đã cập nhật nội dung lớp.")).toBeVisible();
+  await openAssignForm(page);
   const practiceTitle = `Luyện ghép đôi ${RUN_ID}`;
   await page.getByLabel("Tiêu đề", { exact: true }).fill(practiceTitle);
   await page.getByRole("checkbox", { name: new RegExp(PROMPT) }).check();

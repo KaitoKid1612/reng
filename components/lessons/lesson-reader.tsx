@@ -2,6 +2,8 @@ import Link from "next/link";
 
 import { AudioStatus } from "@/components/audio-provider";
 import { buttonVariants } from "@/components/ui/button";
+import { PageTabPanel, PageTabs } from "@/components/ui/page-tabs";
+import { PagedList } from "@/components/ui/paged-list";
 import { GrammarExplain } from "@/components/lessons/grammar-explain";
 import { JapaneseText } from "@/components/lessons/japanese-text";
 import { LessonProgressButton } from "@/components/lessons/lesson-progress-button";
@@ -13,6 +15,8 @@ import { toPlainJapanese, toSpeechText } from "@/lib/japanese-text";
 import { extractKanjiWords } from "@/lib/kanji-practice";
 
 import type { PublicLesson, PublicSlide } from "@/lib/lesson-schema";
+
+const WORDS_PER_PAGE = 20;
 
 interface LessonReaderProps {
   lesson: PublicLesson;
@@ -121,6 +125,12 @@ export function LessonReader({ lesson, progress, classId }: LessonReaderProps) {
     lesson.content.grammar.length > 0 ||
     dialogues.length > 0 ||
     tables.length > 0;
+  const tabs = [
+    { id: "tu-vung", label: "Từ vựng", count: lesson.content.vocab.length },
+    { id: "mau-cau", label: "Mẫu câu", count: lesson.content.grammar.length },
+    { id: "hoi-thoai", label: "Hội thoại", count: dialogues.length },
+    { id: "bang-luyen-tap", label: "Bảng và luyện tập", count: tables.length },
+  ].filter((tab) => tab.count > 0);
   return (
     <article className="lesson-reader">
       <div className="page-heading">
@@ -153,123 +163,158 @@ export function LessonReader({ lesson, progress, classId }: LessonReaderProps) {
         </p>
       )}
       {hasReading && (
-        // A long lesson (30+ words, 5–8 patterns) gets a way to jump to the part the learner wants.
-        <nav className="reader-jump" aria-label="Phần của bài">
-          {lesson.content.vocab.length > 0 && (
-            <a href="#vocabulary-title">Từ vựng ({lesson.content.vocab.length})</a>
-          )}
-          {lesson.content.grammar.length > 0 && (
-            <a href="#grammar-title">Mẫu câu ({lesson.content.grammar.length})</a>
-          )}
-          {dialogues.length > 0 && <a href="#dialogue-title">Hội thoại</a>}
-          {tables.length > 0 && <a href="#table-title">Bảng và luyện tập</a>}
-        </nav>
-      )}
-      {lesson.content.vocab.length > 0 && (
-        <section aria-labelledby="vocabulary-title">
-          <h2 id="vocabulary-title">Từ vựng</h2>
-          <ul className="vocabulary-list" data-pictures={hasPictures ? "true" : undefined}>
-            {lesson.content.vocab.map((item) => (
-              <li key={item.id}>
-                {hasPictures && (
-                  <span className="vocab-picture-cell">
-                    <VocabPicture src={item.image} size={44} />
-                  </span>
-                )}
-                <div>
-                  <span className="japanese-text" lang="ja">
-                    {item.kanji || item.jp}
-                  </span>
-                  {item.kanji && item.kanji !== item.jp && (
-                    <span className="reading-text" lang="ja">
-                      {item.jp}
-                    </span>
-                  )}
-                  <span className="small muted">{item.romaji}</span>
-                </div>
-                <span>
-                  <JapaneseText text={item.vi} />
-                  {item.note && (
-                    <span className="vocab-note small muted">
-                      <JapaneseText text={item.note} />
-                    </span>
-                  )}
-                </span>
-                <PronunciationButton
-                  id={`${lesson.lessonId}:${item.id}`}
-                  text={toSpeechText(item.jp)}
-                  label={item.romaji}
-                  audio={item.audio}
+        // One part at a time: a lesson with 90 words and 8 patterns is 30 phone screens in one column.
+        <PageTabs label="Phần của bài" tabs={tabs}>
+          <PageTabPanel id="tu-vung">
+            {lesson.content.vocab.length > 0 && (
+              <section aria-labelledby="vocabulary-title">
+                <h2 id="vocabulary-title" className="visually-hidden">
+                  Từ vựng
+                </h2>
+                <PagedList
+                  className={hasPictures ? "vocabulary-list has-pictures" : "vocabulary-list"}
+                  pageSize={WORDS_PER_PAGE}
+                  unit="từ"
+                  searchLabel="Tìm từ hoặc nghĩa"
+                  items={lesson.content.vocab.map((item) => ({
+                    key: item.id,
+                    text: `${item.kanji ?? ""} ${item.jp} ${item.romaji} ${item.vi}`,
+                    content: (
+                      <>
+                        {hasPictures && (
+                          <span className="vocab-picture-cell">
+                            <VocabPicture src={item.image} size={44} />
+                          </span>
+                        )}
+                        <div>
+                          <span className="japanese-text" lang="ja">
+                            {item.kanji || item.jp}
+                          </span>
+                          {item.kanji && item.kanji !== item.jp && (
+                            <span className="reading-text" lang="ja">
+                              {item.jp}
+                            </span>
+                          )}
+                          <span className="small muted">{item.romaji}</span>
+                        </div>
+                        <span>
+                          <JapaneseText text={item.vi} />
+                          {item.note && (
+                            <span className="vocab-note small muted">
+                              <JapaneseText text={item.note} />
+                            </span>
+                          )}
+                        </span>
+                        <PronunciationButton
+                          id={`${lesson.lessonId}:${item.id}`}
+                          text={toSpeechText(item.jp)}
+                          label={item.romaji}
+                          audio={item.audio}
+                        />
+                      </>
+                    ),
+                  }))}
                 />
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-      {lesson.content.grammar.length > 0 && (
-        <section aria-labelledby="grammar-title">
-          <h2 id="grammar-title">Mẫu câu</h2>
-          {lesson.content.grammar.map((grammar) => (
-            <article className="grammar-block" id={grammar.id} key={grammar.id}>
-              <h3 lang="ja" className="japanese-text">
-                <JapaneseText text={grammar.pattern} />
-              </h3>
-              <p>
-                <strong>
-                  <JapaneseText text={grammar.vi} />
-                </strong>
-              </p>
-              <GrammarExplain text={grammar.explain} />
-              {grammar.examples.map((example, index) => (
-                <div key={`${grammar.id}-${index}`} className="example-block">
-                  <p lang="ja" className="japanese-text">
-                    <JapaneseText text={example.jp} />
-                  </p>
-                  <p>
-                    <JapaneseText text={example.vi} />
-                  </p>
-                  <PronunciationButton
-                    id={`${lesson.lessonId}:${grammar.id}:${index}`}
-                    text={toSpeechText(example.jp)}
-                    label={toPlainJapanese(example.jp)}
-                    audio={example.audio}
-                  />
-                </div>
-              ))}
-              {grammar.viMistake && (
-                <p className="grammar-caution">
-                  <strong>Dễ nhầm:</strong> <JapaneseText text={grammar.viMistake} />
-                </p>
-              )}
-            </article>
-          ))}
-        </section>
-      )}
-      {dialogues.length > 0 && (
-        <section aria-labelledby="dialogue-title">
-          <h2 id="dialogue-title">Hội thoại</h2>
-          {dialogues.map((slide) => (
-            <article key={slide.id} className="grammar-block">
-              <h3>
-                <JapaneseText text={slide.title} />
-              </h3>
-              <ReaderDialogue slide={slide} lessonId={lesson.lessonId} />
-            </article>
-          ))}
-        </section>
-      )}
-      {tables.length > 0 && (
-        <section aria-labelledby="table-title">
-          <h2 id="table-title">Bảng và luyện tập</h2>
-          {tables.map((slide) => (
-            <article key={slide.id} className="grammar-block">
-              <h3>
-                <JapaneseText text={slide.title} />
-              </h3>
-              <ReaderTable slide={slide} />
-            </article>
-          ))}
-        </section>
+              </section>
+            )}
+          </PageTabPanel>
+          <PageTabPanel id="mau-cau">
+            {lesson.content.grammar.length > 0 && (
+              <section aria-labelledby="grammar-title">
+                <h2 id="grammar-title" className="visually-hidden">
+                  Mẫu câu
+                </h2>
+                {lesson.content.grammar.map((grammar, position) => (
+                  <details
+                    className="grammar-block reader-fold"
+                    id={grammar.id}
+                    key={grammar.id}
+                    open={position === 0}
+                  >
+                    <summary>
+                      <h3 lang="ja" className="japanese-text">
+                        <JapaneseText text={grammar.pattern} />
+                      </h3>
+                      <p>
+                        <strong>
+                          <JapaneseText text={grammar.vi} />
+                        </strong>
+                      </p>
+                    </summary>
+                    <GrammarExplain text={grammar.explain} />
+                    {grammar.examples.map((example, index) => (
+                      <div key={`${grammar.id}-${index}`} className="example-block">
+                        <p lang="ja" className="japanese-text">
+                          <JapaneseText text={example.jp} />
+                        </p>
+                        <p>
+                          <JapaneseText text={example.vi} />
+                        </p>
+                        <PronunciationButton
+                          id={`${lesson.lessonId}:${grammar.id}:${index}`}
+                          text={toSpeechText(example.jp)}
+                          label={toPlainJapanese(example.jp)}
+                          audio={example.audio}
+                        />
+                      </div>
+                    ))}
+                    {grammar.viMistake && (
+                      <p className="grammar-caution">
+                        <strong>Dễ nhầm:</strong> <JapaneseText text={grammar.viMistake} />
+                      </p>
+                    )}
+                  </details>
+                ))}
+              </section>
+            )}
+          </PageTabPanel>
+          <PageTabPanel id="hoi-thoai">
+            {dialogues.length > 0 && (
+              <section aria-labelledby="dialogue-title">
+                <h2 id="dialogue-title" className="visually-hidden">
+                  Hội thoại
+                </h2>
+                {dialogues.map((slide, position) => (
+                  <details
+                    key={slide.id}
+                    className="grammar-block reader-fold"
+                    open={position === 0}
+                  >
+                    <summary>
+                      <h3>
+                        <JapaneseText text={slide.title} />
+                      </h3>
+                    </summary>
+                    <ReaderDialogue slide={slide} lessonId={lesson.lessonId} />
+                  </details>
+                ))}
+              </section>
+            )}
+          </PageTabPanel>
+          <PageTabPanel id="bang-luyen-tap">
+            {tables.length > 0 && (
+              <section aria-labelledby="table-title">
+                <h2 id="table-title" className="visually-hidden">
+                  Bảng và luyện tập
+                </h2>
+                {tables.map((slide, position) => (
+                  <details
+                    key={slide.id}
+                    className="grammar-block reader-fold"
+                    open={position === 0}
+                  >
+                    <summary>
+                      <h3>
+                        <JapaneseText text={slide.title} />
+                      </h3>
+                    </summary>
+                    <ReaderTable slide={slide} />
+                  </details>
+                ))}
+              </section>
+            )}
+          </PageTabPanel>
+        </PageTabs>
       )}
       {progress && hasReading && (
         <LessonProgressButton

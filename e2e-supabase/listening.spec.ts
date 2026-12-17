@@ -6,12 +6,13 @@ import { expect, test } from "@playwright/test";
 import { audioHash, canonicalAudio } from "../lib/audio-config";
 
 import {
+  RUN_ID,
+  TEACHER,
   adminClient,
   createBlankLesson,
   createConfirmedStudent,
-  RUN_ID,
+  openAssignForm,
   signIn,
-  TEACHER,
 } from "./support";
 
 import type { Browser, Locator, Page, Route } from "@playwright/test";
@@ -291,6 +292,7 @@ test("practice assignments keep listen counts and the report flags weak listenin
   await teacher.locator("#class-lesson").selectOption(LESSON_ID);
   await teacher.getByRole("button", { name: "Lưu vào lớp", exact: true }).click();
   await expect(teacher.getByText("Đã cập nhật nội dung lớp.")).toBeVisible();
+  await openAssignForm(teacher);
   await teacher.getByLabel("Tiêu đề", { exact: true }).fill(ASSIGNMENT_TITLE);
   const listenOption = teacher.locator("label.choice-option").filter({ hasText: LISTEN.prompt });
   await expect(listenOption).toContainText("nghe, 1 điểm");

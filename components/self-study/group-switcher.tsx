@@ -1,6 +1,8 @@
 "use client";
 
-import { Children, useEffect, useSyncExternalStore } from "react";
+import { Children, useEffect } from "react";
+
+import { showHash, useHash, useHashHolder } from "@/components/ui/url-hash";
 
 import type { ReactNode } from "react";
 
@@ -23,28 +25,6 @@ interface GroupSwitcherProps {
 }
 
 const ALL = "tat-ca";
-const hashListeners = new Set<() => void>();
-
-function subscribeHash(listener: () => void) {
-  hashListeners.add(listener);
-  window.addEventListener("hashchange", listener);
-  return () => {
-    hashListeners.delete(listener);
-    window.removeEventListener("hashchange", listener);
-  };
-}
-
-function readHash() {
-  return decodeURIComponent(window.location.hash.slice(1));
-}
-
-function showHash(id: string) {
-  window.history.replaceState(null, "", `#${encodeURIComponent(id)}`);
-  for (const listener of hashListeners) {
-    listener();
-  }
-}
-
 /**
  * Long self-study lists (388 N4 words, 105 N5 kanji) show one group at a time instead of one
  * 50 000px page: the chips choose the group, "Tất cả" shows every group, and the page address keeps
@@ -52,17 +32,11 @@ function showHash(id: string) {
  * one item (#vocab-…) opens the group holding it. The first group shows before the script runs.
  */
 export function GroupSwitcher({ label, unit, groupWord, groups, children }: GroupSwitcherProps) {
-  const hash = useSyncExternalStore(subscribeHash, readHash, () => "");
+  const hash = useHash();
+  const holder = useHashHolder("data-switcher-group");
   const target = groups.some((group) => group.id === hash) || hash === ALL ? hash : "";
   // A hash naming an item inside a group (not a group) opens that group.
-  const itemGroup = useSyncExternalStore(
-    subscribeHash,
-    () =>
-      target || !hash
-        ? ""
-        : (document.getElementById(hash)?.closest("[data-switcher-group]")?.id ?? ""),
-    () => "",
-  );
+  const itemGroup = target ? "" : holder;
   const active = target || itemGroup || groups[0]?.id;
   const sections = Children.toArray(children);
   const index = groups.findIndex((group) => group.id === active);
