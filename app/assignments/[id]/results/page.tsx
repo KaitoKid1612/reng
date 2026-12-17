@@ -9,6 +9,7 @@ import { replayAudioOf, resultRowId } from "@/components/classroom/result-row";
 import { buttonVariants } from "@/components/ui/button";
 import { OutcomeFilter } from "@/components/ui/outcome-filter";
 import { ScoreRing } from "@/components/ui/score-ring";
+import { StudyStamp } from "@/components/ui/study-stamp";
 import {
   countOutcomes,
   matchesOutcome,
@@ -251,6 +252,7 @@ export default async function ResultsPage({ params, searchParams }: ResultsPageP
                   </p>
                 )}
               </div>
+              {attempt.passed && <StudyStamp />}
             </div>
           )}
           {/* The next step sits above a long answer list, not after it. */}

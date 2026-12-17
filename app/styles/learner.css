@@ -332,51 +332,120 @@
 .join-invite > :last-child {
   margin-bottom: 0;
 }
-/* Learner home: what to do today, above the full lists. */
+/* What to do today (components/classroom/today-rows.tsx): the first task is the one filled panel
+   of the page, the rest are quiet lines below it. */
 .today-plan {
   margin-bottom: 32px;
-  padding: 16px 20px 4px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--surface);
 }
 .today-plan > h2 {
-  font-size: 19px;
   margin: 0 0 12px;
+  font-size: 21px;
 }
 .today-plan > p {
   margin-bottom: 12px;
 }
-.today-plan > .item-list > li:last-child {
-  border-bottom: 0;
+.today-plan > .item-list {
+  border-top: 0;
 }
-.today-plan .item-list > .today-first-action {
-  margin: 8px 0;
-  padding: 16px;
-  border: 1px solid var(--border);
-  border-inline-start: 4px solid var(--primary);
-  border-radius: calc(var(--radius) * 2);
-  background: var(--primary-soft);
+.today-plan .item-list h3 {
+  font-size: 18px;
 }
-.today-first-action > div {
-  min-width: 0;
+.today-plan .item-list > li > div {
   overflow-wrap: anywhere;
 }
-@media (max-width: 540px) {
+.today-plan .item-list > .today-first-action {
+  gap: 24px;
+  margin-bottom: 8px;
+  padding: 24px 28px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--feature);
+  color: var(--feature-ink);
+}
+.today-first-action > div {
+  flex: 1;
+}
+.today-first-action .today-kind,
+.today-first-action .item-meta {
+  color: color-mix(in srgb, var(--feature-ink) 84%, var(--feature));
+}
+.today-plan .today-first-action h3 {
+  margin-bottom: 6px;
+  font-size: 24px;
+  line-height: 1.35;
+}
+.today-first-action h3 a {
+  color: inherit;
+}
+.today-first-action :is(a, .button):focus-visible {
+  outline-color: var(--feature-ink);
+}
+.today-first-action .button-primary {
+  flex: none;
+  min-height: 52px;
+  padding-inline: 28px;
+  background: var(--brand-bell);
+  color: #1c1b1a;
+  font-size: 17px;
+}
+/* The icon sits in a square of a writing notebook, like the kanji the learner copies. */
+.today-first-icon {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 88px;
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in srgb, var(--feature-ink) 45%, transparent);
+  border-radius: 4px;
+}
+.today-first-icon::before,
+.today-first-icon::after {
+  content: "";
+  position: absolute;
+  border: 0 dashed color-mix(in srgb, var(--feature-ink) 26%, transparent);
+}
+.today-first-icon::before {
+  inset: 50% 8px auto;
+  border-top-width: 1px;
+}
+.today-first-icon::after {
+  inset: 8px auto 8px 50%;
+  border-left-width: 1px;
+}
+@media (max-width: 600px) {
   .today-plan .item-list > .today-first-action {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 12px;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
   }
-  .today-first-action > a:last-child {
-    align-self: flex-start;
-    max-width: 100%;
+  .today-first-icon {
+    width: 60px;
+  }
+  .today-first-icon svg {
+    width: 30px;
+  }
+  .today-plan .today-first-action h3 {
+    font-size: 20px;
+  }
+  .today-first-action > .button-primary {
+    grid-column: 1 / -1;
+  }
+  /* A later task keeps its button beside it: the list stays a list, not a stack of forms. */
+  .today-plan .item-list > li:not(.today-first-action) {
+    flex-direction: row;
+    align-items: center;
+  }
+  .today-plan .item-list > li:not(.today-first-action) > .button {
+    flex: none;
+    padding: 8px 14px;
   }
 }
 .today-more {
   margin: 0 0 12px;
   padding-top: 12px;
-  border-top: 1px solid var(--border);
 }
 .today-kind {
   margin: 0 0 2px;
@@ -782,92 +851,139 @@
     font-size: 19px;
   }
 }
-/* Study streak with today's status and the next milestone (components/progress/streak-card.tsx).
-   The flame is lit once the learner studied today. */
+/* The stamp card (components/progress/streak-card.tsx): the streak and this week's seven squares,
+   each studied day stamped in red. */
 .streak-card {
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
-  padding: 16px 20px;
+  padding: 18px 20px 16px;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 14px;
   background: var(--surface);
 }
-.streak-flame {
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  background: var(--background);
-  color: var(--muted);
-}
-.streak-card[data-today="done"] .streak-flame {
-  background: color-mix(in srgb, var(--brand-bell) 24%, var(--surface));
-  color: var(--attention);
-}
-.streak-card[data-today="done"] .streak-flame svg {
-  transform-origin: 50% 90%;
-  animation: flame-flicker 2.4s ease-in-out infinite;
-}
-@keyframes flame-flicker {
-  0%,
-  100% {
-    transform: scale(1) rotate(0deg);
-  }
-  30% {
-    transform: scale(1.06, 0.97) rotate(-3deg);
-  }
-  60% {
-    transform: scale(0.97, 1.05) rotate(2deg);
-  }
-}
-.streak-card > div {
-  flex: 1;
-  min-width: 0;
-}
 .streak-days {
-  margin: 0;
+  margin: 0 0 12px;
   font-size: 17px;
   font-weight: 600;
+  line-height: 1.5;
 }
 .streak-days strong {
-  font-size: 28px;
-  color: var(--primary);
+  margin-right: 2px;
+  font-size: 32px;
+  line-height: 1;
   font-variant-numeric: tabular-nums;
 }
-.streak-today {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  margin: 0 0 8px;
-  font-size: 14px;
+.stamp-week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+  max-width: 420px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+.stamp-week li {
+  position: relative;
+  text-align: center;
+}
+.stamp-day {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-size: 12px;
   font-weight: 600;
-  color: var(--attention);
 }
-.streak-card[data-today="done"] .streak-today {
-  color: var(--correct);
+.stamp-square {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 1px solid var(--grid);
+  border-radius: 4px;
+  color: var(--muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
 }
-.streak-card progress {
-  height: 8px;
-  margin: 0 0 4px;
-  border-radius: 999px;
-  overflow: hidden;
+.stamp-week li[data-state="today"] .stamp-square {
+  border: 2px dashed var(--stamp);
+  color: var(--foreground);
+  font-weight: 700;
 }
-.streak-card progress::-webkit-progress-bar {
-  border-radius: 999px;
+.stamp-week li[data-state="missed"] .stamp-square {
+  background: var(--background);
 }
-.streak-card progress::-webkit-progress-value {
-  border-radius: 999px;
-  background: var(--brand-bell);
+.study-stamp {
+  width: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--stamp);
+  stroke-width: 2.6;
+  stroke-linecap: round;
 }
-.streak-card progress::-moz-progress-bar {
-  border-radius: 999px;
-  background: var(--brand-bell);
+.stamp-square .study-stamp {
+  width: 92%;
 }
-.streak-card p:last-child {
+/* Stamped by hand: no two sit quite the same way. */
+.stamp-week li:nth-child(odd) .study-stamp {
+  rotate: -9deg;
+}
+.stamp-week li:nth-child(3n) .study-stamp {
+  rotate: 14deg;
+}
+.streak-today {
   margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+/* The stamp comes down once, when the result or the last card of a session appears. */
+@keyframes stamp-down {
+  0% {
+    opacity: 0;
+    scale: 1.9;
+  }
+  55% {
+    opacity: 1;
+    scale: 0.94;
+  }
+  100% {
+    scale: 1;
+  }
+}
+.result-summary .study-stamp,
+.jlpt-report-total .study-stamp {
+  flex: none;
+  width: 104px;
+  margin-left: auto;
+  rotate: -10deg;
+  animation: stamp-down 420ms cubic-bezier(0.3, 0, 0.3, 1) 700ms backwards;
+}
+.jlpt-report-total {
+  position: relative;
+}
+/* The stamp starts larger than its place, at the right edge; a phone must not scroll sideways. */
+.result-summary:has(.study-stamp),
+.jlpt-report-total:has(.study-stamp) {
+  overflow-x: clip;
+}
+.jlpt-report-total .study-stamp {
+  position: absolute;
+  top: -4px;
+  right: 0;
+  width: 84px;
+}
+@media (max-width: 600px) {
+  /* The ring and the stamp side by side, the words below them. */
+  .result-summary:has(.study-stamp) {
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .result-summary:has(.study-stamp) > div:not(.score-ring) {
+    flex: 1 0 100%;
+    order: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .result-summary .study-stamp,
+  .jlpt-report-total .study-stamp {
+    animation: none;
+  }
 }
 /* Lớp của tôi: handed-in work per class (components/classroom/class-work-meter.tsx). */
 .class-work-meter {

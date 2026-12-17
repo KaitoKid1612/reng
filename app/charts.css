@@ -528,16 +528,20 @@
   background: var(--score-low);
 }
 /* Streak milestones: reached ones lit in the bell colour. */
+/* Equal columns, so the rows do not change when the web font replaces the fallback. */
 .milestone-list {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
+  max-width: 420px;
   margin: 12px 0 0;
   padding: 0;
   list-style: none;
 }
 .milestone-list li {
-  padding: 2px 12px;
+  padding: 2px 4px;
+  text-align: center;
+  white-space: nowrap;
   border: 1px dashed var(--border);
   border-radius: 999px;
   color: var(--muted);

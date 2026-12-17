@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 import { useAccountSummary } from "@/components/use-account-summary";
+import { BottomNav } from "@/components/bottom-nav";
 import { BrandMark } from "@/components/brand-mark";
 import { JlptCountdown, rememberJlptCountdown } from "@/components/jlpt-countdown";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -55,6 +56,9 @@ function listAccountLinks(account: AccountSummary): NavigationLink[] {
     label: account.role === "teacher" ? "Lớp đang học" : "Lớp của tôi",
     isSection: true,
   });
+  if (account.role === "student") {
+    links.push({ href: "/review", label: "Ôn tập" });
+  }
   // Every mock exam of the learner's classes, and the exam library of classes they own.
   links.push({ href: "/exams", label: "Luyện đề", isSection: true });
   return links;
@@ -77,19 +81,6 @@ function listLinks(account: AccountSummary | null | undefined) {
   return account === null ? [...links, SIGN_IN_LINK] : links;
 }
 
-// On a phone the menu folds away; the person's main page stays one tap from every screen.
-function findShortcut(account: AccountSummary | null | undefined) {
-  if (account === undefined) {
-    return null;
-  }
-  if (!account) {
-    return SIGN_IN_LINK;
-  }
-  return account.role === "teacher"
-    ? { href: "/teach", label: "Giảng dạy", isSection: true }
-    : { href: "/classes", label: "Lớp của tôi", isSection: true };
-}
-
 function isCurrent(link: NavigationLink, pathname: string) {
   if (link.relatedPaths?.includes(pathname)) {
     return true;
@@ -104,7 +95,6 @@ export function SiteHeader() {
   // The menu belongs to the page it was opened on, so navigating closes it.
   const [openPath, setOpenPath] = useState<string | null>(null);
   const isMenuOpen = openPath === pathname;
-  const shortcut = findShortcut(account);
 
   // Once the account is known, the JLPT countdown follows it (Japanese classes only).
   useEffect(() => {
@@ -130,13 +120,15 @@ export function SiteHeader() {
             Reng <span className="brand-caption">Dạy và học online</span>
           </span>
         </Link>
-        {shortcut && (
+        {/* On a phone the menu folds away: visitors keep the way in, and signed-in people have
+            their daily pages in the bar at the bottom. */}
+        {account === null && (
           <Link
-            href={shortcut.href}
+            href={SIGN_IN_LINK.href}
             className="header-shortcut"
-            aria-current={isCurrent(shortcut, pathname) ? "page" : undefined}
+            aria-current={isCurrent(SIGN_IN_LINK, pathname) ? "page" : undefined}
           >
-            {shortcut.label}
+            {SIGN_IN_LINK.label}
           </Link>
         )}
         <button
@@ -165,6 +157,7 @@ export function SiteHeader() {
         </nav>
       </div>
       <JlptCountdown />
+      {account && <BottomNav account={account} pathname={pathname} />}
     </header>
   );
 }

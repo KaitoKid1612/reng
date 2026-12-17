@@ -13,6 +13,11 @@
   --primary-soft: #dce6f2;
   /* Brass of the school bell in the Reng mark. */
   --brand-bell: #e3a83e;
+  /* The teacher's red stamp on a studied day and a passed result; nothing else uses it. */
+  --stamp: #cf3a2b;
+  /* The one panel of a page that holds its first task, and the ink on it. */
+  --feature: #2b4c7e;
+  --feature-ink: #fff;
   --muted: #625f5a;
   --border: #e8e4dc;
   --grid: #d7dce2;
@@ -48,6 +53,9 @@
   --primary: #a8c9f0;
   --primary-soft: #304766;
   --brand-bell: #e8c47a;
+  --stamp: #ff8375;
+  --feature: #2c4669;
+  --feature-ink: #f4f1e9;
   --muted: #b8c4d2;
   --border: #3a4553;
   --grid: #536274;

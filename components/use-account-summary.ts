@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 
 import { rememberAccountHint } from "@/lib/account-hint";
 
@@ -36,28 +36,66 @@ function parseAccount(data: unknown): AccountSummary | null {
   };
 }
 
+// One answer for everything on the page that asks (the header, the phone bar, the home page), kept
+// while the person moves between pages and read again on each of them.
+let account: AccountSummary | null | undefined;
+let loading: { pathname: string } | null = null;
+const listeners = new Set<() => void>();
+
+function subscribe(onChange: () => void) {
+  listeners.add(onChange);
+  return () => {
+    listeners.delete(onChange);
+  };
+}
+
+function publish(next: AccountSummary | null) {
+  account = next;
+  listeners.forEach((notify) => notify());
+}
+
+async function refreshAccount(pathname: string) {
+  if (loading?.pathname === pathname) {
+    return;
+  }
+  const request = { pathname };
+  loading = request;
+  try {
+    const response = await fetch("/api/me", { cache: "no-store" });
+    const next = parseAccount(response.ok ? await response.json() : null);
+    // A newer page asked since; its answer counts.
+    if (loading === request) {
+      rememberAccountHint(next !== null);
+      publish(next);
+    }
+  } catch {
+    if (loading === request) {
+      publish(null);
+    }
+  } finally {
+    if (loading === request) {
+      loading = null;
+    }
+  }
+}
+
+function readAccount() {
+  return account;
+}
+
+function readUnknown() {
+  return undefined;
+}
+
 // Loaded after hydration so static pages stay static and cacheable. Undefined while loading,
 // null for guests.
 export function useAccountSummary() {
   const pathname = usePathname();
-  const [account, setAccount] = useState<AccountSummary | null | undefined>(undefined);
+  const current = useSyncExternalStore(subscribe, readAccount, readUnknown);
 
   useEffect(() => {
-    const controller = new AbortController();
-    fetch("/api/me", { cache: "no-store", signal: controller.signal })
-      .then((response) => (response.ok ? response.json() : null))
-      .then((data: unknown) => {
-        const next = parseAccount(data);
-        rememberAccountHint(next !== null);
-        setAccount(next);
-      })
-      .catch(() => {
-        if (!controller.signal.aborted) {
-          setAccount(null);
-        }
-      });
-    return () => controller.abort();
+    void refreshAccount(pathname);
   }, [pathname]);
 
-  return account;
+  return current;
 }

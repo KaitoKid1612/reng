@@ -20,7 +20,7 @@ import { getProgressSummary, getQuestionKindStats } from "@/lib/server/learner";
 import { weakestKind } from "@/lib/question-kinds";
 import { buildStudyCalendar } from "@/lib/study-calendar";
 import { formatStudyDateTime } from "@/lib/study-days";
-import { describeStreak, STREAK_MILESTONES } from "@/lib/study-streak";
+import { describeStudyCard, STREAK_MILESTONES } from "@/lib/study-streak";
 import { weeklyScores } from "@/lib/weekly-scores";
 
 import type { JlptHistoryEntry } from "@/lib/jlpt-history";
@@ -124,6 +124,25 @@ export default async function ProgressPage() {
         ]}
       >
         <PageTabPanel id="tong-quan">
+          <section className="section-block" aria-labelledby="streak-progress">
+            <h2 id="streak-progress">Chuỗi ngày học</h2>
+            <div className="streak-section">
+              <div>
+                <StreakCard card={describeStudyCard(summary.activity, now)} headingLevel="h3" />
+                <ul className="milestone-list" aria-label="Mốc của chuỗi hiện tại">
+                  {STREAK_MILESTONES.map((milestone) => (
+                    <li key={milestone} data-reached={summary.streak >= milestone}>
+                      {milestone} ngày
+                      <span className="visually-hidden">
+                        {summary.streak >= milestone ? ", đã đạt" : ", chưa đạt"}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <StudyCalendarGrid calendar={calendar} />
+            </div>
+          </section>
           <div className="stat-tiles">
             <div className="stat-tile">
               <strong>{calendar.activeDays}</strong>
@@ -148,28 +167,6 @@ export default async function ProgressPage() {
           {boards.map((board) => (
             <WeeklyBoardCard key={board.teacherId} board={board} />
           ))}
-          <section className="section-block" aria-labelledby="streak-progress">
-            <h2 id="streak-progress">Chuỗi ngày học</h2>
-            <div className="streak-section">
-              <div>
-                <StreakCard
-                  streak={describeStreak(summary.streak, summary.hasStudiedToday)}
-                  headingLevel="h3"
-                />
-                <ul className="milestone-list" aria-label="Mốc của chuỗi hiện tại">
-                  {STREAK_MILESTONES.map((milestone) => (
-                    <li key={milestone} data-reached={summary.streak >= milestone}>
-                      {milestone} ngày
-                      <span className="visually-hidden">
-                        {summary.streak >= milestone ? ", đã đạt" : ", chưa đạt"}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <StudyCalendarGrid calendar={calendar} />
-            </div>
-          </section>
           <section className="section-block" aria-labelledby="card-progress">
             <h2 id="card-progress">Thẻ ôn tập</h2>
             <p>

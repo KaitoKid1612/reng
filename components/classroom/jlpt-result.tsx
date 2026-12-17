@@ -1,3 +1,4 @@
+import { StudyStamp } from "@/components/ui/study-stamp";
 import {
   describeJlptStructureGap,
   estimateJlptScore,
@@ -42,6 +43,7 @@ export function JlptResult({ level, items, meta, change = null, listeningHref }:
       {estimate ? (
         <div className="form-card jlpt-report">
           <div className="jlpt-report-total">
+            {estimate.isPassing && <StudyStamp />}
             <p className="jlpt-total">
               <strong>{estimate.total}</strong>
               <span>/180 điểm (ước tính)</span>

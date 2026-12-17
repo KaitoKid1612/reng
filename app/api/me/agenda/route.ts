@@ -1,10 +1,9 @@
-import { toTodayRows } from "@/lib/learner-today";
+import { focusTodayItems, toTodayRows } from "@/lib/learner-today";
 import { authorizeRead, errorResponse, jsonResponse } from "@/lib/server/api";
 import { getLearnerAgenda, getStudyActivity } from "@/lib/server/learner";
 import { planLearnerToday } from "@/lib/server/learner-today";
 import { getTeacherToday } from "@/lib/server/teacher-today";
-import { countStudyStreak, toStudyDay } from "@/lib/study-days";
-import { describeStreak } from "@/lib/study-streak";
+import { describeStudyCard } from "@/lib/study-streak";
 
 export async function GET() {
   const auth = await authorizeRead();
@@ -20,20 +19,16 @@ export async function GET() {
       account.role === "teacher" ? getTeacherToday(account.id, now) : null,
       getStudyActivity(account.id, now),
     ]);
-    const today = toStudyDay(now);
-    const streak = describeStreak(
-      countStudyStreak(activity, now),
-      activity.some((instant) => toStudyDay(instant) === today),
-    );
-    const { plan } = await planLearnerToday(agenda, now);
+    const card = describeStudyCard(activity, now);
+    const plan = planLearnerToday(agenda, now);
     return jsonResponse({
       agenda: {
-        rows: toTodayRows(plan.items, now, agenda.classes.length > 1),
+        rows: toTodayRows(focusTodayItems(plan.items, now), now, agenda.classes.length > 1),
         moreAssignmentCount: plan.moreAssignmentCount,
       },
       teaching,
-      // Someone who studies in no class and has no streak gets no streak card.
-      streak: agenda.classes.length > 0 || streak.days > 0 ? streak : null,
+      // Someone who studies in no class and has no streak gets no stamp card.
+      streak: agenda.classes.length > 0 || card.days > 0 ? card : null,
     });
   } catch (error) {
     return errorResponse(error);

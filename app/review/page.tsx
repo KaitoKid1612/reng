@@ -4,7 +4,7 @@ import { ReviewSession } from "@/components/review/review-session";
 import { requireStudent } from "@/lib/server/account";
 import { getStudyActivity } from "@/lib/server/learner";
 import { listDueCards, MAX_SESSION_CARDS } from "@/lib/server/reviews";
-import { countStudyStreak, toStudyDay } from "@/lib/study-days";
+import { describeStudyCard } from "@/lib/study-streak";
 
 import type { Metadata } from "next";
 
@@ -19,7 +19,6 @@ export default async function ReviewPage() {
   ]);
   const cards = dueCards.slice(0, MAX_SESSION_CARDS);
   const hasMore = dueCards.length > MAX_SESSION_CARDS;
-  const today = toStudyDay(now);
   return (
     <div className="narrow-page">
       <h1>Ôn tập hôm nay</h1>
@@ -31,8 +30,7 @@ export default async function ReviewPage() {
       {cards.length ? (
         <ReviewSession
           cards={cards}
-          streak={countStudyStreak(activity, now)}
-          hasStudiedToday={activity.some((instant) => toStudyDay(instant) === today)}
+          studyCard={describeStudyCard(activity, now)}
           hasMore={hasMore}
         />
       ) : (

@@ -41,6 +41,12 @@ const homeSchema = z.object({
       hasStudiedToday: z.boolean(),
       previousMilestone: z.number().int().nonnegative(),
       nextMilestone: z.number().int().positive().nullable(),
+      week: z.array(
+        z.object({
+          day: z.string(),
+          state: z.enum(["studied", "missed", "today", "future"]),
+        }),
+      ),
     })
     .nullable()
     .optional(),
@@ -49,17 +55,28 @@ const homeSchema = z.object({
 export type HomeData = z.infer<typeof homeSchema>;
 type Agenda = NonNullable<HomeData["agenda"]>;
 
+let lastHome: HomeData | undefined;
+
+/** Called when the browser turns out to be signed out, so the next person never sees this day. */
+export function forgetHomeAgenda() {
+  lastHome = undefined;
+}
+
 const EMPTY_HOME: HomeData = { agenda: null, teaching: null, streak: null };
 
 // Today's plan for the signed-in start page; undefined while it loads.
 export function useHomeAgenda() {
-  const [data, setData] = useState<HomeData | undefined>(undefined);
+  // Coming back to the page shows the last day at once while the new one loads.
+  const [data, setData] = useState<HomeData | undefined>(lastHome);
 
   useEffect(() => {
     const controller = new AbortController();
     fetch("/api/me/agenda", { cache: "no-store", signal: controller.signal })
       .then((response) => (response.ok ? response.json() : EMPTY_HOME))
-      .then((body: unknown) => setData(homeSchema.parse(body)))
+      .then((body: unknown) => {
+        lastHome = homeSchema.parse(body);
+        setData(lastHome);
+      })
       .catch(() => {
         if (!controller.signal.aborted) {
           setData(EMPTY_HOME);
@@ -73,11 +90,13 @@ export function useHomeAgenda() {
 
 interface HomeAgendaProps {
   agenda: Agenda | null;
+  // Off for a teacher, whose teaching leads the page.
+  isLead: boolean;
 }
 
 // Signed-in learners see today's plan above the shortcuts; people with nothing to do today see no
 // panel.
-export function HomeAgenda({ agenda }: HomeAgendaProps) {
+export function HomeAgenda({ agenda, isLead }: HomeAgendaProps) {
   if (!agenda?.rows.length) {
     return null;
   }
@@ -86,7 +105,7 @@ export function HomeAgenda({ agenda }: HomeAgendaProps) {
   return (
     <section className="today-plan" aria-labelledby="agenda-title">
       <h2 id="agenda-title">Hôm nay học gì</h2>
-      <TodayRows rows={rows} />
+      <TodayRows rows={rows} emphasizeFirstAction={isLead} />
       <p className="small today-more">
         <Link href="/classes">
           {hidden > 0 ? `Xem thêm ${hidden} việc ở Lớp của tôi` : "Mở Lớp của tôi"}

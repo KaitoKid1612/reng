@@ -31,6 +31,9 @@ interface PagedListProps {
   // The item whose page shows first, e.g. the lesson to study next.
   startKey?: string;
   ordered?: boolean;
+  // Leaves the items off the page out of the document: for a private list that can reach hundreds
+  // of cards, where neither a search engine nor a link to an item needs them.
+  rendersShownOnly?: boolean;
   className?: string;
 }
 
@@ -46,6 +49,7 @@ export function PagedList({
   searchLabel,
   startKey,
   ordered = false,
+  rendersShownOnly = false,
   className = "item-list",
 }: PagedListProps) {
   const List = ordered ? "ol" : "ul";
@@ -103,7 +107,7 @@ export function PagedList({
         </p>
       )}
       <List className={className}>
-        {items.map((item) => (
+        {(rendersShownOnly ? items.filter((item) => shown.has(item.key)) : items).map((item) => (
           <li
             key={item.key}
             id={item.id}

@@ -102,7 +102,16 @@ test("teachers can reach teaching and learning directly from the header", async 
   );
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto("/");
-  await expect(page.locator(".site-header .header-shortcut")).toHaveText("Giảng dạy");
+  // The daily pages sit in the bar at the bottom, so the header needs no shortcut.
+  await expect(page.locator(".site-header .header-shortcut")).toHaveCount(0);
+  const bar = page.getByRole("navigation", { name: "Điều hướng nhanh" });
+  await expect(bar.getByRole("link", { name: "Giảng dạy", exact: true })).toBeVisible();
+  await expect(bar.getByRole("link", { name: "Hôm nay", exact: true })).toHaveAttribute(
+    "aria-current",
+    "page",
+  );
+  const barBox = await bar.boundingBox();
+  expect((barBox?.y ?? 0) + (barBox?.height ?? 0)).toBe(800);
   // A Japanese class brings the JLPT countdown, one short line under the folded header.
   const countdown = page.locator(".site-header .jlpt-countdown");
   await expect(countdown).toContainText(/Còn \d+ ngày|Hôm nay thi JLPT/);

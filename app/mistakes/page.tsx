@@ -91,6 +91,7 @@ export default async function MistakesPage({ searchParams }: MistakesPageProps) 
             key={onlyDue ? "due" : "all"}
             className="mistake-groups"
             pageSize={GROUPS_PER_PAGE}
+            rendersShownOnly
             unit="bài"
             searchLabel="Tìm theo tên bài, câu hỏi hoặc đáp án"
             items={groups.map((group, index) => ({
@@ -116,6 +117,7 @@ export default async function MistakesPage({ searchParams }: MistakesPageProps) 
                   <PagedList
                     className="mistake-cards"
                     pageSize={MISTAKES_PER_PAGE}
+                    rendersShownOnly
                     unit="câu"
                     items={group.entries.map((entry) => ({
                       key: entry.view.id,
@@ -193,6 +195,7 @@ export default async function MistakesPage({ searchParams }: MistakesPageProps) 
           <summary>Đã thuộc ({resolved.length})</summary>
           <PagedList
             pageSize={GROUPS_PER_PAGE}
+            rendersShownOnly
             unit="câu"
             items={resolved.map((entry) => ({
               key: `${entry.assignmentId}:${entry.view.id}`,

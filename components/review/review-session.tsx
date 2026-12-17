@@ -16,8 +16,9 @@ import { Celebration } from "@/components/ui/score-ring";
 import { answerLang } from "@/lib/assignment";
 import { REVIEW_RATINGS } from "@/lib/review-ratings";
 import { isBlankAnswer } from "@/lib/grading/raw-answer";
-import { describeStreak, STREAK_MILESTONES } from "@/lib/study-streak";
+import { stampToday, STREAK_MILESTONES } from "@/lib/study-streak";
 
+import type { StudyCard } from "@/lib/study-streak";
 import type { ReviewRequest } from "@/components/review/review-request";
 import type { RawAnswer } from "@/lib/grading/raw-answer";
 import type { ReviewRating } from "@/lib/review-ratings";
@@ -25,8 +26,8 @@ import type { ReviewCard } from "@/lib/server/reviews";
 
 interface ReviewSessionProps {
   cards: ReviewCard[];
-  streak: number;
-  hasStudiedToday: boolean;
+  /** The learner's week before this session. */
+  studyCard: StudyCard;
   // More cards were due than one session takes; the finish screen offers the next session.
   hasMore: boolean;
 }
@@ -69,7 +70,7 @@ function cardSourceLabel(card: ReviewCard) {
   return card.kind === "kanji" ? card.deckTitle : `Sổ lỗi: ${card.assignmentTitle}`;
 }
 
-export function ReviewSession({ cards, streak, hasStudiedToday, hasMore }: ReviewSessionProps) {
+export function ReviewSession({ cards, studyCard, hasMore }: ReviewSessionProps) {
   const [index, setIndex] = useState(0);
   const [isFlipped, setIsFlipped] = useState(false);
   const [answer, setAnswer] = useState<RawAnswer | undefined>(undefined);
@@ -239,10 +240,10 @@ export function ReviewSession({ cards, streak, hasStudiedToday, hasMore }: Revie
 
   if (!card) {
     // The first study of the day adds today to the streak, which may reach a milestone.
-    const extendsStreak = reviewedCount > 0 && !hasStudiedToday;
-    const finalStreak = extendsStreak ? streak + 1 : streak;
+    const extendsStreak = reviewedCount > 0 && !studyCard.hasStudiedToday;
+    const finalCard = extendsStreak ? stampToday(studyCard) : studyCard;
     const reachedMilestone =
-      extendsStreak && STREAK_MILESTONES.some((milestone) => milestone === finalStreak);
+      extendsStreak && STREAK_MILESTONES.some((milestone) => milestone === finalCard.days);
     return (
       <div className="form-card review-done" role="status">
         <h2>{hasMore ? "Xong phiên ôn này" : "Xong phiên ôn hôm nay"}</h2>
@@ -272,13 +273,10 @@ export function ReviewSession({ cards, streak, hasStudiedToday, hasMore }: Revie
         {reachedMilestone && (
           <p className="milestone-banner">
             <Celebration />
-            Mốc mới: {finalStreak} ngày học liên tiếp!
+            Mốc mới: {finalCard.days} ngày học liên tiếp!
           </p>
         )}
-        <StreakCard
-          streak={describeStreak(finalStreak, reviewedCount > 0 || hasStudiedToday)}
-          headingLevel="h3"
-        />
+        <StreakCard card={finalCard} headingLevel="h3" />
         <div className="button-row">
           {hasMore && (
             // A full load reads the next due cards; the cards of this session are done.

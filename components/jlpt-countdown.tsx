@@ -1,15 +1,11 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 
+import { HIDDEN_KEY, JLPT_ATTRIBUTE, SHOWN_KEY } from "@/lib/jlpt-countdown-hint";
 import { findNextJlptSession } from "@/lib/jlpt-sessions";
 import { formatStudyDay, toStudyDay } from "@/lib/study-days";
 
-// Holds the session date the person hid the bar for, so it comes back for the next session.
-const HIDDEN_KEY = "reng-jlpt-countdown-hidden";
-// Set while the signed-in account has a Japanese class, so the bar shows as the next page loads
-// instead of after the account does.
-const SHOWN_KEY = "reng-jlpt-countdown-shown";
 const CHANGE_EVENT = "reng-jlpt-countdown-change";
 const MINUTE_MS = 60 * 1000;
 
@@ -82,12 +78,17 @@ export function JlptCountdown() {
   const today = useSyncExternalStore(subscribe, readToday, readNothing);
   const hiddenSession = useSyncExternalStore(subscribe, readHiddenSession, readNothing);
   const isShown = useSyncExternalStore(subscribe, readShown, readNotShown);
-  if (!today || !isShown) {
-    return null;
-  }
-  const session = findNextJlptSession(new Date(`${today}T12:00:00+07:00`));
-  if (!session || hiddenSession === session.date) {
-    return null;
+  const next = today && isShown ? findNextJlptSession(new Date(`${today}T12:00:00+07:00`)) : null;
+  const session = next && hiddenSession !== next.date ? next : null;
+  const isVisible = session !== null;
+
+  // Takes over the room the head script kept for the bar before the first paint.
+  useEffect(() => {
+    document.documentElement.toggleAttribute(JLPT_ATTRIBUTE, isVisible);
+  }, [isVisible]);
+
+  if (!session) {
+    return <div className="jlpt-countdown-room" />;
   }
 
   const hide = () => {

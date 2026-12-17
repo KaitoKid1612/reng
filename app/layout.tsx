@@ -14,8 +14,10 @@ import { SiteHeader } from "@/components/site-header";
 import { AudioProvider } from "@/components/audio-provider";
 import { FocusKeeper } from "@/components/focus-keeper";
 import { HeadScript } from "@/components/head-script";
+import { Toaster } from "@/components/ui/toaster";
 import { ACCOUNT_HINT_SCRIPT } from "@/lib/account-hint";
 import { audioManifest } from "@/lib/data";
+import { JLPT_COUNTDOWN_SCRIPT } from "@/lib/jlpt-countdown-hint";
 import { getSiteUrl, SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE } from "@/lib/site";
 import { THEME_SCRIPT } from "@/lib/theme";
 
@@ -42,11 +44,12 @@ interface RootLayoutProps {
 
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
-    // The account hint and theme scripts set data attributes on <html> before hydration.
+    // The account hint, countdown and theme scripts set data attributes on <html> before hydration.
     <html lang="vi" suppressHydrationWarning>
       <head>
         {/* Inline so it runs while the HTML is parsed, before the first paint. */}
         <HeadScript code={ACCOUNT_HINT_SCRIPT} />
+        <HeadScript code={JLPT_COUNTDOWN_SCRIPT} />
         <HeadScript code={THEME_SCRIPT} />
       </head>
       <body>
@@ -72,6 +75,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
             </nav>
           </div>
         </footer>
+        <Toaster />
         <FocusKeeper />
       </body>
     </html>
