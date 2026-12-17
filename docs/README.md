@@ -96,6 +96,7 @@ Mới nhất ở trên. Mỗi báo cáo ghi trạng thái lúc viết; phần "c
 
 ### 17/12/2026
 
+- Rà soát giao diện web và điện thoại, mọi trang và vai trò: [kết quả](testing/ui-review-2026-12-17.md).
 - Sửa, xóa bài đã giao, trang quản trị, trang chính mới và tốc độ: [số đo trước/sau, kiểm chứng](testing/manage-and-engage-2026-12-17.md).
 - Trang ngắn lại bằng tab, danh sách chia trang và ô tìm: [số đo trước/sau, lỗi đã sửa](testing/shorter-pages-2026-12-17.md).
 

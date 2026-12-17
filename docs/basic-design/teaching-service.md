@@ -487,6 +487,7 @@ Câu hỏi, mốc đạt, số lượt của bài đã giao không sửa đượ
 
 **Quản trị viên:** thanh mục Tổng quan, Giáo viên, Lớp học, Bài tập, Tài khoản, Nhật ký ở mọi trang quản trị.
 
+- Nhật ký: 100 thao tác gần nhất, 12 dòng một trang, tìm theo người, thao tác hoặc tên.
 - Ô tìm không phân biệt dấu, khớp từng từ; bộ lọc và số trang nằm trong địa chỉ nên nút Quay lại giữ đúng kết quả.
 - Lớp: đổi tên, lưu trữ, mở lại, đưa học viên ra khỏi lớp (điểm vẫn giữ), sửa hoặc xóa bài của lớp.
 - Bài tập: mọi bài của mọi lớp, kể cả Thùng rác.

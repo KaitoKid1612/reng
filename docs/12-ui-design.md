@@ -90,6 +90,16 @@ Mục tiêu: mở app là biết ngay làm gì, và có lý do quay lại ngày 
 - **Chuyển động**: chỉ dấu ở trang kết quả đóng xuống một lần; tắt khi người dùng chọn giảm chuyển động.
 - **Hộp thoại** (`Dialog`) cho một việc ngắn trên một dòng của danh sách, thay cho form mở bung làm danh sách nhảy. **Toast** báo kết quả khi dòng đó đã đổi hoặc biến mất; có cách hoàn tác thì để ngay trong toast. Nút xóa dùng `danger-ghost`, nút xác nhận xóa dùng `danger`.
 
+## Dùng bằng ngón tay (17/12/2026)
+
+- Nút và liên kết đứng riêng cao ít nhất 40px trên điện thoại (`app/styles/shell.css`); liên kết nằm trong câu văn không tính.
+- Việc chính của màn hình phải thấy được ở 390 × 664, phần iPhone còn lại giữa hai thanh của trình duyệt. Nút của flashcard (`.flashcard-actions`) và học kanji dính mép dưới; thẻ vừa lật bị che thì tự cuộn lên. Bấm **Bắt đầu làm bài** thì câu đầu tiên tự lên màn hình (`attempt-started.ts`); mở lại bài đang làm thì giữ nguyên vị trí.
+- Thanh dưới đáy có tối đa năm mục. Quản trị viên có mục **Quản trị** thay cho Tiến độ (học viên) hoặc Tự học (giáo viên); mục bị thay vẫn ở Đi tới trên trang chủ (`listBottomNavItems`).
+- Hàng công cụ tự học là một dòng trượt ngang trên điện thoại.
+- Furigana không nhỏ hơn 11px; slide giữ tỉ lệ một nửa vì cả slide co giãn cùng nhau.
+- Trang trống luôn nói khi nào có nội dung và đưa một nút đi tiếp (`.empty-state`).
+- Không trang nào được rộng hơn màn hình từ 320px.
+
 ## Trang dài, nhiều chữ (26/11/2026, 17/12/2026)
 
 Quy tắc từ 17/12/2026, áp dụng cho trang mới và trang sửa lại:
