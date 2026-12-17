@@ -2,6 +2,11 @@
 
 Những thay đổi chính theo ngày, mới nhất ở trên. Báo cáo kiểm thử và rà soát đầy đủ ở [mục lục tài liệu](README.md#báo-cáo-kiểm-thử-và-rà-soát).
 
+### 17/12/2026
+
+- **Trang ngắn lại, tìm bài bằng ô tìm kiếm:** trang lớp, Giao bài, Tiến độ, Tạo bài mới, Hướng dẫn và trang đọc bài chia tab; danh sách bài học, bài giao, sổ lỗi, từ vựng, kanji chia trang và có ô tìm không cần gõ dấu. Trang Bài học trên điện thoại còn 3,6 màn hình (trước 27), trang đọc bài N3 còn 3,9 (trước 35). Chi tiết ở [báo cáo](testing/shorter-pages-2026-12-17.md).
+- **Bớt chữ lặp:** Lớp của tôi không liệt kê hai lần một bài tập; Hướng dẫn và trang Sửa lỗi hiển thị bỏ các đoạn giải thích trùng.
+
 ### 11/12/2026
 
 - **Rà soát toàn dự án và sửa:**

@@ -94,6 +94,10 @@ Luồng soạn bài được chốt: giáo viên tự soạn theo mẫu, bắt �
 
 Mới nhất ở trên. Mỗi báo cáo ghi trạng thái lúc viết; phần "còn lại" của báo cáo cũ có thể đã được làm ở báo cáo sau.
 
+### 17/12/2026
+
+- Trang ngắn lại bằng tab, danh sách chia trang và ô tìm: [số đo trước/sau, lỗi đã sửa](testing/shorter-pages-2026-12-17.md).
+
 ### 07/12/2026
 
 - Học Kanji theo bộ thủ và xem màu từng thành phần trên thẻ: [thiết kế chi tiết](detail-design/kanji-learning.md), [kiểm thử](testing/kanji-radical-learning-2026-12-09.md).
