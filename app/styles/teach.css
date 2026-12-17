@@ -349,3 +349,14 @@
   color: var(--wrong);
   font-weight: 600;
 }
+
+/* One learner, seen by the teacher: the totals, then the tabs, then one assignment's answers. */
+.student-report {
+  margin-bottom: 16px;
+}
+.paged-list + .student-assignment {
+  margin-top: 24px;
+}
+.student-assignment .filter-pills {
+  margin-top: 12px;
+}

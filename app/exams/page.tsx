@@ -212,7 +212,24 @@ export default async function ExamsPage({ searchParams }: ExamsPageProps) {
           {ERRORS[error] ?? ERRORS.failed}
         </p>
       )}
-      {!classes.length && <p className="notice-panel">Chưa có đề nào.</p>}
+      {!classes.length && (
+        <div className="empty-state">
+          <h2>Chưa có đề nào</h2>
+          <p>
+            {isTeacher
+              ? "Tạo một lớp tiếng Nhật, kể cả lớp tự học cho riêng bạn, để mở các đề có sẵn của Reng."
+              : "Đề hiện ở đây khi giáo viên mở cho lớp tiếng Nhật của bạn."}
+          </p>
+          <div className="button-row">
+            <Link href={isTeacher ? "/teach/classes" : "/classes"} className={buttonVariants()}>
+              {isTeacher ? "Tạo lớp" : "Xem lớp của tôi"}
+            </Link>
+            <Link href="/self-study" className={buttonVariants({ variant: "outline" })}>
+              Luyện kanji, từ vựng
+            </Link>
+          </div>
+        </div>
+      )}
       {classes.map((item) => (
         <section
           key={item.classId}

@@ -414,7 +414,7 @@ export default async function ClassPage({ params }: ClassPageProps) {
         </PageTabPanel>
       </PageTabs>
       {!view.classRow.self_study && (
-        <section className="section-block" aria-label="Rời lớp">
+        <section className="section-block section-end" aria-label="Rời lớp">
           <LeaveClassButton classId={view.classRow.id} />
         </section>
       )}

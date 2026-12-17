@@ -506,7 +506,35 @@ html[data-jlpt-countdown] .jlpt-countdown-room {
 }
 /* A text-only action starts where the title does, not a button's padding further in. */
 @media (max-width: 600px) {
-  .page-heading .button-row > .button-ghost:first-child {
-    margin-left: -20px;
+  .page-heading .button-ghost,
+  .section-end > .button-ghost {
+    padding-inline: 4px;
+    margin-left: -4px;
+  }
+}
+/* Links and small controls that read as text still take a thumb on a phone. */
+@media (max-width: 600px) {
+  .footer-links a,
+  .form-link,
+  .list-action,
+  .exam-row-print,
+  .item-list > li > a:not(.button),
+  .kanji-games a,
+  .kanji-group-learn,
+  .kanji-group-practice,
+  .kanji-group-cards,
+  :where(.item-actions, .item-list .button-row, .exam-library-actions) > a:not(.button) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+  }
+  .kanji-more summary,
+  .kanji-group-picker summary,
+  .mistake-card summary {
+    padding-block: 8px;
+  }
+  .practice-top-end .sound-toggle {
+    width: 40px;
+    height: 40px;
   }
 }

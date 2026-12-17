@@ -1374,6 +1374,12 @@
   .kanji-level-actions .button-row {
     justify-content: flex-start;
   }
+  .kanji-games {
+    gap: 0 16px;
+  }
+  .kanji-games span {
+    display: none;
+  }
 }
 
 .kanji-study-parts {

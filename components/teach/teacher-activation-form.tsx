@@ -17,7 +17,7 @@ export function TeacherActivationForm({ requiresApproval }: TeacherActivationFor
   }
   return (
     <form action={action} className="form-card">
-      <label className="choice-label">
+      <label className="choice-label choice-label-long">
         <input name="acceptTerms" type="checkbox" required />
         Tôi chịu trách nhiệm kiểm tra chuyên môn và đáp án, có quyền sử dụng tài liệu tải lên và chỉ
         chia sẻ trong phạm vi được phép.

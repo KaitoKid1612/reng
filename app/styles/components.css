@@ -208,6 +208,16 @@
   background: var(--surface);
   text-align: center;
 }
+.empty-state h2 {
+  margin-bottom: 4px;
+}
+.empty-state > p {
+  max-width: 52ch;
+  margin-inline: auto;
+}
+.empty-state .button-row {
+  justify-content: center;
+}
 .empty-state-title {
   margin-bottom: 4px;
   font-weight: 600;
@@ -390,4 +400,18 @@
   bottom: 10%;
   left: 50%;
   border-left: 1px dashed var(--grid);
+}
+
+/* A group of fields in a card: its name is the card's first line, not a label across the border. */
+fieldset.form-card > legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 12px;
+}
+fieldset.form-card > legend + * {
+  clear: both;
+}
+/* A short introduction keeps its distance from the form it leads to. */
+:where(p) + :where(.form-card) {
+  margin-top: 20px;
 }

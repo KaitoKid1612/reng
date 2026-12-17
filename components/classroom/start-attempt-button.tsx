@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
+import { markAttemptStarted } from "@/components/classroom/attempt-started";
 import { Button } from "@/components/ui/button";
 
 interface StartAttemptButtonProps {
@@ -38,6 +39,7 @@ export function StartAttemptButton({
         method: "POST",
       });
       if (response.ok) {
+        markAttemptStarted(assignmentId);
         router.refresh();
         return;
       }

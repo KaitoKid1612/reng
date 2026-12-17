@@ -301,7 +301,7 @@
 /* New lesson (/teach/lessons/new): starter lessons as a grid of cards. */
 .starter-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
   gap: 16px;
   margin: 16px 0 0;
   padding: 0;

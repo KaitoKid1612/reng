@@ -141,6 +141,8 @@ test("a teacher writes matching questions and a learner pairs them on a phone", 
     await student.waitForURL(`**/classes/${classId}`);
     await student.getByRole("link", { name: practiceTitle, exact: true }).click();
     await student.getByRole("button", { name: "Bắt đầu làm bài", exact: true }).click();
+    // On a phone the first question comes up on its own after the press.
+    await expect(student.locator(".question-card").first()).toBeInViewport({ ratio: 0.5 });
     const card = student.locator(".question-card").filter({ hasText: PROMPT });
     await expect(card.getByRole("list", { name: "Các mục để ghép" }).locator("li")).toHaveCount(3);
     // Choosing an item another row already has moves it to the new row.

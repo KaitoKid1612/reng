@@ -565,9 +565,14 @@ body:has(.presenter-view) .site-footer {
 ruby {
   ruby-position: over;
 }
+/* Half the text, but never too small to read; a slide scales as a whole, so it keeps the half. */
 rt {
-  font-size: 0.5em;
+  font-size: max(0.5em, 11px);
   font-weight: 400;
+}
+[class^="slide-"] rt,
+.presenter-preview rt {
+  font-size: 0.5em;
 }
 
 /* Japanese conversation (会話) and table/drill (練習) slides; two classes outrank the v2 rules. */

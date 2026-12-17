@@ -239,6 +239,27 @@ test("learners switch to the radical view, open one radical, see N5 kanji it sha
   await expect(page.locator(".phonetic-families > li")).toHaveCount(10);
 });
 
+test("on a phone the flashcard buttons stay on screen and never cover the turned card", async ({
+  page,
+}) => {
+  // What an iPhone shows between the browser's own bars.
+  await page.setViewportSize({ width: 390, height: 664 });
+  await page.goto("/jlpt-kanji/n5/cards");
+  const flip = page.getByRole("button", { name: "Lật thẻ" });
+  await expect(flip).toBeInViewport({ ratio: 1 });
+  await flip.click();
+  const card = page.locator(".flashcard");
+  await expect(card).toContainText("NHẤT");
+  await expect(page.getByRole("button", { name: "Thẻ sau" })).toBeInViewport({ ratio: 1 });
+  await expect
+    .poll(async () => {
+      const face = await card.boundingBox();
+      const actions = await page.locator(".flashcard-actions").boundingBox();
+      return face && actions ? face.y >= 0 && face.y + face.height <= actions.y + 1 : false;
+    })
+    .toBe(true);
+});
+
 test("a guest turns the N4 kanji flashcards of one group from the kanji page", async ({ page }) => {
   await page.goto("/jlpt-kanji/n4");
   await page

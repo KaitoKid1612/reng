@@ -79,6 +79,7 @@ test("an admin approves, tracks and suspends rented teachers; others cannot open
       admin.page.getByRole("status").filter({ hasText: `Đã duyệt ${applicantName}.` }),
     ).toBeInViewport();
     await expect(row.getByText("Đang dạy", { exact: true })).toBeVisible();
+    await row.getByText(/^Hạn thuê và ghi chú/).click();
     await row.getByLabel(`Hạn thuê của ${applicantName}`).fill("2026-01-31");
     await row.getByLabel(`Ghi chú của ${applicantName}`).fill("Đã chuyển khoản tháng 1");
     await row.getByRole("button", { name: "Lưu", exact: true }).click();

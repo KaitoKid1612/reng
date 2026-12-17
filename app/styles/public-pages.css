@@ -96,6 +96,34 @@
   font-weight: 600;
   text-decoration: none;
 }
+/* On a phone the tools are one row that scrolls sideways, tall enough for a thumb. */
+@media (max-width: 600px) {
+  .subject-nav {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    margin: -16px 0 12px;
+  }
+  .subject-nav ul {
+    position: relative;
+    flex-wrap: nowrap;
+    gap: 20px;
+    margin-inline: -16px;
+    padding-inline: 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    mask-image: linear-gradient(to right, transparent, #000 16px calc(100% - 32px), transparent);
+  }
+  .subject-nav ul::-webkit-scrollbar {
+    display: none;
+  }
+  .subject-nav ul a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 15px;
+  }
+}
 .study-subject {
   padding: 32px 0;
   border-top: 1px solid var(--border);

@@ -28,14 +28,14 @@ export async function generateMetadata({ params }: AssignmentFixPageProps): Prom
   const { id } = await params;
   const account = await getCurrentAccount();
   if (account?.role !== "teacher") {
-    return { title: "Sửa lỗi hiển thị" };
+    return { title: "Câu hỏi của bài đã giao" };
   }
   try {
     return {
-      title: `Sửa lỗi hiển thị: ${(await loadAssignment(account.id, id)).assignment.title}`,
+      title: `Câu hỏi: ${(await loadAssignment(account.id, id)).assignment.title}`,
     };
   } catch {
-    return { title: "Sửa lỗi hiển thị" };
+    return { title: "Câu hỏi của bài đã giao" };
   }
 }
 
@@ -87,7 +87,7 @@ export default async function AssignmentFixPage({ params }: AssignmentFixPagePro
       <p className="muted">
         <Link href={`/teach/classes/${assignment.classId}`}>{className}</Link>
       </p>
-      <h1>Sửa lỗi hiển thị: {assignment.title}</h1>
+      <h1>Câu hỏi: {assignment.title}</h1>
       <p className="item-meta">
         {describeAssignmentKind(assignment)}, {inSentence(describeDue(assignment.dueAt))},{" "}
         {questions.length} câu

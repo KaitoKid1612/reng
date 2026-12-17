@@ -469,7 +469,7 @@ export function AssignmentForm({
           </p>
           <p>
             Sau khi giao, câu hỏi, đáp án và điều kiện không đổi được; câu chữ và furigana của đề
-            vẫn sửa được ở trang Sửa lỗi hiển thị. Muốn đổi thêm, đóng bài rồi giao bài mới.
+            vẫn sửa được ở Xem câu hỏi. Muốn đổi thêm, đóng bài rồi giao bài mới.
           </p>
           <div className="button-row">
             <Button onClick={handlePublish} disabled={isPending}>

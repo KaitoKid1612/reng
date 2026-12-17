@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 
+import { takeAttemptStarted } from "@/components/classroom/attempt-started";
 import { AnswerFeedback } from "@/components/classroom/answer-feedback";
 import { readAttemptView, saveAttemptView } from "@/components/classroom/attempt-view";
 import { playFeedbackSound } from "@/components/feedback-sound";
@@ -47,7 +48,10 @@ import type { AssignmentMode, AttemptDraft, AttemptItem } from "@/lib/assignment
 import type { RawAnswer } from "@/lib/grading/raw-answer";
 import type { KeyboardEvent } from "react";
 
-export interface AttemptRunnerProps {
+export // The widest screen with the phone layout, as in app/styles.
+const PHONE_WIDTH = 600;
+
+interface AttemptRunnerProps {
   userId: string;
   assignmentId: string;
   submissionId: string;
@@ -182,6 +186,7 @@ export function AttemptRunner({
   const nextRef = useRef<HTMLButtonElement>(null);
   const submitTriggerRef = useRef<HTMLButtonElement>(null);
   const sectionTopRef = useRef<HTMLDivElement>(null);
+  const runnerRef = useRef<HTMLDivElement>(null);
   const isReadOnly = READ_ONLY_STATUSES.includes(sync.status) || isSubmitting;
   const blankCount = countBlankAnswers(views, sync.draft);
   const answeredCount = items.length - blankCount;
@@ -193,6 +198,13 @@ export function AttemptRunner({
   const progressDone = openWindow ? shownViews.length - blankToAnswer : answeredCount;
   const confirmLabel = isLastSection ? "Xác nhận nộp" : `Nộp phần ${sectionIndex + 1}`;
   const assignmentPath = `/assignments/${assignmentId}`;
+
+  useEffect(() => {
+    // Where the first question already shows under the heading, the page stays as it is.
+    if (takeAttemptStarted(assignmentId) && window.innerWidth <= PHONE_WIDTH) {
+      runnerRef.current?.scrollIntoView({ block: "start" });
+    }
+  }, [assignmentId]);
 
   // The rendered draft by default; handing in passes the latest one, which already holds the
   // field the blur just finished.
@@ -537,7 +549,7 @@ export function AttemptRunner({
   }
 
   return (
-    <div className="attempt-runner" data-view={view}>
+    <div ref={runnerRef} className="attempt-runner" data-view={view}>
       {sync.notice && <p className="notice-panel">{sync.notice}</p>}
       {sync.status === "conflict" && (
         <div className="notice-panel" role="alert">

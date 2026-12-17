@@ -131,7 +131,7 @@ export default async function StudentDetailPage({ params, searchParams }: Studen
         </div>
         <span className="status-badge status-neutral">{LEARNER_LABELS[detail.report.label]}</span>
       </div>
-      <p>
+      <p className="student-report">
         Đã nộp {detail.report.submittedCount}/{detail.report.assignedCount} bài, điểm trung bình{" "}
         {detail.report.averagePercent === null ? "—" : formatPercent(detail.report.averagePercent)}
         {detail.report.averageListens !== null &&

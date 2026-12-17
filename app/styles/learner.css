@@ -44,6 +44,52 @@
 .flashcard-deck + p {
   margin-top: 16px;
 }
+@media (max-width: 600px) {
+  .flashcard-actions {
+    position: sticky;
+    bottom: 0;
+    margin-inline: -4px;
+    padding: 12px 4px calc(10px + env(safe-area-inset-bottom));
+    background: var(--background);
+  }
+  .flashcard-actions > * {
+    margin-block: 0 8px;
+  }
+  .flashcard-actions > .question-nav-always {
+    margin: 0;
+  }
+  /* Before the card turns, the three buttons share one row and leave the room to the card. */
+  .flashcard-actions[data-flipped="false"] {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+  .flashcard-actions[data-flipped="false"] > * {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+  }
+  .flashcard-actions[data-flipped="false"] > .question-nav-always {
+    display: contents;
+  }
+  .flashcard-actions[data-flipped="false"] .question-nav-always > * {
+    grid-row: 1;
+    padding-inline: 12px;
+  }
+  .flashcard-actions[data-flipped="false"] .question-nav-always > :first-child {
+    grid-column: 1;
+  }
+  .flashcard-actions[data-flipped="false"] .question-nav-always > :last-child {
+    grid-column: 3;
+  }
+  .flashcard-actions > [role="alert"] {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  html:has(.flashcard-actions) {
+    scroll-padding-bottom: 130px;
+  }
+}
 /* The words a kanji card lists once turned; smaller than the meaning, one per line. */
 .flashcard-examples {
   margin: 8px 0 0;
@@ -687,6 +733,10 @@
    learner answered beside the right answer, and the explanation folded away. */
 .mistake-group {
   margin-bottom: 12px;
+}
+/* No frame around the group, so its title lines up with the rest of the page. */
+.mistake-group > summary {
+  padding-inline: 0;
 }
 .mistake-card {
   padding: 14px 0;

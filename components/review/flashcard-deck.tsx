@@ -98,11 +98,18 @@ export function FlashcardDeck({ source, cards, canSchedule }: FlashcardDeckProps
   // "Lật thẻ" leaves the page when the card turns, so focus moves to the back, which a screen
   // reader then reads, instead of falling to the page.
   const sectionRef = useRef<HTMLElement>(null);
+  const actionsRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (isFlipped) {
       sectionRef.current
         ?.querySelector<HTMLElement>(".flashcard-back")
         ?.focus({ preventScroll: true });
+      // On a phone the buttons at the bottom edge would cover a card that starts low on the screen.
+      const actions = actionsRef.current?.getBoundingClientRect();
+      const face = sectionRef.current?.querySelector(".flashcard")?.getBoundingClientRect();
+      if (actions && face && face.bottom > actions.top) {
+        sectionRef.current?.scrollIntoView({ block: "start" });
+      }
     }
   }, [isFlipped]);
 
@@ -193,30 +200,33 @@ export function FlashcardDeck({ source, cards, canSchedule }: FlashcardDeckProps
         <span>{revisions.get(card.vocab.id) ? "Đã có lịch ôn" : "Thẻ mới"}</span>
       </p>
       <VocabCardFace deckId={deckId} vocab={card.vocab} isFlipped={isFlipped} />
-      {!isFlipped && (
-        <Button className="full-width" onClick={() => setIsFlipped(true)}>
-          Lật thẻ
-        </Button>
-      )}
-      {isFlipped && canSchedule && <RatingButtons isDisabled={isSending} onRate={handleRate} />}
-      {isFlipped && !canSchedule && (
-        <p className="small muted">
-          <Link href={signInPath(returnPath)}>Đăng nhập tài khoản học viên</Link> để Reng lưu lịch
-          ôn cho bạn.
-        </p>
-      )}
-      {message && (
-        <p className="error-text" role="alert">
-          {message}
-        </p>
-      )}
-      <div className="question-nav-always">
-        <Button variant="outline" onClick={() => handleMove(-1)}>
-          Thẻ trước
-        </Button>
-        <Button variant="outline" onClick={() => handleMove(1)}>
-          Thẻ sau
-        </Button>
+      {/* On a phone these stay at the bottom edge, so a tall card never pushes them off screen. */}
+      <div ref={actionsRef} className="flashcard-actions" data-flipped={isFlipped}>
+        {!isFlipped && (
+          <Button className="full-width" onClick={() => setIsFlipped(true)}>
+            Lật thẻ
+          </Button>
+        )}
+        {isFlipped && canSchedule && <RatingButtons isDisabled={isSending} onRate={handleRate} />}
+        {isFlipped && !canSchedule && (
+          <p className="small muted">
+            <Link href={signInPath(returnPath)}>Đăng nhập tài khoản học viên</Link> để Reng lưu lịch
+            ôn cho bạn.
+          </p>
+        )}
+        {message && (
+          <p className="error-text" role="alert">
+            {message}
+          </p>
+        )}
+        <div className="question-nav-always">
+          <Button variant="outline" onClick={() => handleMove(-1)}>
+            Thẻ trước
+          </Button>
+          <Button variant="outline" onClick={() => handleMove(1)}>
+            Thẻ sau
+          </Button>
+        </div>
       </div>
     </section>
   );

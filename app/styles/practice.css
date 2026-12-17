@@ -37,6 +37,14 @@ legend {
   font-size: 15px;
   min-height: 36px;
 }
+/* A promise of several lines: the box stays beside its first line. */
+.choice-label-long {
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+.choice-label-long input {
+  margin-top: 4px;
+}
 input[type="checkbox"],
 input[type="radio"] {
   width: 18px;

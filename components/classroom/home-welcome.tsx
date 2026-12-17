@@ -9,10 +9,12 @@ import {
   NotebookPen,
   Presentation,
   School,
+  ShieldCheck,
   Timer,
 } from "lucide-react";
 import { useEffect, useState } from "react";
 
+import { listBottomNavItems } from "@/components/bottom-nav";
 import { forgetHomeAgenda, HomeAgenda, useHomeAgenda } from "@/components/classroom/home-agenda";
 import { StreakCard } from "@/components/progress/streak-card";
 import { TeacherTodayPanel } from "@/components/teach/teacher-today";
@@ -29,8 +31,6 @@ interface Shortcut {
   title: string;
   description: string;
   Icon: LucideIcon;
-  // Already in the bar at the bottom of a phone (components/bottom-nav.tsx).
-  isInBottomNav?: boolean;
 }
 
 const LEARNER_SHORTCUTS: readonly Shortcut[] = [
@@ -39,7 +39,6 @@ const LEARNER_SHORTCUTS: readonly Shortcut[] = [
     title: "Lớp của tôi",
     description: "Bài học, bài tập và lịch",
     Icon: School,
-    isInBottomNav: true,
   },
   { href: "/mistakes", title: "Sổ lỗi", description: "Làm lại câu đã sai", Icon: NotebookPen },
   { href: "/exams", title: "Luyện đề", description: "Thi thử JLPT có bấm giờ", Icon: Timer },
@@ -48,7 +47,6 @@ const LEARNER_SHORTCUTS: readonly Shortcut[] = [
     title: "Tiến độ",
     description: "Điểm theo tuần, dạng câu hay sai",
     Icon: ChartColumn,
-    isInBottomNav: true,
   },
 ];
 
@@ -58,7 +56,6 @@ const TEACHER_SHORTCUTS: readonly Shortcut[] = [
     title: "Giảng dạy",
     description: "Lớp đang dạy và bài đã giao",
     Icon: Presentation,
-    isInBottomNav: true,
   },
   {
     href: "/teach/lessons/new",
@@ -72,16 +69,21 @@ const TEACHER_SHORTCUTS: readonly Shortcut[] = [
     title: "Lớp đang học",
     description: "Lớp bạn là học viên",
     Icon: BookOpenCheck,
-    isInBottomNav: true,
   },
 ];
+
+const ADMIN_SHORTCUT: Shortcut = {
+  href: "/admin",
+  title: "Quản trị",
+  description: "Giáo viên, lớp, bài tập và tài khoản",
+  Icon: ShieldCheck,
+};
 
 const SELF_STUDY_SHORTCUT: Shortcut = {
   href: "/self-study",
   title: "Tự học",
   description: "Kana, kanji, từ vựng, luyện nghe",
   Icon: Compass,
-  isInBottomNav: true,
 };
 
 function greetingFor(hour: number) {
@@ -188,7 +190,10 @@ function MemberHome({ account }: MemberHomeProps) {
   // server render.
   const [now] = useState(() => new Date());
   const home = useHomeAgenda();
+  // On a phone the places already in the bar at the bottom are left out (home.css).
+  const inBottomNav = new Set(listBottomNavItems(account).map((item) => item.href));
   const shortcuts = [
+    ...(account.isAdmin ? [ADMIN_SHORTCUT] : []),
     ...(account.role === "teacher" ? TEACHER_SHORTCUTS : LEARNER_SHORTCUTS),
     SELF_STUDY_SHORTCUT,
   ];
@@ -223,8 +228,8 @@ function MemberHome({ account }: MemberHomeProps) {
       <nav className="member-shortcuts" aria-labelledby="shortcuts-title">
         <h2 id="shortcuts-title">Đi tới</h2>
         <ul>
-          {shortcuts.map(({ href, title, description, Icon, isInBottomNav }) => (
-            <li key={href} data-in-bottom-nav={isInBottomNav ? "" : undefined}>
+          {shortcuts.map(({ href, title, description, Icon }) => (
+            <li key={href} data-in-bottom-nav={inBottomNav.has(href) ? "" : undefined}>
               <Icon size={20} aria-hidden="true" />
               <div>
                 <Link href={href}>{title}</Link>
