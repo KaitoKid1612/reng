@@ -9,16 +9,21 @@ Ngày 19/11/2026. Người dùng muốn một chỗ "vào là luyện đề", xe
 
 Mọi tài khoản đã đăng nhập; mục **Luyện đề** ở thanh đầu trang. Không cho máy tìm kiếm thu thập (`PRIVATE_PATHS`).
 
+- **Trang ngắn (17/12/2026, người dùng yêu cầu):** mỗi lớp một tab, thêm tab **Bản in** cho giáo viên và chủ lớp; chỉ một lớp và không có bản in thì không có tab. Số cạnh tên lớp là số đề còn chờ người xem làm; trang mở ở lớp đầu tiên có đề như vậy. Mỗi tab có địa chỉ riêng (`/exams?class=<mã lớp>`, `/exams?view=print`) và trang chỉ đọc thư viện của lớp đang mở.
+  - Đề đã mở xếp đề chưa xong trước, 6 đề một trang; thư viện và đề có sẵn 5 đề một trang; Bản in 8 đề một trang. Danh sách dài hơn một trang có ô tìm ("N4 2025").
+  - Mỗi đề một dòng: tên, số phút và giờ đóng ở trái, nút hoặc kết quả ở phải (thay bảng có cột).
+  - Đề chỉ mở được một lần thì rời thư viện khi đã mở: nó đã có trong danh sách đề đã mở, kèm Bản in và Mở lại.
+  - Mở hay thêm đề xong, hoặc gặp lỗi, trang giữ nguyên tab của lớp và báo ở đầu.
 - Mỗi lớp tiếng Nhật của người dùng có một mục; lớp không có đề và không có nguồn đề thì không hiện. Từ 30/11/2026 lớp mình làm chủ luôn hiện khi còn đề có sẵn để thêm.
   - Lớp đang học và lớp tự học: bảng **đề đã mở** gồm tên, số phút, giờ đóng đề (cột "Đóng lúc", trước 26/11/2026 ghi "Hạn bắt đầu") và kết quả.
     - Chưa làm: **Làm đề**. Đang làm: **Làm tiếp**. Quá giờ đóng hoặc giáo viên đã bấm Đóng bài: "Đề đã đóng" (từ 26/11/2026 xét cả Đóng bài).
     - Đã nộp: điểm ước tính /180, "Ước tính đỗ" hoặc lý do chưa đỗ, và **Xem kết quả**. Chưa tới lúc công bố điểm thì ghi "Đã nộp, chờ công bố điểm".
   - Lớp mình dạy: cùng bảng, thay kết quả bằng link tới bài nộp của lớp.
 - Lớp mình làm chủ (lớp tự học hoặc lớp dạy) có thêm **Thư viện đề của lớp**, gồm các bài lớp ghim mà ghép được trọn đề:
-  - **Đề chính thức** (sách 2012, 2018 trên jlpt.jp): một đề, nút **Mở đề này**; đã mở thì nút ẩn.
+  - **Đề chính thức** (sách 2012, 2018 trên jlpt.jp): một đề, nút **Mở đề này**; đã mở thì rời thư viện.
   - **Ngân hàng viết theo dạng đề** (mọi câu có nhãn dạng như `kanji-reading`, câu nghe có `jlpt:n5`/`jlpt:n4` và `section:n`): tên đề kế tiếp "Đề Reng N5 số k", nút **Mở đề này**. Đề ghép không trùng câu với các đề trước của lớp; hết câu mới vẫn mở được, đề mới lặp câu ra ít nhất.
   - **Không chú thích (27/11/2026, người dùng yêu cầu):** mỗi dòng chỉ có tên đề và nút, không ghi nguồn, "Đề trọn bộ", "Đã mở cho lớp" hay số đề còn ghép được. Đầu trang chỉ có tiêu đề "Luyện đề JLPT". Bảng đề đã mở bỏ cột Loại (tên đề đã nói loại); mục Bản in chỉ ghi tên đề, bỏ số "Đề 1" và số câu. Thông báo mở đề và lỗi rút còn một câu. Trang bắt đầu thi chỉ ghi: số phút tính từ lúc bấm Bắt đầu thi, hết giờ tự nộp, câu nghe phát một lần (bỏ cách chia giờ, lời khuyên chỗ ngồi, đếm ngược kỳ thi vì thanh đầu trang đã có). Kết quả JLPT bỏ câu giải thích "điểm chỉ là ước tính" (điểm đã ghi "ước tính") và đếm ngược. Còn giữ một dòng cảnh báo khi bài nguồn đang mở với học viên (lớp dạy). Bìa bản in vẫn ghi nguồn theo điều kiện dùng của jlpt.jp.
-- **Thêm đề có sẵn (30/11/2026):** dưới Thư viện đề có mục gập **Thêm đề có sẵn của Reng (n đề)**, liệt kê các đề trọn bộ đi kèm Reng mà lớp chưa có: bốn đề jlpt.jp (N5/N4, 2018 và 2012) và các đề trong `content/jlpt/tests/`. Thư viện còn trống thì mục này mở sẵn và có dòng "Thư viện chưa có đề. Thêm một đề có sẵn bên dưới."
+- **Thêm đề có sẵn (30/11/2026):** dưới Thư viện đề có mục gập **Thêm đề có sẵn của Reng (n đề)**, liệt kê các đề trọn bộ đi kèm Reng mà lớp chưa có: bốn đề jlpt.jp (N5/N4, 2018 và 2012) và các đề trong `content/jlpt/tests/`. Thư viện còn trống thì mục này mở sẵn (dòng "Thư viện chưa có đề…" đã bỏ ngày 17/12/2026)
   - Mỗi dòng: tên đề, link **Bản in** (để xem trước), nút **Thêm vào thư viện** (lúc chờ ghi "Đang thêm…", bấm đúp chỉ thêm một lần).
   - Bấm thêm: chủ lớp nhận đề thành một bài của mình (tạo một lần, dùng chung cho mọi lớp của họ, có ghi nguồn với đề jlpt.jp), bài được xuất bản và gắn vào lớp ở cuối danh sách. Bài đóng với học viên tới 07/12/2026 (hoặc mở ngay nếu đã qua ngày đó), nên học viên chỉ gặp câu hỏi trong đề thi thử. Trang cuộn về lớp, báo "Đã thêm đề vào thư viện của lớp…", đề hiện trong Thư viện đề với nút **Mở đề này**.
   - Trước đây việc này phải chạy `npm run official:sql` theo email giáo viên và tên lớp; script vẫn còn, cùng fingerprint nên bài tạo bằng script không bị tạo lại.

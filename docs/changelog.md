@@ -10,6 +10,9 @@ Những thay đổi chính theo ngày, mới nhất ở trên. Báo cáo kiểm 
 - **Nhanh hơn:** Lớp của tôi, Ôn tập, Sổ lỗi đọc dữ liệu ít hơn 5–18 lần; trang chủ không còn giật khi tải ([số đo](testing/manage-and-engage-2026-12-17.md)).
 - **Dễ dùng hơn trên điện thoại:** bấm Bắt đầu làm bài là câu đầu tiên lên màn hình; nút flashcard luôn trong tầm tay; nút và liên kết dễ bấm hơn; không trang nào tràn ngang từ 320px; quản trị viên có mục Quản trị ở thanh dưới đáy ([rà soát](testing/ui-review-2026-12-17.md)).
 - **Nhật ký quản trị** có ô tìm và chia trang; hạn thuê, ghi chú của giáo viên gập gọn.
+- **Luyện đề ngắn lại:** mỗi lớp một tab, đề chia trang và có ô tìm, đề đã mở không lặp lại trong thư viện. Trang của giáo viên hai lớp còn 1,3 màn hình trên máy tính (trước 4,2) và 1,9 trên điện thoại (trước 7) ([chi tiết](testing/exam-page-and-submit-race-2026-12-17.md)).
+- **Đồng hồ tới kỳ thi JLPT** thay dòng chữ đếm ngày; ẩn khi đang làm bài.
+- **Nộp bài đúng lúc giáo viên chấp nhận đáp án** không còn bị giữ điểm sai: bài được chấm lại với đáp án mới.
 - **Quyền riêng tư:** cập nhật việc quản trị viên xem được email tài khoản, khóa tài khoản và Thùng rác.
 - **Trang ngắn lại, tìm bài bằng ô tìm kiếm:** trang lớp, Giao bài, Tiến độ, Tạo bài mới, Hướng dẫn và trang đọc bài chia tab; danh sách bài học, bài giao, sổ lỗi, từ vựng, kanji chia trang và có ô tìm không cần gõ dấu. Trang Bài học trên điện thoại còn 3,6 màn hình (trước 27), trang đọc bài N3 còn 3,9 (trước 35). Chi tiết ở [báo cáo](testing/shorter-pages-2026-12-17.md).
 - **Bớt chữ lặp:** Lớp của tôi không liệt kê hai lần một bài tập; Hướng dẫn và trang Sửa lỗi hiển thị bỏ các đoạn giải thích trùng.
