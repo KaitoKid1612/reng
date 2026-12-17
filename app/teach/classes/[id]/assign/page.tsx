@@ -19,7 +19,7 @@ import {
 } from "@/lib/jlpt";
 import { requireTeacher } from "@/lib/server/account";
 import { asksLikeJlptTest } from "@/lib/jlpt-parts";
-import { listAssignablePracticeQuestions } from "@/lib/server/assignments";
+import { listVersionPracticeQuestions } from "@/lib/server/assignments";
 import { getTeacherClass, listClassLessons, listOwnedLessons } from "@/lib/server/classes";
 import { loadOrNotFound } from "@/lib/server/pages";
 import { STARTER_COURSES, starterFingerprint } from "@/lib/starter-lessons";
@@ -66,7 +66,7 @@ export default async function AssignPage({ params }: AssignPageProps) {
       : lesson.title;
   const assignableLessons = await Promise.all(
     classLessons.map(async (lesson) => {
-      const questions = await listAssignablePracticeQuestions(classRow.id, lesson.lessonId);
+      const questions = await listVersionPracticeQuestions(lesson.versionId);
       return {
         lessonId: lesson.lessonId,
         title: lesson.title,

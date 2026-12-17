@@ -77,7 +77,7 @@ Các ca trên bổ sung vấn đề giữ snapshot cũ của Sổ lỗi đã ghi
 
 Các màn đã đo không tràn ngang ở 390 px. Vấn đề tập trung ở việc mở và tải quá nhiều kết quả cùng lúc phía giáo viên. Cấu trúc hợp lý cho trang chi tiết học viên là xem danh sách bài với điểm và số câu sai, rồi mở một bài để đọc câu trả lời. Bộ lọc đúng/sai có thể dùng trên một bài đang mở hoặc lọc danh sách bài theo số câu khớp. Tải kết quả của bài được chọn sẽ xử lý cả độ dài và lượng dữ liệu. Trang quản lý lớp và trang giao bài cần giữ các liên kết thẳng đến tác vụ nếu tổ chức lại nội dung.
 
-Đối chiếu mã nguồn cũng thấy trang Giao bài đã có danh sách phiên bản được ghim nhưng vẫn truy vấn lại bản ghim và tải câu hỏi của từng bài, ngay trước khi giáo viên chọn bài. Đây là chi phí theo số bài nguồn. Số đo trên chỉ dùng một bài nguồn và chưa đo độ trễ khi lớp đã ghim cả giáo trình.
+Đối chiếu mã nguồn cũng thấy trang Giao bài đã có danh sách phiên bản được ghim nhưng vẫn truy vấn lại bản ghim và tải câu hỏi của từng bài, ngay trước khi giáo viên chọn bài. Đây là chi phí theo số bài nguồn. Số đo trên chỉ dùng một bài nguồn và chưa đo độ trễ khi lớp đã ghim cả giáo trình. Đã bỏ truy vấn lặp ngày 17/12/2026: trang dùng luôn phiên bản đã có trong danh sách bài của lớp, bớt một truy vấn cho mỗi bài. Câu hỏi của từng bài vẫn được tải ngay khi mở trang.
 
 Chạy Playwright trên Supabase local tại cổng web 3218, đạt 6/6 trong `minna-teaching.spec.ts` và `answer-variants.spec.ts`. Kịch bản bao gồm soạn bài Minna 11, trình chiếu, ghim bài, giao luyện, học viên vào lớp và nộp, giáo viên xem kết quả và duyệt phương án tương đương. Dùng tài khoản sinh riêng cho từng lượt kiểm thử và bỏ bước đặt lại tài khoản giáo viên mặc định.
 

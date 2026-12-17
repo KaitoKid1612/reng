@@ -359,8 +359,12 @@ export async function loadPinnedLessonQuestions(classId: string, lessonId: strin
 // Practice questions that can be assigned from the version currently pinned for the class.
 export async function listAssignablePracticeQuestions(classId: string, lessonId: string) {
   const pinned = await loadPinnedVersionId(classId, lessonId);
-  const questions = await loadVersionQuestions(pinned.lesson_version_id);
-  return questions.filter(isAssignableQuestion);
+  return listVersionPracticeQuestions(pinned.lesson_version_id);
+}
+
+// The same questions when the caller already knows the pinned version (listClassLessons).
+export async function listVersionPracticeQuestions(versionId: string) {
+  return (await loadVersionQuestions(versionId)).filter(isAssignableQuestion);
 }
 
 // The questions a mock exam may take from a bank: every one asked as the real JLPT asks it. The
