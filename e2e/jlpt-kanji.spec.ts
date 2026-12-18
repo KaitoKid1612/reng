@@ -365,8 +365,11 @@ test("a guest plays the N5 sixty-second challenge: time is won and lost, the bes
   await page.goto("/jlpt-kanji/n5");
   await page.getByRole("link", { name: "Thử thách 60 giây" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Thử thách 60 giây N5: cả cấp");
-  await page.getByRole("button", { name: "Bắt đầu" }).click();
-  await expect(page.locator(".kanji-challenge-clock")).toHaveText("60 giây");
+  // A click made while the game hydrates is dropped, so it repeats until the clock shows.
+  await expect(async () => {
+    await page.getByRole("button", { name: "Bắt đầu" }).click({ timeout: 2000 });
+    await expect(page.locator(".kanji-challenge-clock")).toHaveText("60 giây", { timeout: 2000 });
+  }).toPass({ timeout: 15_000 });
 
   const answer = await rightOption();
   await options.filter({ has: page.getByText(answer, { exact: true }) }).click();
