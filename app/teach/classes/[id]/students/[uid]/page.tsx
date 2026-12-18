@@ -175,6 +175,7 @@ export default async function StudentDetailPage({ params, searchParams }: Studen
                   outcome={outcome}
                   filterPath={filterPath}
                   requestedPage={requestedPage}
+                  isOpen={Boolean(query.assignment ?? query.day ?? query.outcome ?? query.page)}
                 />
               )}
             </AcceptNoticeArea>

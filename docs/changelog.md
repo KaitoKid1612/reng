@@ -8,6 +8,8 @@ Những thay đổi chính theo ngày, mới nhất ở trên. Báo cáo kiểm 
 - **Một bài trong nhiều lớp tự học** chỉ hiện một lần ở Hôm nay học gì, kèm tên lớp.
 - **Đáp án câu ghép** hiện mỗi cặp một dòng ở kết quả, sổ lỗi và trang học viên của giáo viên.
 - **Ô điểm ở trang kết quả** không còn bị ép hẹp trên điện thoại 360px.
+- **Mở lại bài đang làm dở trên điện thoại** thấy câu hỏi ngay: đầu trang chỉ còn số câu, hạn nộp và link tra ngữ pháp; tên lớp gọn một dòng.
+- **Trang một học viên của giáo viên** mở ra gọn (bài mới nhất gập lại, bấm mới mở), giải thích nút Chấp nhận câu trả lời này chỉ hiện một lần.
 
 ### 17/12/2026
 

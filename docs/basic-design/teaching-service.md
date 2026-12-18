@@ -189,7 +189,7 @@ Người dùng muốn xem bài luyện hằng ngày theo từng ngày như trang
 - **Chọn ngày:** mỗi ngày là một ô có chấm màu và số %, nhóm theo tháng, mới nhất trước. Màu giống Sheet cũ: xanh từ 80%, cam 60–79%, đỏ dưới 60%, vòng rỗng khi chưa có điểm. Ô ghi "làm dở" khi đang làm, "—" khi chưa làm. Số luôn hiện cạnh màu, nên không phải chỉ dựa vào màu.
 - **Ngày đã chọn:** điểm % lớn, số điểm, Đạt/Chưa đạt, ô Tổng câu, Đúng, Sai (kèm số câu bỏ trống), lượt và giờ nộp, rồi từng câu với bộ lọc Tất cả/Sai/Đúng. Ngày chưa nộp có nút Làm bài hoặc Làm tiếp. Có link sang ngày trước, ngày sau để xem lần lượt mà không phải cuộn lên.
 - Chỉ tính các ngày từ khi học viên vào lớp; ngày trước đó chỉ hiện nếu học viên đã làm bài ngày đó. Điểm chỉ hiện khi đã tới lúc xem kết quả, như trang kết quả bài tập.
-- **Giáo viên:** trang chi tiết một học viên có mục **Luyện tập hằng ngày** với cùng tổng quan, biểu đồ và ô ngày. Bấm một ngày hoặc một đề trong lịch sử JLPT thì trang mở bài đó trong mục "Bài đã giao và câu trả lời" và cuộn tới đó. Danh sách hiện tám bài gần nhất và gập các bài cũ. Bộ lọc đúng/sai và thao tác duyệt đáp án áp dụng bên trong bài đang xem. Mỗi trang hiện tối đa 10 câu và giữ số thứ tự gốc. Ngày sau khi học viên rời lớp không tính.
+- **Giáo viên:** trang chi tiết một học viên có mục **Luyện tập hằng ngày** với cùng tổng quan, biểu đồ và ô ngày. Bấm một ngày hoặc một đề trong lịch sử JLPT thì trang mở bài đó trong mục "Bài đã giao và câu trả lời" và cuộn tới đó. Danh sách hiện tám bài gần nhất và gập các bài cũ. Bộ lọc đúng/sai và thao tác duyệt đáp án áp dụng bên trong bài đang xem. Mỗi trang hiện tối đa 10 câu và giữ số thứ tự gốc. Ngày sau khi học viên rời lớp không tính. Từ 18/12/2026, mở trang học viên mà không bấm bài, ngày hay bộ lọc nào thì bài mới nhất gập lại (trước mở sẵn, 7 màn hình điện thoại với bài 10 câu, nay khoảng 2); lời giải thích nút **Chấp nhận câu trả lời này** hiện một lần trên danh sách câu thay vì dưới từng câu sai.
 
 ## Tiến độ theo dạng câu — 04/11/2026
 
@@ -205,7 +205,7 @@ Trang Giảng dạy có mục **Hôm nay dạy gì**, đặt sau Các bước b�
 
 Mỗi nhóm hiện tối đa 5 dòng; phần còn lại được đếm và trỏ xuống danh sách lớp. Lớp tự học không tính.
 
-Từ 18/12/2026, Lớp đang dạy ở trang Giảng dạy chia trang 6 lớp, Các lớp đã tạo ở trang Lớp học chia trang 8 lớp, cả hai có ô tìm theo tên lớp (Lớp đang dạy tìm cả mã lớp). Bảng học viên của một lớp chia trang 10 người và có ô tìm theo tên hoặc email khi lớp có hơn 10 người.
+Từ 18/12/2026, Lớp đang dạy ở trang Giảng dạy chia trang 6 lớp, Các lớp đã tạo ở trang Lớp học chia trang 8 lớp, cả hai có ô tìm theo tên lớp (Lớp đang dạy tìm cả mã lớp). Bảng học viên của một lớp chia trang 10 người và có ô tìm theo tên hoặc email khi lớp có hơn 10 người. Khi đang làm dở một bài, đầu trang làm bài chỉ giữ số câu, hạn nộp và link Tra ngữ pháp của lớp trên cùng một hàng; số lượt và lúc xem điểm chỉ hiện trước khi bắt đầu. Trên điện thoại dòng tên lớp và bài học gọn một dòng, nên câu đầu tiên hiện ngay ở màn hình đầu (390×844: thấy cả đáp án đầu; 360×640: thấy đề bài).
 
 ## Slide luôn vừa khung — 03/11/2026
 

@@ -31,9 +31,7 @@ Không trang nào tràn ngang; không câu hỏi nào bị thanh Nộp bài che 
 ## Còn lại, chưa sửa
 
 - Câu đọc hiểu JLPT có đoạn văn dài khoảng 5 màn hình điện thoại; đó là độ dài của đề thật.
-- Trang một học viên của giáo viên mở sẵn bài nộp gần nhất với mọi câu: 7 màn hình khi bài có 10 câu.
-- Lời giải thích dưới nút "Chấp nhận câu trả lời này" lặp lại ở từng câu sai.
-- Mở lại bài đang làm dở trên điện thoại chưa thấy câu hỏi ở màn hình đầu.
+- Đã sửa cùng ngày (lượt sau): trang một học viên của giáo viên mở sẵn bài nộp gần nhất (7 màn hình) nay gập lại, còn 2,2 màn hình; lời giải thích nút "Chấp nhận câu trả lời này" hiện một lần; mở lại bài đang làm dở: đáp án đầu ở y=727 trên màn 390×844 (trước 822, dưới thanh Nộp bài), đề bài hiện ngay ở 360×640.
 
 ## Kiểm lại nhận xét trước
 

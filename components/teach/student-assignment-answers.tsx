@@ -35,6 +35,9 @@ interface StudentAssignmentAnswersProps {
   outcome: AnswerOutcome | undefined;
   filterPath: string;
   requestedPage: number;
+  // Opened from a link (an assignment, a day, a filter or a page); a plain visit keeps the
+  // answers folded so the page starts with the list of assignments.
+  isOpen: boolean;
 }
 
 // An attempt the morning job handed in at the deadline says so, so the teacher does not read
@@ -61,6 +64,7 @@ export function StudentAssignmentAnswers({
   outcome,
   filterPath,
   requestedPage,
+  isOpen,
 }: StudentAssignmentAnswersProps) {
   const counts = countOutcomes(row.items);
   const visible = numberAnswers(row.items).filter(({ item }) =>
@@ -69,6 +73,9 @@ export function StudentAssignmentAnswers({
   const pageCount = Math.ceil(visible.length / ANSWERS_PER_PAGE);
   const page = Math.min(requestedPage, Math.max(1, pageCount));
   const start = (page - 1) * ANSWERS_PER_PAGE;
+  const shown = visible.slice(start, start + ANSWERS_PER_PAGE);
+  const canAccept = (item: (typeof row.items)[number]) =>
+    !item.isCorrect && Boolean(item.answerText) && isTypedQuestion(item.view);
   const hrefForPage = (target: number) =>
     `${outcomeHref(filterPath, outcome)}&page=${target}#selected-student-assignment`;
   return (
@@ -76,7 +83,7 @@ export function StudentAssignmentAnswers({
       key={row.assignment.id}
       id="selected-student-assignment"
       className="collapse-card student-assignment"
-      open
+      open={isOpen}
     >
       <summary>
         <span>{row.assignment.title}</span>
@@ -106,7 +113,14 @@ export function StudentAssignmentAnswers({
             Không có câu {ANSWER_OUTCOME_LABELS[outcome].toLowerCase()} trong bài này.
           </p>
         )}
-        {visible.slice(start, start + ANSWERS_PER_PAGE).map(({ item, number }) => (
+        {/* Said once for the page, not under every wrong answer. */}
+        {shown.some(({ item }) => canAccept(item)) && (
+          <p className="small muted">
+            Chấp nhận câu trả lời này: cộng điểm cho mọi bài làm của bài này trả lời giống vậy; bài
+            luyện tập sau từ cùng bài học cũng tính đúng.
+          </p>
+        )}
+        {shown.map(({ item, number }) => (
           <div key={item.view.id} className="result-row" data-correct={item.isCorrect}>
             <p className="result-row-meta">
               <span
@@ -138,7 +152,7 @@ export function StudentAssignmentAnswers({
                 </strong>
               </p>
             )}
-            {!item.isCorrect && item.answerText && isTypedQuestion(item.view) && (
+            {canAccept(item) && (
               <AcceptAnswerForm
                 classId={classId}
                 studentId={studentId}

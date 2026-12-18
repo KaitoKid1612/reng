@@ -77,10 +77,6 @@ export function AcceptAnswerForm({
       >
         {isPending ? "Đang chấm lại…" : "Chấp nhận câu trả lời này"}
       </Button>
-      <p className="small muted">
-        Cộng điểm cho mọi bài làm trong bài này có câu trả lời tương đương. Với bài luyện tập, các
-        bài luyện sau từ cùng bài học cũng chấp nhận câu trả lời này.
-      </p>
       {state.error && (
         <p role="alert" className="error-text">
           {state.error}
