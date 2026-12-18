@@ -16,6 +16,7 @@ import {
 } from "@/components/classroom/assignment-labels";
 import { buttonVariants } from "@/components/ui/button";
 import { LinkPending } from "@/components/ui/link-pending";
+import { PagedList } from "@/components/ui/paged-list";
 import { practiceRetriesLeft } from "@/lib/assignment";
 import { requireStudent } from "@/lib/server/account";
 import { loadWeeklyBoardsSafely } from "@/lib/server/weekly-board";
@@ -24,11 +25,13 @@ import { foldMissedDailySets } from "@/lib/learner-today";
 import { planLearnerToday } from "@/lib/server/learner-today";
 
 import type { Metadata } from "next";
+import type { PagedListItem } from "@/components/ui/paged-list";
 
 export const metadata: Metadata = { title: "Lớp của tôi" };
 
 // The full work list stays short on a phone; less urgent work folds below it.
-const LISTED_WORK = 3;
+const WORK_PER_PAGE = 4;
+const CLASSES_PER_PAGE = 5;
 
 interface BoardTeasersProps {
   userId: string;
@@ -66,54 +69,62 @@ export default async function ClassesPage() {
   const retriesOf = (item: (typeof openWork)[number]) =>
     agenda.dailyAssignmentIds.has(item.assignment.id) ? 0 : practiceRetriesLeft(item, now);
   // Most urgent first: open work, then each class's missed daily sets as one row.
-  const workRows = [
-    ...otherWork.map((item, index) => (
-      <li key={item.assignment.id}>
-        <div>
-          <h3>
-            <Link href={`/assignments/${item.assignment.id}`}>{item.assignment.title}</Link>
-          </h3>
-          <p className="item-meta">
-            {hasSeveralClasses && `${classNames.get(item.assignment.classId) ?? ""} · `}
-            {describeAssignmentKind(item.assignment)},{" "}
-            {inSentence(describeOpenDue(item.assignment.dueAt, now))}
-          </p>
-        </div>
-        <div className="button-row item-actions">
-          <WorkStatusBadge status={item.status} retriesLeft={retriesOf(item)} />
-          <Link
-            href={`/assignments/${item.assignment.id}`}
-            className={buttonVariants({
-              variant: index === 0 && !todayHasAction ? "default" : "outline",
-            })}
-          >
-            {describeWorkAction(item.status, retriesOf(item))}
-            <LinkPending />
-          </Link>
-        </div>
-      </li>
-    )),
-    ...[...missedDaily].map(([classId, count]) => (
-      <li key={`missed-${classId}`}>
-        <div>
-          <h3>
-            <Link href={`/classes/${classId}/daily-practice`}>Luyện tập hằng ngày đã lỡ</Link>
-          </h3>
-          <p className="item-meta">
-            {hasSeveralClasses && `${classNames.get(classId) ?? ""} · `}
-            {count} ngày chưa làm, vẫn nộp muộn được
-          </p>
-        </div>
-        <div className="button-row item-actions">
-          <Link
-            href={`/classes/${classId}/daily-practice`}
-            className={buttonVariants({ variant: "outline" })}
-          >
-            Xem các ngày
-          </Link>
-        </div>
-      </li>
-    )),
+  const workRows: PagedListItem[] = [
+    ...otherWork.map((item, index) => ({
+      key: item.assignment.id,
+      text: `${item.assignment.title} ${classNames.get(item.assignment.classId) ?? ""}`,
+      content: (
+        <>
+          <div>
+            <h3>
+              <Link href={`/assignments/${item.assignment.id}`}>{item.assignment.title}</Link>
+            </h3>
+            <p className="item-meta">
+              {hasSeveralClasses && `${classNames.get(item.assignment.classId) ?? ""} · `}
+              {describeAssignmentKind(item.assignment)},{" "}
+              {inSentence(describeOpenDue(item.assignment.dueAt, now))}
+            </p>
+          </div>
+          <div className="button-row item-actions">
+            <WorkStatusBadge status={item.status} retriesLeft={retriesOf(item)} />
+            <Link
+              href={`/assignments/${item.assignment.id}`}
+              className={buttonVariants({
+                variant: index === 0 && !todayHasAction ? "default" : "outline",
+              })}
+            >
+              {describeWorkAction(item.status, retriesOf(item))}
+              <LinkPending />
+            </Link>
+          </div>
+        </>
+      ),
+    })),
+    ...[...missedDaily].map(([classId, count]) => ({
+      key: `missed-${classId}`,
+      text: `Luyện tập hằng ngày đã lỡ ${classNames.get(classId) ?? ""}`,
+      content: (
+        <>
+          <div>
+            <h3>
+              <Link href={`/classes/${classId}/daily-practice`}>Luyện tập hằng ngày đã lỡ</Link>
+            </h3>
+            <p className="item-meta">
+              {hasSeveralClasses && `${classNames.get(classId) ?? ""} · `}
+              {count} ngày chưa làm, vẫn nộp muộn được
+            </p>
+          </div>
+          <div className="button-row item-actions">
+            <Link
+              href={`/classes/${classId}/daily-practice`}
+              className={buttonVariants({ variant: "outline" })}
+            >
+              Xem các ngày
+            </Link>
+          </div>
+        </>
+      ),
+    })),
   ];
   return (
     <>
@@ -160,24 +171,37 @@ export default async function ClassesPage() {
       {hasClass && (
         <section className="section-block" aria-labelledby="my-classes">
           <h2 id="my-classes">Lớp đang học</h2>
-          <ul className="item-list">
-            {agenda.classes.map((item) => (
-              <li key={item.id}>
-                <div>
-                  <h3>
-                    <Link href={`/classes/${item.id}`}>{item.name}</Link>
-                  </h3>
-                  <p className="item-meta">
-                    {item.isSelfStudy
-                      ? "Lớp tự học của bạn"
-                      : `Giáo viên: ${item.teacherName || "chưa cập nhật"}`}
-                  </p>
-                  <UpcomingSession slots={agenda.schedules.get(item.id)?.slots ?? []} now={now} />
-                </div>
-                <ClassWorkMeter progress={agenda.classProgress.get(item.id)} />
-              </li>
-            ))}
-          </ul>
+          {/* Someone in many classes, often their own self-study ones, gets pages and a search box
+              instead of a list that pushes the rest of the page several screens down. */}
+          <PagedList
+            pageSize={CLASSES_PER_PAGE}
+            unit="lớp"
+            searchLabel="Tìm lớp"
+            items={agenda.classes.map((item) => {
+              const owner = item.isSelfStudy
+                ? "Lớp tự học của bạn"
+                : `Giáo viên: ${item.teacherName || "chưa cập nhật"}`;
+              return {
+                key: item.id,
+                text: `${item.name} ${owner}`,
+                content: (
+                  <>
+                    <div>
+                      <h3>
+                        <Link href={`/classes/${item.id}`}>{item.name}</Link>
+                      </h3>
+                      <p className="item-meta">{owner}</p>
+                      <UpcomingSession
+                        slots={agenda.schedules.get(item.id)?.slots ?? []}
+                        now={now}
+                      />
+                    </div>
+                    <ClassWorkMeter progress={agenda.classProgress.get(item.id)} />
+                  </>
+                ),
+              };
+            })}
+          />
         </section>
       )}
       {hasClass && (workRows.length > 0 || !hasOpenWork) && (
@@ -185,13 +209,12 @@ export default async function ClassesPage() {
           <h2 id="open-work">{todayIds.size ? "Bài tập khác" : "Bài tập cần làm"}</h2>
           {hasOpenWork ? (
             <>
-              <ul className="item-list">{workRows.slice(0, LISTED_WORK)}</ul>
-              {workRows.length > LISTED_WORK && (
-                <details className="older-assignments">
-                  <summary>Xem thêm {workRows.length - LISTED_WORK} bài tập</summary>
-                  <ul className="item-list">{workRows.slice(LISTED_WORK)}</ul>
-                </details>
-              )}
+              <PagedList
+                pageSize={WORK_PER_PAGE}
+                unit="bài"
+                searchLabel="Tìm bài tập"
+                items={workRows}
+              />
             </>
           ) : (
             <p className="muted">

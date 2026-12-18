@@ -27,6 +27,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = { title: "Giảng dạy" };
 
 const LESSONS_PER_PAGE = 6;
+const CLASSES_PER_PAGE = 6;
 
 interface TeachPageProps {
   searchParams: Promise<{ q?: string; language?: string; status?: string }>;
@@ -120,9 +121,14 @@ export default async function TeachPage({ searchParams }: TeachPageProps) {
       <section className="section-block" aria-labelledby="teacher-classes">
         <h2 id="teacher-classes">Lớp đang dạy</h2>
         {classes.length ? (
-          <ul className="item-list">
-            {classes.map((item) => (
-              <li key={item.id}>
+          <PagedList
+            pageSize={CLASSES_PER_PAGE}
+            unit="lớp"
+            searchLabel="Tìm lớp"
+            items={classes.map((item) => ({
+              key: item.id,
+              text: `${item.name} ${item.join_code}`,
+              content: (
                 <div>
                   <h3>
                     <Link href={`/teach/classes/${item.id}`}>{item.name}</Link>
@@ -138,9 +144,9 @@ export default async function TeachPage({ searchParams }: TeachPageProps) {
                   </p>
                   <UpcomingSession slots={schedules.get(item.id)?.slots ?? []} now={now} />
                 </div>
-              </li>
-            ))}
-          </ul>
+              ),
+            }))}
+          />
         ) : (
           <p>
             Chưa có lớp nào. <Link href="/teach/classes">Tạo lớp đầu tiên</Link> rồi gửi mã cho học

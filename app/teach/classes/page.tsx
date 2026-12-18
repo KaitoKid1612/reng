@@ -1,12 +1,15 @@
 import Link from "next/link";
 
 import { ClassSettingsForm } from "@/components/teach/class-settings-form";
+import { PagedList } from "@/components/ui/paged-list";
 import { requireTeacher } from "@/lib/server/account";
 import { listTeacherClasses } from "@/lib/server/classes";
 
 import type { Metadata } from "next";
 
 export const metadata: Metadata = { title: "Lớp học" };
+
+const CLASSES_PER_PAGE = 8;
 
 export default async function TeacherClassesPage() {
   const account = await requireTeacher("/teach/classes");
@@ -28,16 +31,23 @@ export default async function TeacherClassesPage() {
       {classes.length > 0 && (
         <section className="section-block" aria-labelledby="class-list">
           <h2 id="class-list">Các lớp đã tạo</h2>
-          <ul className="item-list">
-            {classes.map((item) => (
-              <li key={item.id}>
-                <Link href={`/teach/classes/${item.id}`}>{item.name}</Link>
-                <span className="item-meta">
-                  {item.self_study ? "Lớp tự học" : `${item.memberCount} học viên`}
-                </span>
-              </li>
-            ))}
-          </ul>
+          <PagedList
+            pageSize={CLASSES_PER_PAGE}
+            unit="lớp"
+            searchLabel="Tìm lớp"
+            items={classes.map((item) => ({
+              key: item.id,
+              text: item.name,
+              content: (
+                <>
+                  <Link href={`/teach/classes/${item.id}`}>{item.name}</Link>
+                  <span className="item-meta">
+                    {item.self_study ? "Lớp tự học" : `${item.memberCount} học viên`}
+                  </span>
+                </>
+              ),
+            }))}
+          />
         </section>
       )}
     </>
