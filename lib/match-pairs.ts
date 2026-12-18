@@ -141,7 +141,16 @@ export function describeMatchPairs(
       const rightText = question.right[right];
       return leftText === undefined || rightText === undefined
         ? []
-        : [`${leftText} → ${rightText}`];
+        : [`${leftText}${PAIR_ARROW}${rightText}`];
     })
-    .join(" · ");
+    .join(PAIR_SEPARATOR);
+}
+
+const PAIR_ARROW = " → ";
+const PAIR_SEPARATOR = " · ";
+
+/** The pairs of a describeMatchPairs text, or null for any other answer (a single pair included). */
+export function splitMatchPairs(text: string) {
+  const pairs = text.split(PAIR_SEPARATOR);
+  return pairs.length > 1 && pairs.every((pair) => pair.includes(PAIR_ARROW)) ? pairs : null;
 }

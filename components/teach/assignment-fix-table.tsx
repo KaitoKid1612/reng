@@ -2,6 +2,7 @@
 
 import { useActionState, useEffect, useRef, useState } from "react";
 
+import { AnswerText } from "@/components/classroom/answer-text";
 import { fixQuestionAction } from "@/app/actions/assignment-fixes";
 import { PassageDetails } from "@/components/classroom/passage-details";
 import { FuriganaText } from "@/components/lessons/japanese-text";
@@ -67,7 +68,7 @@ function CurrentQuestion({ row }: CurrentQuestionProps) {
       <p>
         Đáp án:{" "}
         <strong lang={row.answerLang}>
-          <FuriganaText text={row.answerText} />
+          <AnswerText text={row.answerText} />
         </strong>
       </p>
       <p className="muted">
@@ -146,7 +147,7 @@ function FixRowItems({ assignmentId, row, isHidden }: FixRowItemsProps) {
         <td className="fix-cell-answer">
           <span className="fix-mobile-label">Đáp án: </span>
           <span lang={row.answerLang}>
-            <FuriganaText text={row.answerText} />
+            <AnswerText text={row.answerText} />
           </span>
         </td>
         <td className="fix-cell-action">

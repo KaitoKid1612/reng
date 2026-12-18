@@ -20,7 +20,9 @@ import {
 } from "../lib/lesson-draft";
 import {
   describeMatchProblem,
+  describeMatchPairs,
   fromMatchColumns,
+  splitMatchPairs,
   toMatchColumns,
   toMatchQuestion,
 } from "../lib/match-pairs";
@@ -233,4 +235,19 @@ test("teachers write matching test questions as two columns", () => {
     describeMatchProblem(["いぬ", "いぬ"], ["chó", "mèo"]) ?? "",
     /mỗi vế trong một cột phải khác nhau/,
   );
+});
+
+test("a matching answer splits back into its pairs for one line each; other answers stay whole", () => {
+  const text = describeMatchPairs(
+    { left: ["名前", "学生", "先生"], right: ["học sinh", "tên", "giáo viên"] },
+    [
+      [1, 0],
+      [0, 1],
+      [2, 2],
+    ],
+  );
+  assert.deepEqual(splitMatchPairs(text), ["名前 → tên", "学生 → học sinh", "先生 → giáo viên"]);
+  assert.equal(splitMatchPairs("名前 → tên"), null);
+  assert.equal(splitMatchPairs("あ · い"), null);
+  assert.equal(splitMatchPairs("わたしは マイクです"), null);
 });

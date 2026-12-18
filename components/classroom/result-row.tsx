@@ -1,5 +1,6 @@
 import { ExternalLink } from "lucide-react";
 
+import { AnswerText } from "@/components/classroom/answer-text";
 import { PassageDetails } from "@/components/classroom/passage-details";
 import { GrammarLinkList } from "@/components/classroom/grammar-link-list";
 import { QuestionImage } from "@/components/classroom/question-image";
@@ -58,14 +59,14 @@ export function ResultRow({ item, number, grammarLinks }: ResultRowProps) {
           lang={answerLang(item.view)}
           className={item.isCorrect ? undefined : "answer-wrong"}
         >
-          {item.answerText ? <FuriganaText text={item.answerText} /> : "(bỏ trống)"}
+          {item.answerText ? <AnswerText text={item.answerText} /> : "(bỏ trống)"}
         </strong>
       </p>
       {!item.isCorrect && (
         <p>
           Đáp án:{" "}
           <strong lang={answerLang(item.view)}>
-            <FuriganaText text={item.correctText} />
+            <AnswerText text={item.correctText} />
           </strong>
         </p>
       )}

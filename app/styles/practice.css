@@ -355,6 +355,29 @@ progress::-webkit-progress-value {
 .result-points strong {
   font-size: 22px;
 }
+/* A 360px phone: a smaller ring leaves the headline about 200px instead of 140px, so "Còn 5 điểm
+   nữa là đạt" reads in two lines, not four. */
+@media (max-width: 480px) {
+  .result-summary {
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .result-summary .score-ring {
+    width: 80px;
+  }
+  .result-summary .score-ring > span {
+    font-size: 20px;
+  }
+  .result-headline {
+    font-size: 22px;
+  }
+  .result-points {
+    font-size: 16px;
+  }
+  .result-points strong {
+    font-size: 18px;
+  }
+}
 .result-change {
   display: inline-block;
   padding: 2px 10px;
@@ -616,4 +639,12 @@ progress::-webkit-progress-value {
     font-variant-numeric: tabular-nums;
     text-align: center;
   }
+}
+
+/* A matching answer, one pair per line (components/classroom/answer-text.tsx). */
+.answer-pairs {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+  vertical-align: top;
 }

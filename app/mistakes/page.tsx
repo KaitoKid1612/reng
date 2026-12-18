@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { AnswerText } from "@/components/classroom/answer-text";
 import { PassageDetails } from "@/components/classroom/passage-details";
 import { replayAudioOf } from "@/components/classroom/result-row";
 import { ReviewAudio } from "@/components/classroom/review-audio";
@@ -135,7 +136,7 @@ export default async function MistakesPage({ searchParams }: MistakesPageProps) 
                               <dt>Bạn trả lời</dt>
                               {entry.lastAnswerText ? (
                                 <dd lang={answerLang(entry.view)}>
-                                  <FuriganaText text={entry.lastAnswerText} />
+                                  <AnswerText text={entry.lastAnswerText} />
                                 </dd>
                               ) : (
                                 <dd className="mistake-blank">Bỏ trống</dd>
@@ -144,7 +145,7 @@ export default async function MistakesPage({ searchParams }: MistakesPageProps) 
                             <div className="mistake-answer" data-kind="right">
                               <dt>Đáp án</dt>
                               <dd lang={answerLang(entry.view)}>
-                                <FuriganaText text={entry.correctText} />
+                                <AnswerText text={entry.correctText} />
                               </dd>
                             </div>
                           </dl>

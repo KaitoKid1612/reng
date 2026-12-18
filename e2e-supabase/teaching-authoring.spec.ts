@@ -335,7 +335,10 @@ test("a Chinese teacher writes a matching question, shows it on a slide and a le
     await learner.getByRole("button", { name: "Xác nhận nộp", exact: true }).click();
     await learner.waitForURL(/\/results$/);
     await expect(learner.locator(".score-ring")).toContainText("100%");
-    await expect(learner.getByText(MATCH_ANSWER).first()).toBeVisible();
+    // The key lists one pair per line.
+    await expect(learner.locator(".answer-pairs").first().locator("> span")).toHaveText(
+      MATCH_ANSWER.split(" · "),
+    );
 
     // On the class slideshow the matching slide reveals the pairs.
     await learner.goto(`/lessons/${lessonId}/slide`);

@@ -1,5 +1,6 @@
 import { Check, Flame, X } from "lucide-react";
 
+import { AnswerText } from "@/components/classroom/answer-text";
 import { GrammarLinkList } from "@/components/classroom/grammar-link-list";
 import { TranscriptText } from "@/components/classroom/transcript-text";
 import { FuriganaText } from "@/components/lessons/japanese-text";
@@ -45,7 +46,7 @@ export function AnswerFeedback({
         <p>
           {isCorrect ? "Đúng rồi!" : "Chưa đúng."} Đáp án:{" "}
           <strong lang={lang}>
-            <FuriganaText text={correctText} />
+            <AnswerText text={correctText} />
           </strong>
         </p>
         {isCorrect && streak >= PRAISED_STREAK && (
