@@ -588,10 +588,3 @@ html:has(.attempt-toolbar) {
 .grammar-links a {
   min-height: 24px;
 }
-.grammar-lookup {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 6px;
-  margin-bottom: 16px;
-}

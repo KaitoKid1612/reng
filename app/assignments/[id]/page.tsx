@@ -162,7 +162,7 @@ export default async function AssignmentPage({ params }: AssignmentPageProps) {
     startLabel = "Bắt đầu thi";
   }
   return (
-    <div className="assignment-page">
+    <div className="assignment-page" data-attempt={openAttempt ? "open" : undefined}>
       <div className="page-heading">
         <div>
           <h1>{assignment.title}</h1>
@@ -180,14 +180,17 @@ export default async function AssignmentPage({ params }: AssignmentPageProps) {
             {exam ? "" : `, đạt từ ${assignment.passScore}%`}
           </span>
         </li>
-        {/* During a timed exam its clock says all that matters; the rest only pushes the
+        {/* During a timed exam its clock says all that matters. In any open attempt the count of
+            attempts and when scores show were read before starting; repeating them only pushes the
             first question down, most of all on a phone. */}
         {!(exam && openAttempt) && (
+          <li>
+            <CalendarClock size={18} aria-hidden="true" />
+            <span>{describeDue(assignment.dueAt)}</span>
+          </li>
+        )}
+        {!openAttempt && (
           <>
-            <li>
-              <CalendarClock size={18} aria-hidden="true" />
-              <span>{describeDue(assignment.dueAt)}</span>
-            </li>
             <li>
               <Repeat size={18} aria-hidden="true" />
               <span>
@@ -200,19 +203,22 @@ export default async function AssignmentPage({ params }: AssignmentPageProps) {
             </li>
           </>
         )}
+        {hasGrammarLessons && (
+          <li>
+            <BookOpen size={18} aria-hidden="true" />
+            <Link
+              href={`/grammar?class=${assignment.classId}`}
+              target="_blank"
+              rel="noopener"
+              title="Mở tab mới, bài đang làm vẫn được lưu"
+            >
+              Tra ngữ pháp của lớp
+            </Link>
+          </li>
+        )}
       </ul>
       {isLate && (
         <p className="notice-panel">Đã quá hạn. Bài vẫn nhận nộp nhưng sẽ ghi là nộp muộn.</p>
-      )}
-      {hasGrammarLessons && (
-        <p className="small grammar-lookup">
-          <BookOpen size={16} aria-hidden="true" />
-          Quên mẫu ngữ pháp?{" "}
-          <Link href={`/grammar?class=${assignment.classId}`} target="_blank" rel="noopener">
-            Tra ngữ pháp của lớp
-          </Link>{" "}
-          (mở tab mới, bài đang làm vẫn được lưu).
-        </p>
       )}
       {pausedExam && openAttempt && (
         <ExamPausedPanel

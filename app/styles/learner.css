@@ -840,7 +840,20 @@
   /* On a phone the first question has to fit above the bar: at 390×844 its answers sat under
      the bar, and at 360×640 the whole question was below the screen. The facts become a compact
      list, and the bar keeps the count and save status on the left of Nộp bài instead of stacking
-     three rows. Timers and the submit confirmation still take a full row. */
+     three rows. Timers and the submit confirmation still take a full row. While an attempt is
+     open the class and lesson line keeps one line: a long class name took three. */
+  .assignment-page[data-attempt="open"] .page-heading {
+    margin-bottom: 16px;
+  }
+  .assignment-page[data-attempt="open"] .page-heading > div {
+    width: 100%;
+  }
+  .assignment-page[data-attempt="open"] .page-heading p {
+    overflow: hidden;
+    overflow-wrap: normal;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
   .assignment-facts {
     gap: 4px 16px;
     margin-bottom: 20px;
