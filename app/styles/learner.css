@@ -169,6 +169,34 @@
   padding: 0;
   margin: 0 0 20px;
 }
+/* The card count stays whole; a long source (an assignment title) keeps to one line. */
+.review-card-count {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.review-card .practice-top-end {
+  min-width: 0;
+}
+.review-card-source {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.review-actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  margin-inline: -8px;
+  padding: 12px 8px;
+  background: var(--surface);
+}
+@media (max-width: 600px) {
+  /* Above the phone's bottom navigation, which is fixed over the last 58px. */
+  .review-actions {
+    bottom: calc(58px + env(safe-area-inset-bottom));
+  }
+}
 .question-card:focus-visible,
 .review-card:focus-visible {
   outline: 2px solid var(--primary);

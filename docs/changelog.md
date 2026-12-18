@@ -10,6 +10,7 @@ Những thay đổi chính theo ngày, mới nhất ở trên. Báo cáo kiểm 
 - **Ô điểm ở trang kết quả** không còn bị ép hẹp trên điện thoại 360px.
 - **Mở lại bài đang làm dở trên điện thoại** thấy câu hỏi ngay: đầu trang chỉ còn số câu, hạn nộp và link tra ngữ pháp; tên lớp gọn một dòng.
 - **Trang một học viên của giáo viên** mở ra gọn (bài mới nhất gập lại, bấm mới mở), giải thích nút Chấp nhận câu trả lời này chỉ hiện một lần.
+- **Ôn tập trên điện thoại:** nút Trả lời và Bỏ qua câu này luôn nằm ở đáy màn hình, trên thanh điều hướng (câu nghe dài trước phải cuộn gần hai màn hình mới tới); dòng "Thẻ 1 / 8" không còn bị bẻ đôi, tên bài nguồn dài gọn một dòng.
 
 ### 17/12/2026
 

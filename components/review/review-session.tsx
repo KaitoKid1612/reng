@@ -306,11 +306,13 @@ export function ReviewSession({ cards, studyCard, hasMore }: ReviewSessionProps)
       tabIndex={-1}
     >
       <p id="review-card-title" className="question-meta">
-        <span>
+        <span className="review-card-count">
           Thẻ {index + 1} / {cards.length}
         </span>
         <span className="practice-top-end">
-          <span>{cardSourceLabel(card)}</span>
+          <span className="review-card-source" title={cardSourceLabel(card)}>
+            {cardSourceLabel(card)}
+          </span>
           <SoundToggle />
         </span>
       </p>
@@ -363,7 +365,9 @@ export function ReviewSession({ cards, studyCard, hasMore }: ReviewSessionProps)
               </Button>
             </>
           ) : (
-            <div className="button-row">
+            // Kept at the bottom of the screen: a listening question's options run past it on a
+            // phone, and the answer should not need a scroll back down after picking one.
+            <div className="button-row review-actions">
               <Button disabled={isSending || isBlankAnswer(answer)} onClick={handleAnswer}>
                 {answerButtonLabel}
               </Button>

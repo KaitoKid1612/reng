@@ -32,6 +32,7 @@ Không trang nào tràn ngang; không câu hỏi nào bị thanh Nộp bài che 
 
 - Câu đọc hiểu JLPT có đoạn văn dài khoảng 5 màn hình điện thoại; đó là độ dài của đề thật.
 - Đã sửa cùng ngày (lượt sau): trang một học viên của giáo viên mở sẵn bài nộp gần nhất (7 màn hình) nay gập lại, còn 2,2 màn hình; lời giải thích nút "Chấp nhận câu trả lời này" hiện một lần; mở lại bài đang làm dở: đáp án đầu ở y=727 trên màn 390×844 (trước 822, dưới thanh Nộp bài), đề bài hiện ngay ở 360×640.
+- Ôn tập: câu nghe trong sổ lỗi có nút Trả lời ở y=1391 trên màn 390×844 (gần hai màn hình). Nay hàng nút dính đáy, trên thanh điều hướng (y=728). Vẫn giữ hai bước chọn rồi bấm Trả lời để chạm nhầm không bị chấm ngay.
 
 ## Kiểm lại nhận xét trước
 
