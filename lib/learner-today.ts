@@ -234,24 +234,32 @@ function todayLessons(input: TodayInput, now: Date) {
         (furthestRead && unread.find((lesson) => lesson.orderNo > furthestRead.orderNo)));
     return next ? [{ item, lesson: next }] : [];
   });
-  return picks
-    .toSorted(
-      (first, second) =>
-        Number(first.item.isSelfStudy) - Number(second.item.isSelfStudy) ||
-        Date.parse(second.lesson.availableAt) - Date.parse(first.lesson.availableAt) ||
-        first.lesson.orderNo - second.lesson.orderNo,
-    )
-    .slice(0, MAX_TODAY_LESSONS)
-    .map(({ item, lesson }): TodayItem => ({
-      kind: "lesson",
-      classId: item.id,
-      className: item.name,
-      lessonId: lesson.lessonId,
-      versionId: lesson.versionId,
-      title: lesson.title,
-      openedAt: lesson.availableAt,
-      isSelfStudy: item.isSelfStudy,
-    }));
+  return (
+    picks
+      .toSorted(
+        (first, second) =>
+          Number(first.item.isSelfStudy) - Number(second.item.isSelfStudy) ||
+          Date.parse(second.lesson.availableAt) - Date.parse(first.lesson.availableAt) ||
+          first.lesson.orderNo - second.lesson.orderNo,
+      )
+      // A lesson in several of the learner's classes, often their own self-study ones, is suggested
+      // once: the same title three times reads as a fault.
+      .filter(
+        (pick, index, all) =>
+          all.findIndex((other) => other.lesson.lessonId === pick.lesson.lessonId) === index,
+      )
+      .slice(0, MAX_TODAY_LESSONS)
+      .map(({ item, lesson }): TodayItem => ({
+        kind: "lesson",
+        classId: item.id,
+        className: item.name,
+        lessonId: lesson.lessonId,
+        versionId: lesson.versionId,
+        title: lesson.title,
+        openedAt: lesson.availableAt,
+        isSelfStudy: item.isSelfStudy,
+      }))
+  );
 }
 
 export interface TodayPlan {
@@ -362,6 +370,12 @@ export interface TodayRow {
   isExternal?: boolean;
 }
 
+// Several self-study classes can offer lessons at once, so the class is named whenever the page
+// names classes at all.
+function describeSelfStudyClass(className: string, showClass: boolean) {
+  return showClass ? `${className} · lớp tự học của bạn` : "Lớp tự học của bạn";
+}
+
 export function toTodayRows(items: readonly TodayItem[], now: Date, showClass: boolean) {
   // The class name and the detail, without a stray separator when either is empty.
   const withClass = (name: string, detail: string) =>
@@ -409,7 +423,7 @@ export function toTodayRows(items: readonly TodayItem[], now: Date, showClass: b
           title: item.title,
           href: `/lessons/${item.lessonId}?version=${item.versionId}`,
           meta: item.isSelfStudy
-            ? "Lớp tự học của bạn"
+            ? describeSelfStudyClass(item.className, showClass)
             : withClass(item.className, describeLessonOpened(item.openedAt, now)),
           action: "Đọc bài",
           isAction: true,

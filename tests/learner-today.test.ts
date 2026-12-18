@@ -276,6 +276,29 @@ test("a self-study class suggests only its next unread lesson, after a teacher's
   );
 });
 
+test("a lesson in several self-study classes is suggested once, with its class named", () => {
+  const otherSelf = { ...selfStudy, id: "self-2", name: "Tự học 2" };
+  const plan = buildTodayPlan(
+    {
+      ...empty,
+      classes: [selfStudy, otherSelf],
+      lessons: ["self", "self-2"].map((classId) =>
+        lesson({
+          classId,
+          lessonId: "n3-1",
+          orderNo: 1,
+          availableAt: iso("2026-09-01T08:00:00"),
+        }),
+      ),
+    },
+    now,
+  );
+  const lessons = plan.items.filter((item) => item.kind === "lesson");
+  assert.equal(lessons.length, 1);
+  assert.equal(toTodayRows(lessons, now, true)[0]?.meta, "Tự học · lớp tự học của bạn");
+  assert.equal(toTodayRows(lessons, now, false)[0]?.meta, "Lớp tự học của bạn");
+});
+
 test("question banks and exams are never offered as lessons to read", () => {
   const plan = buildTodayPlan(
     {
