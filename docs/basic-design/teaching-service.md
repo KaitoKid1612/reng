@@ -205,6 +205,8 @@ Trang Giảng dạy có mục **Hôm nay dạy gì**, đặt sau Các bước b�
 
 Mỗi nhóm hiện tối đa 5 dòng; phần còn lại được đếm và trỏ xuống danh sách lớp. Lớp tự học không tính.
 
+Từ 18/12/2026, Lớp đang dạy ở trang Giảng dạy chia trang 6 lớp, Các lớp đã tạo ở trang Lớp học chia trang 8 lớp, cả hai có ô tìm theo tên lớp (Lớp đang dạy tìm cả mã lớp). Bảng học viên của một lớp chia trang 10 người và có ô tìm theo tên hoặc email khi lớp có hơn 10 người.
+
 ## Slide luôn vừa khung — 03/11/2026
 
 - Hội thoại, bảng, câu ví dụ và mẫu câu dài tự chuyển sang bố cục gọn hoặc dày để vừa khung 1280×720. Ngưỡng được đo trên toàn bộ slide của bài mẫu 1–13.
@@ -304,7 +306,7 @@ Theo phản hồi của giáo viên pilot (chữ sát nhau, khó tìm câu sai):
 Đi thử bốn vai (học viên và giáo viên lớp Nhật, lớp Trung) ở 1280px và 390px; chi tiết, số đo và đề xuất tiếp theo ở [báo cáo](../testing/user-flow-review-2026-11-02.md).
 
 1. **Header theo vai.** Khách thấy Vào lớp, Cho giáo viên, nhóm tự học tiếng Nhật, Hướng dẫn, Đăng nhập. Người đã đăng nhập thấy Quản trị (nếu có), Giảng dạy (giáo viên), Lớp của tôi trước. (Link "Lịch sử Sheet" từng hiện khi có bản lưu nhập từ Google Sheet; đã gỡ ngày 04/11/2026.) Link luyện kana tên "Luyện kana" để không trùng "Luyện tập" của bài giao. Trên điện thoại menu gập sau nút Menu; trang chính của người dùng luôn ở cạnh nút.
-2. **Học viên thấy việc hôm nay trước.** Trang chủ (đã đăng nhập) và Lớp của tôi đặt bài cần làm lên đầu với nút Làm bài/Làm tiếp; Ôn tập, Sổ lỗi, Tiến độ nằm ở mục "Ôn lại và tiến độ". Trang lớp tách bài cần làm và bài đã làm, bài cũ gập sau 5 bài. Từ 04/11/2026, Lớp của tôi xếp: Hôm nay học gì → Lớp đang học → Bài tập cần làm (5 bài gấp nhất, phần còn lại gập sau "Xem thêm N bài tập") (từ 17/12/2026 là Bài tập khác: 3 bài gấp nhất, không lặp bài đã nằm ở Hôm nay học gì) → Ôn lại và tiến độ, để mở lớp không phải cuộn qua mọi bài tồn đọng.
+2. **Học viên thấy việc hôm nay trước.** Trang chủ (đã đăng nhập) và Lớp của tôi đặt bài cần làm lên đầu với nút Làm bài/Làm tiếp; Ôn tập, Sổ lỗi, Tiến độ nằm ở mục "Ôn lại và tiến độ". Trang lớp tách bài cần làm và bài đã làm, bài cũ gập sau 5 bài. Từ 04/11/2026, Lớp của tôi xếp: Hôm nay học gì → Lớp đang học → Bài tập cần làm (5 bài gấp nhất, phần còn lại gập sau "Xem thêm N bài tập") (từ 17/12/2026 là Bài tập khác: 3 bài gấp nhất, không lặp bài đã nằm ở Hôm nay học gì; từ 18/12/2026 Bài tập khác chia trang 4 bài và có ô tìm, Lớp đang học chia trang 5 lớp và có ô tìm) → Ôn lại và tiến độ, để mở lớp không phải cuộn qua mọi bài tồn đọng.
 3. **Làm bài dài.** Từ 6 câu có danh sách câu để nhảy; Enter kiểm tra câu luyện tập rồi sang câu sau; hộp nộp bài có "Đến câu chưa làm". Nộp bài luyện tập có câu sai mở thẳng các câu sai; bài kiểm tra giữ nguyên để không lộ kết quả trước giờ công bố.
 4. **Tiếng Trung.** Đề, đáp án và câu trả lời mang thẻ ngôn ngữ đúng (không còn `ja`); ô pinyin nhận số thanh (`ni3 hao3` → `nǐ hǎo`, `v` → `ü`). Chấm điểm không đổi.
 5. **Buổi dạy online.** Đầu trang lớp có khối Buổi dạy online; Nội dung lớp có Trình chiếu/Đọc bài theo phiên bản lớp; slide mở từ lớp ghi được buổi dạy ngay trên thanh trình chiếu.

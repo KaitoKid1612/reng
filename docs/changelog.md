@@ -2,6 +2,13 @@
 
 Những thay đổi chính theo ngày, mới nhất ở trên. Báo cáo kiểm thử và rà soát đầy đủ ở [mục lục tài liệu](README.md#báo-cáo-kiểm-thử-và-rà-soát).
 
+### 18/12/2026
+
+- **Nhiều lớp, nhiều học viên vẫn gọn trên điện thoại:** Lớp của tôi, Giảng dạy, Lớp học và bảng học viên chia trang, có ô tìm. Tài khoản ở 216 lớp: Lớp của tôi còn 4,9 màn hình (trước 41,5); giáo viên 513 lớp: Giảng dạy 4,5 (trước 67), Lớp học 3,3 (trước 82) ([kết quả](testing/many-items-phone-2026-12-18.md)).
+- **Một bài trong nhiều lớp tự học** chỉ hiện một lần ở Hôm nay học gì, kèm tên lớp.
+- **Đáp án câu ghép** hiện mỗi cặp một dòng ở kết quả, sổ lỗi và trang học viên của giáo viên.
+- **Ô điểm ở trang kết quả** không còn bị ép hẹp trên điện thoại 360px.
+
 ### 17/12/2026
 
 - **Sửa và xóa bài đã giao ngay trên trang lớp:** đổi tên, hạn nộp, cho nộp muộn, đóng và mở lại; bài xóa vào Thùng rác và khôi phục được cùng bài nộp, điểm.

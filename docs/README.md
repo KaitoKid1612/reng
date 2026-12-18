@@ -98,6 +98,7 @@ Mới nhất ở trên. Mỗi báo cáo ghi trạng thái lúc viết; phần "c
 
 - Trang Luyện đề ngắn lại, đồng hồ JLPT, nộp bài cùng lúc chấp nhận đáp án: [kết quả](testing/exam-page-and-submit-race-2026-12-17.md).
 - Rà soát giao diện web và điện thoại, mọi trang và vai trò: [kết quả](testing/ui-review-2026-12-17.md).
+- Trang nhiều lớp, nhiều bài, mọi dạng câu trên điện thoại 360–390px: [kết quả](testing/many-items-phone-2026-12-18.md).
 - Sửa, xóa bài đã giao, trang quản trị, trang chính mới và tốc độ: [số đo trước/sau, kiểm chứng](testing/manage-and-engage-2026-12-17.md).
 - Trang ngắn lại bằng tab, danh sách chia trang và ô tìm: [số đo trước/sau, lỗi đã sửa](testing/shorter-pages-2026-12-17.md).
 
