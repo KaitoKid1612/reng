@@ -249,7 +249,7 @@ export default async function ClassesPage() {
           </div>
         </section>
       )}
-      <div className="button-row">
+      <nav className="page-more-links" aria-label="Liên kết khác">
         <Link href="/guide#learner-title" className={buttonVariants({ variant: "ghost" })}>
           Hướng dẫn
         </Link>
@@ -263,7 +263,7 @@ export default async function ClassesPage() {
           {account.role === "teacher" ? "Giảng dạy" : "Đăng ký giảng dạy"}
         </Link>
         <SignOutButton />
-      </div>
+      </nav>
     </>
   );
 }

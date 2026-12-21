@@ -302,6 +302,10 @@
   }
 }
 /* Groups of the teacher's own lessons, one per course, on Giảng dạy. */
+/* The import link sits between the section title and the lesson list or its empty-state text. */
+.lesson-import-link {
+  margin-bottom: 12px;
+}
 .lesson-group + .lesson-group {
   margin-top: 1.5rem;
 }

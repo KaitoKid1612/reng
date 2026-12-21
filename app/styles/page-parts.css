@@ -263,3 +263,23 @@
     grid-column: 1 / -1;
   }
 }
+
+/* Places a page also leads to (guide, account, sign-out): one quiet row below the content, apart
+   from the page's own actions. */
+.page-more-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 24px;
+  margin-top: 40px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+/* Text links in a row: each line starts at the content's left edge, however the row wraps. */
+.page-more-links .button-ghost {
+  padding-inline: 0;
+}
+.page-more-links .button-ghost:hover:not(:disabled) {
+  background: transparent;
+  text-decoration: underline;
+}

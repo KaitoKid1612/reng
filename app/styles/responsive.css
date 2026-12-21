@@ -78,6 +78,10 @@
     flex-direction: column;
     gap: 20px;
   }
+  .page-heading > .button-row {
+    max-width: none;
+    justify-content: flex-start;
+  }
   .home-hero {
     grid-template-columns: minmax(0, 1fr);
     padding-top: 8px;

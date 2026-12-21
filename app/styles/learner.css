@@ -190,6 +190,8 @@
   margin-inline: -8px;
   padding: 12px 8px;
   background: var(--surface);
+  /* While stuck to the bottom it covers part of the card; the line marks it as a bar. */
+  border-top: 1px solid var(--border);
 }
 @media (max-width: 600px) {
   /* Above the phone's bottom navigation, which is fixed over the last 58px. */

@@ -302,6 +302,13 @@
 .page-heading > .button {
   flex-shrink: 0;
 }
+/* Beside a long title the actions keep one row, aligned to the right edge, rather than leaving
+   their last link alone on a second line. */
+.page-heading > .button-row {
+  flex: none;
+  max-width: 50%;
+  justify-content: flex-end;
+}
 .home-hero {
   display: grid;
   grid-template-columns: 1.25fr 1fr;

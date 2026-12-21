@@ -106,12 +106,6 @@ export default async function ProgressPage() {
         <div>
           <h1>Tiến độ của tôi</h1>
         </div>
-        <div className="button-row">
-          <Link href="/settings/notifications" className={buttonVariants({ variant: "ghost" })}>
-            Cài đặt nhắc học
-          </Link>
-          <SignOutButton />
-        </div>
       </div>
       <PageTabs
         label="Các phần của tiến độ"
@@ -174,7 +168,9 @@ export default async function ProgressPage() {
               {summary.mistakes.open} câu trong sổ lỗi chưa thuộc, {summary.mistakes.resolved} câu
               đã thuộc.
             </p>
-            <Link href="/review">Ôn tập ngay</Link>
+            <Link href="/review" className={buttonVariants({ variant: "outline" })}>
+              Ôn tập ngay
+            </Link>
           </section>
         </PageTabPanel>
         <PageTabPanel id="bai-tap">
@@ -307,6 +303,12 @@ export default async function ProgressPage() {
           </section>
         </PageTabPanel>
       </PageTabs>
+      <nav className="page-more-links" aria-label="Liên kết khác">
+        <Link href="/settings/notifications" className={buttonVariants({ variant: "ghost" })}>
+          Cài đặt nhắc học
+        </Link>
+        <SignOutButton />
+      </nav>
     </>
   );
 }

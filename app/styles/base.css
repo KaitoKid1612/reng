@@ -17,6 +17,14 @@ body {
 [lang="ja"].kana-font {
   font-family: var(--font-kana);
 }
+/* Furigana sits above its line, so a block with readings needs taller lines or the readings are
+   drawn over the line above (printed exams, mistake answers). Weightless, so a component that
+   sets its own line height keeps it; slides lay their text out themselves. */
+:where(p, li, dd, dt, td, th, div, legend, label, blockquote):where(:has(> ruby)):where(
+    :not(.slide-page *)
+  ) {
+  line-height: 2.1;
+}
 [lang="zh-Hans"] {
   font-family: var(--font-zh-hans);
 }

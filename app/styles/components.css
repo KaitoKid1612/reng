@@ -166,6 +166,10 @@
   padding: 16px 0;
   border-bottom: 1px solid var(--border);
 }
+/* The row's text wraps before its button does: "Làm tiếp" split over two lines reads as two words. */
+.item-list > li > .button {
+  flex: none;
+}
 /* Cards that are links as a whole: shortcuts, ways to start, choices with a line of help. */
 .link-cards {
   display: grid;

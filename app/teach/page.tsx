@@ -156,7 +156,7 @@ export default async function TeachPage({ searchParams }: TeachPageProps) {
       </section>
       <section className="section-block" aria-labelledby="teacher-lessons">
         <h2 id="teacher-lessons">Bài học của tôi</h2>
-        <p className="small">
+        <p className="small lesson-import-link">
           <Link href="/teach/import-csv">Nhập từ vựng tiếng Nhật từ CSV/Excel</Link>
         </p>
         {lessons.length > 0 && (
@@ -301,7 +301,7 @@ export default async function TeachPage({ searchParams }: TeachPageProps) {
           </details>
         )}
       </section>
-      <div className="button-row">
+      <nav className="page-more-links" aria-label="Liên kết khác">
         <Link href="/settings/notifications" className={buttonVariants({ variant: "ghost" })}>
           Email tóm tắt lớp
         </Link>
@@ -315,7 +315,7 @@ export default async function TeachPage({ searchParams }: TeachPageProps) {
           Tài khoản
         </Link>
         <SignOutButton />
-      </div>
+      </nav>
     </>
   );
 }
