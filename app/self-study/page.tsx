@@ -1,3 +1,5 @@
+import "@fontsource/klee-one/400.css";
+
 import Link from "next/link";
 
 import { buttonVariants } from "@/components/ui/button";

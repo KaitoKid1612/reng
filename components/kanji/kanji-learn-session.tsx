@@ -1,5 +1,7 @@
 "use client";
 
+import "@fontsource/klee-one/400.css";
+
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 

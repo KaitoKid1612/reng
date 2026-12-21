@@ -1,5 +1,7 @@
 "use client";
 
+import "@fontsource/klee-one/400.css";
+
 import { Check, X } from "lucide-react";
 import { useEffect, useReducer, useRef } from "react";
 

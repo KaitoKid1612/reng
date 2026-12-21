@@ -1,3 +1,5 @@
+import "@fontsource/klee-one/400.css";
+
 import { KANA_GROUP_LABELS } from "@/lib/kana";
 import { cn } from "@/lib/utils";
 

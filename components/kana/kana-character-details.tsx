@@ -1,3 +1,5 @@
+import "@fontsource/klee-one/400.css";
+
 import { Volume2 } from "lucide-react";
 
 import { AudioStatus, useAudio } from "@/components/audio-provider";

@@ -1,3 +1,5 @@
+import "@fontsource/klee-one/400.css";
+
 import { JapaneseText } from "@/components/lessons/japanese-text";
 import { radicalForms } from "@/lib/jlpt-kanji";
 import { KANJI_RADICALS, phoneticFamilyOf } from "@/lib/kanji-data";
