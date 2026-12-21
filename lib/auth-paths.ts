@@ -48,6 +48,8 @@ export function googleCallbackPath(nextPath: string) {
   return nextPath ? `/auth/callback?next=${encodeURIComponent(nextPath)}` : "/auth/callback";
 }
 
+// A learner starts on the home page, whose "Hôm nay học gì" says what to do first; a teacher on
+// Giảng dạy.
 export function defaultHomePath(role: "student" | "teacher") {
-  return role === "teacher" ? "/teach" : "/classes";
+  return role === "teacher" ? "/teach" : "/";
 }

@@ -1,14 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { z } from "zod";
 
 import { TodayRows } from "@/components/classroom/today-rows";
 
 import type { TodayRow } from "@/lib/learner-today";
 
-// The home page shows the start of the day; Lớp của tôi has the rest.
+// The home page opens at the start of the day; the rest unfolds under it.
 const HOME_ROWS = 4;
 
 const rowSchema = z.object({
@@ -120,20 +120,36 @@ interface HomeAgendaProps {
 }
 
 // Signed-in learners see today's plan above the shortcuts; people with nothing to do today see no
-// panel.
+// panel. The plan opens at its first rows and unfolds in place; Lớp của tôi lists every open
+// assignment, including those past the plan's few.
 export function HomeAgenda({ agenda, isLead }: HomeAgendaProps) {
+  const [isExpanded, setExpanded] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+  // The button leaves with the click, so focus moves to the first row it unfolded.
+  useEffect(() => {
+    if (isExpanded) {
+      sectionRef.current?.querySelectorAll("li")[HOME_ROWS]?.querySelector("a")?.focus();
+    }
+  }, [isExpanded]);
   if (!agenda?.rows.length) {
     return null;
   }
-  const rows: TodayRow[] = agenda.rows.slice(0, HOME_ROWS);
-  const hidden = agenda.rows.length - rows.length + agenda.moreAssignmentCount;
+  const rows: TodayRow[] = isExpanded ? agenda.rows : agenda.rows.slice(0, HOME_ROWS);
+  const folded = agenda.rows.length - rows.length;
   return (
-    <section className="today-plan" aria-labelledby="agenda-title">
+    <section className="today-plan" aria-labelledby="agenda-title" ref={sectionRef}>
       <h2 id="agenda-title">Hôm nay học gì</h2>
       <TodayRows rows={rows} emphasizeFirstAction={isLead} />
       <p className="small today-more">
-        <Link href="/classes">
-          {hidden > 0 ? `Xem thêm ${hidden} việc ở Lớp của tôi` : "Mở Lớp của tôi"}
+        {folded > 0 && (
+          <button type="button" className="link-button" onClick={() => setExpanded(true)}>
+            Xem thêm {folded} việc
+          </button>
+        )}
+        <Link href={agenda.moreAssignmentCount > 0 ? "/classes#open-work" : "/classes"}>
+          {agenda.moreAssignmentCount > 0
+            ? `Còn ${agenda.moreAssignmentCount} bài tập khác ở Lớp của tôi`
+            : "Mở Lớp của tôi"}
         </Link>
       </p>
     </section>

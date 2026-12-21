@@ -264,20 +264,19 @@ test("a teacher studies in a self-study class, never as a learner of their own c
   const selfStudyItem = page.locator(".item-list li").filter({ hasText: SELF_STUDY_NAME });
   await expect(selfStudyItem).toContainText("Lớp tự học của bạn");
   await expect(page.locator(".item-list li").filter({ hasText: CLASS_NAME })).toHaveCount(0);
-  // Today's daily set leads "Hôm nay học gì" and is not repeated in the list below.
+  // Lớp của tôi lists every open assignment, today's daily set among them; the day's plan is the
+  // home page's.
+  await expect(page.locator("section.today-plan")).toHaveCount(0);
   await expect(
-    page.locator("section.today-plan .today-first-action").getByRole("link", {
-      name: /Luyện tập hằng ngày/,
-    }),
+    page
+      .locator("section[aria-labelledby=open-work]")
+      .getByRole("link", { name: /Luyện tập hằng ngày/ })
+      .first(),
   ).toBeVisible();
-  expect(
-    await page.locator("section.today-plan").evaluate((panel) => panel.scrollWidth),
-  ).toBeLessThanOrEqual(360);
-  await expect(
-    page.locator("section[aria-labelledby=open-work]").getByRole("link", {
-      name: /Luyện tập hằng ngày/,
-    }),
-  ).toHaveCount(0);
+  await page.goto("/");
+  const plan = page.getByRole("region", { name: "Hôm nay học gì" });
+  await expect(plan.getByRole("link", { name: /Luyện tập hằng ngày/ }).first()).toBeVisible();
+  expect(await plan.evaluate((panel) => panel.scrollWidth)).toBeLessThanOrEqual(360);
   // The self-study class page leads back to where its owner assigns work to themselves.
   await page.goto(`/classes/${selfStudyId}`);
   await page.getByRole("link", { name: "Giao bài cho mình", exact: true }).click();

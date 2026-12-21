@@ -437,11 +437,13 @@ test("learners reset a forgotten password through the email link", async ({ page
   await page.getByLabel("Mật khẩu mới", { exact: true }).fill(newPassword);
   await page.getByLabel("Nhập lại mật khẩu mới", { exact: true }).fill(newPassword);
   await page.getByRole("button", { name: "Đặt mật khẩu mới", exact: true }).click();
-  await page.waitForURL("**/classes");
+  // A learner lands on the home page, which leads with the day's plan.
+  await page.waitForURL((url) => url.pathname === "/");
+  await page.goto("/classes");
   await page.getByRole("button", { name: "Đăng xuất", exact: true }).click();
   await page.waitForURL((url) => url.pathname === "/");
   await signIn(page, studentA.email, newPassword);
-  await expect(page).toHaveURL(/\/classes$/);
+  await expect(page).toHaveURL(/\/$/);
   studentA.password = newPassword;
   // Signed in with the password, the page offers a new email link instead of the form.
   await page.goto("/reset-password");

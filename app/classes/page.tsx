@@ -4,7 +4,6 @@ import Link from "next/link";
 import { SignOutButton } from "@/components/auth/sign-out-button";
 import { ClassWorkMeter } from "@/components/classroom/class-work-meter";
 import { JoinClassForm } from "@/components/classroom/join-class-form";
-import { TodayPlan } from "@/components/classroom/today-plan";
 import { UpcomingSession } from "@/components/classroom/upcoming-session";
 import { WeeklyBoardTeaser } from "@/components/progress/weekly-board";
 import {
@@ -22,7 +21,6 @@ import { requireStudent } from "@/lib/server/account";
 import { loadWeeklyBoardsSafely } from "@/lib/server/weekly-board";
 import { getLearnerAgenda } from "@/lib/server/learner";
 import { foldMissedDailySets } from "@/lib/learner-today";
-import { planLearnerToday } from "@/lib/server/learner-today";
 
 import type { Metadata } from "next";
 import type { PagedListItem } from "@/components/ui/paged-list";
@@ -47,7 +45,6 @@ export default async function ClassesPage() {
   const account = await requireStudent("/classes");
   const now = new Date();
   const agenda = await getLearnerAgenda(account.id, now);
-  const today = planLearnerToday(agenda, now);
   // With work from several classes, each item says which class it belongs to.
   const classNames = new Map(agenda.classes.map((item) => [item.id, item.name]));
   const hasSeveralClasses = agenda.classes.length > 1;
@@ -57,20 +54,13 @@ export default async function ClassesPage() {
     now,
   );
   const hasOpenWork = agenda.openAssignments.length > 0;
-  // The list below "Hôm nay học gì" holds the rest, so no assignment shows twice on the page.
-  const todayIds = new Set(
-    today.items.flatMap((item) => (item.kind === "assignment" ? [item.assignmentId] : [])),
-  );
-  const otherWork = openWork.filter((item) => !todayIds.has(item.assignment.id));
-  // "Hôm nay học gì" holds the page's main button whenever it lists something to do.
-  const todayHasAction = today.items.some((item) => item.kind !== "session" || item.isLive);
   const hasClass = agenda.classes.length > 0;
   // Open work includes a practice handed in below the pass mark while attempts are left.
   const retriesOf = (item: (typeof openWork)[number]) =>
     agenda.dailyAssignmentIds.has(item.assignment.id) ? 0 : practiceRetriesLeft(item, now);
   // Most urgent first: open work, then each class's missed daily sets as one row.
   const workRows: PagedListItem[] = [
-    ...otherWork.map((item, index) => ({
+    ...openWork.map((item, index) => ({
       key: item.assignment.id,
       text: `${item.assignment.title} ${classNames.get(item.assignment.classId) ?? ""}`,
       content: (
@@ -90,7 +80,7 @@ export default async function ClassesPage() {
             <Link
               href={`/assignments/${item.assignment.id}`}
               className={buttonVariants({
-                variant: index === 0 && !todayHasAction ? "default" : "outline",
+                variant: index === 0 ? "default" : "outline",
               })}
             >
               {describeWorkAction(item.status, retriesOf(item))}
@@ -139,9 +129,8 @@ export default async function ClassesPage() {
           </Link>
         )}
       </div>
-      {hasClass ? (
-        <TodayPlan plan={today} now={now} showClass={hasSeveralClasses} />
-      ) : (
+      {/* The day's plan is the home page's; this page is the classes and every open assignment. */}
+      {!hasClass && (
         // Joining is the only useful step before the first class, so it leads the page.
         <section className="section-block" aria-labelledby="first-class-title">
           <h2 id="first-class-title">Vào lớp đầu tiên</h2>
@@ -204,9 +193,9 @@ export default async function ClassesPage() {
           />
         </section>
       )}
-      {hasClass && (workRows.length > 0 || !hasOpenWork) && (
+      {hasClass && (
         <section className="section-block" aria-labelledby="open-work">
-          <h2 id="open-work">{todayIds.size ? "Bài tập khác" : "Bài tập cần làm"}</h2>
+          <h2 id="open-work">Bài tập cần làm</h2>
           {hasOpenWork ? (
             <>
               <PagedList
@@ -231,10 +220,7 @@ export default async function ClassesPage() {
             <Link
               href="/review"
               className={buttonVariants({
-                variant:
-                  !todayHasAction && !hasOpenWork && agenda.dueCardCount > 0
-                    ? "default"
-                    : "outline",
+                variant: !hasOpenWork && agenda.dueCardCount > 0 ? "default" : "outline",
               })}
             >
               Ôn tập ({agenda.dueCardCount}

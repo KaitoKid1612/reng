@@ -520,6 +520,9 @@
   }
 }
 .today-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
   margin: 0 0 12px;
   padding-top: 12px;
 }
