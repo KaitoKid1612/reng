@@ -170,9 +170,54 @@ export async function loadAccountGrammar(account: Account, now: Date): Promise<G
 
 // For pages that only add links: a reader outside the class (a teacher's view) gets none, and a
 // failed read leaves the page without links rather than without its results.
+const grammarPointsSchema = z.object({
+  id: z.uuid(),
+  lesson_id: z.string(),
+  title: z.string(),
+  schema_version: z.unknown(),
+  grammar: z.array(z.object({ id: z.string(), pattern: z.string() }).loose()).nullable(),
+});
+
+// The grammar points of the class's open lessons in one read of just content->grammar, where
+// loading each lesson in full (vocabulary, slides, questions) took a request per lesson. The
+// versions are the ones the class pins for this member, so the checks of read_lesson_version for a
+// member hold: an active class, an open lesson, a published lesson that is not archived.
+async function readClassGrammarPoints(userId: string, classId: string, now: Date) {
+  const { classRow, lessons } = await listClassGrammarLessons(userId, classId, now);
+  if (!classRow.active || !lessons.length) {
+    return [];
+  }
+  const rows = await selectRows(
+    createServiceClient()
+      .from("lesson_versions")
+      .select(
+        "id, lesson_id, title, schema_version:content->schemaVersion, grammar:content->grammar, lesson:lessons!lesson_versions_lesson_id_fkey!inner(id)",
+      )
+      .in(
+        "id",
+        lessons.map((lesson) => lesson.versionId),
+      )
+      .is("lesson.archived_at", null)
+      .not("lesson.published_version_id", "is", null),
+    grammarPointsSchema,
+  );
+  const byVersion = new Map(rows.map((row) => [row.id, row]));
+  // Class order decides which lesson a repeated grammar id links to; Chinese lessons (schema 2)
+  // have no grammar points of this kind.
+  return lessons.flatMap((lesson) => {
+    const row = byVersion.get(lesson.versionId);
+    if (!row || row.schema_version === 2 || !row.grammar?.length) {
+      return [];
+    }
+    return [
+      { id: row.id, lessonId: row.lesson_id, title: row.title, content: { grammar: row.grammar } },
+    ];
+  });
+}
+
 export async function findClassGrammarLinks(userId: string, classId: string, now: Date) {
   try {
-    return (await loadClassGrammar(userId, classId, now)).links;
+    return buildGrammarLinks(await readClassGrammarPoints(userId, classId, now), classId);
   } catch (error) {
     if (!(error instanceof ServiceError && error.code === "not_found")) {
       console.error("Class grammar links failed", classId, describeServiceFailure(error));

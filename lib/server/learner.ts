@@ -17,6 +17,7 @@ import { GIVEN_STATUSES, listClassAssignments, listUserAttempts } from "@/lib/se
 import {
   findListeningVersionIds,
   listClassLessons,
+  listClassLessonsByClass,
   listStudentClasses,
   requireMembership,
 } from "@/lib/server/classes";
@@ -154,14 +155,13 @@ async function listLearnerAssignments(
 ) {
   const classes = await listStudentClasses(userId, { includeArchived });
   const allAssignments = await listClassAssignments(classes.map((item) => item.id));
-  const [attempts, lessonsByClass] = await Promise.all([
+  const [attempts, lessons] = await Promise.all([
     listUserAttempts(
       userId,
       allAssignments.map((assignment) => assignment.id),
     ),
-    Promise.all(classes.map(async (item) => [item.id, await listClassLessons(item.id)] as const)),
+    listClassLessonsByClass(classes.map((item) => item.id)),
   ]);
-  const lessons = new Map(lessonsByClass);
   const classOf = new Map(classes.map((item) => [item.id, item]));
   const takenUp = new Set(attempts.map((attempt) => attempt.assignmentId));
   const assignments = allAssignments.filter((assignment) =>

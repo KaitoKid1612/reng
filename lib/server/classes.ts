@@ -326,6 +326,7 @@ export async function listOwnedLessons(teacherId: string): Promise<OwnedLesson[]
 
 // A lesson of a class with the version the class pins, in one read.
 const classLessonSchema = z.object({
+  class_id: z.uuid(),
   lesson_id: z.string(),
   lesson_version_id: z.uuid(),
   order_no: z.number().int(),
@@ -360,18 +361,11 @@ function isPresent(value: unknown) {
   return value !== null && value !== undefined;
 }
 
-export async function listClassLessons(classId: string): Promise<ClassLesson[]> {
-  const rows = await selectRows(
-    createServiceClient()
-      .from("class_lessons")
-      .select(
-        "lesson_id, lesson_version_id, order_no, available_at, version:lesson_versions!inner(version_no, title, course_id, lesson_order:order_no, first_word:content->vocab->0, first_grammar:content->grammar->0)",
-      )
-      .eq("class_id", classId)
-      .order("order_no"),
-    classLessonSchema,
-  );
-  return rows.map(({ version, ...row }) => ({
+const CLASS_LESSON_COLUMNS =
+  "class_id, lesson_id, lesson_version_id, order_no, available_at, version:lesson_versions!inner(version_no, title, course_id, lesson_order:order_no, first_word:content->vocab->0, first_grammar:content->grammar->0)";
+
+function toClassLesson({ version, ...row }: z.infer<typeof classLessonSchema>): ClassLesson {
+  return {
     lessonId: row.lesson_id,
     versionId: row.lesson_version_id,
     versionNo: version.version_no,
@@ -382,7 +376,44 @@ export async function listClassLessons(classId: string): Promise<ClassLesson[]> 
     isCourseLesson: isPresent(version.first_word) || isPresent(version.first_grammar),
     courseId: version.course_id,
     lessonOrder: version.lesson_order,
-  }));
+  };
+}
+
+export async function listClassLessons(classId: string): Promise<ClassLesson[]> {
+  const rows = await selectRows(
+    createServiceClient()
+      .from("class_lessons")
+      .select(CLASS_LESSON_COLUMNS)
+      .eq("class_id", classId)
+      .order("order_no"),
+    classLessonSchema,
+  );
+  return rows.map(toClassLesson);
+}
+
+/**
+ * The lessons of several classes in one read, each class in its own order: a learner in nine
+ * classes waited for nine requests where one does.
+ */
+export async function listClassLessonsByClass(classIds: readonly string[]) {
+  const byClass = new Map<string, ClassLesson[]>(classIds.map((id) => [id, []]));
+  const rows = await selectEveryPageIn(
+    classIds,
+    (chunk, from, to) =>
+      createServiceClient()
+        .from("class_lessons")
+        .select(CLASS_LESSON_COLUMNS)
+        .in("class_id", chunk)
+        .order("class_id")
+        .order("order_no")
+        .order("lesson_id")
+        .range(from, to),
+    classLessonSchema,
+  );
+  for (const row of rows) {
+    byClass.get(row.class_id)?.push(toClassLesson(row));
+  }
+  return byClass;
 }
 
 // Lesson versions with at least one listening question, decided by the database (jsonb

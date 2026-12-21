@@ -1,5 +1,3 @@
-import type { PublicLesson } from "@/lib/lesson-schema";
-
 // A question names the grammar point it tests with a "grammar:<grammar id>" tag; a class lesson
 // that explains that point (the N4 review decks, say) then gets a link after the answer.
 const GRAMMAR_TAG = "grammar:";
@@ -12,6 +10,14 @@ export interface GrammarLink {
 
 export type GrammarLinks = Readonly<Record<string, GrammarLink>>;
 
+/** What a link needs from a lesson version; a full PublicLesson has it too. */
+export interface GrammarLinkLesson {
+  id: string;
+  lessonId: string;
+  title: string;
+  content: { grammar: readonly { id: string; pattern: string }[] };
+}
+
 export function grammarRefs(tags: readonly string[]) {
   return tags
     .filter((tag) => tag.startsWith(GRAMMAR_TAG))
@@ -19,7 +25,7 @@ export function grammarRefs(tags: readonly string[]) {
 }
 
 // The first lesson in class order that explains a point wins, so a repeated id never flips.
-export function buildGrammarLinks(lessons: readonly PublicLesson[], classId: string) {
+export function buildGrammarLinks(lessons: readonly GrammarLinkLesson[], classId: string) {
   const links: Record<string, GrammarLink> = {};
   for (const lesson of lessons) {
     for (const grammar of lesson.content.grammar) {

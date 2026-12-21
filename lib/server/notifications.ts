@@ -30,7 +30,11 @@ import {
   renderWeeklySummary,
 } from "@/lib/notifications/templates";
 import { createUnsubscribeToken } from "@/lib/notifications/unsubscribe";
-import { listClassLessons, listStudentClasses, listTeacherClasses } from "@/lib/server/classes";
+import {
+  listClassLessonsByClass,
+  listStudentClasses,
+  listTeacherClasses,
+} from "@/lib/server/classes";
 import { getEmailProvider } from "@/lib/server/email-provider";
 import { getLearnerAgenda, getStudyActivity } from "@/lib/server/learner";
 import { getClassReport } from "@/lib/server/reports";
@@ -290,7 +294,7 @@ export async function describeReminderWork(
 
 async function pickWordOfDay(userId: string, now: Date) {
   const classes = await listStudentClasses(userId);
-  const lessons = (await Promise.all(classes.map((item) => listClassLessons(item.id))))
+  const lessons = [...(await listClassLessonsByClass(classes.map((item) => item.id))).values()]
     .flat()
     .filter((lesson) => Date.parse(lesson.availableAt) <= now.getTime());
   const day = Math.floor(now.getTime() / DAY_MS);
