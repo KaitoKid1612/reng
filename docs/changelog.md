@@ -2,6 +2,14 @@
 
 Những thay đổi chính theo ngày, mới nhất ở trên. Báo cáo kiểm thử và rà soát đầy đủ ở [mục lục tài liệu](README.md#báo-cáo-kiểm-thử-và-rà-soát).
 
+### 21/12/2026
+
+- **Nhanh hơn khi chuyển trang:** header không hỏi lại máy chủ "ai đang đăng nhập" ở mỗi trang nữa; trang chủ tải việc hôm nay song song với tài khoản; trang lớp, Lớp của tôi, Tiến độ đọc dữ liệu ít hơn (trang lớp từ 36 xuống 21 lượt, không còn tải toàn văn mọi bài chỉ để lấy mẫu ngữ pháp); trang không trình chiếu không tải CSS của slide ([số đo](testing/ui-and-speed-2026-12-21.md)).
+- **Trang chủ trên điện thoại:** nút của việc chính nằm ngay màn hình đầu; thẻ chuyên cần xếp sau Hôm nay học gì; lời chào gọn hơn.
+- **Máy tính:** nút "Làm tiếp" không còn bị bẻ hai dòng; ngày không dính tiêu đề; nút ở đầu trang lớp của giáo viên nằm một hàng.
+- **Furigana không đè chữ** ở đề in và sổ lỗi.
+- **Liên kết phụ** (Hướng dẫn, Tài khoản, Đăng xuất, Cài đặt nhắc học) gom thành một hàng cuối trang ở Lớp của tôi, Giảng dạy và Tiến độ.
+
 ### 18/12/2026
 
 - **Nhiều lớp, nhiều học viên vẫn gọn trên điện thoại:** Lớp của tôi, Giảng dạy, Lớp học và bảng học viên chia trang, có ô tìm. Tài khoản ở 216 lớp: Lớp của tôi còn 4,9 màn hình (trước 41,5); giáo viên 513 lớp: Giảng dạy 4,5 (trước 67), Lớp học 3,3 (trước 82) ([kết quả](testing/many-items-phone-2026-12-18.md)).

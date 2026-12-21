@@ -86,6 +86,7 @@ Mục tiêu: mở app là biết ngay làm gì, và có lý do quay lại ngày 
 - **Thẻ chuyên cần** (`StreakCard`): bảy ô thứ Hai đến Chủ nhật, ngày đã học có dấu, hôm nay viền đứt. Một câu nói việc cần làm để có dấu. Chuỗi bằng 0 thì không ghi "0 ngày".
 - **Một việc chính**: việc đầu tiên của Hôm nay học gì là khối màu `--feature` với nút màu chuông `--brand-bell`; mỗi trang chỉ có một khối như vậy. Việc còn lại là dòng gọn bên dưới. Trang chủ của giáo viên không có khối này cho phần học.
 - **Hết việc** thì hiện dấu lớn và hai gợi ý ngắn, không để trống. Chưa có lớp thì mời nhập mã lớp.
+- **Thứ tự trên một cột** (dưới 901px, 21/12/2026): lời chào, Hôm nay học gì, rồi mới đến thẻ chuyên cần và Đi tới, để nút của việc chính nằm trong màn hình đầu ở 390 × 844. Lời chào cỡ 28px (22px trên điện thoại) vì tên đầy đủ thường có năm chữ.
 - **Thanh dưới đáy trên điện thoại** (`components/bottom-nav.tsx`, dưới 601px, khi đã đăng nhập): năm mục dùng hằng ngày. Ẩn ở trang làm bài, luyện tập, trình chiếu, thi đấu, soạn bài và bản in vì các trang đó có nút riêng ở đáy.
 - **Chuyển động**: chỉ dấu ở trang kết quả đóng xuống một lần; tắt khi người dùng chọn giảm chuyển động.
 - **Hộp thoại** (`Dialog`) cho một việc ngắn trên một dòng của danh sách, thay cho form mở bung làm danh sách nhảy. **Toast** báo kết quả khi dòng đó đã đổi hoặc biến mất; có cách hoàn tác thì để ngay trong toast. Nút xóa dùng `danger-ghost`, nút xác nhận xóa dùng `danger`.
@@ -99,6 +100,10 @@ Mục tiêu: mở app là biết ngay làm gì, và có lý do quay lại ngày 
 - Furigana không nhỏ hơn 11px; slide giữ tỉ lệ một nửa vì cả slide co giãn cùng nhau.
 - Trang trống luôn nói khi nào có nội dung và đưa một nút đi tiếp (`.empty-state`).
 - Không trang nào được rộng hơn màn hình từ 320px.
+- Khối chữ có furigana trực tiếp bên trong giãn dòng 2,1 (`app/styles/base.css`, trọng số 0 nên thành phần tự đặt line-height vẫn giữ), để chữ đọc không đè dòng trên; slide không áp dụng (21/12/2026).
+- Nút trong một dòng danh sách (`.item-list > li > .button`) không co lại: chữ mô tả bên trái xuống dòng trước, nút không bị bẻ đôi.
+- Hàng nút cạnh tiêu đề trang (`.page-heading > .button-row`) nằm một hàng, căn phải, tối đa nửa chiều ngang; trên điện thoại xuống dưới tiêu đề, căn trái.
+- Liên kết phụ của trang (Hướng dẫn, Tài khoản, Đăng xuất, Cài đặt nhắc học) gom vào một hàng `.page-more-links` cuối trang, có đường kẻ phân cách, tách khỏi nút của chính trang đó.
 
 ## Trang dài, nhiều chữ (26/11/2026, 17/12/2026)
 
