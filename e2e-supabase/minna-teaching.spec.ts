@@ -239,8 +239,10 @@ test("a learner signs up, confirms the email, joins and completes the lesson 11 
   await showQuestion(page, finalN);
   await finalN.pressSequentially("yonin");
   await expect(finalN).toHaveValue("よにn");
-  // Leaving the question finishes the pending "n".
+  // Leaving the question finishes the pending "n" (its field leaves the page with it).
   await showQuestion(page, reading);
+  await expect(finalN).toHaveCount(0);
+  await showQuestion(page, finalN);
   await expect(finalN).toHaveValue("よにん");
   // The whole set is one click away, and the browser remembers the choice.
   await viewSwitch.getByRole("button", { name: "Cả bài" }).click();

@@ -1,3 +1,5 @@
+import { useSyncExternalStore } from "react";
+
 // How a long set is shown on a wide screen: one question at a time (as on a phone) or all at once.
 // The choice is kept per browser; phones always show one question.
 export type AttemptView = "single" | "all";
@@ -19,4 +21,22 @@ export function saveAttemptView(view: AttemptView) {
   } catch {
     // Nothing else depends on it.
   }
+}
+
+// The width at which learner.css shows one question whatever the choice above.
+const PHONE_QUERY = "(max-width: 600px)";
+
+function subscribePhoneWidth(listener: () => void) {
+  const query = window.matchMedia(PHONE_QUERY);
+  query.addEventListener("change", listener);
+  return () => query.removeEventListener("change", listener);
+}
+
+/** Whether the screen is narrow enough to show one question at a time regardless of the choice. */
+export function useIsPhoneWidth() {
+  return useSyncExternalStore(
+    subscribePhoneWidth,
+    () => window.matchMedia(PHONE_QUERY).matches,
+    () => false,
+  );
 }

@@ -110,7 +110,9 @@ test("a teacher gives a timed N5 mock exam and a learner sees section results", 
   );
   await expect(learnerPage.getByRole("timer")).toContainText(/Phần 1\/3: còn (20:00|19:\d\d)/);
   await expect(learnerPage.locator(".exam-pacing")).toHaveText("Hết giờ tự sang phần 2");
-  await expect(learnerPage.locator(".question-card")).toHaveCount(25);
+  // One question at a time renders only that question.
+  await expect(learnerPage.locator(".question-card")).toHaveCount(1);
+  await expect(learnerPage.locator(".attempt-progress")).toContainText("Phần này: đã trả lời 0/25");
   await expect(learnerPage.locator(".listening-player")).toHaveCount(0);
   const choice = learnerPage.locator("label.choice-option:visible");
   if (await choice.count()) {
@@ -138,7 +140,9 @@ test("a teacher gives a timed N5 mock exam and a learner sees section results", 
   // Like the exam room, the listening part plays as one run: no player on the questions, each
   // clip once, a few seconds to answer, then the next by itself.
   await expect(learnerPage.locator(".listening-player")).toHaveCount(0);
-  await expect(learnerPage.locator(".listening-run-note")).toHaveCount(20);
+  // The question on screen says its clip plays in the run (one question is rendered at a time).
+  await expect(learnerPage.locator(".question-card .listening-run-note")).toHaveCount(1);
+  await expect(learnerPage.locator(".attempt-progress")).toContainText("/20");
   await expect(learnerPage.locator(".exam-listening-run")).toContainText(/phần nghe|câu 46/i);
   await learnerPage.getByRole("button", { name: "Nộp bài", exact: true }).click();
   await learnerPage.getByRole("button", { name: "Xác nhận nộp", exact: true }).click();

@@ -168,7 +168,8 @@ test("a Japanese teacher writes sentence-order and reading questions and a learn
     await student.goto(`/classes/${state.classId}`);
     await student.getByRole("link", { name: state.practiceTitle, exact: true }).click();
     await student.getByRole("button", { name: "Bắt đầu làm bài", exact: true }).click();
-    await expect(student.locator(".question-passage").filter({ hasText: PASSAGE })).toHaveCount(2);
+    // A phone renders only the question on screen.
+    await expect(student.locator(".question-card")).toHaveCount(1);
     const orderCard = await placePieces(student, ORDER_PROMPT, ["わたしは", "がくせい", "です"]);
     await expect(student.locator(".save-status")).toContainText("Đã lưu", { timeout: 10_000 });
     await orderCard.getByRole("button", { name: "Kiểm tra câu này", exact: true }).click();

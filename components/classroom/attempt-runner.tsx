@@ -7,7 +7,11 @@ import { flushSync } from "react-dom";
 
 import { takeAttemptStarted } from "@/components/classroom/attempt-started";
 import { AnswerFeedback } from "@/components/classroom/answer-feedback";
-import { readAttemptView, saveAttemptView } from "@/components/classroom/attempt-view";
+import {
+  readAttemptView,
+  saveAttemptView,
+  useIsPhoneWidth,
+} from "@/components/classroom/attempt-view";
 import { playFeedbackSound } from "@/components/feedback-sound";
 import { SoundToggle } from "@/components/sound-toggle";
 import { QuestionField } from "@/components/classroom/question-field";
@@ -174,6 +178,10 @@ export function AttemptRunner({
   const [currentIndex, setCurrentIndex] = useState(firstShown);
   // Rendered only in the browser (attempt-runner-loader.tsx), so storage can be read here.
   const [view, setView] = useState<AttemptView>(readAttemptView);
+  // One question at a time renders only that question: a 98-question mock exam was 5 000 elements,
+  // all re-rendered on every keystroke. Answers live in the draft, not in the fields.
+  const isPhoneWidth = useIsPhoneWidth();
+  const isSingle = view === "single" || isPhoneWidth;
   const [isConfirming, setIsConfirming] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitMessage, setSubmitMessage] = useState("");
@@ -326,6 +334,10 @@ export function AttemptRunner({
   }
 
   function handleMove(nextIndex: number, focus?: FocusTarget) {
+    // The field being typed in leaves the page with its question, which fires no blur.
+    if (isSingle && nextIndex !== currentIndex) {
+      finishTyping();
+    }
     flushSync(() => setCurrentIndex(nextIndex));
     void sync.flush();
     const card = cardAt(nextIndex);
@@ -656,7 +668,7 @@ export function AttemptRunner({
       <ol ref={listRef} className="attempt-questions" aria-label="Câu hỏi" start={firstShown + 1}>
         {items.map((item, index) => {
           // A section taken alone shows only its own questions; closed ones never come back.
-          if (index < firstShown || index > lastShown) {
+          if (index < firstShown || index > lastShown || (isSingle && index !== currentIndex)) {
             return null;
           }
           const raw = sync.draft.answers[item.view.id];
