@@ -286,8 +286,11 @@ test("the teacher sees the learner's result in the class report", async ({ brows
   const assignment = page
     .locator("details.student-assignment")
     .filter({ hasText: ASSIGNMENT_TITLE });
-  await expect(assignment).toHaveAttribute("open", "");
+  // A plain visit starts folded, with the list of assignments first.
+  await expect(assignment).not.toHaveAttribute("open");
   await expect(assignment.locator("summary")).toContainText("0 sai / 3 câu");
+  await assignment.locator("summary").click();
+  await expect(assignment).toHaveAttribute("open", "");
   await page
     .getByRole("navigation", { name: "Lọc câu theo kết quả" })
     .getByRole("link", { name: "Sai 0" })

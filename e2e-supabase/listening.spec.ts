@@ -340,6 +340,8 @@ test("practice assignments keep listen counts and the report flags weak listenin
   await expect(row).toContainText("Cần luyện nghe");
   await row.getByRole("link", { name: learner.name }).click();
   await expect(teacher.getByText("nghe trung bình 3,5 lần mỗi câu nghe")).toBeVisible();
+  // The latest answers start folded on a plain visit.
+  await teacher.locator("details.student-assignment > summary").click();
   await expect(teacher.locator(".result-row-meta").filter({ hasText: "nghe 6 lần" })).toBeVisible();
   await teacher.context().close();
   await student.context().close();
