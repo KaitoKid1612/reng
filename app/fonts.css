@@ -1,0 +1,8 @@
+/* Web fonts in one stylesheet. The Noto Sans JP weights share 124 identical unicode-range
+   lists; kept in one file, compression stores them once (two files cost ~67 KB brotli on every
+   page, one file ~33 KB). Klee One is imported by the components that draw it. */
+@import "@fontsource/be-vietnam-pro/400.css";
+@import "@fontsource/be-vietnam-pro/600.css";
+@import "@fontsource/be-vietnam-pro/700.css";
+@import "@fontsource/noto-sans-jp/400.css";
+@import "@fontsource/noto-sans-jp/700.css";

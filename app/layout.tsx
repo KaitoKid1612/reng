@@ -1,10 +1,6 @@
 import Link from "next/link";
 
-import "@fontsource/be-vietnam-pro/400.css";
-import "@fontsource/be-vietnam-pro/600.css";
-import "@fontsource/be-vietnam-pro/700.css";
-import "@fontsource/noto-sans-jp/400.css";
-import "@fontsource/noto-sans-jp/700.css";
+import "./fonts.css";
 import "./globals.css";
 import "./lesson-visuals.css";
 import "./charts.css";
