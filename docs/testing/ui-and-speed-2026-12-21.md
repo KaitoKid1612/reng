@@ -68,6 +68,17 @@ Trình duyệt thật (Playwright, bản build, 1440 × 900 và 390 × 844, tài
 
 Còn lại: chưa đo trên production và điện thoại thật.
 
+## Đợt ba: CSS font
+
+Đo ở production trước khi sửa (trang chủ, Lớp của tôi, Từ vựng N4, Tự học): mỗi trang tải hai file CSS Noto Sans JP 400 và 700, mỗi file 104 KB, 33,7 KB brotli, cùng 0,7 KB Be Vietnam Pro, tức ~68 KB CSS font chặn render, hơn cả CSS ứng dụng (37,7 KB). Hai weight có cùng 124 danh sách `unicode-range`, nhưng ở hai file nên không nén chung được.
+
+| Đo (bản build ở máy) | Trước | Sau |
+|---|---|---|
+| File CSS font mỗi trang | 3 | 1 (`app/fonts.css`) |
+| Dung lượng nén | ~68 KB brotli (số production) | 41,8 KB brotli mức 1, 38,1 KB mức 4 |
+
+Trình duyệt thật (Chromium, bản build): trang chủ ở 390 × 844 chỉ nạp Be Vietnam Pro; Từ vựng N4 ở 1440 × 900 nạp Noto Sans JP 400 và 700, chữ đậm tiếng Nhật dùng weight 700; Kana nạp Klee One. Không lỗi console. Số brotli sau khi sửa là số đo ở máy; Vercel nén ở mức của nó, cần đo lại sau khi deploy.
+
 ## Kiểm thử tự động
 
 - `npm run check`: đạt, 700 bài (thêm `tests/account-refresh.test.ts`).
@@ -80,3 +91,5 @@ Còn lại: chưa đo trên production và điện thoại thật.
 - `npm run check`: đạt, 703 bài (thêm `tests/jlpt-list-pages.test.ts`).
 - E2E thường: 51/52 lượt đầu; bài mới "link cũ tới một từ" hỏng thật (từ ở trang sau của danh sách không được cuộn tới vì lệnh cuộn chạy trước khi danh sách mở đúng trang), đã sửa; `jlpt-vocab`, `jlpt-kanji`, `navigation` chạy lại 21/21.
 - E2E Supabase: 49/57 lượt đầu. Bốn bài hỏng vì đếm câu đã ẩn (giờ không vẽ) hoặc đọc ô của câu đã rời trang, một bài vì trang chủ giáo viên có hai khối `today-plan`; sửa bài test cho đúng hành vi mới (ô romaji đã rời trang thì quay lại câu đó để thấy "よにん"). Chạy lại 4 file đó cùng `exam-center`, `exam-pause`: 19/19.
+
+Đợt ba: `npm run check` đạt 703 bài; E2E thường 52/52.

@@ -27,7 +27,7 @@ Chữ Hán/pinyin/nghĩa là các trường riêng, không đoán pinyin đã đ
 | UI/nghĩa/hướng dẫn Việt | Be Vietnam Pro, đủ dấu Việt, line-height văn bản tối thiểu 1.6, không letter-spacing âm |
 | Chữ Trung | Font CJK đúng locale giản/phồn, self-host sau khi xác minh font/giấy phép và test nét chữ; chưa chốt font cụ thể |
 | Pinyin | Font Latin có đủ dấu thanh, không cắt dấu ở line-height nhỏ; hiển thị riêng dưới/cạnh chữ Hán |
-| Nhật hiện có | Noto Sans JP cho câu và văn bản tiếng Nhật; Klee One (nét kiểu sách giáo khoa) cho chữ đem ra học: mẫu kana, thẻ kanji, đề luyện kanji, biểu tượng công cụ tự học tiếng Nhật; không tự dùng font Nhật làm chuẩn chữ Trung. Từ 21/12/2026 Klee One chỉ nạp ở các component vẽ nó (kana, thẻ và bài luyện kanji, trang Tự học), không ở `app/layout.tsx`: 124 khai báo `@font-face` của nó là 34 KB CSS nén mà trang khác không dùng |
+| Nhật hiện có | Noto Sans JP cho câu và văn bản tiếng Nhật; Klee One (nét kiểu sách giáo khoa) cho chữ đem ra học: mẫu kana, thẻ kanji, đề luyện kanji, biểu tượng công cụ tự học tiếng Nhật; không tự dùng font Nhật làm chuẩn chữ Trung. Từ 21/12/2026 Klee One chỉ nạp ở các component vẽ nó (kana, thẻ và bài luyện kanji, trang Tự học), không ở `app/layout.tsx`: 124 khai báo `@font-face` của nó là 34 KB CSS nén mà trang khác không dùng. Be Vietnam Pro và Noto Sans JP nạp chung một stylesheet `app/fonts.css`, để hai weight Noto Sans JP (cùng danh sách `unicode-range`) nén chung |
 
 Gắn lang đúng cho từng vùng, hỗ trợ IME và composition. Font lớp nào chỉ tải khi cần; không tải toàn bộ font mọi ngôn ngữ ở mọi route. Chữ luyện viết cần giáo viên duyệt mẫu riêng; MVP không có chấm nét viết.
 
