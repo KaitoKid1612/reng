@@ -106,6 +106,19 @@ Thời gian máy chủ trả byte đầu không đổi (123–132 ms); độ nh�
 | `/jlpt-vocab/[level]/practice` | 277,9 KB | 242,4 KB |
 | `/jlpt-kanji/[level]/learn` | 282,2 KB | 246,8 KB |
 
+Production sau khi deploy (cùng cách đo với đợt ba: Chromium 390 × 844, CPU chậm 4 lần, 9 Mbps, trễ 80 ms, không cache; số giữa của 5 lần, cột trước là số sau đợt ba). JS giảm ~33 KB ở mọi trang, cả những trang không có trong bảng trên (Tự học, Hướng dẫn, danh sách từ vựng/kanji): nút Đăng xuất trong header kéo Zod vào mọi trang.
+
+| Trang | JS tải về | Tổng tải | Hiện nội dung đầu | Tải xong |
+|---|---|---|---|---|
+| `/` | 200 → 168 KB | 450 → 417 KB | 448 → 432 ms | 867 → 842 ms |
+| `/self-study` | 207 → 173 KB | 540 → 506 KB | 504 → 492 ms | 928 → 917 ms |
+| `/kana` | 215 → 182 KB | 585 → 552 KB | 524 → 552 ms | 980 → 962 ms |
+| `/jlpt-vocab/n4` | 212 → 179 KB | 869 → 836 KB | 504 → 528 ms | 1.170 → 1.187 ms |
+| `/jlpt-kanji/n4` | 217 → 183 KB | 946 → 911 KB | 528 → 580 ms | 1.205 → 1.243 ms |
+| `/guide` | 203 → 170 KB | 480 → 447 KB | 456 → 444 ms | 846 → 834 ms |
+
+Thời điểm hiện nội dung đầu do HTML, CSS và font quyết định, không chờ JS, nên chênh ±50 ms ở đây là nhiễu giữa các lượt đo. Lợi ích của đợt này là bớt byte tải về và bớt JS trình duyệt phải đọc, biên dịch ở lần mở đầu và sau mỗi lần deploy.
+
 `zod/mini` đã thử trước: còn 25 KB vì Turbopack giữ cả lõi, nên trang chủ dùng hàm đọc viết tay. 14 route còn Zod (làm bài, ôn tập, slide, soạn bài) dùng nó thật qua `lib/assignment.ts` và `lib/lesson-schema.ts`.
 
 ## Kiểm thử tự động
