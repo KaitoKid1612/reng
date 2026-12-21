@@ -9,6 +9,10 @@ Những thay đổi chính theo ngày, mới nhất ở trên. Báo cáo kiểm 
 - **Máy tính:** nút "Làm tiếp" không còn bị bẻ hai dòng; ngày không dính tiêu đề; nút ở đầu trang lớp của giáo viên nằm một hàng.
 - **Furigana không đè chữ** ở đề in và sổ lỗi.
 - **Liên kết phụ** (Hướng dẫn, Tài khoản, Đăng xuất, Cài đặt nhắc học) gom thành một hàng cuối trang ở Lớp của tôi, Giảng dạy và Tiến độ.
+- **Từ vựng và Kanji JLPT mỗi nhóm một trang:** trang nhẹ đi 6–13 lần (Kanji N3 từ 2,1 MB còn 159 KB), mỗi chủ đề có địa chỉ riêng; link cũ tới một nhóm hay một chữ vẫn mở đúng chỗ.
+- **Font viết tay Klee One** chỉ tải ở trang kana và kanji: các trang khác bớt 34 KB CSS.
+- **Làm bài từng câu** chỉ vẽ câu đang làm: đề 98 câu không còn vẽ lại cả đề mỗi lần gõ phím.
+- **Hôm nay học gì chỉ ở trang chủ:** học viên đăng nhập xong về trang chủ, bấm **Xem thêm** để mở các việc còn lại; Lớp của tôi gồm các lớp và mọi bài tập đang chờ.
 
 ### 18/12/2026
 

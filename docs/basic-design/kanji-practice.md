@@ -259,3 +259,19 @@ Mỗi ván Reng chia sẵn 90 câu (30 chữ ngẫu nhiên × 3 dạng, chia l�
 ## Học chữ mới theo bộ thủ
 
 Tab **Theo bộ** trên trang cấp mở danh mục bộ thủ. **Học bộ này** mở lượt tối đa 5 chữ của bộ ở cấp đang xem, kể cả bộ chỉ có một chữ. Lượt tiếp theo giữ bộ đã chọn. Thẻ học liên kết về danh mục và dùng màu để đối chiếu thành phần với nét của chữ khi có dữ liệu KanjiVG. Các chữ còn lại hiện bộ thủ và mẹo nhớ.
+
+## Mỗi nhóm một trang — 21/12/2026
+
+Trang cấp và trang theo bộ chứa mọi nhóm rồi ẩn các nhóm khác: Kanji N3 là 2,1 MB HTML, khoảng 15.000 phần tử, dù người học chỉ xem một nhóm. Nay mỗi nhóm là một trang tĩnh, vẫn để máy tìm kiếm đọc được:
+
+| Địa chỉ | Nội dung |
+|---|---|
+| `/jlpt-kanji/[level]` | Nhóm đầu tiên; hàng nút nhóm là link sang trang của nhóm khác |
+| `/jlpt-kanji/[level]/groups/[group]` | Các nhóm sau, tiêu đề "Kanji N4 nhóm …" và mô tả riêng |
+| `/jlpt-kanji/[level]/radicals` | Bộ đầu tiên |
+| `/jlpt-kanji/[level]/radicals/[radical]` | Các bộ sau (`bo-9`, …) và **Bộ khác** (`bo-khac`) |
+
+- Không còn nút **Tất cả**. Link **Nhóm tiếp theo** / **Bộ tiếp theo** ở cuối trang.
+- Link tới một thẻ (Hạng thuộc chữ, Đoán âm On, Đã học ở N5, thẻ học chữ mới) và nút quay lại danh sách ở trang luyện, flashcard, ghép chữ, thử thách đi thẳng tới trang nhóm hoặc bộ (`lib/jlpt-list-pages.ts`).
+- Link cũ `#<nhóm>`, `#bo-…`, `#kanji-…` ở trang đầu tự chuyển sang trang đang giữ nhóm hoặc thẻ đó.
+- Các trang nhóm nằm trong sitemap; trang lớn nhất còn lại là Bộ khác của N3, 339 KB (39 KB nén).

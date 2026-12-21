@@ -27,7 +27,7 @@ Chữ Hán/pinyin/nghĩa là các trường riêng, không đoán pinyin đã đ
 | UI/nghĩa/hướng dẫn Việt | Be Vietnam Pro, đủ dấu Việt, line-height văn bản tối thiểu 1.6, không letter-spacing âm |
 | Chữ Trung | Font CJK đúng locale giản/phồn, self-host sau khi xác minh font/giấy phép và test nét chữ; chưa chốt font cụ thể |
 | Pinyin | Font Latin có đủ dấu thanh, không cắt dấu ở line-height nhỏ; hiển thị riêng dưới/cạnh chữ Hán |
-| Nhật hiện có | Noto Sans JP cho câu và văn bản tiếng Nhật; Klee One (nét kiểu sách giáo khoa) cho chữ đem ra học: mẫu kana, thẻ kanji, đề luyện kanji, biểu tượng công cụ tự học tiếng Nhật; không tự dùng font Nhật làm chuẩn chữ Trung |
+| Nhật hiện có | Noto Sans JP cho câu và văn bản tiếng Nhật; Klee One (nét kiểu sách giáo khoa) cho chữ đem ra học: mẫu kana, thẻ kanji, đề luyện kanji, biểu tượng công cụ tự học tiếng Nhật; không tự dùng font Nhật làm chuẩn chữ Trung. Từ 21/12/2026 Klee One chỉ nạp ở các component vẽ nó (kana, thẻ và bài luyện kanji, trang Tự học), không ở `app/layout.tsx`: 124 khai báo `@font-face` của nó là 34 KB CSS nén mà trang khác không dùng |
 
 Gắn lang đúng cho từng vùng, hỗ trợ IME và composition. Font lớp nào chỉ tải khi cần; không tải toàn bộ font mọi ngôn ngữ ở mọi route. Chữ luyện viết cần giáo viên duyệt mẫu riêng; MVP không có chấm nét viết.
 
@@ -86,6 +86,7 @@ Mục tiêu: mở app là biết ngay làm gì, và có lý do quay lại ngày 
 - **Thẻ chuyên cần** (`StreakCard`): bảy ô thứ Hai đến Chủ nhật, ngày đã học có dấu, hôm nay viền đứt. Một câu nói việc cần làm để có dấu. Chuỗi bằng 0 thì không ghi "0 ngày".
 - **Một việc chính**: việc đầu tiên của Hôm nay học gì là khối màu `--feature` với nút màu chuông `--brand-bell`; mỗi trang chỉ có một khối như vậy. Việc còn lại là dòng gọn bên dưới. Trang chủ của giáo viên không có khối này cho phần học.
 - **Hết việc** thì hiện dấu lớn và hai gợi ý ngắn, không để trống. Chưa có lớp thì mời nhập mã lớp.
+- **Hôm nay học gì chỉ ở trang chủ** (21/12/2026): trang chủ hiện 4 việc đầu, nút **Xem thêm N việc** mở phần còn lại ngay tại chỗ; học viên đăng nhập xong về trang chủ. Lớp của tôi không lặp khối này mà là các lớp và mọi bài tập đang chờ (**Bài tập cần làm**, bài đầu có nút chính).
 - **Thứ tự trên một cột** (dưới 901px, 21/12/2026): lời chào, Hôm nay học gì, rồi mới đến thẻ chuyên cần và Đi tới, để nút của việc chính nằm trong màn hình đầu ở 390 × 844. Lời chào cỡ 28px (22px trên điện thoại) vì tên đầy đủ thường có năm chữ.
 - **Thanh dưới đáy trên điện thoại** (`components/bottom-nav.tsx`, dưới 601px, khi đã đăng nhập): năm mục dùng hằng ngày. Ẩn ở trang làm bài, luyện tập, trình chiếu, thi đấu, soạn bài và bản in vì các trang đó có nút riêng ở đáy.
 - **Chuyển động**: chỉ dấu ở trang kết quả đóng xuống một lần; tắt khi người dùng chọn giảm chuyển động.
@@ -119,7 +120,7 @@ Quy tắc từ 17/12/2026, áp dụng cho trang mới và trang sửa lại:
 
 Đo chiều cao trang (PC 1440 / điện thoại 390) trước khi sửa: Từ vựng N4 50.274 / 110.635px, Kanji N5 25.077 / 60.833px, trang đọc Bài 27 10.177 / 13.953px. Học viên phải cuộn rất lâu mới thấy hết, dễ nản.
 
-- **Một nhóm một lần** (`components/self-study/group-switcher.tsx`): trang Từ vựng và Kanji theo cấp chỉ hiện nhóm đang chọn, có nút **Tất cả** và link nhóm tiếp theo; lựa chọn nằm trong địa chỉ (`#<nhóm>`). Sau khi sửa: Từ vựng N4 3.551 / 7.834px, Kanji N5 4.013 / 9.230px. Lời giới thiệu rút còn 1–2 câu; phần giải thích về danh sách JLPT gập trong **Về danh sách này**. Từ 04/12/2026, dưới 640px hàng nút nhóm là một dòng cuộn ngang, mép phải mờ dần, nút đang chọn tự cuộn vào giữa (cả trang luyện kanji, từ vựng), để nội dung đầu tiên không bị đẩy xuống dưới một màn hình nút.
+- **Một nhóm một lần** (`components/self-study/group-switcher.tsx`): trang Từ vựng và Kanji theo cấp chỉ hiện nhóm đang chọn, có nút **Tất cả** và link nhóm tiếp theo; lựa chọn nằm trong địa chỉ (`#<nhóm>`). Sau khi sửa: Từ vựng N4 3.551 / 7.834px, Kanji N5 4.013 / 9.230px. Lời giới thiệu rút còn 1–2 câu; phần giải thích về danh sách JLPT gập trong **Về danh sách này**. Từ 04/12/2026, dưới 640px hàng nút nhóm là một dòng cuộn ngang, mép phải mờ dần, nút đang chọn tự cuộn vào giữa (cả trang luyện kanji, từ vựng), để nội dung đầu tiên không bị đẩy xuống dưới một màn hình nút. Từ 21/12/2026 mỗi nhóm là một trang tĩnh riêng (nhóm đầu ở chính địa chỉ của danh sách, ví dụ `/jlpt-kanji/n5`, nhóm sau ở `/jlpt-kanji/n5/groups/<nhóm>`, `/jlpt-kanji/n5/radicals/<bộ>`, `/jlpt-vocab/n4/topics/<chủ đề>`); nút nhóm là link, bỏ nút **Tất cả**. Trước đó trang chứa mọi nhóm rồi ẩn đi: Kanji N3 2,1 MB HTML. Link cũ `#<nhóm>`, `#kanji-…`, `#vocab-…` ở trang đầu tự chuyển sang trang đang giữ nhóm hoặc thẻ đó ([chi tiết](detail-design/teaching-service.md#giao-diện-và-tốc-độ--21122026)).
 - **Trang đọc bài**: từ 17/12/2026 chia tab Từ vựng, Mẫu câu, Hội thoại, Bảng và luyện tập (trước đó là hàng link nhảy). Từ 1024px danh sách từ vựng xếp 2 cột, chữ và cách đọc cùng một dòng; nút Nghe của câu ví dụ nằm cạnh câu.
 - Trang Hướng dẫn chia tab Học viên, Giáo viên, Câu hỏi thường gặp, Quản trị viên; mỗi chủ đề là một khối gập (17/12/2026).
 

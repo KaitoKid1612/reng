@@ -46,13 +46,27 @@ Thiết kế: [giao diện](../12-ui-design.md#trang-chính-giữ-người-học
 
 Sau khi sửa, `audit:layout` không còn lỗi ở các trang trên; trang in đề còn cảnh báo "lệch tâm 21px" ở câu nghe có hình, là bố cục cố ý (số câu căn đỉnh hình).
 
-## Còn lại, chưa sửa
+## Còn lại sau đợt đầu, đã làm cùng ngày (đợt hai)
 
-- Font: khai báo `@font-face` của Noto Sans JP (400, 700) và Klee One chiếm khoảng 100 KB CSS nén trên mọi trang (được trình duyệt cache sau lần đầu). Klee One dùng ở nhiều trang tự học nên chưa tách theo trang.
-- `/jlpt-vocab/n4` (1 MB HTML, 8.197 phần tử) và `/jlpt-kanji/n5` (5.209 phần tử) vẽ sẵn mọi từ để máy tìm kiếm đọc được và link `#vocab-…` mở đúng chỗ; là trang tĩnh, cache ở CDN.
-- Trang làm bài ở chế độ từng câu vẫn vẽ mọi câu (đề 98 câu: 5.318 phần tử) và ẩn câu khác; đổi cách này đụng tới lưu nháp nên chưa làm.
-- Lớp của tôi vẫn lặp lại khối Hôm nay học gì của trang chủ.
-- Chưa đo trên production và điện thoại thật.
+Bốn việc đợt đầu để lại đã làm luôn trong ngày ([chi tiết kỹ thuật](../detail-design/teaching-service.md#giao-diện-và-tốc-độ--21122026)). Số đo trên bản build ở máy:
+
+| Việc | Trước | Sau |
+|---|---|---|
+| Font Klee One chỉ nạp ở trang kana/kanji | CSS nén mọi trang 139,8 KB | 105,7 KB ở trang không có kana/kanji (trang chủ, Lớp của tôi, Hướng dẫn, Từ vựng); trang kana/kanji giữ 139,8 KB |
+| Từ vựng N4 / N3, mỗi chủ đề một trang | 1,21 MB / 1,72 MB HTML (nén 145 / 228 KB), 8.197 phần tử | 125 / 146 KB (nén 21 / 25 KB), 669 phần tử |
+| Kanji N5 / N4 / N3, mỗi nhóm một trang | 714 KB / 1,17 MB / 2,13 MB | 120 / 115 / 159 KB |
+| Kanji theo bộ N3 | 2,14 MB | 181 KB; trang lớn nhất còn lại là Bộ khác N3, 339 KB (nén 39 KB) |
+| Làm bài từng câu | vẽ mọi câu rồi ẩn (đề 98 câu: 5.318 phần tử, vẽ lại cả đề mỗi phím gõ) | chỉ vẽ câu đang làm |
+| Hôm nay học gì | ở cả trang chủ và Lớp của tôi | chỉ ở trang chủ, mở thêm tại chỗ; học viên đăng nhập xong về trang chủ |
+
+Trình duyệt thật (Playwright, bản build, 1440 × 900 và 390 × 844, tài khoản học viên 9 lớp ở Supabase local):
+
+- 6 trang danh sách: không tràn ngang, 2,1–2,7 màn hình trên máy tính và 4,3–4,8 trên điện thoại; tiêu đề riêng cho từng nhóm; header đánh dấu Tự học; không lỗi console. Klee One không nạp ở Từ vựng và Lớp của tôi, có ở kana và kanji.
+- Bấm chip nhóm hay **Nhóm tiếp theo**: sang trang nhóm, hàng chip lên đầu màn hình (lần chạy đầu chip nằm ở y = 609 trên điện thoại vì link không cuộn, nội dung nhóm bị đẩy xuống dưới màn hình đầu; đã sửa).
+- Đăng nhập học viên về `/`. Trả `/api/me/agenda` giả 7 việc: hiện 4, bấm **Xem thêm 3 việc** ra 7, nút biến mất, focus sang việc thứ 5; link "Còn 2 bài tập khác ở Lớp của tôi".
+- Lớp của tôi: Lớp đang học → Bài tập cần làm (bài đầu nút chính) → Ôn lại và tiến độ; 2,2 màn hình trên máy tính, 3,8 trên điện thoại.
+
+Còn lại: chưa đo trên production và điện thoại thật.
 
 ## Kiểm thử tự động
 
@@ -60,3 +74,9 @@ Sau khi sửa, `audit:layout` không còn lỗi ở các trang trên; trang in �
 - E2E thường: 51/51 (lượt đầu một bài flashcard kanji chập chờn khi cả bộ chạy song song trên dev server; chạy riêng 3 lần và chạy lại cả bộ đều đạt).
 - E2E Supabase: 57/57. Hai bài (`listening.spec.ts`, `minna-teaching.spec.ts`) hỏng cả trên mã trước đợt này vì từ 18/12 trang một học viên của giáo viên gập bài nộp gần nhất; đã cập nhật bài test để mở khối trước khi kiểm tra. Sau lần sửa cuối ở trang chủ, chạy lại `classroom`, `account-deletion`, `platform-admin`: 12/12.
 - Trình duyệt thật (bản build): đăng nhập, mở trang chủ, chuyển 5 trang, mở Tài khoản rồi đăng xuất: menu đúng vai trò ở mỗi bước, không lỗi console.
+
+Đợt hai:
+
+- `npm run check`: đạt, 703 bài (thêm `tests/jlpt-list-pages.test.ts`).
+- E2E thường: 51/52 lượt đầu; bài mới "link cũ tới một từ" hỏng thật (từ ở trang sau của danh sách không được cuộn tới vì lệnh cuộn chạy trước khi danh sách mở đúng trang), đã sửa; `jlpt-vocab`, `jlpt-kanji`, `navigation` chạy lại 21/21.
+- E2E Supabase: 49/57 lượt đầu. Bốn bài hỏng vì đếm câu đã ẩn (giờ không vẽ) hoặc đọc ô của câu đã rời trang, một bài vì trang chủ giáo viên có hai khối `today-plan`; sửa bài test cho đúng hành vi mới (ô romaji đã rời trang thì quay lại câu đó để thấy "よにん"). Chạy lại 4 file đó cùng `exam-center`, `exam-pause`: 19/19.
