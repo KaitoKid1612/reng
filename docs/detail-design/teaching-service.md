@@ -728,3 +728,10 @@ Server lấy trạng thái đúng/sai của lượt nộp gần nhất mỗi bà
 Đợt ba cùng ngày:
 
 - **Font chung một stylesheet**: `app/fonts.css` `@import` Be Vietnam Pro 400/600/700 và Noto Sans JP 400/700; `app/layout.tsx` chỉ import file này. Trước đây năm import riêng trong layout thành ba file CSS, mỗi weight Noto Sans JP một file 104 KB (33,7 KB brotli ở production). Hai weight lặp lại cùng 124 danh sách `unicode-range`; chung một file thì nén chỉ lưu một lần. CSS font mỗi trang: 3 file, ~68 KB brotli → 1 file, ~38–42 KB (brotli mức 4 và mức 1, đo trên bản build). Klee One vẫn import theo component.
+
+Đợt bốn cùng ngày, Zod ra khỏi JavaScript của trình duyệt (`next analyze`): trước đó 26 route tải chunk Zod (33,5 KB brotli ở production, khoảng 14% JS trang chủ).
+
+- Schema file nội dung tách khỏi hàm mà component dùng: `lib/kana-schema.ts` (`kanaSchema`, `manifestSchema`), `lib/jlpt-vocab-schema.ts` (`parseVocabLevel`), `lib/kanji-vg-schema.ts` (`parseKanjiStrokes`, `parseKanjiParts`, chung khối `source` KanjiVG), `lib/grammar-topics-schema.ts`. `lib/kana.ts`, `lib/jlpt-vocab.ts`, `lib/kanji-strokes.ts`, `lib/kanji-parts.ts` chỉ còn `export type` từ các file này. `lib/grammar-topics.ts` đọc `content/grammar-topics.json` như đã commit (trước đây parse mỗi lần trang tải); test kiểm tra file khớp schema và đã trim.
+- Trang chủ: `lib/home-data.ts` (`parseHomeData`) đọc `/api/me/agenda` bằng tay: giữ trường đã biết, ném `TypeError` khi sai kiểu, như object Zod. `zod/mini` đã thử nhưng Turbopack vẫn giữ cả lõi `zod/v4/core` (~25 KB).
+- Nút Đăng xuất import `clearLocalDrafts` từ `lib/local-draft-keys.ts` (cùng `LOCAL_DRAFT_PREFIX`); `lib/local-draft.ts` giữ Zod cho trang làm bài và trình soạn.
+- Route không còn Zod: `/`, `/classes`, `/progress`, `/teach`, `/settings/account`, `/grammar`, `/kana`, `/kana/practice`, `/jlpt-vocab/[level]/practice`, `/jlpt-kanji/[level]/build`, `/jlpt-kanji/[level]/learn`. Còn Zod: trang làm bài, ôn tập, slide, nghe, luyện kanji theo bài, pinyin, live và trang soạn của giáo viên, qua `lib/assignment.ts`, `lib/lesson-schema.ts`, `lib/grading/raw-answer.ts`.

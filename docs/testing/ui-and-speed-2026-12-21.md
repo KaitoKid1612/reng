@@ -92,6 +92,22 @@ Production trước và sau, điện thoại giả lập (Chromium 390 × 844, C
 
 Thời gian máy chủ trả byte đầu không đổi (123–132 ms); độ nhảy bố cục 0–0,004. Chưa đo trang cần đăng nhập ở production (không dùng tài khoản thật) và điện thoại thật.
 
+## Đợt bốn: Zod trong JavaScript trình duyệt
+
+`next analyze` (Turbopack) cho thấy 26 route tải chunk Zod; ở production đó là file 33,5 KB brotli trong ~242 KB JS của trang chủ. Trang chủ cần nó chỉ để kiểm tra JSON `/api/me/agenda`; Lớp của tôi, Tiến độ, Giảng dạy, Tài khoản vì nút Đăng xuất import `lib/local-draft.ts`; kana, từ vựng, kanji, ngữ pháp vì schema file nội dung nằm chung file với hàm component dùng.
+
+| Route (JS trước nén, số của `next analyze`) | Trước | Sau |
+|---|---|---|
+| `/` | 275,7 KB | 240,8 KB |
+| `/classes`, `/progress` | 273,7 KB | 237,8 KB |
+| `/teach` | 274,4 KB | 238,5 KB |
+| `/kana` | 272,7 KB | 236,8 KB |
+| `/grammar` | 279,8 KB | 244,5 KB |
+| `/jlpt-vocab/[level]/practice` | 277,9 KB | 242,4 KB |
+| `/jlpt-kanji/[level]/learn` | 282,2 KB | 246,8 KB |
+
+`zod/mini` đã thử trước: còn 25 KB vì Turbopack giữ cả lõi, nên trang chủ dùng hàm đọc viết tay. 14 route còn Zod (làm bài, ôn tập, slide, soạn bài) dùng nó thật qua `lib/assignment.ts` và `lib/lesson-schema.ts`.
+
 ## Kiểm thử tự động
 
 - `npm run check`: đạt, 700 bài (thêm `tests/account-refresh.test.ts`).
@@ -106,3 +122,5 @@ Thời gian máy chủ trả byte đầu không đổi (123–132 ms); độ nh�
 - E2E Supabase: 49/57 lượt đầu. Bốn bài hỏng vì đếm câu đã ẩn (giờ không vẽ) hoặc đọc ô của câu đã rời trang, một bài vì trang chủ giáo viên có hai khối `today-plan`; sửa bài test cho đúng hành vi mới (ô romaji đã rời trang thì quay lại câu đó để thấy "よにん"). Chạy lại 4 file đó cùng `exam-center`, `exam-pause`: 19/19.
 
 Đợt ba: `npm run check` đạt 703 bài; E2E thường 52/52.
+
+Đợt bốn: `npm run check` đạt 707 bài (thêm `tests/home-data.test.ts` và bài kiểm tra `content/grammar-topics.json` khớp schema); E2E thường 52/52; E2E Supabase `classroom`, `minna-teaching`, `n3-course`, `teach-and-learn`, `account-deletion` 22/22.

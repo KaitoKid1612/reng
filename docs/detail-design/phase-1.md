@@ -9,7 +9,8 @@ Baseline 28/10/2026 theo [BD](../basic-design/phase-1.md). Node 24/npm; phiên b
 | Module | Trách nhiệm |
 |---|---|
 | content/kana.json | schemaVersion=1, 208 mục, nguồn kana duy nhất |
-| lib/kana.ts | Validator Zod, lọc, chuẩn hóa/chấm, phiên không lặp, reducer |
+| lib/kana.ts | Lọc, chuẩn hóa/chấm, phiên không lặp, reducer |
+| lib/kana-schema.ts | Validator Zod của `content/kana.json` và manifest audio (tách riêng để trang kana không tải Zod) |
 | lib/audio-config.ts | Canonical JSON, SHA-256, XML escape |
 | components/kana/kana-chart.tsx | Điều phối hệ chữ và lựa chọn; lưới/chi tiết tách thành kana-grid.tsx và kana-character-details.tsx |
 | components/kana/kana-practice.tsx | Điều phối state phiên; view tách thành practice-setup.tsx, practice-question.tsx, practice-result.tsx |

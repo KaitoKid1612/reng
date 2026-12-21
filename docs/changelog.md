@@ -12,6 +12,7 @@ Những thay đổi chính theo ngày, mới nhất ở trên. Báo cáo kiểm 
 - **Từ vựng và Kanji JLPT mỗi nhóm một trang:** trang nhẹ đi 6–13 lần (Kanji N3 từ 2,1 MB còn 159 KB), mỗi chủ đề có địa chỉ riêng; link cũ tới một nhóm hay một chữ vẫn mở đúng chỗ.
 - **Font viết tay Klee One** chỉ tải ở trang kana và kanji: các trang khác bớt 34 KB CSS.
 - **Làm bài từng câu** chỉ vẽ câu đang làm: đề 98 câu không còn vẽ lại cả đề mỗi lần gõ phím.
+- **Ít JavaScript hơn:** trang chủ, Lớp của tôi, Tiến độ, Giảng dạy, Tài khoản, kana, tra ngữ pháp, luyện từ vựng và học/ghép kanji không còn tải thư viện kiểm tra dữ liệu Zod (khoảng 33 KB nén mỗi trang).
 - **CSS font gọn một nửa:** Noto Sans JP hai độ đậm và Be Vietnam Pro nạp chung một file, mỗi trang bớt khoảng 28 KB và hai request ở lần mở đầu.
 - **Hôm nay học gì chỉ ở trang chủ:** học viên đăng nhập xong về trang chủ, bấm **Xem thêm** để mở các việc còn lại; Lớp của tôi gồm các lớp và mọi bài tập đang chờ.
 

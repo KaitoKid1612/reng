@@ -23,7 +23,7 @@ Bố cục danh sách không dùng lưới card giống thẻ kanji, mà kẻ d�
 
 ## Dữ liệu và luật
 
-`content/vocab/n4.json`, kiểm tra bằng Zod ở `lib/jlpt-vocab.ts` khi build:
+`content/vocab/n4.json`, kiểm tra bằng Zod ở `lib/jlpt-vocab-schema.ts` khi build:
 
 - Mỗi từ có `word`, `reading` (kana), `group`, `pos` (danh từ, danh từ + する, động từ, tính từ い/な, phó từ, từ ngoại lai, cụm từ), `meaning`, `hanViet` (chỉ từ gốc Hán), `example` `{ja, vi, choices}`, `similar`, `tip`, `paper`.
 - Câu ví dụ có đúng một `[[...]]`, là từ ở dạng câu cần. `choices` gồm 3 từ sai, khác đáp án và khác nhau. Kanji trong câu và phương án chỉ được lấy từ danh sách kanji N5/N4 của Reng.

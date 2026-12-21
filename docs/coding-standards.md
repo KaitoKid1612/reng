@@ -91,6 +91,7 @@ docs/                       Requirements, design, operations and dated test repo
 - A script never changes a database by itself: SQL generators write a file for a person to review that ends in `ROLLBACK` unless `--commit` is given (`bank:sql`, `listening:sql`).
 - JSON written by a script goes through Prettier (`format` with `resolveConfig`) so `npm run format:check` passes on the result.
 - Each kind of content file has a Zod schema in `lib` (`lesson-schema.ts`, `listening-set.ts`, `jlpt-question-draft.ts`) and a test that parses the committed files. A generated file is rebuilt by its script, and a test fails when it no longer matches its source.
+- Zod is ~33 KB (brotli) of browser JavaScript, and Turbopack keeps all of it, `zod/mini` included, once any client module imports it. Keep the schema of a content file the browser only reads in its own `*-schema.ts` (`kana-schema.ts`, `jlpt-vocab-schema.ts`, `kanji-vg-schema.ts`, `grammar-topics-schema.ts`), apart from the helpers client components import. JSON a page on every visit fetches (the start page's `/api/me/agenda`) is checked by a small hand-written reader with its own test (`lib/home-data.ts`).
 
 ## Verification and delivery
 
