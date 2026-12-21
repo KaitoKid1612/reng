@@ -1,8 +1,10 @@
 "use client";
 
-import { Children, useEffect } from "react";
+import { useEffect } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 
-import { showHash, useHash, useHashHolder } from "@/components/ui/url-hash";
+import { useHash, useHashHolder } from "@/components/ui/url-hash";
 
 import type { ReactNode } from "react";
 
@@ -10,6 +12,7 @@ export interface SwitcherGroup {
   id: string;
   title: string;
   count: number;
+  href: string;
 }
 
 interface GroupSwitcherProps {
@@ -19,36 +22,48 @@ interface GroupSwitcherProps {
   unit: string;
   groupWord: string;
   groups: readonly SwitcherGroup[];
-  // One server-rendered section per group, in the same order; each is the element with the
-  // group's id, so #<group id> links keep working.
+  activeId: string;
+  // On the list's first page: old one-page anchors (#<group>, #<card>) and the page now holding
+  // each, so a link shared before the split still opens the right group.
+  legacyTargets?: Readonly<Record<string, string>>;
+  // The active group's section.
   children: ReactNode;
 }
 
-const ALL = "tat-ca";
 /**
- * Long self-study lists (388 N4 words, 105 N5 kanji) show one group at a time instead of one
- * 50 000px page: the chips choose the group, "Tất cả" shows every group, and the page address keeps
- * the choice (#<group id>), so a shared link or the back button opens the same group. A link to
- * one item (#vocab-…) opens the group holding it. The first group shows before the script runs.
+ * Long self-study lists (388 N4 words, 105 N5 kanji) are one page per group: the chips link to
+ * the groups, and the last line to the next group. A link to one card (#vocab-…, #kanji-…) opens
+ * the list page holding it and brings the card into view.
  */
-export function GroupSwitcher({ label, unit, groupWord, groups, children }: GroupSwitcherProps) {
+export function GroupSwitcher({
+  label,
+  unit,
+  groupWord,
+  groups,
+  activeId,
+  legacyTargets,
+  children,
+}: GroupSwitcherProps) {
+  const router = useRouter();
   const hash = useHash();
-  const holder = useHashHolder("data-switcher-group");
-  const target = groups.some((group) => group.id === hash) || hash === ALL ? hash : "";
-  // A hash naming an item inside a group (not a group) opens that group.
-  const itemGroup = target ? "" : holder;
-  const active = target || itemGroup || groups[0]?.id;
-  const sections = Children.toArray(children);
-  const index = groups.findIndex((group) => group.id === active);
+  const index = groups.findIndex((group) => group.id === activeId);
   const next = index >= 0 ? groups[index + 1] : undefined;
-  const total = groups.reduce((sum, group) => sum + group.count, 0);
+  const legacyTarget = hash ? legacyTargets?.[hash] : undefined;
 
-  // Once the item's group is shown, bring the item into view (it was hidden when the page loaded).
   useEffect(() => {
-    if (itemGroup) {
+    if (legacyTarget) {
+      router.replace(legacyTarget);
+    }
+  }, [legacyTarget, router]);
+
+  // A card on a later page of its list is hidden on the first render, before the list reads the
+  // address; once the list shows its page (the card's holder is found), bring the card into view.
+  const linkedCard = useHashHolder("data-paged-item");
+  useEffect(() => {
+    if (linkedCard && !legacyTarget) {
       document.getElementById(hash)?.scrollIntoView({ block: "center" });
     }
-  }, [hash, itemGroup]);
+  }, [hash, linkedCard, legacyTarget]);
 
   // On a phone the chips are one sideways-scrolling row; keep the chosen one in sight without
   // moving the page up or down.
@@ -61,10 +76,11 @@ export function GroupSwitcher({ label, unit, groupWord, groups, children }: Grou
     const rowBox = row.getBoundingClientRect();
     const chipBox = chip.getBoundingClientRect();
     row.scrollLeft += chipBox.left - rowBox.left - (rowBox.width - chipBox.width) / 2;
-  }, [active]);
+  }, [activeId]);
 
-  function choose(id: string) {
-    showHash(id);
+  // Another group opens with the chips at the top of the screen and its first cards below them,
+  // not at the top of the page or wherever the reader had scrolled.
+  function showChips() {
     document.getElementById("group-switcher-top")?.scrollIntoView({ block: "start" });
   }
 
@@ -74,55 +90,24 @@ export function GroupSwitcher({ label, unit, groupWord, groups, children }: Grou
         <ul>
           {groups.map((group) => (
             <li key={group.id}>
-              <a
-                href={`#${group.id}`}
-                aria-current={active === group.id ? "true" : undefined}
-                onClick={(event) => {
-                  event.preventDefault();
-                  choose(group.id);
-                }}
+              <Link
+                href={group.href}
+                scroll={false}
+                onClick={showChips}
+                aria-current={group.id === activeId ? "page" : undefined}
               >
                 {group.title} <span className="kanji-count">({group.count})</span>
-              </a>
+              </Link>
             </li>
           ))}
-          <li>
-            <a
-              href={`#${ALL}`}
-              aria-current={active === ALL ? "true" : undefined}
-              onClick={(event) => {
-                event.preventDefault();
-                choose(ALL);
-              }}
-            >
-              Tất cả <span className="kanji-count">({total})</span>
-            </a>
-          </li>
         </ul>
       </nav>
-      {sections.map((section, position) => {
-        const group = groups[position];
-        return (
-          <div
-            key={group?.id ?? position}
-            hidden={active !== ALL && group?.id !== active}
-            className="group-switcher-panel"
-          >
-            {section}
-          </div>
-        );
-      })}
-      {next && active !== ALL && (
+      <div className="group-switcher-panel">{children}</div>
+      {next && (
         <p className="group-switcher-next">
-          <a
-            href={`#${next.id}`}
-            onClick={(event) => {
-              event.preventDefault();
-              choose(next.id);
-            }}
-          >
+          <Link href={next.href} scroll={false} onClick={showChips}>
             {`${groupWord} tiếp theo: ${next.title} (${next.count} ${unit})`}
-          </a>
+          </Link>
         </p>
       )}
     </>

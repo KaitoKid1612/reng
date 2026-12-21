@@ -5,6 +5,7 @@ import { KanjiChallenge } from "@/components/kanji/kanji-challenge";
 import { SubjectStudyNav } from "@/components/self-study/subject-study-nav";
 import { isKanjiLevel, KANJI_LEVEL_LABELS } from "@/lib/jlpt-kanji";
 import { bestScoreKey, CHALLENGE_SECONDS, createChallengeQuestions } from "@/lib/kanji-challenge";
+import { kanjiGroupPage } from "@/lib/jlpt-list-pages";
 import { KANJI_LEVEL_DATA } from "@/lib/kanji-data";
 import { meaningLabel } from "@/lib/kanji-learning";
 
@@ -59,7 +60,7 @@ export default async function KanjiChallengePage({
           learnHref={`/jlpt-kanji/${level}/learn${group ? `?group=${group.id}` : ""}`}
         />
         <p>
-          <Link href={`/jlpt-kanji/${level}${group ? `#${group.id}` : ""}`}>
+          <Link href={kanjiGroupPage(level, group?.id ?? "")?.href ?? `/jlpt-kanji/${level}`}>
             Về danh sách kanji {label}
           </Link>
         </p>

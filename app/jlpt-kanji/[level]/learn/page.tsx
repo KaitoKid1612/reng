@@ -6,6 +6,7 @@ import { KanjiStudyStep } from "@/components/kanji/kanji-study-step";
 import { SubjectStudyNav } from "@/components/self-study/subject-study-nav";
 import { buttonVariants } from "@/components/ui/button";
 import { isKanjiLevel, KANJI_LEVEL_LABELS, radicalForms } from "@/lib/jlpt-kanji";
+import { kanjiGroupPage, kanjiRadicalPath } from "@/lib/jlpt-list-pages";
 import { KANJI_LEVEL_DATA, KANJI_RADICALS } from "@/lib/kanji-data";
 import {
   createLearnQuiz,
@@ -84,8 +85,8 @@ export default async function KanjiLearnPage({ params, searchParams }: KanjiLear
     scopeQuery.set("group", group.id);
   }
   const listHref = radical
-    ? `/jlpt-kanji/${level}/radicals#kanji-${order[0].kanji}`
-    : `/jlpt-kanji/${level}${group ? `#${group.id}` : ""}`;
+    ? kanjiRadicalPath(level, radical.number)
+    : (kanjiGroupPage(level, group?.id ?? "")?.href ?? `/jlpt-kanji/${level}`);
   const title = radical ? `bộ ${radical.name} (${radicalForms(radical)})` : group?.title;
   const scope = title ?? `${order.length} chữ ${label}`;
 

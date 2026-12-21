@@ -3,6 +3,7 @@ import Link from "next/link";
 import { SubjectStudyNav } from "@/components/self-study/subject-study-nav";
 import { buttonVariants } from "@/components/ui/button";
 import { VocabPractice } from "@/components/vocab/vocab-practice";
+import { vocabTopicPage } from "@/lib/jlpt-list-pages";
 import { isVocabLevel, VOCAB_LEVEL_LABELS, VOCAB_LEVELS } from "@/lib/jlpt-vocab";
 import { VOCAB_LEVEL_DATA } from "@/lib/vocab-data";
 
@@ -51,7 +52,7 @@ export default async function JlptVocabPracticePage({ params, searchParams }: Pr
           <p>{items.length} từ.</p>
         </div>
         <Link
-          href={`/jlpt-vocab/${level}${group ? `#${group.id}` : ""}`}
+          href={vocabTopicPage(level, group?.id ?? "")?.href ?? `/jlpt-vocab/${level}`}
           className={buttonVariants({ variant: "outline" })}
         >
           Xem danh sách từ

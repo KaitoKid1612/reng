@@ -1,3 +1,5 @@
+import "@fontsource/klee-one/400.css";
+
 import Link from "next/link";
 
 import { KanjiDetails } from "@/components/kanji/kanji-details";
@@ -6,6 +8,7 @@ import { KanjiWritingPad } from "@/components/kanji/kanji-writing-pad";
 import { JapaneseText } from "@/components/lessons/japanese-text";
 import { PronunciationButton } from "@/components/lessons/pronunciation-button";
 import { radicalForms } from "@/lib/jlpt-kanji";
+import { kanjiRadicalCardPath } from "@/lib/jlpt-list-pages";
 import { KANJI_RADICALS } from "@/lib/kanji-data";
 import { KANJI_STROKE_GRID } from "@/lib/kanji-strokes";
 import { partNameOf, partsOf } from "@/lib/server/kanji-parts";
@@ -51,7 +54,7 @@ export function KanjiStudyStep({ item, level, strokes }: KanjiStudyStepProps) {
           </p>
           {radical && (
             <p>
-              <Link href={`/jlpt-kanji/${level}/radicals#kanji-${item.kanji}`}>
+              <Link href={kanjiRadicalCardPath(level, item)}>
                 Bộ {radical.name} <span lang="ja">{radicalForms(radical)}</span>
               </Link>
             </p>

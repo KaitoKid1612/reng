@@ -108,3 +108,7 @@ export const SELF_STUDY_PATHS: readonly string[] = [
   "/jlpt-vocab/n3",
   "/jlpt-vocab/n3/practice",
 ];
+
+// Areas whose every page is self-study, such as the JLPT lists' group pages
+// (/jlpt-kanji/n4/groups/…), which are too many to name one by one.
+export const SELF_STUDY_SECTIONS: readonly string[] = ["/jlpt-kanji/", "/jlpt-vocab/"];

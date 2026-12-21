@@ -1,3 +1,6 @@
+import { KANJI_LEVELS } from "@/lib/jlpt-kanji";
+import { kanjiGroupPages, kanjiRadicalPages, vocabTopicPages } from "@/lib/jlpt-list-pages";
+import { VOCAB_LEVELS } from "@/lib/jlpt-vocab";
 import { listPublicLessons } from "@/lib/lesson-repository";
 import { PUBLIC_PAGES } from "@/lib/seo-routes";
 import { absoluteUrl } from "@/lib/site";
@@ -8,11 +11,26 @@ import type { MetadataRoute } from "next";
 export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const pages: MetadataRoute.Sitemap = PUBLIC_PAGES.map((page) => ({
-    url: absoluteUrl(page.path),
-    changeFrequency: page.changeFrequency,
-    priority: page.priority,
-  }));
+  // The JLPT lists' later groups; the first group of each list is the list's own page above.
+  const listGroups = [
+    ...KANJI_LEVELS.flatMap((level) => [
+      ...kanjiGroupPages(level).slice(1),
+      ...kanjiRadicalPages(level).slice(1),
+    ]),
+    ...VOCAB_LEVELS.flatMap((level) => vocabTopicPages(level).slice(1)),
+  ];
+  const pages: MetadataRoute.Sitemap = [
+    ...PUBLIC_PAGES.map((page) => ({
+      url: absoluteUrl(page.path),
+      changeFrequency: page.changeFrequency,
+      priority: page.priority,
+    })),
+    ...listGroups.map((group) => ({
+      url: absoluteUrl(group.href),
+      changeFrequency: "monthly" as const,
+      priority: 0.5,
+    })),
+  ];
   try {
     const lessons = await listPublicLessons();
     return [

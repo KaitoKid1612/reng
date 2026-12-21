@@ -29,7 +29,10 @@ test("learners open N4 vocabulary from self-study and fill blanks like the exam"
   await page.goto("/self-study");
   await page.getByRole("link", { name: /Từ vựng N4/ }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Từ vựng N4 theo chủ đề");
-  await expect(page.locator(".vocab-entry")).toHaveCount(n4.items.length);
+  // The list opens at its first topic; each topic is its own page.
+  await expect(page.locator(".vocab-entry")).toHaveCount(
+    n4.items.filter((item) => item.group === firstGroup.id).length,
+  );
   // 寝坊 (ねぼう) was asked in the 2012 paper.
   await expect(page.locator("#vocab-ねぼう")).toContainText("Đã ra đề 2012");
 
@@ -121,4 +124,42 @@ test("the vocabulary list fits a phone and unknown levels are not found", async 
   );
   expect((await request.get("/jlpt-vocab/n3")).status()).toBe(200);
   expect((await request.get("/jlpt-vocab/n9")).status()).toBe(404);
+  // The first topic is the level's page; it has no second address.
+  expect((await request.get(`/jlpt-vocab/n4/topics/${firstGroup.id}`)).status()).toBe(404);
+  expect((await request.get("/jlpt-vocab/n4/topics/khong-co")).status()).toBe(404);
+});
+
+test("each topic is its own page and links from the one-page list still open the word", async ({
+  page,
+}) => {
+  const [first, second, third] = n4.groups;
+  await page.goto("/jlpt-vocab/n4");
+  // The chips move between topic pages; the page holds only the chosen topic's words.
+  await page
+    .getByRole("navigation", { name: "Chủ đề" })
+    .getByRole("link", { name: new RegExp(`^${second.title}`) })
+    .click();
+  await expect(page).toHaveURL(`/jlpt-vocab/n4/topics/${second.id}`);
+  await expect(page.getByRole("heading", { level: 2, name: second.title })).toBeVisible();
+  await expect(page.locator(".vocab-entry")).toHaveCount(
+    n4.items.filter((item) => item.group === second.id).length,
+  );
+  await page.getByRole("link", { name: new RegExp(`^Chủ đề tiếp theo: ${third.title}`) }).click();
+  await expect(page).toHaveURL(`/jlpt-vocab/n4/topics/${third.id}`);
+  await expect(page).toHaveTitle(new RegExp(third.title));
+
+  // An address of the old one-page list (#<topic>, #vocab-<reading>) opens the page holding it.
+  const word = n4.items.filter((item) => item.group === third.id).at(-1);
+  if (!word) {
+    throw new Error(`Topic ${third.id} has no words`);
+  }
+  await page.goto(`/jlpt-vocab/n4#${encodeURIComponent(`vocab-${word.reading}`)}`);
+  await expect(page).toHaveURL(
+    `/jlpt-vocab/n4/topics/${third.id}#${encodeURIComponent(`vocab-${word.reading}`)}`,
+  );
+  await expect(page.locator(`[id="vocab-${word.reading}"]`)).toBeInViewport();
+  await page.goto(`/jlpt-vocab/n4#${second.id}`);
+  await expect(page).toHaveURL(`/jlpt-vocab/n4/topics/${second.id}`);
+  await page.goto(`/jlpt-vocab/n4#${first.id}`);
+  await expect(page.getByRole("heading", { level: 2, name: first.title })).toBeVisible();
 });

@@ -6,6 +6,7 @@ import { SubjectStudyNav } from "@/components/self-study/subject-study-nav";
 import { buttonVariants } from "@/components/ui/button";
 import { signInPath } from "@/lib/auth-paths";
 import { isKanjiLevel, KANJI_LEVEL_LABELS } from "@/lib/jlpt-kanji";
+import { kanjiCardPath } from "@/lib/jlpt-list-pages";
 import { KANJI_LEVEL_DATA } from "@/lib/kanji-data";
 import {
   isMastered,
@@ -145,7 +146,7 @@ export default async function KanjiProgressPage({ params }: KanjiProgressPagePro
                   return (
                     <li key={item.kanji}>
                       <Link
-                        href={`/jlpt-kanji/${level}#kanji-${item.kanji}`}
+                        href={kanjiCardPath(level, item)}
                         data-stage={stage}
                         data-mastered={isMastered(stage)}
                         aria-label={`${item.kanji} ${item.meaning}: ${MASTERY_LABELS[stage]}`}

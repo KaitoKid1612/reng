@@ -10,6 +10,7 @@ import {
   practiceWordsOf,
   radicalForms,
 } from "@/lib/jlpt-kanji";
+import { kanjiGroupPage, kanjiRadicalPath } from "@/lib/jlpt-list-pages";
 import { KANJI_LEVEL_DATA, KANJI_LOOKALIKES, KANJI_RADICALS } from "@/lib/kanji-data";
 
 import type { Metadata } from "next";
@@ -60,9 +61,9 @@ export default async function JlptKanjiPracticePage({ params, searchParams }: Pr
   }
   let backHref = `/jlpt-kanji/${level}`;
   if (group) {
-    backHref += `#${group.id}`;
+    backHref = kanjiGroupPage(level, group.id)?.href ?? backHref;
   } else if (radical) {
-    backHref += `/radicals#bo-${radical.number}`;
+    backHref = kanjiRadicalPath(level, radical.number);
   }
   return (
     <>

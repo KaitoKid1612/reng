@@ -1,16 +1,20 @@
+import "@fontsource/klee-one/400.css";
+
 import Link from "next/link";
 
 import { KanjiDetails } from "@/components/kanji/kanji-details";
 import { JapaneseText } from "@/components/lessons/japanese-text";
 import { GroupSwitcher } from "@/components/self-study/group-switcher";
 import { PagedList } from "@/components/ui/paged-list";
+import { kanjiGroupPages, legacyAnchorsOf } from "@/lib/jlpt-list-pages";
 
-import type { JlptKanji, JlptKanjiLevelData } from "@/lib/jlpt-kanji";
+import type { JlptKanji, KanjiLevel } from "@/lib/jlpt-kanji";
 
 const CARDS_PER_PAGE = 6;
 
 interface JlptKanjiListProps {
-  data: JlptKanjiLevelData;
+  level: KanjiLevel;
+  groupId: string;
   practiceHref: string;
   // The flashcards of the level, whose ratings start each character's review schedule.
   cardsHref: string;
@@ -96,48 +100,49 @@ export function KanjiCardList({ items, showRadical, learnHrefOf }: KanjiCardList
   );
 }
 
-// Every kanji of a level, group by group, each group with links to learn, practise or review it.
-export function JlptKanjiList({ data, practiceHref, cardsHref, learnHref }: JlptKanjiListProps) {
+// One group of a level's kanji, with the chips to the other groups and links to learn, practise
+// or review it.
+export function JlptKanjiList({
+  level,
+  groupId,
+  practiceHref,
+  cardsHref,
+  learnHref,
+}: JlptKanjiListProps) {
+  const pages = kanjiGroupPages(level);
+  const group = pages.find((page) => page.id === groupId) ?? pages[0];
   return (
-    <>
-      <GroupSwitcher
-        label="Nhóm chữ"
-        unit="chữ"
-        groupWord="Nhóm"
-        groups={data.groups.map((group) => ({
-          id: group.id,
-          title: group.title,
-          count: data.items.filter((item) => item.group === group.id).length,
-        }))}
-      >
-        {data.groups.map((group) => {
-          const items = data.items.filter((item) => item.group === group.id);
-          return (
-            <section
-              className="kanji-group"
-              id={group.id}
-              data-switcher-group={group.id}
-              key={group.id}
-              aria-labelledby={`${group.id}-title`}
-            >
-              <div className="kanji-group-head">
-                <h2 id={`${group.id}-title`}>{group.title}</h2>
-                <span className="kanji-count">{items.length} chữ</span>
-                <Link href={`${learnHref}?group=${group.id}`} className="kanji-group-learn">
-                  Học nhóm này
-                </Link>
-                <Link href={`${practiceHref}?group=${group.id}`} className="kanji-group-practice">
-                  Luyện đề
-                </Link>
-                <Link href={`${cardsHref}?group=${group.id}`} className="kanji-group-cards">
-                  Flashcard
-                </Link>
-              </div>
-              <KanjiCardList items={items} />
-            </section>
-          );
-        })}
-      </GroupSwitcher>
-    </>
+    <GroupSwitcher
+      label="Nhóm chữ"
+      unit="chữ"
+      groupWord="Nhóm"
+      groups={pages.map((page) => ({
+        id: page.id,
+        title: page.title,
+        count: page.items.length,
+        href: page.href,
+      }))}
+      activeId={group.id}
+      legacyTargets={
+        group === pages[0] ? legacyAnchorsOf(pages, (item) => `kanji-${item.kanji}`) : undefined
+      }
+    >
+      <section className="kanji-group" id={group.id} aria-labelledby={`${group.id}-title`}>
+        <div className="kanji-group-head">
+          <h2 id={`${group.id}-title`}>{group.title}</h2>
+          <span className="kanji-count">{group.items.length} chữ</span>
+          <Link href={`${learnHref}?group=${group.id}`} className="kanji-group-learn">
+            Học nhóm này
+          </Link>
+          <Link href={`${practiceHref}?group=${group.id}`} className="kanji-group-practice">
+            Luyện đề
+          </Link>
+          <Link href={`${cardsHref}?group=${group.id}`} className="kanji-group-cards">
+            Flashcard
+          </Link>
+        </div>
+        <KanjiCardList items={group.items} />
+      </section>
+    </GroupSwitcher>
   );
 }

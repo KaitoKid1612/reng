@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { FlashcardDeck } from "@/components/review/flashcard-deck";
 import { SubjectStudyNav } from "@/components/self-study/subject-study-nav";
 import { isKanjiLevel, KANJI_LEVEL_LABELS } from "@/lib/jlpt-kanji";
+import { kanjiGroupPage } from "@/lib/jlpt-list-pages";
 import { KANJI_LEVEL_DATA } from "@/lib/kanji-data";
 import { getCurrentAccount } from "@/lib/server/account";
 import { getKanjiDeck } from "@/lib/server/reviews";
@@ -86,7 +87,7 @@ export default async function KanjiCardsPage({ params, searchParams }: KanjiCard
           canSchedule={account !== null}
         />
         <p>
-          <Link href={`/jlpt-kanji/${level}${deck.group ? `#${deck.group.id}` : ""}`}>
+          <Link href={kanjiGroupPage(level, deck.group?.id ?? "")?.href ?? `/jlpt-kanji/${level}`}>
             Xem mẹo nhớ
           </Link>
         </p>

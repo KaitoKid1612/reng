@@ -37,9 +37,15 @@ test("learners find the N5 kanji from self-study, read a card and practise one g
   await page.goto("/self-study");
   await page.getByRole("link", { name: /Kanji N5–N3/ }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Kanji N5 cho người Việt");
-  await expect(page.locator(".kanji-card")).toHaveCount(n5.items.length);
+  // The list opens at its first group; each group is its own page.
+  await expect(page.locator(".kanji-card")).toHaveCount(
+    n5.items.filter((item) => item.group === n5.items[0].group).length,
+  );
 
-  // 週 was asked in an official sample paper (先週, 2012).
+  // 週 was asked in an official sample paper (先週, 2012). A link of the old one-page list
+  // (#kanji-週) opens the page of its group, days.
+  await page.goto(`/jlpt-kanji/n5#${encodeURIComponent("kanji-週")}`);
+  await expect(page).toHaveURL(`/jlpt-kanji/n5/groups/days#${encodeURIComponent("kanji-週")}`);
   const card = page.locator("#kanji-週");
   await expect(card).toContainText("Chu");
   await expect(card).toContainText("Đã ra đề");
@@ -50,13 +56,13 @@ test("learners find the N5 kanji from self-study, read a card and practise one g
   await page.getByRole("link", { name: "Kanji N5", exact: true }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Kanji N5 cho người Việt");
 
-  // One group shows at a time; the chip opens the body group and keeps it in the address.
+  // One group per page; the chip opens the body group's page.
   await expect(page.locator(".kanji-group:visible")).toHaveCount(1);
   await page
     .getByRole("navigation", { name: "Nhóm chữ" })
     .getByRole("link", { name: /^Cơ thể \(/ })
     .click();
-  await expect(page).toHaveURL(/#body$/);
+  await expect(page).toHaveURL("/jlpt-kanji/n5/groups/body");
   await expect(page.locator(".kanji-group:visible")).toHaveCount(1);
   await page.locator("#body").getByRole("link", { name: "Luyện đề" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Luyện kanji N5: Cơ thể");
@@ -97,7 +103,7 @@ test("a guest learns the N5 body kanji: stroke order, writing, then a quiz until
     }
   }
 
-  await page.goto("/jlpt-kanji/n5#body");
+  await page.goto("/jlpt-kanji/n5/groups/body");
   await page.locator("#body").getByRole("link", { name: "Học nhóm này" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Học kanji N5: Cơ thể");
   await expect(page.getByRole("img", { name: "Thứ tự viết chữ 口: 3 nét" })).toBeVisible();
@@ -213,9 +219,6 @@ test("learners switch to the radical view, open one radical, see N5 kanji it sha
   const lend = page.locator("#kanji-代");
   await expect(lend).not.toContainText("Nhân (người)");
   await expect(lend).toContainText("貸 cùng đọc タイ");
-  await expect(
-    page.locator("#bo-khac .kanji-card").first().locator(".kanji-radical-label", { hasText: "Bộ" }),
-  ).toHaveCount(1);
 
   await expect(person.getByRole("link", { name: "Luyện bộ này" })).toHaveAttribute(
     "href",
@@ -223,17 +226,24 @@ test("learners switch to the radical view, open one radical, see N5 kanji it sha
   );
 
   await page.getByRole("link", { name: /^雨 Vũ/ }).click();
-  await expect(page).toHaveURL(/#bo-173$/);
+  await expect(page).toHaveURL("/jlpt-kanji/n4/radicals/bo-173");
   await expect(page.locator("#bo-173")).toBeVisible();
   await expect(person).toBeHidden();
+  await page.getByRole("link", { name: /^Bộ khác/ }).click();
+  await expect(page).toHaveURL("/jlpt-kanji/n4/radicals/bo-khac");
+  await expect(
+    page.locator("#bo-khac .kanji-card").first().locator(".kanji-radical-label", { hasText: "Bộ" }),
+  ).toHaveCount(1);
 
   await page.goto("/jlpt-kanji/n4/practice?radical=9");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "Luyện kanji N4: bộ Nhân 人・亻",
   );
 
-  // A structural radical says its kanji share no meaning; the sound families have their section.
+  // A structural radical says its kanji share no meaning (reached by a link of the old one-page
+  // list); the sound families have their section.
   await page.goto("/jlpt-kanji/n5/radicals#bo-1");
+  await expect(page).toHaveURL("/jlpt-kanji/n5/radicals/bo-1");
   await expect(page.locator("#bo-1")).toContainText("không cùng nghĩa");
   await page.goto("/jlpt-kanji/han-viet#cung-phan-am");
   await expect(page.locator(".phonetic-families > li")).toHaveCount(10);
@@ -408,8 +418,8 @@ test("a guest opens the N5 mastery map: every kanji is a cell, and signing in sh
     n5.items.length,
   );
   await page.getByRole("link", { name: "口 miệng; cửa: Chưa học" }).click();
-  // The list opens the character's group and scrolls to its card.
-  await expect(page).toHaveURL(`/jlpt-kanji/n5#kanji-${encodeURIComponent("口")}`);
+  // The list opens the page of the character's group and scrolls to its card.
+  await expect(page).toHaveURL(`/jlpt-kanji/n5/groups/body#kanji-${encodeURIComponent("口")}`);
   await expect(page.locator("#kanji-口")).toBeInViewport();
 });
 

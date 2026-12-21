@@ -4,6 +4,7 @@ import { SubjectStudyNav } from "@/components/self-study/subject-study-nav";
 import { buttonVariants } from "@/components/ui/button";
 import { PageTabPanel, PageTabs } from "@/components/ui/page-tabs";
 import { summarizeHanVietRules } from "@/lib/han-viet-rules";
+import { kanjiCardPath } from "@/lib/jlpt-list-pages";
 import { KANJI_LEVEL_DATA, PHONETIC_FAMILIES } from "@/lib/kanji-data";
 
 import type { HanVietRuleSummary } from "@/lib/han-viet-rules";
@@ -27,7 +28,7 @@ function KanjiReading({ item }: { item: JlptKanji }) {
   return (
     <span className="han-viet-example">
       <Link
-        href={`/jlpt-kanji/${KANJI_LEVEL_DATA.n5.items.includes(item) ? "n5" : "n4"}#kanji-${item.kanji}`}
+        href={kanjiCardPath(KANJI_LEVEL_DATA.n5.items.includes(item) ? "n5" : "n4", item)}
         lang="ja"
       >
         {item.kanji}

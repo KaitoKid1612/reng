@@ -9,7 +9,7 @@ import { BottomNav } from "@/components/bottom-nav";
 import { BrandMark } from "@/components/brand-mark";
 import { JlptCountdown, rememberJlptCountdown } from "@/components/jlpt-countdown";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { SELF_STUDY_PATHS } from "@/lib/self-study";
+import { SELF_STUDY_PATHS, SELF_STUDY_SECTIONS } from "@/lib/self-study";
 
 import type { AccountSummary } from "@/components/use-account-summary";
 import type { KeyboardEvent } from "react";
@@ -23,6 +23,8 @@ interface NavigationLink {
   isSection?: boolean;
   // Pages at other paths that belong to this entry.
   relatedPaths?: readonly string[];
+  // Other areas whose every page belongs to this entry, e.g. "/jlpt-kanji/".
+  relatedSections?: readonly string[];
 }
 
 // Ways in for visitors; signed-in people reach the same pages from their own areas.
@@ -37,6 +39,7 @@ const SELF_STUDY_LINK: NavigationLink = {
   href: "/self-study",
   label: "Tự học",
   relatedPaths: SELF_STUDY_PATHS,
+  relatedSections: SELF_STUDY_SECTIONS,
 };
 
 const GUIDE_LINK: NavigationLink = { href: "/guide", label: "Hướng dẫn" };
@@ -82,7 +85,10 @@ function listLinks(account: AccountSummary | null | undefined) {
 }
 
 function isCurrent(link: NavigationLink, pathname: string) {
-  if (link.relatedPaths?.includes(pathname)) {
+  if (
+    link.relatedPaths?.includes(pathname) ||
+    link.relatedSections?.some((section) => pathname.startsWith(section))
+  ) {
     return true;
   }
   return link.isSection ? pathname.startsWith(link.href) : pathname === link.href;

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { KanjiBuildGame } from "@/components/kanji/kanji-build-game";
 import { SubjectStudyNav } from "@/components/self-study/subject-study-nav";
 import { isKanjiLevel, KANJI_LEVEL_LABELS } from "@/lib/jlpt-kanji";
+import { kanjiGroupPage } from "@/lib/jlpt-list-pages";
 import { KANJI_LEVEL_DATA } from "@/lib/kanji-data";
 import { buildRoundsFor } from "@/lib/server/kanji-parts";
 import { strokesOf } from "@/lib/server/kanji-strokes";
@@ -56,7 +57,7 @@ export default async function KanjiBuildPage({ params, searchParams }: KanjiBuil
           learnHref={`/jlpt-kanji/${level}/learn${group ? `?group=${group.id}` : ""}`}
         />
         <p>
-          <Link href={`/jlpt-kanji/${level}${group ? `#${group.id}` : ""}`}>
+          <Link href={kanjiGroupPage(level, group?.id ?? "")?.href ?? `/jlpt-kanji/${level}`}>
             Về danh sách kanji {label}
           </Link>
         </p>
