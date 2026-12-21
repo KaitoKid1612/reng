@@ -66,7 +66,7 @@ Trình duyệt thật (Playwright, bản build, 1440 × 900 và 390 × 844, tài
 - Đăng nhập học viên về `/`. Trả `/api/me/agenda` giả 7 việc: hiện 4, bấm **Xem thêm 3 việc** ra 7, nút biến mất, focus sang việc thứ 5; link "Còn 2 bài tập khác ở Lớp của tôi".
 - Lớp của tôi: Lớp đang học → Bài tập cần làm (bài đầu nút chính) → Ôn lại và tiến độ; 2,2 màn hình trên máy tính, 3,8 trên điện thoại.
 
-Còn lại: chưa đo trên production và điện thoại thật.
+Còn lại: chưa đo trên production và điện thoại thật (trang công khai đã đo ở production sau đợt ba, xem dưới).
 
 ## Đợt ba: CSS font
 
@@ -77,7 +77,20 @@ Còn lại: chưa đo trên production và điện thoại thật.
 | File CSS font mỗi trang | 3 | 1 (`app/fonts.css`) |
 | Dung lượng nén | ~68 KB brotli (số production) | 41,8 KB brotli mức 1, 38,1 KB mức 4 |
 
-Trình duyệt thật (Chromium, bản build): trang chủ ở 390 × 844 chỉ nạp Be Vietnam Pro; Từ vựng N4 ở 1440 × 900 nạp Noto Sans JP 400 và 700, chữ đậm tiếng Nhật dùng weight 700; Kana nạp Klee One. Không lỗi console. Số brotli sau khi sửa là số đo ở máy; Vercel nén ở mức của nó, cần đo lại sau khi deploy.
+Trình duyệt thật (Chromium, bản build): trang chủ ở 390 × 844 chỉ nạp Be Vietnam Pro; Từ vựng N4 ở 1440 × 900 nạp Noto Sans JP 400 và 700, chữ đậm tiếng Nhật dùng weight 700; Kana nạp Klee One. Không lỗi console. Đo lại production sau khi deploy: file CSS font chung 39,0 KB brotli (trước 33,7 + 33,7 + 0,7 KB).
+
+Production trước và sau, điện thoại giả lập (Chromium 390 × 844, CPU chậm 4 lần, mạng 9 Mbps, trễ 80 ms, không cache), số giữa của 3 lần; trang chủ và Hướng dẫn đo lại 7 lần vì lượt đầu sau deploy còn lạnh (trang chủ 640 ms):
+
+| Trang | CSS tải về | Tổng tải | Hiện nội dung đầu | Tải xong |
+|---|---|---|---|---|
+| `/` | 141 → 112 KB | 479 → 450 KB | 464 → 448 ms | 904 → 867 ms |
+| `/self-study` | 141 → 112 KB | 569 → 540 KB | 568 → 504 ms | 952 → 928 ms |
+| `/kana` | 141 → 112 KB | 615 → 585 KB | 552 → 524 ms | 990 → 980 ms |
+| `/jlpt-vocab/n4` | 141 → 112 KB | 897 → 869 KB | 556 → 504 ms | 1.198 → 1.170 ms |
+| `/jlpt-kanji/n4` | 141 → 112 KB | 976 → 946 KB | 548 → 528 ms | 1.222 → 1.205 ms |
+| `/guide` | 108 → 79 KB | 510 → 480 KB | 464 → 456 ms | 841 → 846 ms |
+
+Thời gian máy chủ trả byte đầu không đổi (123–132 ms); độ nhảy bố cục 0–0,004. Chưa đo trang cần đăng nhập ở production (không dùng tài khoản thật) và điện thoại thật.
 
 ## Kiểm thử tự động
 
