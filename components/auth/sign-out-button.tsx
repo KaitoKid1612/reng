@@ -4,7 +4,7 @@ import { signOut } from "@/app/actions/auth";
 import { Button } from "@/components/ui/button";
 import { forgetAccountSummary } from "@/components/use-account-summary";
 import { rememberAccountHint } from "@/lib/account-hint";
-import { clearLocalDrafts } from "@/lib/local-draft";
+import { clearLocalDrafts } from "@/lib/local-draft-keys";
 
 // On a shared computer the next person must not get this person's reminders. The browser
 // subscription ends here; the server drops its record the next time a send finds it gone.

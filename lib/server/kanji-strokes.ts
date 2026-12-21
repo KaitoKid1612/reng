@@ -1,7 +1,7 @@
 import "server-only";
 
 import strokesFile from "@/content/kanji/strokes.json";
-import { parseKanjiStrokes } from "@/lib/kanji-strokes";
+import { parseKanjiStrokes } from "@/lib/kanji-vg-schema";
 
 // The stroke file is half a megabyte, so it stays on the server: a page passes on the strokes of
 // the few characters it shows.

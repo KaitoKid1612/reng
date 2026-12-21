@@ -10,7 +10,7 @@ import {
   resample,
   smoothLine,
 } from "@/lib/kanji-stroke-grading";
-import { parseKanjiStrokes } from "@/lib/kanji-strokes";
+import { parseKanjiStrokes } from "@/lib/kanji-vg-schema";
 
 import type { Point } from "@/lib/kanji-stroke-grading";
 

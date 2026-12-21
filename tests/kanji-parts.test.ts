@@ -11,9 +11,8 @@ import {
   extractKanjiVgParts,
   isBuiltRight,
   isShowablePart,
-  parseKanjiParts,
 } from "@/lib/kanji-parts";
-import { parseKanjiStrokes } from "@/lib/kanji-strokes";
+import { parseKanjiParts, parseKanjiStrokes } from "@/lib/kanji-vg-schema";
 
 const parts = parseKanjiParts(partsFile);
 const strokes = parseKanjiStrokes(strokesFile);

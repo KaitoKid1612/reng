@@ -1,7 +1,7 @@
 import n3 from "@/content/vocab/n3.json";
 import n4 from "@/content/vocab/n4.json";
 import { KANJI_LEVEL_DATA } from "@/lib/kanji-data";
-import { parseVocabLevel } from "@/lib/jlpt-vocab";
+import { parseVocabLevel } from "@/lib/jlpt-vocab-schema";
 
 import type { KanjiLevel } from "@/lib/jlpt-kanji";
 import type { JlptVocabLevelData, VocabLevel } from "@/lib/jlpt-vocab";

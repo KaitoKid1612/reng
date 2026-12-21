@@ -2,57 +2,17 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { z } from "zod";
 
 import { TodayRows } from "@/components/classroom/today-rows";
+import { parseHomeData } from "@/lib/home-data";
 
+import type { HomeData } from "@/lib/home-data";
 import type { TodayRow } from "@/lib/learner-today";
 
 // The home page opens at the start of the day; the rest unfolds under it.
 const HOME_ROWS = 4;
 
-const rowSchema = z.object({
-  key: z.string(),
-  kind: z.string(),
-  title: z.string(),
-  href: z.string(),
-  meta: z.string(),
-  action: z.string(),
-  isAction: z.boolean(),
-  actionHref: z.string().optional(),
-  isExternal: z.boolean().optional(),
-});
-
-const homeSchema = z.object({
-  agenda: z
-    .object({
-      rows: z.array(rowSchema),
-      moreAssignmentCount: z.number().int().nonnegative(),
-    })
-    .nullable(),
-  // Teachers only: "Hôm nay dạy gì", as on /teach.
-  teaching: z
-    .object({ rows: z.array(rowSchema), moreCount: z.number().int().nonnegative() })
-    .nullable()
-    .optional(),
-  streak: z
-    .object({
-      days: z.number().int().nonnegative(),
-      hasStudiedToday: z.boolean(),
-      previousMilestone: z.number().int().nonnegative(),
-      nextMilestone: z.number().int().positive().nullable(),
-      week: z.array(
-        z.object({
-          day: z.string(),
-          state: z.enum(["studied", "missed", "today", "future"]),
-        }),
-      ),
-    })
-    .nullable()
-    .optional(),
-});
-
-export type HomeData = z.infer<typeof homeSchema>;
+export type { HomeData };
 type Agenda = NonNullable<HomeData["agenda"]>;
 
 let lastHome: HomeData | undefined;
@@ -70,7 +30,7 @@ const EMPTY_HOME: HomeData = { agenda: null, teaching: null, streak: null };
 function requestHome() {
   return fetch("/api/me/agenda", { cache: "no-store" })
     .then((response) => (response.ok ? response.json() : EMPTY_HOME))
-    .then((body: unknown) => homeSchema.parse(body));
+    .then((body: unknown) => parseHomeData(body));
 }
 
 /**

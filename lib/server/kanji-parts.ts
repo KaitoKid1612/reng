@@ -3,7 +3,8 @@ import "server-only";
 import partsFile from "@/content/kanji/parts.json";
 import { KANJI_LEVELS } from "@/lib/jlpt-kanji";
 import { KANJI_LEVEL_DATA, KANJI_RADICALS } from "@/lib/kanji-data";
-import { createBuildRounds, parseKanjiParts } from "@/lib/kanji-parts";
+import { createBuildRounds } from "@/lib/kanji-parts";
+import { parseKanjiParts } from "@/lib/kanji-vg-schema";
 
 import type { KanjiLevel } from "@/lib/jlpt-kanji";
 

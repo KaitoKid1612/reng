@@ -3,7 +3,6 @@ import assert from "node:assert/strict";
 
 import rawData from "../content/kana.json";
 import {
-  kanaSchema,
   isCorrect,
   normalizeRomaji,
   createSession,
@@ -11,6 +10,7 @@ import {
   initialPractice,
   getPracticeMistakes,
 } from "../lib/kana";
+import { kanaSchema } from "../lib/kana-schema";
 
 const items = kanaSchema.parse(rawData).items;
 

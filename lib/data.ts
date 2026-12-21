@@ -1,6 +1,6 @@
 import manifest from "@/content/audio-manifest.json";
 import data from "@/content/kana.json";
-import { kanaSchema, manifestSchema } from "@/lib/kana";
+import { kanaSchema, manifestSchema } from "@/lib/kana-schema";
 
 export const kanaItems = kanaSchema.parse(data).items;
 export const audioManifest = manifestSchema.parse(manifest);

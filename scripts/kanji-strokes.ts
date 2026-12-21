@@ -6,8 +6,9 @@ import { gunzipSync } from "node:zlib";
 import { format, resolveConfig } from "prettier";
 
 import { KANJI_LEVELS } from "../lib/jlpt-kanji";
-import { extractKanjiVgParts, parseKanjiParts } from "../lib/kanji-parts";
-import { extractKanjiVgStrokes, parseKanjiStrokes } from "../lib/kanji-strokes";
+import { extractKanjiVgParts } from "../lib/kanji-parts";
+import { extractKanjiVgStrokes } from "../lib/kanji-strokes";
+import { parseKanjiParts, parseKanjiStrokes } from "../lib/kanji-vg-schema";
 
 // Writes content/kanji/strokes.json, the stroke order of every kanji in content/kanji/<level>.json,
 // and content/kanji/parts.json, the parts of those that split cleanly, from a KanjiVG XML release

@@ -1,46 +1,16 @@
-import { z } from "zod";
-
 import { meaningLabel, shuffle } from "@/lib/kanji-learning";
 
 import type { JlptKanji } from "@/lib/jlpt-kanji";
+import type { KanjiPart } from "@/lib/kanji-vg-schema";
 
 // The parts each kanji is built from, for the "ghép chữ" game: KanjiVG's top-level components of
 // the character (明 → 日 + 月), each with the strokes it is drawn with (0-based, in writing order).
 // Written by `npm run kanji:strokes` with content/kanji/strokes.json, from the same release.
 
-const MIN_PARTS = 2;
-const MAX_PARTS = 4;
+export const MIN_PARTS = 2;
+export const MAX_PARTS = 4;
 
-const partSchema = z
-  .object({
-    part: z.string().regex(/^.$/u),
-    strokes: z.array(z.number().int().min(0)).min(1),
-  })
-  .strict();
-
-const partsFileSchema = z
-  .object({
-    source: z
-      .object({
-        name: z.literal("KanjiVG"),
-        release: z.string().regex(/^r\d{8}$/u),
-        url: z.url(),
-        license: z.literal("CC BY-SA 3.0"),
-      })
-      .strict(),
-    parts: z.record(
-      z.string().regex(/^\p{Script=Han}$/u),
-      z.array(partSchema).min(MIN_PARTS).max(MAX_PARTS),
-    ),
-  })
-  .strict();
-
-export type KanjiPart = z.infer<typeof partSchema>;
-export type KanjiPartsFile = z.infer<typeof partsFileSchema>;
-
-export function parseKanjiParts(input: unknown) {
-  return partsFileSchema.parse(input);
-}
+export type { KanjiPart, KanjiPartsFile } from "@/lib/kanji-vg-schema";
 
 /**
  * Whether a part can be shown on a tile: one character every Japanese font draws (CJK ideographs,

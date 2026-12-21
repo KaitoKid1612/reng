@@ -1,8 +1,7 @@
-import { z } from "zod";
-
 import topicData from "@/content/grammar-topics.json";
 
 import type { GrammarEntry } from "@/lib/grammar-search";
+import type { GrammarTopicFile } from "@/lib/grammar-topics-schema";
 
 // Grammar points grouped by what they are used for ("có lẽ", điều kiện, cho nhận…) across lessons,
 // for the "Theo chủ đề" view of the grammar lookup. A point is identified by its topic key,
@@ -15,37 +14,9 @@ import type { GrammarEntry } from "@/lib/grammar-search";
 // separate concepts so merging never hides one. content/grammar-topics.json is built and checked by
 // tests/grammar-topics.test.ts: every starter grammar point belongs to exactly one concept.
 
-const text = z.string().trim().min(1);
-
-const topicFileSchema = z
-  .object({
-    topics: z.array(
-      z
-        .object({
-          id: z.string().regex(/^[a-z0-9-]+$/),
-          title: text,
-          summary: text,
-          concepts: z.array(z.array(text).min(1)).min(1),
-        })
-        .strict(),
-    ),
-    comparisons: z.array(
-      z
-        .object({
-          topic: text,
-          title: text,
-          tip: text,
-          columns: z.array(text).min(2),
-          rows: z.array(
-            z.object({ concepts: z.array(text).min(1), cells: z.array(text).min(2) }).strict(),
-          ),
-        })
-        .strict(),
-    ),
-  })
-  .strict();
-
-export const GRAMMAR_TOPIC_FILE = topicFileSchema.parse(topicData);
+// Checked against its schema (lib/grammar-topics-schema.ts) by tests/grammar-topics.test.ts, not
+// here: the lookup runs in the browser and would otherwise ship Zod and parse the file on every load.
+export const GRAMMAR_TOPIC_FILE: GrammarTopicFile = topicData;
 
 export const OTHER_TOPIC_ID = "khac";
 

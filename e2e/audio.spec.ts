@@ -4,7 +4,7 @@ import { expect, test } from "@playwright/test";
 import ts from "typescript";
 
 import kana from "../content/kana.json";
-import { kanaSchema } from "../lib/kana";
+import { kanaSchema } from "../lib/kana-schema";
 
 import type { Page, Route } from "@playwright/test";
 import type { AudioPlayer, AudioPlayerOptions, AudioPlayerState } from "../lib/audio-player";

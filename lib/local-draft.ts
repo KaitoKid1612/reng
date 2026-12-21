@@ -1,8 +1,8 @@
 import { z } from "zod";
 
-// Browser-only fallback for unsynced answers; the server draft stays the source of truth.
-const PREFIX = "reng:draft:";
+import { LOCAL_DRAFT_PREFIX } from "@/lib/local-draft-keys";
 
+// Browser-only fallback for unsynced answers; the server draft stays the source of truth.
 const attemptDraftSchema = z.object({
   answers: z.record(z.string(), z.unknown()),
   checked: z.array(z.string()),
@@ -33,11 +33,11 @@ const MAX_UNCONFIRMED_EDITOR_SAVES = 3;
 export type EditorDraftBackup = z.infer<typeof editorBackupSchema>;
 
 export function localDraftKey(userId: string, submissionId: string) {
-  return `${PREFIX}${userId}:${submissionId}`;
+  return `${LOCAL_DRAFT_PREFIX}${userId}:${submissionId}`;
 }
 
 export function editorDraftKey(lessonId: string) {
-  return `${PREFIX}lesson:${lessonId}`;
+  return `${LOCAL_DRAFT_PREFIX}lesson:${lessonId}`;
 }
 
 function readEditorBackup(key: string) {
@@ -145,19 +145,6 @@ export function writeLocalDraft(key: string, backup: LocalDraftBackup | EditorDr
 export function removeLocalDraft(key: string) {
   try {
     window.localStorage.removeItem(key);
-  } catch {
-    // Storage can be unavailable in private browsing; there is nothing left to clean up.
-  }
-}
-
-export function clearLocalDrafts() {
-  try {
-    const keys = Array.from({ length: window.localStorage.length }, (_, index) =>
-      window.localStorage.key(index),
-    );
-    keys
-      .filter((key): key is string => key?.startsWith(PREFIX) ?? false)
-      .forEach((key) => window.localStorage.removeItem(key));
   } catch {
     // Storage can be unavailable in private browsing; there is nothing left to clean up.
   }

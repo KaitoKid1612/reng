@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 
+import topicData from "../content/grammar-topics.json";
 import { topicKeysFor } from "../lib/grammar-topic-keys";
 import {
   GRAMMAR_TOPIC_FILE,
@@ -9,6 +10,7 @@ import {
   OTHER_TOPIC_ID,
   topicTitleOf,
 } from "../lib/grammar-topics";
+import { topicFileSchema } from "../lib/grammar-topics-schema";
 import { STARTER_LESSONS } from "../lib/starter-lessons";
 
 import type { GrammarEntry } from "../lib/grammar-search";
@@ -29,6 +31,11 @@ function shippedPoints() {
   }
   return points;
 }
+
+// The lookup reads the file without parsing it, so it must already be in its parsed form (trimmed).
+test("the topic file matches its schema as committed", () => {
+  assert.deepEqual(topicFileSchema.parse(topicData), topicData);
+});
 
 test("every shipped grammar point belongs to exactly one concept of one topic", () => {
   const shipped = shippedPoints();

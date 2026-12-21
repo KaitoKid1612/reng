@@ -8,7 +8,7 @@ import { format, resolveConfig } from "prettier";
 import { createClient } from "@supabase/supabase-js";
 
 import { kanaItems } from "../lib/data";
-import { manifestSchema } from "../lib/kana";
+import { manifestSchema } from "../lib/kana-schema";
 import {
   audioHash,
   canonicalAudio,

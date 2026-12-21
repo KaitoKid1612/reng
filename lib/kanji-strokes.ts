@@ -1,30 +1,8 @@
-import { z } from "zod";
-
 // Stroke order from KanjiVG (CC BY-SA 3.0, credited on /sources): each kanji's strokes in writing
 // order, as SVG path data on KanjiVG's 109 × 109 grid. Written by `npm run kanji:strokes`.
 export const KANJI_STROKE_GRID = 109;
 
-const pathData = z.string().regex(/^[Mm][-\d.,\s]+[\s\S]*$/u);
-
-const strokesFileSchema = z
-  .object({
-    source: z
-      .object({
-        name: z.literal("KanjiVG"),
-        release: z.string().regex(/^r\d{8}$/u),
-        url: z.url(),
-        license: z.literal("CC BY-SA 3.0"),
-      })
-      .strict(),
-    strokes: z.record(z.string().regex(/^\p{Script=Han}$/u), z.array(pathData).min(1).max(40)),
-  })
-  .strict();
-
-export type KanjiStrokesFile = z.infer<typeof strokesFileSchema>;
-
-export function parseKanjiStrokes(input: unknown) {
-  return strokesFileSchema.parse(input);
-}
+export type { KanjiStrokesFile } from "@/lib/kanji-vg-schema";
 
 /** Where a stroke starts, for its number: the first point of its path. */
 export function strokeStart(path: string) {

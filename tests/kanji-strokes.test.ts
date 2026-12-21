@@ -7,10 +7,10 @@ import { KANJI_LEVEL_DATA } from "@/lib/kanji-data";
 import {
   extractKanjiVgStrokes,
   KANJI_STROKE_GRID,
-  parseKanjiStrokes,
   strokeNumberPositions,
   strokeStart,
 } from "@/lib/kanji-strokes";
+import { parseKanjiStrokes } from "@/lib/kanji-vg-schema";
 
 const file = parseKanjiStrokes(strokesFile);
 

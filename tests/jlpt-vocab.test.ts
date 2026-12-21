@@ -1,14 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import {
-  blankOf,
-  N4_PAPER_WORDS,
-  paperWording,
-  parseVocabLevel,
-  withBlank,
-  withWord,
-} from "@/lib/jlpt-vocab";
+import { blankOf, N4_PAPER_WORDS, paperWording, withBlank, withWord } from "@/lib/jlpt-vocab";
+import { parseVocabLevel } from "@/lib/jlpt-vocab-schema";
 import { STARTER_LESSONS } from "@/lib/starter-lessons";
 import { VOCAB_LEVEL_DATA } from "@/lib/vocab-data";
 import { createVocabSession } from "@/lib/vocab-practice";
