@@ -2,6 +2,8 @@
 
 import { signOut } from "@/app/actions/auth";
 import { Button } from "@/components/ui/button";
+import { forgetAccountSummary } from "@/components/use-account-summary";
+import { rememberAccountHint } from "@/lib/account-hint";
 import { clearLocalDrafts } from "@/lib/local-draft";
 
 // On a shared computer the next person must not get this person's reminders. The browser
@@ -20,6 +22,8 @@ export function SignOutButton() {
       action={signOut}
       onSubmit={() => {
         clearLocalDrafts();
+        forgetAccountSummary();
+        rememberAccountHint(false);
         void stopNotifications().catch(() => undefined);
       }}
     >

@@ -15,12 +15,18 @@ import {
 import { useEffect, useState } from "react";
 
 import { listBottomNavItems } from "@/components/bottom-nav";
-import { forgetHomeAgenda, HomeAgenda, useHomeAgenda } from "@/components/classroom/home-agenda";
+import {
+  forgetHomeAgenda,
+  HomeAgenda,
+  prefetchHomeAgenda,
+  useHomeAgenda,
+} from "@/components/classroom/home-agenda";
 import { StreakCard } from "@/components/progress/streak-card";
 import { TeacherTodayPanel } from "@/components/teach/teacher-today";
 import { buttonVariants } from "@/components/ui/button";
 import { StudyStamp } from "@/components/ui/study-stamp";
 import { useAccountSummary } from "@/components/use-account-summary";
+import { hasAccountHint } from "@/lib/account-hint";
 
 import type { HomeData } from "@/components/classroom/home-agenda";
 import type { AccountSummary } from "@/components/use-account-summary";
@@ -225,20 +231,24 @@ function MemberHome({ account }: MemberHomeProps) {
           <HomeDay home={home} />
         )}
       </div>
-      <nav className="member-shortcuts" aria-labelledby="shortcuts-title">
-        <h2 id="shortcuts-title">Đi tới</h2>
-        <ul>
-          {shortcuts.map(({ href, title, description, Icon }) => (
-            <li key={href} data-in-bottom-nav={inBottomNav.has(href) ? "" : undefined}>
-              <Icon size={20} aria-hidden="true" />
-              <div>
-                <Link href={href}>{title}</Link>
-                <p>{description}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </nav>
+      {/* Shown with the day: drawn under a placeholder they would jump up once a short day
+          (a teacher's) replaces it. */}
+      {home !== undefined && (
+        <nav className="member-shortcuts" aria-labelledby="shortcuts-title">
+          <h2 id="shortcuts-title">Đi tới</h2>
+          <ul>
+            {shortcuts.map(({ href, title, description, Icon }) => (
+              <li key={href} data-in-bottom-nav={inBottomNav.has(href) ? "" : undefined}>
+                <Icon size={20} aria-hidden="true" />
+                <div>
+                  <Link href={href}>{title}</Link>
+                  <p>{description}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
     </div>
   );
 }
@@ -248,6 +258,13 @@ function MemberHome({ account }: MemberHomeProps) {
 // and holds this space with a placeholder until the account answers.
 export function HomeWelcome() {
   const account = useAccountSummary();
+  // While the account is still unknown, a browser that was signed in here asks for today's plan at
+  // once. With the account known the member page mounts straight away and asks for it itself.
+  useEffect(() => {
+    if (account === undefined && hasAccountHint()) {
+      prefetchHomeAgenda();
+    }
+  }, [account]);
   useEffect(() => {
     if (account === null) {
       forgetHomeAgenda();

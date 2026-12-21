@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useSyncExternalStore } from "react";
 
 import { rememberAccountHint } from "@/lib/account-hint";
+import { shouldReadAccount } from "@/lib/account-refresh";
 
 export interface AccountSummary {
   name: string;
@@ -37,10 +38,19 @@ function parseAccount(data: unknown): AccountSummary | null {
 }
 
 // One answer for everything on the page that asks (the header, the phone bar, the home page), kept
-// while the person moves between pages and read again on each of them.
+// while the person moves between pages and read again as lib/account-refresh.ts decides.
 let account: AccountSummary | null | undefined;
+let loadedAt = 0;
+let lastPathname: string | null = null;
 let loading: { pathname: string } | null = null;
 const listeners = new Set<() => void>();
+
+/** Drops the known account, e.g. when the person signs out; the next page reads it again. */
+export function forgetAccountSummary() {
+  account = undefined;
+  loadedAt = 0;
+  listeners.forEach((notify) => notify());
+}
 
 function subscribe(onChange: () => void) {
   listeners.add(onChange);
@@ -51,11 +61,24 @@ function subscribe(onChange: () => void) {
 
 function publish(next: AccountSummary | null) {
   account = next;
+  loadedAt = Date.now();
   listeners.forEach((notify) => notify());
 }
 
 async function refreshAccount(pathname: string) {
-  if (loading?.pathname === pathname) {
+  const previousPathname = lastPathname;
+  lastPathname = pathname;
+  // Several components ask on the same page; one request answers them all.
+  if (loading?.pathname === pathname || previousPathname === pathname) {
+    return;
+  }
+  const isCurrent = !shouldReadAccount({
+    hasAnswer: account !== undefined,
+    age: Date.now() - loadedAt,
+    previousPathname,
+    pathname,
+  });
+  if (!loading && isCurrent) {
     return;
   }
   const request = { pathname };

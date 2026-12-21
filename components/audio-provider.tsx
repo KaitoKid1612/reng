@@ -21,17 +21,10 @@ interface AudioProviderProps {
 
 const AudioContext = createContext<AudioContextValue | null>(null);
 
+// One player for the whole site. Leaving a page stops what it was playing and clears its status;
+// the pages themselves keep React's usual reuse of shared layouts.
 export function AudioProvider({ assets, children }: AudioProviderProps) {
   const pathname = usePathname();
-
-  return (
-    <AudioSession key={pathname} assets={assets}>
-      {children}
-    </AudioSession>
-  );
-}
-
-function AudioSession({ assets, children }: AudioProviderProps) {
   const [state, setState] = useState<AudioPlayerState>(INITIAL_AUDIO_STATE);
   const playerRef = useRef<AudioPlayer | null>(null);
 
@@ -44,7 +37,7 @@ function AudioSession({ assets, children }: AudioProviderProps) {
       playerRef.current = null;
       setState(INITIAL_AUDIO_STATE);
     },
-    [],
+    [pathname],
   );
 
   function handlePlay(item: AudioPlayable) {

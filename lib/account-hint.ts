@@ -22,3 +22,8 @@ export function rememberAccountHint(isSignedIn: boolean) {
     // The menu still corrects itself once /api/me answers.
   }
 }
+
+/** Whether this browser was signed in last time, so signed-in data can be asked for early. */
+export function hasAccountHint() {
+  return document.documentElement.dataset[ACCOUNT_HINT_ATTRIBUTE] === "member";
+}

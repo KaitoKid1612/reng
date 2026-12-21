@@ -56,13 +56,33 @@ export type HomeData = z.infer<typeof homeSchema>;
 type Agenda = NonNullable<HomeData["agenda"]>;
 
 let lastHome: HomeData | undefined;
+// A request started before the account answered, waiting for the page that shows it.
+let pendingHome: Promise<HomeData> | null = null;
 
 /** Called when the browser turns out to be signed out, so the next person never sees this day. */
 export function forgetHomeAgenda() {
   lastHome = undefined;
+  pendingHome = null;
 }
 
 const EMPTY_HOME: HomeData = { agenda: null, teaching: null, streak: null };
+
+function requestHome() {
+  return fetch("/api/me/agenda", { cache: "no-store" })
+    .then((response) => (response.ok ? response.json() : EMPTY_HOME))
+    .then((body: unknown) => homeSchema.parse(body));
+}
+
+/**
+ * Starts reading today's plan while /api/me still answers who is signed in, so the start page
+ * waits for one round trip instead of two in a row.
+ */
+export function prefetchHomeAgenda() {
+  if (!pendingHome) {
+    pendingHome = requestHome();
+    pendingHome.catch(() => undefined);
+  }
+}
 
 // Today's plan for the signed-in start page; undefined while it loads.
 export function useHomeAgenda() {
@@ -70,19 +90,24 @@ export function useHomeAgenda() {
   const [data, setData] = useState<HomeData | undefined>(lastHome);
 
   useEffect(() => {
-    const controller = new AbortController();
-    fetch("/api/me/agenda", { cache: "no-store", signal: controller.signal })
-      .then((response) => (response.ok ? response.json() : EMPTY_HOME))
-      .then((body: unknown) => {
-        lastHome = homeSchema.parse(body);
-        setData(lastHome);
+    let isActive = true;
+    const request = pendingHome ?? requestHome();
+    pendingHome = null;
+    request
+      .then((home) => {
+        lastHome = home;
+        if (isActive) {
+          setData(home);
+        }
       })
       .catch(() => {
-        if (!controller.signal.aborted) {
+        if (isActive) {
           setData(EMPTY_HOME);
         }
       });
-    return () => controller.abort();
+    return () => {
+      isActive = false;
+    };
   }, []);
 
   return data;

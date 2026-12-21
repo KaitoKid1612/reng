@@ -6,7 +6,6 @@ import "@fontsource/be-vietnam-pro/700.css";
 import "@fontsource/noto-sans-jp/400.css";
 import "@fontsource/noto-sans-jp/700.css";
 import "@fontsource/klee-one/400.css";
-import "reveal.js/reveal.css";
 import "./globals.css";
 import "./lesson-visuals.css";
 import "./charts.css";

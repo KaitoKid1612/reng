@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { Maximize } from "lucide-react";
+// Only the slide page needs reveal.js styles; other pages no longer download them.
+import "reveal.js/reveal.css";
 
 import { LessonProgressButton } from "@/components/lessons/lesson-progress-button";
 import { LiveQuizHost } from "@/components/live/live-quiz-host";

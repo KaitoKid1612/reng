@@ -55,7 +55,8 @@
   border-left: 6px solid var(--brand-bell);
   padding-left: 16px;
 }
-.reveal .progress {
+/* reveal.js styles load with the slide page, after this file: the stage class outranks them. */
+.slide-stage .reveal .progress {
   color: var(--brand-bell);
 }
 
