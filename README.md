@@ -6,6 +6,7 @@ Reng (tiếng chuông vào lớp) là web cho giáo viên dạy online: mở l�
 - Hướng dẫn cho giáo viên và học viên: trang `/guide`.
 - [Rà soát tài liệu, mục tiêu pilot và chấm bài cũ](docs/testing/pilot-review-2026-12-14.md).
 - [Lộ trình JLPT N3 và cách dùng bài mẫu tuần 1](docs/basic-design/n3-course.md).
+- [Thiết kế giao diện](docs/12-ui-design.md).
 - Tài liệu: [mục lục](docs/README.md) · [vận hành](docs/operations.md) · [kiến trúc](docs/02-architecture.md) · [quy ước code](docs/coding-standards.md) · [nhật ký thay đổi](docs/changelog.md).
 
 ## Chạy local

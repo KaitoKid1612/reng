@@ -461,7 +461,7 @@
   min-height: 52px;
   padding-inline: 28px;
   background: var(--brand-bell);
-  color: #1c1b1a;
+  color: var(--bell-ink);
   font-size: 17px;
 }
 /* The icon sits in a square of a writing notebook, like the kanji the learner copies. */
@@ -952,8 +952,9 @@
 .streak-card {
   padding: 18px 20px 16px;
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: var(--panel-radius);
   background: var(--surface);
+  box-shadow: var(--panel-shadow);
 }
 .streak-days {
   margin: 0 0 12px;

@@ -78,6 +78,13 @@ Phương án duyệt ngày 18/11/2026, lập theo skill `frontend-design`: Reng 
 - Năm công cụ tiếng Nhật ở Tự học nằm trên một hàng ở PC, không để thẻ thứ năm đứng riêng.
 - Trang 404: hai lối ra là nút; các đoạn liên tiếp trong `.prose-page` cách nhau 12px.
 
+## Làm mới giao diện (22/12/2026)
+
+- Trang chủ có khối giới thiệu xanh chàm, tiêu đề và nút vào lớp màu chuông vàng. Thẻ ba bước học nằm cạnh lời giới thiệu trên máy tính, xuống một cột từ 900px trở xuống. Trên điện thoại hai nút chính rộng bằng nhau.
+- Ba lối vào lớp, giảng dạy và tự học là các thẻ nền mặt giấy, có biểu tượng theo chức năng. Trên máy tính giữ các hàng nút thẳng nhau, từ 900px xếp một cột.
+- Thanh điều hướng gọn hơn, mục hiện tại có nền màu nhạt và chữ đậm. Nút đăng nhập có nền màu chủ đạo; menu điện thoại và thanh điều hướng nhanh giữ hành vi hiện có.
+- Thẻ biểu mẫu, thống kê, liên kết, chuyên cần và Đi tới dùng bán kính bo góc và bóng nhẹ chung theo theme. Màu thương hiệu, ô tập viết, dấu chuyên cần và font học ngoại ngữ được giữ nguyên.
+
 ## Trang chính giữ người học (17/12/2026)
 
 Mục tiêu: mở app là biết ngay làm gì, và có lý do quay lại ngày mai.
@@ -87,7 +94,7 @@ Mục tiêu: mở app là biết ngay làm gì, và có lý do quay lại ngày 
 - **Một việc chính**: việc đầu tiên của Hôm nay học gì là khối màu `--feature` với nút màu chuông `--brand-bell`; mỗi trang chỉ có một khối như vậy. Việc còn lại là dòng gọn bên dưới. Trang chủ của giáo viên không có khối này cho phần học.
 - **Hết việc** thì hiện dấu lớn và hai gợi ý ngắn, không để trống. Chưa có lớp thì mời nhập mã lớp.
 - **Hôm nay học gì chỉ ở trang chủ** (21/12/2026): trang chủ hiện 4 việc đầu, nút **Xem thêm N việc** mở phần còn lại ngay tại chỗ; học viên đăng nhập xong về trang chủ. Lớp của tôi không lặp khối này mà là các lớp và mọi bài tập đang chờ (**Bài tập cần làm**, bài đầu có nút chính).
-- **Thứ tự trên một cột** (dưới 901px, 21/12/2026): lời chào, Hôm nay học gì, rồi mới đến thẻ chuyên cần và Đi tới, để nút của việc chính nằm trong màn hình đầu ở 390 × 844. Lời chào cỡ 28px (22px trên điện thoại) vì tên đầy đủ thường có năm chữ.
+- **Thứ tự trên một cột** (dưới 901px, 21/12/2026): lời chào, Hôm nay học gì, rồi mới đến thẻ chuyên cần và Đi tới, để nút của việc chính nằm trong màn hình đầu ở 390 × 844. Lời chào cỡ 32px (22px trên điện thoại) vì tên đầy đủ thường có năm chữ.
 - **Thanh dưới đáy trên điện thoại** (`components/bottom-nav.tsx`, dưới 601px, khi đã đăng nhập): năm mục dùng hằng ngày. Ẩn ở trang làm bài, luyện tập, trình chiếu, thi đấu, soạn bài và bản in vì các trang đó có nút riêng ở đáy.
 - **Chuyển động**: chỉ dấu ở trang kết quả đóng xuống một lần; tắt khi người dùng chọn giảm chuyển động.
 - **Hộp thoại** (`Dialog`) cho một việc ngắn trên một dòng của danh sách, thay cho form mở bung làm danh sách nhảy. **Toast** báo kết quả khi dòng đó đã đổi hoặc biến mất; có cách hoàn tác thì để ngay trong toast. Nút xóa dùng `danger-ghost`, nút xác nhận xóa dùng `danger`.

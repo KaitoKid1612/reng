@@ -13,7 +13,8 @@
 .form-card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--panel-radius);
+  box-shadow: var(--panel-shadow);
   padding: 28px;
   margin-bottom: 24px;
 }
@@ -138,7 +139,8 @@
 .stat-tile {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--panel-radius);
+  box-shadow: var(--panel-shadow);
   padding: 16px 20px;
 }
 .stat-tile strong {
@@ -182,8 +184,9 @@
   gap: 4px;
   padding: 18px 20px;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--panel-radius);
   background: var(--surface);
+  box-shadow: var(--panel-shadow);
   color: var(--foreground);
   text-decoration: none;
   transition:

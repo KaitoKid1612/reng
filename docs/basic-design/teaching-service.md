@@ -495,3 +495,7 @@ Câu hỏi, mốc đạt, số lượt của bài đã giao không sửa đượ
 - Bài tập: mọi bài của mọi lớp, kể cả Thùng rác.
 - Tài khoản: đổi họ tên, khóa và mở khóa. Người bị khóa bị đưa ra ở lần chuyển trang tiếp theo và thấy lý do ở trang Đăng nhập. Không khóa được quản trị viên.
 - Trang quản trị hiện họ tên và email, không hiện bài làm hay điểm từng người. Quản trị viên không xóa được tài khoản: học viên tự xóa ở trang Tài khoản.
+
+## Làm mới giao diện — 22/12/2026
+
+Trang chủ công khai làm rõ ba lối vào lớp, giảng dạy và tự học với nút chính màu chuông vàng trên nền xanh chàm. Điều hướng và thẻ chức năng thống nhất giữa người học và giáo viên, hỗ trợ theme sáng/tối và điện thoại. Xem [thiết kế UI](../12-ui-design.md#làm-mới-giao-diện-22122026).

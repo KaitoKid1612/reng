@@ -735,3 +735,7 @@ Server lấy trạng thái đúng/sai của lượt nộp gần nhất mỗi bà
 - Trang chủ: `lib/home-data.ts` (`parseHomeData`) đọc `/api/me/agenda` bằng tay: giữ trường đã biết, ném `TypeError` khi sai kiểu, như object Zod. `zod/mini` đã thử nhưng Turbopack vẫn giữ cả lõi `zod/v4/core` (~25 KB).
 - Nút Đăng xuất import `clearLocalDrafts` từ `lib/local-draft-keys.ts` (cùng `LOCAL_DRAFT_PREFIX`); `lib/local-draft.ts` giữ Zod cho trang làm bài và trình soạn.
 - Route không còn Zod: `/`, `/classes`, `/progress`, `/teach`, `/settings/account`, `/grammar`, `/kana`, `/kana/practice`, `/jlpt-vocab/[level]/practice`, `/jlpt-kanji/[level]/build`, `/jlpt-kanji/[level]/learn`. Còn Zod: trang làm bài, ôn tập, slide, nghe, luyện kanji theo bài, pinyin, live và trang soạn của giáo viên, qua `lib/assignment.ts`, `lib/lesson-schema.ts`, `lib/grading/raw-answer.ts`.
+
+## Làm mới giao diện — 22/12/2026
+
+`app/page.tsx` giữ các đường dẫn công khai, dùng icon Lucide cho ba lối vào. `app/styles/shell.css`, `home.css` và `responsive.css` điều chỉnh hero, menu, thẻ bắt đầu và trang chủ đã đăng nhập. `tokens.css` định nghĩa `--panel-radius`, `--panel-shadow`, `--bell-ink`; `components.css` và `learner.css` dùng lại các token cho thẻ chung và chuyên cần. Xem [thiết kế UI](../12-ui-design.md#làm-mới-giao-diện-22122026).

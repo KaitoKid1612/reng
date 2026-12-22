@@ -6,13 +6,15 @@
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 20px;
+  gap: 0;
 }
 .class-steps li {
   display: grid;
   grid-template-columns: 64px minmax(0, 1fr);
   align-items: center;
   gap: 16px;
+  padding: 16px 0;
+  border-top: 1px solid var(--border);
 }
 .class-step-number {
   display: flex;
@@ -20,6 +22,7 @@
   justify-content: center;
   aspect-ratio: 1;
   border: 1px solid var(--grid);
+  border-radius: 10px;
   color: var(--primary);
   font-size: 30px;
   font-weight: 700;
@@ -45,8 +48,8 @@
 .learning-columns {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 32px;
-  margin-top: 28px;
+  gap: 16px;
+  margin-top: 24px;
 }
 .learning-columns p {
   font-size: 15px;
@@ -55,10 +58,29 @@
 /* On a desktop the three starting points share rows (subgrid), so their actions start on one
    line whatever the length of each text; a text link beside a button uses the button's type
    size. */
+.home-start article {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--panel-radius);
+  padding: 24px;
+  box-shadow: var(--panel-shadow);
+}
+.home-start article h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.home-start article h3 svg {
+  flex: none;
+  color: var(--primary);
+  width: 24px;
+  height: 24px;
+}
 .home-start article > p {
   margin-bottom: 16px;
 }
-@media (min-width: 601px) {
+@media (min-width: 901px) {
   .home-start .learning-columns {
     grid-template-rows: repeat(3, auto);
     row-gap: 0;
@@ -91,7 +113,7 @@ html:not([data-account="member"]) .member-home-placeholder {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 320px;
   grid-template-rows: auto auto 1fr;
-  gap: 0 56px;
+  gap: 0 32px;
 }
 /* Room for a one-line greeting and the date, held while the account loads. */
 .member-greeting {
@@ -101,7 +123,8 @@ html:not([data-account="member"]) .member-home-placeholder {
 /* A full Vietnamese name is often five words: the greeting stays a line or two, not a banner. */
 .member-greeting h1 {
   margin-bottom: 0;
-  font-size: 28px;
+  font-size: 32px;
+  font-weight: 700;
   line-height: 1.3;
   overflow-wrap: anywhere;
 }
@@ -127,6 +150,14 @@ html:not([data-account="member"]) .member-home-placeholder {
 /* Without a stamp card the shortcuts start at the top, beside the greeting. */
 .member-home:not(:has(.member-card)) .member-shortcuts {
   grid-row: 1 / 4;
+}
+.member-shortcuts {
+  align-self: start;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--panel-radius);
+  background: var(--surface);
+  box-shadow: var(--panel-shadow);
 }
 .member-shortcuts h2 {
   margin-bottom: 4px;
@@ -226,6 +257,7 @@ html:not([data-account="member"]) .member-home-placeholder {
     margin-bottom: 24px;
   }
   .member-shortcuts {
+    align-self: stretch;
     order: 2;
   }
 }

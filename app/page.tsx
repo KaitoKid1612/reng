@@ -1,3 +1,4 @@
+import { ArrowRight, BookOpen, GraduationCap, LogIn } from "lucide-react";
 import Link from "next/link";
 
 import { HomeWelcome } from "@/components/classroom/home-welcome";
@@ -19,14 +20,14 @@ export const metadata: Metadata = {
 
 // A class on Reng in the order a lesson happens; nothing here assumes a subject.
 const CLASS_STEPS = [
-  { title: "Trước buổi học", body: "Học viên đọc bài và xem slide giáo viên đã mở cho lớp." },
+  { title: "Trước buổi học", body: "Đọc bài và xem slide giáo viên đã mở." },
   {
     title: "Trong buổi học",
-    body: "Giáo viên trình chiếu qua Google Meet; buổi sau dạy tiếp đúng chỗ.",
+    body: "Học qua Google Meet, tiếp tục đúng chỗ ở buổi sau.",
   },
   {
     title: "Sau buổi học",
-    body: "Làm bài tập tự chấm, xem điểm ngay khi nộp hoặc sau hạn (tùy giáo viên đặt) và ôn lại câu sai.",
+    body: "Làm bài tự chấm, xem điểm theo lịch giáo viên đặt và ôn câu sai.",
   },
 ] as const;
 
@@ -72,15 +73,15 @@ export default function HomePage() {
             <h1>
               Vào lớp,
               <br />
-              học mỗi ngày.
+              <span>học mỗi ngày.</span>
             </h1>
             <p className="hero-description">
-              Giáo viên mở lớp, dạy qua Google Meet và giao bài tập tự chấm. Học viên vào lớp bằng
-              mã để đọc bài, làm bài và ôn lại câu sai, ngay trên điện thoại.
+              Một nơi để giáo viên mở lớp, dạy online và giao bài tập tự chấm. Học viên dễ dàng theo
+              dõi bài học, luyện tập và ôn lại kiến thức.
             </p>
             <div className="button-row">
               <Link href="/join-class" className={buttonVariants()}>
-                Vào lớp bằng mã
+                Vào lớp bằng mã <ArrowRight size={18} aria-hidden="true" />
               </Link>
               <Link href="/classes" className={buttonVariants({ variant: "outline" })}>
                 Mở lớp của tôi
@@ -89,9 +90,7 @@ export default function HomePage() {
             <p className="hero-note">
               <Link href="/self-study">Tự học miễn phí, chưa cần tài khoản</Link>
             </p>
-            <p className="hero-note">
-              Lần đầu vào lớp? Mở link mời hoặc nhập mã, tạo tài khoản học viên rồi bấm Vào lớp.
-            </p>
+            <p className="hero-note">Lần đầu vào lớp? Nhập mã hoặc mở link mời từ giáo viên.</p>
           </div>
           <div className="hero-paper">
             <p className="paper-caption">Một buổi học trên Reng</p>
@@ -108,14 +107,16 @@ export default function HomePage() {
                 </li>
               ))}
             </ol>
-            <p className="small muted">Chuông reng là vào lớp.</p>
           </div>
         </section>
         <section className="home-start" aria-labelledby="start-title">
           <h2 id="start-title">Bạn muốn bắt đầu từ đâu?</h2>
           <div className="learning-columns">
             <article>
-              <h3>Tôi có mã lớp</h3>
+              <h3>
+                <LogIn aria-hidden="true" />
+                Tôi có mã lớp
+              </h3>
               <p>
                 Nhập mã giáo viên gửi. Sau khi đăng nhập, bạn trở lại trang vào lớp với mã đã nhập.
               </p>
@@ -124,7 +125,10 @@ export default function HomePage() {
               </Link>
             </article>
             <article>
-              <h3>Tôi muốn giảng dạy</h3>
+              <h3>
+                <GraduationCap aria-hidden="true" />
+                Tôi muốn giảng dạy
+              </h3>
               <p>
                 Mở lớp riêng, soạn bài và slide, dạy qua Google Meet rồi giao bài tập tự chấm. Reng
                 cho bạn biết ai đã nộp, ai cần nhắc.
@@ -137,7 +141,10 @@ export default function HomePage() {
               </div>
             </article>
             <article>
-              <h3>Tôi muốn tự học</h3>
+              <h3>
+                <BookOpen aria-hidden="true" />
+                Tôi muốn tự học
+              </h3>
               <p>
                 Đọc bài học công khai và luyện tập với công cụ của từng môn, chưa cần tài khoản.
               </p>
