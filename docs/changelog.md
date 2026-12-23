@@ -9,6 +9,7 @@ Những thay đổi chính theo ngày, mới nhất ở trên. Báo cáo kiểm 
 - **Danh mục chủ đề kanji và từ vựng** trên máy tính là lưới cột đều, số lượng thẳng hàng.
 - **Lộ trình lớp N3** hiện số bài thay cho dấu chấm.
 - **Menu máy tính của học viên** có thêm Tiến độ.
+- **Đồng hồ JLPT trên máy tính** nằm cùng hàng với menu, không chiếm thêm một hàng.
 
 ### 21/12/2026
 

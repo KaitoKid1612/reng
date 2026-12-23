@@ -10,6 +10,10 @@
 .narrow-page > h1 + p {
   margin-bottom: 20px;
 }
+/* The way to the other form stands apart from the small print above it. */
+.narrow-page > .inline-links {
+  margin-top: 20px;
+}
 .form-card {
   background: var(--surface);
   border: 1px solid var(--border);

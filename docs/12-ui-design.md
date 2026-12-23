@@ -96,6 +96,8 @@ Một kiểu dòng cho mọi danh sách, khai báo ở `app/styles/lists.css` ([
 - **Điện thoại**: trạng thái bên trái, nút bên phải trên một hàng; dòng chỉ có trạng thái hoặc số đếm giữ một hàng ngang.
 - **Danh mục chủ đề** (kanji, từ vựng) trên máy tính là lưới cột đều, số lượng thẳng hàng bên phải; điện thoại vẫn là một dòng trượt ngang.
 - Menu máy tính của học viên có thêm **Tiến độ**; Sổ lỗi thuộc mục Ôn tập, như thanh dưới đáy.
+- **Đồng hồ JLPT** từ 1200px nằm cùng hàng với menu, dòng chữ dưới tên Reng ẩn đi để đủ chỗ. Menu quá dài (giáo viên kiêm quản trị) thì đồng hồ xuống hàng riêng, sát phải.
+- **Mốc chuyên cần** ở Tiến độ cách thẻ 24px, từ 1200px xếp một hàng.
 
 ## Trang chính giữ người học (17/12/2026)
 

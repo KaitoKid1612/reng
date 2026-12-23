@@ -433,7 +433,7 @@ a:has(> .link-pending) {
     border-right-color: currentColor;
   }
 }
-/* A clock to the next JLPT, a slim line under the header. It hides with the header (slides, print);
+/* A clock to the next JLPT, a slim line under the header (beside the menu on a desktop). It hides with the header (slides, print);
    a person can hide it until the next session. */
 .jlpt-countdown {
   max-width: 1200px;
@@ -502,6 +502,61 @@ a:has(> .link-pending) {
 /* Room for the bar from the first paint (lib/jlpt-countdown-hint.ts). */
 html[data-jlpt-countdown] .jlpt-countdown-room {
   height: 42px;
+}
+/* A desktop has room for the clock at the end of the menu's own line. When the menu is too long
+   for that (a teacher who is also an admin), the clock wraps to a line of its own, at the right. */
+@media (min-width: 1200px) {
+  html[data-jlpt-countdown] .site-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px 16px;
+    padding: 16px max(32px, calc((100% - 1136px) / 2));
+  }
+  html[data-jlpt-countdown] .header-inner {
+    display: contents;
+  }
+  html[data-jlpt-countdown] .brand {
+    margin-right: auto;
+  }
+  html[data-jlpt-countdown] .brand-caption {
+    display: none;
+  }
+  html[data-jlpt-countdown] #site-navigation {
+    gap: 4px 2px;
+  }
+  html[data-jlpt-countdown] #site-navigation > a {
+    padding-inline: 10px;
+  }
+  .jlpt-countdown,
+  html[data-jlpt-countdown] .jlpt-countdown-room {
+    flex: none;
+    width: auto;
+    min-width: 292px;
+    height: 40px;
+    margin: 0;
+    padding: 0;
+  }
+  .jlpt-countdown {
+    font-size: 13px;
+  }
+  .jlpt-countdown,
+  .jlpt-countdown p,
+  .jlpt-clock {
+    gap: 6px;
+  }
+  .jlpt-countdown button {
+    width: 28px;
+  }
+  .jlpt-clock-time {
+    gap: 1px;
+  }
+  .jlpt-clock .jlpt-clock-time b {
+    min-width: 0;
+    padding: 0;
+    background: none;
+  }
 }
 @media (max-width: 820px) {
   .jlpt-countdown {

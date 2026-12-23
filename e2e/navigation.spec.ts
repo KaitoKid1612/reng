@@ -132,6 +132,12 @@ test("teachers can reach teaching and learning directly from the header", async 
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(
     true,
   );
+  // On a desktop the clock shares the menu's line instead of taking a row of its own.
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const menuBox = await navigation.boundingBox();
+  const clockBox = await countdown.boundingBox();
+  expect(Math.abs((clockBox?.y ?? 0) - (menuBox?.y ?? 0))).toBeLessThan(1);
+  expect(clockBox?.x ?? 0).toBeGreaterThanOrEqual((menuBox?.x ?? 0) + (menuBox?.width ?? 0));
 });
 
 test("students see their classes first and no teaching or visitor links", async ({ page }) => {
