@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { ClassSettingsForm } from "@/components/teach/class-settings-form";
+import { TeacherClassRow } from "@/components/teach/teacher-class-row";
 import { PagedList } from "@/components/ui/paged-list";
 import { requireTeacher } from "@/lib/server/account";
 import { listTeacherClasses } from "@/lib/server/classes";
@@ -37,15 +38,8 @@ export default async function TeacherClassesPage() {
             searchLabel="Tìm lớp"
             items={classes.map((item) => ({
               key: item.id,
-              text: item.name,
-              content: (
-                <>
-                  <Link href={`/teach/classes/${item.id}`}>{item.name}</Link>
-                  <span className="item-meta">
-                    {item.self_study ? "Lớp tự học" : `${item.memberCount} học viên`}
-                  </span>
-                </>
-              ),
+              text: `${item.name} ${item.join_code}`,
+              content: <TeacherClassRow item={item} />,
             }))}
           />
         </section>

@@ -268,7 +268,7 @@ export default async function ClassReportPage({ params, searchParams }: ClassRep
                 {justAssignedMessage && <CopyMessageButton message={justAssignedMessage} />}
               </div>
             )}
-            <ClassAssignmentList classId={classRow.id} items={assignmentItems} />
+            <ClassAssignmentList classId={classRow.id} now={now} items={assignmentItems} />
             <AssignmentTrash items={trash} />
           </section>
         </PageTabPanel>
@@ -357,12 +357,12 @@ export default async function ClassReportPage({ params, searchParams }: ClassRep
             <h2 id="class-content" className="visually-hidden">
               Nội dung lớp
             </h2>
-            <p className="small">
+            <p className="small list-lead">
               <Link href={`/teach/classes/${classRow.id}/assign#class-content-title`}>
                 Thêm bài hoặc đổi phiên bản, lịch mở
               </Link>
             </p>
-            <ClassLessonList classId={classRow.id} lessons={report.lessons} />
+            <ClassLessonList classId={classRow.id} now={now} lessons={report.lessons} />
           </section>
         </PageTabPanel>
         <PageTabPanel id="lich-day">

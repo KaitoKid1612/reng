@@ -77,7 +77,7 @@ export default async function AdminClassPage({ params, searchParams }: AdminClas
             stateLabel="Lọc bài tập"
           />
           <DirectoryCount total={assignments.total} unit="bài tập" />
-          <AdminAssignmentList assignments={assignments.rows} showClass={false} />
+          <AdminAssignmentList now={new Date()} assignments={assignments.rows} showClass={false} />
           <DirectoryPager path={path} query={query} total={assignments.total} unit="bài tập" />
         </PageTabPanel>
         <PageTabPanel id="hoc-vien">

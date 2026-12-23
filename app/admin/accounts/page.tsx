@@ -8,7 +8,7 @@ import {
 import { ACCOUNT_KINDS, parseDirectoryQuery } from "@/lib/admin-directory";
 import { requireAdmin } from "@/lib/server/admin";
 import { listAdminAccounts } from "@/lib/server/admin-directory";
-import { formatStudyDateTime, formatStudyDay, toStudyDay } from "@/lib/study-days";
+import { formatNearbyDateTime, formatStudyDay, toStudyDay } from "@/lib/study-days";
 
 import type { AdminSearchParams } from "@/lib/admin-directory";
 import type { Metadata } from "next";
@@ -25,6 +25,7 @@ export default async function AdminAccountsPage({ searchParams }: AdminAccountsP
   const admin = await requireAdmin(PATH);
   const query = parseDirectoryQuery(await searchParams, ACCOUNT_KINDS);
   const { rows, total } = await listAdminAccounts(admin.id, query);
+  const now = new Date();
   return (
     <>
       <h1>Tài khoản</h1>
@@ -49,11 +50,11 @@ export default async function AdminAccountsPage({ searchParams }: AdminAccountsP
               </h2>
               <p className="item-meta">{item.email}</p>
               <p className="item-meta">
-                {item.role === "teacher" ? "Giáo viên" : "Học viên"}, tạo{" "}
-                {formatStudyDay(toStudyDay(item.created_at))},{" "}
+                {item.role === "teacher" ? "Giáo viên" : "Học viên"} · Tạo{" "}
+                {formatStudyDay(toStudyDay(item.created_at))} ·{" "}
                 {item.last_active_at
-                  ? `học gần nhất ${formatStudyDateTime(item.last_active_at)}`
-                  : "chưa làm bài nào"}
+                  ? `Học gần nhất ${formatNearbyDateTime(item.last_active_at, now)}`
+                  : "Chưa làm bài nào"}
               </p>
             </div>
             <dl className="directory-counts">

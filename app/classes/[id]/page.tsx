@@ -6,7 +6,6 @@ import {
   describeDue,
   describeOpenDue,
   describeWorkAction,
-  inSentence,
   WorkStatusBadge,
 } from "@/components/classroom/assignment-labels";
 import { CourseMap } from "@/components/classroom/course-map";
@@ -90,13 +89,11 @@ function LearnerAssignmentItem({
           <Link href={path}>{item.assignment.title}</Link>
         </h3>
         <p className="item-meta">
-          {describeAssignmentKind(item.assignment)},{" "}
-          {inSentence(
-            isToDo
-              ? describeOpenDue(item.assignment.dueAt, now)
-              : describeDue(item.assignment.dueAt),
-          )}
-          {item.latestPercent !== null && `, điểm ${formatPercent(item.latestPercent)}`}
+          {describeAssignmentKind(item.assignment)} ·{" "}
+          {isToDo
+            ? describeOpenDue(item.assignment.dueAt, now)
+            : describeDue(item.assignment.dueAt, now)}
+          {item.latestPercent !== null && ` · điểm ${formatPercent(item.latestPercent)}`}
         </p>
       </div>
       <div className="button-row item-actions">

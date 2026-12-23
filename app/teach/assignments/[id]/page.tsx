@@ -4,7 +4,6 @@ import Link from "next/link";
 import {
   describeAssignmentKind,
   describeDue,
-  inSentence,
   QUESTION_TYPE_LABELS,
 } from "@/components/classroom/assignment-labels";
 import { AssignmentFixTable } from "@/components/teach/assignment-fix-table";
@@ -89,10 +88,10 @@ export default async function AssignmentFixPage({ params }: AssignmentFixPagePro
       </p>
       <h1>Câu hỏi: {assignment.title}</h1>
       <p className="item-meta">
-        {describeAssignmentKind(assignment)}, {inSentence(describeDue(assignment.dueAt))},{" "}
+        {describeAssignmentKind(assignment)} · {describeDue(assignment.dueAt, new Date())} ·{" "}
         {questions.length} câu
-        {editedCount ? `, đã sửa ${editedCount} câu` : ""}
-        {assignment.status === "closed" ? ", đã đóng" : ""}
+        {editedCount ? ` · đã sửa ${editedCount} câu` : ""}
+        {assignment.status === "closed" ? " · đã đóng" : ""}
       </p>
       <p className="fix-intro">
         Sửa chữ và cách đọc ở đây không đổi đáp án và điểm của học viên. Để các bài giao sau không

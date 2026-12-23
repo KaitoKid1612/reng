@@ -1,10 +1,6 @@
 import Link from "next/link";
 
-import {
-  describeAssignmentKind,
-  describeDue,
-  inSentence,
-} from "@/components/classroom/assignment-labels";
+import { describeAssignmentKind, describeDue } from "@/components/classroom/assignment-labels";
 import { AssignmentManager } from "@/components/teach/assignment-manager";
 import { CopyMessageButton } from "@/components/teach/copy-message-button";
 import { PagedList } from "@/components/ui/paged-list";
@@ -69,9 +65,10 @@ export interface ClassAssignmentItem {
 
 interface AssignmentItemProps extends ClassAssignmentItem {
   classId: string;
+  now: Date;
 }
 
-function AssignmentItem({ classId, assignment, message }: AssignmentItemProps) {
+function AssignmentItem({ classId, now, assignment, message }: AssignmentItemProps) {
   return (
     <>
       <div>
@@ -85,7 +82,7 @@ function AssignmentItem({ classId, assignment, message }: AssignmentItemProps) {
           )}
         </h3>
         <p className="item-meta">
-          {describeAssignmentKind(assignment)}, {inSentence(describeDue(assignment.dueAt))}
+          {describeAssignmentKind(assignment)} · {describeDue(assignment.dueAt, now)}
         </p>
         {assignment.result && assignment.result.assignedCount > 0 && (
           <AssignmentResultLine
@@ -121,11 +118,13 @@ function AssignmentItem({ classId, assignment, message }: AssignmentItemProps) {
 
 interface ClassAssignmentListProps {
   classId: string;
+  // The moment the page is read, for "hôm nay" and "ngày mai".
+  now: Date;
   items: readonly ClassAssignmentItem[];
 }
 
 /** The class's assignments, newest first, a page at a time. */
-export function ClassAssignmentList({ classId, items }: ClassAssignmentListProps) {
+export function ClassAssignmentList({ classId, now, items }: ClassAssignmentListProps) {
   if (!items.length) {
     return (
       <p>
@@ -145,7 +144,7 @@ export function ClassAssignmentList({ classId, items }: ClassAssignmentListProps
       items={items.map((item) => ({
         key: item.assignment.id,
         text: item.assignment.title,
-        content: <AssignmentItem classId={classId} {...item} />,
+        content: <AssignmentItem classId={classId} now={now} {...item} />,
       }))}
     />
   );

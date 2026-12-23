@@ -186,7 +186,7 @@ export default async function AssignmentPage({ params }: AssignmentPageProps) {
         {!(exam && openAttempt) && (
           <li>
             <CalendarClock size={18} aria-hidden="true" />
-            <span>{describeDue(assignment.dueAt)}</span>
+            <span>{describeDue(assignment.dueAt, now)}</span>
           </li>
         )}
         {!openAttempt && (

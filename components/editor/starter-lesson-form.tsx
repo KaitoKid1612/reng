@@ -23,7 +23,7 @@ export function StarterLessonForm({ starterId, requestId, label }: StarterLesson
           {state.error}
         </p>
       )}
-      <Button type="submit" disabled={isPending}>
+      <Button type="submit" variant="outline" disabled={isPending}>
         {label}
       </Button>
     </form>

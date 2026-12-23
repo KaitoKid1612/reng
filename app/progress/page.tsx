@@ -51,28 +51,32 @@ function describeScore(item: ProgressAssignment, exam: JlptHistoryEntry | undefi
       ? `${exam.estimate.total}/180 (ước tính) · ${describeJlptOutcome(exam.estimate)}`
       : describeJlptOutcome(null, exam.sections);
   }
-  return item.latestPercent === null
-    ? "Chưa có điểm hiển thị"
-    : `Lượt mới nhất ${formatPercent(item.latestPercent)}`;
+  if (item.latestPercent === null) {
+    // Work not handed in says so in its label already.
+    return item.status === "submitted" ? "Chưa có điểm hiển thị" : "";
+  }
+  return `Lượt mới nhất ${formatPercent(item.latestPercent)}`;
 }
 
 function ProgressAssignmentItem({ item, exam }: ProgressAssignmentItemProps) {
   const isSubmitted = item.status === "submitted";
+  const meta = [describeScore(item, exam), item.classEnded ? "Lớp đã kết thúc" : ""]
+    .filter(Boolean)
+    .join(" · ");
   return (
     <>
       <div>
         {/* A finished class takes no more work, so only handed-in work still opens. */}
-        {item.classEnded && !isSubmitted ? (
-          <span>{item.assignment.title}</span>
-        ) : (
-          <Link href={`/assignments/${item.assignment.id}${isSubmitted ? "/results" : ""}`}>
-            {item.assignment.title}
-          </Link>
-        )}
-        <p className="item-meta">
-          {describeScore(item, exam)}
-          {item.classEnded && " · Lớp đã kết thúc"}
-        </p>
+        <h3>
+          {item.classEnded && !isSubmitted ? (
+            item.assignment.title
+          ) : (
+            <Link href={`/assignments/${item.assignment.id}${isSubmitted ? "/results" : ""}`}>
+              {item.assignment.title}
+            </Link>
+          )}
+        </h3>
+        {meta && <p className="item-meta">{meta}</p>}
       </div>
       <AssignmentStatusBadge status={item.status} />
     </>
@@ -287,7 +291,7 @@ export default async function ProgressPage() {
                   text: item.title,
                   content: (
                     <>
-                      <span>{item.title}</span>
+                      <h3>{item.title}</h3>
                       <span className="item-meta">
                         Xong lúc {formatStudyDateTime(item.completedAt)}
                       </span>

@@ -1,0 +1,369 @@
+/* Lists of classes, lessons, assignments and accounts: one panel with one row look everywhere,
+   and the chips that switch between topics. Loaded after the feature files it evens out. */
+
+/* The list is a sheet of paper on the page; a line parts each row from the one above. Pages of a
+   list hide their other rows, so the line belongs to a row that has a visible one before it. */
+.item-list {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.item-list:not(:has(> li:not([hidden]))) {
+  display: none;
+}
+.item-list > li {
+  min-height: 64px;
+  padding: 14px 20px;
+  border-bottom: 0;
+}
+.item-list > li:not([hidden]) ~ li:not([hidden]) {
+  border-top: 1px solid var(--border);
+}
+/* Inside another card the card is the sheet. */
+:is(.collapse-card, .form-card, .question-card, dialog) .item-list {
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+:is(.collapse-card, .form-card, .question-card, dialog) .item-list > li {
+  padding-inline: 0;
+}
+
+/* A row: its name, a quiet line of facts, and what can be done at the right. */
+.item-list :is(h2, h3, h4),
+.lesson-group .item-list h4,
+.directory-list :is(h2, h3) {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.item-list > li > div > .item-meta {
+  margin-top: 2px;
+  line-height: 1.55;
+}
+.item-list :is(h2, h3, h4) a {
+  color: inherit;
+  text-decoration: none;
+}
+.item-list :is(h2, h3, h4) a:hover {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.item-list :is(h2, h3, h4) .status-badge {
+  margin-left: 4px;
+  vertical-align: 2px;
+}
+.item-list > li > div:first-child:not(:last-child) {
+  flex: 1 1 0;
+}
+.item-list > li > .button-row {
+  flex: 0 1 auto;
+  width: auto;
+  justify-content: flex-end;
+  gap: 8px;
+  margin: 0;
+}
+.item-count,
+.item-list > li > span.item-meta {
+  flex: none;
+  color: var(--muted);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.item-list .button {
+  min-height: 40px;
+  padding: 6px 16px;
+}
+.item-list .button-ghost {
+  padding-inline: 10px;
+  color: var(--muted);
+  font-weight: 500;
+}
+.item-list .button-ghost:hover:not(:disabled) {
+  color: var(--primary);
+}
+/* The state of a piece of work is a tinted label, so it does not look like one more button. */
+.status-badge {
+  padding: 2px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 7%, var(--surface));
+  font-weight: 600;
+}
+
+/* Several ways into one lesson are small buttons of one size, not a line of bare links. */
+.item-list .button-row > a:not(.button),
+.item-list .button-row .list-action,
+.item-list .assignment-links .copy-message-link,
+.course-stage-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 4px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--primary);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration: none;
+}
+.item-list .button-row > a:not(.button):hover,
+.item-list .button-row .list-action:hover,
+.item-list .assignment-links .copy-message-link:hover,
+.course-stage-links a:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  text-decoration: none;
+}
+.item-list .copy-message {
+  margin: 0;
+}
+.item-list .assignment-links {
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+/* The home plan opens with its one filled panel; the rows after it form the sheet. */
+.today-plan > .item-list:has(> .today-first-action) {
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+.today-plan > .item-list:not(:has(> .today-first-action)) {
+  border-top: 1px solid var(--border);
+}
+.today-plan .item-list > .today-first-action {
+  margin-bottom: 12px;
+}
+.today-plan .today-first-action .button {
+  min-height: 52px;
+  padding-inline: 28px;
+}
+.today-plan .item-list > .today-first-action h3 a:hover {
+  color: inherit;
+}
+.today-plan .item-list > .today-first-action ~ li {
+  border: 1px solid var(--border);
+  border-bottom: 0;
+  background: var(--surface);
+}
+.today-plan .item-list > .today-first-action + li {
+  border-radius: 12px 12px 0 0;
+}
+.today-plan .item-list > .today-first-action ~ li:last-child {
+  border-bottom: 1px solid var(--border);
+  border-radius: 0 0 12px 12px;
+}
+.today-plan .item-list > .today-first-action + li:last-child {
+  border-radius: 12px;
+}
+
+/* The course path sits on the same sheet as the other lists. */
+.course-stages {
+  padding: 20px 20px 4px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.course-stage-links {
+  gap: 8px;
+  margin-top: 8px;
+}
+.course-stage-body h3 {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+@media (min-width: 900px) {
+  /* Name at the left, ways in at the right: a lesson takes one short row. */
+  .course-stage-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 24px;
+    align-items: center;
+  }
+  .course-stage-body > .course-stage-links {
+    grid-area: 1 / 2 / 3 / 3;
+    margin: 0;
+  }
+}
+
+/* Tables of learners and scores: the same sheet. */
+.data-table {
+  border: 1px solid var(--border);
+  border-spacing: 0;
+  border-collapse: separate;
+  border-radius: 12px;
+}
+.data-table :is(th, td) {
+  padding-inline: 16px;
+}
+.data-table > tbody > tr:last-child > :is(td, th) {
+  border-bottom: 0;
+}
+
+/* What stands right above or below a list keeps its distance. */
+.list-lead {
+  margin-bottom: 12px;
+}
+.paged-list + :is(.form-card, form, .notice-panel) {
+  margin-top: 24px;
+}
+p + .hard-question-groups {
+  margin-top: 16px;
+}
+.form-card > p + .form-grid,
+.form-card > p + input[type="hidden"] + .form-grid {
+  margin-top: 16px;
+}
+/* The lookup's boxes are drawn like every other field. */
+.grammar-ref-filters :where(input, select) {
+  border-color: var(--muted);
+}
+.directory-pager {
+  display: flex;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Folded cards open with a chevron, like the other folded blocks. */
+.collapse-card > summary {
+  align-items: center;
+}
+.collapse-card > summary > span:first-child::before,
+.collapse-card.lesson-group .lesson-group-title::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin: 0 12px 2px 2px;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: rotate(-45deg);
+}
+.collapse-card[open] > summary > span:first-child::before,
+.collapse-card.lesson-group[open] .lesson-group-title::before {
+  content: "";
+  transform: rotate(45deg);
+}
+
+/* Cards of lessons to open or copy: even padding, buttons on one line across a row of cards. */
+.lesson-list {
+  gap: 16px;
+}
+.lesson-card {
+  display: flex;
+  flex-direction: column;
+  padding: 20px 22px;
+  border-radius: 12px;
+}
+.lesson-card h2 {
+  margin-bottom: 6px;
+  font-size: 20px;
+}
+.lesson-card :is(.lesson-japanese-title, .lesson-language) {
+  margin-bottom: 2px;
+  font-size: 16px;
+}
+.lesson-card > p {
+  margin-bottom: 6px;
+}
+.lesson-card > .button-row {
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+/* Twenty topics in even columns with their counts lined up, instead of a ragged pile of chips. */
+.kanji-group-nav a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 15px;
+}
+@media (min-width: 641px) {
+  .kanji-group-nav ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  }
+  .kanji-group-nav a {
+    height: 100%;
+    min-height: 40px;
+  }
+}
+
+@media (max-width: 600px) {
+  .item-list > li,
+  .item-list > li:has(> .button-compact) {
+    align-items: stretch;
+    gap: 10px;
+    padding: 14px 16px;
+  }
+  /* A row that ends in a word or a count stays one row. */
+  .item-list > li:has(> :is(.status-badge, .item-count, span.item-meta):last-child),
+  .item-list > li:has(> .item-actions > .status-badge:only-child) {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .item-list > li > div:first-child:not(:last-child) {
+    flex: 0 1 auto;
+  }
+  .item-list > li:has(> .item-actions > .status-badge:only-child) > .item-actions {
+    flex: none;
+  }
+  .item-list > li > .button-row {
+    justify-content: flex-start;
+  }
+  /* The state at the left, what to do at the right edge, under the thumb. */
+  .item-list > li > .item-actions {
+    justify-content: space-between;
+  }
+  .item-list > li > .item-actions > .button:only-child {
+    margin-left: auto;
+  }
+  .item-list > li > .button-compact {
+    align-self: flex-start;
+  }
+  .item-list .button-row > a:not(.button),
+  .item-list .button-row .list-action,
+  .item-list .assignment-links .copy-message-link,
+  .course-stage-links a {
+    min-height: 40px;
+  }
+  .course-stages {
+    padding: 16px 14px 0;
+  }
+  .lesson-list {
+    gap: 12px;
+  }
+  .lesson-card {
+    padding: 16px 18px;
+  }
+  .kanji-group-learn {
+    margin-left: 0;
+  }
+  .data-table tr {
+    padding: 10px 0;
+  }
+  .data-table tbody > tr:last-child {
+    border-bottom: 0;
+  }
+  .data-table.student-table td {
+    padding: 3px 16px;
+    font-size: 14px;
+  }
+  .data-table.student-table td:first-child {
+    font-size: 16px;
+    font-weight: 600;
+  }
+  /* The day drops to a line of its own rather than breaking after its label. */
+  .data-table.student-table td[data-label="Học gần nhất"] {
+    grid-column: 1 / -1;
+  }
+}

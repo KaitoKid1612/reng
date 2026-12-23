@@ -94,6 +94,10 @@ Luồng soạn bài được chốt: giáo viên tự soạn theo mẫu, bắt �
 
 Mới nhất ở trên. Mỗi báo cáo ghi trạng thái lúc viết; phần "còn lại" của báo cáo cũ có thể đã được làm ở báo cáo sau.
 
+### 23/12/2026
+
+- Danh sách lớp, bài và danh mục một kiểu ở mọi vai trò: [lỗi đã sửa, kết quả](testing/lists-2026-12-23.md).
+
 ### 21/12/2026
 
 - Giao diện điện thoại và máy tính, tốc độ ở phần mã: [số đo trước/sau, lỗi đã sửa](testing/ui-and-speed-2026-12-21.md).

@@ -60,7 +60,10 @@ function listAccountLinks(account: AccountSummary): NavigationLink[] {
     isSection: true,
   });
   if (account.role === "student") {
-    links.push({ href: "/review", label: "Ôn tập" });
+    links.push({ href: "/review", label: "Ôn tập", relatedPaths: ["/mistakes"] });
+    if (!account.isAdmin) {
+      links.push({ href: "/progress", label: "Tiến độ" });
+    }
   }
   // Every mock exam of the learner's classes, and the exam library of classes they own.
   links.push({ href: "/exams", label: "Luyện đề", isSection: true });

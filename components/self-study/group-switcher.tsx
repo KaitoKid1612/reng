@@ -96,7 +96,7 @@ export function GroupSwitcher({
                 onClick={showChips}
                 aria-current={group.id === activeId ? "page" : undefined}
               >
-                {group.title} <span className="kanji-count">({group.count})</span>
+                <span>{group.title}</span> <span className="kanji-count">({group.count})</span>
               </Link>
             </li>
           ))}

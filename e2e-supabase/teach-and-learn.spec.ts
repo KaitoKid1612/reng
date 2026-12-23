@@ -288,7 +288,7 @@ test("a teacher studies in a self-study class, never as a learner of their own c
   );
   await page.goto("/teach");
   await expect(page.locator(".item-list li").filter({ hasText: SELF_STUDY_NAME })).toContainText(
-    "lớp tự học của bạn",
+    "Lớp tự học của bạn",
   );
   await page.context().close();
 });

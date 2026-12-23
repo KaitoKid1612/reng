@@ -93,8 +93,8 @@ export function StudentAssignmentAnswers({
       </summary>
       <div className="student-assignment-body" id={`assignment-${row.assignment.id}`}>
         <p className="item-meta">
-          {describeAssignmentKind(row.assignment)}, {inSentence(describeDue(row.assignment.dueAt))},{" "}
-          {row.attemptCount} lượt
+          {describeAssignmentKind(row.assignment)},{" "}
+          {inSentence(describeDue(row.assignment.dueAt, new Date()))}, {row.attemptCount} lượt
           {row.latest?.submittedAt
             ? describeSubmittedAt(row.latest.submittedAt, row.latest.isLate, row.assignment.dueAt)
             : ", chưa nộp"}

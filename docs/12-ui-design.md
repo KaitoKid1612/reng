@@ -85,6 +85,18 @@ Phương án duyệt ngày 18/11/2026, lập theo skill `frontend-design`: Reng 
 - Thanh điều hướng gọn hơn, mục hiện tại có nền màu nhạt và chữ đậm. Nút đăng nhập có nền màu chủ đạo; menu điện thoại và thanh điều hướng nhanh giữ hành vi hiện có.
 - Thẻ biểu mẫu, thống kê, liên kết, chuyên cần và Đi tới dùng bán kính bo góc và bóng nhẹ chung theo theme. Màu thương hiệu, ô tập viết, dấu chuyên cần và font học ngoại ngữ được giữ nguyên.
 
+## Danh sách lớp, bài và danh mục (23/12/2026)
+
+Một kiểu dòng cho mọi danh sách, khai báo ở `app/styles/lists.css` ([kiểm tra](testing/lists-2026-12-23.md)):
+
+- **Khung**: danh sách (`.item-list`), lộ trình khóa học và bảng (`.data-table`) nằm trên một tấm nền mặt giấy bo góc 12px. Trong một thẻ khác thì bỏ khung riêng.
+- **Dòng**: tên đậm 17px màu chữ thường, dòng phụ 14px nối bằng " · ", việc làm được ở bên phải. Lớp của giáo viên dùng chung `TeacherClassRow` ở Giảng dạy và Lớp học.
+- **Nút trong dòng**: nhiều lối vào một bài là các nút nhỏ viền nhạt cùng cỡ, không để link trần cạnh nút. Việc gỡ, xóa là chữ xám. Lưới bài mẫu dùng nút viền.
+- **Trạng thái** là nhãn bo tròn nền nhạt, không viền, để không lẫn với nút.
+- **Điện thoại**: trạng thái bên trái, nút bên phải trên một hàng; dòng chỉ có trạng thái hoặc số đếm giữ một hàng ngang.
+- **Danh mục chủ đề** (kanji, từ vựng) trên máy tính là lưới cột đều, số lượng thẳng hàng bên phải; điện thoại vẫn là một dòng trượt ngang.
+- Menu máy tính của học viên có thêm **Tiến độ**; Sổ lỗi thuộc mục Ôn tập, như thanh dưới đáy.
+
 ## Trang chính giữ người học (17/12/2026)
 
 Mục tiêu: mở app là biết ngay làm gì, và có lý do quay lại ngày mai.
@@ -167,7 +179,8 @@ Giờ luôn theo giờ Việt Nam (`Asia/Ho_Chi_Minh`), không theo múi giờ c
 | Loại | Hàm | Ví dụ |
 |---|---|---|
 | Ngày | `formatStudyDay` | 04/11/2026 |
-| Ngày giờ (hạn nộp, lúc nộp, lúc lưu) | `formatStudyDateTime` | 23:59 04/11/2026 |
+| Ngày giờ đầy đủ (lúc nộp, lúc lưu, email, tin nhắn) | `formatStudyDateTime` | 23:59 04/11/2026 |
+| Hạn nộp và lần gần nhất trong danh sách | `formatNearbyDateTime` | hôm nay, 23:59; ngày mai, 08:00; 25/12, 09:27; năm khác: 05/01/2027, 09:27 |
 | Giờ trong ngày đã rõ (hạn hôm nay, vừa lưu) | `formatStudyTime` | 23:59 |
 | Nhãn trục biểu đồ, ô ngày | `formatStudyDay(...).slice(0, 5)` | 04/11 |
 

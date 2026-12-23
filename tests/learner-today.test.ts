@@ -397,7 +397,7 @@ test("work in the plan says when it is due, in Vietnam time", () => {
   );
   assert.equal(
     describeTodayAssignment({ ...base, dueAt: iso("2026-11-04T23:59:59"), retriesLeft: 2 }, now),
-    "Chưa đạt, còn 2 lượt · Hạn 23:59 04/11/2026",
+    "Chưa đạt, còn 2 lượt · Hạn ngày mai, 23:59",
   );
   assert.match(
     describeTodayAssignment({ ...base, dueAt: iso("2026-11-02T21:00:00"), isOverdue: true }, now),

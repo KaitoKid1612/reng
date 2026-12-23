@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { LessonOpening } from "@/components/teach/class-lesson-list";
 import { AssignmentForm } from "@/components/teach/assignment-form";
 import { ClassLessonForm } from "@/components/teach/class-lesson-form";
 import { JlptExamForm } from "@/components/teach/jlpt-exam-form";
@@ -25,7 +26,7 @@ import { listVersionPracticeQuestions } from "@/lib/server/assignments";
 import { getTeacherClass, listClassLessons, listOwnedLessons } from "@/lib/server/classes";
 import { loadOrNotFound } from "@/lib/server/pages";
 import { STARTER_COURSES, starterFingerprint } from "@/lib/starter-lessons";
-import { formatStudyDateTime, shiftStudyDay, toStudyDay } from "@/lib/study-days";
+import { shiftStudyDay, toStudyDay } from "@/lib/study-days";
 
 import type { Metadata } from "next";
 
@@ -184,14 +185,13 @@ export default async function AssignPage({ params }: AssignPageProps) {
                   content: (
                     <>
                       <div>
-                        <span>
+                        <h3>
                           {lesson.orderNo}. {lesson.title}
-                        </span>
-                        <span className="item-meta">
-                          {" "}
-                          Mở từ {formatStudyDateTime(lesson.availableAt)}
-                          {newerVersion(lesson) !== null && " · đã có bản mới hơn, lớp chưa dùng"}
-                        </span>
+                        </h3>
+                        <p className="item-meta">
+                          <LessonOpening availableAt={lesson.availableAt} now={now} />
+                          {newerVersion(lesson) !== null && " · Đã có bản mới hơn, lớp chưa dùng"}
+                        </p>
                       </div>
                       {newerVersion(lesson) !== null && (
                         <PinVersionButton

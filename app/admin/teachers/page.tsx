@@ -7,7 +7,7 @@ import {
   teacherStatusLabel,
 } from "@/lib/admin-labels";
 import { listTeacherAccounts, requireAdmin } from "@/lib/server/admin";
-import { formatStudyDateTime, formatStudyDay, toStudyDay } from "@/lib/study-days";
+import { formatStudyDay, toStudyDay } from "@/lib/study-days";
 
 import type { TeacherStatusOutcome } from "@/lib/admin-labels";
 import type { Metadata } from "next";
@@ -84,18 +84,18 @@ export default async function AdminTeachersPage({ searchParams }: AdminTeachersP
                       {isExpired && <span className="status-badge status-wrong">Quá hạn thuê</span>}
                     </h3>
                     <p className="item-meta">
-                      {teacher.email}, {teacher.classCount} lớp, {teacher.studentCount} học viên,{" "}
+                      {teacher.email} · {teacher.classCount} lớp · {teacher.studentCount} học viên ·{" "}
                       {teacher.lessonCount} bài
                     </p>
                     <p className="item-meta">
                       {teacher.requestedAt
-                        ? `Yêu cầu ${formatStudyDateTime(teacher.requestedAt)}`
+                        ? `Yêu cầu ${formatStudyDay(toStudyDay(teacher.requestedAt))}`
                         : "Cấp từ trước"}
                       {teacher.activatedAt
-                        ? `, mở quyền ${formatStudyDateTime(teacher.activatedAt)}`
+                        ? ` · Mở quyền ${formatStudyDay(toStudyDay(teacher.activatedAt))}`
                         : ""}
                       {teacher.accessUntil
-                        ? `, hạn thuê ${formatStudyDay(teacher.accessUntil)}`
+                        ? ` · Hạn thuê ${formatStudyDay(teacher.accessUntil)}`
                         : ""}
                     </p>
                   </div>

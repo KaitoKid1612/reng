@@ -10,7 +10,6 @@ import {
   describeAssignmentKind,
   describeOpenDue,
   describeWorkAction,
-  inSentence,
   WorkStatusBadge,
 } from "@/components/classroom/assignment-labels";
 import { buttonVariants } from "@/components/ui/button";
@@ -71,8 +70,8 @@ export default async function ClassesPage() {
             </h3>
             <p className="item-meta">
               {hasSeveralClasses && `${classNames.get(item.assignment.classId) ?? ""} · `}
-              {describeAssignmentKind(item.assignment)},{" "}
-              {inSentence(describeOpenDue(item.assignment.dueAt, now))}
+              {describeAssignmentKind(item.assignment)} ·{" "}
+              {describeOpenDue(item.assignment.dueAt, now)}
             </p>
           </div>
           <div className="button-row item-actions">

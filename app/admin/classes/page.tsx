@@ -8,7 +8,7 @@ import {
 import { CLASS_STATES, parseDirectoryQuery } from "@/lib/admin-directory";
 import { requireAdmin } from "@/lib/server/admin";
 import { listAdminClasses } from "@/lib/server/admin-directory";
-import { formatStudyDateTime } from "@/lib/study-days";
+import { formatNearbyDateTime } from "@/lib/study-days";
 
 import type { AdminSearchParams } from "@/lib/admin-directory";
 import type { Metadata } from "next";
@@ -25,6 +25,7 @@ export default async function AdminClassesPage({ searchParams }: AdminClassesPag
   const admin = await requireAdmin(PATH);
   const query = parseDirectoryQuery(await searchParams, CLASS_STATES);
   const { rows, total } = await listAdminClasses(admin.id, query);
+  const now = new Date();
   return (
     <>
       <h1>Lớp học</h1>
@@ -55,7 +56,7 @@ export default async function AdminClassesPage({ searchParams }: AdminClassesPag
               </p>
               <p className="item-meta">
                 {item.last_submitted_at
-                  ? `Bài nộp gần nhất ${formatStudyDateTime(item.last_submitted_at)}`
+                  ? `Bài nộp gần nhất ${formatNearbyDateTime(item.last_submitted_at, now)}`
                   : "Chưa có bài nộp"}
               </p>
             </div>

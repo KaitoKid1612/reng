@@ -6,6 +6,7 @@ import { SignOutButton } from "@/components/auth/sign-out-button";
 import { UpcomingSession } from "@/components/classroom/upcoming-session";
 import { StartChecklist } from "@/components/teach/start-checklist";
 import { TeacherTodayPanel } from "@/components/teach/teacher-today";
+import { TeacherClassRow } from "@/components/teach/teacher-class-row";
 import { ArchiveLessonButton } from "@/components/teach/archive-lesson-button";
 import { LessonCopyForm } from "@/components/teach/lesson-copy-form";
 import { buttonVariants } from "@/components/ui/button";
@@ -13,7 +14,6 @@ import { PagedList } from "@/components/ui/paged-list";
 import { filterManagedLessons, parseLessonFilters } from "@/lib/lesson-management";
 import { courseGroupLabel } from "@/lib/lesson-order";
 import { TEACHING_LANGUAGE_LABELS, teachingLanguageLabel } from "@/lib/teaching-language";
-import { formatJoinCode } from "@/lib/join-code";
 import { requireTeacher } from "@/lib/server/account";
 import { listClassSchedules } from "@/lib/server/class-schedule";
 import { getClassProgressFlags, listArchivedLessons } from "@/lib/server/lesson-usage";
@@ -129,21 +129,9 @@ export default async function TeachPage({ searchParams }: TeachPageProps) {
               key: item.id,
               text: `${item.name} ${item.join_code}`,
               content: (
-                <div>
-                  <h3>
-                    <Link href={`/teach/classes/${item.id}`}>{item.name}</Link>
-                  </h3>
-                  <p className="item-meta">
-                    {teachingLanguageLabel(item.language_tag)},{" "}
-                    {item.self_study ? "lớp tự học của bạn" : `${item.memberCount} học viên`}
-                    {!item.self_study &&
-                      (item.join_enabled
-                        ? `, mã ${formatJoinCode(item.join_code)}`
-                        : ", ngừng nhận")}
-                    {item.active ? "" : ", đã lưu trữ"}
-                  </p>
+                <TeacherClassRow item={item}>
                   <UpcomingSession slots={schedules.get(item.id)?.slots ?? []} now={now} />
-                </div>
+                </TeacherClassRow>
               ),
             }))}
           />

@@ -23,9 +23,9 @@ const STATUS_LABELS: Record<Stage["status"], string> = {
   locked: "Sắp mở",
 };
 
-// The number a learner reads in the lesson's own title ("Bài 17 – …", "Tổng ôn N4 · 1 – …"): a
+// The number a learner reads in the lesson's own title ("Bài 17 – …", "Tổng ôn N4 · 1 – …", "N3 · Bài 1 – …"): a
 // course's order may count a map or an intro first, so "· 1" would show as 2.
-const TITLE_NUMBER = /^(?:Bài\s+|.*·\s*)(\d+)/u;
+const TITLE_NUMBER = /^(?:.*·\s*)?(?:Bài\s+)?(\d+)/u;
 
 // A tick when done, a lock before it opens, otherwise the number in the lesson's title.
 function stageMark(stage: Stage, title: string) {

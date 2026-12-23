@@ -35,7 +35,7 @@ export default async function AdminAssignmentsPage({ searchParams }: AdminAssign
       />
       <DirectoryCount total={total} unit="bài tập" />
       <h2 className="visually-hidden">Danh sách bài tập</h2>
-      <AdminAssignmentList assignments={rows} showClass />
+      <AdminAssignmentList now={new Date()} assignments={rows} showClass />
       <DirectoryPager path={PATH} query={query} total={total} unit="bài tập" />
     </>
   );

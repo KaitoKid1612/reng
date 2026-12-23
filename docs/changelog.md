@@ -2,6 +2,14 @@
 
 Những thay đổi chính theo ngày, mới nhất ở trên. Báo cáo kiểm thử và rà soát đầy đủ ở [mục lục tài liệu](README.md#báo-cáo-kiểm-thử-và-rà-soát).
 
+### 23/12/2026
+
+- **Danh sách gọn và cùng một kiểu:** lớp, bài học, bài tập, tài khoản và bảng học viên nằm trên một tấm nền, tên ở trái, việc làm được ở phải; trạng thái là nhãn nền nhạt nên không lẫn với nút ([kết quả](testing/lists-2026-12-23.md)).
+- **Hạn nộp dễ đọc:** "hôm nay, 23:59", "ngày mai, 08:00", ngày xa ghi đủ ngày giờ.
+- **Danh mục chủ đề kanji và từ vựng** trên máy tính là lưới cột đều, số lượng thẳng hàng.
+- **Lộ trình lớp N3** hiện số bài thay cho dấu chấm.
+- **Menu máy tính của học viên** có thêm Tiến độ.
+
 ### 21/12/2026
 
 - **Nhanh hơn khi chuyển trang:** header không hỏi lại máy chủ "ai đang đăng nhập" ở mỗi trang nữa; trang chủ tải việc hôm nay song song với tài khoản; trang lớp, Lớp của tôi, Tiến độ đọc dữ liệu ít hơn (trang lớp từ 36 xuống 21 lượt, không còn tải toàn văn mọi bài chỉ để lấy mẫu ngữ pháp); trang không trình chiếu không tải CSS của slide ([số đo](testing/ui-and-speed-2026-12-21.md)).

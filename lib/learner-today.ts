@@ -1,11 +1,5 @@
 import { describeSessionTime, findNextSession } from "@/lib/class-schedule";
-import {
-  formatStudyDateTime,
-  formatStudyTime,
-  shiftStudyDay,
-  studyDayStart,
-  toStudyDay,
-} from "@/lib/study-days";
+import { formatNearbyDateTime, shiftStudyDay, studyDayStart, toStudyDay } from "@/lib/study-days";
 
 import type { ScheduleSlot } from "@/lib/class-schedule";
 
@@ -306,11 +300,9 @@ type TodayAssignmentItem = Extract<TodayItem, { kind: "assignment" }>;
 export function describeTodayAssignment(item: TodayAssignmentItem, now: Date) {
   let due = "";
   if (item.dueAt && item.isOverdue) {
-    due = `Quá hạn từ ${formatStudyDateTime(item.dueAt)}, vẫn nộp được`;
-  } else if (item.dueAt && toStudyDay(item.dueAt) === toStudyDay(now)) {
-    due = `Hạn hôm nay, ${formatStudyTime(item.dueAt)}`;
+    due = `Quá hạn từ ${formatNearbyDateTime(item.dueAt, now)}, vẫn nộp được`;
   } else if (item.dueAt) {
-    due = `Hạn ${formatStudyDateTime(item.dueAt)}`;
+    due = `Hạn ${formatNearbyDateTime(item.dueAt, now)}`;
   }
   const retry = item.retriesLeft ? `Chưa đạt, còn ${item.retriesLeft} lượt` : "";
   return [item.inProgress ? "Đang làm dở" : "", retry, due].filter(Boolean).join(" · ");

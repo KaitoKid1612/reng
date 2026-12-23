@@ -21,6 +21,7 @@ import {
 } from "../lib/srs";
 import {
   countStudyStreak,
+  formatNearbyDateTime,
   formatStudyDateTime,
   formatStudyDay,
   isStreakSettled,
@@ -299,4 +300,14 @@ test("work counts from the Vietnam day a learner joins, or once they took it up"
   // …unless the learner started or handed it in.
   assert.equal(isAssignedToMember("2026-11-25T16:00:00Z", joinedAt, true), true);
   assert.equal(isAssignedToMember("2026-12-01T00:00:00Z", joinedAt, false), true);
+});
+
+test("a nearby moment names today, tomorrow and yesterday by Vietnam day, and another year", () => {
+  // 00:30 on 31/12 in Vietnam, still 30/12 in UTC.
+  const now = new Date("2026-12-30T17:30:00Z");
+  assert.equal(formatNearbyDateTime("2026-12-31T16:59:00Z", now), "hôm nay, 23:59");
+  assert.equal(formatNearbyDateTime("2026-12-31T17:05:00Z", now), "ngày mai, 00:05");
+  assert.equal(formatNearbyDateTime("2026-12-30T16:59:00Z", now), "hôm qua, 23:59");
+  assert.equal(formatNearbyDateTime("2026-12-25T02:27:00Z", now), "25/12, 09:27");
+  assert.equal(formatNearbyDateTime("2027-01-05T02:27:00Z", now), "05/01/2027, 09:27");
 });

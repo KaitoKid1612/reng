@@ -1,4 +1,4 @@
-import { formatStudyDateTime } from "@/lib/study-days";
+import { formatNearbyDateTime } from "@/lib/study-days";
 
 import type { AssignableQuestion, AssignmentMode } from "@/lib/assignment";
 import type { AssignmentStatus } from "@/lib/server/learner";
@@ -73,15 +73,15 @@ export function inSentence(label: string) {
   return label.charAt(0).toLocaleLowerCase("vi") + label.slice(1);
 }
 
-export function describeDue(dueAt: string | null) {
-  return dueAt ? `Hạn ${formatStudyDateTime(dueAt)}` : "Không có hạn nộp";
+export function describeDue(dueAt: string | null, now: Date) {
+  return dueAt ? `Hạn ${formatNearbyDateTime(dueAt, now)}` : "Không có hạn nộp";
 }
 
 // For work the learner can still do: past the deadline means it will count as late, not that
 // the chance is gone.
 export function describeOpenDue(dueAt: string | null, now: Date) {
   if (dueAt && Date.parse(dueAt) <= now.getTime()) {
-    return `Quá hạn từ ${formatStudyDateTime(dueAt)}, vẫn nộp được`;
+    return `Quá hạn từ ${formatNearbyDateTime(dueAt, now)}, vẫn nộp được`;
   }
-  return describeDue(dueAt);
+  return describeDue(dueAt, now);
 }

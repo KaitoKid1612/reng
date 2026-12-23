@@ -3,19 +3,32 @@ import Link from "next/link";
 import { RemoveClassLessonButton } from "@/components/teach/remove-class-lesson-button";
 import { PagedList } from "@/components/ui/paged-list";
 import { slidePresenterPath } from "@/lib/class-sessions";
-import { formatStudyDateTime } from "@/lib/study-days";
+import { formatNearbyDateTime, formatStudyDay, toStudyDay } from "@/lib/study-days";
 
 import type { ClassReportLesson } from "@/lib/server/reports";
 
 const LESSONS_PER_PAGE = 8;
 
+interface LessonOpeningProps {
+  availableAt: string;
+  now: Date;
+}
+
+/** An open lesson needs only its day; one still to open says exactly when. */
+export function LessonOpening({ availableAt, now }: LessonOpeningProps) {
+  return Date.parse(availableAt) <= now.getTime()
+    ? `Đã mở từ ${formatStudyDay(toStudyDay(availableAt))}`
+    : `Sẽ mở ${formatNearbyDateTime(availableAt, now)}`;
+}
+
 interface ClassLessonListProps {
   classId: string;
+  now: Date;
   lessons: readonly ClassReportLesson[];
 }
 
 /** The lessons in the class, in class order, each at the version the class uses. */
-export function ClassLessonList({ classId, lessons }: ClassLessonListProps) {
+export function ClassLessonList({ classId, now, lessons }: ClassLessonListProps) {
   if (!lessons.length) {
     return (
       <p className="muted">
@@ -34,10 +47,12 @@ export function ClassLessonList({ classId, lessons }: ClassLessonListProps) {
         content: (
           <>
             <div>
-              <span>
+              <h3>
                 {lesson.orderNo}. {lesson.title}
-              </span>
-              <p className="item-meta">Mở từ {formatStudyDateTime(lesson.availableAt)}</p>
+              </h3>
+              <p className="item-meta">
+                <LessonOpening availableAt={lesson.availableAt} now={now} />
+              </p>
             </div>
             {/* The class's own version, which can differ from the newest published one. */}
             <div className="button-row">

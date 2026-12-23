@@ -101,7 +101,7 @@ export function DirectoryPager({ path, query, total, unit }: DirectoryPagerProps
   return (
     <nav className="directory-pager" aria-label={`Trang danh sách ${unit}`}>
       {link(query.page - 1, "Trước", "previous")}
-      <span className="small muted">
+      <span>
         Trang {Math.min(query.page, pageCount)}/{pageCount}
       </span>
       {link(query.page + 1, "Sau", "next")}

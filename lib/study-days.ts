@@ -84,6 +84,23 @@ export function formatStudyDateTime(instant: string | Date) {
   return `${formatStudyTime(instant)} ${formatStudyDay(toStudyDay(instant))}`;
 }
 
+/**
+ * A moment read against today, for rows a person scans: "hôm nay, 23:59", "ngày mai, 08:00",
+ * "25/12, 09:27", and the year only when it is another one.
+ */
+export function formatNearbyDateTime(instant: string | Date, now: Date) {
+  const day = toStudyDay(instant);
+  const today = toStudyDay(now);
+  const names = new Map([
+    [today, "hôm nay"],
+    [shiftStudyDay(today, 1), "ngày mai"],
+    [shiftStudyDay(today, -1), "hôm qua"],
+  ]);
+  const date = formatStudyDay(day);
+  const label = names.get(day) ?? (day.slice(0, 4) === today.slice(0, 4) ? date.slice(0, 5) : date);
+  return `${label}, ${formatStudyTime(instant)}`;
+}
+
 const timeFormatter = new Intl.DateTimeFormat("vi-VN", {
   timeZone: STUDY_TIME_ZONE,
   hour: "2-digit",

@@ -403,7 +403,7 @@ test("a teacher renames an assignment, moves its deadline, deletes it and takes 
   await dialog.getByLabel("Hạn nộp (giờ Việt Nam)", { exact: true }).fill("2030-01-05T20:00");
   await dialog.getByRole("button", { name: "Lưu thay đổi", exact: true }).click();
   await expect(dialog).toHaveCount(0);
-  await expect(row(newTitle)).toContainText("hạn 20:00 05/01/2030");
+  await expect(row(newTitle)).toContainText("Hạn 05/01/2030, 20:00");
 
   // Esc leaves everything as it is and gives the focus back.
   const manage = row(newTitle).getByRole("button", { name: /^Sửa hoặc xóa/ });

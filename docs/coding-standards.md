@@ -21,7 +21,8 @@ app/                        Routes: pages, layouts, route handlers, metadata
   charts.css                Score charts
 app/styles/                 One stylesheet per area: tokens, base, shell, home, kana, practice,
                             responsive, lessons, slides, components, settings, assignment-fixes, questions,
-                            teach, learner, editor, chinese-lessons, admin, public-pages
+                            teach, learner, editor, chinese-lessons, admin, public-pages, page-parts, lists,
+                            overlays
 components/
   ui/                       Shared primitives: button variants, pending link, outcome filter, score ring
   auth/ settings/ admin/    Sign-in and sign-up, account and email settings, platform admin
