@@ -1,8 +1,21 @@
-import { ArrowRight, BookOpen, GraduationCap, LogIn } from "lucide-react";
+import {
+  ArrowRight,
+  BookOpen,
+  GraduationCap,
+  LogIn,
+  Medal,
+  NotebookPen,
+  Target,
+} from "lucide-react";
 import Link from "next/link";
 
+import { ClassCodeForm } from "@/components/classroom/class-code-form";
+import { HomePreview } from "@/components/classroom/home-preview";
 import { HomeWelcome } from "@/components/classroom/home-welcome";
+import { MeetingScene, PractiseScene, ReadingScene } from "@/components/classroom/lesson-scenes";
+import { SampleMedals } from "@/components/progress/sample-medals";
 import { buttonVariants } from "@/components/ui/button";
+import { IconChip } from "@/components/ui/icon-chip";
 import {
   absoluteUrl,
   serializeJsonLd,
@@ -19,30 +32,42 @@ export const metadata: Metadata = {
 };
 
 // A class on Reng in the order a lesson happens; nothing here assumes a subject.
-const CLASS_STEPS = [
-  { title: "Trước buổi học", body: "Đọc bài và xem slide giáo viên đã mở." },
+const LESSON_STEPS = [
+  {
+    title: "Trước buổi học",
+    body: "Giáo viên mở bài và slide. Học viên đọc trước, lật thẻ những gì còn mới.",
+    Scene: ReadingScene,
+  },
   {
     title: "Trong buổi học",
-    body: "Học qua Google Meet, tiếp tục đúng chỗ ở buổi sau.",
+    body: "Trình chiếu slide qua Google Meet, ghi chú riêng cho giáo viên. Buổi sau mở lại đúng chỗ đang dạy.",
+    Scene: MeetingScene,
   },
   {
     title: "Sau buổi học",
-    body: "Làm bài tự chấm, xem điểm theo lịch giáo viên đặt và ôn câu sai.",
+    body: "Làm bài tự chấm ngay trên điện thoại: trắc nghiệm, điền đáp án, sắp xếp, nghe hiểu. Giáo viên thấy câu cả lớp hay sai.",
+    Scene: PractiseScene,
   },
 ] as const;
 
-const FEATURES = [
+const DAILY_HABITS = [
   {
-    title: "Trình chiếu khi dạy",
-    body: "Slide 16:9 để chia sẻ qua Google Meet, ghi chú riêng cho giáo viên và nhật ký từng buổi dạy.",
+    icon: Target,
+    tint: "indigo",
+    title: "Mục tiêu trong ngày",
+    body: "Chọn 10, 20, 40 hay 60 câu. Vòng tròn đầy là xong việc hôm nay.",
   },
   {
-    title: "Bài tập tự chấm",
-    body: "Trắc nghiệm, điền đáp án, sắp xếp, nghe hiểu. Học viên làm trên điện thoại và xem kết quả khi nộp hoặc sau hạn.",
+    icon: Medal,
+    tint: "bell",
+    title: "Chuỗi ngày và huy hiệu",
+    body: "Ngày nào học, ngày đó có dấu đỏ. Học đều thì huy hiệu lên Bạc, Vàng rồi Kim cương.",
   },
   {
-    title: "Theo dõi và ôn lại",
-    body: "Giáo viên thấy câu cả lớp sai nhiều; học viên có bài luyện hằng ngày, sổ lỗi và lịch ôn tập.",
+    icon: NotebookPen,
+    tint: "leaf",
+    title: "Sổ lỗi và lịch ôn",
+    body: "Câu sai tự vào sổ, đến ngày cần ôn thì Reng nhắc.",
   },
 ] as const;
 
@@ -76,78 +101,36 @@ export default function HomePage() {
               <span>học mỗi ngày.</span>
             </h1>
             <p className="hero-description">
-              Một nơi để giáo viên mở lớp, dạy online và giao bài tập tự chấm. Học viên dễ dàng theo
-              dõi bài học, luyện tập và ôn lại kiến thức.
+              Bài học, bài tập tự chấm và lịch ôn của lớp bạn ở cùng một chỗ. Mỗi ngày học một ít và
+              thấy rõ mình tiến bộ.
             </p>
             <div className="button-row">
               <Link href="/join-class" className={buttonVariants()}>
                 Vào lớp bằng mã <ArrowRight size={18} aria-hidden="true" />
               </Link>
-              <Link href="/classes" className={buttonVariants({ variant: "outline" })}>
-                Mở lớp của tôi
+              <Link href="/self-study" className={buttonVariants({ variant: "outline" })}>
+                Tự học miễn phí, chưa cần tài khoản
               </Link>
             </div>
             <p className="hero-note">
-              <Link href="/self-study">Tự học miễn phí, chưa cần tài khoản</Link>
+              Đã có tài khoản? <Link href="/classes">Mở lớp của tôi</Link>
             </p>
-            <p className="hero-note">Lần đầu vào lớp? Nhập mã hoặc mở link mời từ giáo viên.</p>
           </div>
-          <div className="hero-paper">
-            <p className="paper-caption">Một buổi học trên Reng</p>
-            <ol className="class-steps">
-              {CLASS_STEPS.map((step, index) => (
-                <li key={step.title}>
-                  <span className="class-step-number writing-square" aria-hidden="true">
-                    {index + 1}
-                  </span>
-                  <div>
-                    <p className="class-step-title">{step.title}</p>
-                    <p>{step.body}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
+          <HomePreview />
         </section>
-        <section className="home-start" aria-labelledby="start-title">
+        <section className="home-section" aria-labelledby="start-title">
           <h2 id="start-title">Bạn muốn bắt đầu từ đâu?</h2>
-          <div className="learning-columns">
+          <div className="learning-columns home-start">
             <article>
-              <h3>
-                <LogIn aria-hidden="true" />
-                Tôi có mã lớp
-              </h3>
-              <p>
-                Nhập mã giáo viên gửi. Sau khi đăng nhập, bạn trở lại trang vào lớp với mã đã nhập.
-              </p>
-              <Link href="/join-class" className={buttonVariants({ variant: "outline" })}>
-                Nhập mã lớp
-              </Link>
+              <IconChip icon={LogIn} />
+              <h3>Tôi có mã lớp</h3>
+              <p>Nhập mã giáo viên gửi, xem đúng lớp mình rồi vào.</p>
+              <ClassCodeForm inputId="home-class-code" />
             </article>
             <article>
-              <h3>
-                <GraduationCap aria-hidden="true" />
-                Tôi muốn giảng dạy
-              </h3>
-              <p>
-                Mở lớp riêng, soạn bài và slide, dạy qua Google Meet rồi giao bài tập tự chấm. Reng
-                cho bạn biết ai đã nộp, ai cần nhắc.
-              </p>
-              <div className="button-row">
-                <Link href="/for-teachers" className={buttonVariants({ variant: "outline" })}>
-                  Tìm hiểu cách dạy trên Reng
-                </Link>
-                <Link href="/sign-up/teacher">Đăng ký giáo viên</Link>
-              </div>
-            </article>
-            <article>
-              <h3>
-                <BookOpen aria-hidden="true" />
-                Tôi muốn tự học
-              </h3>
-              <p>
-                Đọc bài học công khai và luyện tập với công cụ của từng môn, chưa cần tài khoản.
-              </p>
+              <IconChip icon={BookOpen} tint="leaf" />
+              <h3>Tôi muốn tự học</h3>
+              <p>Đọc bài công khai, chơi và luyện tập theo từng môn, chưa cần tài khoản.</p>
               <div className="button-row">
                 <Link href="/self-study" className={buttonVariants({ variant: "outline" })}>
                   Xem các môn tự học
@@ -155,18 +138,47 @@ export default function HomePage() {
                 <Link href="/lessons">Bài học công khai</Link>
               </div>
             </article>
+            <article>
+              <IconChip icon={GraduationCap} tint="bell" />
+              <h3>Tôi muốn giảng dạy</h3>
+              <p>Mở lớp riêng, soạn slide, giao bài tự chấm và biết ai đã nộp, ai cần nhắc.</p>
+              <div className="button-row">
+                <Link href="/for-teachers" className={buttonVariants({ variant: "outline" })}>
+                  Tìm hiểu cách dạy trên Reng
+                </Link>
+                <Link href="/sign-up/teacher">Đăng ký giáo viên</Link>
+              </div>
+            </article>
           </div>
         </section>
-        <section className="home-features" aria-labelledby="features-title">
-          <h2 id="features-title">Mọi việc của lớp học, ở một nơi</h2>
-          <div className="learning-columns">
-            {FEATURES.map((feature) => (
-              <article key={feature.title}>
-                <h3>{feature.title}</h3>
-                <p>{feature.body}</p>
-              </article>
+        <section className="home-section" aria-labelledby="lesson-title">
+          <h2 id="lesson-title">Một buổi học trên Reng</h2>
+          <ol className="learning-columns lesson-scenes">
+            {LESSON_STEPS.map(({ title, body, Scene }) => (
+              <li key={title}>
+                <Scene />
+                <h3>{title}</h3>
+                <p>{body}</p>
+              </li>
             ))}
+          </ol>
+        </section>
+        <section className="home-section home-habits" aria-labelledby="habits-title">
+          <div>
+            <h2 id="habits-title">Mỗi ngày một ít, thấy mình tiến bộ</h2>
+            <ul>
+              {DAILY_HABITS.map((habit) => (
+                <li key={habit.title}>
+                  <IconChip icon={habit.icon} tint={habit.tint} />
+                  <div>
+                    <h3>{habit.title}</h3>
+                    <p>{habit.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
+          <SampleMedals />
         </section>
       </div>
     </>

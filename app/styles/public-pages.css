@@ -62,10 +62,6 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
-.home-start {
-  padding: 40px 0;
-  border-top: 1px solid var(--border);
-}
 
 /* Self-study: the subject list and each subject's own tool links. */
 .subject-nav {

@@ -3,9 +3,10 @@
 import { School } from "lucide-react";
 import Link from "next/link";
 
+import { ClassCodeForm } from "@/components/classroom/class-code-form";
 import { HomeAgenda } from "@/components/classroom/home-agenda";
 import { TeacherTodayPanel } from "@/components/teach/teacher-today";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { StudyStamp } from "@/components/ui/study-stamp";
 
 import type { HomeData } from "@/lib/home-data";
@@ -41,7 +42,6 @@ function DayDone({ hasStudiedToday }: DayDoneProps) {
   );
 }
 
-// The code goes to /join-class, which shows the class behind it before anyone joins.
 function FirstClass() {
   return (
     <section className="feature-panel first-class" aria-labelledby="first-class-title">
@@ -52,20 +52,7 @@ function FirstClass() {
         <h2 id="first-class-title">Vào lớp đầu tiên</h2>
         <p>Nhập mã giáo viên gửi. Bài học, bài tập và lịch của lớp sẽ hiện ở trang này.</p>
       </div>
-      <form action="/join-class" className="first-class-form">
-        <label htmlFor="first-class-code">Mã lớp</label>
-        <input
-          id="first-class-code"
-          name="code"
-          required
-          maxLength={12}
-          autoComplete="off"
-          autoCapitalize="characters"
-          spellCheck={false}
-          placeholder="ABCD-EFGH"
-        />
-        <Button type="submit">Tìm lớp</Button>
-      </form>
+      <ClassCodeForm inputId="first-class-code" />
     </section>
   );
 }
