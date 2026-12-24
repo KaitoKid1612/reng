@@ -30,8 +30,64 @@
 .landing-features {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 24px 40px;
+  gap: 16px;
   margin-top: 24px;
+}
+.landing-features article {
+  padding: 22px 24px 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--panel-radius);
+  background: var(--surface);
+  box-shadow: var(--panel-shadow);
+}
+.landing-features .icon-chip {
+  margin-bottom: 12px;
+}
+.landing-features h3 {
+  margin: 0 0 4px;
+}
+.landing-features p {
+  margin: 0;
+  font-size: 16px;
+}
+/* The page ends on its first action, for a reader who went through everything. */
+.landing-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 32px;
+  margin-top: 8px;
+  padding: 32px 36px;
+}
+.landing-cta h2 {
+  margin: 0 0 4px;
+}
+.landing-cta p {
+  margin: 0;
+}
+@media (max-width: 700px) {
+  .landing-cta {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 24px;
+  }
+  /* Icon and title share a line, so six cards stay a quick read. */
+  .landing-features article {
+    padding: 18px;
+  }
+  .landing-features .icon-chip {
+    float: left;
+    margin: 0 12px 8px 0;
+  }
+  .landing-features .icon-chip + h3 {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    margin-bottom: 8px;
+  }
+  .landing-features .icon-chip ~ p {
+    clear: both;
+  }
 }
 .landing-features p,
 .landing-faq dd {

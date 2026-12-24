@@ -1,6 +1,15 @@
+import {
+  ChartColumn,
+  ClipboardCheck,
+  LayoutTemplate,
+  Presentation,
+  School,
+  Share2,
+} from "lucide-react";
 import Link from "next/link";
 
 import { buttonVariants } from "@/components/ui/button";
+import { IconChip } from "@/components/ui/icon-chip";
 import { hasPublicLessons } from "@/lib/lesson-repository";
 import { absoluteUrl, serializeJsonLd, SITE_NAME } from "@/lib/site";
 
@@ -23,37 +32,49 @@ export const metadata: Metadata = {
 
 const FEATURES = [
   {
+    icon: School,
+    tint: "indigo",
     title: "Lớp học riêng",
-    body: "Mã lớp và link mời cho từng lớp, giới hạn sĩ số tùy chọn và link Google Meet chỉ học viên trong lớp nhìn thấy.",
+    body: "Mã lớp và link mời cho từng lớp, giới hạn sĩ số khi cần. Link Google Meet chỉ học viên trong lớp nhìn thấy.",
   },
   {
+    icon: LayoutTemplate,
+    tint: "plum",
     title: "Soạn bài theo mẫu",
-    body: "Bắt đầu từ bài mẫu hoặc khung bài có sẵn, sửa theo lớp rồi xuất bản. Một bài dùng cho trình chiếu, trang đọc và bài tập.",
+    body: "Bắt đầu từ bài mẫu hoặc khung có sẵn, sửa theo lớp rồi xuất bản. Một bài dùng cho trình chiếu, trang đọc và bài tập.",
   },
   {
+    icon: Presentation,
+    tint: "bell",
     title: "Trình chiếu khi dạy",
-    body: "Slide 16:9 để chia sẻ tab qua Google Meet, cửa sổ presenter có ghi chú riêng của giáo viên và bản in PDF.",
+    body: "Slide 16:9 để chia sẻ tab qua Google Meet, cửa sổ riêng có ghi chú của giáo viên, và bản in PDF.",
   },
   {
+    icon: ClipboardCheck,
+    tint: "leaf",
     title: "Bài tập tự chấm",
-    body: "Trắc nghiệm, điền đáp án, sắp xếp câu, nghe, chính tả và đọc hiểu. Bạn duyệt đáp án trước khi giao, sau khi chấm vẫn chấp nhận thêm được đáp án đúng, và sửa được câu chữ, furigana của đề đã giao.",
+    body: "Trắc nghiệm, điền đáp án, sắp xếp câu, nghe, chính tả và đọc hiểu. Bạn duyệt đáp án trước khi giao; chấm xong vẫn nhận thêm được đáp án đúng.",
   },
   {
+    icon: ChartColumn,
+    tint: "indigo",
     title: "Theo dõi và nhắc học",
-    body: "Báo cáo điểm theo lớp, câu sai nhiều, tên học viên chưa nộp, điểm danh từng buổi và bài luyện hằng ngày tự giao; học viên có sổ lỗi và thẻ ôn tập. Tin nhắn giao bài soạn sẵn để dán vào nhóm Zalo hoặc Messenger.",
+    body: "Điểm theo lớp, câu cả lớp hay sai, ai chưa nộp, điểm danh từng buổi. Bài luyện hằng ngày tự giao, tin nhắn giao bài soạn sẵn để dán vào Zalo hay Messenger.",
   },
   {
+    icon: Share2,
+    tint: "plum",
     title: "Chia sẻ với đồng nghiệp",
-    body: "Chia sẻ đúng một phiên bản bài để đồng nghiệp xem hoặc sao chép; ghi chú riêng và dữ liệu lớp không đi kèm.",
+    body: "Đưa đúng một phiên bản bài cho đồng nghiệp xem hoặc sao chép; ghi chú riêng và dữ liệu lớp không đi kèm.",
   },
-];
+] as const;
 
 // Classes, slides, assignments and reports are shared by every subject; authoring and grading
 // are built per subject, so the page says which subjects have them today.
 const SUBJECTS = [
   {
     title: "Tiếng Nhật",
-    body: "Bài mẫu tự biên soạn theo trình tự Minna no Nihongo để sửa theo lớp; học viên gõ romaji, hệ thống đổi sang kana. Đề thi thử JLPT N5/N4 có tính giờ, điểm từng phần và điểm ước tính thang 180.",
+    body: "Bài mẫu tự biên soạn theo trình tự Minna no Nihongo để sửa theo lớp; học viên gõ romaji, hệ thống đổi sang kana. Đề thi thử JLPT N5–N3 có tính giờ, điểm từng phần và điểm ước tính thang 180.",
   },
   {
     title: "Tiếng Trung",
@@ -188,6 +209,7 @@ export default async function ForTeachersPage() {
         <div className="landing-features">
           {FEATURES.map((feature) => (
             <article key={feature.title}>
+              <IconChip icon={feature.icon} tint={feature.tint} />
               <h3>{feature.title}</h3>
               <p>{feature.body}</p>
             </article>
@@ -220,9 +242,11 @@ export default async function ForTeachersPage() {
           ))}
         </dl>
       </section>
-      <section className="landing-section landing-cta">
-        <h2>Sẵn sàng mở lớp đầu tiên?</h2>
-        <p>Tạo tài khoản, gửi yêu cầu giảng dạy và bắt đầu soạn bài sau khi được mở quyền.</p>
+      <section className="feature-panel landing-cta" aria-labelledby="cta-title">
+        <div>
+          <h2 id="cta-title">Sẵn sàng mở lớp đầu tiên?</h2>
+          <p>Tạo tài khoản, gửi yêu cầu giảng dạy và bắt đầu soạn bài sau khi được mở quyền.</p>
+        </div>
         <Link href="/sign-up/teacher" className={buttonVariants()}>
           Đăng ký giáo viên
         </Link>
