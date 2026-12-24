@@ -89,6 +89,11 @@ export default async function KanjiLearnPage({ params, searchParams }: KanjiLear
     : (kanjiGroupPage(level, group?.id ?? "")?.href ?? `/jlpt-kanji/${level}`);
   const title = radical ? `bộ ${radical.name} (${radicalForms(radical)})` : group?.title;
   const scope = title ?? `${order.length} chữ ${label}`;
+  // "chữ N5", "chữ của bộ Nhân (人, 亻)" or "chữ của nhóm Cơ thể".
+  let unit = `chữ ${label}`;
+  if (title) {
+    unit = `chữ của ${radical ? "" : "nhóm "}${title}`;
+  }
 
   let nextHref: string | null = null;
   if (batch.nextFrom !== null) {
@@ -161,6 +166,7 @@ export default async function KanjiLearnPage({ params, searchParams }: KanjiLear
             ))}
             questions={createLearnQuiz(batch.items, data.items)}
             canSchedule={account !== null}
+            progress={{ learnedCount, totalCount: order.length, unit }}
             nextHref={nextHref}
             listHref={listHref}
           />

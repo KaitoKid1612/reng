@@ -250,6 +250,11 @@
 }
 .kanji-learn-progress progress {
   width: 100%;
+  margin: 0;
+}
+/* The result counts the batch in, so the figures from before it leave with the topic picker. */
+.kanji-learn-page:has(.kanji-learn-done) :is(.kanji-learn-progress, .kanji-group-picker) {
+  display: none;
 }
 /* The topics of a level, folded under one line on the learn and flashcard pages so the first
    character shows without scrolling. */
@@ -787,10 +792,71 @@
   font-size: 16px;
   text-align: center;
 }
+/* The end of a batch: words at the left, the day's stamp at the right. It comes down larger than
+   its place, so the panel clips it at the side. */
+.kanji-learn-page .kanji-learn-done {
+  max-width: none;
+}
+.kanji-learn-reward {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  overflow-x: clip;
+}
+.kanji-learn-reward-text {
+  flex: 1;
+  min-width: 0;
+}
+.kanji-learn-reward h2 {
+  margin-bottom: 4px;
+}
+.kanji-learn-reward p {
+  margin: 0 0 12px;
+}
+.kanji-learn-reward p:last-child {
+  margin-bottom: 0;
+}
+.kanji-learn-reward .kanji-learn-total {
+  margin-bottom: 6px;
+}
+.kanji-learn-reward .score-meter {
+  margin-bottom: 12px;
+}
+.kanji-learn-reward .score-meter > span {
+  transition: width 600ms ease-out;
+}
+.kanji-learn-stamp {
+  flex: none;
+  width: 112px;
+  aspect-ratio: 1;
+}
+.kanji-learn-stamp .study-stamp {
+  width: 100%;
+  rotate: -10deg;
+  animation: stamp-down 420ms cubic-bezier(0.3, 0, 0.3, 1) backwards;
+}
+@media (max-width: 480px) {
+  .kanji-learn-reward {
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .kanji-learn-stamp {
+    width: 76px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kanji-learn-reward .score-meter > span {
+    transition: none;
+  }
+  .kanji-learn-stamp .study-stamp {
+    animation: none;
+  }
+}
 .kanji-learn-result {
   display: grid;
   gap: 8px;
-  margin: 16px 0;
+  margin: 16px 0 24px;
   padding: 0;
   list-style: none;
 }

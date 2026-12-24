@@ -2,25 +2,23 @@
 
 import "@fontsource/klee-one/400.css";
 
-import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 
 import { KanjiLearnQuiz } from "@/components/kanji/kanji-learn-quiz";
-import { REVIEW_FAILURES, sendReview } from "@/components/review/review-request";
-import { Button, buttonVariants } from "@/components/ui/button";
-import { signInPath } from "@/lib/auth-paths";
+import { KanjiLearnResult } from "@/components/kanji/kanji-learn-result";
+import { sendReview } from "@/components/review/review-request";
+import { Button } from "@/components/ui/button";
 import { learnedRating } from "@/lib/kanji-learning";
 
+import type {
+  LearnBatchEntry,
+  LearnProgress,
+  LearnSaveStatus,
+} from "@/components/kanji/kanji-learn-result";
 import type { ReviewResponse } from "@/components/review/review-request";
 import type { KanjiLevel } from "@/lib/jlpt-kanji";
 import type { LearnQuestion } from "@/lib/kanji-learning";
 import type { ReactNode } from "react";
-
-export interface LearnBatchEntry {
-  kanji: string;
-  // "THỔ – đất", shown in the batch overview and the result.
-  label: string;
-}
 
 interface KanjiLearnSessionProps {
   level: KanjiLevel;
@@ -29,14 +27,13 @@ interface KanjiLearnSessionProps {
   studyViews: ReactNode[];
   questions: LearnQuestion[];
   canSchedule: boolean;
+  progress: LearnProgress;
   // The next batch, or null after the last character of the level or group.
   nextHref: string | null;
   listHref: string;
 }
 
 type Phase = { name: "study"; index: number } | { name: "quiz" } | { name: "done" };
-
-type SaveStatus = "idle" | "saving" | "saved" | Exclude<ReviewResponse["status"], "ok">;
 
 // A card scheduled meanwhile (another tab, the flashcards) already counts as learned.
 function isSaved(response: ReviewResponse) {
@@ -56,24 +53,17 @@ export function KanjiLearnSession({
   studyViews,
   questions,
   canSchedule,
+  progress,
   nextHref,
   listHref,
 }: KanjiLearnSessionProps) {
   const [phase, setPhase] = useState<Phase>({ name: "study", index: 0 });
   const [misses, setMisses] = useState<Record<string, number>>({});
-  const [saveStatus, setSaveStatus] = useState<SaveStatus>("idle");
+  const [saveStatus, setSaveStatus] = useState<LearnSaveStatus>("idle");
   const savedRef = useRef(new Set<string>());
   // One request ID per character, reused on retry so a lost response is never counted twice.
   const requestIds = useRef(new Map<string, string>());
   const topRef = useRef<HTMLDivElement>(null);
-  const resultRef = useRef<HTMLHeadingElement>(null);
-
-  // The quiz's buttons are gone once it ends, so focus moves to the result instead of the page top.
-  useEffect(() => {
-    if (phase.name === "done") {
-      resultRef.current?.focus();
-    }
-  }, [phase.name]);
 
   function moveTo(next: Phase) {
     setPhase(next);
@@ -167,82 +157,19 @@ export function KanjiLearnSession({
     );
   }
 
-  const perfect = batch.filter((entry) => !misses[entry.kanji]).length;
   return (
-    <div className="kanji-learn practice-result" ref={topRef}>
-      <h2 ref={resultRef} tabIndex={-1}>
-        Xong lượt {batch.length} chữ
-      </h2>
-      <p>
-        {perfect === batch.length
-          ? "Bạn trả lời đúng hết ngay lần đầu."
-          : `${perfect}/${batch.length} chữ đúng ngay lần đầu; chữ còn lại đã được hỏi lại đến khi đúng.`}
-      </p>
-      <ul className="kanji-learn-result">
-        {batch.map((entry) => {
-          const count = misses[entry.kanji] ?? 0;
-          return (
-            <li key={entry.kanji} data-result={count ? "missed" : "correct"}>
-              <span lang="ja" className="kanji-learn-result-glyph">
-                {entry.kanji}
-              </span>
-              <span>{entry.label}</span>
-              <span className="small muted">{count ? `sai ${count} lần` : "đúng ngay"}</span>
-            </li>
-          );
-        })}
-      </ul>
-      {canSchedule ? (
-        <p role="status">
-          {saveStatus === "saving" && "Đang lưu lịch ôn…"}
-          {saveStatus === "saved" &&
-            "Đã lưu: các chữ này sẽ xuất hiện ở Ôn tập khi đến hạn, chữ sai nhiều sẽ quay lại sớm hơn."}
-          {saveStatus !== "idle" &&
-            saveStatus !== "saving" &&
-            saveStatus !== "saved" &&
-            REVIEW_FAILURES[saveStatus]}
-        </p>
-      ) : (
-        <p>
-          <Link href={signInPath(`/jlpt-kanji/${level}/learn`)}>Đăng nhập</Link> để Reng nhớ chữ bạn
-          đã học và hẹn ngày ôn lại.
-        </p>
-      )}
-      <div className="button-row">
-        {nextHref && (
-          <Link href={nextHref} className={buttonVariants()}>
-            Học 5 chữ tiếp
-          </Link>
-        )}
-        {canSchedule &&
-          saveStatus !== "idle" &&
-          saveStatus !== "saving" &&
-          saveStatus !== "saved" && (
-            <Button variant="outline" onClick={() => void saveSchedule(misses)}>
-              Lưu lại
-            </Button>
-          )}
-        {canSchedule && (
-          <Link href="/review" className={buttonVariants({ variant: "outline" })}>
-            Ôn tập
-          </Link>
-        )}
-        <Link
-          href={`/jlpt-kanji/${level}/build`}
-          className={buttonVariants({ variant: "outline" })}
-        >
-          Chơi ghép chữ
-        </Link>
-        <Link
-          href={`/jlpt-kanji/${level}/challenge`}
-          className={buttonVariants({ variant: "outline" })}
-        >
-          Thử thách 60 giây
-        </Link>
-        <Link href={listHref} className={buttonVariants({ variant: "outline" })}>
-          Về danh sách chữ
-        </Link>
-      </div>
+    <div className="kanji-learn practice-result kanji-learn-done" ref={topRef}>
+      <KanjiLearnResult
+        level={level}
+        batch={batch}
+        misses={misses}
+        progress={progress}
+        canSchedule={canSchedule}
+        saveStatus={saveStatus}
+        onSaveAgain={() => void saveSchedule(misses)}
+        nextHref={nextHref}
+        listHref={listHref}
+      />
     </div>
   );
 }
