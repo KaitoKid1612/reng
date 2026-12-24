@@ -3,8 +3,9 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useSyncExternalStore } from "react";
 
-import { rememberAccountHint } from "@/lib/account-hint";
-import { shouldReadAccount } from "@/lib/account-refresh";
+import { hasAccountHint, rememberAccountHint } from "@/lib/account-hint";
+import { accountAfterFailure, shouldReadAccount } from "@/lib/account-refresh";
+import { withSecondTry } from "@/lib/second-try";
 
 export interface AccountSummary {
   name: string;
@@ -41,15 +42,22 @@ function parseAccount(data: unknown): AccountSummary | null {
 // while the person moves between pages and read again as lib/account-refresh.ts decides.
 let account: AccountSummary | null | undefined;
 let loadedAt = 0;
+// The last read failed and left the question of who is here open.
+let isUnread = false;
 let lastPathname: string | null = null;
 let loading: { pathname: string } | null = null;
 const listeners = new Set<() => void>();
+
+function notifyAll() {
+  listeners.forEach((notify) => notify());
+}
 
 /** Drops the known account, e.g. when the person signs out; the next page reads it again. */
 export function forgetAccountSummary() {
   account = undefined;
   loadedAt = 0;
-  listeners.forEach((notify) => notify());
+  isUnread = false;
+  notifyAll();
 }
 
 function subscribe(onChange: () => void) {
@@ -62,7 +70,25 @@ function subscribe(onChange: () => void) {
 function publish(next: AccountSummary | null) {
   account = next;
   loadedAt = Date.now();
-  listeners.forEach((notify) => notify());
+  isUnread = false;
+  notifyAll();
+}
+
+function publishFailure() {
+  account = accountAfterFailure(account, hasAccountHint());
+  // Still due, so the next page asks again.
+  loadedAt = 0;
+  isUnread = account === undefined;
+  notifyAll();
+}
+
+async function requestAccount() {
+  const response = await fetch("/api/me", { cache: "no-store" });
+  // A visitor is a normal answer without a user; anything else says nothing about the person.
+  if (!response.ok) {
+    throw new Error(`The account could not be read (${response.status})`);
+  }
+  return parseAccount(await response.json());
 }
 
 async function refreshAccount(pathname: string) {
@@ -84,8 +110,7 @@ async function refreshAccount(pathname: string) {
   const request = { pathname };
   loading = request;
   try {
-    const response = await fetch("/api/me", { cache: "no-store" });
-    const next = parseAccount(response.ok ? await response.json() : null);
+    const next = await withSecondTry(requestAccount);
     // A newer page asked since; its answer counts.
     if (loading === request) {
       rememberAccountHint(next !== null);
@@ -93,7 +118,7 @@ async function refreshAccount(pathname: string) {
     }
   } catch {
     if (loading === request) {
-      publish(null);
+      publishFailure();
     }
   } finally {
     if (loading === request) {
@@ -102,12 +127,29 @@ async function refreshAccount(pathname: string) {
   }
 }
 
+/** Asks again who is here, from the page that says it could not find out. */
+export function retryAccountSummary() {
+  const pathname = lastPathname ?? "/";
+  lastPathname = null;
+  isUnread = false;
+  notifyAll();
+  void refreshAccount(pathname);
+}
+
 function readAccount() {
   return account;
 }
 
 function readUnknown() {
   return undefined;
+}
+
+function readUnread() {
+  return isUnread;
+}
+
+function readNotUnread() {
+  return false;
 }
 
 // Loaded after hydration so static pages stay static and cacheable. Undefined while loading,
@@ -121,4 +163,9 @@ export function useAccountSummary() {
   }, [pathname]);
 
   return current;
+}
+
+/** True when someone was signed in here last time and the account can not be read now. */
+export function useAccountUnread() {
+  return useSyncExternalStore(subscribe, readUnread, readNotUnread);
 }

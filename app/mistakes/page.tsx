@@ -11,7 +11,7 @@ import { answerLang } from "@/lib/assignment";
 import { toPlainJapanese } from "@/lib/japanese-text";
 import { requireStudent } from "@/lib/server/account";
 import { listMistakes } from "@/lib/server/reviews";
-import { formatStudyDateTime } from "@/lib/study-days";
+import { formatNearbyDateTime, formatStudyDateTime } from "@/lib/study-days";
 
 import type { Metadata } from "next";
 
@@ -46,6 +46,11 @@ export default async function MistakesPage({ searchParams }: MistakesPageProps) 
   const isDue = (entry: MistakeEntry) => Date.parse(entry.due) <= now.getTime();
   const open = book.entries.filter((entry) => !entry.resolvedAt);
   const dueCount = open.filter(isDue).length;
+  // With nothing due, "Ôn tập" has none of these to ask, so the page says when it will.
+  const nextDue =
+    open.length > 0 && dueCount === 0
+      ? formatNearbyDateTime(new Date(Math.min(...open.map((entry) => Date.parse(entry.due)))), now)
+      : null;
   const groups = groupByAssignment(onlyDue ? open.filter(isDue) : open);
   const resolved = book.entries.filter((entry) => entry.resolvedAt);
   return (
@@ -53,11 +58,16 @@ export default async function MistakesPage({ searchParams }: MistakesPageProps) 
       <div className="page-heading">
         <div>
           <h1>Sổ lỗi</h1>
-          <p>Đúng 3 lần liên tiếp khi ôn thì câu được tính là đã thuộc.</p>
+          <p>
+            Đúng 3 lần liên tiếp khi ôn thì câu được tính là đã thuộc.
+            {nextDue && ` Lượt ôn tới: ${nextDue}.`}
+          </p>
         </div>
-        <Link href="/review" className={buttonVariants()}>
-          Ôn ngay
-        </Link>
+        {dueCount > 0 && (
+          <Link href="/review" className={buttonVariants()}>
+            Ôn ngay
+          </Link>
+        )}
       </div>
       {book.hidden.map((group) => (
         // No count: before the results are out, the number of wrong answers would give the score.
@@ -84,7 +94,7 @@ export default async function MistakesPage({ searchParams }: MistakesPageProps) 
         )}
         {open.length === 0 && <p className="muted">Chưa có câu sai nào cần ôn. Giữ vững nhé!</p>}
         {onlyDue && open.length > 0 && dueCount === 0 && (
-          <p className="muted">Chưa có câu nào đến hạn ôn. Quay lại sau nhé.</p>
+          <p className="muted">Chưa có câu nào đến hạn ôn.</p>
         )}
         {groups.length > 0 && (
           <PagedList
@@ -178,7 +188,7 @@ export default async function MistakesPage({ searchParams }: MistakesPageProps) 
                                 ? `Đúng ${entry.correctStreak}/3 lần ôn`
                                 : ""}
                               {entry.correctStreak > 0 && !isDue(entry) ? " · " : ""}
-                              {isDue(entry) ? "" : `Ôn lại lúc ${formatStudyDateTime(entry.due)}`}
+                              {isDue(entry) ? "" : `Ôn lại ${formatNearbyDateTime(entry.due, now)}`}
                             </p>
                           )}
                         </>

@@ -47,3 +47,18 @@ export function shouldReadAccount({
     changesAccount(pathname)
   );
 }
+
+/**
+ * Who is taken to be here after a failed read. A dropped connection says nothing about the person,
+ * so the one known so far stays; without one, a browser nobody signed in before has a visitor
+ * (null), and in any other the question stays open (undefined).
+ */
+export function accountAfterFailure<Account>(
+  known: Account | null | undefined,
+  wasSignedInBefore: boolean,
+) {
+  if (known !== undefined) {
+    return known;
+  }
+  return wasSignedInBefore ? undefined : null;
+}

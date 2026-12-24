@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { TodayRows } from "@/components/classroom/today-rows";
 import { buttonVariants } from "@/components/ui/button";
+import { DayPanel } from "@/components/ui/day-panel";
 
 import type { TeacherToday } from "@/lib/teacher-today";
 
@@ -17,21 +18,22 @@ const NOTHING_TODAY = "Hôm nay không có buổi dạy, bài tập đến hạn
 // On the home page a free day is time to prepare, not an empty page.
 function FreeDay() {
   return (
-    <section className="day-done" aria-labelledby="teacher-today-title">
-      <CalendarCheck size={56} strokeWidth={1.5} aria-hidden="true" />
-      <div>
-        <h2 id="teacher-today-title">Hôm nay chưa có việc phải làm</h2>
-        <p>{NOTHING_TODAY} Bạn có thể soạn trước bài tới hoặc giao một bài luyện cho lớp.</p>
-        <div className="button-row">
+    <DayPanel
+      titleId="teacher-today-title"
+      title="Hôm nay chưa có việc phải làm"
+      picture={<CalendarCheck size={56} strokeWidth={1.5} aria-hidden="true" />}
+      text={`${NOTHING_TODAY} Bạn có thể soạn trước bài tới hoặc giao một bài luyện cho lớp.`}
+      actions={
+        <>
           <Link href="/teach/lessons/new" className={buttonVariants()}>
             Soạn bài mới
           </Link>
           <Link href="/teach" className={buttonVariants({ variant: "outline" })}>
             Mở trang Giảng dạy
           </Link>
-        </div>
-      </div>
-    </section>
+        </>
+      }
+    />
   );
 }
 

@@ -26,7 +26,7 @@ export function describeGoal(done: number, goal: number): GoalProgress {
     return {
       percent: 100,
       isReached,
-      message: extra > 0 ? `Đạt rồi, còn làm thêm ${extra} câu nữa!` : "Đạt rồi, giỏi quá!",
+      message: extra > 0 ? `Đạt rồi, vượt ${extra} câu!` : "Đạt rồi, giỏi quá!",
     };
   }
   return {

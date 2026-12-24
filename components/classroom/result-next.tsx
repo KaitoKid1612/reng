@@ -54,7 +54,7 @@ function NextTask({ row, isLead }: NextTaskProps) {
  * leads to the next. The browser reads it, so it never holds up the score.
  */
 export function ResultNext({ assignmentId, isLead }: ResultNextProps) {
-  const home = useHomeAgenda();
+  const { home } = useHomeAgenda();
   if (home === undefined) {
     return <div className="result-next" data-loading aria-hidden="true" />;
   }

@@ -157,6 +157,63 @@ test("students see their classes first and no teaching or visitor links", async 
   await expect(navigation.getByRole("link", { name: "Vào lớp", exact: true })).toHaveCount(0);
 });
 
+const STUDENT = {
+  user: { name: "Lan Anh", role: "student", isAdmin: false, hasJapaneseClass: true },
+};
+const STUDY_WEEK = ["studied", "studied", "studied", "today", "future", "future", "future"].map(
+  (state, index) => ({ day: `2026-12-${21 + index}`, state }),
+);
+// A learner of an N3 class with nothing to hand in and no card due.
+const FREE_DAY = {
+  agenda: { rows: [], moreAssignmentCount: 0 },
+  streak: {
+    days: 3,
+    hasStudiedToday: false,
+    previousMilestone: 3,
+    nextMilestone: 7,
+    week: STUDY_WEEK,
+  },
+  answeredToday: 0,
+  hasClass: true,
+  kanjiLevel: "n3",
+};
+
+test("a day without homework leads to what still earns the day's stamp", async ({ page }) => {
+  await page.route("**/api/me", (route) => route.fulfill({ json: STUDENT }));
+  await page.route("**/api/me/agenda", (route) => route.fulfill({ json: FREE_DAY }));
+  await page.goto("/");
+  const day = page.getByRole("region", { name: "Hôm nay không có bài phải nộp" });
+  await expect(day).toContainText("Học một lượt chữ mới là có dấu hôm nay.");
+  // The red flower is only for a day studied.
+  await expect(day.locator(".study-stamp")).toHaveCount(0);
+  await day.getByRole("link", { name: "Học chữ mới" }).click();
+  await expect(page).toHaveURL(/\/jlpt-kanji\/n3\/learn$/);
+});
+
+test("a lost connection says so and offers another try, never an empty start page", async ({
+  page,
+}) => {
+  // This browser was signed in before; now nobody can say who is here.
+  await page.addInitScript(() => localStorage.setItem("reng-signed-in", "1"));
+  await page.route("**/api/me", (route) => route.abort());
+  await page.route("**/api/me/agenda", (route) => route.fulfill({ status: 500, json: {} }));
+  await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1, name: "Chưa kết nối được" })).toBeVisible();
+
+  // The account answers again, today's plan still does not.
+  await page.unroute("**/api/me");
+  await page.route("**/api/me", (route) => route.fulfill({ json: STUDENT }));
+  await page.getByRole("button", { name: "Thử lại", exact: true }).click();
+  const unread = page.getByRole("region", { name: "Chưa tải được việc hôm nay" });
+  await expect(unread.getByRole("link", { name: "Mở Lớp của tôi" })).toBeVisible();
+
+  // Once the connection is back the page asks again by itself.
+  await page.unroute("**/api/me/agenda");
+  await page.route("**/api/me/agenda", (route) => route.fulfill({ json: FREE_DAY }));
+  await page.evaluate(() => window.dispatchEvent(new Event("online")));
+  await expect(page.getByRole("region", { name: "Hôm nay không có bài phải nộp" })).toBeVisible();
+});
+
 test("old Sheet archive links lead to the learner's progress", async ({ page }) => {
   await page.goto("/history");
   await expect(page).toHaveURL(/\/(progress|sign-in)/);

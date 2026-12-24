@@ -14,6 +14,7 @@ import {
 import Link from "next/link";
 
 import { useChallengeBest } from "@/components/kanji/use-challenge-best";
+import { useStudyLevel } from "@/components/kanji/use-study-level";
 import { IconChip } from "@/components/ui/icon-chip";
 import { bestScoreKey, KANJI_LEVEL_LABELS } from "@/lib/kanji-levels";
 import { SELF_STUDY_SUBJECTS } from "@/lib/self-study";
@@ -33,7 +34,7 @@ interface ExploreTile {
 const MISTAKES_TILE: ExploreTile = {
   href: "/mistakes",
   label: "Sổ lỗi",
-  note: "Làm lại câu đã sai",
+  note: "Xem lại câu đã sai",
   icon: NotebookPen,
   tint: "indigo",
 };
@@ -119,14 +120,16 @@ function japaneseTiles(level: KanjiLevel, best: number): ExploreTile[] {
 }
 
 interface HomeExploreProps {
-  // The level of the learner's Japanese classes; null for a learner of Chinese only.
+  // The level of the learner's Japanese classes, which one picked before replaces; null for a
+  // learner of Chinese only.
   kanjiLevel: KanjiLevel | null;
 }
 
 /** Games and drills that suit the learner's class, for when today's work is done. */
 export function HomeExplore({ kanjiLevel }: HomeExploreProps) {
-  const best = useChallengeBest(bestScoreKey(kanjiLevel ?? "n5"));
-  const tiles = kanjiLevel ? japaneseTiles(kanjiLevel, best) : CHINESE_TILES;
+  const level = useStudyLevel(kanjiLevel ?? "n5");
+  const best = useChallengeBest(bestScoreKey(level));
+  const tiles = kanjiLevel ? japaneseTiles(level, best) : CHINESE_TILES;
   return (
     <section className="member-explore" aria-labelledby="explore-title">
       <div className="member-explore-head">

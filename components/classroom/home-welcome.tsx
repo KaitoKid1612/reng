@@ -11,9 +11,14 @@ import {
 import { HomeDay } from "@/components/classroom/home-day";
 import { HomeExplore, HomeTryNow } from "@/components/classroom/home-explore";
 import { LearnerSide, TeacherShortcuts } from "@/components/classroom/home-side";
+import { HomeUnread } from "@/components/classroom/home-unread";
 import { DailyGoalLink, DailyGoalLinkRoom } from "@/components/progress/daily-goal";
 import { StreakCard } from "@/components/progress/streak-card";
-import { useAccountSummary } from "@/components/use-account-summary";
+import {
+  retryAccountSummary,
+  useAccountSummary,
+  useAccountUnread,
+} from "@/components/use-account-summary";
 import { hasAccountHint } from "@/lib/account-hint";
 import { givenName } from "@/lib/given-name";
 
@@ -57,7 +62,7 @@ function MemberHome({ account }: MemberHomeProps) {
   // Mounted only in the browser once the account has loaded, so the clock never differs from a
   // server render.
   const [now] = useState(() => new Date());
-  const home = useHomeAgenda();
+  const { home, retry } = useHomeAgenda();
   const greeting = greetingFor(Number(HOUR_FORMAT.format(now)));
   const isTeacher = account.role === "teacher";
 
@@ -95,7 +100,7 @@ function MemberHome({ account }: MemberHomeProps) {
       ) : (
         <>
           <div className="member-day">
-            <HomeDay home={home} />
+            <HomeDay home={home} isTeacher={isTeacher} onRetry={retry} />
           </div>
           <div className="member-side">
             {isTeacher ? (
@@ -124,6 +129,7 @@ function MemberHome({ account }: MemberHomeProps) {
 // and holds this space with a placeholder until the account answers.
 export function HomeWelcome() {
   const account = useAccountSummary();
+  const isUnread = useAccountUnread();
   // While the account is still unknown, a browser that was signed in here asks for today's plan at
   // once. With the account known the member page mounts straight away and asks for it itself.
   useEffect(() => {
@@ -136,6 +142,18 @@ export function HomeWelcome() {
       forgetHomeAgenda();
     }
   }, [account]);
+  if (isUnread) {
+    return (
+      <div className="member-home">
+        <HomeUnread
+          title="Chưa kết nối được"
+          text="Reng chưa mở được trang của bạn. Kiểm tra mạng rồi thử lại nhé."
+          headingLevel="h1"
+          onRetry={retryAccountSummary}
+        />
+      </div>
+    );
+  }
   if (account === undefined) {
     return (
       <div className="member-home member-home-placeholder" aria-hidden="true">

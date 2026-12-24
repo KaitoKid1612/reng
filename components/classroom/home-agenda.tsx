@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 import { TodayRows } from "@/components/classroom/today-rows";
 import { parseHomeData } from "@/lib/home-data";
+import { withSecondTry } from "@/lib/second-try";
 
 import type { HomeData } from "@/lib/home-data";
 import type { TodayRow } from "@/lib/learner-today";
@@ -24,12 +25,18 @@ export function forgetHomeAgenda() {
   pendingHome = null;
 }
 
-const EMPTY_HOME: HomeData = { agenda: null, teaching: null, streak: null };
+const UNREAD_HOME: HomeData = { agenda: null, teaching: null, streak: null };
+
+async function readHome() {
+  const response = await fetch("/api/me/agenda", { cache: "no-store" });
+  if (!response.ok) {
+    throw new Error(`Today's plan could not be read (${response.status})`);
+  }
+  return parseHomeData(await response.json());
+}
 
 function requestHome() {
-  return fetch("/api/me/agenda", { cache: "no-store" })
-    .then((response) => (response.ok ? response.json() : EMPTY_HOME))
-    .then((body: unknown) => parseHomeData(body));
+  return withSecondTry(readHome);
 }
 
 /**
@@ -43,33 +50,39 @@ export function prefetchHomeAgenda() {
   }
 }
 
-// Today's plan for the signed-in start page; undefined while it loads.
+/** Today's plan for the signed-in start page, undefined while it loads, and a way to ask again. */
 export function useHomeAgenda() {
   // Coming back to the page shows the last day at once while the new one loads.
-  const [data, setData] = useState<HomeData | undefined>(lastHome);
+  const [home, setHome] = useState<HomeData | undefined>(lastHome);
+  const [round, setRound] = useState(0);
 
   useEffect(() => {
     let isActive = true;
     const request = pendingHome ?? requestHome();
     pendingHome = null;
     request
-      .then((home) => {
-        lastHome = home;
+      .then((next) => {
+        lastHome = next;
         if (isActive) {
-          setData(home);
+          setHome(next);
         }
       })
       .catch(() => {
+        // The day shown so far is still the best answer; without one the page says it is missing.
         if (isActive) {
-          setData(EMPTY_HOME);
+          setHome((current) => current ?? UNREAD_HOME);
         }
       });
     return () => {
       isActive = false;
     };
-  }, []);
+  }, [round]);
 
-  return data;
+  const retry = useCallback(() => {
+    setHome(undefined);
+    setRound((current) => current + 1);
+  }, []);
+  return { home, retry };
 }
 
 interface HomeAgendaProps {

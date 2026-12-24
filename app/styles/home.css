@@ -530,12 +530,19 @@ html:not([data-account="member"]) .member-home-placeholder {
   flex: none;
   color: var(--primary);
 }
-.day-done h2 {
+.day-done :is(h1, h2) {
   margin-bottom: 4px;
   font-size: 22px;
+  font-weight: 600;
+  line-height: 1.35;
 }
 .day-done p {
   margin: 0;
+}
+/* The whole page while the account could not be read. */
+.member-home > .day-done {
+  grid-column: 1 / -1;
+  align-self: start;
 }
 /* The first day: the class code is typed right here. */
 .first-class {

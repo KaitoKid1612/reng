@@ -25,7 +25,7 @@ test("the goal ring counts down to the goal and never looks full before it", () 
     isReached: true,
     message: "Đạt rồi, giỏi quá!",
   });
-  assert.equal(describeGoal(26, 20).message, "Đạt rồi, còn làm thêm 6 câu nữa!");
+  assert.equal(describeGoal(26, 20).message, "Đạt rồi, vượt 6 câu!");
 });
 
 test("a stored goal outside the choices falls back to the default", () => {

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { ACCOUNT_MAX_AGE_MS, shouldReadAccount } from "../lib/account-refresh";
+import { ACCOUNT_MAX_AGE_MS, accountAfterFailure, shouldReadAccount } from "../lib/account-refresh";
 
 const fresh = { hasAnswer: true, age: 1000 };
 
@@ -43,4 +43,12 @@ test("the account is read around pages that can change it", () => {
     shouldReadAccount({ ...fresh, previousPathname: "/settingsx", pathname: "/" }),
     false,
   );
+});
+
+test("a failed read keeps the person known so far and never invents a visitor", () => {
+  const known = { name: "Lan" };
+  assert.equal(accountAfterFailure(known, true), known);
+  assert.equal(accountAfterFailure(null, true), null);
+  assert.equal(accountAfterFailure(undefined, true), undefined);
+  assert.equal(accountAfterFailure(undefined, false), null);
 });
