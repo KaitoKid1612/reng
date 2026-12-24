@@ -1,5 +1,7 @@
+import { Trophy } from "lucide-react";
 import Link from "next/link";
 
+import { Avatar } from "@/components/ui/avatar";
 import { formatStudyDay, shiftStudyDay } from "@/lib/study-days";
 
 import type { WeeklyBoard } from "@/lib/server/weekly-board";
@@ -47,54 +49,75 @@ function describeTeaser(entries: Entries, viewer: Entries[number] | undefined) {
   return "Bảng tuần mới bắt đầu: ai làm bài trước sẽ dẫn đầu.";
 }
 
-/** One teacher's weekly board: rank, name, correct answers and study days this week. */
+function shortDay(day: string) {
+  return formatStudyDay(day).slice(0, 5);
+}
+
+/** One teacher's weekly board: rank, name, study days and correct answers this week. */
 export function WeeklyBoardCard({ board }: { board: WeeklyBoard }) {
   const viewer = board.entries.find((entry) => entry.isViewer);
   const leader = board.entries[0];
+  const topPoints = Math.max(1, leader?.points ?? 0);
   return (
     <section className="section-block weekly-board" aria-labelledby={`board-${board.teacherId}`}>
       <h2 id={`board-${board.teacherId}`}>Bảng xếp hạng tuần</h2>
-      <p className="small muted">
-        Các lớp của {board.teacherName} · tuần {formatStudyDay(board.week.start)}–
-        {formatStudyDay(shiftStudyDay(board.week.end, -1))} · còn {board.daysLeft} ngày
-      </p>
-      {viewer && leader && (
-        <p className="weekly-board-callout">{describeViewerPlace(board.entries, viewer)}</p>
-      )}
-      <table className="weekly-board-table">
-        <caption className="visually-hidden">Xếp hạng tuần theo số câu đúng</caption>
-        <thead>
-          <tr>
-            <th scope="col">Hạng</th>
-            <th scope="col">Học viên</th>
-            <th scope="col">Câu đúng</th>
-            <th scope="col">Ngày nộp bài</th>
-          </tr>
-        </thead>
-        <tbody>
-          {board.entries.map((entry) => (
-            <tr key={`${entry.rank}-${entry.name}`} data-viewer={entry.isViewer || undefined}>
-              <td>
-                <BoardRank entry={entry} />
-              </td>
-              <th scope="row">
-                {entry.name}
-                {entry.isViewer && " (bạn)"}
-                {entry.isHidden && <span className="small muted"> · chỉ bạn thấy</span>}
-              </th>
-              <td>{entry.points}</td>
-              <td>{entry.activeDays}/7</td>
+      <div className="weekly-board-panel">
+        <p className="small muted">
+          Các lớp của {board.teacherName} · tuần {shortDay(board.week.start)}–
+          {shortDay(shiftStudyDay(board.week.end, -1))} · còn {board.daysLeft} ngày
+        </p>
+        {viewer && leader && (
+          <p className="weekly-board-callout">
+            <Trophy size={20} aria-hidden="true" />
+            {describeViewerPlace(board.entries, viewer)}
+          </p>
+        )}
+        <table className="weekly-board-table">
+          <caption className="visually-hidden">Xếp hạng tuần theo số câu đúng</caption>
+          <thead>
+            <tr>
+              <th scope="col">Hạng</th>
+              <th scope="col">Học viên</th>
+              <th scope="col">Câu đúng</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
-      <p className="small muted">
-        {board.lastWeekLeader
-          ? `Tuần trước: ${board.lastWeekLeader.name} dẫn đầu với ${board.lastWeekLeader.points} câu đúng. `
-          : ""}
-        Điểm là số câu đúng trong tuần.{" "}
-        <Link href="/settings/account#board-visibility-title">Ẩn tôi khỏi bảng</Link>
-      </p>
+          </thead>
+          <tbody>
+            {board.entries.map((entry) => (
+              <tr key={`${entry.rank}-${entry.name}`} data-viewer={entry.isViewer || undefined}>
+                <td>
+                  <BoardRank entry={entry} />
+                </td>
+                <th scope="row">
+                  <span className="weekly-board-person">
+                    <Avatar name={entry.name} />
+                    <span>
+                      {entry.name}
+                      {entry.isViewer && " (bạn)"}
+                      <span className="weekly-board-days">
+                        nộp bài {entry.activeDays}/7 ngày
+                        {entry.isHidden && " · chỉ bạn thấy"}
+                      </span>
+                    </span>
+                  </span>
+                </th>
+                <td>
+                  <span className="score-meter" aria-hidden="true">
+                    <span style={{ width: `${(entry.points / topPoints) * 100}%` }} />
+                  </span>
+                  <strong>{entry.points}</strong>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="small muted">
+          {board.lastWeekLeader
+            ? `Tuần trước: ${board.lastWeekLeader.name} dẫn đầu với ${board.lastWeekLeader.points} câu đúng. `
+            : ""}
+          Điểm là số câu đúng trong tuần.{" "}
+          <Link href="/settings/account#board-visibility-title">Ẩn tôi khỏi bảng</Link>
+        </p>
+      </div>
     </section>
   );
 }

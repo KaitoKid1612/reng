@@ -1,3 +1,4 @@
+import { monthLabels } from "@/lib/study-calendar";
 import { formatStudyDay } from "@/lib/study-days";
 
 import type { StudyCalendar } from "@/lib/study-calendar";
@@ -16,16 +17,27 @@ function describeDay(day: string, count: number) {
 // Recent weeks as a grid of days, darker where more was studied. The summary line carries the
 // figures, so colour is never the only cue; each day also has a tooltip.
 export function StudyCalendarGrid({ calendar }: StudyCalendarGridProps) {
-  const summary = `Có học ${calendar.activeDays} trên ${calendar.pastDays} ngày gần đây`;
+  const summary = `Có học ${calendar.activeDays} trên ${calendar.pastDays} ngày`;
   return (
-    <figure className="study-calendar">
+    <figure className="study-calendar" aria-labelledby="study-calendar-title">
+      <h3 id="study-calendar-title">{calendar.weeks.length} tuần gần đây</h3>
       <div className="study-calendar-body" role="img" aria-label={summary}>
         <div className="study-calendar-weekdays" aria-hidden="true">
+          <span />
           {WEEKDAY_LABELS.map((label, index) => (
             <span key={index}>{label}</span>
           ))}
         </div>
         <div className="study-calendar-grid">
+          {monthLabels(calendar).map((label, index) => (
+            <span
+              key={calendar.weeks[index][0].day}
+              className="study-calendar-month"
+              style={{ gridColumn: index + 1 }}
+            >
+              {label}
+            </span>
+          ))}
           {calendar.weeks.flat().map((item) => (
             <span
               key={item.day}
@@ -37,7 +49,7 @@ export function StudyCalendarGrid({ calendar }: StudyCalendarGridProps) {
         </div>
       </div>
       <figcaption className="small muted">
-        {summary}.
+        {summary}
         <span className="study-calendar-legend" aria-hidden="true">
           Ít
           {[0, 1, 2, 3, 4].map((level) => (

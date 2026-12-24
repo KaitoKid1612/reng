@@ -180,6 +180,35 @@
   font-size: 14px;
   color: var(--muted);
 }
+.stat-tile[data-with-icon] {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.stat-tile[data-with-icon] strong {
+  font-size: 26px;
+  line-height: 1.2;
+}
+.stat-tile[data-with-icon] div > span {
+  display: block;
+  line-height: 1.4;
+}
+/* On a phone the label needs the tile's whole width: icon and number, then the label below. */
+@media (max-width: 600px) {
+  .stat-tile[data-with-icon] {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-content: start;
+    gap: 8px 12px;
+    padding: 14px;
+  }
+  .stat-tile[data-with-icon] > div {
+    display: contents;
+  }
+  .stat-tile[data-with-icon] div > span {
+    grid-column: 1 / -1;
+  }
+}
 .item-list {
   list-style: none;
   padding: 0;
@@ -218,6 +247,32 @@
   color: var(--tint-leaf-ink);
 }
 .icon-chip[data-tint="plum"] {
+  background: var(--tint-plum);
+  color: var(--tint-plum-ink);
+}
+/* A person's initial on a tint of their own (components/ui/avatar.tsx). */
+.avatar {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+}
+.avatar[data-tint="bell"] {
+  background: var(--tint-bell);
+  color: var(--tint-bell-ink);
+}
+.avatar[data-tint="leaf"] {
+  background: var(--tint-leaf);
+  color: var(--tint-leaf-ink);
+}
+.avatar[data-tint="plum"] {
   background: var(--tint-plum);
   color: var(--tint-plum-ink);
 }

@@ -32,6 +32,11 @@
   --tint-leaf-ink: #256b46;
   --tint-plum: #f0e3f4;
   --tint-plum-ink: #7a3e8f;
+  /* The four medals on Tiến độ; the metal is always named beside them. */
+  --medal-1: #a4622f;
+  --medal-2: #6b7785;
+  --medal-3: #94650a;
+  --medal-4: #21779b;
   /* Live quiz options A–F: colour as well as letter tells them apart on the shared screen. */
   --live-option-0: #2b4c7e;
   --live-option-1: #a2551c;
@@ -84,6 +89,10 @@
   --tint-leaf-ink: #83d7a4;
   --tint-plum: #43304d;
   --tint-plum-ink: #d6a8e6;
+  --medal-1: #e0a57a;
+  --medal-2: #c5ced8;
+  --medal-3: #f0c65a;
+  --medal-4: #8fdcf0;
   --live-option-0: #a8c9f0;
   --live-option-1: #f2b27c;
   --live-option-2: #83d7a4;

@@ -1390,57 +1390,120 @@ p + .course-map {
 }
 
 /* Weekly board on Tiến độ, and its one-line teaser on Lớp của tôi. */
-.weekly-board-callout {
+.weekly-board-panel {
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--panel-radius);
+  background: var(--surface);
+  box-shadow: var(--panel-shadow);
+}
+
+.weekly-board-panel > p {
+  margin: 0;
+}
+
+.weekly-board-panel > .weekly-board-callout {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0 4px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--tint-bell);
   font-weight: 600;
+}
+
+.weekly-board-callout svg {
+  flex: none;
+  color: var(--tint-bell-ink);
 }
 
 .weekly-board-table {
   width: 100%;
-  /* Short rows stay readable on a wide screen: points sit near the names. */
-  max-width: 40rem;
   border-collapse: collapse;
-  margin: 0.5rem 0;
+  margin: 8px 0 12px;
 }
 
-.weekly-board-table th,
-.weekly-board-table td {
-  padding: 0.5rem;
+.weekly-board-table :is(th, td) {
+  padding: 10px 8px;
   border-bottom: 1px solid var(--border);
   text-align: left;
 }
 
-.weekly-board-table td:first-child {
-  width: 3.5rem;
-  font-size: 1.15rem;
-}
-
-.weekly-board-table td:nth-child(3),
-.weekly-board-table td:nth-child(4),
-.weekly-board-table thead th:nth-child(3),
-.weekly-board-table thead th:nth-child(4) {
-  text-align: right;
+.weekly-board-table thead th {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
   white-space: nowrap;
 }
 
-.weekly-board-table tbody th {
-  font-weight: 500;
+.weekly-board-table td:first-child {
+  width: 48px;
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
 }
 
-@media (max-width: 600px) {
-  .weekly-board-table th,
-  .weekly-board-table td {
-    padding: 0.5rem 0.25rem;
-  }
-  .weekly-board-table td:first-child {
-    width: 2.5rem;
-  }
-  .weekly-board-table thead th:nth-child(n) {
-    white-space: normal;
-  }
+.weekly-board-table tbody th {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.weekly-board-person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.weekly-board-days {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+/* Points as a bar against the leader's, then the figure. */
+.weekly-board-table td:last-child {
+  width: 34%;
+  white-space: nowrap;
+}
+
+.weekly-board-table td:last-child .score-meter {
+  display: inline-block;
+  width: calc(100% - 56px);
+  margin-right: 12px;
+  vertical-align: middle;
+}
+
+.weekly-board-table td:last-child strong {
+  font-variant-numeric: tabular-nums;
 }
 
 .weekly-board-table tr[data-viewer] {
   background: var(--primary-soft);
+}
+
+.weekly-board-table tr[data-viewer] .score-meter {
+  background: var(--surface);
+}
+
+@media (max-width: 600px) {
+  .weekly-board-panel {
+    padding: 16px 14px;
+  }
+  .weekly-board-table :is(th, td) {
+    padding: 10px 6px;
+  }
+  .weekly-board-table td:first-child {
+    width: 38px;
+  }
+  .weekly-board-table td:last-child,
+  .weekly-board-table thead th:last-child {
+    width: 80px;
+    text-align: right;
+  }
+  .weekly-board-table td:last-child .score-meter {
+    display: none;
+  }
 }
 
 /* Links inside running text keep an underline, not only a colour. */

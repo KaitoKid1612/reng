@@ -1,30 +1,36 @@
+import { BookOpenCheck, CalendarCheck, Layers, Target } from "lucide-react";
 import Link from "next/link";
 
 import { SignOutButton } from "@/components/auth/sign-out-button";
 import { AssignmentStatusBadge } from "@/components/classroom/assignment-labels";
 import { JlptHistory } from "@/components/classroom/jlpt-history";
+import { CardProgress } from "@/components/progress/card-progress";
+import { KindList } from "@/components/progress/kind-list";
+import { MedalShelf } from "@/components/progress/medal-shelf";
+import { MilestoneTrack } from "@/components/progress/milestone-track";
 import { StreakCard } from "@/components/progress/streak-card";
 import { StudyCalendarGrid } from "@/components/progress/study-calendar";
+import { WeeklyBoardCard } from "@/components/progress/weekly-board";
 import { WeeklyScoreChart } from "@/components/progress/weekly-score-chart";
 import { buttonVariants } from "@/components/ui/button";
+import { IconChip } from "@/components/ui/icon-chip";
 import { PageTabPanel, PageTabs } from "@/components/ui/page-tabs";
 import { PagedList } from "@/components/ui/paged-list";
-import { scoreBand } from "@/lib/daily-history";
+import { listAchievements } from "@/lib/achievements";
 import { formatPercent } from "@/lib/grading/grade";
-import { WeeklyBoardCard } from "@/components/progress/weekly-board";
 import { requireStudent } from "@/lib/server/account";
 import { loadWeeklyBoardsSafely } from "@/lib/server/weekly-board";
 import { listLearnerJlptHistory } from "@/lib/server/jlpt-history";
 import { describeJlptOutcome } from "@/lib/jlpt-history";
 import { getProgressSummary, getQuestionKindStats } from "@/lib/server/learner";
-import { weakestKind } from "@/lib/question-kinds";
 import { buildStudyCalendar } from "@/lib/study-calendar";
 import { formatStudyDateTime } from "@/lib/study-days";
-import { describeStudyCard, STREAK_MILESTONES } from "@/lib/study-streak";
+import { describeStudyCard } from "@/lib/study-streak";
 import { weeklyScores } from "@/lib/weekly-scores";
 
+import type { Tint } from "@/components/ui/icon-chip";
 import type { JlptHistoryEntry } from "@/lib/jlpt-history";
-import type { CSSProperties } from "react";
+import type { LucideIcon } from "lucide-react";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = { title: "Tiến độ của tôi" };
@@ -83,6 +89,43 @@ function ProgressAssignmentItem({ item, exam }: ProgressAssignmentItemProps) {
   );
 }
 
+interface StatTileProps {
+  icon: LucideIcon;
+  tint: Tint;
+  value: number | string;
+  label: string;
+}
+
+function StatTile({ icon, tint, value, label }: StatTileProps) {
+  return (
+    <div className="stat-tile" data-with-icon>
+      <IconChip icon={icon} tint={tint} />
+      <div>
+        <strong>{value}</strong>
+        <span>{label}</span>
+      </div>
+    </div>
+  );
+}
+
+// In place of the calendar until the first day of study.
+function FirstSteps() {
+  return (
+    <section className="feature-panel first-steps" aria-labelledby="first-steps-title">
+      <h3 id="first-steps-title">Dấu đầu tiên đang chờ bạn</h3>
+      <p>Nộp một bài hoặc ôn một thẻ là hôm nay có dấu. Chưa có lớp thì tự học trước cũng được.</p>
+      <div className="button-row">
+        <Link href="/classes" className={buttonVariants()}>
+          Mở Lớp của tôi
+        </Link>
+        <Link href="/self-study" className={buttonVariants({ variant: "outline" })}>
+          Tự học
+        </Link>
+      </div>
+    </section>
+  );
+}
+
 export default async function ProgressPage() {
   const account = await requireStudent("/progress");
   const now = new Date();
@@ -94,7 +137,6 @@ export default async function ProgressPage() {
     loadWeeklyBoardsSafely(account.id, now),
   ]);
   const examResults = new Map(jlptHistory.map((entry) => [entry.assignmentId, entry]));
-  const weakest = weakestKind(kindStats);
   const weeks = weeklyScores(
     summary.assignments.map((item) => ({
       percent: item.latestPercent,
@@ -104,6 +146,19 @@ export default async function ProgressPage() {
     PROGRESS_WEEKS,
   );
   const calendar = buildStudyCalendar(summary.activity, now, CALENDAR_WEEKS);
+  const submitted = summary.assignments.filter((item) => item.submittedAt !== null);
+  const studiesJapanese = summary.classes.some((item) => item.subject === "japanese");
+  const achievements = listAchievements({
+    sets: submitted.length,
+    perfect: submitted.filter((item) => item.latestPercent === 100).length,
+    mistakes: summary.mistakes.resolved,
+    cards: summary.vocab.total,
+    lessons: summary.reading.length,
+    exams: studiesJapanese || jlptHistory.length ? jlptHistory.length : undefined,
+  });
+  // A grid of grey days and a row of zeros say nothing to someone who has just signed up.
+  const hasStarted =
+    summary.activity.length + submitted.length + summary.reading.length + summary.vocab.total > 0;
   return (
     <>
       <div className="page-heading">
@@ -127,55 +182,53 @@ export default async function ProgressPage() {
             <div className="streak-section">
               <div>
                 <StreakCard card={describeStudyCard(summary.activity, now)} headingLevel="h3" />
-                <ul className="milestone-list" aria-label="Mốc của chuỗi hiện tại">
-                  {STREAK_MILESTONES.map((milestone) => (
-                    <li key={milestone} data-reached={summary.streak >= milestone}>
-                      {milestone} ngày
-                      <span className="visually-hidden">
-                        {summary.streak >= milestone ? ", đã đạt" : ", chưa đạt"}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
+                <MilestoneTrack days={summary.streak} />
               </div>
-              <StudyCalendarGrid calendar={calendar} />
+              {hasStarted ? <StudyCalendarGrid calendar={calendar} /> : <FirstSteps />}
             </div>
           </section>
-          <div className="stat-tiles">
-            <div className="stat-tile">
-              <strong>{calendar.activeDays}</strong>
-              <span>ngày có học trong {CALENDAR_WEEKS} tuần</span>
-            </div>
-            <div className="stat-tile">
-              <strong>{summary.reading.length}</strong>
-              <span>bài đã đọc xong</span>
-            </div>
-            <div className="stat-tile">
-              <strong>
-                {summary.averagePercent === null ? "—" : formatPercent(summary.averagePercent)}
-              </strong>
-              <span>điểm bài tập trung bình</span>
-            </div>
-            <div className="stat-tile">
-              <strong>{summary.vocab.due + summary.mistakes.open}</strong>
+          {hasStarted && (
+            <div className="stat-tiles">
+              <StatTile
+                icon={CalendarCheck}
+                tint="leaf"
+                value={calendar.activeDays}
+                label={`ngày có học trong ${CALENDAR_WEEKS} tuần`}
+              />
+              <StatTile
+                icon={BookOpenCheck}
+                tint="indigo"
+                value={summary.reading.length}
+                label="bài đã đọc xong"
+              />
+              <StatTile
+                icon={Target}
+                tint="bell"
+                value={
+                  summary.averagePercent === null ? "—" : formatPercent(summary.averagePercent)
+                }
+                label="điểm bài tập trung bình"
+              />
               {/* Due vocabulary plus every mistake not yet learned, due today or later. */}
-              <span>thẻ chưa thuộc</span>
+              <StatTile
+                icon={Layers}
+                tint="plum"
+                value={summary.vocab.due + summary.mistakes.open}
+                label="thẻ chưa thuộc"
+              />
             </div>
+          )}
+          <MedalShelf achievements={achievements} />
+          <div className="progress-columns">
+            {boards.length > 0 && (
+              <div>
+                {boards.map((board) => (
+                  <WeeklyBoardCard key={board.teacherId} board={board} />
+                ))}
+              </div>
+            )}
+            <CardProgress vocab={summary.vocab} mistakes={summary.mistakes} />
           </div>
-          {boards.map((board) => (
-            <WeeklyBoardCard key={board.teacherId} board={board} />
-          ))}
-          <section className="section-block" aria-labelledby="card-progress">
-            <h2 id="card-progress">Thẻ ôn tập</h2>
-            <p>
-              {summary.vocab.total} thẻ từ vựng và kanji ({summary.vocab.due} đến hạn),{" "}
-              {summary.mistakes.open} câu trong sổ lỗi chưa thuộc, {summary.mistakes.resolved} câu
-              đã thuộc.
-            </p>
-            <Link href="/review" className={buttonVariants({ variant: "outline" })}>
-              Ôn tập ngay
-            </Link>
-          </section>
         </PageTabPanel>
         <PageTabPanel id="bai-tap">
           <section className="section-block" aria-labelledby="assignment-progress">
@@ -222,58 +275,7 @@ export default async function ProgressPage() {
             <h2 id="kind-progress" className="visually-hidden">
               Theo dạng câu
             </h2>
-            {kindStats.length ? (
-              <>
-                {weakest && (
-                  <p className="inline-links">
-                    Dạng bạn hay sai nhất: <strong>{weakest.label}</strong> ({weakest.percent}%
-                    đúng). Ôn lại các câu sai trong <Link href="/mistakes">Sổ lỗi</Link>.
-                  </p>
-                )}
-                <table className="data-table">
-                  <thead>
-                    <tr>
-                      <th scope="col">Dạng câu</th>
-                      <th scope="col" className="numeric">
-                        Đã làm
-                      </th>
-                      <th scope="col" className="numeric">
-                        Đúng
-                      </th>
-                      <th scope="col" className="numeric">
-                        Tỉ lệ đúng
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {kindStats.map((stat) => (
-                      <tr key={stat.kind}>
-                        <td>{stat.label}</td>
-                        <td className="numeric" data-label="Đã làm">
-                          {stat.answered}
-                        </td>
-                        <td className="numeric" data-label="Đúng">
-                          {stat.correct}
-                        </td>
-                        <td className="numeric" data-label="Tỉ lệ đúng">
-                          <span
-                            className="kind-bar"
-                            data-band={scoreBand(stat.percent)}
-                            style={{ "--percent": stat.percent } as CSSProperties}
-                            aria-hidden="true"
-                          >
-                            <span />
-                          </span>
-                          {stat.percent}%
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </>
-            ) : (
-              <p className="muted">Chưa có câu trả lời nào để thống kê.</p>
-            )}
+            <KindList stats={kindStats} />
           </section>
         </PageTabPanel>
         <PageTabPanel id="doc-bai">

@@ -58,3 +58,15 @@ export function buildStudyCalendar(
     pastDays: past.length,
   };
 }
+
+/**
+ * The month over each week's column, "" where it goes on: "Th10" stands over the week that holds
+ * the 1st. The first column is named too, unless the next month starts right beside it.
+ */
+export function monthLabels({ weeks }: Pick<StudyCalendar, "weeks">) {
+  const labels = weeks.map((days, index) => {
+    const first = days.find(({ day }) => day.endsWith("-01")) ?? (index === 0 ? days[0] : null);
+    return first ? `Th${Number(first.day.slice(5, 7))}` : "";
+  });
+  return labels.map((label, index) => (index === 0 && labels[1] ? "" : label));
+}

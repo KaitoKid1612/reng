@@ -288,6 +288,10 @@
   gap: 24px;
   margin-bottom: 32px;
 }
+/* Tabs divide what the title names, so they follow it closely. */
+.page-heading:has(+ .page-tabs) {
+  margin-bottom: 12px;
+}
 .page-heading > div {
   min-width: 0;
 }
