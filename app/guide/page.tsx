@@ -279,7 +279,7 @@ const LEARNER_SECTIONS: GuideSection[] = [
     steps: [
       "Ôn tập đưa ra từ vựng và câu đã sai khi tới lịch ôn.",
       "Sổ lỗi gom câu sai theo từng bài giao, lọc được câu Đến hạn ôn; câu đúng 3 lần liên tiếp khi ôn được tính là đã thuộc. Câu nghe sai có nút Nghe lại ngay dưới câu để nghe đối chiếu với đáp án và lời nghe.",
-      "Tiến độ của tôi cho thấy chuỗi ngày học với các mốc và lịch 12 tuần, bài đã đọc, kết quả bài tập, tỉ lệ đúng theo dạng câu và thẻ ôn tập.",
+      "Tiến độ của tôi cho thấy chuỗi ngày học với các mốc và lịch 12 tuần, huy chương, bài đã đọc, kết quả bài tập, tỉ lệ đúng theo dạng câu và thẻ ôn tập.",
       "Ba nút Ôn tập, Sổ lỗi và Tiến độ của tôi nằm ở mục Ôn lại và tiến độ trong Lớp của tôi. Trên điện thoại, thanh dưới đáy có sẵn Hôm nay, Lớp, Ôn tập, Tiến độ và Tự học.",
       "Các bài luyện tự học (kana, kanji, từ vựng, trò chơi kanji) không lưu điểm; câu giáo viên giao trong bài tập vẫn được chấm và vào sổ lỗi. Flashcard chỉ lưu lịch ôn khi bạn đã đăng nhập.",
       "Phím tắt trên máy tính: ở bài luyện và trò chơi, bấm 1–4 (Ghép chữ: 1–6) để chọn, Enter để kiểm tra và sang câu tiếp. Ở flashcard và Ôn tập, phím cách để lật thẻ, ← → để chuyển thẻ, sau khi lật bấm 1–4 để chấm Quên, Khó, Nhớ, Dễ.",

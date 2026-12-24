@@ -142,9 +142,10 @@ Migration 202610280003 thay publish_lesson bằng bản có `p_is_sample boolean
 | POST /api/lessons/[id]/progress | Body `{versionId}`; đánh dấu đọc xong bài có trong database |
 | PATCH /api/lessons/[id]/progress | Body `{versionId, slideId}`; lưu slide học viên đang xem (`last_slide_id`), không đổi dấu đọc xong (07/11/2026, [DD](teaching-service.md#số-câu-nghe-mỗi-ngày-bài-70-câu-và-mở-lại-slide--0711-và-09112026)) |
 | GET /api/me/agenda | Học viên: các dòng "Hôm nay học gì" đã dựng sẵn (`rows`) và `moreAssignmentCount` cho trang chủ, cùng kế hoạch với Lớp của tôi (`planLearnerToday`, xem [teaching-service](teaching-service.md#hôm-nay-học-gì--03112026)); người khác `{agenda: null}`. Danh sách đủ của Lớp của tôi vẫn theo `compareDueUrgency`: bài còn hạn (hạn gần nhất trước), bài không hạn, rồi bài quá hạn còn cho nộp muộn (mới nhất trước). Lượt đang làm của bài đã đóng, hoặc quá hạn mà không cho nộp muộn, tính là đóng/quá hạn, không phải việc đang chờ |
+| GET /api/daily-kanji | Công khai: `{day, characters}`, chữ Kanji hôm nay theo ngày Việt Nam (24/12/2026). Giống nhau cho mọi người nên là ngoại lệ được CDN lưu: `Cache-Control: public`, 5 phút |
 | GET /api/teach/classes/[id]/report | CSV cho giảng viên chủ lớp; UTF-8 BOM, CRLF, `Content-Disposition: attachment`, `Cache-Control: private, no-store` |
 
-Mọi API trả `Cache-Control: private, no-store`, body ≤ 64 KB, kiểm tra JSON bằng Zod, không ghi đáp án/nội dung bài nộp vào log. POST/PUT kiểm tra Origin cùng origin.
+Trừ `/api/daily-kanji`, mọi API trả `Cache-Control: private, no-store`, body ≤ 64 KB, kiểm tra JSON bằng Zod, không ghi đáp án/nội dung bài nộp vào log. POST/PUT kiểm tra Origin cùng origin.
 
 ## Báo cáo
 

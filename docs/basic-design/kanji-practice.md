@@ -175,6 +175,7 @@ Kiểm tra nhanh (`lib/kanji-learning.ts`):
 - Mỗi chữ ba câu, theo ba vòng: **Chữ này nghĩa là gì?** (chữ → "HÁN VIỆT – nghĩa"), **Từ này đọc thế nào?** (một từ ví dụ, ưu tiên từ hai chữ trở lên; phương án sai là bẫy cách đọc như trang luyện), **Chữ nào đúng?** (âm Hán Việt và nghĩa → chữ; phương án sai ưu tiên chữ dễ nhầm, ví dụ 土 / 士 / 工 / 上). Thiếu phương án thì lấy của chữ khác trong lượt, rồi của cả cấp.
 - Bấm một phương án là chấm ngay, có âm báo đúng/sai; phím 1–4 chọn, Enter sang câu. Câu sai quay lại sau 3 câu, cho tới khi đúng.
 - Kết quả: từng chữ đúng ngay hay sai mấy lần. Học viên đã đăng nhập được lưu lịch ôn tự động: chấm lần đầu theo số lần sai (0 → Nhớ, 1 → Khó, từ 2 → Quên), qua `/api/reviews` loại `kanji` như flashcard, nên chữ yếu quay lại Ôn tập sớm hơn. Thẻ đã có lịch từ tab khác vẫn tính là đã học. Lưu lỗi thì hiện lý do và nút **Lưu lại** (giữ mã yêu cầu, không tính hai lần). Khách thấy lời mời đăng nhập.
+- Từ 24/12/2026 màn kết quả (`components/kanji/kanji-learn-result.tsx`) mở đầu bằng một thẻ: câu nhận xét, **Đã học x/y chữ** của cấp, nhóm hoặc bộ kèm thanh tiến độ, và dấu hoa đỏ đóng xuống khi lịch ôn đã lưu. Đúng hết ngay lần đầu thì có hiệu ứng chúc mừng. Số chữ chỉ tăng khi đã lưu xong; lưu lỗi thì **Lưu lại** là nút chính.
 - Học hết thì trang báo đã học hết và dẫn tới Ôn tập, Flashcard.
 
 Thứ tự nét và tập viết:

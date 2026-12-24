@@ -94,6 +94,10 @@ Luồng soạn bài được chốt: giáo viên tự soạn theo mẫu, bắt �
 
 Mới nhất ở trên. Mỗi báo cáo ghi trạng thái lúc viết; phần "còn lại" của báo cáo cũ có thể đã được làm ở báo cáo sau.
 
+### 24/12/2026
+
+- Trải nghiệm học viên, lối đi tiếp, huy chương, mất mạng: [phạm vi, kết quả](testing/learner-experience-2026-12-24.md).
+
 ### 23/12/2026
 
 - Danh sách lớp, bài và danh mục một kiểu ở mọi vai trò: [lỗi đã sửa, kết quả](testing/lists-2026-12-23.md).

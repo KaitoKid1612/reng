@@ -739,3 +739,10 @@ Server lấy trạng thái đúng/sai của lượt nộp gần nhất mỗi bà
 ## Làm mới giao diện — 22/12/2026
 
 `app/page.tsx` giữ các đường dẫn công khai, dùng icon Lucide cho ba lối vào. `app/styles/shell.css`, `home.css` và `responsive.css` điều chỉnh hero, menu, thẻ bắt đầu và trang chủ đã đăng nhập. `tokens.css` định nghĩa `--panel-radius`, `--panel-shadow`, `--bell-ink`; `components.css` và `learner.css` dùng lại các token cho thẻ chung và chuyên cần. Xem [thiết kế UI](../12-ui-design.md#làm-mới-giao-diện-22122026).
+
+## Đọc lại khi mất mạng — 24/12/2026
+
+- `withSecondTry` (`lib/second-try.ts`) đọc lại một lần sau 1 giây. `useHomeAgenda` và `useAccountSummary` dùng chung.
+- Đọc `/api/me` hỏng không còn bị coi là khách: `accountAfterFailure` (`lib/account-refresh.ts`) giữ tài khoản đang biết. Chưa biết ai mà trình duyệt từng đăng nhập thì để ngỏ và `useAccountUnread` báo cho trang chủ; trình duyệt chưa từng đăng nhập thì là khách.
+- `HomeUnread` hiện lời báo và nút Thử lại, tự gọi lại ở sự kiện `online`. `useHomeAgenda` trả `{home, retry}`; đã có kế hoạch cũ thì vẫn giữ kế hoạch đó.
+- `describeJlptShortfall` (`lib/jlpt.ts`) dựng câu còn thiếu bao nhiêu điểm từ kết quả của `estimateJlptScore`.

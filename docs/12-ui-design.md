@@ -85,6 +85,21 @@ Phương án duyệt ngày 18/11/2026, lập theo skill `frontend-design`: Reng 
 - Thanh điều hướng gọn hơn, mục hiện tại có nền màu nhạt và chữ đậm. Nút đăng nhập có nền màu chủ đạo; menu điện thoại và thanh điều hướng nhanh giữ hành vi hiện có.
 - Thẻ biểu mẫu, thống kê, liên kết, chuyên cần và Đi tới dùng bán kính bo góc và bóng nhẹ chung theo theme. Màu thương hiệu, ô tập viết, dấu chuyên cần và font học ngoại ngữ được giữ nguyên.
 
+## Giữ hứng học và lối đi tiếp (24/12/2026)
+
+Mục tiêu: mỗi màn hình kết thúc bằng một việc nên làm tiếp, và người học thấy mình tiến bộ. [Kiểm tra](testing/learner-experience-2026-12-24.md).
+
+- **Ba nhịp tiến bộ**: hôm nay là vòng mục tiêu, tuần này là dấu hoa đỏ, lâu dài là huy chương. Không có điểm kinh nghiệm hay cấp độ. Huy chương đếm việc đã làm nên nghỉ học không bị mất.
+- **Mục tiêu hôm nay** (`lib/daily-goal.ts`): 10, 20, 40 hoặc 60 câu, mặc định 20, lưu trong trình duyệt. Tính câu trong bài đã nộp, thẻ đã ôn và câu tự luyện.
+- **Huy chương** (`lib/achievements.ts`): sáu loại, mỗi loại bốn bậc Đồng, Bạc, Vàng, Kim cương; màu là token `--medal-1` đến `--medal-4`.
+- **Khung `DayPanel`** (`components/ui/day-panel.tsx`) thay cho danh sách rỗng: hình, ý nghĩa, nút đi tiếp. Dùng ở ngày đã xong việc, Ôn tập hết thẻ, ngày trống của giáo viên và khi không tải được. Dấu hoa đỏ chỉ hiện khi hôm nay đã học; chưa học thì hiện biểu tượng lịch hoặc tách cà phê.
+- **Hết việc thì mời học chữ mới**: nút dẫn tới lượt học kanji của cấp đang chọn. Học viên chỉ học tiếng Trung được dẫn về bài và flashcard của lớp.
+- **Mất mạng**: việc hôm nay và tài khoản được đọc lại một lần sau 1 giây. Vẫn hỏng thì trang nói rõ là chưa tải được, có nút **Thử lại**, và tự hỏi lại khi có mạng; không hiện như một ngày không có bài.
+- **Kết quả đề thi thử**: nói còn thiếu bao nhiêu điểm tổng và điểm phần nào để đỗ; mỗi phần có thanh tỉ lệ đúng dài bằng nhau để so.
+- **Tự học và trang chủ của khách**: Tự học có điểm bắt đầu và Kanji hôm nay; mọi trò chơi kanji theo một cấp chung của trình duyệt (`use-study-level.ts`). Trang chủ của khách có ô nhập mã lớp và một buổi học bằng hình, chữ giữ trung lập về môn học.
+- **Thẻ có một link**: link đặt tên cho thẻ, vùng bấm phủ cả thẻ.
+- **Tài khoản trên header** là chữ cái đầu của tên; menu điện thoại hiện thêm chữ Tài khoản.
+
 ## Danh sách lớp, bài và danh mục (23/12/2026)
 
 Một kiểu dòng cho mọi danh sách, khai báo ở `app/styles/lists.css` ([kiểm tra](testing/lists-2026-12-23.md)):
@@ -106,7 +121,7 @@ Mục tiêu: mở app là biết ngay làm gì, và có lý do quay lại ngày 
 - **Dấu hoa đỏ** (`components/ui/study-stamp.tsx`) theo 花丸 giáo viên Nhật vẽ lên bài làm tốt. Đây là chi tiết trang trí duy nhất được nổi bật. Màu `--stamp` chỉ dùng cho dấu này: một dấu cho mỗi ngày có học và một dấu ở kết quả đạt. Không dùng làm hình nền hay biểu tượng thường.
 - **Thẻ chuyên cần** (`StreakCard`): bảy ô thứ Hai đến Chủ nhật, ngày đã học có dấu, hôm nay viền đứt. Một câu nói việc cần làm để có dấu. Chuỗi bằng 0 thì không ghi "0 ngày".
 - **Một việc chính**: việc đầu tiên của Hôm nay học gì là khối màu `--feature` với nút màu chuông `--brand-bell`; mỗi trang chỉ có một khối như vậy. Việc còn lại là dòng gọn bên dưới. Trang chủ của giáo viên không có khối này cho phần học.
-- **Hết việc** thì hiện dấu lớn và hai gợi ý ngắn, không để trống. Chưa có lớp thì mời nhập mã lớp.
+- **Hết việc** thì hiện khung `DayPanel` với hai nút, không để trống; dấu lớn chỉ khi hôm nay đã học (24/12/2026). Chưa có lớp thì mời nhập mã lớp.
 - **Hôm nay học gì chỉ ở trang chủ** (21/12/2026): trang chủ hiện 4 việc đầu, nút **Xem thêm N việc** mở phần còn lại ngay tại chỗ; học viên đăng nhập xong về trang chủ. Lớp của tôi không lặp khối này mà là các lớp và mọi bài tập đang chờ (**Bài tập cần làm**, bài đầu có nút chính).
 - **Thứ tự trên một cột** (dưới 901px, 21/12/2026): lời chào, Hôm nay học gì, rồi mới đến thẻ chuyên cần và Đi tới, để nút của việc chính nằm trong màn hình đầu ở 390 × 844. Lời chào cỡ 32px (22px trên điện thoại) vì tên đầy đủ thường có năm chữ.
 - **Thanh dưới đáy trên điện thoại** (`components/bottom-nav.tsx`, dưới 601px, khi đã đăng nhập): năm mục dùng hằng ngày. Ẩn ở trang làm bài, luyện tập, trình chiếu, thi đấu, soạn bài và bản in vì các trang đó có nút riêng ở đáy.

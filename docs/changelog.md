@@ -2,6 +2,16 @@
 
 Những thay đổi chính theo ngày, mới nhất ở trên. Báo cáo kiểm thử và rà soát đầy đủ ở [mục lục tài liệu](README.md#báo-cáo-kiểm-thử-và-rà-soát).
 
+### 24/12/2026
+
+- **Mục tiêu mỗi ngày và huy chương:** học viên chọn số câu muốn làm trong ngày; Tiến độ có sáu loại huy chương bốn bậc ([kết quả](testing/learner-experience-2026-12-24.md)).
+- **Luôn có việc tiếp theo:** hết bài, hết thẻ ôn hay xem xong kết quả đều có nút đi tiếp; học một lượt chữ mới là có dấu hôm nay.
+- **Học kanji mới:** cuối lượt hiện đã học bao nhiêu chữ của cấp và đóng dấu ngày học.
+- **Kết quả đề thi thử** nói còn thiếu bao nhiêu điểm để đỗ, có thanh so các phần.
+- **Mạng chập chờn:** trang chủ tự thử lại, có nút Thử lại, không còn hiện nhầm như chưa đăng nhập.
+- **Tự học và trang chủ mới:** điểm bắt đầu, Kanji hôm nay, ô nhập mã lớp ngay trang chủ, một buổi học bằng hình; trang Cho giáo viên có thẻ tính năng.
+- **Bài luyện dễ nhìn hơn trên điện thoại:** cả câu hỏi và đáp án nằm trong một màn hình; lời giải dùng chung một kiểu khung.
+
 ### 23/12/2026
 
 - **Danh sách gọn và cùng một kiểu:** lớp, bài học, bài tập, tài khoản và bảng học viên nằm trên một tấm nền, tên ở trái, việc làm được ở phải; trạng thái là nhãn nền nhạt nên không lẫn với nút ([kết quả](testing/lists-2026-12-23.md)).

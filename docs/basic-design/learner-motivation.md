@@ -37,3 +37,12 @@ Kiểm chứng: [lộ trình và bảng tuần 20/11/2026](../testing/learner-mo
 
 - **Lớp của tôi** đưa “Hôm nay học gì” lên trước bảng tuần. Việc được đề xuất có thẻ nổi bật và một nút chính. Ưu tiên buổi học đang diễn ra, bài đang làm dở hoặc đến hạn hôm nay, rồi thẻ đến hạn. Số thẻ có thể gồm từ vựng, kanji và câu sai.
 - **Kết quả bài luyện** cho biết có bao nhiêu câu đã trả lời sai ở lượt nộp ngay trước đó và làm đúng ở lượt mới. Câu bỏ trống ở lượt trước không được tính là câu đã sửa. Khi có câu sai, nút xem câu sai đưa người học đến danh sách đã lọc ngay trên trang kết quả.
+
+## Mục tiêu ngày và huy chương — 24/12/2026
+
+- **Mục tiêu hôm nay**: học viên tự chọn 10, 20, 40 hoặc 60 câu. Lựa chọn nằm trong trình duyệt, giáo viên không thấy.
+- **Huy chương** ở Tiến độ: Chăm làm bài, Điểm tuyệt đối, Biết sửa sai, Kho thẻ nhớ, Ham đọc bài, Quen phòng thi. Số đếm không bao giờ về 0.
+- **Giữ chuỗi khi không có bài**: học một lượt chữ mới (lớp tiếng Trung: lật flashcard của lớp) là có dấu của ngày.
+- **Sổ lỗi**: chỉ hiện **Ôn ngay** khi có câu đến hạn; chưa có thì ghi lượt ôn tới vào lúc nào.
+
+Không cần migration. Cách hiển thị: [thiết kế UI](../12-ui-design.md#giữ-hứng-học-và-lối-đi-tiếp-24122026).

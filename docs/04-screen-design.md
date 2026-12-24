@@ -123,7 +123,7 @@ Vào là thấy ngay số thẻ cần ôn hôm nay, không phải chọn gì.
 
 Mỗi thẻ: mặt trước hiện từ tiếng Nhật, bấm lật ra nghĩa và audio. Học viên tự đánh giá bốn mức theo FSRS: quên, khó, được, dễ.
 
-Hết thẻ thì hiện tóm tắt phiên ôn và chuỗi ngày học liên tiếp.
+Hết thẻ thì hiện tóm tắt phiên ôn và chuỗi ngày học liên tiếp. Mở trang khi không có thẻ đến hạn thì có nút Học chữ mới hoặc Flashcard của lớp, cùng các trò chơi (24/12/2026).
 
 ### S11 — Làm bài tập
 

@@ -453,7 +453,7 @@ Nháp → xuất bản → gắn lớp/giao bài là các thao tác riêng. Lưu
 
 ## Rà soát luồng sử dụng — 30/10/2026
 
-Trang chủ ưu tiên học viên vào lớp: hai thao tác đầu là Vào lớp bằng mã và Mở lớp của tôi. Bên dưới có ba lối rõ ràng: vào lớp có mã, tự học tiếng Nhật không cần tài khoản, và giảng dạy tiếng Nhật/tiếng Trung. Thanh điều hướng luôn có Vào lớp; giáo viên đã đăng nhập thấy cả Giảng dạy lẫn Lớp của tôi vì một tài khoản có thể vừa dạy vừa học. Trang giới thiệu giáo viên phản ánh pilot tiếng Nhật và giữ khả năng soạn tiếng Trung.
+Trang chủ ưu tiên học viên vào lớp: hai thao tác đầu là Vào lớp bằng mã và Tự học miễn phí (từ 24/12/2026; Mở lớp của tôi là link chữ). Bên dưới có ba lối rõ ràng: vào lớp có mã, tự học tiếng Nhật không cần tài khoản, và giảng dạy tiếng Nhật/tiếng Trung. Thanh điều hướng luôn có Vào lớp; giáo viên đã đăng nhập thấy cả Giảng dạy lẫn Lớp của tôi vì một tài khoản có thể vừa dạy vừa học. Trang giới thiệu giáo viên phản ánh pilot tiếng Nhật và giữ khả năng soạn tiếng Trung.
 
 Luồng học viên mới: nhập mã → đăng nhập hoặc đăng ký → xác nhận email → trở lại trang có mã → xác nhận vào lớp → đọc bài/làm bài/ôn lỗi. Hướng dẫn phải nhắc xác nhận email và cách tìm thư trong Spam. Luồng giáo viên mới: đăng ký/xác nhận email → gửi yêu cầu giảng dạy → được mở quyền theo cấu hình duyệt → tạo bài và lớp → xuất bản bài → lưu phiên bản vào lớp → giao bài tập. Khi chưa có bài, trang giao bài dẫn đến tạo bài; khi chỉ có nháp, dẫn về soạn/xuất bản, không hướng dẫn chạy script.
 
