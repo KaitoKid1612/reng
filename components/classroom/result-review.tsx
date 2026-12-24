@@ -4,6 +4,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import { Button } from "@/components/ui/button";
+import { groupBySection } from "@/lib/question-map";
 
 import type { ReactNode } from "react";
 
@@ -179,16 +180,7 @@ export function ResultReview({ entries }: { entries: readonly ReviewEntry[] }) {
       ?.scrollIntoView({ block: "start" });
   }
 
-  // Consecutive questions of one part share a group, so the map reads like the test's sections.
-  const groups: { label: string | null; positions: number[] }[] = [];
-  entries.forEach((entry, position) => {
-    const last = groups[groups.length - 1];
-    if (last && last.label === entry.sectionLabel) {
-      last.positions.push(position);
-    } else {
-      groups.push({ label: entry.sectionLabel, positions: [position] });
-    }
-  });
+  const groups = groupBySection(entries.map((entry) => entry.sectionLabel));
 
   const nav = (where: "top" | "bottom") => (
     <nav
@@ -255,9 +247,10 @@ export function ResultReview({ entries }: { entries: readonly ReviewEntry[] }) {
           </summary>
           {groups.map((group) => (
             <div key={group.positions[0]} className="result-map-group">
-              {group.label && (
+              {/* A set without parts needs no heading over its one group. */}
+              {(group.label || groups.length > 1) && (
                 <p className="result-map-label">
-                  {group.label}
+                  {group.label ?? "Câu khác"}
                   <span className="muted">
                     {" "}
                     · sai{" "}

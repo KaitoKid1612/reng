@@ -4,6 +4,7 @@ import Link from "next/link";
 import { describeAssignmentKind } from "@/components/classroom/assignment-labels";
 import { JlptResult } from "@/components/classroom/jlpt-result";
 import { QuestionCredits } from "@/components/classroom/question-credits";
+import { ResultNext } from "@/components/classroom/result-next";
 import { ResultReviewList } from "@/components/classroom/result-review-list";
 import { replayAudioOf, resultRowId } from "@/components/classroom/result-row";
 import { buttonVariants } from "@/components/ui/button";
@@ -107,27 +108,37 @@ export default async function ResultsPage({ params, searchParams }: ResultsPageP
   // A mock exam is compared with the learner's previous mock exam of the same level.
   const examChange =
     exam && view.isFeedbackAvailable ? await findJlptChange(account.id, assignment.id, now) : null;
+  const isContinuing = isAccepting && view.hasOpenAttempt;
+  const offersMistakes = outcomes.wrong > 0 && outcome !== "wrong";
+  // One main button: the attempt under way, else the mistakes to look at, else another go.
   const actions = (
     <div className="button-row">
-      {isAccepting && view.hasOpenAttempt && (
+      {isContinuing && (
         <Link href={`/assignments/${assignment.id}`} className={buttonVariants()}>
           Làm tiếp lượt đang làm
         </Link>
       )}
+      {offersMistakes && (
+        <Link
+          href={`/assignments/${assignment.id}/results?outcome=wrong#answer-review`}
+          className={buttonVariants({ variant: isContinuing ? "outline" : "default" })}
+        >
+          Xem {outcomes.wrong} câu sai
+        </Link>
+      )}
       {canRetry && (
-        <Link href={`/assignments/${assignment.id}`} className={buttonVariants()}>
+        <Link
+          href={`/assignments/${assignment.id}`}
+          className={buttonVariants({
+            variant: offersMistakes || outcomes.wrong === 0 ? "outline" : "default",
+          })}
+        >
           Làm lại
         </Link>
       )}
-      <Link href="/mistakes" className={buttonVariants({ variant: "outline" })}>
-        Mở sổ lỗi
-      </Link>
-      {outcomes.wrong > 0 && outcome !== "wrong" && (
-        <Link
-          href={`/assignments/${assignment.id}/results?outcome=wrong#answer-review`}
-          className={buttonVariants({ variant: "outline" })}
-        >
-          Xem {outcomes.wrong} câu sai
+      {outcomes.wrong > 0 && (
+        <Link href="/mistakes" className={buttonVariants({ variant: "outline" })}>
+          Mở sổ lỗi
         </Link>
       )}
       {dailyDate && (
@@ -139,6 +150,12 @@ export default async function ResultsPage({ params, searchParams }: ResultsPageP
         </Link>
       )}
     </div>
+  );
+  const next = attempt && (
+    <ResultNext
+      assignmentId={assignment.id}
+      isLead={!isContinuing && !canRetry && outcomes.wrong === 0}
+    />
   );
   return (
     <div className="results-page">
@@ -175,88 +192,98 @@ export default async function ResultsPage({ params, searchParams }: ResultsPageP
       )}
       {attempt && view.isFeedbackAvailable && attempt.score !== null && attempt.maxScore && (
         <>
-          {/* A mock exam leads with what the real test reports: the 180-point estimate against
+          <div className="result-top" data-exam={exam ? "" : undefined}>
+            <div>
+              {/* A mock exam leads with what the real test reports: the 180-point estimate against
               the pass mark and section minimums. Its plain percentage would be a second score
               saying less, so the hand-in line goes under the verdict instead. */}
-          {exam ? (
-            <JlptResult
-              level={exam.level}
-              items={view.items}
-              change={examChange}
-              listeningHref={firstListening ? `#${resultRowId(firstListening.number)}` : undefined}
-              meta={
-                <p className="small muted">
-                  {handedInAtDeadline ? `Reng tự nộp lúc ${handInEnd}` : "Nộp lúc"}{" "}
-                  {formatStudyDateTime(attempt.submittedAt ?? attempt.savedAt)}
-                  {handedInAtDeadline ? " với các câu đã lưu" : ""}
-                  {took ? ` · làm trong ${took}` : ""} · đúng{" "}
-                  {view.items.filter((item) => item.isCorrect).length}/{view.items.length} câu.
-                </p>
-              }
-            />
-          ) : (
-            <div className="form-card result-summary" data-tone={summary?.tone}>
-              <ScoreRing
-                percent={toPercent(attempt.score, attempt.maxScore)}
-                label={`${attempt.score} trên ${attempt.maxScore} điểm`}
-              />
-              <div>
-                {/* The headline says what the score means for this learner: praise, or how far
-                    the pass mark still is; the percentage is already in the ring. */}
-                <p className="result-headline">{summary?.headline}</p>
-                <p className="result-points">
-                  <strong>
-                    {attempt.score}/{attempt.maxScore}
-                  </strong>{" "}
-                  điểm
-                  {/* Named only while the stored verdict agrees with today's pass score: a teacher
-                      may have changed it after this attempt was graded. */}
-                  {assignment.passScore > 0 &&
-                  summary &&
-                  attempt.passed === attempt.score >= summary.passPoints
-                    ? ` · ${attempt.passed ? "đạt" : "cần"} từ ${summary.passPoints} điểm (${assignment.passScore}%)`
-                    : ""}
-                </p>
-                {summary?.change !== null &&
-                  summary?.change !== undefined &&
-                  view.previousAttempt && (
-                    <p>
-                      <span className="result-change" data-direction={Math.sign(summary.change)}>
-                        {describeScoreChange(
-                          summary.change,
-                          `lượt ${view.previousAttempt.attemptNo}`,
-                        )}
-                      </span>
+              {exam ? (
+                <JlptResult
+                  level={exam.level}
+                  items={view.items}
+                  change={examChange}
+                  listeningHref={
+                    firstListening ? `#${resultRowId(firstListening.number)}` : undefined
+                  }
+                  meta={
+                    <p className="small muted">
+                      {handedInAtDeadline ? `Reng tự nộp lúc ${handInEnd}` : "Nộp lúc"}{" "}
+                      {formatStudyDateTime(attempt.submittedAt ?? attempt.savedAt)}
+                      {handedInAtDeadline ? " với các câu đã lưu" : ""}
+                      {took ? ` · làm trong ${took}` : ""} · đúng{" "}
+                      {view.items.filter((item) => item.isCorrect).length}/{view.items.length} câu.
                     </p>
-                  )}
-                <p className="small muted">
-                  Lượt {attempt.attemptNo},{" "}
-                  {handedInAtDeadline ? `Reng tự nộp lúc ${handInEnd}` : "nộp lúc"}{" "}
-                  {formatStudyDateTime(attempt.submittedAt ?? attempt.savedAt)}
-                  {attempt.isLate ? " (nộp muộn)" : ""}
-                  {handedInAtDeadline ? " với các câu đã lưu, vì bạn chưa bấm Nộp bài" : ""}
-                  {took
-                    ? `. Làm trong ${took}${view.studyMinutes ? ` (đề thật khoảng ${view.studyMinutes} phút)` : ""}`
-                    : ""}
-                  .
-                </p>
-                {!attempt.passed && canRetry && (
-                  <p className="small">
-                    Xem lại các câu sai bên dưới rồi bấm <strong>Làm lại</strong>: lượt mới tính
-                    điểm mới.
-                  </p>
-                )}
-                {view.correctedQuestionCount > 0 && (
-                  <p className="result-corrected">
-                    Bạn đã sửa đúng {view.correctedQuestionCount} câu từng sai ở lượt trước.
-                  </p>
-                )}
-              </div>
-              {attempt.passed && <StudyStamp />}
+                  }
+                />
+              ) : (
+                <div className="form-card result-summary" data-tone={summary?.tone}>
+                  <ScoreRing
+                    percent={toPercent(attempt.score, attempt.maxScore)}
+                    label={`${attempt.score} trên ${attempt.maxScore} điểm`}
+                  />
+                  <div>
+                    {/* The headline says what the score means for this learner: praise, or how far
+                    the pass mark still is; the percentage is already in the ring. */}
+                    <p className="result-headline">{summary?.headline}</p>
+                    <p className="result-points">
+                      <strong>
+                        {attempt.score}/{attempt.maxScore}
+                      </strong>{" "}
+                      điểm
+                      {/* Named only while the stored verdict agrees with today's pass score: a teacher
+                      may have changed it after this attempt was graded. */}
+                      {assignment.passScore > 0 &&
+                      summary &&
+                      attempt.passed === attempt.score >= summary.passPoints
+                        ? ` · ${attempt.passed ? "đạt" : "cần"} từ ${summary.passPoints} điểm (${assignment.passScore}%)`
+                        : ""}
+                    </p>
+                    {summary?.change !== null &&
+                      summary?.change !== undefined &&
+                      view.previousAttempt && (
+                        <p>
+                          <span
+                            className="result-change"
+                            data-direction={Math.sign(summary.change)}
+                          >
+                            {describeScoreChange(
+                              summary.change,
+                              `lượt ${view.previousAttempt.attemptNo}`,
+                            )}
+                          </span>
+                        </p>
+                      )}
+                    <p className="small muted">
+                      Lượt {attempt.attemptNo},{" "}
+                      {handedInAtDeadline ? `Reng tự nộp lúc ${handInEnd}` : "nộp lúc"}{" "}
+                      {formatStudyDateTime(attempt.submittedAt ?? attempt.savedAt)}
+                      {attempt.isLate ? " (nộp muộn)" : ""}
+                      {handedInAtDeadline ? " với các câu đã lưu, vì bạn chưa bấm Nộp bài" : ""}
+                      {took
+                        ? `. Làm trong ${took}${view.studyMinutes ? ` (đề thật khoảng ${view.studyMinutes} phút)` : ""}`
+                        : ""}
+                      .
+                    </p>
+                    {!attempt.passed && canRetry && (
+                      <p className="small">
+                        Xem lại các câu sai bên dưới rồi bấm <strong>Làm lại</strong>: lượt mới tính
+                        điểm mới.
+                      </p>
+                    )}
+                    {view.correctedQuestionCount > 0 && (
+                      <p className="result-corrected">
+                        Bạn đã sửa đúng {view.correctedQuestionCount} câu từng sai ở lượt trước.
+                      </p>
+                    )}
+                  </div>
+                  {attempt.passed && <StudyStamp />}
+                </div>
+              )}
+              {/* The next step sits above a long answer list, not after it. */}
+              {actions}
             </div>
-          )}
-          {/* The next step sits above a long answer list, not after it. */}
-          {actions}
+            {next}
+          </div>
           <section className="section-block" aria-labelledby="answer-review">
             <h2 id="answer-review">Xem lại từng câu</h2>
             <OutcomeFilter
@@ -264,17 +291,22 @@ export default async function ResultsPage({ params, searchParams }: ResultsPageP
               outcome={outcome}
               counts={outcomes}
             />
-            <p role="status" className="small muted">
-              Hiển thị {visibleItems.length} / {view.items.length} câu.
-            </p>
-
+            {outcome && (
+              <p role="status" className="small muted">
+                Hiển thị {visibleItems.length} / {view.items.length} câu.
+              </p>
+            )}
             <ResultReviewList items={visibleItems} grammarLinks={grammarLinks} />
             <QuestionCredits credits={view.items.map((item) => item.view.credit)} />
           </section>
         </>
       )}
-      {!(attempt && view.isFeedbackAvailable && attempt.score !== null && attempt.maxScore) &&
-        actions}
+      {!(attempt && view.isFeedbackAvailable && attempt.score !== null && attempt.maxScore) && (
+        <>
+          {actions}
+          {next}
+        </>
+      )}
     </div>
   );
 }

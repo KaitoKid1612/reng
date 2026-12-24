@@ -6,6 +6,7 @@ import { PageTabPanel, PageTabs } from "@/components/ui/page-tabs";
 import { PagedList } from "@/components/ui/paged-list";
 import { GrammarExplain } from "@/components/lessons/grammar-explain";
 import { JapaneseText } from "@/components/lessons/japanese-text";
+import { LessonNextSteps } from "@/components/lessons/lesson-next-steps";
 import { LessonProgressButton } from "@/components/lessons/lesson-progress-button";
 import { PronunciationButton } from "@/components/lessons/pronunciation-button";
 import { SpeakerAvatar } from "@/components/lessons/speaker-avatar";
@@ -108,6 +109,16 @@ function ReaderDialogue({ slide, lessonId }: ReaderDialogueProps) {
       ))}
     </ol>
   );
+}
+
+// A class learner goes back to the class; only a guest browses the public catalog.
+function backOf(classId: string | undefined, isSignedIn: boolean) {
+  if (classId) {
+    return { href: `/classes/${classId}`, label: "Về lớp" };
+  }
+  return isSignedIn
+    ? { href: "/classes", label: "Lớp của tôi" }
+    : { href: "/lessons", label: "Các bài học" };
 }
 
 export function LessonReader({ lesson, progress, classId }: LessonReaderProps) {
@@ -323,54 +334,14 @@ export function LessonReader({ lesson, progress, classId }: LessonReaderProps) {
           completedAt={progress.completedAt}
         />
       )}
-      <div className="button-row">
-        <Link
-          href={`/lessons/${lesson.lessonId}/slide?version=${lesson.id}`}
-          className={buttonVariants()}
-        >
-          Ôn lại bằng slide
-        </Link>
-        {lesson.content.vocab.length > 0 && (
-          <Link
-            href={`/vocabulary/${lesson.lessonId}?version=${lesson.id}`}
-            className={buttonVariants({ variant: "outline" })}
-          >
-            Flashcard từ vựng
-          </Link>
-        )}
-        {listeningCount > 0 && (
-          <Link
-            href={`/listening/${lesson.lessonId}?version=${lesson.id}`}
-            className={buttonVariants({ variant: "outline" })}
-          >
-            Luyện nghe ({listeningCount} câu)
-          </Link>
-        )}
-        {kanjiCount > 0 && (
-          <Link
-            href={`/kanji/${lesson.lessonId}?version=${lesson.id}`}
-            className={buttonVariants({ variant: "outline" })}
-          >
-            Luyện kanji ({kanjiCount} từ)
-          </Link>
-        )}
-        {/* A class learner goes back to the class; only a guest browses the public catalog. */}
-        {classId && (
-          <Link href={`/classes/${classId}`} className={buttonVariants({ variant: "outline" })}>
-            Về lớp
-          </Link>
-        )}
-        {!classId && progress && (
-          <Link href="/classes" className={buttonVariants({ variant: "outline" })}>
-            Lớp của tôi
-          </Link>
-        )}
-        {!classId && !progress && (
-          <Link href="/lessons" className={buttonVariants({ variant: "outline" })}>
-            Các bài học
-          </Link>
-        )}
-      </div>
+      <LessonNextSteps
+        lessonId={lesson.lessonId}
+        versionId={lesson.id}
+        hasVocab={lesson.content.vocab.length > 0}
+        listeningCount={listeningCount}
+        characterLabel={kanjiCount > 0 ? `Luyện kanji (${kanjiCount} từ)` : null}
+        back={backOf(classId, progress !== null)}
+      />
     </article>
   );
 }

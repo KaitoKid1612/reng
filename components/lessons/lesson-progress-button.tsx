@@ -1,5 +1,6 @@
 "use client";
 
+import { CircleCheck } from "lucide-react";
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -43,11 +44,12 @@ export function LessonProgressButton({
   return (
     <div className="lesson-progress">
       {completed ? (
-        <p role="status" className="form-notice">
+        <p role="status" className="form-notice lesson-read">
+          <CircleCheck size={22} aria-hidden="true" />
           Đã đọc xong lúc {formatStudyDateTime(completed)}.
         </p>
       ) : (
-        <Button variant="outline" onClick={handleComplete} disabled={isSaving}>
+        <Button onClick={handleComplete} disabled={isSaving}>
           {isSaving ? "Đang lưu…" : "Đánh dấu đã đọc xong"}
         </Button>
       )}

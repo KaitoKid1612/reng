@@ -9,8 +9,10 @@ import { StartAttemptButton } from "@/components/classroom/start-attempt-button"
 import { ReopenExamForm } from "@/components/exams/open-exam-form";
 import { buttonVariants } from "@/components/ui/button";
 import { LinkPending } from "@/components/ui/link-pending";
-import { countBlankAnswers, getDeadlineState } from "@/lib/assignment";
+import { ScoreRing } from "@/components/ui/score-ring";
+import { countBlankAnswers, getDeadlineState, isFeedbackAvailable } from "@/lib/assignment";
 import { summarizePausedExam } from "@/lib/exam-pause";
+import { toPercent } from "@/lib/grading/grade";
 import { grammarRefs } from "@/lib/grammar-links";
 import {
   countSectionsOf,
@@ -86,9 +88,30 @@ export default async function AssignmentPage({ params }: AssignmentPageProps) {
   const now = new Date();
   const { assignment, openAttempt } = view;
   const blocker = describeBlocker(view, now);
-  const hasSubmitted = view.attempts.some((attempt) => attempt.status === "submitted");
+  const lastSubmitted = view.attempts
+    .filter((attempt) => attempt.status === "submitted")
+    .reduce<(typeof view.attempts)[number] | null>(
+      (latest, attempt) => (latest && latest.attemptNo > attempt.attemptNo ? latest : attempt),
+      null,
+    );
+  const hasSubmitted = lastSubmitted !== null;
   const isLate = getDeadlineState(assignment.dueAt, assignment.allowLate, now) === "late";
   const { exam } = assignment;
+  // The score of the last attempt, once it may be seen. A mock exam reports on the 180-point scale
+  // of its results page instead.
+  const lastScore =
+    !exam &&
+    lastSubmitted &&
+    isFeedbackAvailable(assignment, lastSubmitted.submittedAt, now) &&
+    lastSubmitted.score !== null &&
+    lastSubmitted.maxScore
+      ? {
+          attemptNo: lastSubmitted.attemptNo,
+          score: lastSubmitted.score,
+          maxScore: lastSubmitted.maxScore,
+          passed: lastSubmitted.passed === true,
+        }
+      : null;
   // A learner starting close to the deadline gets only the time left until it.
   const minutesToDue = assignment.dueAt
     ? Math.floor((Date.parse(assignment.dueAt) - now.getTime()) / 60_000)
@@ -217,7 +240,7 @@ export default async function AssignmentPage({ params }: AssignmentPageProps) {
           </li>
         )}
       </ul>
-      {isLate && (
+      {isLate && (openAttempt || !blocker) && (
         <p className="notice-panel">Đã quá hạn. Bài vẫn nhận nộp nhưng sẽ ghi là nộp muộn.</p>
       )}
       {pausedExam && openAttempt && (
@@ -277,6 +300,22 @@ export default async function AssignmentPage({ params }: AssignmentPageProps) {
       ) : null}
       {!openAttempt && (
         <div className="form-card">
+          {lastScore && (
+            <div className="result-summary">
+              <ScoreRing
+                percent={toPercent(lastScore.score, lastScore.maxScore)}
+                label={`${lastScore.score} trên ${lastScore.maxScore} điểm`}
+              />
+              <div>
+                <p className="result-headline">
+                  {lastScore.score}/{lastScore.maxScore} điểm
+                </p>
+                <p className="muted">
+                  Lượt {lastScore.attemptNo}, {lastScore.passed ? "đã đạt" : "chưa đạt"}
+                </p>
+              </div>
+            </div>
+          )}
           {blocker && <p>{blocker}</p>}
           {exam && !blocker && (
             <div className="notice-panel">

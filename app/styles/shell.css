@@ -274,6 +274,9 @@
 :where(.attempt-toolbar, .editor-toolbar) > :where(.button-row, .button) {
   margin-top: 0;
 }
+:where(.button-row) + :where(p) {
+  margin-top: 12px;
+}
 /* A status badge beside a button keeps its own height. */
 .item-actions {
   align-items: center;

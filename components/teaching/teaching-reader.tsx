@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { AudioStatus } from "@/components/audio-provider";
+import { LessonNextSteps } from "@/components/lessons/lesson-next-steps";
 import { LessonProgressButton } from "@/components/lessons/lesson-progress-button";
 import { PronunciationButton } from "@/components/lessons/pronunciation-button";
 import { buttonVariants } from "@/components/ui/button";
@@ -170,33 +171,17 @@ export function TeachingReader({
         />
       )}
       {!isPreview && (
-        <div className="button-row">
-          <Link href={slideHref} className={buttonVariants()}>
-            Ôn lại bằng slide
-          </Link>
-          {vocab.length > 0 && (
-            <Link
-              href={`/vocabulary/${lesson.lessonId}?version=${lesson.id}`}
-              className={buttonVariants({ variant: "outline" })}
-            >
-              Flashcard từ vựng
-            </Link>
-          )}
-          {hanziCount > 0 && (
-            <Link
-              href={`/kanji/${lesson.lessonId}?version=${lesson.id}`}
-              className={buttonVariants({ variant: "outline" })}
-            >
-              Luyện chữ Hán ({hanziCount} từ)
-            </Link>
-          )}
-          <Link
-            href={classId ? `/classes/${classId}` : "/classes"}
-            className={buttonVariants({ variant: "outline" })}
-          >
-            {classId ? "Về lớp" : "Lớp của tôi"}
-          </Link>
-        </div>
+        <LessonNextSteps
+          lessonId={lesson.lessonId}
+          versionId={lesson.id}
+          hasVocab={vocab.length > 0}
+          characterLabel={hanziCount > 0 ? `Luyện chữ Hán (${hanziCount} từ)` : null}
+          back={
+            classId
+              ? { href: `/classes/${classId}`, label: "Về lớp" }
+              : { href: "/classes", label: "Lớp của tôi" }
+          }
+        />
       )}
     </article>
   );

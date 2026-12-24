@@ -355,6 +355,78 @@ progress::-webkit-progress-value {
   color: var(--muted);
   white-space: nowrap;
 }
+/* The score with its buttons, and beside it the day's goal and next task (result-next.tsx). A mock
+   exam's report needs the whole width, so there they lie below it in a row. */
+.result-top {
+  display: grid;
+  gap: 24px;
+}
+.result-top > div {
+  min-width: 0;
+}
+.result-next {
+  min-height: 232px;
+  padding: 18px 20px 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--panel-radius);
+  background: var(--surface);
+  box-shadow: var(--panel-shadow);
+}
+.result-next[data-loading] {
+  background: var(--border);
+  opacity: 0.5;
+}
+.button-row + .result-next {
+  max-width: 420px;
+  margin-top: 24px;
+}
+.result-next-title {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.45;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+/* On a phone the task's button sits beside its title, so the answers below stay close. */
+@media (max-width: 600px) {
+  .result-next {
+    min-height: 196px;
+    padding: 16px;
+  }
+  .result-next-task {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 12px;
+  }
+  .result-next-task > .today-kind {
+    grid-column: 1 / -1;
+  }
+  .result-next-task > .button {
+    margin: 0;
+    padding-inline: 14px;
+  }
+}
+@media (min-width: 901px) {
+  .result-top:not([data-exam]) {
+    grid-template-columns: minmax(0, 1fr) 360px;
+    align-items: start;
+  }
+  .result-top[data-exam] .result-next {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 32px;
+    align-items: center;
+    min-height: 128px;
+  }
+  .result-top[data-exam] .daily-goal {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+}
 /* Class result (results/page.tsx): a headline saying what the score means, the points against the
    pass mark, and a chip comparing it with the attempt or mock exam before. A rise is green; a fall
    stays neutral, since a red mark on a lower retry only discourages the next one. */

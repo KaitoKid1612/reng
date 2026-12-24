@@ -82,6 +82,10 @@
   h1 {
     font-size: 28px;
   }
+  /* An assignment's own title can be a whole sentence. */
+  :is(.results-page, .assignment-page) h1 {
+    font-size: 23px;
+  }
   h2 {
     font-size: 22px;
   }

@@ -80,8 +80,8 @@ export function ResultRow({ item, number, grammarLinks }: ResultRowProps) {
           Lời nghe:{" "}
           <span lang={item.view.lang}>
             <TranscriptText text={item.transcript} />
-          </span>{" "}
-          (bạn đã nghe {item.listenCount} lần)
+          </span>
+          {item.listenCount ? ` (bạn đã nghe ${item.listenCount} lần)` : ""}
         </p>
       )}
       {item.source?.audioUrl && (

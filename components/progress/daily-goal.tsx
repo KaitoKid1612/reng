@@ -70,8 +70,13 @@ export function DailyGoalLinkRoom() {
   );
 }
 
+interface DailyGoalCardProps extends DailyGoalProps {
+  // Off where the learner only looks at the goal, such as beside a result.
+  isAdjustable?: boolean;
+}
+
 /** Today's questions as a ring that closes at the learner's goal, which they choose here. */
-export function DailyGoal({ answeredToday }: DailyGoalProps) {
+export function DailyGoal({ answeredToday, isAdjustable = true }: DailyGoalCardProps) {
   const progress = useGoalProgress(answeredToday);
   const isCelebrated = useGoalCelebrated();
   return (
@@ -86,19 +91,21 @@ export function DailyGoal({ answeredToday }: DailyGoalProps) {
       <div>
         <h2 id="daily-goal-title">Mục tiêu hôm nay</h2>
         <p>{progress.message}</p>
-        <label className="daily-goal-choice">
-          Mỗi ngày{" "}
-          <select
-            value={progress.goal}
-            onChange={(event) => saveDailyGoal(parseDailyGoal(event.target.value))}
-          >
-            {DAILY_GOALS.map((option) => (
-              <option key={option} value={option}>
-                {option} câu
-              </option>
-            ))}
-          </select>
-        </label>
+        {isAdjustable && (
+          <label className="daily-goal-choice">
+            Mỗi ngày{" "}
+            <select
+              value={progress.goal}
+              onChange={(event) => saveDailyGoal(parseDailyGoal(event.target.value))}
+            >
+              {DAILY_GOALS.map((option) => (
+                <option key={option} value={option}>
+                  {option} câu
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
       </div>
     </section>
   );

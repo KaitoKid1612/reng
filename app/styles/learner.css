@@ -429,6 +429,23 @@
 .lesson-progress {
   margin: 32px 0 20px;
 }
+.lesson-read {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+/* Drills after a lesson (components/lessons/lesson-next-steps.tsx), apart from the word list. */
+.lesson-next {
+  margin-top: 40px;
+}
+.lesson-next h2 {
+  margin-bottom: 14px;
+  font-size: 21px;
+}
+.lesson-next .tool-tiles {
+  margin-bottom: 8px;
+}
 .submit-confirm {
   flex-basis: 100%;
   border-left: 3px solid var(--attention);
