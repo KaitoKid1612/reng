@@ -1,9 +1,9 @@
 import Link from "next/link";
 
 import { JlptKanjiRadicals } from "@/components/kanji/jlpt-kanji-radicals";
+import { KanjiLevelTools } from "@/components/kanji/kanji-level-tools";
 import { KanjiViewTabs } from "@/components/kanji/kanji-view-tabs";
 import { SubjectStudyNav } from "@/components/self-study/subject-study-nav";
-import { buttonVariants } from "@/components/ui/button";
 import { kanjiRadicalPages } from "@/lib/jlpt-list-pages";
 import { KANJI_LEVEL_LABELS, KANJI_LEVELS } from "@/lib/jlpt-kanji";
 import { KANJI_LEVEL_DATA } from "@/lib/kanji-data";
@@ -36,7 +36,7 @@ export function jlptKanjiRadicalsMetadata(level: KanjiLevel, radicalId: string):
   };
 }
 
-// A level's kanji at one radical: the heading and level switch stay the same on every radical.
+// A level's kanji at one radical: the heading, level switch and tools are those of the topic list.
 export function JlptKanjiRadicalsPage({ level, radicalId }: JlptKanjiRadicalsPageProps) {
   const data = KANJI_LEVEL_DATA[level];
   const label = KANJI_LEVEL_LABELS[level];
@@ -49,27 +49,24 @@ export function JlptKanjiRadicalsPage({ level, radicalId }: JlptKanjiRadicalsPag
           <h1>Kanji {label} theo bộ thủ</h1>
           <p>
             {data.items.length} chữ thuộc {radicalCount} bộ. Bộ thường cho biết nghĩa:{" "}
-            <span lang="ja">休 体 住</span> có bộ Nhân <span lang="ja">亻</span> (người),{" "}
             <span lang="ja">海 洗 池</span> có bộ Thủy <span lang="ja">氵</span> (nước). Phần còn
-            lại của chữ nhiều khi cho biết âm:{" "}
+            lại nhiều khi cho biết âm:{" "}
             <Link href="/jlpt-kanji/han-viet#cung-phan-am">xem các chữ cùng phần âm</Link>.
           </p>
         </div>
-        <Link href={`/jlpt-kanji/${level}/practice`} className={buttonVariants()}>
-          Luyện kanji {label}
-        </Link>
+        <nav className="kanji-level-switch" aria-label="Cấp độ">
+          {KANJI_LEVELS.map((item) => (
+            <Link
+              key={item}
+              href={`/jlpt-kanji/${item}/radicals`}
+              aria-current={item === level ? "page" : undefined}
+            >
+              Kanji {KANJI_LEVEL_LABELS[item]}
+            </Link>
+          ))}
+        </nav>
       </div>
-      <nav className="kanji-level-switch" aria-label="Cấp độ">
-        {KANJI_LEVELS.map((item) => (
-          <Link
-            key={item}
-            href={`/jlpt-kanji/${item}/radicals`}
-            aria-current={item === level ? "page" : undefined}
-          >
-            Kanji {KANJI_LEVEL_LABELS[item]}
-          </Link>
-        ))}
-      </nav>
+      <KanjiLevelTools level={level} />
       <KanjiViewTabs level={level} current="radical" />
       <JlptKanjiRadicals
         level={level}

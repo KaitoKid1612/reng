@@ -5,7 +5,7 @@ import { KanjiChallenge } from "@/components/kanji/kanji-challenge";
 import { SubjectStudyNav } from "@/components/self-study/subject-study-nav";
 import { isKanjiLevel, KANJI_LEVEL_LABELS } from "@/lib/jlpt-kanji";
 import { bestScoreKey, CHALLENGE_SECONDS, createChallengeQuestions } from "@/lib/kanji-challenge";
-import { kanjiGroupPage } from "@/lib/jlpt-list-pages";
+import { kanjiCardPath, kanjiGroupPage } from "@/lib/jlpt-list-pages";
 import { KANJI_LEVEL_DATA } from "@/lib/kanji-data";
 import { meaningLabel } from "@/lib/kanji-learning";
 
@@ -43,19 +43,26 @@ export default async function KanjiChallengePage({
   const group = data.groups.find((item) => item.id === groupParam);
   const items = group ? data.items.filter((item) => item.group === group.id) : data.items;
   const questions = createChallengeQuestions(items, data.items);
-  const labels = Object.fromEntries(items.map((item) => [item.kanji, meaningLabel(item)]));
+  // Only the characters this deal can miss travel to the browser, not the whole level.
+  const asked = new Set(questions.map((question) => question.kanji));
+  const characters = Object.fromEntries(
+    items
+      .filter((item) => asked.has(item.kanji))
+      .map((item) => [item.kanji, { label: meaningLabel(item), href: kanjiCardPath(level, item) }]),
+  );
   const label = KANJI_LEVEL_LABELS[level];
   return (
     <>
       <SubjectStudyNav subjectId="japanese" currentHref="/jlpt-kanji/n5" />
       <div className="narrow-page">
         <h1>
-          Thử thách {CHALLENGE_SECONDS} giây {label}: {group?.title ?? "cả cấp"}
+          Thử thách {CHALLENGE_SECONDS} giây {label}
+          {group ? `: ${group.title}` : ""}
         </h1>
         <KanjiChallenge
           key={questions.map((question) => question.id).join("|")}
           questions={questions}
-          labels={labels}
+          characters={characters}
           bestKey={bestScoreKey(level, group?.id)}
           learnHref={`/jlpt-kanji/${level}/learn${group ? `?group=${group.id}` : ""}`}
         />

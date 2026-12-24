@@ -167,8 +167,13 @@ progress::-webkit-progress-value {
   background: var(--primary);
 }
 .practice-title {
+  margin-bottom: 16px;
   font-size: 24px;
   text-align: center;
+}
+/* The prompt card and the answers under it are two blocks, not one. */
+.flashcard + :is(.form-card, .answer-form) {
+  margin-top: 16px;
 }
 .question-square {
   width: 200px;
@@ -220,43 +225,62 @@ progress::-webkit-progress-value {
 .answer-form > .small {
   margin: 8px 0 20px;
 }
+/* The box after an answer (components/ui/answer-verdict.tsx): the verdict, the icon and the edge
+   carry the outcome's colour; the explanation keeps the text colour, so the word to learn is what
+   stands out and not a paragraph of red. */
 .answer-feedback {
   display: flex;
   gap: 10px;
   align-items: flex-start;
-  padding: 16px;
-  border-left: 3px solid;
+  padding: 14px 16px;
+  border-left: 4px solid var(--verdict);
+  border-radius: 0 var(--radius) var(--radius) 0;
   margin-bottom: 20px;
-  font-size: 15px;
-  background: var(--surface);
+  font-size: 16px;
+  background: color-mix(in srgb, var(--verdict) 7%, var(--surface));
+  color: var(--foreground);
 }
-.answer-feedback svg {
+.answer-feedback.feedback-correct {
+  --verdict: var(--correct);
+}
+.answer-feedback.feedback-wrong {
+  --verdict: var(--wrong);
+}
+.answer-feedback > svg {
   flex-shrink: 0;
-  margin-top: 3px;
+  margin-top: 4px;
+  color: var(--verdict);
 }
 .answer-feedback > div {
+  display: grid;
+  gap: 4px;
   min-width: 0;
   overflow-wrap: anywhere;
 }
-.feedback-correct {
-  color: var(--correct);
+.answer-verdict {
+  color: var(--verdict);
+  font-weight: 700;
+}
+/* An example sentence and its translation, one under the other. */
+.answer-example {
+  display: grid;
+  gap: 2px;
+}
+.answer-example > [lang="ja"] {
+  font-size: 18px;
 }
 /* A run of right answers in a class practice set (answer-feedback.tsx). */
 .answer-streak {
   display: inline-flex;
   align-items: center;
+  justify-self: start;
   gap: 6px;
-  margin: 6px 0 2px;
   padding: 2px 10px;
   border-radius: 999px;
   font-weight: 600;
   background: color-mix(in srgb, var(--brand-bell) 22%, transparent);
   color: var(--attention);
 }
-.answer-streak svg {
-  margin-top: 0;
-}
-.feedback-wrong,
 .error-text {
   color: var(--wrong);
 }
@@ -312,9 +336,6 @@ progress::-webkit-progress-value {
 .listening-player button[aria-pressed="true"] {
   background: var(--primary-soft);
   color: var(--primary);
-}
-.transcript {
-  color: var(--foreground);
 }
 /* The big figure and its smaller "(7/11 điểm)" wrap as two boxes, so a narrow screen moves the
    whole caption under the figure instead of splitting it across a 64px line. */
@@ -622,6 +643,9 @@ progress::-webkit-progress-value {
     position: sticky;
     top: 16px;
     min-height: 320px;
+  }
+  .practice-split > .flashcard + form {
+    margin-top: 0;
   }
 }
 /* On a computer the options carry 1–4, the keys that pick them and the exam's own numbering. */

@@ -323,6 +323,7 @@ export function ReviewSession({ cards, studyCard, hasMore }: ReviewSessionProps)
             deckId={card.kind === "vocab" ? card.lessonId : `kanji-${card.level}`}
             vocab={card.vocab}
             isFlipped={isFlipped}
+            onFlip={() => setIsFlipped(true)}
           />
           {isFlipped ? (
             <RatingButtons isDisabled={isSending} onRate={handleRate} />

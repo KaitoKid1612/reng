@@ -9,6 +9,7 @@ import { AnswerInput } from "@/components/classroom/answer-input";
 import { playFeedbackSound } from "@/components/feedback-sound";
 import { usePracticeKeys } from "@/components/practice-keys";
 import { SoundToggle } from "@/components/sound-toggle";
+import { AnswerVerdict } from "@/components/ui/answer-verdict";
 import { Button } from "@/components/ui/button";
 import { PracticeScore } from "@/components/ui/score-ring";
 import {
@@ -116,11 +117,6 @@ function choiceResult(question: KanjiQuestion, answer: string, index: number) {
     return "correct";
   }
   return answer === String(index) ? "wrong" : undefined;
-}
-
-function describeWord(question: KanjiQuestion) {
-  const { word } = question;
-  return `${word.written} đọc là ${word.reading}: ${word.meaning}.`;
 }
 
 // Reading traps (voicing, long vowels, っ) are built from kana, so pinyin lessons keep typing.
@@ -415,19 +411,13 @@ export function KanjiPractice({
           </p>
         )}
         {feedback && (
-          <div
-            className={`answer-feedback ${feedback.correct ? "feedback-correct" : "feedback-wrong"}`}
-            role="status"
-          >
-            {feedback.correct ? (
-              <Check size={20} aria-hidden="true" />
-            ) : (
-              <X size={20} aria-hidden="true" />
-            )}
-            <span>
-              {feedback.correct ? "Đúng rồi!" : "Chưa đúng."} {describeWord(question)}
-            </span>
-          </div>
+          <AnswerVerdict isCorrect={feedback.correct}>
+            <p>
+              <strong lang={lang}>{question.word.written}</strong> đọc là{" "}
+              <strong lang={settings.readingLang}>{question.word.reading}</strong>:{" "}
+              {question.word.meaning}.
+            </p>
+          </AnswerVerdict>
         )}
         <div className="button-row">
           <Button type="submit" ref={submitRef}>

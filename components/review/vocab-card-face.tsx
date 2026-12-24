@@ -8,12 +8,20 @@ interface VocabCardFaceProps {
   deckId: string;
   vocab: StudyWord;
   isFlipped: boolean;
+  onFlip: () => void;
 }
 
-export function VocabCardFace({ deckId, vocab, isFlipped }: VocabCardFaceProps) {
+export function VocabCardFace({ deckId, vocab, isFlipped, onFlip }: VocabCardFaceProps) {
+  // A single Japanese character is something to write, so it sits in a writing square.
+  const isCharacter = vocab.lang === "ja" && [...vocab.front].length === 1;
   return (
-    <div className="flashcard" data-flipped={isFlipped}>
-      <span className="flashcard-front" lang={vocab.lang}>
+    // A tap anywhere on the card turns it; "Lật thẻ" under it is the button for the keyboard and
+    // for screen readers.
+    <div className="flashcard" data-flipped={isFlipped} onClick={isFlipped ? undefined : onFlip}>
+      <span
+        className={isCharacter ? "flashcard-front writing-square" : "flashcard-front"}
+        lang={vocab.lang}
+      >
         {vocab.front}
       </span>
       {isFlipped && (

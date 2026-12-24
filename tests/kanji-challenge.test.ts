@@ -4,6 +4,7 @@ import { test } from "node:test";
 import {
   applyAnswer,
   bestScoreKey,
+  describeRecord,
   COMBO_FOR_DOUBLE,
   createChallengeQuestions,
   EMPTY_SCORE,
@@ -67,4 +68,16 @@ test("Right answers add a point and time, five in a row double them; a wrong one
 test("Best scores are kept per level and per group", () => {
   assert.equal(bestScoreKey("n4"), "reng:kanji-challenge:n4");
   assert.equal(bestScoreKey("n4", "body"), "reng:kanji-challenge:n4:body");
+});
+
+test("The end of a timed game compares the points with the record before it", () => {
+  assert.deepEqual(describeRecord(7, 0), { isNew: true, text: "Kỷ lục đầu tiên của bạn!" });
+  assert.deepEqual(describeRecord(12, 9), {
+    isNew: true,
+    text: "Kỷ lục mới, hơn lần trước 3 điểm!",
+  });
+  assert.equal(describeRecord(9, 9).isNew, false);
+  assert.match(describeRecord(9, 9).text, /Bằng kỷ lục 9 điểm/);
+  assert.equal(describeRecord(7, 9).text, "Còn 3 điểm nữa là phá kỷ lục 9.");
+  assert.equal(describeRecord(0, 0).isNew, false);
 });

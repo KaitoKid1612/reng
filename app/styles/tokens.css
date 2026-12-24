@@ -24,6 +24,14 @@
   --correct: #2e7d53;
   --wrong: #c0392b;
   --attention: #8b571f;
+  /* Label tints, after the coloured labels on school notebooks. They tell kinds of activity
+     apart (a game, writing, progress), never right from wrong; indigo is --primary-soft. */
+  --tint-bell: #fbecd0;
+  --tint-bell-ink: #8b571f;
+  --tint-leaf: #dcefe3;
+  --tint-leaf-ink: #256b46;
+  --tint-plum: #f0e3f4;
+  --tint-plum-ink: #7a3e8f;
   /* Live quiz options A–F: colour as well as letter tells them apart on the shared screen. */
   --live-option-0: #2b4c7e;
   --live-option-1: #a2551c;
@@ -70,6 +78,12 @@
   --correct: #83d7a4;
   --wrong: #ff9a91;
   --attention: #e8c47a;
+  --tint-bell: #463a22;
+  --tint-bell-ink: #e8c47a;
+  --tint-leaf: #223f33;
+  --tint-leaf-ink: #83d7a4;
+  --tint-plum: #43304d;
+  --tint-plum-ink: #d6a8e6;
   --live-option-0: #a8c9f0;
   --live-option-1: #f2b27c;
   --live-option-2: #83d7a4;

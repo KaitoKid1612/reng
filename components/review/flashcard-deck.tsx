@@ -199,7 +199,18 @@ export function FlashcardDeck({ source, cards, canSchedule }: FlashcardDeckProps
         </span>
         <span>{revisions.get(card.vocab.id) ? "Đã có lịch ôn" : "Thẻ mới"}</span>
       </p>
-      <VocabCardFace deckId={deckId} vocab={card.vocab} isFlipped={isFlipped} />
+      <progress
+        className="review-progress"
+        value={canSchedule ? ratedIds.size : index}
+        max={cards.length}
+        aria-hidden="true"
+      />
+      <VocabCardFace
+        deckId={deckId}
+        vocab={card.vocab}
+        isFlipped={isFlipped}
+        onFlip={() => setIsFlipped(true)}
+      />
       {/* On a phone these stay at the bottom edge, so a tall card never pushes them off screen. */}
       <div ref={actionsRef} className="flashcard-actions" data-flipped={isFlipped}>
         {!isFlipped && (

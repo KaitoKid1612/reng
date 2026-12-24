@@ -2,34 +2,33 @@
 
 import "@fontsource/klee-one/400.css";
 
-import { Check, Flame, Timer, Trophy, X } from "lucide-react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { Check, Flame, Timer, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 
 import { playFeedbackSound } from "@/components/feedback-sound";
+import { KanjiChallengeResult } from "@/components/kanji/kanji-challenge-result";
+import { KanjiChallengeStart } from "@/components/kanji/kanji-challenge-start";
 import { OPTION_LANG, optionResult, QuizPrompt } from "@/components/kanji/kanji-learn-quiz";
+import { saveChallengeBest, useChallengeBest } from "@/components/kanji/use-challenge-best";
 import { usePracticeKeys } from "@/components/practice-keys";
 import { SoundToggle } from "@/components/sound-toggle";
-import { Button, buttonVariants } from "@/components/ui/button";
 import {
   applyAnswer,
   CHALLENGE_SECONDS,
   COMBO_FOR_DOUBLE,
   EMPTY_SCORE,
-  TIME_BONUS_SECONDS,
-  TIME_PENALTY_SECONDS,
   UNTIMED_QUESTIONS,
 } from "@/lib/kanji-challenge";
 import { LEARN_QUESTION_PROMPTS } from "@/lib/kanji-learning";
 
+import type { ChallengeCharacter } from "@/components/kanji/kanji-challenge-result";
 import type { ChallengeMode, ChallengeScore } from "@/lib/kanji-challenge";
 import type { LearnQuestion } from "@/lib/kanji-learning";
 
 interface KanjiChallengeProps {
   questions: LearnQuestion[];
-  // The meaning of each character asked, for the list of missed ones at the end.
-  labels: Record<string, string>;
+  // The characters asked, for the list of missed ones at the end.
+  characters: Record<string, ChallengeCharacter>;
   bestKey: string;
   learnHref: string;
 }
@@ -42,44 +41,13 @@ const RIGHT_PAUSE_MS = 250;
 const WRONG_PAUSE_MS = 1100;
 const TICK_MS = 100;
 
-// The best timed score of a level, kept in the browser; a save tells every reader on the page.
-const BEST_CHANGE_EVENT = "reng-kanji-challenge-best";
-
-function readBest(key: string) {
-  try {
-    const value = Number(window.localStorage.getItem(key));
-    return Number.isFinite(value) && value > 0 ? value : 0;
-  } catch {
-    return 0;
-  }
-}
-
-function saveBest(key: string, value: number) {
-  try {
-    window.localStorage.setItem(key, String(value));
-  } catch {
-    // A browser that keeps nothing (private mode) only loses the record.
-  }
-  window.dispatchEvent(new Event(BEST_CHANGE_EVENT));
-}
-
-function subscribeBest(onChange: () => void) {
-  window.addEventListener(BEST_CHANGE_EVENT, onChange);
-  window.addEventListener("storage", onChange);
-  return () => {
-    window.removeEventListener(BEST_CHANGE_EVENT, onChange);
-    window.removeEventListener("storage", onChange);
-  };
-}
-
 /**
  * A minute of quick questions on a level's kanji: their meaning, a word's reading, the character
  * from its name. Right answers add a point and two seconds (two points from five in a row), wrong
  * ones take three seconds. The best timed score is kept in the browser. Without the clock it asks
  * twenty questions.
  */
-export function KanjiChallenge({ questions, labels, bestKey, learnHref }: KanjiChallengeProps) {
-  const router = useRouter();
+export function KanjiChallenge({ questions, characters, bestKey, learnHref }: KanjiChallengeProps) {
   const [phase, setPhase] = useState<Phase>("ready");
   const [mode, setMode] = useState<ChallengeMode>("timed");
   const [index, setIndex] = useState(0);
@@ -88,14 +56,11 @@ export function KanjiChallenge({ questions, labels, bestKey, learnHref }: KanjiC
   const [now, setNow] = useState(0);
   const [deadline, setDeadline] = useState(0);
   const [timeChange, setTimeChange] = useState<{ seconds: number; id: number } | null>(null);
-  const best = useSyncExternalStore(
-    subscribeBest,
-    () => readBest(bestKey),
-    () => 0,
-  );
-  const [isRecord, setIsRecord] = useState(false);
+  const best = useChallengeBest(bestKey);
+  // The record this game is measured against, taken when it starts.
+  const [previousBest, setPreviousBest] = useState(0);
+  const gameRef = useRef<HTMLDivElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
-  const titleRef = useRef<HTMLHeadingElement>(null);
   const question = questions[index];
   const isTimed = mode === "timed";
   const secondsLeft = Math.max(0, Math.ceil((deadline - now) / 1000));
@@ -108,8 +73,7 @@ export function KanjiChallenge({ questions, labels, bestKey, learnHref }: KanjiC
       setPhase("over");
       playFeedbackSound("complete");
       if (isTimed && score.points > best) {
-        setIsRecord(best > 0);
-        saveBest(bestKey, score.points);
+        saveChallengeBest(bestKey, score.points);
       }
     };
   });
@@ -130,9 +94,11 @@ export function KanjiChallenge({ questions, labels, bestKey, learnHref }: KanjiC
     }
   }, [isOutOfTime]);
 
+  // The game takes the place of the start panel; on a phone it begins at the top of the window, so
+  // the four answers are on screen while the clock runs.
   useEffect(() => {
-    if (phase === "over") {
-      titleRef.current?.focus();
+    if (phase === "playing") {
+      gameRef.current?.scrollIntoView({ block: "start" });
     }
   }, [phase]);
 
@@ -158,15 +124,16 @@ export function KanjiChallenge({ questions, labels, bestKey, learnHref }: KanjiC
     return () => window.clearTimeout(timer);
   }, [phase, picked, isRightPick, isLastQuestion]);
 
-  function start() {
+  function start(nextMode: ChallengeMode) {
     const startedAt = Date.now();
+    setMode(nextMode);
+    setPreviousBest(best);
     setNow(startedAt);
     setDeadline(startedAt + CHALLENGE_SECONDS * 1000);
     setIndex(0);
     setPicked(null);
     setScore(EMPTY_SCORE);
     setTimeChange(null);
-    setIsRecord(false);
     setPhase("playing");
   }
 
@@ -192,93 +159,24 @@ export function KanjiChallenge({ questions, labels, bestKey, learnHref }: KanjiC
   });
 
   if (phase === "ready") {
-    return (
-      <section className="form-card kanji-challenge-ready" aria-labelledby="challenge-rules">
-        <h2 id="challenge-rules">Luật chơi</h2>
-        <ul>
-          <li>
-            Trả lời thật nhanh: nghĩa của chữ, cách đọc của từ, chọn đúng chữ theo âm Hán Việt.
-          </li>
-          <li>
-            Đúng: +1 điểm, +{TIME_BONUS_SECONDS} giây. Đúng liền {COMBO_FOR_DOUBLE} câu trở lên: mỗi
-            câu ×2 điểm.
-          </li>
-          <li>Sai: −{TIME_PENALTY_SECONDS} giây, mất chuỗi.</li>
-        </ul>
-        <fieldset className="kanji-challenge-modes">
-          <legend>Thời gian</legend>
-          <label className="choice-label">
-            <input
-              type="radio"
-              name="challenge-mode"
-              checked={mode === "timed"}
-              onChange={() => setMode("timed")}
-            />
-            {CHALLENGE_SECONDS} giây, tính kỷ lục
-          </label>
-          <label className="choice-label">
-            <input
-              type="radio"
-              name="challenge-mode"
-              checked={mode === "untimed"}
-              onChange={() => setMode("untimed")}
-            />
-            Không tính giờ, {UNTIMED_QUESTIONS} câu
-          </label>
-        </fieldset>
-        {best > 0 && (
-          <p className="kanji-challenge-best">
-            <Trophy size={18} aria-hidden="true" /> Kỷ lục của bạn: {best} điểm
-          </p>
-        )}
-        <Button onClick={start}>Bắt đầu</Button>
-      </section>
-    );
+    return <KanjiChallengeStart best={best} onStart={start} />;
   }
 
   if (phase === "over" || !question) {
     return (
-      <section className="form-card kanji-challenge-over" aria-labelledby="challenge-over-title">
-        <h2 id="challenge-over-title" ref={titleRef} tabIndex={-1}>
-          {isTimed ? "Hết giờ!" : `Xong ${total} câu`}
-        </h2>
-        <p className="kanji-challenge-points">
-          <strong>{score.points}</strong> điểm
-        </p>
-        {isRecord && (
-          <p className="kanji-challenge-record">
-            <Trophy size={20} aria-hidden="true" /> Kỷ lục mới!
-          </p>
-        )}
-        <p>
-          Đúng {score.right} câu, sai {score.wrong} câu, chuỗi dài nhất {score.bestCombo}.
-          {isTimed && best > 0 ? ` Kỷ lục: ${best} điểm.` : ""}
-        </p>
-        {score.missed.length > 0 && (
-          <>
-            <h3>Chữ cần ôn lại</h3>
-            <ul className="kanji-challenge-missed">
-              {score.missed.map((kanji) => (
-                <li key={kanji}>
-                  <span lang="ja">{kanji}</span> {labels[kanji]}
-                </li>
-              ))}
-            </ul>
-          </>
-        )}
-        <div className="button-row">
-          <Button onClick={() => router.refresh()}>Chơi lại</Button>
-          <Link href={learnHref} className={buttonVariants({ variant: "outline" })}>
-            Học chữ mới
-          </Link>
-        </div>
-      </section>
+      <KanjiChallengeResult
+        title={isTimed ? "Hết giờ!" : `Xong ${total} câu`}
+        score={score}
+        previousBest={isTimed ? previousBest : null}
+        characters={characters}
+        learnHref={learnHref}
+      />
     );
   }
 
   const isDouble = score.combo >= COMBO_FOR_DOUBLE;
   return (
-    <div className="practice-session kanji-challenge">
+    <div className="practice-session kanji-challenge" ref={gameRef}>
       <div className="kanji-challenge-bar">
         <span className="kanji-challenge-score">
           <strong>{score.points}</strong> điểm

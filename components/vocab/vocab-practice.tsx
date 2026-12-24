@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { playFeedbackSound } from "@/components/feedback-sound";
 import { usePracticeKeys } from "@/components/practice-keys";
 import { SoundToggle } from "@/components/sound-toggle";
+import { AnswerVerdict } from "@/components/ui/answer-verdict";
 import { Button } from "@/components/ui/button";
 import { PracticeScore } from "@/components/ui/score-ring";
 import { paperWording, withWord } from "@/lib/jlpt-vocab";
@@ -70,17 +71,21 @@ function resultOf(question: VocabQuestion, chosen: number, index: number) {
   return chosen === index ? "wrong" : undefined;
 }
 
-// What the learner sees after checking: the sentence with the word in place, its translation and
-// the word itself, so a wrong pick is corrected with the whole context.
+// What the learner sees after checking: the word with its reading and meaning first, then the
+// sentence with the word in place and its translation, so a wrong pick is corrected in context.
 function Explanation({ item }: ExplanationProps) {
   return (
-    <span>
-      <span lang="ja">{withWord(item.example.ja)}</span> {item.example.vi}{" "}
-      <span lang="ja">
-        {item.word}（{item.reading}）
-      </span>
-      : {item.meaning}.
-    </span>
+    <>
+      <p>
+        <strong lang="ja">{item.word}</strong>
+        {item.word !== item.reading && <span lang="ja">（{item.reading}）</span>}:{" "}
+        <strong>{item.meaning}</strong>
+      </p>
+      <p className="answer-example">
+        <span lang="ja">{withWord(item.example.ja)}</span>
+        <span className="muted">{item.example.vi}</span>
+      </p>
+    </>
   );
 }
 
@@ -273,8 +278,8 @@ export function VocabPractice({ level, items, pool }: VocabPracticeProps) {
             {mistakes.map(({ question, choice }) => (
               <li key={question.id}>
                 <span lang="ja">{question.item.word}</span>
-                <span>
-                  <span className="muted">
+                <div>
+                  <p className="muted">
                     {choice < 0 ? (
                       "Bạn chọn Không biết"
                     ) : (
@@ -283,10 +288,9 @@ export function VocabPractice({ level, items, pool }: VocabPracticeProps) {
                         <span lang={optionLang(question.kind)}>{question.options[choice]}</span>
                       </>
                     )}
-                  </span>
-                  <br />
+                  </p>
                   <Explanation item={question.item} />
-                </span>
+                </div>
               </li>
             ))}
           </ul>
@@ -397,19 +401,9 @@ export function VocabPractice({ level, items, pool }: VocabPracticeProps) {
           </p>
         )}
         {isChecked && (
-          <div
-            className={`answer-feedback ${isCorrect ? "feedback-correct" : "feedback-wrong"}`}
-            role="status"
-          >
-            {isCorrect ? (
-              <Check size={20} aria-hidden="true" />
-            ) : (
-              <X size={20} aria-hidden="true" />
-            )}
-            <span>
-              {isCorrect ? "Đúng rồi!" : "Chưa đúng."} <Explanation item={question.item} />
-            </span>
-          </div>
+          <AnswerVerdict isCorrect={isCorrect}>
+            <Explanation item={question.item} />
+          </AnswerVerdict>
         )}
         <div className="button-row">
           <Button type="submit" ref={submitRef}>

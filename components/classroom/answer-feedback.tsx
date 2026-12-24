@@ -1,9 +1,10 @@
-import { Check, Flame, X } from "lucide-react";
+import { Flame } from "lucide-react";
 
 import { AnswerText } from "@/components/classroom/answer-text";
 import { GrammarLinkList } from "@/components/classroom/grammar-link-list";
 import { TranscriptText } from "@/components/classroom/transcript-text";
 import { FuriganaText } from "@/components/lessons/japanese-text";
+import { AnswerVerdict } from "@/components/ui/answer-verdict";
 import { PRAISED_STREAK } from "@/lib/practice-progress";
 
 import type { GrammarLink } from "@/lib/grammar-links";
@@ -37,41 +38,35 @@ export function AnswerFeedback({
   streak = 0,
 }: AnswerFeedbackProps) {
   return (
-    <div
-      className={`answer-feedback ${isCorrect ? "feedback-correct" : "feedback-wrong"}`}
-      role="status"
-    >
-      {isCorrect ? <Check size={20} aria-hidden="true" /> : <X size={20} aria-hidden="true" />}
-      <div>
+    <AnswerVerdict isCorrect={isCorrect}>
+      {isCorrect && streak >= PRAISED_STREAK && (
+        <p className="answer-streak">
+          <Flame size={16} aria-hidden="true" /> {streak} câu đúng liên tiếp!
+        </p>
+      )}
+      <p>
+        Đáp án:{" "}
+        <strong lang={lang}>
+          <AnswerText text={correctText} />
+        </strong>
+      </p>
+      {hint && (
         <p>
-          {isCorrect ? "Đúng rồi!" : "Chưa đúng."} Đáp án:{" "}
-          <strong lang={lang}>
-            <AnswerText text={correctText} />
-          </strong>
+          <strong>{hint}</strong>
         </p>
-        {isCorrect && streak >= PRAISED_STREAK && (
-          <p className="answer-streak">
-            <Flame size={16} aria-hidden="true" /> {streak} câu đúng liên tiếp!
-          </p>
-        )}
-        {hint && (
-          <p className="answer-hint">
-            <strong>{hint}</strong>
-          </p>
-        )}
-        <p className="muted">
-          <FuriganaText text={explain} />
+      )}
+      <p className="muted">
+        <FuriganaText text={explain} />
+      </p>
+      {transcript && (
+        <p>
+          Lời nghe:{" "}
+          <span lang={transcriptLang}>
+            <TranscriptText text={transcript} />
+          </span>
         </p>
-        {transcript && (
-          <p className="transcript">
-            Lời nghe:{" "}
-            <span lang={transcriptLang}>
-              <TranscriptText text={transcript} />
-            </span>
-          </p>
-        )}
-        <GrammarLinkList links={grammarLinks} />
-      </div>
-    </div>
+      )}
+      <GrammarLinkList links={grammarLinks} />
+    </AnswerVerdict>
   );
 }

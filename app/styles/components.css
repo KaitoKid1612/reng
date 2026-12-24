@@ -14,6 +14,28 @@
 .narrow-page > .inline-links {
   margin-top: 20px;
 }
+/* The indigo panel of a page that holds its first action; the action is brass, a second one is an
+   outline in the panel's ink. */
+.feature-panel {
+  border-radius: 20px;
+  background: var(--feature);
+  color: var(--feature-ink);
+}
+.feature-panel .button-primary {
+  background: var(--brand-bell);
+  color: var(--bell-ink);
+}
+.feature-panel .button-outline {
+  border-color: var(--feature-ink);
+  background: transparent;
+  color: var(--feature-ink);
+}
+.feature-panel .button-outline:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--feature-ink) 12%, transparent);
+}
+.feature-panel :focus-visible {
+  outline-color: var(--brand-bell);
+}
 .form-card {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -175,6 +197,87 @@
 /* The row's text wraps before its button does: "Làm tiếp" split over two lines reads as two words. */
 .item-list > li > .button {
   flex: none;
+}
+/* An icon on a small coloured label (components/ui/icon-chip.tsx). */
+.icon-chip {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  aspect-ratio: 1;
+  border-radius: 11px;
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.icon-chip[data-tint="bell"] {
+  background: var(--tint-bell);
+  color: var(--tint-bell-ink);
+}
+.icon-chip[data-tint="leaf"] {
+  background: var(--tint-leaf);
+  color: var(--tint-leaf-ink);
+}
+.icon-chip[data-tint="plum"] {
+  background: var(--tint-plum);
+  color: var(--tint-plum-ink);
+}
+/* Ways to study or play, one tile each: an icon and a name. The first way is filled and takes two
+   places, so seven tiles make two full rows on a computer and four on a phone. */
+.tool-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+}
+.tool-tiles > li:has(> [data-main]) {
+  grid-column: span 2;
+}
+.tool-tile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 100%;
+  min-height: 58px;
+  padding: 8px 14px 8px 9px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--foreground);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
+  transition:
+    border-color 150ms ease,
+    transform 150ms ease;
+}
+.tool-tile:hover {
+  border-color: var(--primary);
+  transform: translateY(-2px);
+}
+.tool-tile[data-main] {
+  justify-content: center;
+  border-color: var(--feature);
+  background: var(--feature);
+  color: var(--feature-ink);
+  font-size: 17px;
+}
+.tool-tile[data-main] svg {
+  color: var(--brand-bell);
+}
+@media (max-width: 700px) {
+  .tool-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .tool-tile {
+    gap: 10px;
+    min-height: 54px;
+    padding: 6px 10px 6px 7px;
+    font-size: 14px;
+  }
 }
 /* Cards that are links as a whole: shortcuts, ways to start, choices with a line of help. */
 .link-cards {

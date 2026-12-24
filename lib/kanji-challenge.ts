@@ -81,6 +81,32 @@ export function applyAnswer(score: ChallengeScore, kanji: string, isRight: boole
   };
 }
 
+/**
+ * What the end of a timed game says about the record. A game just short of it names the distance:
+ * that is the moment a learner presses "Chơi lại".
+ */
+export function describeRecord(points: number, previousBest: number) {
+  if (points > previousBest) {
+    return {
+      isNew: true,
+      text:
+        previousBest > 0
+          ? `Kỷ lục mới, hơn lần trước ${points - previousBest} điểm!`
+          : "Kỷ lục đầu tiên của bạn!",
+    };
+  }
+  if (previousBest === 0) {
+    return { isNew: false, text: "Thử lại lần nữa để ghi kỷ lục đầu tiên nhé." };
+  }
+  if (points === previousBest) {
+    return { isNew: false, text: `Bằng kỷ lục ${previousBest} điểm, thêm 1 điểm nữa là phá!` };
+  }
+  return {
+    isNew: false,
+    text: `Còn ${previousBest - points + 1} điểm nữa là phá kỷ lục ${previousBest}.`,
+  };
+}
+
 /** Where a level's (or group's) best timed score is kept in the browser. */
 export function bestScoreKey(level: string, groupId?: string) {
   return `reng:kanji-challenge:${level}${groupId ? `:${groupId}` : ""}`;

@@ -8,6 +8,7 @@ import { useEffect, useReducer, useRef } from "react";
 import { playFeedbackSound } from "@/components/feedback-sound";
 import { usePracticeKeys } from "@/components/practice-keys";
 import { SoundToggle } from "@/components/sound-toggle";
+import { AnswerVerdict } from "@/components/ui/answer-verdict";
 import { Button } from "@/components/ui/button";
 import { LEARN_QUESTION_PROMPTS, learnQuizReducer, startLearnQuiz } from "@/lib/kanji-learning";
 
@@ -39,9 +40,14 @@ export function QuizPrompt({ question }: QuizPromptProps) {
       </div>
     );
   }
+  // A character to recognise sits in a writing square; a word of several keeps one plain line.
+  const isCharacter = [...question.prompt].length === 1;
   return (
     <div className="flashcard">
-      <span className="flashcard-front" lang="ja">
+      <span
+        className={isCharacter ? "flashcard-front writing-square" : "flashcard-front"}
+        lang="ja"
+      >
         {question.prompt}
       </span>
       {question.hint && <p>{question.hint}</p>}
@@ -157,21 +163,19 @@ export function KanjiLearnQuiz({ questions, onFinish }: KanjiLearnQuizProps) {
           })}
         </div>
         {hasAnswered && (
-          <div
-            className={`answer-feedback ${isCorrect ? "feedback-correct" : "feedback-wrong"}`}
-            role="status"
-          >
-            {isCorrect ? (
-              <Check size={20} aria-hidden="true" />
-            ) : (
-              <X size={20} aria-hidden="true" />
+          <AnswerVerdict isCorrect={isCorrect}>
+            {!isCorrect && (
+              <>
+                <p>
+                  Đáp án:{" "}
+                  <strong lang={OPTION_LANG[question.kind]}>
+                    {question.options[question.answerIndex]}
+                  </strong>
+                </p>
+                <p className="muted">Câu này sẽ hỏi lại sau.</p>
+              </>
             )}
-            <span>
-              {isCorrect
-                ? "Đúng rồi!"
-                : `Chưa đúng: đáp án là ${question.options[question.answerIndex]}. Câu này sẽ hỏi lại sau.`}
-            </span>
-          </div>
+          </AnswerVerdict>
         )}
         {hasAnswered && (
           <Button type="submit" ref={nextRef}>

@@ -14,6 +14,7 @@ export function RatingButtons({ isDisabled, onRate }: RatingButtonsProps) {
       {REVIEW_RATINGS.map((rating) => (
         <Button
           key={rating}
+          data-rating={rating}
           variant={rating === 3 ? "default" : "outline"}
           disabled={isDisabled}
           onClick={() => onRate(rating)}

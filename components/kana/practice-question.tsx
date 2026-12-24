@@ -1,9 +1,10 @@
 import "@fontsource/klee-one/400.css";
 
-import { Check, Flame, Volume2, X } from "lucide-react";
+import { Flame, Volume2 } from "lucide-react";
 
 import { AudioStatus, useAudio } from "@/components/audio-provider";
 import { SoundToggle } from "@/components/sound-toggle";
+import { AnswerVerdict } from "@/components/ui/answer-verdict";
 import { Button } from "@/components/ui/button";
 
 import type { KanaItem, KanaScript, PracticeRecord } from "@/lib/kana";
@@ -104,20 +105,11 @@ export function PracticeQuestion({
           </p>
         )}
         {feedback && (
-          <div
-            className={`answer-feedback ${feedback.correct ? "feedback-correct" : "feedback-wrong"}`}
-            role="status"
-          >
-            {feedback.correct ? (
-              <Check size={20} aria-hidden="true" />
-            ) : (
-              <X size={20} aria-hidden="true" />
-            )}
-            <span>
-              {feedback.correct ? "Đúng rồi!" : "Chưa đúng."} Cách đọc:{" "}
-              <strong>{item.acceptedRomaji.join(" / ")}</strong>
-            </span>
-          </div>
+          <AnswerVerdict isCorrect={feedback.correct}>
+            <p>
+              Cách đọc: <strong>{item.acceptedRomaji.join(" / ")}</strong>
+            </p>
+          </AnswerVerdict>
         )}
         <div className="button-row">
           <Button type="submit">{submitLabel}</Button>

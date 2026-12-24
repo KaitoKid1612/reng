@@ -1,9 +1,9 @@
 import Link from "next/link";
 
 import { JlptKanjiList } from "@/components/kanji/jlpt-kanji-list";
+import { KanjiLevelTools } from "@/components/kanji/kanji-level-tools";
 import { KanjiViewTabs } from "@/components/kanji/kanji-view-tabs";
 import { SubjectStudyNav } from "@/components/self-study/subject-study-nav";
-import { buttonVariants } from "@/components/ui/button";
 import { kanjiGroupPages } from "@/lib/jlpt-list-pages";
 import { KANJI_LEVEL_LABELS, KANJI_LEVELS } from "@/lib/jlpt-kanji";
 import { KANJI_LEVEL_DATA } from "@/lib/kanji-data";
@@ -35,7 +35,7 @@ export function jlptKanjiMetadata(level: KanjiLevel, groupId: string): Metadata 
   };
 }
 
-// A level's kanji at one group: the heading, actions and level switch stay the same on every group.
+// A level's kanji at one group: the heading, level switch and tools stay the same on every group.
 export function JlptKanjiPage({ level, groupId }: JlptKanjiPageProps) {
   const data = KANJI_LEVEL_DATA[level];
   const label = KANJI_LEVEL_LABELS[level];
@@ -49,49 +49,19 @@ export function JlptKanjiPage({ level, groupId }: JlptKanjiPageProps) {
             {data.items.length} chữ, {data.groups.length} nhóm.
           </p>
         </div>
-        <div className="kanji-level-actions">
-          <div className="button-row">
-            <Link href={`/jlpt-kanji/${level}/learn`} className={buttonVariants()}>
-              Học chữ mới
-            </Link>
+        <nav className="kanji-level-switch" aria-label="Cấp độ">
+          {KANJI_LEVELS.map((item) => (
             <Link
-              href={`/jlpt-kanji/${level}/cards`}
-              className={buttonVariants({ variant: "outline" })}
+              key={item}
+              href={`/jlpt-kanji/${item}`}
+              aria-current={item === level ? "page" : undefined}
             >
-              Flashcard
+              Kanji {KANJI_LEVEL_LABELS[item]}
             </Link>
-            <Link
-              href={`/jlpt-kanji/${level}/practice`}
-              className={buttonVariants({ variant: "outline" })}
-            >
-              Luyện dạng đề
-            </Link>
-            <Link
-              href={`/jlpt-kanji/${level}/progress`}
-              className={buttonVariants({ variant: "outline" })}
-            >
-              Hạng thuộc chữ
-            </Link>
-          </div>
-          <nav className="kanji-games" aria-label="Trò chơi và mẹo kanji">
-            <span>Thêm:</span>
-            <Link href={`/jlpt-kanji/${level}/build`}>Ghép chữ từ các bộ</Link>
-            <Link href={`/jlpt-kanji/${level}/challenge`}>Thử thách 60 giây</Link>
-            <Link href="/jlpt-kanji/han-viet">Đoán âm On từ âm Hán Việt</Link>
-          </nav>
-        </div>
+          ))}
+        </nav>
       </div>
-      <nav className="kanji-level-switch" aria-label="Cấp độ">
-        {KANJI_LEVELS.map((item) => (
-          <Link
-            key={item}
-            href={`/jlpt-kanji/${item}`}
-            aria-current={item === level ? "page" : undefined}
-          >
-            Kanji {KANJI_LEVEL_LABELS[item]}
-          </Link>
-        ))}
-      </nav>
+      <KanjiLevelTools level={level} />
       <KanjiViewTabs level={level} current="topic" />
       <JlptKanjiList
         level={level}

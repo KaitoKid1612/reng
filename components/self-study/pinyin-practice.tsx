@@ -1,12 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { Check, X } from "lucide-react";
 import { useState } from "react";
 
 import { AnswerInput } from "@/components/classroom/answer-input";
 import { playFeedbackSound } from "@/components/feedback-sound";
 import { SoundToggle } from "@/components/sound-toggle";
+import { AnswerVerdict } from "@/components/ui/answer-verdict";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { PracticeScore } from "@/components/ui/score-ring";
 import { isPinyinCorrect, pickPinyinSession, PINYIN_SESSION_SIZE } from "@/lib/pinyin-study";
@@ -180,20 +180,11 @@ export function PinyinPractice({ words }: PinyinPracticeProps) {
           </p>
         )}
         {checked && (
-          <div
-            className={`answer-feedback ${checked.isCorrect ? "feedback-correct" : "feedback-wrong"}`}
-            role="status"
-          >
-            {checked.isCorrect ? (
-              <Check size={20} aria-hidden="true" />
-            ) : (
-              <X size={20} aria-hidden="true" />
-            )}
-            <span>
-              {checked.isCorrect ? "Đúng rồi!" : "Chưa đúng."} Pinyin:{" "}
-              <strong lang="zh-Latn-pinyin">{word.pinyin}</strong>
-            </span>
-          </div>
+          <AnswerVerdict isCorrect={checked.isCorrect}>
+            <p>
+              Pinyin: <strong lang="zh-Latn-pinyin">{word.pinyin}</strong>
+            </p>
+          </AnswerVerdict>
         )}
         {/* Checking locks the field, so focus moves to this button and Enter goes on. */}
         <Button key={checked ? "next" : "check"} autoFocus={checked !== null} onClick={handleNext}>
