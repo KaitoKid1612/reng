@@ -21,8 +21,7 @@ export const SELF_STUDY_SUBJECTS: readonly SelfStudySubject[] = [
   {
     id: "japanese",
     name: "Tiếng Nhật",
-    summary:
-      "Cho người mới bắt đầu: làm quen chữ viết, học kanji N5–N3, từ vựng N4 và tra mẫu câu trong các bài công khai.",
+    summary: "Từ chữ cái đầu tiên tới kanji và từ vựng thi JLPT.",
     tools: [
       {
         href: "/kana",
@@ -40,15 +39,13 @@ export const SELF_STUDY_SUBJECTS: readonly SelfStudySubject[] = [
       {
         href: "/jlpt-kanji/n5",
         label: "Kanji N5–N3",
-        description:
-          "Kanji thi JLPT kèm âm Hán Việt, mẹo nhớ, chữ đã ra đề mẫu; xếp theo chủ đề hoặc theo bộ thủ, luyện từng nhóm.",
+        description: "Âm Hán Việt, mẹo nhớ và chữ đã ra đề; xếp theo chủ đề hoặc bộ thủ.",
         glyph: { text: "漢", lang: "ja" },
       },
       {
         href: "/jlpt-vocab/n4",
         label: "Từ vựng N4–N3",
-        description:
-          "Từ vựng N4 và từ N3 bổ sung theo chủ đề, câu ví dụ kiểu đề; luyện như phần Từ vựng của đề.",
+        description: "Từ theo chủ đề, câu ví dụ kiểu đề; luyện như phần Từ vựng của đề.",
         glyph: { text: "語", lang: "ja" },
       },
       {
@@ -62,7 +59,7 @@ export const SELF_STUDY_SUBJECTS: readonly SelfStudySubject[] = [
   {
     id: "chinese",
     name: "Tiếng Trung",
-    summary: "Cho người mới bắt đầu: làm quen pinyin, thanh điệu và cách gõ pinyin có dấu.",
+    summary: "Làm quen pinyin, thanh điệu và cách gõ pinyin có dấu.",
     tools: [
       {
         href: "/pinyin",

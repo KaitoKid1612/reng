@@ -381,6 +381,28 @@
   color: var(--primary);
   font-weight: 600;
 }
+/* A card or row that is not itself a link but named by one: the link's click area covers it, and
+   the focus ring goes round the whole of it. */
+div.link-card,
+.play-list li {
+  position: relative;
+}
+:is(div.link-card, .play-list li) a {
+  text-decoration: none;
+}
+:is(div.link-card, .play-list li) a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+:is(div.link-card, .play-list li) a:focus-visible {
+  outline: none;
+}
+:is(div.link-card, .play-list li):has(a:focus-visible) {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
 /* An empty list says so in a quiet box, with what would make it fill up. */
 .empty-state {
   padding: 40px 24px;

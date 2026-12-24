@@ -5,35 +5,21 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 
 import { StrokeDrawing } from "@/components/kanji/kanji-stroke-order";
+import { StudyLevelSwitch } from "@/components/kanji/study-level-switch";
+import { useStudyLevel } from "@/components/kanji/use-study-level";
 import { buttonVariants } from "@/components/ui/button";
 import { parseDailyKanji } from "@/lib/daily-kanji";
-import { KANJI_LEVEL_LABELS, KANJI_LEVELS } from "@/lib/kanji-levels";
 
 import type { DailyKanji } from "@/lib/daily-kanji";
 import type { KanjiLevel } from "@/lib/kanji-levels";
 
 interface DailyKanjiCardProps {
-  // The level that suits the learner; one picked on the card before takes its place.
+  // The level that suits the learner; one picked before takes its place.
   defaultLevel?: KanjiLevel;
-}
-
-const LEVEL_KEY = "reng-daily-kanji-level";
-
-function readLevel() {
-  try {
-    const stored = window.localStorage.getItem(LEVEL_KEY);
-    return KANJI_LEVELS.find((level) => level === stored);
-  } catch {
-    return undefined;
-  }
-}
-
-function saveLevel(level: KanjiLevel) {
-  try {
-    window.localStorage.setItem(LEVEL_KEY, level);
-  } catch {
-    // The choice then lasts for this page only.
-  }
+  // A section of the start page, one card of the kanji block on /self-study.
+  headingLevel?: "h2" | "h4";
+  // False where a switch for the whole block stands above the card.
+  hasLevelSwitch?: boolean;
 }
 
 async function requestDailyKanji() {
@@ -49,17 +35,20 @@ async function requestDailyKanji() {
  * writes it again, and its card with the memory tip is one link away. An extra, so a failed read
  * leaves no trace on the page.
  */
-export function DailyKanjiCard({ defaultLevel = "n5" }: DailyKanjiCardProps) {
+export function DailyKanjiCard({
+  defaultLevel = "n5",
+  headingLevel: Heading = "h2",
+  hasLevelSwitch = true,
+}: DailyKanjiCardProps) {
   const [characters, setCharacters] = useState<DailyKanji[]>();
-  const [level, setLevel] = useState<KanjiLevel>(defaultLevel);
   const [round, setRound] = useState(0);
   const [hasFailed, setFailed] = useState(false);
+  const level = useStudyLevel(defaultLevel);
   useEffect(() => {
     let isActive = true;
     requestDailyKanji()
       .then((items) => {
         if (isActive) {
-          setLevel(readLevel() ?? defaultLevel);
           setCharacters(items);
         }
       })
@@ -71,7 +60,7 @@ export function DailyKanjiCard({ defaultLevel = "n5" }: DailyKanjiCardProps) {
     return () => {
       isActive = false;
     };
-  }, [defaultLevel]);
+  }, []);
 
   if (hasFailed) {
     return null;
@@ -84,27 +73,11 @@ export function DailyKanjiCard({ defaultLevel = "n5" }: DailyKanjiCardProps) {
     return null;
   }
 
-  function handleLevel(next: KanjiLevel) {
-    setLevel(next);
-    saveLevel(next);
-  }
-
   return (
     <section className="daily-kanji" aria-labelledby="daily-kanji-title">
       <div className="daily-kanji-head">
-        <h2 id="daily-kanji-title">Chữ hôm nay</h2>
-        <div className="daily-kanji-levels" role="group" aria-label="Cấp độ của chữ hôm nay">
-          {characters.map((character) => (
-            <button
-              key={character.level}
-              type="button"
-              aria-pressed={character.level === item.level}
-              onClick={() => handleLevel(character.level)}
-            >
-              {KANJI_LEVEL_LABELS[character.level]}
-            </button>
-          ))}
-        </div>
+        <Heading id="daily-kanji-title">Chữ hôm nay</Heading>
+        {hasLevelSwitch && <StudyLevelSwitch level={item.level} label="Cấp độ của chữ hôm nay" />}
       </div>
       <div className="daily-kanji-body">
         {/* The button lies over the whole square, so a tap anywhere writes the character again. */}

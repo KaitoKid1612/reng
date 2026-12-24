@@ -445,17 +445,19 @@
   gap: 12px;
   margin-bottom: 14px;
 }
-.daily-kanji-head h2 {
+.daily-kanji-head :is(h2, h4) {
   margin: 0;
   font-size: 17px;
+  font-weight: 600;
 }
-.daily-kanji-levels {
+/* N5, N4 or N3 for the kanji of the day and the games beside it (study-level-switch.tsx). */
+.study-levels {
   display: flex;
   gap: 2px;
 }
-.daily-kanji-levels button {
-  min-width: 40px;
-  min-height: 36px;
+.study-levels button {
+  min-width: 44px;
+  min-height: 40px;
   padding: 4px 8px;
   border: 0;
   border-radius: 8px;
@@ -464,7 +466,7 @@
   font-size: 14px;
   font-weight: 600;
 }
-.daily-kanji-levels button[aria-pressed="true"] {
+.study-levels button[aria-pressed="true"] {
   background: var(--primary-soft);
   color: var(--primary);
 }
@@ -520,10 +522,81 @@
 .daily-kanji > .button {
   width: 100%;
 }
-@media (max-width: 600px) {
-  .daily-kanji-levels button {
-    min-width: 44px;
-    min-height: 40px;
+/* /self-study: the kanji of the day beside the games, all at one level
+   (components/self-study/kanji-corner.tsx). */
+.kanji-corner-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 32px 0 12px;
+}
+.kanji-corner-head h3 {
+  margin: 0;
+}
+.kanji-corner {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: 16px;
+}
+/* A failed read leaves the games alone on the row. */
+.kanji-corner > :only-child {
+  grid-column: 1 / -1;
+}
+.play-list {
+  display: grid;
+  grid-auto-rows: 1fr;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.play-list li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 64px;
+  padding: 8px 18px 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  transition:
+    border-color 150ms ease,
+    transform 150ms ease;
+}
+.play-list li:hover {
+  border-color: var(--primary);
+  transform: translateY(-2px);
+}
+.play-list li > div {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.45;
+}
+.play-list li > svg {
+  flex: none;
+  color: var(--primary);
+}
+.play-list a {
+  color: var(--foreground);
+  font-size: 16px;
+  font-weight: 600;
+}
+.play-level {
+  color: var(--primary);
+}
+.play-list p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.play-list .play-record {
+  color: var(--tint-bell-ink);
+  font-weight: 600;
+}
+@media (max-width: 900px) {
+  .kanji-corner {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 /* A halo in the page colour keeps a number readable where it crosses another stroke. */
