@@ -1,5 +1,7 @@
 import { StudyStamp } from "@/components/ui/study-stamp";
+import { scoreBand } from "@/lib/daily-history";
 import {
+  describeJlptShortfall,
   describeJlptStructureGap,
   estimateJlptScore,
   JLPT_SECTION_LABELS,
@@ -9,7 +11,7 @@ import { formatPercent, toPercent } from "@/lib/grading/grade";
 import { describeScoreChange } from "@/lib/practice-progress";
 
 import type { JlptLevel, JlptScoredItem } from "@/lib/jlpt";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 interface JlptResultProps {
   level: JlptLevel;
@@ -29,6 +31,7 @@ interface JlptResultProps {
 export function JlptResult({ level, items, meta, change = null, listeningHref }: JlptResultProps) {
   const scores = scoreJlptSections(items);
   const estimate = estimateJlptScore(level, items);
+  const shortfall = estimate && describeJlptShortfall(estimate);
   const structureGap = describeJlptStructureGap(level, {
     vocabulary: 0,
     grammarReading: 0,
@@ -55,10 +58,11 @@ export function JlptResult({ level, items, meta, change = null, listeningHref }:
                 {estimate.isPassing ? `Ước tính: đỗ ${level}` : `Ước tính: chưa đỗ ${level}`}
               </span>
             </p>
+            {shortfall && <p className="jlpt-shortfall">{shortfall}</p>}
             {change !== null && (
               <p>
                 <span className="result-change" data-direction={Math.sign(change)}>
-                  {describeScoreChange(change, "lần thi thử trước")}
+                  {describeScoreChange(change, "lần trước")}
                 </span>
               </p>
             )}
@@ -100,29 +104,49 @@ export function JlptResult({ level, items, meta, change = null, listeningHref }:
         </>
       )}
       <h3>Câu đúng theo phần</h3>
-      {/* One line per section: it stays one line on a phone, where a table would stack. */}
       <ul className="jlpt-section-list">
         {scores.map((score) => (
-          <li key={score.section}>
-            <span>
-              {JLPT_SECTION_LABELS[score.section]}
-              {score.section === "listening" && listeningHref && (
-                <>
-                  {" · "}
-                  <a href={listeningHref}>Nghe lại từng câu</a>
-                </>
-              )}
-            </span>
-            <span className="jlpt-section-count">
-              <strong>
-                {score.correct}/{score.total}
-              </strong>{" "}
-              câu · {score.max ? formatPercent(toPercent(score.earned, score.max)) : "–"}
-            </span>
-          </li>
+          <SectionLine key={score.section} score={score} listeningHref={listeningHref} />
         ))}
       </ul>
     </section>
+  );
+}
+
+interface SectionLineProps {
+  score: ReturnType<typeof scoreJlptSections>[number];
+  listeningHref: string | undefined;
+}
+
+// A section's share of right answers, drawn like the kinds of question on Tiến độ.
+function SectionLine({ score, listeningHref }: SectionLineProps) {
+  const percent = score.max ? toPercent(score.earned, score.max) : null;
+  return (
+    <li>
+      <span>
+        {JLPT_SECTION_LABELS[score.section]}
+        {score.section === "listening" && listeningHref && (
+          <>
+            {" · "}
+            <a href={listeningHref}>Nghe lại từng câu</a>
+          </>
+        )}
+      </span>
+      <span
+        className="kind-bar"
+        data-band={scoreBand(percent)}
+        style={{ "--percent": percent ?? 0 } as CSSProperties}
+        aria-hidden="true"
+      >
+        <span />
+      </span>
+      <span className="jlpt-section-count">
+        <strong>
+          {score.correct}/{score.total}
+        </strong>{" "}
+        câu · {percent === null ? "–" : formatPercent(percent)}
+      </span>
+    </li>
   );
 }
 

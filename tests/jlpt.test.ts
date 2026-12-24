@@ -10,6 +10,7 @@ import {
   currentPacingStep,
   describeAttemptTime,
   describeJlptStructureGap,
+  describeJlptShortfall,
   estimateJlptScore,
   examHandInAt,
   formatExamClock,
@@ -279,6 +280,15 @@ test("the estimate scales to 180 points and applies the pass mark and section mi
   ]);
   assert.equal(nearlyN5?.total, 61);
   assert.equal(nearlyN5?.isPassing, false);
+  // What is missing is named in points: the total, then each section under its minimum.
+  const shortfalls = [full, lowLanguage, nearlyN5].map((estimate) =>
+    estimate ? describeJlptShortfall(estimate) : "no estimate",
+  );
+  assert.deepEqual(shortfalls, [
+    null,
+    "Cần thêm 4 điểm ngôn ngữ – đọc hiểu là đỗ.",
+    "Cần thêm 19 điểm tổng và 1 điểm nghe hiểu là đỗ.",
+  ]);
   assert.equal(
     estimateJlptScore("N5", [
       ...answers("vocabulary", 20, 25),

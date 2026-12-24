@@ -487,8 +487,8 @@ progress::-webkit-progress-value {
   color: var(--foreground);
 }
 .result-change[data-direction="1"] {
-  background: color-mix(in srgb, var(--correct) 14%, transparent);
-  color: var(--correct);
+  background: var(--tint-leaf);
+  color: var(--tint-leaf-ink);
 }
 .result-corrected {
   margin: 8px 0;
@@ -534,6 +534,10 @@ progress::-webkit-progress-value {
 .jlpt-total span {
   font-size: 18px;
   color: var(--muted);
+}
+.jlpt-shortfall {
+  font-weight: 600;
+  line-height: 1.45;
 }
 .jlpt-meters {
   display: grid;
@@ -587,23 +591,31 @@ progress::-webkit-progress-value {
   margin-left: -1px;
   background: var(--foreground);
 }
+.result-top .jlpt-result {
+  margin: 0 0 24px;
+}
 .jlpt-result h3 {
-  margin-top: 24px;
+  margin: 28px 0 12px;
 }
 .jlpt-section-list {
   margin: 0;
-  padding: 0;
+  padding: 4px 20px;
   list-style: none;
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: var(--panel-radius);
   background: var(--surface);
 }
 .jlpt-section-list li {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 2px 16px;
-  padding: 10px 14px;
+  display: grid;
+  /* A fixed count column, so the bars of all sections share one length and compare. */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 156px;
+  align-items: center;
+  gap: 6px 20px;
+  padding: 14px 0;
+}
+.jlpt-section-list .kind-bar {
+  width: 100%;
+  margin: 0;
 }
 .jlpt-section-list li + li {
   border-top: 1px solid var(--border);
@@ -611,7 +623,20 @@ progress::-webkit-progress-value {
 .jlpt-section-count {
   color: var(--muted);
   font-variant-numeric: tabular-nums;
+  text-align: right;
   white-space: nowrap;
+}
+@media (max-width: 700px) {
+  .jlpt-section-list {
+    padding: 4px 16px;
+  }
+  .jlpt-section-list li {
+    grid-template-columns: minmax(0, 1fr) 146px;
+    column-gap: 12px;
+  }
+  .jlpt-section-list li > :first-child {
+    grid-column: 1 / -1;
+  }
 }
 .jlpt-section-count strong {
   color: var(--foreground);

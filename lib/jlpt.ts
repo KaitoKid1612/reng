@@ -553,6 +553,21 @@ export function estimateJlptScore(
   };
 }
 
+/** How far an estimate is from passing, in points of the total and of each section below its floor. */
+export function describeJlptShortfall({ lines, total, passMark }: JlptEstimate) {
+  const missing = lines
+    .filter((line) => !line.isMet)
+    .map(({ rule, score }) => `${rule.min - score} điểm ${rule.label.toLocaleLowerCase("vi")}`);
+  if (total < passMark) {
+    missing.unshift(`${passMark - total} điểm tổng`);
+  }
+  const last = missing.pop();
+  if (last === undefined) {
+    return null;
+  }
+  return `Cần thêm ${missing.length > 0 ? `${missing.join(", ")} và ` : ""}${last} là đỗ.`;
+}
+
 /** When the page hands an attempt in: at the time limit, or before a deadline that comes first. */
 export function examHandInAt(
   startedAt: string,
