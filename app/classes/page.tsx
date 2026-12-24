@@ -120,7 +120,6 @@ export default async function ClassesPage() {
       <div className="page-heading">
         <div>
           <h1>Lớp của tôi</h1>
-          <p>Xin chào {account.fullName || account.email}.</p>
         </div>
         {hasClass && (
           <Link href="/join-class" className={buttonVariants({ variant: "outline" })}>

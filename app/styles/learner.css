@@ -208,8 +208,12 @@
   flex-shrink: 0;
   white-space: nowrap;
 }
+.review-card > .question-meta {
+  align-items: center;
+}
 .review-card .practice-top-end {
   min-width: 0;
+  margin-bottom: 0;
 }
 .review-card-source {
   min-width: 0;
@@ -853,7 +857,7 @@
 }
 .mistake-answer {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 8px;
   padding: 6px 12px;
   border-radius: 8px;

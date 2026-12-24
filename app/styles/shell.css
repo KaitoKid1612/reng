@@ -76,6 +76,38 @@
   color: var(--surface);
   font-weight: 600;
 }
+/* The way to the account: the person's initial, ringed while they are in it. */
+.site-header .header-account {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.header-account .avatar {
+  width: 34px;
+  font-size: 14px;
+}
+.header-account[aria-current="page"] .avatar {
+  box-shadow: 0 0 0 2px var(--primary);
+}
+@media (min-width: 601px) {
+  #site-navigation > .header-account {
+    align-self: center;
+    padding: 3px 5px;
+    border-radius: 50%;
+    background: none;
+  }
+  .header-account:hover .avatar {
+    box-shadow: 0 0 0 2px var(--primary);
+  }
+  .header-account > span:last-child {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
 /* On phones the menu folds behind a toggle and the person's main page stays in the bar, so the
    header no longer takes a quarter of the first screen. */
 .header-shortcut,
@@ -669,9 +701,12 @@ html[data-jlpt-countdown] .jlpt-countdown-room {
   }
 }
 /* A text-only action starts where the title does, not a button's padding further in. */
+.section-end > .button-ghost {
+  padding-inline: 4px;
+  margin-left: -4px;
+}
 @media (max-width: 600px) {
-  .page-heading .button-ghost,
-  .section-end > .button-ghost {
+  .page-heading .button-ghost {
     padding-inline: 4px;
     margin-left: -4px;
   }
@@ -696,9 +731,5 @@ html[data-jlpt-countdown] .jlpt-countdown-room {
   .kanji-group-picker summary,
   .mistake-card summary {
     padding-block: 8px;
-  }
-  .practice-top-end .sound-toggle {
-    width: 40px;
-    height: 40px;
   }
 }

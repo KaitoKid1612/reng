@@ -102,7 +102,6 @@ export default async function TeachPage({ searchParams }: TeachPageProps) {
       <div className="page-heading">
         <div>
           <h1>Giảng dạy</h1>
-          <p>Xin chào {account.fullName || account.email}.</p>
         </div>
         <div className="button-row">
           <Link href="/teach/classes" className={buttonVariants()}>

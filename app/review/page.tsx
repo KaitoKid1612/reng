@@ -22,11 +22,11 @@ export default async function ReviewPage() {
   return (
     <div className="narrow-page">
       <h1>Ôn tập hôm nay</h1>
-      <p className="muted">
-        {cards.length
-          ? `${cards.length} thẻ cần ôn${hasMore ? " trong phiên này (còn thẻ khác cho phiên sau)" : ""}.`
-          : "Hết thẻ cần ôn hôm nay."}
-      </p>
+      {/* The session counts its own cards; only a second session to come needs saying. */}
+      {hasMore && (
+        <p className="muted">Phiên này {cards.length} thẻ, còn thẻ khác cho phiên sau.</p>
+      )}
+      {cards.length === 0 && <p className="muted">Hết thẻ cần ôn hôm nay.</p>}
       {cards.length ? (
         <ReviewSession
           cards={cards}

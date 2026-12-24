@@ -9,6 +9,7 @@ import { BottomNav } from "@/components/bottom-nav";
 import { BrandMark } from "@/components/brand-mark";
 import { JlptCountdown, rememberJlptCountdown } from "@/components/jlpt-countdown";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { Avatar } from "@/components/ui/avatar";
 import { SELF_STUDY_PATHS, SELF_STUDY_SECTIONS } from "@/lib/self-study";
 
 import type { AccountSummary } from "@/components/use-account-summary";
@@ -81,7 +82,7 @@ const ACCOUNT_LINK: NavigationLink = {
 // While the account loads the menu matches the server-rendered guest menu, minus sign-in.
 function listLinks(account: AccountSummary | null | undefined) {
   if (account) {
-    return [...listAccountLinks(account), SELF_STUDY_LINK, GUIDE_LINK, ACCOUNT_LINK];
+    return [...listAccountLinks(account), SELF_STUDY_LINK, GUIDE_LINK];
   }
   const links = [...GUEST_LINKS, SELF_STUDY_LINK, GUIDE_LINK];
   return account === null ? [...links, SIGN_IN_LINK] : links;
@@ -162,6 +163,19 @@ export function SiteHeader() {
               {link.label}
             </Link>
           ))}
+          {/* The initial alone on a wide screen; the folded phone menu spells the entry out. */}
+          {account && (
+            <Link
+              href={ACCOUNT_LINK.href}
+              className="header-account"
+              title={account.name}
+              aria-current={isCurrent(ACCOUNT_LINK, pathname) ? "page" : undefined}
+              onClick={() => setOpenPath(null)}
+            >
+              <Avatar name={account.name} />
+              <span>{ACCOUNT_LINK.label}</span>
+            </Link>
+          )}
           <ThemeToggle />
         </nav>
       </div>

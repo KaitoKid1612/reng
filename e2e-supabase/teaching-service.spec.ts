@@ -256,7 +256,7 @@ test("flashcards and vocabulary review keep the version a class pins after a new
       );
     expect(unreadable.error).toBeNull();
     await learner.page.goto("/review");
-    await expect(learner.page.getByText(/^1 thẻ cần ôn/)).toBeVisible();
+    await expect(learner.page.getByText("Thẻ 1 / 1", { exact: true })).toBeVisible();
     await learner.page.getByRole("button", { name: "Lật thẻ", exact: true }).click();
     await expect(learner.page.locator(".flashcard-back")).toContainText(firstMeaning);
     await expect(learner.page.locator(".flashcard-back")).not.toContainText(newMeaning);

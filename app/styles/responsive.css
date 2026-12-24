@@ -89,12 +89,18 @@
   h2 {
     font-size: 22px;
   }
+  /* A short title keeps its button beside it; under a line of text the button wraps below. */
   .page-heading {
-    flex-direction: column;
-    gap: 20px;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 20px;
+  }
+  .page-heading h1:only-child {
+    margin-bottom: 0;
   }
   .page-heading > .button-row {
-    max-width: none;
+    flex: 0 1 auto;
+    max-width: 100%;
     justify-content: flex-start;
   }
   .home-hero {
