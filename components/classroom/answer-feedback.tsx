@@ -59,7 +59,7 @@ export function AnswerFeedback({
         <FuriganaText text={explain} />
       </p>
       {transcript && (
-        <p>
+        <p className="transcript">
           Lời nghe:{" "}
           <span lang={transcriptLang}>
             <TranscriptText text={transcript} />
