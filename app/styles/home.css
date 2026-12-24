@@ -97,9 +97,9 @@
   font-size: 15px;
   font-weight: 600;
 }
-/* Signed-in start page (components/classroom/home-welcome.tsx): greeting and today's work in the
-   wide column, the stamp card and the other places beside it. A browser that was signed in hides
-   the visitor sections before the first paint. */
+/* Signed-in start page (components/classroom/home-welcome.tsx): greeting, today's work and what to
+   explore after it in the wide column, the day's goal and the other cards beside them. A browser
+   that was signed in hides the visitor sections before the first paint. */
 html[data-account="member"] .home-guest {
   display: none;
 }
@@ -111,48 +111,46 @@ html:not([data-account="member"]) .member-home-placeholder {
 .member-home {
   min-height: calc(100svh - 120px);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 320px;
+  grid-template-columns: minmax(0, 1fr) 340px;
   grid-template-rows: auto auto 1fr;
   gap: 0 32px;
 }
+.member-side {
+  grid-column: 2;
+  grid-row: 1 / 4;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
 /* Room for a one-line greeting and the date, held while the account loads. */
 .member-greeting {
-  min-height: 68px;
+  min-height: 72px;
   margin-bottom: 24px;
 }
-/* A full Vietnamese name is often five words: the greeting stays a line or two, not a banner. */
+/* The small goal ring is for phones, where the goal card is below the day's work. */
+.daily-goal-link {
+  display: none;
+}
 .member-greeting h1 {
-  margin-bottom: 0;
+  margin-bottom: 2px;
   font-size: 32px;
   font-weight: 700;
   line-height: 1.3;
   overflow-wrap: anywhere;
 }
 .member-greeting p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   margin: 0;
 }
-.member-greeting p::first-letter {
+.member-greeting p svg {
+  color: var(--tint-bell-ink);
+}
+.member-greeting p span::first-letter {
   text-transform: uppercase;
 }
-.member-card {
-  grid-column: 2;
-  grid-row: 1 / 3;
-  margin-bottom: 32px;
-}
-.member-day {
-  grid-column: 1;
-  grid-row: 2 / 4;
-}
 .member-shortcuts {
-  grid-column: 2;
-  grid-row: 3;
-}
-/* Without a stamp card the shortcuts start at the top, beside the greeting. */
-.member-home:not(:has(.member-card)) .member-shortcuts {
-  grid-row: 1 / 4;
-}
-.member-shortcuts {
-  align-self: start;
   padding: 20px;
   border: 1px solid var(--border);
   border-radius: var(--panel-radius);
@@ -201,9 +199,35 @@ html:not([data-account="member"]) .member-home-placeholder {
   color: var(--muted);
   font-size: 14px;
 }
+/* Games and drills after today's work, or the first things to try without a class. */
+.member-explore-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin-bottom: 12px;
+}
+.member-explore-head h2 {
+  margin: 0;
+  font-size: 21px;
+}
+.member-explore-head a {
+  font-size: 15px;
+  font-weight: 600;
+}
+.member-explore h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+.member-explore .icon-chip[lang] {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1;
+}
 /* The room of the card and of the day's panel while they load. */
 .home-loading-card {
-  height: 205px;
+  height: 330px;
   border-radius: 14px;
   background: var(--border);
   opacity: 0.5;
@@ -235,6 +259,10 @@ html:not([data-account="member"]) .member-home-placeholder {
   width: 120px;
   rotate: -8deg;
 }
+.day-done > .lucide {
+  flex: none;
+  color: var(--primary);
+}
 .day-done h2 {
   margin-bottom: 4px;
   font-size: 22px;
@@ -242,31 +270,95 @@ html:not([data-account="member"]) .member-home-placeholder {
 .day-done p {
   margin: 0;
 }
+/* The first day: the class code is typed right here. */
+.first-class {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 18px 24px;
+  margin-bottom: 32px;
+  padding: 28px 32px 32px;
+}
+.first-class h2 {
+  margin-bottom: 4px;
+  font-size: 24px;
+}
+.first-class p {
+  margin: 0;
+}
+.first-class-form {
+  display: grid;
+  grid-column: 2;
+  grid-template-columns: minmax(0, 280px) auto;
+  justify-content: start;
+  gap: 6px 12px;
+}
+.first-class-form label {
+  grid-column: 1 / -1;
+  font-size: 15px;
+  font-weight: 600;
+}
+.first-class-form input {
+  min-width: 0;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid var(--surface);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--foreground);
+  font-size: 17px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.first-class-form input::placeholder {
+  color: var(--muted);
+}
 @media (max-width: 900px) {
   .member-home {
     display: flex;
     flex-direction: column;
   }
   .member-greeting {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
     min-height: 0;
     margin-bottom: 20px;
   }
-  /* One column: today's first task comes before the stamp card, so it is on the first screen. */
-  .member-card {
-    order: 1;
-    margin-bottom: 24px;
+  .daily-goal-link {
+    display: block;
+    flex: none;
+    border-radius: 50%;
   }
-  .member-shortcuts {
-    align-self: stretch;
-    order: 2;
+  .daily-goal-link .score-ring {
+    width: 60px;
+  }
+  .daily-goal-link .score-ring > span {
+    font-size: 15px;
+  }
+  .daily-goal-link .score-ring small {
+    color: var(--muted);
+    font-size: 11px;
+  }
+  /* One column: today's first task comes before the cards, so it is on the first screen. */
+  .member-side {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    align-items: start;
+    margin-bottom: 32px;
+  }
+  /* Below the first screen in one column: held room would only slide when the day arrives. */
+  .home-loading-card {
+    display: none;
   }
 }
 @media (max-width: 600px) {
   .member-greeting h1 {
-    font-size: 22px;
+    font-size: 24px;
   }
   .member-home-placeholder .member-greeting {
-    min-height: 66px;
+    min-height: 62px;
   }
   .home-loading-day::before {
     height: 190px;
@@ -280,8 +372,24 @@ html:not([data-account="member"]) .member-home-placeholder {
   .day-done .study-stamp {
     width: 88px;
   }
+  .first-class {
+    gap: 14px 16px;
+    padding: 22px 20px 24px;
+  }
+  .first-class h2 {
+    font-size: 21px;
+  }
+  .first-class-form {
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
   /* The bar at the bottom already leads there. */
   .member-shortcuts li[data-in-bottom-nav] {
     display: none;
+  }
+}
+@media (max-width: 360px) {
+  .member-greeting h1 {
+    font-size: 20px;
   }
 }

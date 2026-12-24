@@ -11,6 +11,7 @@ import { KanjiChallengeStart } from "@/components/kanji/kanji-challenge-start";
 import { OPTION_LANG, optionResult, QuizPrompt } from "@/components/kanji/kanji-learn-quiz";
 import { saveChallengeBest, useChallengeBest } from "@/components/kanji/use-challenge-best";
 import { usePracticeKeys } from "@/components/practice-keys";
+import { recordPracticeAnswer } from "@/components/progress/practice-tally";
 import { SoundToggle } from "@/components/sound-toggle";
 import {
   applyAnswer,
@@ -142,7 +143,7 @@ export function KanjiChallenge({ questions, characters, bestKey, learnHref }: Ka
       return;
     }
     const isRight = option === question.answerIndex;
-    playFeedbackSound(isRight ? "correct" : "wrong");
+    recordPracticeAnswer(isRight);
     setPicked(option);
     const result = applyAnswer(score, question.kanji, isRight);
     setScore(result.score);

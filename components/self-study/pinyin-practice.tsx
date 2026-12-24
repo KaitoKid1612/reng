@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 
 import { AnswerInput } from "@/components/classroom/answer-input";
-import { playFeedbackSound } from "@/components/feedback-sound";
+import { recordPracticeAnswer } from "@/components/progress/practice-tally";
 import { SoundToggle } from "@/components/sound-toggle";
 import { AnswerVerdict } from "@/components/ui/answer-verdict";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -57,7 +57,7 @@ export function PinyinPractice({ words }: PinyinPracticeProps) {
     }
     const word = queue[index];
     const attempt = { word, answer, isCorrect: isPinyinCorrect(answer, word) };
-    playFeedbackSound(attempt.isCorrect ? "correct" : "wrong");
+    recordPracticeAnswer(attempt.isCorrect);
     setError("");
     setChecked(attempt);
     setAttempts((current) => [...current, attempt]);

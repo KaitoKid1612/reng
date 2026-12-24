@@ -4,9 +4,10 @@ import { notFound } from "next/navigation";
 import { KanjiChallenge } from "@/components/kanji/kanji-challenge";
 import { SubjectStudyNav } from "@/components/self-study/subject-study-nav";
 import { isKanjiLevel, KANJI_LEVEL_LABELS } from "@/lib/jlpt-kanji";
-import { bestScoreKey, CHALLENGE_SECONDS, createChallengeQuestions } from "@/lib/kanji-challenge";
+import { CHALLENGE_SECONDS, createChallengeQuestions } from "@/lib/kanji-challenge";
 import { kanjiCardPath, kanjiGroupPage } from "@/lib/jlpt-list-pages";
 import { KANJI_LEVEL_DATA } from "@/lib/kanji-data";
+import { bestScoreKey } from "@/lib/kanji-levels";
 import { meaningLabel } from "@/lib/kanji-learning";
 
 import type { Metadata } from "next";

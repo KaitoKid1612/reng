@@ -3,10 +3,10 @@
 import { useReducer, useRef, useState } from "react";
 
 import { useAudio } from "@/components/audio-provider";
-import { playFeedbackSound } from "@/components/feedback-sound";
 import { PracticeQuestion } from "@/components/kana/practice-question";
 import { PracticeResult } from "@/components/kana/practice-result";
 import { PracticeSetup } from "@/components/kana/practice-setup";
+import { recordPracticeAnswer } from "@/components/progress/practice-tally";
 import {
   createSession,
   getPracticeMistakes,
@@ -77,7 +77,7 @@ export function KanaPractice({ items, initialScript }: KanaPracticeProps) {
 
     setInputError("");
     const item = state.items[state.index];
-    playFeedbackSound(item && isCorrect(item, answer) ? "correct" : "wrong");
+    recordPracticeAnswer(item !== undefined && isCorrect(item, answer));
     dispatch({ type: "submit", raw: answer });
   }
 

@@ -3,7 +3,6 @@ import { test } from "node:test";
 
 import {
   applyAnswer,
-  bestScoreKey,
   describeRecord,
   COMBO_FOR_DOUBLE,
   createChallengeQuestions,
@@ -12,6 +11,7 @@ import {
   TIME_PENALTY_SECONDS,
 } from "@/lib/kanji-challenge";
 import { KANJI_LEVEL_DATA } from "@/lib/kanji-data";
+import { bestScoreKey } from "@/lib/kanji-levels";
 
 function sequence(seed: number) {
   let state = seed;

@@ -12,7 +12,6 @@ import type { TodayRow } from "@/lib/learner-today";
 // The home page opens at the start of the day; the rest unfolds under it.
 const HOME_ROWS = 4;
 
-export type { HomeData };
 type Agenda = NonNullable<HomeData["agenda"]>;
 
 let lastHome: HomeData | undefined;

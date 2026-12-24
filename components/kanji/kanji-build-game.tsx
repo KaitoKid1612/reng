@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
+import { recordPracticeAnswer } from "@/components/progress/practice-tally";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { isBuiltRight } from "@/lib/kanji-parts";
 import { starsFor } from "@/lib/kanji-learning";
@@ -115,6 +116,7 @@ export function KanjiBuildGame({ rounds, strokes, learnHref }: KanjiBuildGamePro
     const parts = picked.map((tile) => round.tiles[tile].part);
     if (isBuiltRight(parts, round.parts)) {
       setState("solved");
+      recordPracticeAnswer(true);
       if (tries === 0) {
         setFirstTry((current) => current + 1);
       }

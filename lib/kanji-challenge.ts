@@ -106,8 +106,3 @@ export function describeRecord(points: number, previousBest: number) {
     text: `Còn ${previousBest - points + 1} điểm nữa là phá kỷ lục ${previousBest}.`,
   };
 }
-
-/** Where a level's (or group's) best timed score is kept in the browser. */
-export function bestScoreKey(level: string, groupId?: string) {
-  return `reng:kanji-challenge:${level}${groupId ? `:${groupId}` : ""}`;
-}

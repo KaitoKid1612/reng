@@ -594,6 +594,9 @@ export interface StudentClassSummary {
   name: string;
   teacherName: string;
   isSelfStudy: boolean;
+  subject: ClassRow["subject"];
+  // The format of the class's daily sets, which names a JLPT level ("jlpt-n4") or none.
+  dailyFormat: ClassRow["daily_practice_format"];
   joinedAt: string;
   // Archived by its teacher: listed only where a learner looks back (Tiến độ, mock exam history).
   isArchived: boolean;
@@ -627,6 +630,8 @@ export async function listStudentClasses(
     name: row.class.name,
     teacherName: row.class.teacher?.full_name ?? "",
     isSelfStudy: row.class.self_study,
+    subject: row.class.subject,
+    dailyFormat: row.class.daily_practice_format,
     meetingUrl: row.class.meeting_url,
     joinedAt: row.joined_at,
     isArchived: !row.class.active,

@@ -234,6 +234,10 @@
 .tool-tiles > li:has(> [data-main]) {
   grid-column: span 2;
 }
+/* Beside a side column there is room for three. */
+.member-explore .tool-tiles {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
 .tool-tile {
   display: flex;
   align-items: center;
@@ -257,6 +261,13 @@
   border-color: var(--primary);
   transform: translateY(-2px);
 }
+.tool-tile-note {
+  display: block;
+  margin-top: 1px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+}
 .tool-tile[data-main] {
   justify-content: center;
   border-color: var(--feature);
@@ -268,7 +279,8 @@
   color: var(--brand-bell);
 }
 @media (max-width: 700px) {
-  .tool-tiles {
+  .tool-tiles,
+  .member-explore .tool-tiles {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
   }
@@ -345,7 +357,7 @@
 }
 .score-ring {
   --ring-colour: var(--primary);
-  --ring-fill: var(--score);
+  --ring-fill: var(--score, 0);
   position: relative;
   flex-shrink: 0;
   display: grid;

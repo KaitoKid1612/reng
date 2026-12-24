@@ -1,11 +1,14 @@
 import { StudyStamp } from "@/components/ui/study-stamp";
 
 import type { StudyCard, StudyWeekDay } from "@/lib/study-streak";
+import type { ReactNode } from "react";
 
 interface StreakCardProps {
   card: StudyCard;
   // The heading level fits the page: a section heading on the home page, a tile on Tiến độ.
   headingLevel?: "h2" | "h3";
+  // Today's goal, on the start page: today, then the week.
+  goal?: ReactNode;
 }
 
 const WEEKDAYS = [
@@ -38,13 +41,14 @@ function describeNextStep({ days, hasStudiedToday, nextMilestone }: StudyCard) {
 }
 
 /** This week as a stamp card: one red flower for every day studied, today's square still open. */
-export function StreakCard({ card, headingLevel: Heading = "h2" }: StreakCardProps) {
+export function StreakCard({ card, headingLevel: Heading = "h2", goal }: StreakCardProps) {
   return (
     <section
       className="streak-card"
       data-today={card.hasStudiedToday ? "done" : "pending"}
       aria-labelledby="streak-title"
     >
+      {goal}
       <Heading id="streak-title" className="streak-days">
         {card.days > 0 ? (
           <>

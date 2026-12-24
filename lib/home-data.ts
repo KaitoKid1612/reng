@@ -1,9 +1,21 @@
+import { KANJI_LEVELS } from "@/lib/kanji-levels";
+import {
+  invalidField,
+  readCount,
+  readFields,
+  readFlag,
+  readList,
+  readNullable,
+  readOneOf,
+  readText,
+} from "@/lib/json-fields";
+
+import type { KanjiLevel } from "@/lib/kanji-levels";
 import type { TodayRow } from "@/lib/learner-today";
 import type { StudyCard, StudyWeekDay } from "@/lib/study-streak";
 
-// What /api/me/agenda sends the signed-in start page. Checked by hand rather than with Zod: the
-// start page is the first page most people open, and Zod would add ~33 KB (brotli) to its
-// JavaScript. Like a Zod object, the reader keeps only the known fields and throws on a wrong one.
+// What /api/me/agenda sends the signed-in start page, read without Zod (lib/json-fields.ts): it is
+// the first page most people open.
 
 export interface HomeAgendaData {
   rows: TodayRow[];
@@ -20,95 +32,75 @@ export interface HomeData {
   // Teachers only: "Hôm nay dạy gì", as on /teach.
   teaching?: HomeTeachingData | null;
   streak?: StudyCard | null;
+  // Questions of the sets handed in today and cards reviewed today, for the daily goal.
+  answeredToday?: number;
+  // Studies in at least one active class.
+  hasClass?: boolean;
+  // The kanji level that suits the learner's Japanese classes; null without one.
+  kanjiLevel?: KanjiLevel | null;
 }
-
-type Fields = Record<string, unknown>;
 
 const WEEK_STATES: readonly StudyWeekDay["state"][] = ["studied", "missed", "today", "future"];
 
-function invalid(): never {
-  throw new TypeError("Unexpected start page data");
-}
-
-function isFields(value: unknown): value is Fields {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
-}
-
-function fields(value: unknown): Fields {
-  return isFields(value) ? value : invalid();
-}
-
-function text(value: unknown): string {
-  return typeof value === "string" ? value : invalid();
-}
-
-function flag(value: unknown): boolean {
-  return typeof value === "boolean" ? value : invalid();
-}
-
-function count(value: unknown): number {
-  return typeof value === "number" && Number.isSafeInteger(value) && value >= 0 ? value : invalid();
-}
-
-function list<T>(value: unknown, read: (item: unknown) => T): T[] {
-  return Array.isArray(value) ? value.map(read) : invalid();
-}
-
-function nullable<T>(value: unknown, read: (item: unknown) => T): T | null {
-  return value === null ? null : read(value);
-}
-
 function readRow(value: unknown): TodayRow {
-  const row = fields(value);
+  const row = readFields(value);
   return {
-    key: text(row.key),
-    kind: text(row.kind),
-    title: text(row.title),
-    href: text(row.href),
-    meta: text(row.meta),
-    action: text(row.action),
-    isAction: flag(row.isAction),
-    ...(row.actionHref === undefined ? {} : { actionHref: text(row.actionHref) }),
-    ...(row.isExternal === undefined ? {} : { isExternal: flag(row.isExternal) }),
+    key: readText(row.key),
+    kind: readText(row.kind),
+    title: readText(row.title),
+    href: readText(row.href),
+    meta: readText(row.meta),
+    action: readText(row.action),
+    isAction: readFlag(row.isAction),
+    ...(row.actionHref === undefined ? {} : { actionHref: readText(row.actionHref) }),
+    ...(row.isExternal === undefined ? {} : { isExternal: readFlag(row.isExternal) }),
   };
 }
 
 function readWeekDay(value: unknown): StudyWeekDay {
-  const day = fields(value);
-  const state = WEEK_STATES.find((candidate) => candidate === day.state) ?? invalid();
-  return { day: text(day.day), state };
+  const day = readFields(value);
+  return { day: readText(day.day), state: readOneOf(day.state, WEEK_STATES) };
 }
 
 function readStreak(value: unknown): StudyCard {
-  const streak = fields(value);
-  const nextMilestone = nullable(streak.nextMilestone, count);
+  const streak = readFields(value);
+  const nextMilestone = readNullable(streak.nextMilestone, readCount);
   return {
-    days: count(streak.days),
-    hasStudiedToday: flag(streak.hasStudiedToday),
-    previousMilestone: count(streak.previousMilestone),
-    nextMilestone: nextMilestone === 0 ? invalid() : nextMilestone,
-    week: list(streak.week, readWeekDay),
+    days: readCount(streak.days),
+    hasStudiedToday: readFlag(streak.hasStudiedToday),
+    previousMilestone: readCount(streak.previousMilestone),
+    nextMilestone: nextMilestone === 0 ? invalidField() : nextMilestone,
+    week: readList(streak.week, readWeekDay),
   };
 }
 
 function readAgenda(value: unknown): HomeAgendaData {
-  const agenda = fields(value);
+  const agenda = readFields(value);
   return {
-    rows: list(agenda.rows, readRow),
-    moreAssignmentCount: count(agenda.moreAssignmentCount),
+    rows: readList(agenda.rows, readRow),
+    moreAssignmentCount: readCount(agenda.moreAssignmentCount),
   };
 }
 
 function readTeaching(value: unknown): HomeTeachingData {
-  const teaching = fields(value);
-  return { rows: list(teaching.rows, readRow), moreCount: count(teaching.moreCount) };
+  const teaching = readFields(value);
+  return { rows: readList(teaching.rows, readRow), moreCount: readCount(teaching.moreCount) };
+}
+
+function readKanjiLevel(value: unknown): KanjiLevel {
+  return readOneOf(value, KANJI_LEVELS);
 }
 
 export function parseHomeData(value: unknown): HomeData {
-  const home = fields(value);
+  const home = readFields(value);
   return {
-    agenda: nullable(home.agenda, readAgenda),
-    ...(home.teaching === undefined ? {} : { teaching: nullable(home.teaching, readTeaching) }),
-    ...(home.streak === undefined ? {} : { streak: nullable(home.streak, readStreak) }),
+    agenda: readNullable(home.agenda, readAgenda),
+    ...(home.teaching === undefined ? {} : { teaching: readNullable(home.teaching, readTeaching) }),
+    ...(home.streak === undefined ? {} : { streak: readNullable(home.streak, readStreak) }),
+    ...(home.answeredToday === undefined ? {} : { answeredToday: readCount(home.answeredToday) }),
+    ...(home.hasClass === undefined ? {} : { hasClass: readFlag(home.hasClass) }),
+    ...(home.kanjiLevel === undefined
+      ? {}
+      : { kanjiLevel: readNullable(home.kanjiLevel, readKanjiLevel) }),
   };
 }

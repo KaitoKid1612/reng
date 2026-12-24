@@ -6,8 +6,8 @@ import { Check, X } from "lucide-react";
 import { useEffect, useReducer, useRef, useState } from "react";
 
 import { AnswerInput } from "@/components/classroom/answer-input";
-import { playFeedbackSound } from "@/components/feedback-sound";
 import { usePracticeKeys } from "@/components/practice-keys";
+import { recordPracticeAnswer } from "@/components/progress/practice-tally";
 import { SoundToggle } from "@/components/sound-toggle";
 import { AnswerVerdict } from "@/components/ui/answer-verdict";
 import { Button } from "@/components/ui/button";
@@ -199,7 +199,7 @@ export function KanjiPractice({
     }
     setInputError("");
     const question = state.questions[state.index];
-    playFeedbackSound(question && isCorrectKanjiAnswer(question, answer) ? "correct" : "wrong");
+    recordPracticeAnswer(question !== undefined && isCorrectKanjiAnswer(question, answer));
     dispatch({ type: "submit", answer });
   }
 

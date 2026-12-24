@@ -210,10 +210,21 @@ const LEARNER_SECTIONS: GuideSection[] = [
     ],
   },
   {
+    id: "learner-home",
+    title: "Trang chủ mỗi ngày",
+    steps: [
+      "Đăng nhập xong, trang chủ hiện Hôm nay học gì: buổi học hôm nay, bài đang làm dở, bài đến hạn hôm nay, bài mới mở trong tuần và thẻ đến hạn ôn. Bấm nút ở từng dòng để làm ngay; xong việc nào thì việc đó rời danh sách; bấm Xem thêm để mở các việc còn lại. Bài mới mở rời danh sách khi bạn bấm Đánh dấu đã đọc xong ở cuối bài hoặc ở slide cuối.",
+      "Mục tiêu hôm nay đếm số câu bạn làm trong ngày: câu trong bài đã nộp, thẻ đã ôn và câu tự luyện. Chọn 10, 20, 40 hoặc 60 câu mỗi ngày ở ngay thẻ đó. Mục tiêu và số câu tự luyện lưu trên trình duyệt đang dùng, giáo viên không thấy.",
+      "Thẻ chuyên cần: ngày nào bạn ôn một thẻ hoặc nộp một bài thì ngày đó được đóng dấu hoa đỏ, các ngày liền nhau thành chuỗi.",
+      "Chữ hôm nay là một chữ Hán mới mỗi ngày cho lớp tiếng Nhật: bấm vào chữ để xem lại thứ tự nét, chọn N5, N4 hoặc N3, bấm Xem mẹo nhớ chữ này để mở thẻ chữ. Khám phá thêm có trò chơi và bài luyện hợp với lớp của bạn.",
+      "Chưa vào lớp nào: nhập mã lớp ngay ở trang chủ rồi bấm Tìm lớp, hoặc học thử các công cụ tự học bên dưới.",
+    ],
+  },
+  {
     id: "learner-study",
     title: "Học bài",
     steps: [
-      "Đăng nhập xong, trang chủ hiện Hôm nay học gì: buổi học hôm nay, bài đang làm dở, bài đến hạn hôm nay, bài mới mở trong tuần và thẻ đến hạn ôn. Bấm nút ở từng dòng để làm ngay; xong việc nào thì việc đó rời danh sách; bấm Xem thêm để mở các việc còn lại. Bài mới mở rời danh sách khi bạn bấm Đánh dấu đã đọc xong ở cuối bài hoặc ở slide cuối. Trang chủ còn có thẻ chuyên cần: ngày nào bạn ôn một thẻ hoặc nộp một bài thì ngày đó được đóng dấu hoa đỏ, các ngày liền nhau thành chuỗi; Lớp của tôi liệt kê các lớp, mỗi lớp đã nộp bao nhiêu bài, và mọi bài tập đang chờ.",
+      "Lớp của tôi liệt kê các lớp, mỗi lớp đã nộp bao nhiêu bài, và mọi bài tập đang chờ.",
       "Lớp của tôi và trang lớp hiện buổi học tới theo lịch giáo viên đặt; tới giờ thì bấm Vào Google Meet ở trang lớp.",
       "Vào Lớp của tôi → chọn lớp → Đọc bài: từ vựng có nút Nghe, mẫu câu có furigana, hội thoại và bảng luyện tập (bấm Xem câu mẫu để kiểm tra mình).",
       "Cuối trang bài học có Flashcard từ vựng, Luyện nghe và Luyện kanji (lớp tiếng Trung: Luyện chữ Hán) khi bài có từ và câu nghe; trang lớp có các nút này cạnh từng bài. Ở Flashcard, chấm Quên, Khó, Nhớ hoặc Dễ để Reng hẹn ngày ôn ở mục Ôn tập. Trên máy tính: phím cách để lật thẻ, ← → để chuyển thẻ, 1–4 để chấm; ở trang luyện kanji và từ vựng, phím 1–4 để chọn và Enter để kiểm tra, sang câu tiếp.",
@@ -269,7 +280,7 @@ const LEARNER_SECTIONS: GuideSection[] = [
       "Ôn tập đưa ra từ vựng và câu đã sai khi tới lịch ôn.",
       "Sổ lỗi gom câu sai theo từng bài giao, lọc được câu Đến hạn ôn; câu đúng 3 lần liên tiếp khi ôn được tính là đã thuộc. Câu nghe sai có nút Nghe lại ngay dưới câu để nghe đối chiếu với đáp án và lời nghe.",
       "Tiến độ của tôi cho thấy chuỗi ngày học với các mốc và lịch 12 tuần, bài đã đọc, kết quả bài tập, tỉ lệ đúng theo dạng câu và thẻ ôn tập.",
-      "Ba nút Ôn tập, Sổ lỗi và Tiến độ của tôi nằm ở mục Ôn lại và tiến độ trong Lớp của tôi và ở mục Đi tới trên trang chủ. Trên điện thoại, thanh dưới đáy có sẵn Hôm nay, Lớp, Ôn tập, Tiến độ và Tự học.",
+      "Ba nút Ôn tập, Sổ lỗi và Tiến độ của tôi nằm ở mục Ôn lại và tiến độ trong Lớp của tôi. Trên điện thoại, thanh dưới đáy có sẵn Hôm nay, Lớp, Ôn tập, Tiến độ và Tự học.",
       "Các bài luyện tự học (kana, kanji, từ vựng, trò chơi kanji) không lưu điểm; câu giáo viên giao trong bài tập vẫn được chấm và vào sổ lỗi. Flashcard chỉ lưu lịch ôn khi bạn đã đăng nhập.",
       "Phím tắt trên máy tính: ở bài luyện và trò chơi, bấm 1–4 (Ghép chữ: 1–6) để chọn, Enter để kiểm tra và sang câu tiếp. Ở flashcard và Ôn tập, phím cách để lật thẻ, ← → để chuyển thẻ, sau khi lật bấm 1–4 để chấm Quên, Khó, Nhớ, Dễ.",
     ],

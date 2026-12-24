@@ -3,8 +3,8 @@
 import { Check, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-import { playFeedbackSound } from "@/components/feedback-sound";
 import { usePracticeKeys } from "@/components/practice-keys";
+import { recordPracticeAnswer } from "@/components/progress/practice-tally";
 import { SoundToggle } from "@/components/sound-toggle";
 import { AnswerVerdict } from "@/components/ui/answer-verdict";
 import { Button } from "@/components/ui/button";
@@ -164,7 +164,7 @@ export function VocabPractice({ level, items, pool }: VocabPracticeProps) {
       return;
     }
     setInputError("");
-    playFeedbackSound(chosen === question.answerIndex ? "correct" : "wrong");
+    recordPracticeAnswer(chosen === question.answerIndex);
     setAnswers([...answers, { question, choice: chosen }]);
     setIsChecked(true);
   }

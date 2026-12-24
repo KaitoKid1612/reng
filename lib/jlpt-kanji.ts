@@ -1,7 +1,13 @@
 import { z } from "zod";
 
+import { KANJI_LEVELS } from "@/lib/kanji-levels";
+
+import type { KanjiLevel } from "@/lib/kanji-levels";
 import type { KanjiWord } from "@/lib/kanji-practice";
 import type { StudyWord } from "@/lib/study-words";
+
+export { KANJI_LEVEL_LABELS, KANJI_LEVELS } from "@/lib/kanji-levels";
+export type { KanjiLevel } from "@/lib/kanji-levels";
 
 // Kanji for JLPT N5, N4 and N3, for Vietnamese learners: each character with its Sino-Vietnamese
 // reading (âm Hán Việt), meaning, on/kun readings, a few words that use only kanji of its level
@@ -9,11 +15,6 @@ import type { StudyWord } from "@/lib/study-words";
 // are the characters commonly taught for each level. `paper` lists the words the official sample
 // papers (content/jlpt/official) asked a learner to read or write with the kanji; it is written
 // by collectPaperKanji and a test keeps it equal to the papers.
-export const KANJI_LEVELS = ["n5", "n4", "n3"] as const;
-export type KanjiLevel = (typeof KANJI_LEVELS)[number];
-
-export const KANJI_LEVEL_LABELS: Record<KanjiLevel, string> = { n5: "N5", n4: "N4", n3: "N3" };
-
 const HAN_ALL = /\p{Script=Han}/gu;
 const KATAKANA = /^[ァ-ヶー]+$/u;
 // Kun readings mark okurigana in brackets and suffix/prefix use with a hyphen: たか(い), -か.

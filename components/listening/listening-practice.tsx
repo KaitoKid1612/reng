@@ -5,6 +5,7 @@ import { z } from "zod";
 
 import { AnswerFeedback } from "@/components/classroom/answer-feedback";
 import { QuestionField } from "@/components/classroom/question-field";
+import { recordPracticeAnswer } from "@/components/progress/practice-tally";
 import { Button } from "@/components/ui/button";
 import { MAX_RECORDED_LISTENS } from "@/lib/assignment";
 import { isBlankAnswer } from "@/lib/grading/raw-answer";
@@ -63,6 +64,7 @@ export function ListeningPractice({ lessonId, versionId, views }: ListeningPract
         throw new Error(`Check failed with ${response.status}.`);
       }
       const result = checkResultSchema.parse(await response.json());
+      recordPracticeAnswer(result.isCorrect);
       update(questionId, (current) => ({ ...current, result, isPending: false }));
     } catch {
       update(questionId, (current) => ({

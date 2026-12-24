@@ -1063,6 +1063,60 @@
   color: var(--muted);
   font-size: 14px;
 }
+/* Today's goal above the week of stamps (components/progress/daily-goal.tsx). */
+.daily-goal {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 14px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.daily-goal:last-child {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.daily-goal .score-ring {
+  width: 88px;
+}
+.daily-goal .score-ring > span {
+  font-size: 22px;
+}
+.daily-goal .score-ring small {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+.daily-goal h2 {
+  scroll-margin-top: 48px;
+  margin: 0;
+  font-size: 17px;
+}
+.daily-goal p {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.daily-goal-choice {
+  font-size: 14px;
+}
+.daily-goal-choice select {
+  min-height: 36px;
+  margin-left: 4px;
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--foreground);
+  font: inherit;
+  font-weight: 600;
+}
+@media (max-width: 600px) {
+  .daily-goal-choice select {
+    min-height: 40px;
+  }
+}
 /* The stamp comes down once, when the result or the last card of a session appears. */
 @keyframes stamp-down {
   0% {

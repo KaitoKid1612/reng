@@ -5,8 +5,8 @@ import "@fontsource/klee-one/400.css";
 import { Check, X } from "lucide-react";
 import { useEffect, useReducer, useRef } from "react";
 
-import { playFeedbackSound } from "@/components/feedback-sound";
 import { usePracticeKeys } from "@/components/practice-keys";
+import { recordPracticeAnswer } from "@/components/progress/practice-tally";
 import { SoundToggle } from "@/components/sound-toggle";
 import { AnswerVerdict } from "@/components/ui/answer-verdict";
 import { Button } from "@/components/ui/button";
@@ -80,7 +80,7 @@ export function KanjiLearnQuiz({ questions, onFinish }: KanjiLearnQuizProps) {
     if (!question || hasAnswered) {
       return;
     }
-    playFeedbackSound(index === question.answerIndex ? "correct" : "wrong");
+    recordPracticeAnswer(index === question.answerIndex);
     dispatch({ type: "answer", index });
   }
 

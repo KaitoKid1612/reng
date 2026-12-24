@@ -32,6 +32,9 @@ test("start page data keeps the known fields and drops the rest", () => {
       moreCount: 0,
     },
     streak,
+    answeredToday: 12,
+    hasClass: true,
+    kanjiLevel: "n4",
     extra: "x",
   });
   assert.deepEqual(home, {
@@ -41,6 +44,9 @@ test("start page data keeps the known fields and drops the rest", () => {
       moreCount: 0,
     },
     streak,
+    answeredToday: 12,
+    hasClass: true,
+    kanjiLevel: "n4",
   });
 });
 
@@ -51,6 +57,10 @@ test("signed-out start page data has no agenda, teaching or streak", () => {
     streak: null,
   });
   assert.deepEqual(parseHomeData({ agenda: null }), { agenda: null });
+  assert.deepEqual(parseHomeData({ agenda: null, kanjiLevel: null }), {
+    agenda: null,
+    kanjiLevel: null,
+  });
   assert.deepEqual(parseHomeData({ agenda: null, streak: { ...streak, nextMilestone: null } }), {
     agenda: null,
     streak: { ...streak, nextMilestone: null },
@@ -72,6 +82,9 @@ test("start page data with a wrong field is refused", () => {
     { agenda: null, streak: { ...streak, nextMilestone: 0 } },
     { agenda: null, streak: { ...streak, week: [{ day: "2026-12-21", state: "skipped" }] } },
     { agenda: null, streak: { ...streak, week: null } },
+    { agenda: null, answeredToday: -1 },
+    { agenda: null, hasClass: "yes" },
+    { agenda: null, kanjiLevel: "n1" },
   ];
   for (const value of wrong) {
     assert.throws(() => parseHomeData(value), TypeError, JSON.stringify(value));

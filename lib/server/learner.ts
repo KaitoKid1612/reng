@@ -10,6 +10,7 @@ import {
   practiceRetriesLeft,
 } from "@/lib/assignment";
 import { isAssignedToMember } from "@/lib/class-report";
+import { countAnsweredQuestions } from "@/lib/daily-goal";
 import { toPercent } from "@/lib/grading/grade";
 import { countClassWork } from "@/lib/learner-class-progress";
 import { questionKind, summarizeQuestionKinds } from "@/lib/question-kinds";
@@ -34,7 +35,7 @@ import {
   selectRowsIn,
   ServiceError,
 } from "@/lib/server/supabase";
-import { countStudyStreak, isStreakSettled, toStudyDay } from "@/lib/study-days";
+import { countStudyStreak, isStreakSettled, studyDayStart, toStudyDay } from "@/lib/study-days";
 
 import type { Assignment, Attempt } from "@/lib/server/assignments";
 import type { ClassLesson } from "@/lib/server/classes";
@@ -258,6 +259,20 @@ export async function getLearnerAgenda(userId: string, now: Date) {
     hasMoreDueCards: dueCards.length > MAX_SESSION_CARDS,
     openAssignments,
   };
+}
+
+/** How many questions were answered in each set handed in today, for the daily goal. */
+export async function listAnswerCountsToday(userId: string, now: Date) {
+  const rows = await selectRows(
+    createServiceClient()
+      .from("submissions")
+      .select("draft_answers")
+      .eq("user_id", userId)
+      .eq("status", "submitted")
+      .gte("submitted_at", new Date(studyDayStart(toStudyDay(now))).toISOString()),
+    z.object({ draft_answers: z.unknown() }),
+  );
+  return rows.map((row) => countAnsweredQuestions(row.draft_answers));
 }
 
 // Many reviews a day used to fill a fixed window of events and cut long streaks short. Reviews

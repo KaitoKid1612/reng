@@ -1,6 +1,7 @@
 "use client";
 
 import { signOut } from "@/app/actions/auth";
+import { forgetPracticeTally } from "@/components/progress/practice-tally";
 import { Button } from "@/components/ui/button";
 import { forgetAccountSummary } from "@/components/use-account-summary";
 import { rememberAccountHint } from "@/lib/account-hint";
@@ -23,6 +24,7 @@ export function SignOutButton() {
       onSubmit={() => {
         clearLocalDrafts();
         forgetAccountSummary();
+        forgetPracticeTally();
         rememberAccountHint(false);
         void stopNotifications().catch(() => undefined);
       }}

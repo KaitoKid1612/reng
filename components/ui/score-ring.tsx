@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 
 import { playFeedbackSound } from "@/components/feedback-sound";
+import { usePracticeTally } from "@/components/progress/practice-tally";
 
 import type { CSSProperties } from "react";
 
@@ -90,6 +91,7 @@ export function PracticeScore({
   bestStreak = 0,
 }: PracticeScoreProps) {
   const percent = totalCount ? (correctCount / totalCount) * 100 : 0;
+  const practisedToday = usePracticeTally();
   // A perfect session ends with a short tune; the session's last answer just played its own.
   useEffect(() => {
     if (percent >= 100) {
@@ -110,6 +112,9 @@ export function PracticeScore({
         <p className="score-praise">{praiseFor(percent)}</p>
         {bestStreak >= 3 && (
           <p className="small muted">Chuỗi đúng dài nhất: {bestStreak} câu liên tiếp</p>
+        )}
+        {practisedToday > 0 && (
+          <p className="small muted">Hôm nay bạn đã tự luyện {practisedToday} câu</p>
         )}
       </div>
     </div>
