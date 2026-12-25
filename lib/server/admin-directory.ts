@@ -5,6 +5,7 @@ import { z } from "zod";
 import { ADMIN_PAGE_SIZE } from "@/lib/admin-directory";
 import { FEEDBACK_POLICIES, ASSIGNMENT_MODES } from "@/lib/assignment";
 import {
+  callReadRpc,
   callRpc,
   createServiceClient,
   selectOptional,
@@ -84,7 +85,7 @@ function pageOf<Row extends z.ZodType>(row: Row) {
 }
 
 export async function listAdminClasses(adminId: string, query: DirectoryQuery<ClassState>) {
-  return callRpc(
+  return callReadRpc(
     "admin_list_classes",
     { p_admin_id: adminId, p_state: query.state, ...pageArgs(query) },
     pageOf(classSchema),
@@ -96,7 +97,7 @@ export async function listAdminAssignments(
   query: DirectoryQuery<AssignmentState>,
   classId: string | null = null,
 ) {
-  return callRpc(
+  return callReadRpc(
     "admin_list_assignments",
     { p_admin_id: adminId, p_state: query.state, p_class_id: classId, ...pageArgs(query) },
     pageOf(assignmentSchema),
@@ -104,7 +105,7 @@ export async function listAdminAssignments(
 }
 
 export async function listAdminAccounts(adminId: string, query: DirectoryQuery<AccountKind>) {
-  return callRpc(
+  return callReadRpc(
     "admin_list_accounts",
     { p_admin_id: adminId, p_kind: query.state, ...pageArgs(query) },
     pageOf(accountSchema),
@@ -147,7 +148,7 @@ export async function getAdminClass(classId: string) {
         teacher: z.object({ full_name: z.string() }).nullable(),
       }),
     ),
-    callRpc("class_roster", { p_class_id: classId }, rosterSchema),
+    callReadRpc("class_roster", { p_class_id: classId }, rosterSchema),
   ]);
   if (!row) {
     throw new ServiceError("not_found");

@@ -39,6 +39,7 @@ import { getEmailProvider } from "@/lib/server/email-provider";
 import { getLearnerAgenda, getStudyActivity } from "@/lib/server/learner";
 import { getClassReport } from "@/lib/server/reports";
 import {
+  callReadRpc,
   callRpc,
   createServiceClient,
   runMutation,
@@ -238,7 +239,7 @@ async function loadRecipients(userIds: readonly string[]) {
   if (!userIds.length) {
     return new Map<string, Recipient>();
   }
-  const rows = await callRpc(
+  const rows = await callReadRpc(
     "email_recipients",
     { p_user_ids: [...new Set(userIds)] },
     z.array(recipientSchema),

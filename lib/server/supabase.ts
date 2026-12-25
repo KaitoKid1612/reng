@@ -2,6 +2,8 @@ import "server-only";
 
 import { createClient } from "@supabase/supabase-js";
 
+import { retryLostRead } from "@/lib/lost-read";
+
 import type { z } from "zod";
 
 export function isClassroomConfigured() {
@@ -57,6 +59,20 @@ export async function callRpc<Schema extends z.ZodType>(
   schema: Schema,
 ): Promise<z.infer<Schema>> {
   const { data, error } = await createServiceClient().rpc(name, args);
+  if (error) {
+    throw toServiceError(error);
+  }
+  return schema.parse(data);
+}
+
+/** callRpc for a function that only reads (`stable` in its migration): a lost answer is re-read. */
+export async function callReadRpc<Schema extends z.ZodType>(
+  name: string,
+  args: Record<string, unknown>,
+  schema: Schema,
+): Promise<z.infer<Schema>> {
+  const service = createServiceClient();
+  const { data, error } = await retryLostRead(() => service.rpc(name, args));
   if (error) {
     throw toServiceError(error);
   }

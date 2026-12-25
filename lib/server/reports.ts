@@ -25,7 +25,7 @@ import {
 import { countsAsLearner, getTeacherClass, listClassLessons } from "@/lib/server/classes";
 import { listDailyRuns } from "@/lib/server/daily-history";
 import {
-  callRpc,
+  callReadRpc,
   createServiceClient,
   selectEveryPageIn,
   selectRows,
@@ -55,7 +55,7 @@ function requireClassId(classId: string) {
 }
 
 async function loadRoster(classId: string) {
-  return callRpc("class_roster", { p_class_id: classId }, rosterSchema);
+  return callReadRpc("class_roster", { p_class_id: classId }, rosterSchema);
 }
 
 async function loadLastStudyDays(userIds: readonly string[]) {
@@ -113,7 +113,11 @@ const listeningSchema = z.array(
 );
 
 async function loadListening(classId: string) {
-  const rows = await callRpc("class_listening_summary", { p_class_id: classId }, listeningSchema);
+  const rows = await callReadRpc(
+    "class_listening_summary",
+    { p_class_id: classId },
+    listeningSchema,
+  );
   return new Map(
     rows.map((row) => [
       row.user_id,
@@ -227,7 +231,7 @@ export async function getClassReport(teacherId: string, classId: string, now: Da
   const questionStats = await Promise.all(
     statsAssignments.map(async (assignment) => ({
       assignment,
-      questions: await callRpc(
+      questions: await callReadRpc(
         "assignment_question_stats",
         { p_assignment_id: assignment.id },
         statsSchema,

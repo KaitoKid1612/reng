@@ -27,6 +27,7 @@ import { toStudyWords } from "@/lib/study-words";
 import { isTeachingVersion, LANGUAGE_LABELS } from "@/lib/teaching-content";
 import { listAssignmentsByIds } from "@/lib/server/assignments";
 import {
+  callReadRpc,
   callRpc,
   createServiceClient,
   selectEveryPageIn,
@@ -211,7 +212,7 @@ async function loadMistakeSources(keys: readonly MistakeCardKey[], now: Date) {
     .map((assignment) => assignment.lessonId);
   const [rows, variants] = await Promise.all([
     wanted.length
-      ? callRpc(
+      ? callReadRpc(
           "mistake_questions",
           {
             p_cards: wanted.map((key) => ({

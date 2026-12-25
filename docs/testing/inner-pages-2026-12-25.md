@@ -43,3 +43,10 @@ Lỗi có từ trước, tìm thấy khi chạy E2E và đã sửa:
 - Thử thật: tạo bản sao, lưu trữ, chia sẻ từ nút ba chấm; giao bài với hạn chọn nhanh tới bước xem lại; khung "Bạn đã làm hết bài đang mở" ở 390px (axe không lỗi).
 - Đã sửa: tab đã bấm mà biến mất sau khi dữ liệu đổi thì trang trống; nay về tab đầu. Sáu form còn lại dùng `submitKeepingFields` nay cũng nhận lượt bấm trước khi JavaScript chạy; đã thử lịch học và thêm bài vào lớp.
 - Kiểm tra lại bản sửa: `npm run check` 731/731, E2E khách 54/54, build đạt. E2E Supabase chia ba phần chạy song song: 56/57; test N3 hết 5 giây chờ khi trang soạn bài còn tải lại sau khi đã xuất bản xong. Chạy riêng `n3-course.spec.ts` ba lần đều đạt.
+
+## Rà lại lần hai
+
+- Form tạo đề thi thử JLPT cũng mất chữ khi bấm trước khi JavaScript chạy; nay đã có `action`. Đã giữ JavaScript lại 3 giây và bấm thử: quyền đọc, chia sẻ bài, thêm cả khoá, tạo bài tiếng Trung, đề JLPT đều gửi được và địa chỉ không lộ dữ liệu form.
+- Trang lớp của giáo viên báo "Trang chưa hiển thị được" một lần khi chạy E2E: gateway trả 200 nhưng máy chủ Reng không nhận trọn câu trả lời. Nguyên nhân đứt kết nối chưa rõ; tải lại 2.567 lần trong 50 giây không gặp lại. Hàm chỉ đọc nay được gọi lại một lần (`callReadRpc`, test ở `tests/lost-read.test.ts`).
+- `semver` lên 7.8.6 và 6.3.2, `npm audit` không còn cảnh báo. Migration trên production khớp với repo.
+- `npm run check` 734/734, `npm run build` đạt, E2E khách 54/54. E2E Supabase 57/57 gộp từ hai lượt: 48 test chạy song song; 9 test của `classroom.spec.ts` chạy lại riêng, vì phần chạy song song khác đặt lại mật khẩu giáo viên dùng chung.

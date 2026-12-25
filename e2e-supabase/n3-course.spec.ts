@@ -41,7 +41,10 @@ test("N3 week one goes from a starter through flashcards, daily practice and a p
   await page.waitForURL(/\/teach\/lessons\/[^/]+\/edit$/);
   const lessonId = page.url().split("/").at(-2) ?? "";
   await page.getByRole("button", { name: "Xuất bản", exact: true }).click();
-  await expect(page.getByText("Đã xuất bản 1 lần; mỗi lần là một phiên bản.")).toBeVisible();
+  // Publishing reloads the whole editor, which can pass 5 s when the suites run side by side.
+  await expect(page.getByText("Đã xuất bản 1 lần; mỗi lần là một phiên bản.")).toBeVisible({
+    timeout: 20_000,
+  });
 
   const teaching = await createClassWithLesson(page, `N3 nhóm ${RUN_ID}`, lessonId);
   const selfStudy = await createClassWithLesson(page, `N3 tự học ${RUN_ID}`, lessonId, true);

@@ -48,6 +48,7 @@ import {
 } from "@/lib/server/assignment-exams";
 import { getTeacherClass, requireMembership } from "@/lib/server/classes";
 import {
+  callReadRpc,
   callRpc,
   createServiceClient,
   describeServiceFailure,
@@ -1018,7 +1019,7 @@ async function handInExpiredAttempt(
  */
 export async function submitExpiredAttempts(now = new Date()) {
   const deadline = now.getTime() + EXPIRED_RUN_BUDGET_MS;
-  const attempts = await callRpc(
+  const attempts = await callReadRpc(
     "list_expired_attempts",
     { p_limit: EXPIRED_ATTEMPT_BATCH },
     expiredAttemptSchema,
