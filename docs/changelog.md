@@ -2,6 +2,10 @@
 
 Những thay đổi chính theo ngày, mới nhất ở trên. Báo cáo kiểm thử và rà soát đầy đủ ở [mục lục tài liệu](README.md#báo-cáo-kiểm-thử-và-rà-soát).
 
+### 25/12/2026
+
+- **Thanh dưới đáy trên điện thoại:** mục đang mở lại có vạch thẳng ở trên, không còn ô nền bo góc lẫn từ menu máy tính; chạm sang mục khác không để lại vệt sáng.
+
 ### 24/12/2026
 
 - **Mục tiêu mỗi ngày và huy chương:** học viên chọn số câu muốn làm trong ngày; Tiến độ có sáu loại huy chương bốn bậc ([kết quả](testing/learner-experience-2026-12-24.md)).

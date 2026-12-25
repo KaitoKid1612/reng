@@ -106,10 +106,16 @@ test("teachers can reach teaching and learning directly from the header", async 
   await expect(page.locator(".site-header .header-shortcut")).toHaveCount(0);
   const bar = page.getByRole("navigation", { name: "Điều hướng nhanh" });
   await expect(bar.getByRole("link", { name: "Giảng dạy", exact: true })).toBeVisible();
-  await expect(bar.getByRole("link", { name: "Hôm nay", exact: true })).toHaveAttribute(
-    "aria-current",
-    "page",
-  );
+  const today = bar.getByRole("link", { name: "Hôm nay", exact: true });
+  await expect(today).toHaveAttribute("aria-current", "page");
+  // The header menu's pills stay out of the bar: a straight line marks the page, and the hover a
+  // tap leaves behind does not light a second entry.
+  const selfStudy = bar.getByRole("link", { name: "Tự học", exact: true });
+  await selfStudy.hover();
+  for (const link of [today, selfStudy]) {
+    await expect(link).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+    await expect(link).toHaveCSS("border-radius", "0px");
+  }
   const barBox = await bar.boundingBox();
   expect((barBox?.y ?? 0) + (barBox?.height ?? 0)).toBe(800);
   // A Japanese class brings the JLPT clock, one short line under the folded header.

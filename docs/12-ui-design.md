@@ -124,7 +124,7 @@ Mục tiêu: mở app là biết ngay làm gì, và có lý do quay lại ngày 
 - **Hết việc** thì hiện khung `DayPanel` với hai nút, không để trống; dấu lớn chỉ khi hôm nay đã học (24/12/2026). Chưa có lớp thì mời nhập mã lớp.
 - **Hôm nay học gì chỉ ở trang chủ** (21/12/2026): trang chủ hiện 4 việc đầu, nút **Xem thêm N việc** mở phần còn lại ngay tại chỗ; học viên đăng nhập xong về trang chủ. Lớp của tôi không lặp khối này mà là các lớp và mọi bài tập đang chờ (**Bài tập cần làm**, bài đầu có nút chính).
 - **Thứ tự trên một cột** (dưới 901px, 21/12/2026): lời chào, Hôm nay học gì, rồi mới đến thẻ chuyên cần và Đi tới, để nút của việc chính nằm trong màn hình đầu ở 390 × 844. Lời chào cỡ 32px (22px trên điện thoại) vì tên đầy đủ thường có năm chữ.
-- **Thanh dưới đáy trên điện thoại** (`components/bottom-nav.tsx`, dưới 601px, khi đã đăng nhập): năm mục dùng hằng ngày. Ẩn ở trang làm bài, luyện tập, trình chiếu, thi đấu, soạn bài và bản in vì các trang đó có nút riêng ở đáy.
+- **Thanh dưới đáy trên điện thoại** (`components/bottom-nav.tsx`, dưới 601px, khi đã đăng nhập): năm mục dùng hằng ngày. Mục đang mở có chữ màu chính và một vạch thẳng ở mép trên, không dùng ô nền bo góc của menu máy tính (25/12/2026). Ẩn ở trang làm bài, luyện tập, trình chiếu, thi đấu, soạn bài và bản in vì các trang đó có nút riêng ở đáy.
 - **Chuyển động**: chỉ dấu ở trang kết quả đóng xuống một lần; tắt khi người dùng chọn giảm chuyển động.
 - **Hộp thoại** (`Dialog`) cho một việc ngắn trên một dòng của danh sách, thay cho form mở bung làm danh sách nhảy. **Toast** báo kết quả khi dòng đó đã đổi hoặc biến mất; có cách hoàn tác thì để ngay trong toast. Nút xóa dùng `danger-ghost`, nút xác nhận xóa dùng `danger`.
 
