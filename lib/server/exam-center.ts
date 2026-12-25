@@ -24,6 +24,7 @@ import {
   fixedRengExamSets,
   wholeTestSets,
 } from "@/lib/jlpt-exam-sets";
+import { updateAssignment } from "@/lib/server/assignment-management";
 import {
   listExamQuestions,
   listClassAssignments,
@@ -40,6 +41,7 @@ import { ServiceError } from "@/lib/server/supabase";
 import type { ExamSource } from "@/lib/exam-library";
 import type { JlptLevel, JlptSection } from "@/lib/jlpt";
 import type { JlptExamSet } from "@/lib/jlpt-exam-sets";
+import type { PublishJlptExamInput } from "@/lib/server/jlpt-exams";
 import type { JlptHistoryEntry } from "@/lib/jlpt-history";
 import type { Assignment } from "@/lib/server/assignments";
 import type { TeacherClass } from "@/lib/server/classes";
@@ -304,8 +306,39 @@ export function isExamToDo(exam: Pick<ExamRow, "status">) {
   );
 }
 
-// A self-study learner has a month to start an exam they open; a class gets a week.
-const OPEN_DAYS = { selfStudy: 30, teaching: 7 };
+// publish_jlpt_mock_exam asks for a closing time; the results of an "after_due" exam wait for it.
+const CLOSING_DAYS = 30;
+
+function closingTimeFrom(now: Date) {
+  return endOfVietnamDay(toVietnamDate(new Date(now.getTime() + CLOSING_DAYS * 86_400_000)));
+}
+
+/**
+ * Publishes an exam learners may take whenever they like. Only an exam whose results come out at
+ * its closing time keeps one; any other has it taken off right after it is published.
+ */
+async function publishOpenEndedExam(
+  teacherId: string,
+  input: Omit<PublishJlptExamInput, "dueAt">,
+  now: Date,
+  questionIds: string[] | undefined,
+  seed?: string,
+) {
+  const exam = await publishJlptExam(
+    teacherId,
+    { ...input, dueAt: closingTimeFrom(now) },
+    questionIds,
+    seed,
+  );
+  if (input.feedbackPolicy === "after_submit") {
+    await updateAssignment(teacherId, exam.assignmentId, {
+      title: input.title,
+      dueAt: null,
+      allowLate: false,
+    });
+  }
+  return exam;
+}
 
 /**
  * Opens one exam from the class's library: an official test as it is, or the next Reng exam from
@@ -319,7 +352,7 @@ export async function openExamFromLibrary(
   // Set for a fixed Reng exam (reng-n5-1…); otherwise the lesson's official test or next exam.
   examSetId: string | null = null,
 ) {
-  const classRow = await getTeacherClass(teacherId, classId);
+  await getTeacherClass(teacherId, classId);
   const exams = (await listClassAssignments([classId])).filter((item) => item.exam !== null);
   const library = await loadLibrary(classId, exams, now);
   const entry = library.find(
@@ -344,19 +377,17 @@ export async function openExamFromLibrary(
           countJlptSections(await listExamQuestions(classId, lessonId)),
         )
       : JLPT_PRESETS[entry.source.level].minutes;
-  const days = classRow.self_study ? OPEN_DAYS.selfStudy : OPEN_DAYS.teaching;
-  const dueDay = toVietnamDate(new Date(now.getTime() + days * 24 * 60 * 60 * 1000));
-  return publishJlptExam(
+  return publishOpenEndedExam(
     teacherId,
     {
       classId,
       lessonId,
       level: entry.source.level,
       title: examTitleFor(entry.source, entry.opened),
-      dueAt: endOfVietnamDay(dueDay),
       timeLimitMinutes,
       feedbackPolicy: "after_submit",
     },
+    now,
     fixedSet?.questions.map((question) => question.id),
     libraryExamSeed(classId, lessonId, entry.opened),
   );
@@ -364,8 +395,8 @@ export async function openExamFromLibrary(
 
 /**
  * "Mở lại": the class owner opens an exam the class already had once more, with the same
- * questions in the same order, its time and results policy, and a fresh closing time. The earlier
- * exam and its results stay as they are.
+ * questions in the same order, its time and results policy. The earlier exam and its results stay
+ * as they are.
  */
 // A limit that was the level's default when the exam opened takes today's official minutes for the
 // test's own sections (an older workbook test: 125 at N4, not 115); a teacher's own limit stays.
@@ -384,14 +415,12 @@ export async function reopenExam(teacherId: string, assignmentId: string, now: D
   if (!assignment.exam) {
     throw new ServiceError("not_found");
   }
-  const classRow = await getTeacherClass(teacherId, assignment.classId);
+  await getTeacherClass(teacherId, assignment.classId);
   const [items, classExams] = await Promise.all([
     loadAssignmentItems(assignmentId),
     listClassAssignments([assignment.classId]),
   ]);
-  const days = classRow.self_study ? OPEN_DAYS.selfStudy : OPEN_DAYS.teaching;
-  const dueDay = toVietnamDate(new Date(now.getTime() + days * 24 * 60 * 60 * 1000));
-  const { assignmentId: reopenedId } = await publishJlptExam(
+  const { assignmentId: reopenedId } = await publishOpenEndedExam(
     teacherId,
     {
       classId: assignment.classId,
@@ -401,7 +430,6 @@ export async function reopenExam(teacherId: string, assignmentId: string, now: D
         assignment.title,
         classExams.filter((exam) => exam.exam !== null).map((exam) => exam.title),
       ),
-      dueAt: endOfVietnamDay(dueDay),
       timeLimitMinutes: reopenedMinutes(
         assignment.exam.level,
         assignment.exam.timeLimitMinutes,
@@ -409,6 +437,7 @@ export async function reopenExam(teacherId: string, assignmentId: string, now: D
       ),
       feedbackPolicy: assignment.feedbackPolicy,
     },
+    now,
     items.map((item) => item.id),
   );
   return { assignmentId: reopenedId, classId: assignment.classId };

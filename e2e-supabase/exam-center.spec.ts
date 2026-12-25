@@ -95,6 +95,8 @@ test("a self-study learner opens Reng's N5 exams from the library and starts one
   const row = section.locator(".exam-row", { hasText: /Đề Reng N5 số 1/ });
   await expect(row).toContainText("Đề Reng N5");
   await expect(row).toContainText("90 phút");
+  // An exam from the library has no closing time.
+  await expect(row).not.toContainText("Đóng");
   await expect(library).toContainText("Đề Reng N5 số 2");
   await expect(section.locator(".exam-row")).toHaveCount(1);
   await row.getByRole("link", { name: "Bản in" }).click();
@@ -252,7 +254,7 @@ test("a class owner adds a whole JLPT test that ships with Reng and opens it, wi
   const section = page.locator("section", { has: page.getByRole("heading", { name: className }) });
   // An empty library shows the tests it can add, unfolded.
   const addable = section.locator(".exam-library-add");
-  await expect(addable.locator("summary")).toHaveText("Thêm đề có sẵn của Reng (12 đề)");
+  await expect(addable.locator("summary")).toHaveText("Thêm đề có sẵn của Reng");
   const test202407 = addable.locator(".exam-library-row", {
     hasText: "Đề JLPT N4 tháng 07/2024",
   });
@@ -262,7 +264,10 @@ test("a class owner adds a whole JLPT test that ships with Reng and opens it, wi
   await page.waitForURL(/\/exams\?.*(added|error)=/, { timeout: 60_000 });
   expect(new URL(page.url()).searchParams.get("error")).toBeNull();
   await expect(section.getByText("Đã thêm đề vào thư viện của lớp.")).toBeVisible();
-  await expect(addable.locator("summary")).toHaveText("Thêm đề có sẵn của Reng (11 đề)");
+  // What was added is no longer on offer.
+  await addable.locator("summary").click();
+  await addable.getByRole("searchbox").fill("N4 07/2024");
+  await expect(test202407).toHaveCount(0);
 
   // The class pins the teacher's own published copy, closed to learners until the real test.
   const pinned = await adminClient()
