@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
+import { AuthSplit } from "@/components/auth/auth-split";
 import { GoogleSignIn } from "@/components/auth/google-sign-in";
 import { LegalConsent } from "@/components/auth/legal-consent";
 import { SignUpForm } from "@/components/auth/sign-up-form";
@@ -25,7 +26,7 @@ export default async function SignUpPage({ searchParams }: SignUpPageProps) {
   }
   const nextPath = safeNextPath(query.next, "/classes");
   return (
-    <div className="narrow-page">
+    <AuthSplit>
       <h1>Tạo tài khoản học viên</h1>
       <p>
         <Link href="/sign-up/teacher">Tôi muốn đăng ký giáo viên</Link>
@@ -52,6 +53,6 @@ export default async function SignUpPage({ searchParams }: SignUpPageProps) {
       ) : (
         <p className="sample-notice">Đăng ký chưa được kích hoạt trên hệ thống này.</p>
       )}
-    </div>
+    </AuthSplit>
   );
 }

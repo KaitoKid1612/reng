@@ -1,8 +1,30 @@
+import {
+  BookOpen,
+  CirclePause,
+  CircleUser,
+  ClipboardCheck,
+  FileCheck,
+  GraduationCap,
+  School,
+  Users,
+} from "lucide-react";
 import Link from "next/link";
 
 import { ApprovalSettingForm } from "@/components/admin/approval-setting-form";
+import { IconChip } from "@/components/ui/icon-chip";
 import { loadAdminOverview, loadPlatformSettings, requireAdmin } from "@/lib/server/admin";
 import { toStudyDay } from "@/lib/study-days";
+
+import type { LucideIcon } from "lucide-react";
+import type { Tint } from "@/components/ui/icon-chip";
+
+interface AdminStat {
+  icon: LucideIcon;
+  tint: Tint;
+  label: string;
+  value: number;
+  href: string | null;
+}
 
 const DAY_MS = 86_400_000;
 
@@ -13,23 +35,57 @@ export default async function AdminPage() {
     loadAdminOverview(toStudyDay(now), new Date(now.getTime() - 7 * DAY_MS).toISOString()),
     loadPlatformSettings(),
   ]);
-  const stats = [
-    { label: "Giáo viên đang dạy", value: overview.teachers.active, href: "/admin/teachers" },
+  const stats: AdminStat[] = [
     {
+      icon: GraduationCap,
+      tint: "indigo",
+      label: "Giáo viên đang dạy",
+      value: overview.teachers.active,
+      href: "/admin/teachers",
+    },
+    {
+      icon: Users,
+      tint: "leaf",
       label: "Học viên đang trong lớp",
       value: overview.activeLearners,
       href: "/admin/accounts?state=student",
     },
-    { label: "Lớp đang hoạt động", value: overview.activeClasses, href: "/admin/classes" },
     {
+      icon: School,
+      tint: "bell",
+      label: "Lớp đang hoạt động",
+      value: overview.activeClasses,
+      href: "/admin/classes",
+    },
+    {
+      icon: ClipboardCheck,
+      tint: "plum",
       label: "Bài nộp 7 ngày qua",
       value: overview.submissionsLastWeek,
       href: "/admin/assignments",
     },
-    { label: "Tổng tài khoản", value: overview.accounts, href: "/admin/accounts" },
-    { label: "Giáo viên tạm dừng", value: overview.teachers.suspended, href: "/admin/teachers" },
-    { label: "Bài học", value: overview.lessons, href: null },
-    { label: "Phiên bản đã xuất bản", value: overview.publishedVersions, href: null },
+    {
+      icon: CircleUser,
+      tint: "indigo",
+      label: "Tổng tài khoản",
+      value: overview.accounts,
+      href: "/admin/accounts",
+    },
+    {
+      icon: CirclePause,
+      tint: "bell",
+      label: "Giáo viên tạm dừng",
+      value: overview.teachers.suspended,
+      href: "/admin/teachers",
+    },
+    { icon: BookOpen, tint: "leaf", label: "Bài học", value: overview.lessons, href: null },
+    {
+      icon: FileCheck,
+      tint: "plum",
+      label: "Phiên bản đã xuất bản",
+      value: overview.publishedVersions,
+      href: null,
+    },
   ];
   return (
     <>
@@ -51,7 +107,10 @@ export default async function AdminPage() {
         <dl className="admin-stats">
           {stats.map((stat) => (
             <div key={stat.label}>
-              <dt>{stat.href ? <Link href={stat.href}>{stat.label}</Link> : stat.label}</dt>
+              <dt>
+                <IconChip icon={stat.icon} tint={stat.tint} />
+                {stat.href ? <Link href={stat.href}>{stat.label}</Link> : stat.label}
+              </dt>
               <dd>{stat.value}</dd>
             </div>
           ))}

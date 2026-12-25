@@ -203,6 +203,16 @@ Giờ luôn theo giờ Việt Nam (`Asia/Ho_Chi_Minh`), không theo múi giờ c
 
 Số thập phân dùng dấu phẩy ("66,7%", "1,5 lần") qua `formatPercent`/`formatDecimal` trong `lib/grading/grade.ts`; file CSV giữ dấu chấm cho bảng tính. Từ 04/11/2026 ngày giờ không còn dạng rút gọn "23:59 4/11/26" của `vi-VN`.
 
+## Các trang bên trong (25/12/2026)
+
+[Kết quả kiểm tra](testing/inner-pages-2026-12-25.md).
+
+- Buổi online của lớp là khung `.feature-panel.session-panel` ở trang lớp của học viên và ở Tổng quan của giáo viên: biểu tượng trong ô vở, buổi tới, nút Google Meet màu vàng.
+- Mỗi lớp trong danh sách có biểu tượng trường trên nền nhạt (`components/ui/class-name-block.tsx`). Màu suy từ tên lớp (`lib/name-tint.ts`, dùng chung với chữ cái đại diện), nên không đổi giữa các trang và không mang nghĩa đúng hay sai.
+- Ô thống kê có biểu tượng dùng `components/ui/stat-tile.tsx` (Tiến độ, Tổng quan lớp). Quản trị giữ danh sách `dl`; biểu tượng nằm trong `dt`.
+- Đăng nhập và Tạo tài khoản học viên dùng `components/auth/auth-split.tsx`: từ 960px có hình một ngày học bên cạnh, dưới cỡ đó chỉ còn form. Đăng ký giáo viên giữ một cột vì hình là của học viên.
+- Các chủ đề ở Tra ngữ pháp nằm trong một khung như danh sách lớp và bài.
+
 ## Hình minh họa trong bài Nhật
 
 Từ 30/10/2026 (phương án B, [chi tiết](illustrations.md)): icon Fluent Emoji (MIT) cạnh từ vựng cụ thể trên slide, trang đọc và mặt sau flashcard; hội thoại dạng bong bóng, người nói đầu bên trái màu `--primary-soft`, người thứ hai bên phải pha `--brand-bell`, avatar cùng màu bên; tiêu đề slide có vạch nhấn `--brand-bell` bên trái và thanh tiến độ cùng màu. Ảnh AI cho nhân vật và tranh mở đầu dùng chung một phong cách, không chứa chữ. Các yếu tố này nằm trong bài tiếng Nhật, không thành mặc định của giao diện chung. Slide luyện tập có thể dùng hình ghép từ icon (thẻ trắng đánh số, không chữ; chú thích và alt mang phần ngôn ngữ). CSS ở `app/lesson-visuals.css` (kể cả căn giữa slide ảnh); slide vẫn phải vừa khung 1280×720 và trang đọc không cuộn ngang ở 360px.

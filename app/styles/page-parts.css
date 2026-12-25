@@ -168,9 +168,19 @@
 :is(.reader-fold, .grammar-ref-group)[open] > summary::after {
   transform: translateY(5px) rotate(225deg);
 }
+/* The topics are one sheet, like the lists of classes and lessons. */
+.grammar-ref-groups:has(> .grammar-ref-group) {
+  margin-top: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
 .grammar-ref-group {
   margin-top: 0;
-  border-bottom: 1px solid var(--border);
+  padding-inline: 20px;
+}
+.grammar-ref-group + .grammar-ref-group {
+  border-top: 1px solid var(--border);
 }
 .grammar-ref-group > summary {
   display: flex;

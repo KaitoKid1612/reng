@@ -171,26 +171,46 @@
   color: var(--primary);
   cursor: pointer;
 }
-.teaching-panel {
+/* The online session of a class, on the learner's and the teacher's class page. */
+.session-panel {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin: 24px 0 32px;
   padding: 24px 28px;
-  margin-bottom: 32px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 10px;
 }
-.teaching-panel > h2 {
-  margin-bottom: 4px;
+.session-panel > div {
+  flex: 1;
+  min-width: 0;
 }
-.teaching-panel > p {
+.session-panel h2 {
+  margin-bottom: 6px;
+}
+.session-panel p {
   margin: 0;
 }
-.teaching-panel > .button-row {
+.session-panel .small {
+  color: color-mix(in srgb, var(--feature-ink) 84%, var(--feature));
+}
+.session-panel a:not(.button) {
+  color: inherit;
+}
+.session-panel .button-row {
   align-items: center;
-  margin: 16px 0 12px;
+  margin: 16px 0 0;
+}
+.session-panel > .button {
+  flex: none;
 }
 @media (max-width: 600px) {
-  .teaching-panel {
-    padding: 20px 16px;
+  .session-panel {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px;
+  }
+  .session-panel > .button {
+    width: 100%;
   }
 }
 /* Weekly timetable rows in the class schedule form. */

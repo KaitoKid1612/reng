@@ -1,4 +1,5 @@
 import { cache } from "react";
+import { Video } from "lucide-react";
 import Link from "next/link";
 
 import {
@@ -171,19 +172,24 @@ export default async function ClassPage({ params }: ClassPageProps) {
         )}
       </div>
       {hasSessionInfo && (
-        <section className="section-block" aria-labelledby="class-session-title">
-          <h2 id="class-session-title">Buổi học online</h2>
-          {nextSession && (
-            <p>
-              Buổi tới: <strong>{nextSession}</strong>
-            </p>
-          )}
-          {schedule.slots.length > 0 && (
-            <p className="small muted">
-              Lịch hằng tuần: {schedule.slots.map(describeSlot).join(", ")}.
-            </p>
-          )}
-          {schedule.note && <p className="small">{schedule.note}</p>}
+        <section className="feature-panel session-panel" aria-labelledby="class-session-title">
+          <span className="today-first-icon" aria-hidden="true">
+            <Video size={40} strokeWidth={1.5} />
+          </span>
+          <div>
+            <h2 id="class-session-title">Buổi học online</h2>
+            {nextSession && (
+              <p>
+                Buổi tới: <strong>{nextSession}</strong>
+              </p>
+            )}
+            {schedule.slots.length > 0 && (
+              <p className="small">
+                Lịch hằng tuần: {schedule.slots.map(describeSlot).join(", ")}.
+              </p>
+            )}
+            {schedule.note && <p className="small">{schedule.note}</p>}
+          </div>
           {view.classRow.meeting_url && (
             <a
               href={view.classRow.meeting_url}

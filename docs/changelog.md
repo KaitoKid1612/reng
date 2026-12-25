@@ -4,6 +4,7 @@ Những thay đổi chính theo ngày, mới nhất ở trên. Báo cáo kiểm 
 
 ### 25/12/2026
 
+- **Các trang bên trong cùng phong cách với trang chủ:** buổi học online thành khung màu chàm có nút vàng ở trang lớp (học viên và giáo viên); lớp, ô thống kê và số liệu Quản trị có biểu tượng màu; Đăng nhập và Tạo tài khoản có hình một ngày học bên cạnh trên máy tính; chủ đề ngữ pháp nằm trong một khung ([kết quả](testing/inner-pages-2026-12-25.md)).
 - **Thanh dưới đáy trên điện thoại:** mục đang mở lại có vạch thẳng ở trên, không còn ô nền bo góc lẫn từ menu máy tính; chạm sang mục khác không để lại vệt sáng.
 - **Đề mở từ thư viện không còn hạn:** học viên làm lúc nào cũng được. Đề giáo viên giao với ô Mở đến vẫn theo giờ đã chọn.
 - **Bớt chú thích:** bỏ "vẫn nộp được", "nộp muộn" ở bài luyện, "(bạn)" ở bảng tuần (dòng của mình đã có nền riêng), các phần trong ngoặc ở Tài khoản, Nhắc học, Luyện đề và kết quả thi thử.

@@ -96,6 +96,7 @@ Mới nhất ở trên. Mỗi báo cáo ghi trạng thái lúc viết; phần "c
 
 ### 25/12/2026
 
+- Trang lớp, Giảng dạy, Đăng nhập, Ngữ pháp, Quản trị cùng phong cách trang chủ: [đã sửa, kết quả](testing/inner-pages-2026-12-25.md).
 - Đề không hạn, bớt chú thích, thanh dưới đáy: [đã sửa, kết quả](testing/fewer-notes-and-open-exams-2026-12-25.md).
 
 ### 24/12/2026

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
+import { AuthSplit } from "@/components/auth/auth-split";
 import { GoogleSignIn } from "@/components/auth/google-sign-in";
 import { SignInForm } from "@/components/auth/sign-in-form";
 import { defaultHomePath, safeNextPath } from "@/lib/auth-paths";
@@ -37,7 +38,7 @@ export default async function SignInPage({ searchParams }: SignInPageProps) {
   const nextPath = safeNextPath(query.next, "");
   const signUpHref = nextPath ? `/sign-up?next=${encodeURIComponent(nextPath)}` : "/sign-up";
   return (
-    <div className="narrow-page">
+    <AuthSplit>
       <h1>Đăng nhập</h1>
       <p className="muted">
         {nextPath && "Đăng nhập xong, Reng mở tiếp trang bạn vừa chọn. "}
@@ -68,6 +69,6 @@ export default async function SignInPage({ searchParams }: SignInPageProps) {
           cái và bài học công khai.
         </p>
       )}
-    </div>
+    </AuthSplit>
   );
 }

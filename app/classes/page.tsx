@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { ChartColumn, NotebookPen, RotateCcw } from "lucide-react";
 import Link from "next/link";
 
 import { SignOutButton } from "@/components/auth/sign-out-button";
@@ -13,6 +14,8 @@ import {
   WorkStatusBadge,
 } from "@/components/classroom/assignment-labels";
 import { buttonVariants } from "@/components/ui/button";
+import { ClassNameBlock } from "@/components/ui/class-name-block";
+import { IconChip } from "@/components/ui/icon-chip";
 import { LinkPending } from "@/components/ui/link-pending";
 import { PagedList } from "@/components/ui/paged-list";
 import { practiceRetriesLeft } from "@/lib/assignment";
@@ -172,7 +175,7 @@ export default async function ClassesPage() {
                 text: `${item.name} ${owner}`,
                 content: (
                   <>
-                    <div>
+                    <ClassNameBlock name={item.name}>
                       <h3>
                         <Link href={`/classes/${item.id}`}>{item.name}</Link>
                       </h3>
@@ -181,7 +184,7 @@ export default async function ClassesPage() {
                         slots={agenda.schedules.get(item.id)?.slots ?? []}
                         now={now}
                       />
-                    </div>
+                    </ClassNameBlock>
                     <ClassWorkMeter progress={agenda.classProgress.get(item.id)} />
                   </>
                 ),
@@ -213,23 +216,36 @@ export default async function ClassesPage() {
       {(hasClass || agenda.dueCardCount > 0) && (
         <section className="section-block" aria-labelledby="review-title">
           <h2 id="review-title">Ôn lại và tiến độ</h2>
-          <div className="button-row">
-            <Link
-              href="/review"
-              className={buttonVariants({
-                variant: !hasOpenWork && agenda.dueCardCount > 0 ? "default" : "outline",
-              })}
-            >
-              Ôn tập ({agenda.dueCardCount}
-              {agenda.hasMoreDueCards ? "+" : ""} thẻ)
-            </Link>
-            <Link href="/mistakes" className={buttonVariants({ variant: "outline" })}>
-              Sổ lỗi
-            </Link>
-            <Link href="/progress" className={buttonVariants({ variant: "outline" })}>
-              Tiến độ của tôi
-            </Link>
-          </div>
+          <ul className="tool-tiles class-review-tiles">
+            <li>
+              <Link href="/review" className="tool-tile">
+                <IconChip icon={RotateCcw} />
+                <span>
+                  Ôn tập ({agenda.dueCardCount}
+                  {agenda.hasMoreDueCards ? "+" : ""} thẻ)
+                  <span className="tool-tile-note">Thẻ đến hạn hôm nay</span>
+                </span>
+              </Link>
+            </li>
+            <li>
+              <Link href="/mistakes" className="tool-tile">
+                <IconChip icon={NotebookPen} tint="bell" />
+                <span>
+                  Sổ lỗi
+                  <span className="tool-tile-note">Xem lại câu đã sai</span>
+                </span>
+              </Link>
+            </li>
+            <li>
+              <Link href="/progress" className="tool-tile">
+                <IconChip icon={ChartColumn} tint="leaf" />
+                <span>
+                  Tiến độ của tôi
+                  <span className="tool-tile-note">Chuỗi ngày học và huy hiệu</span>
+                </span>
+              </Link>
+            </li>
+          </ul>
         </section>
       )}
       <nav className="page-more-links" aria-label="Liên kết khác">

@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { ClassNameBlock } from "@/components/ui/class-name-block";
 import { formatJoinCode } from "@/lib/join-code";
 import { teachingLanguageLabel } from "@/lib/teaching-language";
 
@@ -23,13 +24,13 @@ export function TeacherClassRow({ item, children }: TeacherClassRowProps) {
   }
   return (
     <>
-      <div>
+      <ClassNameBlock name={item.name}>
         <h3>
           <Link href={`/teach/classes/${item.id}`}>{item.name}</Link>
         </h3>
         <p className="item-meta">{details.join(" · ")}</p>
         {children}
-      </div>
+      </ClassNameBlock>
       <span className="item-count">
         {item.self_study ? "Lớp tự học của bạn" : `${item.memberCount} học viên`}
       </span>

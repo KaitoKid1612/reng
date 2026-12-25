@@ -13,9 +13,9 @@ import { StudyCalendarGrid } from "@/components/progress/study-calendar";
 import { WeeklyBoardCard } from "@/components/progress/weekly-board";
 import { WeeklyScoreChart } from "@/components/progress/weekly-score-chart";
 import { buttonVariants } from "@/components/ui/button";
-import { IconChip } from "@/components/ui/icon-chip";
 import { PageTabPanel, PageTabs } from "@/components/ui/page-tabs";
 import { PagedList } from "@/components/ui/paged-list";
+import { StatTile } from "@/components/ui/stat-tile";
 import { listAchievements } from "@/lib/achievements";
 import { formatPercent } from "@/lib/grading/grade";
 import { requireStudent } from "@/lib/server/account";
@@ -28,9 +28,7 @@ import { formatStudyDateTime } from "@/lib/study-days";
 import { describeStudyCard } from "@/lib/study-streak";
 import { weeklyScores } from "@/lib/weekly-scores";
 
-import type { Tint } from "@/components/ui/icon-chip";
 import type { JlptHistoryEntry } from "@/lib/jlpt-history";
-import type { LucideIcon } from "lucide-react";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = { title: "Tiến độ của tôi" };
@@ -86,25 +84,6 @@ function ProgressAssignmentItem({ item, exam }: ProgressAssignmentItemProps) {
       </div>
       <AssignmentStatusBadge status={item.status} />
     </>
-  );
-}
-
-interface StatTileProps {
-  icon: LucideIcon;
-  tint: Tint;
-  value: number | string;
-  label: string;
-}
-
-function StatTile({ icon, tint, value, label }: StatTileProps) {
-  return (
-    <div className="stat-tile" data-with-icon>
-      <IconChip icon={icon} tint={tint} />
-      <div>
-        <strong>{value}</strong>
-        <span>{label}</span>
-      </div>
-    </div>
   );
 }
 

@@ -1,3 +1,4 @@
+import { Presentation } from "lucide-react";
 import Link from "next/link";
 
 import { buttonVariants } from "@/components/ui/button";
@@ -31,66 +32,71 @@ export function TeachingPanel({
   const resumeVersionId = currentVersionId ?? sessionLesson?.versionId;
   const resumeSlide = latestSession?.slideReached ?? 1;
   return (
-    <section className="teaching-panel" aria-labelledby="teaching-panel-title">
-      <h2 id="teaching-panel-title">Buổi dạy online</h2>
-      <p className="small">
-        {nextSession ? (
-          <>
-            Buổi tới: <strong>{nextSession}</strong>. <a href="#class-schedule">Sửa lịch</a>
-          </>
-        ) : (
-          <>
-            Chưa có lịch học. <a href="#class-schedule">Đặt lịch hằng tuần</a> để học viên thấy buổi
-            tới.
-          </>
-        )}
-      </p>
-      {latestSession ? (
+    <section className="feature-panel session-panel" aria-labelledby="teaching-panel-title">
+      <span className="today-first-icon" aria-hidden="true">
+        <Presentation size={40} strokeWidth={1.5} />
+      </span>
+      <div>
+        <h2 id="teaching-panel-title">Buổi dạy online</h2>
         <p className="small">
-          Buổi gần nhất {formatStudyDay(latestSession.taughtOn)}
-          {sessionLesson ? `: ${sessionLesson.title}` : ""}
-          {latestSession.slideReached ? `, đến slide ${latestSession.slideReached}` : ""}
+          {nextSession ? (
+            <>
+              Buổi tới: <strong>{nextSession}</strong>. <a href="#class-schedule">Sửa lịch</a>
+            </>
+          ) : (
+            <>
+              Chưa có lịch học. <a href="#class-schedule">Đặt lịch hằng tuần</a> để học viên thấy
+              buổi tới.
+            </>
+          )}
         </p>
-      ) : (
-        <p className="small muted">
-          Sau mỗi buổi, ghi bài và slide đã dạy tới để lần sau mở lại đúng chỗ.
-        </p>
-      )}
-      <div className="button-row">
-        {meetingUrl ? (
-          <a
-            href={meetingUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={buttonVariants()}
-          >
-            Mở Google Meet
-          </a>
+        {latestSession ? (
+          <p className="small">
+            Buổi gần nhất {formatStudyDay(latestSession.taughtOn)}
+            {sessionLesson ? `: ${sessionLesson.title}` : ""}
+            {latestSession.slideReached ? `, đến slide ${latestSession.slideReached}` : ""}
+          </p>
         ) : (
-          <a href="#class-settings" className={buttonVariants({ variant: "outline" })}>
-            Thêm link Google Meet
-          </a>
+          <p className="small">
+            Sau mỗi buổi, ghi bài và slide đã dạy tới để lần sau mở lại đúng chỗ.
+          </p>
         )}
-        {sessionLesson ? (
-          <Link
-            href={slidePresenterPath(
-              sessionLesson.id,
-              resumeVersionId ?? sessionLesson.versionId,
-              resumeSlide,
-              classId,
-            )}
-            className={buttonVariants({ variant: meetingUrl ? "outline" : "default" })}
-          >
-            {resumeSlide > 1
-              ? `Trình chiếu tiếp từ slide ${resumeSlide}`
-              : `Trình chiếu “${sessionLesson.title}”`}
-          </Link>
-        ) : (
-          <a href="#class-content" className={buttonVariants({ variant: "outline" })}>
-            Chọn bài để trình chiếu
-          </a>
-        )}
-        <a href="#class-sessions">Ghi buổi dạy</a>
+        <div className="button-row">
+          {meetingUrl ? (
+            <a
+              href={meetingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={buttonVariants()}
+            >
+              Mở Google Meet
+            </a>
+          ) : (
+            <a href="#class-settings" className={buttonVariants({ variant: "outline" })}>
+              Thêm link Google Meet
+            </a>
+          )}
+          {sessionLesson ? (
+            <Link
+              href={slidePresenterPath(
+                sessionLesson.id,
+                resumeVersionId ?? sessionLesson.versionId,
+                resumeSlide,
+                classId,
+              )}
+              className={buttonVariants({ variant: meetingUrl ? "outline" : "default" })}
+            >
+              {resumeSlide > 1
+                ? `Trình chiếu tiếp từ slide ${resumeSlide}`
+                : `Trình chiếu “${sessionLesson.title}”`}
+            </Link>
+          ) : (
+            <a href="#class-content" className={buttonVariants({ variant: "outline" })}>
+              Chọn bài để trình chiếu
+            </a>
+          )}
+          <a href="#class-sessions">Ghi buổi dạy</a>
+        </div>
       </div>
     </section>
   );

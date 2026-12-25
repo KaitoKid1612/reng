@@ -6,10 +6,16 @@
   margin: 0;
 }
 .admin-stats > div {
-  padding: 16px;
+  padding: 16px 16px 16px 70px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 10px;
+}
+.admin-stats .icon-chip {
+  position: absolute;
+  top: 50%;
+  left: 16px;
+  transform: translateY(-50%);
 }
 .admin-stats dt {
   font-size: 14px;
