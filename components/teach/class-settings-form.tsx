@@ -32,8 +32,7 @@ export function ClassSettingsForm({ classRow }: ClassSettingsFormProps) {
   const typed = state.values;
   return (
     // Submitted through a transition, so the fields (the checkboxes too) keep what was typed
-    // when the server refuses it. The action takes a submit sent before the page's scripts run,
-    // which the browser would otherwise turn into a reload that loses the fields.
+    // when the server refuses it.
     <form action={action} onSubmit={submitKeepingFields(action)} className="form-card">
       {classRow && (
         <>

@@ -24,6 +24,7 @@ export function LessonShareForm({ lessonId, versions }: LessonShareFormProps) {
     // React resets the form after each action; remounting with the typed values keeps them.
     <form
       key={typed ? JSON.stringify(typed) : "new"}
+      action={action}
       onSubmit={submitKeepingFields(action)}
       className="form-card"
     >

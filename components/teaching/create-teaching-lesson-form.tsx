@@ -18,7 +18,7 @@ export function CreateTeachingLessonForm({
 }: CreateTeachingLessonFormProps) {
   const [state, action, isPending] = useActionState(createTeachingLessonAction, {});
   return (
-    <form onSubmit={submitKeepingFields(action)} className="form-card">
+    <form action={action} onSubmit={submitKeepingFields(action)} className="form-card">
       {/* One request ID per page load: a double submit opens the same draft. */}
       <input type="hidden" name="requestId" value={requestId} />
       <fieldset className="teaching-fieldset">

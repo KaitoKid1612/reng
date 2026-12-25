@@ -31,6 +31,7 @@ export function StarterCourseForm({
   const [state, action, isPending] = useActionState(addStarterCourseAction, {});
   return (
     <form
+      action={action}
       onSubmit={submitKeepingFields(action)}
       className="form-card"
       aria-labelledby="starter-course-title"

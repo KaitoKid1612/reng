@@ -40,10 +40,10 @@ export function PageTabs({ label, tabs, startTab, children }: PageTabsProps) {
   const [start] = useState(startTab ?? tabs[0]?.id);
   // The last tab opened by hand. A server action that answers right after the click can put back an
   // address without the hash; the reader then stays where they are.
-  const [picked, setPicked] = useState<string>();
+  const [picked, setPicked] = useState("");
   const isTab = (id: string) => tabs.some((tab) => tab.id === id);
   const named = isTab(hash);
-  const active = [hash, holder].find(isTab) ?? picked ?? start;
+  const active = [hash, holder, picked].find(isTab) ?? start;
 
   // The browser looked for the target while its tab was hidden, so bring it into view now. A
   // folded block that is the target, or holds it, opens too.

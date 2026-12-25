@@ -31,11 +31,15 @@ Thiết kế: [UI](../12-ui-design.md#các-trang-bên-trong-25122026).
 - axe và tràn ngang ở 360, 960, 1440px, hai theme, sáu trang (có trang Giao bài): 36 lượt, không lỗi. Menu ba chấm: mở, xác nhận lưu trữ, đóng bằng Escape và chạm ngoài đều đúng ở 360 và 1440px.
 - `npm run check` 731/731, `npm run test:e2e` 54/54, `npm run build`: đạt.
 - `npm run test:e2e:supabase`: 57/57, chia ba phần chạy song song trên bản cuối.
-- Chưa xem trên trình duyệt: khung "Bạn đã làm hết bài đang mở", vì tài khoản mẫu còn bài.
 
 Lỗi có từ trước, tìm thấy khi chạy E2E và đã sửa:
 
 - Bấm Tạo lớp hoặc Lưu cài đặt lớp ngay khi trang vừa hiện, trước khi JavaScript chạy: trình duyệt tải lại trang và mất chữ đã nhập. Form nay có thêm `action`, nên lượt bấm sớm vẫn được xử lý. Thử bằng cách giữ JavaScript lại 3 giây.
 - Trang nhiều tab đôi khi nhảy về tab đầu sau khi lưu, vì địa chỉ mất phần `#`. `PageTabs` nay nhớ tab đã bấm.
 
-Còn lại: sáu form khác dùng `submitKeepingFields` (thêm bài vào lớp, lịch học, chia sẻ bài, bộ bài mẫu, soạn bài tiếng Trung, hiển thị bài) chưa có phần xử lý lượt bấm sớm.
+## Rà lỗi sau khi lên production
+
+- Quét 76 loại trang ở 360px với bốn vai trò (khách, học viên, giáo viên, quản trị): không lỗi JavaScript, không trang lỗi, không tràn ngang.
+- Thử thật: tạo bản sao, lưu trữ, chia sẻ từ nút ba chấm; giao bài với hạn chọn nhanh tới bước xem lại; khung "Bạn đã làm hết bài đang mở" ở 390px (axe không lỗi).
+- Đã sửa: tab đã bấm mà biến mất sau khi dữ liệu đổi thì trang trống; nay về tab đầu. Sáu form còn lại dùng `submitKeepingFields` nay cũng nhận lượt bấm trước khi JavaScript chạy; đã thử lịch học và thêm bài vào lớp.
+- Kiểm tra lại bản sửa: `npm run check` 731/731, E2E khách 54/54, build đạt. E2E Supabase chia ba phần chạy song song: 56/57; test N3 hết 5 giây chờ khi trang soạn bài còn tải lại sau khi đã xuất bản xong. Chạy riêng `n3-course.spec.ts` ba lần đều đạt.

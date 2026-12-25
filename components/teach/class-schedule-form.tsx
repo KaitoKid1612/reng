@@ -48,7 +48,7 @@ export function ClassScheduleForm({ classId, schedule }: ClassScheduleFormProps)
   }
 
   return (
-    <form onSubmit={submitKeepingFields(action)} className="form-card">
+    <form action={action} onSubmit={submitKeepingFields(action)} className="form-card">
       <input type="hidden" name="classId" value={classId} />
       <input type="hidden" name="slots" value={JSON.stringify(rows.map((row) => row.slot))} />
       {rows.length ? (

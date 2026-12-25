@@ -81,7 +81,7 @@ export function ClassLessonForm({
     );
   }
   return (
-    <form onSubmit={submitKeepingFields(action)} className="form-card">
+    <form action={action} onSubmit={submitKeepingFields(action)} className="form-card">
       <input type="hidden" name="classId" value={classId} />
       <p className="small muted">
         Ngôn ngữ lớp: {teachingLanguageLabel(classLanguageTag)}. Kiểm tra ngôn ngữ của phiên bản
