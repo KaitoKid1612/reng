@@ -296,14 +296,9 @@ export function buildTodayPlan(input: TodayInput, now: Date): TodayPlan {
 type TodayAssignmentItem = Extract<TodayItem, { kind: "assignment" }>;
 
 // Open work past its due time is late work the teacher still accepts; closed work never reaches
-// the plan.
+// the plan, so the button beside it already says it can be done.
 export function describeTodayAssignment(item: TodayAssignmentItem, now: Date) {
-  let due = "";
-  if (item.dueAt && item.isOverdue) {
-    due = `Quá hạn từ ${formatNearbyDateTime(item.dueAt, now)}, vẫn nộp được`;
-  } else if (item.dueAt) {
-    due = `Hạn ${formatNearbyDateTime(item.dueAt, now)}`;
-  }
+  const due = item.dueAt ? `Hạn ${formatNearbyDateTime(item.dueAt, now)}` : "";
   const retry = item.retriesLeft ? `Chưa đạt, còn ${item.retriesLeft} lượt` : "";
   return [item.inProgress ? "Đang làm dở" : "", retry, due].filter(Boolean).join(" · ");
 }

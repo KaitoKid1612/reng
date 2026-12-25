@@ -212,7 +212,7 @@ export function ExamClassPanel({ item, canPrint, opened, added }: ExamClassPanel
         {note && (
           <>
             {" "}
-            <span className="exam-class-note">({note})</span>
+            <span className="exam-class-note">· {note}</span>
           </>
         )}
       </h2>
@@ -282,7 +282,7 @@ export function ExamClassPanel({ item, canPrint, opened, added }: ExamClassPanel
           )}
           {item.addable.length > 0 && (
             <details className="exam-library-add" open={item.library.length === 0}>
-              <summary>Thêm đề có sẵn của Reng ({item.addable.length} đề)</summary>
+              <summary>Thêm đề có sẵn của Reng</summary>
               <PagedList
                 className="exam-library"
                 items={item.addable.map((test) => ({

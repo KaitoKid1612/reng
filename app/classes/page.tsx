@@ -8,7 +8,7 @@ import { UpcomingSession } from "@/components/classroom/upcoming-session";
 import { WeeklyBoardTeaser } from "@/components/progress/weekly-board";
 import {
   describeAssignmentKind,
-  describeOpenDue,
+  describeDue,
   describeWorkAction,
   WorkStatusBadge,
 } from "@/components/classroom/assignment-labels";
@@ -70,8 +70,7 @@ export default async function ClassesPage() {
             </h3>
             <p className="item-meta">
               {hasSeveralClasses && `${classNames.get(item.assignment.classId) ?? ""} · `}
-              {describeAssignmentKind(item.assignment)} ·{" "}
-              {describeOpenDue(item.assignment.dueAt, now)}
+              {describeAssignmentKind(item.assignment)} · {describeDue(item.assignment.dueAt, now)}
             </p>
           </div>
           <div className="button-row item-actions">
@@ -100,7 +99,7 @@ export default async function ClassesPage() {
             </h3>
             <p className="item-meta">
               {hasSeveralClasses && `${classNames.get(classId) ?? ""} · `}
-              {count} ngày chưa làm, vẫn nộp muộn được
+              {count} ngày chưa làm
             </p>
           </div>
           <div className="button-row item-actions">

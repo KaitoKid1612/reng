@@ -31,8 +31,6 @@ export interface BoardEntry {
   points: number;
   activeDays: number;
   isViewer: boolean;
-  // Only the viewer sees their own row when they chose to stay off the board.
-  isHidden: boolean;
 }
 
 export interface WeeklyBoard {
@@ -262,7 +260,6 @@ export async function loadWeeklyBoards(userId: string, now: Date): Promise<Weekl
         points: row.points,
         activeDays: row.activeDays,
         isViewer: row.userId === userId,
-        isHidden: Boolean(personOf.get(row.userId)?.hide_from_board),
       })),
       lastWeekLeader: lastLeader
         ? { name: nameOf(lastLeader.userId), points: lastLeader.points }

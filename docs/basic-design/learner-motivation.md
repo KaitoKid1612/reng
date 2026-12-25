@@ -28,7 +28,7 @@ Lộ trình và mục mẫu ngữ pháp hay sai đọc chung một lượt câu 
 - **Hiện ở đâu:**
   - Trang **Tiến độ**: bảng (hạng, huy chương 🥇🥈🥉 cho ba người có điểm, họ tên, câu đúng, ngày nộp bài), một câu cho biết bạn đang hạng mấy và cần thêm bao nhiêu câu để bắt kịp người trên, người dẫn đầu tuần trước. Từ 26/11/2026 bảng chỉ liệt kê học viên đã có câu đúng trong tuần (`visibleBoardRows`, `lib/weekly-board.ts`); người xem chưa có điểm vẫn thấy dòng của mình, không có số hạng, để người 0 điểm không bị xếp cuối trước cả lớp.
   - Trang **Lớp của tôi**: một dòng "Bảng tuần: bạn đang hạng 2/3 với 105 câu đúng" kèm link Xem bảng.
-- **Ẩn mình:** trang Tài khoản → **Bảng xếp hạng tuần** → "Ẩn tôi khỏi bảng tuần". Người ẩn không hiện với ai khác; bản thân vẫn thấy dòng của mình, ghi "chỉ bạn thấy". Trang Quyền riêng tư ghi rõ phần này.
+- **Ẩn mình:** trang Tài khoản → **Bảng xếp hạng tuần** → "Ẩn tôi khỏi bảng tuần". Người ẩn không hiện với ai khác; bản thân vẫn thấy dòng của mình. Trang Quyền riêng tư ghi rõ phần này.
 - **Dữ liệu:** migration `20261120090000_weekly_board.sql` thêm `classes.weekly_board` và `profiles.hide_from_board` (mặc định `false`, chỉ server ghi). Code đọc hai cột này kiểu "có thì dùng", nên lên trước migration vẫn chạy, chỉ chưa có bảng.
 
 Kiểm chứng: [lộ trình và bảng tuần 20/11/2026](../testing/learner-motivation-2026-11-20.md).

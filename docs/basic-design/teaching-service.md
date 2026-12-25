@@ -167,7 +167,7 @@ Kết quả rà soát và đề xuất còn lại: [kiểm chứng](../testing/u
 - **Đợt 2:**
   - Trang lớp của giáo viên ghi tên học viên chưa nộp từng bài; "Câu cả lớp sai nhiều" tính trên 10 bài gần nhất có bài nộp.
   - Hôm nay dạy gì không liệt kê bài hằng ngày tự giao; các dòng mở thẳng mục liên quan.
-  - Học viên thấy bài hằng ngày đã lỡ gộp thành một dòng mỗi lớp; bài quá hạn còn nhận ghi rõ "vẫn nộp được".
+  - Học viên thấy bài hằng ngày đã lỡ gộp thành một dòng mỗi lớp; bài quá hạn còn nhận chỉ ghi hạn, nút Làm bài cho biết vẫn làm được (25/12/2026).
   - Nút học viên hay bấm có dấu xoay khi trang tiếp theo đang tải.
   - Header có mục Tài khoản (Tiến độ, Sổ lỗi, Cài đặt email, Đăng xuất).
   - Trang đọc bài mở từ lớp có nút Về lớp; slide cuối cho học viên đánh dấu đã đọc.

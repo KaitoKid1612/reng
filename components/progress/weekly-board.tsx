@@ -83,7 +83,12 @@ export function WeeklyBoardCard({ board }: { board: WeeklyBoard }) {
           </thead>
           <tbody>
             {board.entries.map((entry) => (
-              <tr key={`${entry.rank}-${entry.name}`} data-viewer={entry.isViewer || undefined}>
+              // The viewer's row is tinted; aria-current says the same to a screen reader.
+              <tr
+                key={`${entry.rank}-${entry.name}`}
+                data-viewer={entry.isViewer || undefined}
+                aria-current={entry.isViewer || undefined}
+              >
                 <td>
                   <BoardRank entry={entry} />
                 </td>
@@ -92,11 +97,7 @@ export function WeeklyBoardCard({ board }: { board: WeeklyBoard }) {
                     <Avatar name={entry.name} />
                     <span>
                       {entry.name}
-                      {entry.isViewer && " (bạn)"}
-                      <span className="weekly-board-days">
-                        nộp bài {entry.activeDays}/7 ngày
-                        {entry.isHidden && " · chỉ bạn thấy"}
-                      </span>
+                      <span className="weekly-board-days">nộp bài {entry.activeDays}/7 ngày</span>
                     </span>
                   </span>
                 </th>
@@ -114,7 +115,6 @@ export function WeeklyBoardCard({ board }: { board: WeeklyBoard }) {
           {board.lastWeekLeader
             ? `Tuần trước: ${board.lastWeekLeader.name} dẫn đầu với ${board.lastWeekLeader.points} câu đúng. `
             : ""}
-          Điểm là số câu đúng trong tuần.{" "}
           <Link href="/settings/account#board-visibility-title">Ẩn tôi khỏi bảng</Link>
         </p>
       </div>

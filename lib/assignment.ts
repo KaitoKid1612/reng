@@ -858,9 +858,7 @@ export function describeTimeLeft(dueAt: string | null, allowLate: boolean, now: 
   const totalSeconds = Math.ceil(left / 1000);
   const clock = `${Math.floor(totalSeconds / 60)}:${String(totalSeconds % 60).padStart(2, "0")}`;
   return {
-    text: allowLate
-      ? `Còn ${clock} tới hạn; nộp sau đó sẽ ghi là nộp muộn.`
-      : `Còn ${clock} tới hạn. Bài tự nộp khi còn 1 phút.`,
+    text: allowLate ? `Còn ${clock} tới hạn.` : `Còn ${clock} tới hạn. Bài tự nộp khi còn 1 phút.`,
     isUrgent: left <= COUNTDOWN_URGENT_MS,
     shouldAutoSubmit: !allowLate && left <= AUTO_SUBMIT_LEAD_MS,
   };

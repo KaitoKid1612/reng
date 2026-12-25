@@ -5,6 +5,8 @@ Những thay đổi chính theo ngày, mới nhất ở trên. Báo cáo kiểm 
 ### 25/12/2026
 
 - **Thanh dưới đáy trên điện thoại:** mục đang mở lại có vạch thẳng ở trên, không còn ô nền bo góc lẫn từ menu máy tính; chạm sang mục khác không để lại vệt sáng.
+- **Đề mở từ thư viện không còn hạn:** học viên làm lúc nào cũng được. Đề giáo viên giao với ô Mở đến vẫn theo giờ đã chọn.
+- **Bớt chú thích:** bỏ "vẫn nộp được", "nộp muộn" ở bài luyện, "(bạn)" ở bảng tuần (dòng của mình đã có nền riêng), các phần trong ngoặc ở Tài khoản, Nhắc học, Luyện đề và kết quả thi thử.
 
 ### 24/12/2026
 

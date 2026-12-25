@@ -21,10 +21,9 @@ export interface PushReminderWork {
 const BODY_MAX = 160;
 
 function describeAssignment(item: ReminderAssignment) {
-  if (item.isOverdue) {
-    return `${item.title} (quá hạn, vẫn nộp được)`;
-  }
-  return item.dueAt ? `${item.title} (hạn ${formatStudyDateTime(item.dueAt)})` : item.title;
+  return item.dueAt && !item.isOverdue
+    ? `${item.title} (hạn ${formatStudyDateTime(item.dueAt)})`
+    : item.title;
 }
 
 /** The evening reminder: the work in one short line, the same work the reminder email lists. */

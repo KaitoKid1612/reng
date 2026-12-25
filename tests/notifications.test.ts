@@ -80,8 +80,8 @@ test("reminder subjects name the learner and a concrete number, with escaped con
     reviewUrl: "r",
     assignmentsUrl: "a",
   });
-  assert.equal(late.subject, "Bạn ơi, “Bài 2” đã quá hạn nhưng vẫn nộp được");
-  assert.match(late.text, /- Bài 2 \(quá hạn từ .+, vẫn nộp được\)/);
+  assert.equal(late.subject, "Bạn ơi, “Bài 2” đang chờ bạn làm");
+  assert.match(late.text, /- Bài 2 \(hạn .+\)/);
   // Work due next week is waiting, not due soon; the count covers every open assignment.
   const later = renderDailyReminder({
     ...footer,

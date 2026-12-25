@@ -112,7 +112,7 @@ export function QuestionField({
     player = (
       <p className="small muted listening-run-note">
         {(listenCount ?? 0) > 0
-          ? "Đã phát (mỗi câu một lần)."
+          ? "Đã phát."
           : "Audio tự phát khi tới lượt câu này trong phần nghe."}
       </p>
     );

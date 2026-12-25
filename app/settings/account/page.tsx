@@ -32,9 +32,7 @@ export default async function AccountSettingsPage() {
       <div className="page-heading">
         <div>
           <h1>Tài khoản</h1>
-          <p className="muted">
-            Đang đăng nhập: {account.fullName || account.email} ({account.email})
-          </p>
+          <p className="muted">Đang đăng nhập: {account.email}</p>
         </div>
         <SignOutButton />
       </div>
@@ -62,9 +60,7 @@ export default async function AccountSettingsPage() {
       <section className="section-block" aria-labelledby="export-title">
         <h2 id="export-title">Tải dữ liệu của tôi</h2>
         <p className="small muted">
-          Một tệp dữ liệu (định dạng JSON) gồm thông tin tài khoản, lớp đã vào, bài đã làm, bài đã
-          đọc, ôn tập, điểm danh và cài đặt nhắc học. Bài kiểm tra chưa tới giờ giáo viên công bố
-          kết quả chỉ có thời điểm nộp. Xem thêm ở{" "}
+          Một tệp gồm thông tin tài khoản, bài đã làm và lịch ôn. Xem thêm ở{" "}
           <Link href="/privacy">Chính sách quyền riêng tư</Link>.
         </p>
         {/* A plain link: the browser saves the file and the page stays where it is. */}

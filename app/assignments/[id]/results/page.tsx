@@ -181,7 +181,7 @@ export default async function ResultsPage({ params, searchParams }: ResultsPageP
               ? `Bạn chưa bấm Nộp bài nên Reng tự nộp lúc ${handInEnd}, `
               : "Reng đã nhận bài lúc "}
             {formatStudyDateTime(attempt.submittedAt ?? attempt.savedAt)}
-            {attempt.isLate ? " (nộp muộn)" : ""}
+            {attempt.isLate && assignment.mode === "test" ? " (nộp muộn)" : ""}
             {handedInAtDeadline ? `, với các câu đã lưu trước khi ${handInEnd}` : ""}.
           </p>
           <p>
@@ -257,7 +257,7 @@ export default async function ResultsPage({ params, searchParams }: ResultsPageP
                       Lượt {attempt.attemptNo},{" "}
                       {handedInAtDeadline ? `Reng tự nộp lúc ${handInEnd}` : "nộp lúc"}{" "}
                       {formatStudyDateTime(attempt.submittedAt ?? attempt.savedAt)}
-                      {attempt.isLate ? " (nộp muộn)" : ""}
+                      {attempt.isLate && assignment.mode === "test" ? " (nộp muộn)" : ""}
                       {handedInAtDeadline ? " với các câu đã lưu, vì bạn chưa bấm Nộp bài" : ""}
                       {took
                         ? `. Làm trong ${took}${view.studyMinutes ? ` (đề thật khoảng ${view.studyMinutes} phút)` : ""}`

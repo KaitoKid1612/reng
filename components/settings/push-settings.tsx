@@ -135,10 +135,7 @@ export function PushSettings({ publicKey }: { publicKey: string }) {
   return (
     <section className="form-card" aria-labelledby="push-title">
       <h2 id="push-title">Thông báo trên thiết bị này</h2>
-      <p className="small muted">
-        Reng nhắc lúc 20:00 khi bạn có bài cần làm hoặc thẻ cần ôn, theo lựa chọn Nhắc học bên dưới.
-        Mỗi máy và mỗi trình duyệt bật riêng; đăng xuất sẽ tắt thông báo trên máy đó.
-      </p>
+      <p className="small muted">Mỗi máy và mỗi trình duyệt bật riêng.</p>
       {support === "checking" && <p className="small muted">Đang kiểm tra trình duyệt…</p>}
       {support === "install-first" && (
         <p className="notice-panel">

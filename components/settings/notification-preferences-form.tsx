@@ -13,8 +13,8 @@ interface NotificationPreferencesFormProps {
 }
 
 const FREQUENCY_OPTIONS = [
-  { value: "daily", label: "Hằng ngày lúc 20:00, chỉ khi có thẻ cần ôn hoặc bài chưa nộp" },
-  { value: "due_only", label: "Chỉ khi bài tập sắp hết hạn trong 24 giờ" },
+  { value: "daily", label: "Hằng ngày lúc 20:00, khi có việc cần làm" },
+  { value: "due_only", label: "Chỉ khi bài tập sắp hết hạn" },
   { value: "off", label: "Không nhắc" },
 ] as const;
 
@@ -34,7 +34,7 @@ export function NotificationPreferencesForm({
       )}
       <div className="notification-groups">
         <fieldset>
-          <legend>Nhắc học (thông báo và email)</legend>
+          <legend>Nhắc học</legend>
           {FREQUENCY_OPTIONS.map((option) => (
             <label key={option.value} className="choice-label">
               <input
@@ -69,9 +69,6 @@ export function NotificationPreferencesForm({
           )}
         </fieldset>
       </div>
-      <p className="small muted">
-        Nhắc học chỉ gửi khi có việc cần làm. Email nào cũng có link để hủy nhận ngay.
-      </p>
       {state.error && (
         <p role="alert" className="error-text">
           {state.error}

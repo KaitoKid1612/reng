@@ -54,7 +54,7 @@ interface ProgressAssignmentItemProps {
 function describeScore(item: ProgressAssignment, exam: JlptHistoryEntry | undefined) {
   if (exam) {
     return exam.estimate
-      ? `${exam.estimate.total}/180 (ước tính) · ${describeJlptOutcome(exam.estimate)}`
+      ? `${exam.estimate.total}/180 · ${describeJlptOutcome(exam.estimate)}`
       : describeJlptOutcome(null, exam.sections);
   }
   if (item.latestPercent === null) {

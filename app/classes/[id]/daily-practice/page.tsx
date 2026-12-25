@@ -126,8 +126,7 @@ function DayResult({ day, view, grammarLinks, path, outcome, now }: DayResultPro
     return (
       <div className="form-card" role="status">
         <p>
-          Đã nộp lúc {submittedAt}
-          {attempt.isLate ? " (nộp muộn)" : ""}. Điểm và đáp án sẽ công bố sau{" "}
+          Đã nộp lúc {submittedAt}. Điểm và đáp án sẽ công bố sau{" "}
           {assignment.dueAt ? formatStudyDateTime(assignment.dueAt) : "hạn nộp"}.
         </p>
       </div>
@@ -150,7 +149,7 @@ function DayResult({ day, view, grammarLinks, path, outcome, now }: DayResultPro
           <span className="score-band-dot" data-band={scoreBand(percent)} aria-hidden="true" />
           <strong>{formatPercent(percent)}</strong>
           <span className="muted">
-            ({attempt.score}/{attempt.maxScore} điểm)
+            {attempt.score}/{attempt.maxScore} điểm
           </span>
           {attempt.passed ? (
             <span className="status-badge status-correct">Đạt</span>
@@ -175,7 +174,6 @@ function DayResult({ day, view, grammarLinks, path, outcome, now }: DayResultPro
         </dl>
         <p className="small muted">
           Lượt {attempt.attemptNo}/{assignment.maxAttempts}, nộp lúc {submittedAt}
-          {attempt.isLate ? " (nộp muộn)" : ""}
           {took ? `, làm trong ${took}` : ""}
           {took && view.studyMinutes ? ` (đề thật khoảng ${view.studyMinutes} phút)` : ""}.
         </p>

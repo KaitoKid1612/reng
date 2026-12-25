@@ -4,7 +4,6 @@ import Link from "next/link";
 import {
   describeAssignmentKind,
   describeDue,
-  describeOpenDue,
   describeWorkAction,
   WorkStatusBadge,
 } from "@/components/classroom/assignment-labels";
@@ -89,10 +88,7 @@ function LearnerAssignmentItem({
           <Link href={path}>{item.assignment.title}</Link>
         </h3>
         <p className="item-meta">
-          {describeAssignmentKind(item.assignment)} ·{" "}
-          {isToDo
-            ? describeOpenDue(item.assignment.dueAt, now)
-            : describeDue(item.assignment.dueAt, now)}
+          {describeAssignmentKind(item.assignment)} · {describeDue(item.assignment.dueAt, now)}
           {item.latestPercent !== null && ` · điểm ${formatPercent(item.latestPercent)}`}
         </p>
       </div>
@@ -244,9 +240,7 @@ export default async function ClassPage({ params }: ClassPageProps) {
                                     Luyện tập hằng ngày đã lỡ
                                   </Link>
                                 </h3>
-                                <p className="item-meta">
-                                  {missedDailyCount} ngày chưa làm, vẫn nộp muộn được
-                                </p>
+                                <p className="item-meta">{missedDailyCount} ngày chưa làm</p>
                               </div>
                               <div className="button-row item-actions">
                                 <Link

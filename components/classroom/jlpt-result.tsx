@@ -49,7 +49,7 @@ export function JlptResult({ level, items, meta, change = null, listeningHref }:
             {estimate.isPassing && <StudyStamp />}
             <p className="jlpt-total">
               <strong>{estimate.total}</strong>
-              <span>/180 điểm (ước tính)</span>
+              <span>/180 điểm</span>
             </p>
             <p>
               <span

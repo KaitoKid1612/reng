@@ -401,7 +401,7 @@ test("work in the plan says when it is due, in Vietnam time", () => {
   );
   assert.match(
     describeTodayAssignment({ ...base, dueAt: iso("2026-11-02T21:00:00"), isOverdue: true }, now),
-    /^Quá hạn từ .*21:00.*, vẫn nộp được$/,
+    /^Hạn .*21:00/,
   );
   assert.equal(
     describeTodayAssignment({ ...base, dueAt: null, inProgress: true }, now),

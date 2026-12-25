@@ -157,7 +157,7 @@ test("a teacher gives a timed N5 mock exam and a learner sees section results", 
   ]) {
     await expect(results.locator(".jlpt-section-list")).toContainText(section);
   }
-  await expect(results).toContainText("/180 điểm (ước tính)");
+  await expect(results).toContainText("/180 điểm");
   await expect(results).toContainText("Đỗ N5 cần tổng từ 80/180 và mỗi phần không dưới điểm sàn.");
   await expect(results).toContainText("không theo đúng cấu trúc đề thật");
   await expect(learnerPage.locator(".result-summary")).toHaveCount(0);

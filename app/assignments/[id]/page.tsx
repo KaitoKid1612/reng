@@ -240,7 +240,7 @@ export default async function AssignmentPage({ params }: AssignmentPageProps) {
           </li>
         )}
       </ul>
-      {isLate && (openAttempt || !blocker) && (
+      {isLate && assignment.mode === "test" && (openAttempt || !blocker) && (
         <p className="notice-panel">Đã quá hạn. Bài vẫn nhận nộp nhưng sẽ ghi là nộp muộn.</p>
       )}
       {pausedExam && openAttempt && (

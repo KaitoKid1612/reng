@@ -94,7 +94,7 @@ export function renderDailyReminder(input: DailyReminderInput): EmailContent {
   if (input.dueCards > 0) {
     subject = `${name} ơi, hôm nay có ${input.dueCards} thẻ cần ôn`;
   } else if (first?.isOverdue) {
-    subject = `${name} ơi, “${first.title}” đã quá hạn nhưng vẫn nộp được`;
+    subject = `${name} ơi, “${first.title}” đang chờ bạn làm`;
   } else if (first?.isDueSoon) {
     subject = `${name} ơi, “${first.title}” sắp đến hạn`;
   }
@@ -111,10 +111,7 @@ export function renderDailyReminder(input: DailyReminderInput): EmailContent {
     if (!assignment.dueAt) {
       return assignment.title;
     }
-    const due = formatStudyDateTime(assignment.dueAt);
-    return assignment.isOverdue
-      ? `${assignment.title} (quá hạn từ ${due}, vẫn nộp được)`
-      : `${assignment.title} (hạn ${due})`;
+    return `${assignment.title} (hạn ${formatStudyDateTime(assignment.dueAt)})`;
   });
   const wordText = input.word ? describeWord(input.word) : "";
   const action =

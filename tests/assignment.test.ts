@@ -542,7 +542,7 @@ test("the countdown shows in the last hour and submits a minute early when late 
   assert.equal(describeTimeLeft(due, false, at("2026-11-04T16:58:01Z"))?.shouldAutoSubmit, true);
   const late = describeTimeLeft(due, true, at("2026-11-04T16:58:30Z"));
   assert.equal(late?.shouldAutoSubmit, false);
-  assert.equal(late?.text, "Còn 0:30 tới hạn; nộp sau đó sẽ ghi là nộp muộn.");
+  assert.equal(late?.text, "Còn 0:30 tới hạn.");
   assert.equal(describeTimeLeft(due, false, at("2026-11-04T17:00:00Z")), null);
 });
 

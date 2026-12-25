@@ -94,6 +94,10 @@ Luồng soạn bài được chốt: giáo viên tự soạn theo mẫu, bắt �
 
 Mới nhất ở trên. Mỗi báo cáo ghi trạng thái lúc viết; phần "còn lại" của báo cáo cũ có thể đã được làm ở báo cáo sau.
 
+### 25/12/2026
+
+- Đề không hạn, bớt chú thích, thanh dưới đáy: [đã sửa, kết quả](testing/fewer-notes-and-open-exams-2026-12-25.md).
+
 ### 24/12/2026
 
 - Trải nghiệm học viên, lối đi tiếp, huy chương, mất mạng: [phạm vi, kết quả](testing/learner-experience-2026-12-24.md).
