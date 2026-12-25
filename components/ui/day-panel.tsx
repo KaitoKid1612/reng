@@ -4,7 +4,7 @@ interface DayPanelProps {
   // The id of the title, which names the panel.
   titleId: string;
   title: string;
-  headingLevel?: "h1" | "h2";
+  headingLevel?: "h1" | "h2" | "h3";
   // The study stamp for a day that earned it, or an icon.
   picture: ReactNode;
   text: ReactNode;

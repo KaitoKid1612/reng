@@ -367,3 +367,119 @@ p + .hard-question-groups {
     grid-column: 1 / -1;
   }
 }
+
+/* A class row opens the class wherever it is tapped. */
+.item-list > li:has(> .row-link) {
+  position: relative;
+  transition: background-color 150ms ease;
+}
+.item-list > li:has(> .row-link):hover {
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--primary-soft) 40%, var(--surface));
+}
+.item-list .row-link :is(h2, h3) a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+}
+.item-list .row-link :is(h2, h3) a:focus-visible {
+  outline: none;
+}
+.item-list .row-link :is(h2, h3) a:focus-visible::after {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+
+/* The less used actions of a row (components/ui/row-menu.tsx). */
+.row-menu {
+  position: relative;
+}
+.row-menu > summary {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  color: var(--muted);
+  cursor: pointer;
+  list-style: none;
+}
+.row-menu > summary::-webkit-details-marker {
+  display: none;
+}
+.row-menu > summary:hover,
+.row-menu[open] > summary {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.row-menu-panel {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 6px);
+  right: 0;
+  display: grid;
+  width: 250px;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--panel-shadow);
+}
+.row-menu-panel > a,
+.item-list .button-row .row-menu-panel .list-action {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--foreground);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.row-menu-panel > a:hover,
+.item-list .button-row .row-menu-panel .list-action:hover {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.row-menu-panel .inline-form {
+  margin: 0;
+  padding: 10px 12px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .row-menu[open] > .row-menu-panel {
+    animation: row-menu-in 140ms ease-out;
+  }
+  @keyframes row-menu-in {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+  }
+}
+@media (max-width: 600px) {
+  .item-list > li > .button-row:has(> .row-menu) {
+    width: 100%;
+  }
+  /* At the right edge the panel opens over the row, not off the screen. */
+  .button-row > .row-menu {
+    margin-left: auto;
+  }
+}
+
+/* A section's title with how far the work has come beside it. */
+.section-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-bottom: 16px;
+}
+.section-title-row h2 {
+  margin: 0;
+}

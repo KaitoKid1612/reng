@@ -13,7 +13,7 @@ interface ClassNameBlockProps {
 /** The left part of a class row: an icon in a tint that stays the class's own, then its facts. */
 export function ClassNameBlock({ name, children }: ClassNameBlockProps) {
   return (
-    <div className="class-name-block">
+    <div className="row-name row-link">
       <IconChip icon={School} tint={tintOf(name)} />
       <div>{children}</div>
     </div>

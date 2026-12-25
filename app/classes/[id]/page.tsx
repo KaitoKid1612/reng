@@ -1,5 +1,5 @@
 import { cache } from "react";
-import { Video } from "lucide-react";
+import { PartyPopper, Video } from "lucide-react";
 import Link from "next/link";
 
 import {
@@ -8,10 +8,12 @@ import {
   describeWorkAction,
   WorkStatusBadge,
 } from "@/components/classroom/assignment-labels";
+import { ClassWorkMeter } from "@/components/classroom/class-work-meter";
 import { CourseMap } from "@/components/classroom/course-map";
 import { LeaveClassButton } from "@/components/classroom/leave-class-button";
 import { JapaneseText } from "@/components/lessons/japanese-text";
 import { buttonVariants } from "@/components/ui/button";
+import { DayPanel } from "@/components/ui/day-panel";
 import { LinkPending } from "@/components/ui/link-pending";
 import { PagedList } from "@/components/ui/paged-list";
 import { PageTabPanel, PageTabs } from "@/components/ui/page-tabs";
@@ -19,6 +21,7 @@ import { compareDueUrgency, practiceRetriesLeft } from "@/lib/assignment";
 import { describeSlot, describeUpcomingSession } from "@/lib/class-schedule";
 import { formatPercent } from "@/lib/grading/grade";
 import { summarizeGrammarWeakPoints, WEAK_GRAMMAR_DAYS } from "@/lib/grammar-weak-points";
+import { countClassWork } from "@/lib/learner-class-progress";
 import { foldMissedDailySets } from "@/lib/learner-today";
 import { getCurrentAccount, requireStudent } from "@/lib/server/account";
 import { findClassGrammarLinks, hasClassGrammar } from "@/lib/server/class-grammar";
@@ -109,6 +112,35 @@ function LearnerAssignmentItem({
   );
 }
 
+interface NoOpenWorkProps {
+  hasAssignments: boolean;
+}
+
+function NoOpenWork({ hasAssignments }: NoOpenWorkProps) {
+  if (!hasAssignments) {
+    return <p className="muted">Chưa có bài tập nào được giao.</p>;
+  }
+  return (
+    <DayPanel
+      titleId="class-work-done"
+      headingLevel="h3"
+      title="Bạn đã làm hết bài đang mở"
+      picture={<PartyPopper size={56} strokeWidth={1.5} aria-hidden="true" />}
+      text="Ôn lại một chút để nhớ lâu hơn nhé."
+      actions={
+        <>
+          <Link href="/review" className={buttonVariants()}>
+            Ôn tập
+          </Link>
+          <Link href="/mistakes" className={buttonVariants({ variant: "outline" })}>
+            Mở sổ lỗi
+          </Link>
+        </>
+      }
+    />
+  );
+}
+
 export default async function ClassPage({ params }: ClassPageProps) {
   const { id } = await params;
   const account = await requireStudent(`/classes/${id}`);
@@ -143,6 +175,9 @@ export default async function ClassPage({ params }: ClassPageProps) {
     now,
   );
   const missedDailyCount = missedDaily.get(view.classRow.id) ?? 0;
+  const workProgress = countClassWork(
+    view.assignments.map((item) => ({ classId: view.classRow.id, status: item.status })),
+  ).get(view.classRow.id);
   const otherWork = view.assignments.filter((item) => !isToDo(item));
   return (
     <>
@@ -214,7 +249,10 @@ export default async function ClassPage({ params }: ClassPageProps) {
       >
         <PageTabPanel id="bai-tap">
           <section className="section-block" aria-labelledby="class-assignments">
-            <h2 id="class-assignments">Bài tập cần làm</h2>
+            <div className="section-title-row">
+              <h2 id="class-assignments">Bài tập cần làm</h2>
+              {workProgress && <ClassWorkMeter progress={workProgress} />}
+            </div>
             {openWork.length || missedDailyCount ? (
               <PagedList
                 pageSize={WORK_PER_PAGE}
@@ -264,16 +302,7 @@ export default async function ClassPage({ params }: ClassPageProps) {
                 ]}
               />
             ) : (
-              <p className="muted">
-                {view.assignments.length ? (
-                  <>
-                    Bạn đã làm hết bài đang mở. Ôn lại câu sai trong{" "}
-                    <Link href="/mistakes">sổ lỗi</Link> nhé.
-                  </>
-                ) : (
-                  "Chưa có bài tập nào được giao."
-                )}
-              </p>
+              <NoOpenWork hasAssignments={view.assignments.length > 0} />
             )}
           </section>
           {otherWork.length > 0 && (

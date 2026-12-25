@@ -25,6 +25,8 @@ type View = "topic" | "lesson";
 
 // A short result list opens by itself: whoever typed a pattern wants to read it, not click again.
 const AUTO_OPEN_LIMIT = 3;
+// Patterns shown under the title of a closed group.
+const PREVIEW_PATTERNS = 3;
 // The reader's last view, a per-browser convenience. Storage may be blocked, so the choice made
 // on this page is also kept in memory; the server and the first paint use the topic view.
 const VIEW_STORAGE_KEY = "reng-grammar-view";
@@ -322,7 +324,15 @@ export function GrammarSearch({
         {groups.map((group) => (
           <details key={`${group.id}:${isFolded}`} className="grammar-ref-group" open={!isFolded}>
             <summary>
-              <h2>{group.title}</h2>
+              <div>
+                <h2>{group.title}</h2>
+                <span className="grammar-ref-preview" lang="ja" aria-hidden="true">
+                  {group.points
+                    .slice(0, PREVIEW_PATTERNS)
+                    .map((point) => toPlainJapanese(point.entry.pattern))
+                    .join("、")}
+                </span>
+              </div>
               <span className="item-meta">{group.points.length} mẫu</span>
             </summary>
             {group.summary && (

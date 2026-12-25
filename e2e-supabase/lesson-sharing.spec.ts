@@ -172,11 +172,9 @@ test("teachers share one version, copy it without private notes and lose access 
     await expect(recipient.page.getByLabel("Tên bài", { exact: true })).toHaveValue(LESSON_TITLE);
 
     await owner.page.goto("/teach");
-    await owner.page
-      .getByRole("listitem")
-      .filter({ hasText: LESSON_TITLE })
-      .getByRole("button", { name: "Tạo bản sao", exact: true })
-      .click();
+    const lessonRow = owner.page.getByRole("listitem").filter({ hasText: LESSON_TITLE });
+    await lessonRow.getByLabel(`Thao tác khác với ${LESSON_TITLE}`, { exact: true }).click();
+    await lessonRow.getByRole("button", { name: "Tạo bản sao", exact: true }).click();
     await owner.page.waitForURL(/\/teach\/lessons\/[a-z0-9-]+-[0-9]+-[0-9a-f]{6}\/edit$/);
     await expect(owner.page.getByLabel("Tên bài", { exact: true })).toHaveValue(
       `${LESSON_TITLE} (bản sao)`,

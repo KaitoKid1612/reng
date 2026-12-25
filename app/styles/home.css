@@ -530,7 +530,7 @@ html:not([data-account="member"]) .member-home-placeholder {
   flex: none;
   color: var(--primary);
 }
-.day-done :is(h1, h2) {
+.day-done :is(h1, h2, h3) {
   margin-bottom: 4px;
   font-size: 22px;
   font-weight: 600;

@@ -43,7 +43,7 @@
    outline in the panel's ink. */
 .feature-panel {
   border-radius: 20px;
-  background: var(--feature);
+  background: var(--feature-glow), var(--feature);
   color: var(--feature-ink);
 }
 .feature-panel .button-primary {
@@ -113,6 +113,98 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0 20px;
+}
+/* A long form in parts (components/ui/form-section.tsx). */
+.form-section + .form-section {
+  margin-top: 8px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+.form-section-head {
+  margin-bottom: 16px;
+}
+.form-section-head p {
+  margin: 0;
+}
+.form-section-title {
+  font-size: 18px;
+  font-weight: 600;
+}
+@media (min-width: 900px) {
+  .form-section {
+    display: grid;
+    grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+    gap: 32px;
+  }
+}
+/* A choice with a line of help, as a card that is one big target. */
+.option-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 12px;
+}
+.option-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--muted);
+  border-radius: 14px;
+  background: var(--surface);
+  cursor: pointer;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease;
+}
+.option-card:hover {
+  border-color: var(--primary);
+}
+.option-card:has(input:checked) {
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary-soft) 45%, var(--surface));
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+.option-card:has(input:focus-visible) {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+.option-card > span:not(.icon-chip) {
+  flex: 1;
+  min-width: 0;
+}
+.option-card strong {
+  display: block;
+  font-weight: 600;
+}
+.option-card input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  accent-color: var(--primary);
+}
+/* One tap for the usual answers to the field above. */
+.quick-picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.quick-picks button {
+  min-height: 36px;
+  padding: 4px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--primary);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.quick-picks button:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
 }
 .form-notice {
   color: var(--correct);
@@ -279,14 +371,14 @@
   background: var(--tint-plum);
   color: var(--tint-plum-ink);
 }
-/* A class in a list: its icon, then its name and facts (components/ui/class-name-block.tsx). */
-.class-name-block {
+/* The left part of a row: an icon, then a name and its facts. */
+.row-name {
   display: flex;
   align-items: center;
   gap: 16px;
   min-width: 0;
 }
-.class-name-block .item-meta {
+.row-name .item-meta {
   margin-top: 2px;
 }
 /* A person's initial on a tint of their own (components/ui/avatar.tsx). */

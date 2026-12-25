@@ -18,3 +18,24 @@ Thiết kế: [UI](../12-ui-design.md#các-trang-bên-trong-25122026).
 - `npm run test:e2e:supabase` trên Supabase local: 57 test đạt, không có test hỏng.
 - Chưa chạy `npm run build`. Không có migration.
 - Kiểm tra local, chưa đưa lên production.
+
+## Đợt 2: Giảng dạy, Tạo lớp, Giao bài
+
+- Mỗi bài ở Giảng dạy có năm nút dàn hàng: nay còn Soạn bài, Trình chiếu và nút ba chấm.
+- Ngày trống của giáo viên, trang lớp khi học viên làm hết bài: nay có khung gợi ý việc tiếp theo.
+- Form Tạo lớp và Giao bài là một khối dài: nay chia phần; loại bài là thẻ chọn; hạn nộp có nút chọn nhanh.
+- Danh sách lớp bấm được cả dòng; trang lớp của học viên có thanh số bài đã nộp; chủ đề ngữ pháp gập hiện ba mẫu đầu.
+
+Đã kiểm tra:
+
+- axe và tràn ngang ở 360, 960, 1440px, hai theme, sáu trang (có trang Giao bài): 36 lượt, không lỗi. Menu ba chấm: mở, xác nhận lưu trữ, đóng bằng Escape và chạm ngoài đều đúng ở 360 và 1440px.
+- `npm run check` 731/731, `npm run test:e2e` 54/54, `npm run build`: đạt.
+- `npm run test:e2e:supabase`: 57/57, chia ba phần chạy song song trên bản cuối.
+- Chưa xem trên trình duyệt: khung "Bạn đã làm hết bài đang mở", vì tài khoản mẫu còn bài.
+
+Lỗi có từ trước, tìm thấy khi chạy E2E và đã sửa:
+
+- Bấm Tạo lớp hoặc Lưu cài đặt lớp ngay khi trang vừa hiện, trước khi JavaScript chạy: trình duyệt tải lại trang và mất chữ đã nhập. Form nay có thêm `action`, nên lượt bấm sớm vẫn được xử lý. Thử bằng cách giữ JavaScript lại 3 giây.
+- Trang nhiều tab đôi khi nhảy về tab đầu sau khi lưu, vì địa chỉ mất phần `#`. `PageTabs` nay nhớ tab đã bấm.
+
+Còn lại: sáu form khác dùng `submitKeepingFields` (thêm bài vào lớp, lịch học, chia sẻ bài, bộ bài mẫu, soạn bài tiếng Trung, hiển thị bài) chưa có phần xử lý lượt bấm sớm.

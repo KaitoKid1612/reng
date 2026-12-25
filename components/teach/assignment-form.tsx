@@ -1,5 +1,6 @@
 "use client";
 
+import { ClipboardCheck, PencilLine } from "lucide-react";
 import { unstable_rethrow } from "next/navigation";
 import { useRef, useState, useTransition } from "react";
 import { flushSync } from "react-dom";
@@ -9,8 +10,10 @@ import { MODE_LABELS } from "@/components/classroom/assignment-labels";
 import { PracticeQuestionPicker } from "@/components/teach/practice-question-picker";
 import { TestQuestionEditor } from "@/components/teach/test-question-editor";
 import { Button } from "@/components/ui/button";
+import { FormSection } from "@/components/ui/form-section";
+import { IconChip } from "@/components/ui/icon-chip";
 import { assignmentSettingsSchema, MAX_ASSIGNMENT_QUESTIONS, MAX_ATTEMPTS } from "@/lib/assignment";
-import { formatStudyDateTime } from "@/lib/study-days";
+import { formatStudyDateTime, shiftStudyDay, toStudyDay } from "@/lib/study-days";
 import {
   createQuestionDraft,
   describeQuestionProblem,
@@ -31,6 +34,28 @@ const FEEDBACK_SUMMARIES: Record<FeedbackPolicy, string> = {
   after_due: ", công bố kết quả sau hạn",
   after_submit: ", công bố kết quả ngay sau khi nộp",
 };
+
+const MODES = [
+  {
+    mode: "practice",
+    icon: PencilLine,
+    tint: "leaf",
+    hint: "Câu luyện có sẵn của bài, chấm từng câu ngay.",
+  },
+  {
+    mode: "test",
+    icon: ClipboardCheck,
+    tint: "bell",
+    hint: "Câu hỏi bạn nhập, làm một lượt; bạn chọn lúc công bố đáp án.",
+  },
+] as const;
+
+// Each ends at 23:59 Vietnam time, like the daily sets.
+const DUE_PICKS = [
+  { days: 1, label: "Tối mai" },
+  { days: 3, label: "3 ngày" },
+  { days: 7, label: "1 tuần" },
+] as const;
 
 export interface AssignableLesson {
   lessonId: string;
@@ -115,6 +140,12 @@ export function AssignmentForm({
     feedbackPolicy: mode === "practice" ? "after_submit" : feedbackPolicy,
   };
   const questionCount = mode === "practice" ? practiceIds.length : testQuestions.length;
+
+  function handlePickDue(days: number) {
+    setDueInput(`${shiftStudyDay(toStudyDay(new Date()), days)}T23:59`);
+    setError("");
+    setInvalidField(null);
+  }
 
   function handleModeChange(nextMode: AssignmentMode) {
     if (isSuggestedTitle && lesson) {
@@ -259,127 +290,141 @@ export function AssignmentForm({
   return (
     <div className="assignment-form">
       <div className="form-card">
-        <div className="form-grid">
-          <div className="field">
-            <label htmlFor="assignment-lesson">Bài học</label>
-            <select
-              id="assignment-lesson"
-              value={lesson?.lessonId}
-              onChange={(event) => handleLessonChange(event.target.value)}
-            >
-              {lessons.map((item) => (
-                <option key={item.lessonId} value={item.lessonId}>
-                  {item.label}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div className="field">
-            <label htmlFor="assignment-title">Tiêu đề</label>
-            <input
-              id="assignment-title"
-              {...fieldState("assignment-title")}
-              maxLength={160}
-              value={title}
-              onChange={(event) => setTitle(event.target.value)}
-              placeholder={
-                languageTag === "ja-JP" ? "Luyện trợ từ bài 1" : "Luyện chữ Hán và pinyin bài 1"
-              }
-            />
-          </div>
-        </div>
-        <fieldset>
-          <legend>Loại bài</legend>
-          <div className="option-row">
-            {(["practice", "test"] as const).map((item) => (
-              <label key={item} className="choice-label">
-                <input
-                  type="radio"
-                  name="assignment-mode"
-                  checked={mode === item}
-                  onChange={() => handleModeChange(item)}
-                />
-                {MODE_LABELS[item]}
-              </label>
-            ))}
-          </div>
-          <p className="small muted">
-            {mode === "practice"
-              ? "Dùng câu luyện của bài; học viên được chấm từng câu ngay."
-              : "Nhập câu hỏi riêng; học viên làm một lượt và không xem được đáp án trước khi bạn công bố."}
-          </p>
-        </fieldset>
-        <div className="form-grid">
-          <div className="field">
-            <label htmlFor="assignment-due">Hạn nộp (giờ Việt Nam)</label>
-            <input
-              id="assignment-due"
-              {...fieldState("assignment-due")}
-              type="datetime-local"
-              value={dueInput}
-              onChange={(event) => setDueInput(event.target.value)}
-            />
-          </div>
-          <div className="field">
-            <label htmlFor="assignment-pass">Điểm đạt (%)</label>
-            <input
-              id="assignment-pass"
-              {...fieldState("assignment-pass")}
-              type="number"
-              min={0}
-              max={100}
-              value={passScore}
-              onChange={(event) => setPassScore(Number(event.target.value))}
-            />
-          </div>
-          {mode === "practice" ? (
+        <FormSection title="Nội dung" hint="Bài lấy câu hỏi và cách làm.">
+          <div className="form-grid">
             <div className="field">
-              <label htmlFor="assignment-attempts">Số lượt làm tối đa</label>
+              <label htmlFor="assignment-lesson">Bài học</label>
+              <select
+                id="assignment-lesson"
+                value={lesson?.lessonId}
+                onChange={(event) => handleLessonChange(event.target.value)}
+              >
+                {lessons.map((item) => (
+                  <option key={item.lessonId} value={item.lessonId}>
+                    {item.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="field">
+              <label htmlFor="assignment-title">Tiêu đề</label>
               <input
-                id="assignment-attempts"
-                type="number"
-                min={1}
-                max={MAX_ATTEMPTS}
-                value={maxAttempts}
-                onChange={(event) => setMaxAttempts(Number(event.target.value))}
+                id="assignment-title"
+                {...fieldState("assignment-title")}
+                maxLength={160}
+                value={title}
+                onChange={(event) => setTitle(event.target.value)}
+                placeholder={
+                  languageTag === "ja-JP" ? "Luyện trợ từ bài 1" : "Luyện chữ Hán và pinyin bài 1"
+                }
               />
             </div>
-          ) : (
-            <div className="field">
-              <label htmlFor="assignment-feedback">Công bố kết quả</label>
-              <select
-                id="assignment-feedback"
-                aria-describedby={
-                  feedbackPolicy === "after_due" && !dueInput
-                    ? "assignment-feedback-hint"
-                    : undefined
-                }
-                value={feedbackPolicy}
-                onChange={(event) =>
-                  setFeedbackPolicy(
-                    event.target.value === "after_submit" ? "after_submit" : "after_due",
-                  )
-                }
-              >
-                <option value="after_due">Sau hạn nộp</option>
-                <option value="after_submit">Ngay sau khi nộp</option>
-              </select>
-              {feedbackPolicy === "after_due" && !dueInput && (
-                <p id="assignment-feedback-hint" className="small muted">
-                  Công bố sau hạn cần đặt hạn nộp ở trên.
-                </p>
-              )}
+          </div>
+          <fieldset>
+            <legend>Loại bài</legend>
+            <div className="option-cards">
+              {MODES.map((item) => (
+                <label key={item.mode} className="option-card">
+                  <IconChip icon={item.icon} tint={item.tint} />
+                  <span>
+                    <strong>{MODE_LABELS[item.mode]}</strong>
+                    <span id={`assignment-mode-${item.mode}`} className="small muted">
+                      {item.hint}
+                    </span>
+                  </span>
+                  <input
+                    type="radio"
+                    name="assignment-mode"
+                    aria-label={MODE_LABELS[item.mode]}
+                    aria-describedby={`assignment-mode-${item.mode}`}
+                    checked={mode === item.mode}
+                    onChange={() => handleModeChange(item.mode)}
+                  />
+                </label>
+              ))}
             </div>
-          )}
-          <label className="choice-label">
-            <input
-              type="checkbox"
-              checked={allowLate}
-              onChange={(event) => setAllowLate(event.target.checked)}
-            />
-            Cho phép nộp muộn
-          </label>
-        </div>
+          </fieldset>
+        </FormSection>
+        <FormSection title="Hạn và điểm" hint="Không đặt hạn thì học viên làm lúc nào cũng được.">
+          <div className="form-grid">
+            <div className="field">
+              <label htmlFor="assignment-due">Hạn nộp (giờ Việt Nam)</label>
+              <input
+                id="assignment-due"
+                {...fieldState("assignment-due")}
+                type="datetime-local"
+                value={dueInput}
+                onChange={(event) => setDueInput(event.target.value)}
+              />
+              <div className="quick-picks" role="group" aria-label="Chọn nhanh hạn nộp">
+                {DUE_PICKS.map((pick) => (
+                  <button key={pick.days} type="button" onClick={() => handlePickDue(pick.days)}>
+                    {pick.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="field">
+              <label htmlFor="assignment-pass">Điểm đạt (%)</label>
+              <input
+                id="assignment-pass"
+                {...fieldState("assignment-pass")}
+                type="number"
+                min={0}
+                max={100}
+                value={passScore}
+                onChange={(event) => setPassScore(Number(event.target.value))}
+              />
+            </div>
+            {mode === "practice" ? (
+              <div className="field">
+                <label htmlFor="assignment-attempts">Số lượt làm tối đa</label>
+                <input
+                  id="assignment-attempts"
+                  type="number"
+                  min={1}
+                  max={MAX_ATTEMPTS}
+                  value={maxAttempts}
+                  onChange={(event) => setMaxAttempts(Number(event.target.value))}
+                />
+              </div>
+            ) : (
+              <div className="field">
+                <label htmlFor="assignment-feedback">Công bố kết quả</label>
+                <select
+                  id="assignment-feedback"
+                  aria-describedby={
+                    feedbackPolicy === "after_due" && !dueInput
+                      ? "assignment-feedback-hint"
+                      : undefined
+                  }
+                  value={feedbackPolicy}
+                  onChange={(event) =>
+                    setFeedbackPolicy(
+                      event.target.value === "after_submit" ? "after_submit" : "after_due",
+                    )
+                  }
+                >
+                  <option value="after_due">Sau hạn nộp</option>
+                  <option value="after_submit">Ngay sau khi nộp</option>
+                </select>
+                {feedbackPolicy === "after_due" && !dueInput && (
+                  <p id="assignment-feedback-hint" className="small muted">
+                    Công bố sau hạn cần đặt hạn nộp ở trên.
+                  </p>
+                )}
+              </div>
+            )}
+            <label className="choice-label">
+              <input
+                type="checkbox"
+                checked={allowLate}
+                onChange={(event) => setAllowLate(event.target.checked)}
+              />
+              Cho phép nộp muộn
+            </label>
+          </div>
+        </FormSection>
       </div>
       {mode === "practice" && lesson && (
         <fieldset className="form-card">

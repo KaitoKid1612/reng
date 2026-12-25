@@ -211,7 +211,13 @@ Số thập phân dùng dấu phẩy ("66,7%", "1,5 lần") qua `formatPercent`/
 - Mỗi lớp trong danh sách có biểu tượng trường trên nền nhạt (`components/ui/class-name-block.tsx`). Màu suy từ tên lớp (`lib/name-tint.ts`, dùng chung với chữ cái đại diện), nên không đổi giữa các trang và không mang nghĩa đúng hay sai.
 - Ô thống kê có biểu tượng dùng `components/ui/stat-tile.tsx` (Tiến độ, Tổng quan lớp). Quản trị giữ danh sách `dl`; biểu tượng nằm trong `dt`.
 - Đăng nhập và Tạo tài khoản học viên dùng `components/auth/auth-split.tsx`: từ 960px có hình một ngày học bên cạnh, dưới cỡ đó chỉ còn form. Đăng ký giáo viên giữ một cột vì hình là của học viên.
-- Các chủ đề ở Tra ngữ pháp nằm trong một khung như danh sách lớp và bài.
+- Các chủ đề ở Tra ngữ pháp nằm trong một khung như danh sách lớp và bài; chủ đề đang gập hiện ba mẫu đầu.
+- Dòng có nhiều thao tác giữ một hoặc hai việc chính, phần còn lại vào nút ba chấm (`components/ui/row-menu.tsx`): chạm ra ngoài hoặc Escape thì đóng. Dùng ở Bài học của tôi: Chia sẻ, Tạo bản sao, Lưu trữ.
+- Dòng lớp bấm được cả dòng (`.row-link`).
+- Form dài chia phần bằng `components/ui/form-section.tsx`: từ 900px tên phần ở bên trái, trường ở bên phải. Không giấu trường trong khối gập, để lỗi nhập luôn thấy được.
+- Lựa chọn cần giải thích là thẻ `.option-card` (Luyện tập hay Kiểm tra, lớp tự học). Hạn nộp có nút chọn nhanh Tối mai, 3 ngày, 1 tuần, đều đến 23:59 giờ Việt Nam.
+- Trang lớp của học viên có thanh số bài đã nộp; làm hết bài thì hiện `DayPanel` mời ôn tập. Trang Giảng dạy ngày trống cũng dùng `DayPanel`.
+- Khung màu chàm có ánh sáng nhẹ ở góc (`--feature-glow`).
 
 ## Hình minh họa trong bài Nhật
 

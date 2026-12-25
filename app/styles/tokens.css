@@ -18,6 +18,12 @@
   /* The one panel of a page that holds its first task, and the ink on it. */
   --feature: #2b4c7e;
   --feature-ink: #fff;
+  /* Light from the panel's top right corner. */
+  --feature-glow: radial-gradient(
+    120% 160% at 100% 0%,
+    color-mix(in srgb, var(--feature-ink) 14%, transparent),
+    transparent 60%
+  );
   --muted: #625f5a;
   --border: #e8e4dc;
   --grid: #d7dce2;

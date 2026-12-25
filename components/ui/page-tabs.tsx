@@ -38,9 +38,12 @@ export function PageTabs({ label, tabs, startTab, children }: PageTabsProps) {
   const holder = useHashHolder("data-page-tab");
   // Kept from the first paint: saving a form may change the page's suggestion, not the open tab.
   const [start] = useState(startTab ?? tabs[0]?.id);
+  // The last tab opened by hand. A server action that answers right after the click can put back an
+  // address without the hash; the reader then stays where they are.
+  const [picked, setPicked] = useState<string>();
   const isTab = (id: string) => tabs.some((tab) => tab.id === id);
   const named = isTab(hash);
-  const active = [hash, holder].find(isTab) ?? start;
+  const active = [hash, holder].find(isTab) ?? picked ?? start;
 
   // The browser looked for the target while its tab was hidden, so bring it into view now. A
   // folded block that is the target, or holds it, opens too.
@@ -66,6 +69,7 @@ export function PageTabs({ label, tabs, startTab, children }: PageTabsProps) {
       return;
     }
     event.preventDefault();
+    setPicked(id);
     showHash(id);
     // From far down a long tab, the next one starts at its top.
     const bar = navRef.current?.parentElement;

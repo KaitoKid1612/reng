@@ -490,7 +490,7 @@
   padding: 24px 28px;
   border: 0;
   border-radius: 14px;
-  background: var(--feature);
+  background: var(--feature-glow), var(--feature);
   color: var(--feature-ink);
 }
 .today-first-action > div {

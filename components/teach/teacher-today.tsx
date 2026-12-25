@@ -11,12 +11,14 @@ interface TeacherTodayPanelProps {
   today: TeacherToday;
   // Set on the home page, where the class list is on another page.
   isOnHome?: boolean;
+  // Where to assign work on a free day, on the teaching page.
+  assignPath?: string;
 }
 
 const NOTHING_TODAY = "Hôm nay không có buổi dạy, bài tập đến hạn hay bài nộp mới.";
 
-// On the home page a free day is time to prepare, not an empty page.
-function FreeDay() {
+// A free day is time to prepare, not an empty page.
+function FreeDay({ assignPath }: { assignPath?: string }) {
   return (
     <DayPanel
       titleId="teacher-today-title"
@@ -28,8 +30,8 @@ function FreeDay() {
           <Link href="/teach/lessons/new" className={buttonVariants()}>
             Soạn bài mới
           </Link>
-          <Link href="/teach" className={buttonVariants({ variant: "outline" })}>
-            Mở trang Giảng dạy
+          <Link href={assignPath ?? "/teach"} className={buttonVariants({ variant: "outline" })}>
+            {assignPath ? "Giao bài cho lớp" : "Mở trang Giảng dạy"}
           </Link>
         </>
       }
@@ -37,18 +39,14 @@ function FreeDay() {
   );
 }
 
-export function TeacherTodayPanel({ today, isOnHome = false }: TeacherTodayPanelProps) {
-  if (isOnHome && today.rows.length === 0) {
-    return <FreeDay />;
+export function TeacherTodayPanel({ today, isOnHome = false, assignPath }: TeacherTodayPanelProps) {
+  if (today.rows.length === 0) {
+    return <FreeDay assignPath={assignPath} />;
   }
   return (
     <section className="today-plan" aria-labelledby="teacher-today-title">
       <h2 id="teacher-today-title">Hôm nay dạy gì</h2>
-      {today.rows.length ? (
-        <TodayRows rows={today.rows} />
-      ) : (
-        <p className="muted">{NOTHING_TODAY}</p>
-      )}
+      <TodayRows rows={today.rows} />
       {today.moreCount > 0 && !isOnHome && (
         <p className="small today-more">
           Còn {today.moreCount} mục khác; xem từng lớp ở danh sách bên dưới.

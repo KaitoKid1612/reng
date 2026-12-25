@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 
+import { BookOpenCheck, FilePen } from "lucide-react";
 import Link from "next/link";
 
 import { SignOutButton } from "@/components/auth/sign-out-button";
@@ -10,7 +11,9 @@ import { TeacherClassRow } from "@/components/teach/teacher-class-row";
 import { ArchiveLessonButton } from "@/components/teach/archive-lesson-button";
 import { LessonCopyForm } from "@/components/teach/lesson-copy-form";
 import { buttonVariants } from "@/components/ui/button";
+import { IconChip } from "@/components/ui/icon-chip";
 import { PagedList } from "@/components/ui/paged-list";
+import { RowMenu } from "@/components/ui/row-menu";
 import { filterManagedLessons, parseLessonFilters } from "@/lib/lesson-management";
 import { courseGroupLabel } from "@/lib/lesson-order";
 import { TEACHING_LANGUAGE_LABELS, teachingLanguageLabel } from "@/lib/teaching-language";
@@ -116,7 +119,9 @@ export default async function TeachPage({ searchParams }: TeachPageProps) {
         </div>
       </div>
       {showsStartSteps(progress, startSteps) && <StartChecklist steps={startSteps} />}
-      {teachingClasses.length > 0 && <TeacherTodayPanel today={teacherToday} />}
+      {teachingClasses.length > 0 && (
+        <TeacherTodayPanel today={teacherToday} assignPath={`${classPath}/assign`} />
+      )}
       <section className="section-block" aria-labelledby="teacher-classes">
         <h2 id="teacher-classes">Lớp đang dạy</h2>
         {classes.length ? (
@@ -224,17 +229,23 @@ export default async function TeachPage({ searchParams }: TeachPageProps) {
                   text: lesson.title,
                   content: (
                     <>
-                      <div>
-                        <h4>{lesson.title}</h4>
-                        <p className="item-meta">
-                          {teachingLanguageLabel(lesson.languageTag)} ·{" "}
-                          {lesson.publishedVersionId && lesson.versions[0]
-                            ? "Đã xuất bản"
-                            : "Chỉ có bản nháp"}
-                        </p>
-                        {lesson.copyAttribution && (
-                          <p className="item-meta">{lesson.copyAttribution}</p>
-                        )}
+                      <div className="row-name">
+                        <IconChip
+                          icon={lesson.publishedVersionId ? BookOpenCheck : FilePen}
+                          tint={lesson.publishedVersionId ? "leaf" : "bell"}
+                        />
+                        <div>
+                          <h4>{lesson.title}</h4>
+                          <p className="item-meta">
+                            {teachingLanguageLabel(lesson.languageTag)} ·{" "}
+                            {lesson.publishedVersionId && lesson.versions[0]
+                              ? "Đã xuất bản"
+                              : "Chỉ có bản nháp"}
+                          </p>
+                          {lesson.copyAttribution && (
+                            <p className="item-meta">{lesson.copyAttribution}</p>
+                          )}
+                        </div>
                       </div>
                       <div className="button-row">
                         <Link
@@ -250,16 +261,18 @@ export default async function TeachPage({ searchParams }: TeachPageProps) {
                             Trình chiếu
                           </Link>
                         )}
-                        {!lesson.copyAttribution && (
-                          <Link href={`/teach/lessons/${lesson.id}/sharing`}>Chia sẻ</Link>
-                        )}
-                        <LessonCopyForm
-                          source={{ kind: "own", lessonId: lesson.id }}
-                          requestId={randomUUID()}
-                          label="Tạo bản sao"
-                          variant="link"
-                        />
-                        <ArchiveLessonButton lessonId={lesson.id} title={lesson.title} />
+                        <RowMenu label={`Thao tác khác với ${lesson.title}`}>
+                          {!lesson.copyAttribution && (
+                            <Link href={`/teach/lessons/${lesson.id}/sharing`}>Chia sẻ</Link>
+                          )}
+                          <LessonCopyForm
+                            source={{ kind: "own", lessonId: lesson.id }}
+                            requestId={randomUUID()}
+                            label="Tạo bản sao"
+                            variant="link"
+                          />
+                          <ArchiveLessonButton lessonId={lesson.id} title={lesson.title} />
+                        </RowMenu>
                       </div>
                     </>
                   ),
