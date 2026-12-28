@@ -37,7 +37,10 @@ export default function SourcesPage() {
         <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener">
           Creative Commons BY-SA 3.0
         </a>
-        . Reng chỉ lấy đường nét, thứ tự nét và các bộ phận của các chữ N5–N3; phần dữ liệu trích ra
+        .
+      </p>
+      <p>
+        Reng chỉ lấy đường nét, thứ tự nét và các bộ phận của các chữ N5–N3; phần dữ liệu trích ra
         (file <code>content/kanji/strokes.json</code> và <code>content/kanji/parts.json</code>) cũng
         theo giấy phép CC BY-SA 3.0.
       </p>
@@ -50,11 +53,12 @@ export default function SourcesPage() {
         N4 đã hỏi.
       </p>
       <h2>Chữ hiển thị</h2>
-      <p>
-        Be Vietnam Pro cho tiếng Việt, Noto Sans JP cho nội dung tiếng Nhật và Klee One cho mẫu
-        kana. Ba font này được phục vụ cùng website, không phụ thuộc font cài trên thiết bị; chữ Hán
-        của bài tiếng Trung dùng font giản thể hoặc phồn thể có sẵn trên thiết bị.
-      </p>
+      <ul>
+        <li>Tiếng Việt: Be Vietnam Pro.</li>
+        <li>Tiếng Nhật: Noto Sans JP.</li>
+        <li>Mẫu kana: Klee One.</li>
+        <li>Bài tiếng Trung: font giản thể hoặc phồn thể có sẵn trên thiết bị.</li>
+      </ul>
       <p>
         Giấy phép SIL Open Font License và thông tin tác giả:{" "}
         <a href="/fonts/be-vietnam-pro-LICENSE.txt">Be Vietnam Pro</a>,{" "}
@@ -81,15 +85,19 @@ export default function SourcesPage() {
       <h2>Giọng đọc bài nghe</h2>
       {/* Unreal Speech's free plan asks for a link to unrealspeech.com wherever its audio is used. */}
       <p>
-        Audio của các câu nghe Reng tự biên soạn (bộ đề nghe Minna no Nihongo 1–15, câu nghe N5 và
-        N4 trong ngân hàng ôn và trong các đề thi thử Reng) và phần nghe của đề chính thức JLPT bên
-        dưới được tạo bằng{" "}
+        Tạo bằng{" "}
         <a href="https://unrealspeech.com" rel="noopener">
           Unreal Speech
         </a>{" "}
-        (giọng Sakura, Rina, Yuki, Haruto). Lời nghe và câu hỏi tự biên soạn do Reng viết; giáo viên
-        nghe duyệt trước khi giao cho lớp.
+        (giọng Sakura, Rina, Yuki, Haruto), dùng cho:
       </p>
+      <ul>
+        <li>
+          Câu nghe Reng tự biên soạn: bộ đề nghe Minna no Nihongo 1–15, câu nghe N5 và N4 trong ngân
+          hàng ôn và các đề thi thử Reng. Giáo viên nghe duyệt trước khi giao cho lớp.
+        </li>
+        <li>Phần nghe của đề chính thức JLPT bên dưới.</li>
+      </ul>
       <h2>Đề chính thức JLPT</h2>
       <p>
         Các đề thi thử &quot;Đề chính thức JLPT N5/N4&quot; (tập 2012 và tập 2018) lấy câu hỏi, hình
@@ -106,11 +114,16 @@ export default function SourcesPage() {
         <a href="https://www.jlpt.jp/policy.html" rel="noopener">
           chính sách của trang
         </a>
-        . Bản ghi âm gốc có tác phẩm của bên thứ ba nên Reng không chép: phần nghe được đọc lại
-        nguyên văn lời nghe chính thức bằng giọng máy, và trang kết quả có link tới bản ghi âm gốc.
-        Lời giải thích tiếng Việt do Reng biên soạn. Reng không dùng các bản &quot;đề thi
-        tháng/năm&quot; chép lại lưu hành trên mạng.
+        .
       </p>
+      <ul>
+        <li>
+          Bản ghi âm gốc có tác phẩm của bên thứ ba nên Reng không chép: giọng máy đọc lại nguyên
+          văn lời nghe chính thức, và trang kết quả có link tới bản ghi âm gốc.
+        </li>
+        <li>Lời giải thích tiếng Việt do Reng biên soạn.</li>
+        <li>Reng không dùng các bản &quot;đề thi tháng/năm&quot; chép lại lưu hành trên mạng.</li>
+      </ul>
     </article>
   );
 }

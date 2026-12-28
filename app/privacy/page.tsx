@@ -39,7 +39,7 @@ const SUMMARY: LegalSummaryPoint[] = [
   { Icon: EyeOff, text: "Không bán dữ liệu, không quảng cáo, không dùng công cụ theo dõi." },
   {
     Icon: Users,
-    text: "Chỉ giáo viên của lớp bạn học mới xem được bài làm và kết quả của bạn trong lớp đó; riêng khi thi đấu cả lớp, tên và điểm lượt thi hiện trên màn hình chung, và khi giáo viên bật bảng tuần, tên cùng số câu đúng trong tuần hiện cho học viên các lớp của giáo viên đó (bạn tự ẩn được).",
+    text: "Chỉ giáo viên của lớp bạn học mới xem được bài làm và kết quả của bạn trong lớp đó. Học viên khác chỉ thấy tên và điểm của bạn khi thi đấu cả lớp hoặc trên bảng tuần; bảng tuần bạn tự ẩn được.",
   },
   { Icon: Trash2, text: "Học viên tự xóa tài khoản ở trang Tài khoản bất kỳ lúc nào." },
   {
@@ -72,18 +72,31 @@ const SECTIONS: LegalSection[] = [
       <>
         <ul>
           <li>
-            <strong>Tài khoản:</strong> email, họ tên hiển thị, mật khẩu. Mật khẩu được dịch vụ đăng
-            nhập lưu ở dạng mã hóa một chiều; chúng tôi không đọc được. Khi bạn đăng nhập bằng
-            Google, chúng tôi nhận email và tên từ tài khoản Google, không nhận mật khẩu Google.
+            <strong>Tài khoản:</strong> email, họ tên hiển thị, mật khẩu.
+            <ul>
+              <li>
+                Mật khẩu được dịch vụ đăng nhập lưu ở dạng mã hóa một chiều; chúng tôi không đọc
+                được.
+              </li>
+              <li>
+                Khi bạn đăng nhập bằng Google, chúng tôi nhận email và tên từ tài khoản Google,
+                không nhận mật khẩu Google.
+              </li>
+            </ul>
           </li>
           <li>
             <strong>Vai trò:</strong> học viên hoặc giáo viên, yêu cầu giảng dạy và trạng thái
             duyệt.
           </li>
           <li>
-            <strong>Việc học:</strong> lớp đã tham gia, ngày vào và rời lớp, bài đã đánh dấu đọc
-            xong, bài làm và câu trả lời (kể cả đề thi thử JLPT), điểm, lịch ôn thẻ từ vựng, sổ lỗi,
-            các lần nhập mã lớp (để chặn việc dò mã), câu trả lời và điểm khi thi đấu cả lớp.
+            <strong>Việc học:</strong>
+            <ul>
+              <li>lớp đã tham gia, ngày vào và rời lớp, bài đã đánh dấu đọc xong;</li>
+              <li>bài làm và câu trả lời (kể cả đề thi thử JLPT), điểm;</li>
+              <li>lịch ôn thẻ từ vựng, sổ lỗi;</li>
+              <li>câu trả lời và điểm khi thi đấu cả lớp;</li>
+              <li>các lần nhập mã lớp (để chặn việc dò mã).</li>
+            </ul>
           </li>
           <li>
             <strong>Việc dạy:</strong> bài học, slide và câu hỏi giáo viên soạn; lớp, lịch học, link
@@ -94,18 +107,32 @@ const SECTIONS: LegalSection[] = [
             email và kết quả cũ của học viên.
           </li>
           <li>
-            <strong>Nhắc học</strong> (chỉ khi bạn bật): lựa chọn nhận nhắc. Với thông báo trên
-            trình duyệt: địa chỉ nhận thông báo và khóa mã hóa mà trình duyệt cấp cho thiết bị, tên
-            trình duyệt, ngày đã gửi nhắc. Với email nhắc học: nhật ký gửi thư (thời điểm gửi, đã mở
-            thư hay chưa).
+            <strong>Nhắc học</strong> (chỉ khi bạn bật): lựa chọn nhận nhắc.
+            <ul>
+              <li>
+                Với thông báo trên trình duyệt: địa chỉ nhận thông báo và khóa mã hóa mà trình duyệt
+                cấp cho thiết bị, tên trình duyệt, ngày đã gửi nhắc.
+              </li>
+              <li>Với email nhắc học: nhật ký gửi thư (thời điểm gửi, đã mở thư hay chưa).</li>
+            </ul>
           </li>
           <li>
-            <strong>Dữ liệu kỹ thuật:</strong> cookie giữ phiên đăng nhập; bộ nhớ của trình duyệt
-            (localStorage) giữ bản nháp chưa lưu của bài đang soạn và bài đang làm, ghi nhớ trình
-            duyệt này đã đăng nhập để hiện đúng menu, và các lựa chọn hiển thị (nền sáng hoặc tối,
-            âm thanh khi trả lời, cách hiện câu hỏi) — các lựa chọn này nằm trên máy bạn, không gửi
-            về máy chủ; nhật ký máy chủ của nhà cung cấp hạ tầng, có thể gồm địa chỉ IP và thời điểm
-            truy cập.
+            <strong>Dữ liệu kỹ thuật:</strong>
+            <ul>
+              <li>Cookie giữ phiên đăng nhập.</li>
+              <li>
+                Bộ nhớ của trình duyệt (localStorage) giữ bản nháp chưa lưu của bài đang soạn và bài
+                đang làm, và ghi nhớ trình duyệt này đã đăng nhập để hiện đúng menu.
+              </li>
+              <li>
+                Bộ nhớ này cũng giữ các lựa chọn hiển thị (nền sáng hoặc tối, âm thanh khi trả lời,
+                cách hiện câu hỏi). Các lựa chọn này nằm trên máy bạn, không gửi về máy chủ.
+              </li>
+              <li>
+                Nhật ký máy chủ của nhà cung cấp hạ tầng, có thể gồm địa chỉ IP và thời điểm truy
+                cập.
+              </li>
+            </ul>
           </li>
         </ul>
         <p>
@@ -152,33 +179,66 @@ const SECTIONS: LegalSection[] = [
           </li>
           <li>
             <strong>Học viên khác cùng lớp:</strong> không xem được email hay kết quả bài làm của
-            bạn. Khi giáo viên mở <em>thi đấu cả lớp</em> trong buổi học, tên hiển thị của những
-            người đã vào phòng, số bạn chọn mỗi phương án, và tên cùng điểm của những bạn dẫn đầu
-            hiện trên màn hình giáo viên chia sẻ cho cả lớp; điện thoại của mỗi người chỉ cho biết
-            câu trả lời, điểm và hạng của chính mình.
+            bạn. Khi giáo viên mở <em>thi đấu cả lớp</em> trong buổi học:
+            <ul>
+              <li>
+                Màn hình giáo viên chia sẻ cho cả lớp hiện tên hiển thị của những người đã vào
+                phòng, số bạn chọn mỗi phương án, tên và điểm của những bạn dẫn đầu.
+              </li>
+              <li>
+                Điện thoại của mỗi người chỉ cho biết câu trả lời, điểm và hạng của chính mình.
+              </li>
+            </ul>
           </li>
           <li>
-            <strong>Bảng xếp hạng tuần:</strong> khi giáo viên đưa lớp vào bảng tuần, học viên các
-            lớp của giáo viên đó đã vào bảng thấy họ tên hiển thị, số câu đúng và số ngày nộp bài
-            trong tuần của nhau, không thấy bài làm hay email. Bạn tự ẩn mình được ở trang Tài
-            khoản, mục Bảng xếp hạng tuần; khi đó chỉ bạn thấy điểm của mình.
+            <strong>Bảng xếp hạng tuần:</strong> chỉ có khi giáo viên đưa lớp vào bảng tuần.
+            <ul>
+              <li>
+                Học viên các lớp của giáo viên đó đã vào bảng thấy họ tên hiển thị, số câu đúng và
+                số ngày nộp bài trong tuần của nhau, không thấy bài làm hay email.
+              </li>
+              <li>
+                Bạn tự ẩn mình được ở trang Tài khoản, mục Bảng xếp hạng tuần; khi đó chỉ bạn thấy
+                điểm của mình.
+              </li>
+            </ul>
           </li>
           <li>
-            <strong>Quản trị viên nền tảng:</strong> họ tên, email, lớp tham gia, ngày tạo tài khoản
-            và lần hoạt động gần nhất của mọi tài khoản, cùng số liệu tổng hợp của từng lớp, để hỗ
-            trợ người dùng và xử lý vi phạm. Trang quản trị không hiện bài làm, điểm hay ghi chú
-            riêng. Quản trị viên có thể khóa một tài khoản; dữ liệu của tài khoản bị khóa vẫn được
-            giữ và mỗi lần khóa đều ghi vào nhật ký. Người bị khóa muốn lấy hoặc xóa dữ liệu thì gửi
-            yêu cầu qua <ContactEmail />.
+            <strong>Quản trị viên nền tảng:</strong> xem để hỗ trợ người dùng và xử lý vi phạm.
+            <ul>
+              <li>
+                Xem được họ tên, email, lớp tham gia, ngày tạo tài khoản và lần hoạt động gần nhất
+                của mọi tài khoản, cùng số liệu tổng hợp của từng lớp.
+              </li>
+              <li>Trang quản trị không hiện bài làm, điểm hay ghi chú riêng.</li>
+              <li>
+                Quản trị viên có thể khóa một tài khoản; dữ liệu của tài khoản bị khóa vẫn được giữ
+                và mỗi lần khóa đều ghi vào nhật ký.
+              </li>
+              <li>
+                Người bị khóa muốn lấy hoặc xóa dữ liệu thì gửi yêu cầu qua <ContactEmail />.
+              </li>
+            </ul>
           </li>
           <li>
-            <strong>Nhà cung cấp xử lý dữ liệu thay chúng tôi:</strong> Supabase (cơ sở dữ liệu và
-            đăng nhập, máy chủ ở Singapore), Vercel (máy chủ web, khu vực Singapore), Google (khi
-            bạn đăng nhập bằng Google, và Gmail để gửi email của Reng: thư đặt lại mật khẩu, xác
-            nhận email và email nhắc học khi bạn bật) và dịch vụ thông báo của trình duyệt bạn dùng
-            (Google, Apple, Mozilla hoặc Microsoft; chỉ chuyển thông báo đã được mã hóa). Giọng đọc
-            mẫu trong bài được tạo trước bằng Unreal Speech chỉ từ chữ trong bài học, không kèm dữ
-            liệu của bạn. Dữ liệu được lưu trữ và xử lý ở ngoài Việt Nam.
+            <strong>Nhà cung cấp xử lý dữ liệu thay chúng tôi:</strong> dữ liệu được lưu trữ và xử
+            lý ở ngoài Việt Nam.
+            <ul>
+              <li>Supabase: cơ sở dữ liệu và đăng nhập, máy chủ ở Singapore.</li>
+              <li>Vercel: máy chủ web, khu vực Singapore.</li>
+              <li>
+                Google: khi bạn đăng nhập bằng Google, và Gmail để gửi email của Reng (thư đặt lại
+                mật khẩu, xác nhận email và email nhắc học khi bạn bật).
+              </li>
+              <li>
+                Dịch vụ thông báo của trình duyệt bạn dùng (Google, Apple, Mozilla hoặc Microsoft):
+                chỉ chuyển thông báo đã được mã hóa.
+              </li>
+              <li>
+                Unreal Speech tạo trước giọng đọc mẫu chỉ từ chữ trong bài học, không kèm dữ liệu
+                của bạn.
+              </li>
+            </ul>
           </li>
           <li>
             <strong>Cơ quan nhà nước</strong> khi pháp luật yêu cầu.
@@ -204,10 +264,17 @@ const SECTIONS: LegalSection[] = [
             các bài nộp này.
           </li>
           <li>
-            Tài khoản và dữ liệu được giữ cho tới khi bạn xóa tài khoản. Khi xóa, họ tên, email,
-            cách đăng nhập, cài đặt nhắc học, thiết bị nhận thông báo, nhật ký nhắc học đã gửi và
-            lịch sử học được giáo viên nhập vào bị xóa ngay; bài đã nộp, điểm, lịch sử ôn và điểm
-            danh ở lại trong thống kê của lớp dưới tên “Học viên đã xóa”, không còn gắn với bạn.
+            Tài khoản và dữ liệu được giữ cho tới khi bạn xóa tài khoản. Khi xóa:
+            <ul>
+              <li>
+                Bị xóa ngay: họ tên, email, cách đăng nhập, cài đặt nhắc học, thiết bị nhận thông
+                báo, nhật ký nhắc học đã gửi và lịch sử học được giáo viên nhập vào.
+              </li>
+              <li>
+                Ở lại trong thống kê của lớp dưới tên “Học viên đã xóa”, không còn gắn với bạn: bài
+                đã nộp, điểm, lịch sử ôn và điểm danh.
+              </li>
+            </ul>
           </li>
           <li>
             Chúng tôi không tạo bản sao lưu riêng của cơ sở dữ liệu, nên dữ liệu đã xóa không còn ở
@@ -271,11 +338,15 @@ const SECTIONS: LegalSection[] = [
     Icon: Lock,
     body: (
       <>
-        <p>
-          Kết nối được mã hóa (HTTPS). Cookie đăng nhập không đọc được bằng JavaScript trên trang.
-          Quyền đọc dữ liệu được kiểm tra ở máy chủ và bằng chính sách truy cập theo từng dòng của
-          cơ sở dữ liệu. Khóa truy cập dịch vụ chỉ nằm ở máy chủ, không gửi xuống trình duyệt.
-        </p>
+        <ul>
+          <li>Kết nối được mã hóa (HTTPS).</li>
+          <li>Cookie đăng nhập không đọc được bằng JavaScript trên trang.</li>
+          <li>
+            Quyền đọc dữ liệu được kiểm tra ở máy chủ và bằng chính sách truy cập theo từng dòng của
+            cơ sở dữ liệu.
+          </li>
+          <li>Khóa truy cập dịch vụ chỉ nằm ở máy chủ, không gửi xuống trình duyệt.</li>
+        </ul>
       </>
     ),
   },

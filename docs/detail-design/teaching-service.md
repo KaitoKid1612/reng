@@ -554,6 +554,8 @@ Hành vi ở [BD](../basic-design/teaching-service.md#trang-hướng-dẫn-dễ-
 - `components/use-current-section.ts`: hook `useCurrentSection(ids)` (mục cuối cùng có đỉnh đã qua mốc 120px, hoặc mục cuối khi cuộn tới đáy trang; tính lại theo `requestAnimationFrame` khi cuộn và đổi cỡ cửa sổ). Mục lục của Điều khoản và Quyền riêng tư (`components/guide/guide-toc.tsx`) dùng hook này.
 - CSS ở `app/styles/public-pages.css` (khối "User guide"): `.guide-layout` lưới `230px | 1fr` (cột nội dung tối đa 860px), `.guide-toc` `position: sticky`; `.guide-steps` đánh số bằng CSS counter, đường nối bằng `li::after`; `--guide-gutter` (32/24/16px theo `.page-container`) để thanh mục lục trên điện thoại chạm hai mép. `scroll-margin-top` 76px ở màn hình hẹp để tiêu đề mục không bị thanh che.
 
+Từ 28/12/2026 nội dung nằm ở `components/guide/learner-sections.ts`, `teacher-sections.ts`, `admin-sections.ts` và `guide-questions.ts`; `app/guide/page.tsx` chỉ ghép các tab. `GuideSection` (`components/guide/guide-section-card.tsx`) có `Icon`, `isSequence` (danh sách đánh số) và `topics` (`title`, `text`, `points`); `**tên nút**` trong chữ được `GuideText` in đậm. `tests/guide-content.test.ts` chặn dòng dài hơn 170 ký tự, quá năm gạch đầu dòng và mã mục trùng nhau.
+
 ## Chính sách quyền riêng tư và điều khoản — 12/11/2026
 
 Hành vi ở [BD](../basic-design/teaching-service.md#chính-sách-quyền-riêng-tư-và-điều-khoản--12112026).

@@ -354,6 +354,14 @@ Người dùng thấy trang `/guide` chưa ổn. Trước đó trang mở đầu
 - **Nội dung**: mỗi phần (giáo viên, học viên, quản trị viên, câu hỏi) có tiêu đề kèm biểu tượng; mỗi mục là một thẻ có biểu tượng riêng, các bước là vòng số nối bằng đường mảnh, ghi chú (đăng nhập Google, điểm JLPT ước tính) là ô có biểu tượng thông tin. Câu hỏi thường gặp là các thẻ mở từng câu.
 - Nội dung chữ giữ nguyên; mục Ôn tập và tiến độ trước chỉ có một bước dài nay tách thành bốn bước. Các liên kết `/guide#teacher-title`, `/guide#learner-title` và `#<mã mục>` vẫn dùng được.
 
+### Viết lại cho dễ quét — 28/12/2026
+
+Người dùng báo trang Hướng dẫn "viết một dãy, không đọc được": 64 đoạn dài hơn 200 ký tự, đoạn dài nhất gần 1.300 ký tự.
+
+- Mỗi mục gồm các việc có tiêu đề ngắn; dưới tiêu đề là một câu hoặc tối đa năm gạch đầu dòng, mỗi dòng tối đa 170 ký tự. Tên nút in đậm. Chỉ đánh số khi các việc phải làm theo thứ tự.
+- Mục gộp nhiều chuyện được tách: học viên có thêm Cách trả lời từng dạng câu, Luyện tập hằng ngày, Ôn kanji và từ vựng JLPT; giáo viên có thêm Soạn câu luyện, Đưa bài vào lớp, Sửa bài đã giao; phần quản trị viên thành bốn mục. Chi tiết không giúp người dùng thao tác bị lược bớt. Các link `#<mã mục>` cũ vẫn dùng được.
+- `/privacy`, `/terms` và `/sources` chia đoạn dài thành gạch đầu dòng. Nội dung chính sách và điều khoản không đổi nên giữ ngày có hiệu lực.
+
 ## Bài hằng ngày theo cấu trúc đề JLPT — 13/11/2026
 
 Lớp ôn thi (Việt, thi N4 ngày 06/12/2026) cần bài hằng ngày giống đề thật. Lớp học theo bài (Nguyên) vẫn giữ cách chia cũ.

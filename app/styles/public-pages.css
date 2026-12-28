@@ -212,9 +212,8 @@
   }
 }
 
-/* User guide (app/guide/page.tsx): role cards and tips on top, then the table of contents beside
-   the text on a wide screen (a bar at the top of the window on a phone) and one card per section
-   with numbered steps. */
+/* User guide (app/guide/page.tsx): one tab per role, one folded card per section, short topics
+   inside. The table of contents (.guide-toc) and .guide-layout serve the legal pages. */
 /* The page container's side padding, so the phone contents bar can reach both edges. */
 .guide-page {
   --guide-gutter: 32px;
@@ -362,17 +361,49 @@
   background: var(--primary-soft);
   color: var(--primary);
 }
-.guide-admin p {
-  margin: 0;
-}
-/* Steps: numbered circles joined by a thin line. */
-.guide-steps {
+/* Topics of a section: a bold line to scan, then short lines. A hairline parts them; in a
+   sequence they are numbered circles joined by a thin line instead. */
+.guide-topics {
   margin: 0;
   padding: 0;
   list-style: none;
-  counter-reset: guide-step;
   font-size: 16px;
-  line-height: 1.65;
+  line-height: 1.6;
+}
+.guide-topics h4 {
+  margin: 0;
+  color: var(--primary);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+.guide-topics p {
+  max-width: 68ch;
+  margin: 2px 0 0;
+}
+.guide-topics:not(.guide-steps) > li + li {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+.guide-points {
+  max-width: 68ch;
+  margin: 4px 0 0;
+  padding-left: 20px;
+  list-style: disc;
+}
+/* Button names stand out from the sentence but stay below the topic titles. */
+.guide-topics :is(p, li) strong {
+  font-weight: 600;
+}
+.guide-points li + li {
+  margin-top: 4px;
+}
+.guide-points li::marker {
+  color: var(--primary);
+}
+.guide-steps {
+  counter-reset: guide-step;
 }
 .guide-steps > li {
   position: relative;
@@ -380,7 +411,7 @@
   counter-increment: guide-step;
 }
 .guide-steps > li + li {
-  margin-top: 14px;
+  margin-top: 18px;
 }
 .guide-steps > li::before {
   content: counter(guide-step);
@@ -402,7 +433,7 @@
   content: "";
   position: absolute;
   top: 31px;
-  bottom: -12px;
+  bottom: -16px;
   left: 12px;
   width: 2px;
   border-radius: 1px;
@@ -462,13 +493,15 @@
   outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
-.guide-question p {
-  /* About 80 letters a line on a wide screen, as the other reading pages keep. */
-  max-width: calc(68ch + 40px);
-  margin: 0;
+.guide-answer {
   padding: 0 20px 18px;
   font-size: 16px;
   line-height: 1.65;
+}
+.guide-answer p {
+  /* About 80 letters a line on a wide screen, as the other reading pages keep. */
+  max-width: 68ch;
+  margin: 0;
 }
 
 /* Below this width the table of contents becomes a bar at the top of the window: it names the
@@ -574,36 +607,6 @@
   .guide-lead {
     font-size: 16px;
     margin-bottom: 16px;
-  }
-  /* On a phone the three choices are compact rows, so the first screen still shows the tips. */
-  .link-cards.guide-roles {
-    gap: 8px;
-  }
-  .guide-roles .link-card {
-    display: grid;
-    grid-template-columns: 40px minmax(0, 1fr) auto;
-    gap: 12px;
-    align-items: center;
-    padding: 12px 14px;
-  }
-  .guide-roles .shortcut-icon {
-    width: 40px;
-    height: 40px;
-    margin: 0;
-    border-radius: 10px;
-  }
-  .guide-roles .link-card .small {
-    display: none;
-  }
-  .guide-role-count {
-    margin: 0;
-    padding: 0;
-  }
-  .guide-steps {
-    font-size: 15px;
-  }
-  .guide-tips {
-    margin-top: 24px;
   }
   .guide-section {
     padding: 18px 16px;
@@ -722,6 +725,14 @@
 }
 .legal-body li + li {
   margin-top: 8px;
+}
+/* The details of one point, under it. */
+.legal-body li > ul {
+  margin: 4px 0 0;
+  list-style: circle;
+}
+.legal-body li li + li {
+  margin-top: 4px;
 }
 .legal-body li::marker {
   color: var(--primary);

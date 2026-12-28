@@ -53,10 +53,13 @@ const SECTIONS: LegalSection[] = [
       <>
         <p>
           Reng là nền tảng lớp học online do {LEGAL_OPERATOR} vận hành (sau đây gọi là “chúng tôi”).
-          Giáo viên tạo lớp, soạn bài, giao bài tập và theo dõi tiến độ; học viên vào lớp bằng mã
-          của giáo viên; ai cũng dùng được phần tự học miễn phí. Reng đang ở giai đoạn thử nghiệm,
-          tính năng có thể thay đổi.
         </p>
+        <ul>
+          <li>Giáo viên tạo lớp, soạn bài, giao bài tập và theo dõi tiến độ.</li>
+          <li>Học viên vào lớp bằng mã của giáo viên.</li>
+          <li>Ai cũng dùng được phần tự học miễn phí.</li>
+        </ul>
+        <p>Reng đang ở giai đoạn thử nghiệm, tính năng có thể thay đổi.</p>
       </>
     ),
   },
@@ -178,12 +181,18 @@ const SECTIONS: LegalSection[] = [
     Icon: ShieldAlert,
     body: (
       <>
-        <p>
-          Trong giai đoạn thử nghiệm, dịch vụ được cung cấp theo hiện trạng. Chúng tôi cố gắng giữ
-          dịch vụ ổn định nhưng không bảo đảm dịch vụ không gián đoạn hay không mất dữ liệu, và hiện
-          không giữ bản sao lưu riêng của dữ liệu. Giáo viên nên giữ bản riêng của tài liệu quan
-          trọng. Chúng tôi không chịu trách nhiệm về dịch vụ của bên thứ ba như Google Meet.
-        </p>
+        <p>Trong giai đoạn thử nghiệm, dịch vụ được cung cấp theo hiện trạng.</p>
+        <ul>
+          <li>
+            Chúng tôi cố gắng giữ dịch vụ ổn định nhưng không bảo đảm dịch vụ không gián đoạn hay
+            không mất dữ liệu.
+          </li>
+          <li>
+            Chúng tôi hiện không giữ bản sao lưu riêng của dữ liệu. Giáo viên nên giữ bản riêng của
+            tài liệu quan trọng.
+          </li>
+          <li>Chúng tôi không chịu trách nhiệm về dịch vụ của bên thứ ba như Google Meet.</li>
+        </ul>
       </>
     ),
   },

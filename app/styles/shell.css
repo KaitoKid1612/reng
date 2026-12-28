@@ -431,8 +431,16 @@
 }
 /* Preflight removes paragraph margins; consecutive paragraphs on text pages (404, errors,
    sources) still read as separate paragraphs. */
-.prose-page :where(p) + :where(p) {
+.prose-page :where(p) + :where(p, ul),
+.prose-page :where(ul) + :where(p) {
   margin-top: 12px;
+}
+.prose-page > ul:not([class]) {
+  padding-left: 22px;
+  list-style: disc;
+}
+.prose-page > ul:not([class]) > li + li {
+  margin-top: 6px;
 }
 /* Before /api/me answers, a browser that was signed in hides the visitor-only header links. */
 html[data-account="member"] .site-header [data-guest-only] {
