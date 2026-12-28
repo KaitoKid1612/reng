@@ -48,6 +48,14 @@ test("Stroke numbers stay inside the square and never touch each other", () => {
           `${character} ${index + 1}`,
         );
       }
+      // From 10 on a number is two digits wide, so side by side it needs more room.
+      for (const [otherIndex, other] of positions.slice(0, index).entries()) {
+        const digits = `${index + 1}${otherIndex + 1}`.length;
+        assert.ok(
+          Math.abs(point.x - other.x) >= digits * 2.2 || Math.abs(point.y - other.y) >= 6,
+          `${character}: ${otherIndex + 1} and ${index + 1}`,
+        );
+      }
     }
   }
   // 日 starts strokes 1 and 2 at the same corner; the second number moves aside.

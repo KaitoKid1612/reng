@@ -19,10 +19,12 @@ interface Point {
 }
 
 // How far a number sits from its stroke's start, and how close two numbers may come, in grid units
-// (the numbers are drawn 8 units high).
-const LABEL_OFFSET = 6.5;
+// (the numbers are drawn 8 units high, each digit about 5 wide).
+const LABEL_OFFSETS = [6.5, 10];
 const LABEL_GAP = 8;
 const LABEL_MARGIN = 5;
+const LABEL_HEIGHT = 7;
+const DIGIT_WIDTH = 5;
 
 /** The direction a stroke leaves its start: towards the first point after it that is not the start. */
 function strokeDirection(path: string, start: Point): Point {
@@ -46,31 +48,42 @@ function clampToGrid(value: number) {
   return Math.min(KANJI_STROKE_GRID - LABEL_MARGIN, Math.max(LABEL_MARGIN, value));
 }
 
+/** The room between two numbers: negative when their digits would touch. */
+function labelRoom(point: Point, label: number, other: Point, otherLabel: number) {
+  const dx = Math.abs(point.x - other.x);
+  const dy = Math.abs(point.y - other.y);
+  const width = ((String(label).length + String(otherLabel).length) / 2) * DIGIT_WIDTH;
+  return Math.min(Math.hypot(dx, dy) - LABEL_GAP, Math.max(dx - width, dy - LABEL_HEIGHT));
+}
+
 /**
  * Where to draw each stroke's number, as the centre of the text: just behind the stroke's start,
  * against the way it is written, as writing books print them. Strokes often start at the same
  * corner (日: 1 and 2), so a number that would touch an earlier one turns around the start point
- * to the free side, keeping the most room from the numbers already placed.
+ * to the free side, then a little further out, keeping the most room from the numbers already
+ * placed.
  */
 export function strokeNumberPositions(strokes: readonly string[]) {
   const placed: Point[] = [];
-  for (const stroke of strokes) {
+  for (const [index, stroke] of strokes.entries()) {
     const start = strokeStart(stroke);
     const direction = strokeDirection(stroke, start);
     const back = Math.atan2(-direction.y, -direction.x);
-    const candidates = [0, 1, -1, 2, -2, 3, -3, 4].map((step) => {
-      const angle = back + (step * Math.PI) / 4;
-      return {
-        x: clampToGrid(start.x + Math.cos(angle) * LABEL_OFFSET),
-        y: clampToGrid(start.y + Math.sin(angle) * LABEL_OFFSET),
-      };
-    });
+    const candidates = LABEL_OFFSETS.flatMap((offset) =>
+      [0, 1, -1, 2, -2, 3, -3, 4].map((step) => {
+        const angle = back + (step * Math.PI) / 4;
+        return {
+          x: clampToGrid(start.x + Math.cos(angle) * offset),
+          y: clampToGrid(start.y + Math.sin(angle) * offset),
+        };
+      }),
+    );
     const room = (point: Point) =>
       Math.min(
         Infinity,
-        ...placed.map((other) => Math.hypot(point.x - other.x, point.y - other.y)),
+        ...placed.map((other, otherIndex) => labelRoom(point, index + 1, other, otherIndex + 1)),
       );
-    const free = candidates.find((point) => room(point) >= LABEL_GAP);
+    const free = candidates.find((point) => room(point) >= 0);
     const best =
       free ??
       candidates.reduce((current, point) => (room(point) > room(current) ? point : current));

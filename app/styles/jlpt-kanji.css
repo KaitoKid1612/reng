@@ -1251,8 +1251,11 @@
   position: relative;
   display: grid;
   justify-items: center;
+  align-content: start;
   gap: 2px;
   width: 100%;
+  /* Tiles of a row are as tall as each other, also when a part has no name. */
+  height: 100%;
   padding: 10px 4px 8px;
   border: 2px solid var(--border);
   border-radius: 10px;
@@ -1349,6 +1352,9 @@
 }
 .kanji-build-tip {
   margin: 0;
+}
+.kanji-build-back {
+  margin-top: 24px;
 }
 .kanji-build-done .kanji-writing-stars {
   margin: 0 0 16px;

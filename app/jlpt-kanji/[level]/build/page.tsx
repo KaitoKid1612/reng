@@ -56,7 +56,7 @@ export default async function KanjiBuildPage({ params, searchParams }: KanjiBuil
           strokes={strokesOf(rounds.map((round) => round.kanji))}
           learnHref={`/jlpt-kanji/${level}/learn${group ? `?group=${group.id}` : ""}`}
         />
-        <p>
+        <p className="kanji-build-back">
           <Link href={kanjiGroupPage(level, group?.id ?? "")?.href ?? `/jlpt-kanji/${level}`}>
             Về danh sách kanji {label}
           </Link>
