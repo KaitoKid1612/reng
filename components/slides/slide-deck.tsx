@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { Maximize } from "lucide-react";
+import { Maximize, Presentation } from "lucide-react";
 // Only the slide page needs reveal.js styles; other pages no longer download them.
 import "reveal.js/reveal.css";
 
@@ -54,6 +54,8 @@ const MIN_FIT_ZOOM = 0.6;
 // On a phone a slide is shrunk only a little; a longer one scrolls at full size instead.
 const PHONE_MIN_FIT_ZOOM = 0.92;
 const FIT_SPARE_PIXELS = 4;
+
+const INVALID_POSITION = "Vị trí slide không hợp lệ. Đã mở slide đầu.";
 
 // A sideways swipe at least this long, and mostly sideways, turns a scrolling slide.
 const SWIPE_PIXELS = 50;
@@ -157,6 +159,7 @@ export function SlideDeck({
     let channel: BroadcastChannel | null = null;
     let saveTimer: ReturnType<typeof setTimeout> | null = null;
     let layoutObserver: MutationObserver | null = null;
+    let stageObserver: ResizeObserver | null = null;
     let fitFrame = 0;
     let layout = currentLayout();
     let geometry = slideGeometry(layout, root.parentElement);
@@ -245,6 +248,8 @@ export function SlideDeck({
       }
       const { h, f } = deck.getIndices();
       setPosition(h);
+      // The wrong address is old news once the reader moves on.
+      setNotice((current) => (current === INVALID_POSITION ? "" : current));
       if (readProgress && slideIds[h]) {
         if (saveTimer) {
           clearTimeout(saveTimer);
@@ -280,11 +285,11 @@ export function SlideDeck({
         !window.location.hash && savedIndex >= 0
           ? { index: savedIndex, isValid: true }
           : parseSlideHash(window.location.hash, slideIds.length);
-      if (!result.isValid) {
-        setNotice("Vị trí slide không hợp lệ. Đã mở slide đầu.");
-      }
       deck?.slide(result.index, 0, -1);
       publishPosition();
+      if (!result.isValid) {
+        setNotice(INVALID_POSITION);
+      }
     }
 
     void import("reveal.js")
@@ -346,6 +351,12 @@ export function SlideDeck({
           subtree: true,
         });
         window.addEventListener("resize", handleResize);
+        // The toolbar grows a row on the last slide (Đánh dấu đã đọc xong), which resizes the
+        // stage without resizing the window.
+        if (root.parentElement) {
+          stageObserver = new ResizeObserver(handleResize);
+          stageObserver.observe(root.parentElement);
+        }
         // Scroll events do not bubble, so the deck listens for its slides' in the capture phase.
         root.addEventListener("scroll", handleSlideScroll, true);
         root.addEventListener("touchstart", handleTouchStart, { passive: true });
@@ -387,6 +398,7 @@ export function SlideDeck({
       root.removeEventListener("touchstart", handleTouchStart);
       root.removeEventListener("touchend", handleTouchEnd);
       layoutObserver?.disconnect();
+      stageObserver?.disconnect();
       cancelAnimationFrame(fitFrame);
       channel?.close();
       if (deck?.isReady()) {
@@ -466,8 +478,9 @@ export function SlideDeck({
             </Button>
           )}
           {canPresent && (
-            <Button variant="ghost" onClick={handlePresenter}>
-              Presenter
+            <Button variant="ghost" onClick={handlePresenter} aria-label="Presenter">
+              <Presentation aria-hidden="true" className="slide-toolbar-icon" />
+              <span className="slide-toolbar-label">Presenter</span>
             </Button>
           )}
           {liveSetup && (
