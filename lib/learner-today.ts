@@ -194,7 +194,11 @@ function todayAssignments(input: TodayInput, names: Map<string, string>, now: Da
       }
       return item.dueAt === null || Date.parse(item.dueAt) < horizon;
     })
-    .toSorted((first, second) => rank(first) - rank(second) || dueTime(first) - dueTime(second));
+    .toSorted((first, second) => {
+      const byDue = dueTime(first) - dueTime(second);
+      // Overdue work goes most recent first, as on Lớp của tôi (compareDueUrgency).
+      return rank(first) - rank(second) || (rank(first) === 2 ? -byDue : byDue);
+    });
   const items = due.slice(0, MAX_TODAY_ASSIGNMENTS).map((item): TodayItem => ({
     kind: "assignment",
     assignmentId: item.id,

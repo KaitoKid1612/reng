@@ -186,7 +186,10 @@ test("a daily set from an earlier day is skipped unless started, and today's wor
   );
   assert.deepEqual(
     items.map((item) => (item.kind === "assignment" ? item.assignmentId : item.kind)),
-    ["daily-started", "daily-today", "late-0"].slice(0, MAX_TODAY_ASSIGNMENTS),
+    ["daily-started", "daily-today", `late-${MAX_TODAY_ASSIGNMENTS - 1}`].slice(
+      0,
+      MAX_TODAY_ASSIGNMENTS,
+    ),
   );
   assert.equal(moreAssignmentCount, MAX_TODAY_ASSIGNMENTS - 1);
 });
