@@ -19,6 +19,9 @@
   padding: 16px 20px;
   border-bottom: 1px solid var(--border);
 }
+.exam-print-toolbar > .button {
+  margin: 0;
+}
 .exam-print-toolbar > p {
   flex-basis: 100%;
   margin: 0;

@@ -153,7 +153,9 @@ function LibraryRow({ entry, classId, isSelfStudy, canPrint }: LibraryRowProps) 
       <div>
         <p className="exam-title">{examTitleFor(source, opened)}</p>
         {entry.isSourceOpen && !isSelfStudy && (
-          <p className="small">Bài nguồn đang mở: học viên xem được câu và đáp án trong lúc thi.</p>
+          <p>
+            <span className="status-badge status-neutral">Bài nguồn đang mở</span>
+          </p>
         )}
       </div>
       <div className="exam-library-actions">
@@ -257,6 +259,11 @@ export function ExamClassPanel({ item, canPrint, opened, added }: ExamClassPanel
       {item.isOwner && (library.length > 0 || item.addable.length > 0) && (
         <>
           <h3>Thư viện đề của lớp</h3>
+          {!item.isSelfStudy && library.some((entry) => entry.isSourceOpen) && (
+            <p className="exam-library-note small muted">
+              Bài nguồn đang mở: học viên xem được câu và đáp án trong lúc thi.
+            </p>
+          )}
           {library.length > 0 && (
             <PagedList
               key={`library-${added}`}

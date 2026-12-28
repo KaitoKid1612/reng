@@ -147,6 +147,7 @@ Mục tiêu: mở app là biết ngay làm gì, và có lý do quay lại ngày 
 Quy tắc từ 17/12/2026, áp dụng cho trang mới và trang sửa lại:
 
 - **Một trang nhiều việc thì chia tab** (`components/ui/page-tabs.tsx`): thanh tab dính trên cùng, mỗi lần một phần. Tab đang chọn nằm trong địa chỉ (`#bai-da-giao`); link tới một tiêu đề bên trong (`#class-schedule`) tự mở tab và khối gập chứa nó. Mọi phần vẫn render sẵn, nên form điền dở không mất khi đổi tab. Link trong trang phải là `<a href="#…">`, không dùng `<Link>` (không phát `hashchange`).
+- **Thanh tab dài hơn màn hình** có bóng mờ ở mép còn tab bị che; máy dùng chuột có thêm thanh cuộn mảnh (28/12/2026, `app/styles/page-parts.css`).
 - **Danh sách dài thì chia trang và có ô tìm** (`components/ui/paged-list.tsx`): mỗi trang 4–20 mục tuỳ cỡ mục, ô tìm hiện khi danh sách dài hơn một trang, không cần gõ dấu ("bai 12"). Link tới một mục (`#vocab-…`, `#kanji-…`) mở đúng trang chứa nó. Bảng dùng riêng nút chuyển trang ở `components/ui/list-pager.tsx`.
 - **Khối phụ thì gập** bằng `<details>`; khối đầu mở sẵn.
 - Không lặp một việc ở hai chỗ trên cùng trang, không viết câu giải thích điều nút đã nói.

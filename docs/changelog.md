@@ -2,6 +2,10 @@
 
 Những thay đổi chính theo ngày, mới nhất ở trên. Báo cáo kiểm thử và rà soát đầy đủ ở [mục lục tài liệu](README.md#báo-cáo-kiểm-thử-và-rà-soát).
 
+### 28/12/2026
+
+- **Giao diện gọn và rõ hơn:** số thứ tự nét không đè nhau; thanh tab báo còn tab bị che; thông báo bảng tuần và cảnh báo ở Luyện đề không lặp lại ([kết quả](testing/ui-check-2026-12-28.md)).
+
 ### 25/12/2026
 
 - **Các trang bên trong cùng phong cách với trang chủ:** buổi học online thành khung màu chàm có nút vàng ở trang lớp (học viên và giáo viên); lớp, ô thống kê và số liệu Quản trị có biểu tượng màu; Đăng nhập và Tạo tài khoản có hình một ngày học bên cạnh trên máy tính; chủ đề ngữ pháp nằm trong một khung ([kết quả](testing/inner-pages-2026-12-25.md)).

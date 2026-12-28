@@ -38,15 +38,17 @@ function describeViewerPlace(entries: Entries, viewer: Entries[number]) {
   return `Bạn đang hạng ${viewer.rank}. Thêm ${gap} câu đúng nữa là bắt kịp hạng trên.`;
 }
 
-function describeTeaser(entries: Entries, viewer: Entries[number] | undefined) {
+// Null while nobody on the board has points this week.
+function describeTeaser(entries: Entries) {
   const leader = entries[0];
+  const viewer = entries.find((entry) => entry.isViewer);
   if (viewer && viewer.points > 0) {
     return `Bảng tuần: bạn đang hạng ${viewer.rank}/${entries.length} với ${viewer.points} câu đúng.`;
   }
   if (leader && leader.points > 0) {
     return `Bảng tuần: ${leader.name} đang dẫn đầu với ${leader.points} câu đúng.`;
   }
-  return "Bảng tuần mới bắt đầu: ai làm bài trước sẽ dẫn đầu.";
+  return null;
 }
 
 function shortDay(day: string) {
@@ -122,17 +124,29 @@ export function WeeklyBoardCard({ board }: { board: WeeklyBoard }) {
   );
 }
 
-/** One line on Lớp của tôi: the viewer's place this week, linking to the full board. */
-export function WeeklyBoardTeaser({ board }: { board: WeeklyBoard }) {
-  const viewer = board.entries.find((entry) => entry.isViewer);
-  const leader = board.entries[0];
-  if (!leader) {
-    return null;
-  }
-  return (
-    <p className="weekly-board-teaser">
-      <span aria-hidden="true">🏆</span> {describeTeaser(board.entries, viewer)}{" "}
+/**
+ * Lớp của tôi: one line per board with points this week, linking to the full board. With several
+ * teachers each line names whose board it is; boards nobody has started share a single line, shown
+ * only while no board has points.
+ */
+export function WeeklyBoardTeasers({ boards }: { boards: readonly WeeklyBoard[] }) {
+  const listed = boards.filter((board) => board.entries.length > 0);
+  const started = listed.flatMap((board) => {
+    const text = describeTeaser(board.entries);
+    return text ? [{ board, text }] : [];
+  });
+  const lines =
+    started.length > 0
+      ? started
+      : listed.slice(0, 1).map((board) => ({
+          board,
+          text: "Bảng tuần mới bắt đầu: ai làm bài trước sẽ dẫn đầu.",
+        }));
+  return lines.map(({ board, text }) => (
+    <p key={board.teacherId} className="weekly-board-teaser">
+      <span aria-hidden="true">🏆</span> {text}{" "}
+      {started.length > 1 && <span className="muted">Lớp của {board.teacherName}. </span>}
       <Link href={`/progress#board-${board.teacherId}`}>Xem bảng</Link>
     </p>
-  );
+  ));
 }

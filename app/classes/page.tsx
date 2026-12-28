@@ -6,7 +6,7 @@ import { SignOutButton } from "@/components/auth/sign-out-button";
 import { ClassWorkMeter } from "@/components/classroom/class-work-meter";
 import { JoinClassForm } from "@/components/classroom/join-class-form";
 import { UpcomingSession } from "@/components/classroom/upcoming-session";
-import { WeeklyBoardTeaser } from "@/components/progress/weekly-board";
+import { WeeklyBoardTeasers } from "@/components/progress/weekly-board";
 import {
   describeAssignmentKind,
   describeDue,
@@ -40,7 +40,7 @@ interface BoardTeasersProps {
 
 async function BoardTeasers({ userId, now }: BoardTeasersProps) {
   const boards = await loadWeeklyBoardsSafely(userId, now);
-  return boards.map((board) => <WeeklyBoardTeaser key={board.teacherId} board={board} />);
+  return <WeeklyBoardTeasers boards={boards} />;
 }
 
 export default async function ClassesPage() {
