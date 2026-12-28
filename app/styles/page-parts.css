@@ -146,6 +146,26 @@
   list-style: none;
 }
 
+/* Several short facts in a panel or under a heading, instead of one dense paragraph. */
+.text-points {
+  max-width: 72ch;
+  margin: 0 0 16px;
+  padding-left: 20px;
+  list-style: disc;
+}
+.text-points > li + li {
+  margin-top: 4px;
+}
+:is(h1, h2, h3) + .text-points {
+  margin-top: 6px;
+}
+form > .text-points {
+  margin-bottom: 12px;
+}
+.notice-panel > .text-points {
+  margin: 4px 0 0;
+}
+
 /* Folded blocks: a title line that opens the rest. */
 :is(.reader-fold, .grammar-ref-group, .guide-section) > summary {
   position: relative;

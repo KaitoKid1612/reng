@@ -74,11 +74,8 @@ export default async function JlptKanjiPracticePage({ params, searchParams }: Pr
             Luyện kanji {label}: {scope}
           </h1>
           <p>
-            Mặc định là hai dạng giống phần chữ Hán của đề JLPT: chọn cách đọc trong bốn cách gần
-            giống nhau (<span lang="ja">もんだい1</span>: đục hay trong, có trường âm hay không, có{" "}
-            <span lang="ja">っ</span> hay không) và chọn mặt chữ trong các chữ trông giống nhau (
-            <span lang="ja">もんだい2</span>). Bật thêm Đọc chữ để tự gõ cách đọc. {words.length}{" "}
-            từ.
+            {words.length} từ, hỏi như phần chữ Hán của đề JLPT: chọn cách đọc (
+            <span lang="ja">もんだい1</span>) và chọn mặt chữ (<span lang="ja">もんだい2</span>).
           </p>
         </div>
         <Link href={backHref} className={buttonVariants({ variant: "outline" })}>

@@ -68,7 +68,7 @@ test("a teacher gives a timed N5 mock exam and a learner sees section results", 
     has: page.getByRole("heading", { name: "Thi thử JLPT", exact: true }),
   });
   await expect(exam.getByRole("status")).toContainText(
-    "Đề gồm 25 câu chữ Hán – từ vựng, 20 câu ngữ pháp – đọc hiểu, 20 câu nghe hiểu: 65 câu",
+    "65 câu, một lượt làm: 25 câu chữ Hán – từ vựng, 20 câu ngữ pháp – đọc hiểu, 20 câu nghe hiểu.",
   );
   // The daily bank lacks the test's parts: the teacher sees the exam is not a real test's shape.
   await expect(exam.getByRole("status")).toContainText(

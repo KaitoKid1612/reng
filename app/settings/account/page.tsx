@@ -73,9 +73,8 @@ export default async function AccountSettingsPage() {
         <section className="section-block" aria-labelledby="delete-account-title">
           <h2 id="delete-account-title">Xóa tài khoản</h2>
           <p className="small muted">
-            Tài khoản dạy học không tự xóa được, vì lớp, bài học và kết quả của học viên có thể phụ
-            thuộc vào nó. Muốn ngừng dùng Reng, gửi yêu cầu về <ContactEmail /> để quản trị viên
-            chuyển hoặc đóng lớp rồi xóa tài khoản.
+            Tài khoản dạy học không tự xóa được vì còn lớp và kết quả của học viên. Muốn xóa, gửi
+            yêu cầu về <ContactEmail />.
           </p>
         </section>
       ) : (

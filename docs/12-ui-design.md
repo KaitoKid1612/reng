@@ -171,6 +171,12 @@ Quy tắc từ 17/12/2026, áp dụng cho trang mới và trang sửa lại:
 
 Trang không phải trang hướng dẫn chỉ giữ chữ cần để dùng màn hình: số lượng, nhãn, chú giải (ví dụ ý nghĩa số sao), cảnh báo mất dữ liệu hoặc tự nộp bài, và lưu ý giúp giáo viên khỏi làm sai. Không ghi nguồn hay "do Reng biên soạn" trên trang; nguồn và giấy phép ở `/sources` (link ở chân trang). Ngoại lệ: câu lấy từ đề chính thức jlpt.jp vẫn ghi nguồn ngay cạnh câu và trên bản in, theo điều kiện dùng của jlpt.jp. Cách dùng (phím tắt, luyện tự học không lưu điểm) ghi ở `/guide`.
 
+### Không dồn chữ thành một dãy (28/12/2026)
+
+- Một đoạn nói một ý, tối đa khoảng ba dòng trên máy tính. Từ hai ý trở lên thì dùng danh sách `.text-points` (`app/styles/page-parts.css`), mỗi dòng một ý; trước khi chia, bỏ câu không giúp người dùng làm việc đang làm.
+- Lời nghe nhiều người nói luôn hiện mỗi lượt một dòng bằng `TranscriptText`, kể cả ở Sổ lỗi.
+- Hướng dẫn mới viết thành một việc có tiêu đề trong `components/guide/*-sections.ts`, không nối thêm câu vào dòng cũ.
+
 ## Màu và khoảng cách
 
 Giữ màu nền `#FAF8F3`, chữ `#1C1B1A`, nền bề mặt `#FFFFFF`, hành động chàm `#2B4C7E`, nền phụ `#DCE6F2`, viền/chữ phụ theo token trong `app/styles/tokens.css`. Semantic: đúng `#2E7D53`, sai `#C0392B`, cần chú ý `#B87333`. Tương phản từng cặp màu cần đo, không mặc định một hex luôn đạt.

@@ -234,15 +234,20 @@ export function JlptExamForm({ classId, lessons, defaultDueAt, defaultTitles }: 
         <div className="notice-panel" role="status">
           <p>
             {plannedTotal > 0
-              ? `Đề gồm ${JLPT_SECTIONS.filter((section) => planned[section] > 0)
+              ? `${plannedTotal} câu, một lượt làm: ${JLPT_SECTIONS.filter(
+                  (section) => planned[section] > 0,
+                )
                   .map((section) => `${planned[section]} câu ${SHORT_LABELS[section]}`)
-                  .join(", ")}: ${plannedTotal} câu, một lượt làm. ${
-                  isOfficial
-                    ? "Đề chính thức: lấy đủ mọi câu, đúng thứ tự trong sách."
-                    : "Câu đã ra ở các đề trước của lớp được dùng sau cùng."
-                }`
+                  .join(", ")}.`
               : "Bài này chưa có câu nào xếp được vào phần thi JLPT. Chọn ngân hàng ôn N5 hoặc N4."}
           </p>
+          {plannedTotal > 0 && (
+            <p className="small">
+              {isOfficial
+                ? "Đề chính thức: lấy đủ mọi câu, đúng thứ tự trong sách."
+                : "Câu đã ra ở các đề trước của lớp được dùng sau cùng."}
+            </p>
+          )}
           {structureGap && (
             <p className="small">
               <strong>Không theo cấu trúc đề thật</strong> ({structureGap}): ngân hàng chưa đủ mọi

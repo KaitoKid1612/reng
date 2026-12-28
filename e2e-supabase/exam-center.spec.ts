@@ -61,7 +61,7 @@ test("a self-study learner opens Reng's N5 exams from the library and starts one
     has: page.getByRole("heading", { name: "Thi thử JLPT", exact: true }),
   });
   await expect(form.getByRole("status")).toContainText(
-    "Đề gồm 21 câu chữ Hán – từ vựng, 22 câu ngữ pháp – đọc hiểu, 24 câu nghe hiểu: 67 câu",
+    "67 câu, một lượt làm: 21 câu chữ Hán – từ vựng, 22 câu ngữ pháp – đọc hiểu, 24 câu nghe hiểu.",
   );
 
   await page.getByRole("link", { name: "Luyện đề", exact: true }).click();

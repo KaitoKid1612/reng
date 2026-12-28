@@ -18,10 +18,10 @@ export function ApprovalSettingForm({ isRequired }: ApprovalSettingFormProps) {
         <input type="checkbox" name="approvalRequired" defaultChecked={isRequired} />
         Duyệt giáo viên mới trước khi cho dạy
       </label>
-      <p className="small muted">
-        Bật trong giai đoạn thử nghiệm có giới hạn chỗ: giáo viên gửi yêu cầu sau khi xác minh
-        email, quản trị viên mở quyền dạy khi đã thống nhất thuê. Tắt để giáo viên tự kích hoạt.
-      </p>
+      <ul className="text-points small muted">
+        <li>Bật: giáo viên gửi yêu cầu, bạn duyệt thì mới dạy được.</li>
+        <li>Tắt: giáo viên tự kích hoạt.</li>
+      </ul>
       <ActionFeedback state={state} />
       <Button type="submit" disabled={isPending}>
         Lưu cài đặt

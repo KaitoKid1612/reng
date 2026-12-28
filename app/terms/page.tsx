@@ -91,11 +91,12 @@ const SECTIONS: LegalSection[] = [
     body: (
       <>
         <ul>
+          <li>Bạn chịu trách nhiệm về nội dung mình soạn và đưa lên.</li>
           <li>
-            Bạn chịu trách nhiệm về nội dung mình soạn và đưa lên. Không đưa lên nguyên văn sách,
-            tranh, bản ghi âm hay tài liệu có bản quyền khi bạn không có quyền dùng. Bài mẫu của
-            Reng do Reng tự biên soạn; bạn được sửa và dùng cho lớp của mình.
+            Không đưa lên nguyên văn sách, tranh, bản ghi âm hay tài liệu có bản quyền khi bạn không
+            có quyền dùng.
           </li>
+          <li>Bài mẫu của Reng do Reng tự biên soạn; bạn được sửa và dùng cho lớp của mình.</li>
           <li>Chỉ dùng dữ liệu học viên (họ tên, email, kết quả) cho việc dạy lớp đó.</li>
           <li>
             Link Google Meet và các dịch vụ bên ngoài bạn dùng trong buổi dạy thuộc tài khoản của
@@ -143,10 +144,11 @@ const SECTIONS: LegalSection[] = [
     body: (
       <>
         <ul>
+          <li>Giáo viên giữ quyền đối với bài mình soạn.</li>
           <li>
-            Giáo viên giữ quyền đối với bài mình soạn. Khi đưa bài lên, bạn cho phép Reng lưu trữ và
-            hiển thị bài cho học viên trong lớp của bạn, cho giáo viên bạn chia sẻ, và cho mọi người
-            nếu bạn đặt bài ở chế độ công khai, nhằm vận hành dịch vụ.
+            Khi đưa bài lên, bạn cho phép Reng lưu trữ và hiển thị bài cho học viên trong lớp của
+            bạn, cho giáo viên bạn chia sẻ, và cho mọi người nếu bạn đặt bài ở chế độ công khai,
+            nhằm vận hành dịch vụ.
           </li>
           <li>
             Câu trả lời và kết quả của học viên được dùng để chấm điểm, ôn tập và báo cáo cho giáo

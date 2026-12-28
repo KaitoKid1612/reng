@@ -54,11 +54,13 @@ export function GoogleSignIn({ nextPath, label, isInAppBrowser = false }: Google
   return (
     <div className="oauth-options">
       {isInAppBrowser && (
-        <p className="notice-panel">
-          Bạn đang mở Reng trong ứng dụng như Zalo hay Messenger, nơi Google thường không cho đăng
-          nhập. Để dùng nút Google, mở link bằng Chrome hoặc Safari (bấm dấu ⋯ rồi chọn mở bằng
-          trình duyệt); hoặc dùng email ngay bên dưới.
-        </p>
+        <div className="notice-panel">
+          <p>Google thường không cho đăng nhập trong Zalo hay Messenger. Chọn một cách:</p>
+          <ul className="text-points">
+            <li>Bấm dấu ⋯ rồi mở bằng Chrome hoặc Safari.</li>
+            <li>Dùng email ngay bên dưới.</li>
+          </ul>
+        </div>
       )}
       <form action={signInWithGoogle}>
         <input type="hidden" name="next" value={nextPath} />

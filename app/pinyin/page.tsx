@@ -28,9 +28,8 @@ export default function PinyinPage() {
         <div>
           <h1>Bảng pinyin</h1>
           <p>
-            Pinyin ghi cách đọc chữ Hán bằng chữ Latinh. Mỗi âm tiết gồm thanh mẫu (phụ âm đầu), vận
-            mẫu (phần vần) và thanh điệu. Cách so sánh với tiếng Việt dưới đây chỉ là gần đúng để
-            bắt đầu; hãy nghe giáo viên đọc mẫu.
+            Mỗi âm tiết gồm thanh mẫu (phụ âm đầu), vận mẫu (phần vần) và thanh điệu. So sánh với
+            tiếng Việt dưới đây chỉ gần đúng.
           </p>
         </div>
         <Link href="/pinyin/practice" className={buttonVariants()}>

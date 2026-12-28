@@ -347,19 +347,18 @@ export default async function AssignmentPage({ params }: AssignmentPageProps) {
                       Cần nghỉ giữa chừng: bấm Tạm dừng, đồng hồ dừng và câu hỏi được ẩn; Làm tiếp
                       thì chạy tiếp. Giờ đóng đề của lớp không dừng theo.
                     </li>
-                    <li>
-                      Phần nghe phát liền một mạch như phòng thi: mỗi câu một lần, vài giây chọn đáp
-                      án rồi tự sang câu sau, và không tạm dừng được, nên nghỉ trước khi sang phần
-                      này.
-                    </li>
+                    <li>Phần nghe phát liền một mạch, mỗi câu một lần, có vài giây chọn đáp án.</li>
+                    <li>Phần nghe không tạm dừng được: hãy nghỉ trước khi sang phần này.</li>
                   </ul>
                 </>
               ) : (
-                <p>
-                  {exam.timeLimitMinutes} phút, tính từ lúc bấm Bắt đầu thi; hết giờ tự nộp. Mỗi câu
-                  nghe chỉ phát một lần. Cần nghỉ giữa chừng thì bấm Tạm dừng: đồng hồ dừng tại chỗ,
-                  Làm tiếp thì chạy tiếp.
-                </p>
+                <ul className="exam-rules">
+                  <li>
+                    {exam.timeLimitMinutes} phút, tính từ lúc bấm Bắt đầu thi; hết giờ tự nộp.
+                  </li>
+                  <li>Mỗi câu nghe chỉ phát một lần.</li>
+                  <li>Cần nghỉ giữa chừng: bấm Tạm dừng, sau đó Làm tiếp để đồng hồ chạy tiếp.</li>
+                </ul>
               )}
               {structureGap && (
                 <p className="small">

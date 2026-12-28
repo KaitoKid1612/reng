@@ -138,10 +138,13 @@ export function PushSettings({ publicKey }: { publicKey: string }) {
       <p className="small muted">Mỗi máy và mỗi trình duyệt bật riêng.</p>
       {support === "checking" && <p className="small muted">Đang kiểm tra trình duyệt…</p>}
       {support === "install-first" && (
-        <p className="notice-panel">
-          Trên iPhone, iPad: mở Reng bằng Safari, bấm nút Chia sẻ rồi chọn Thêm vào MH chính. Mở
-          Reng từ biểu tượng mới trên màn hình chính và bật thông báo ở đây.
-        </p>
+        <div className="notice-panel">
+          <p>Trên iPhone, iPad:</p>
+          <ul className="text-points">
+            <li>Mở Reng bằng Safari, bấm Chia sẻ → Thêm vào MH chính.</li>
+            <li>Mở Reng từ biểu tượng mới rồi bật thông báo ở đây.</li>
+          </ul>
+        </div>
       )}
       {support === "unsupported" && (
         <p className="notice-panel">

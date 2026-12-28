@@ -447,8 +447,8 @@ export function AssignmentForm({
           )}
           {lesson.newerVersionNo && (
             <p className="notice-panel small">
-              Lớp đang dùng bản cũ của bài. Bản mới nhất có câu mới (ví dụ câu nghe vừa thêm) chỉ
-              hiện ở đây sau khi cập nhật lớp lên bản mới nhất ở mục Nội dung lớp phía trên.
+              Lớp đang dùng bản cũ của bài. Muốn chọn câu mới, cập nhật lớp lên bản mới nhất ở mục
+              Nội dung lớp trước.
             </p>
           )}
         </fieldset>
@@ -513,8 +513,8 @@ export function AssignmentForm({
             {mode === "test" && FEEDBACK_SUMMARIES[settings.feedbackPolicy]}.
           </p>
           <p>
-            Sau khi giao, câu hỏi, đáp án và điều kiện không đổi được; câu chữ và furigana của đề
-            vẫn sửa được ở Xem câu hỏi. Muốn đổi thêm, đóng bài rồi giao bài mới.
+            Sau khi giao, không đổi được câu hỏi và đáp án; câu chữ và furigana vẫn sửa được ở Xem
+            câu hỏi.
           </p>
           <div className="button-row">
             <Button onClick={handlePublish} disabled={isPending}>

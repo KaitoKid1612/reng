@@ -20,12 +20,19 @@ export default function SourcesPage() {
         ghép. Mỗi hệ có 104 mục. Trang hiện chưa nhập dữ liệu từ JMdict hoặc KANJIDIC2.
       </p>
       <h2>Kanji N5, N4 và N3</h2>
-      <p>
-        Danh sách chữ, âm Hán Việt, nghĩa tiếng Việt, âm On/Kun, từ ví dụ và mẹo nhớ ở trang{" "}
-        <Link href="/jlpt-kanji/n5">Kanji N5–N3</Link> do Reng biên soạn. JLPT không công bố danh
-        sách kanji từ năm 2010, nên đây là các chữ thường dạy cho mỗi cấp. Thẻ &quot;Đã ra đề&quot;
-        lấy từ phần chữ Hán của hai đề mẫu chính thức nêu ở mục Đề chính thức JLPT bên dưới.
-      </p>
+      <ul>
+        <li>
+          Danh sách chữ, nghĩa, cách đọc, từ ví dụ và mẹo nhớ ở trang{" "}
+          <Link href="/jlpt-kanji/n5">Kanji N5–N3</Link> do Reng biên soạn.
+        </li>
+        <li>
+          JLPT không công bố danh sách kanji từ năm 2010, nên đây là các chữ thường dạy cho mỗi cấp.
+        </li>
+        <li>
+          Thẻ &quot;Đã ra đề&quot; lấy từ phần chữ Hán của hai đề mẫu chính thức nêu ở mục Đề chính
+          thức JLPT bên dưới.
+        </li>
+      </ul>
       {/* KanjiVG's CC BY-SA 3.0 asks for credit and a link to its site wherever the data is used. */}
       <p>
         Thứ tự nét, hoạt hình nét viết, chữ mẫu và cách chấm nét trong ô tập viết, cùng các bộ của
@@ -45,13 +52,16 @@ export default function SourcesPage() {
         theo giấy phép CC BY-SA 3.0.
       </p>
       <h2>Từ vựng N4 và N3</h2>
-      <p>
-        Danh sách từ, nghĩa, âm Hán Việt, câu ví dụ, phương án luyện và mẹo ở trang{" "}
-        <Link href="/jlpt-vocab/n4">Từ vựng N4</Link> và{" "}
-        <Link href="/jlpt-vocab/n3">Từ vựng N3</Link> do Reng biên soạn; câu ví dụ không chép từ
-        sách hay đề. Thẻ &quot;Đã ra đề&quot; ghi những từ mà phần Từ vựng của hai đề mẫu chính thức
-        N4 đã hỏi.
-      </p>
+      <ul>
+        <li>
+          Nội dung trang <Link href="/jlpt-vocab/n4">Từ vựng N4</Link> và{" "}
+          <Link href="/jlpt-vocab/n3">Từ vựng N3</Link> do Reng biên soạn; câu ví dụ không chép từ
+          sách hay đề.
+        </li>
+        <li>
+          Thẻ &quot;Đã ra đề&quot; ghi những từ mà phần Từ vựng của hai đề mẫu chính thức N4 đã hỏi.
+        </li>
+      </ul>
       <h2>Chữ hiển thị</h2>
       <ul>
         <li>Tiếng Việt: Be Vietnam Pro.</li>
@@ -68,9 +78,7 @@ export default function SourcesPage() {
       <h2>Hình minh họa từ vựng</h2>
       <p>
         Icon cạnh từ vựng và hình ghép trong slide luyện tập là Fluent Emoji (kiểu Flat) của
-        Microsoft, dùng theo <a href="/icons/vocab/LICENSE.txt">giấy phép MIT</a>. Hình không chứa
-        chữ (hình ghép chỉ có số thứ tự); nghĩa tiếng Việt luôn hiển thị bên cạnh để không phụ thuộc
-        vào hình.
+        Microsoft, dùng theo <a href="/icons/vocab/LICENSE.txt">giấy phép MIT</a>.
       </p>
       <h2>Audio bảng chữ cái</h2>
       <p>

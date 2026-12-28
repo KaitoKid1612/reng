@@ -69,9 +69,9 @@ export function PinyinPractice({ words }: PinyinPracticeProps) {
         <h1>Luyện gõ pinyin</h1>
         <p>
           Mỗi phiên {PINYIN_SESSION_SIZE} từ thông dụng: nhìn chữ Hán và nghĩa, gõ pinyin có dấu
-          thanh. Không có dấu trên bàn phím thì gõ số thanh sau mỗi âm tiết: ni3 hao3 → nǐ hǎo, v
-          thay cho ü (nv3 → nǚ).
+          thanh.
         </p>
+        <p>Không gõ được dấu thì gõ số thanh: ni3 hao3 → nǐ hǎo; v thay cho ü: nv3 → nǚ.</p>
         <Button onClick={() => start(words)}>Bắt đầu luyện</Button>
       </div>
     );

@@ -4,6 +4,7 @@ import { AnswerText } from "@/components/classroom/answer-text";
 import { PassageDetails } from "@/components/classroom/passage-details";
 import { replayAudioOf } from "@/components/classroom/result-row";
 import { ReviewAudio } from "@/components/classroom/review-audio";
+import { TranscriptText } from "@/components/classroom/transcript-text";
 import { FuriganaText } from "@/components/lessons/japanese-text";
 import { buttonVariants } from "@/components/ui/button";
 import { PagedList } from "@/components/ui/paged-list";
@@ -176,7 +177,7 @@ export default async function MistakesPage({ searchParams }: MistakesPageProps) 
                                 <p className="transcript">
                                   <strong>Lời nghe: </strong>
                                   <span lang={entry.view.lang}>
-                                    <FuriganaText text={entry.transcript} />
+                                    <TranscriptText text={entry.transcript} />
                                   </span>
                                 </p>
                               )}

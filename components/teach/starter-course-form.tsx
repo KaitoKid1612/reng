@@ -38,8 +38,8 @@ export function StarterCourseForm({
     >
       <h3 id="starter-course-title">Thêm cả khoá từ bài mẫu</h3>
       <p className="small muted">
-        Reng tạo các bài còn thiếu từ mẫu, xuất bản rồi đưa cả khoá vào lớp theo đúng thứ tự. Bài
-        bạn đã tạo từ mẫu được dùng lại; bài đã có trong lớp giữ nguyên thứ tự và giờ mở.
+        Reng tạo và xuất bản các bài còn thiếu rồi đưa cả khoá vào lớp. Bài đã có trong lớp giữ
+        nguyên thứ tự và giờ mở.
       </p>
       <input type="hidden" name="classId" value={classId} />
       <div className="form-grid">

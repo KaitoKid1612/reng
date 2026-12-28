@@ -77,21 +77,20 @@ export default async function StarterRefreshPage({ params }: StarterRefreshPageP
         <section className="section-block" aria-labelledby="starter-refresh">
           <h2 id="starter-refresh">Thay bản nháp</h2>
           <p>
-            Bài này được tạo từ mẫu {refresh.starter.course}. Mẫu được bổ sung dần (hình từ vựng,
-            slide hình, câu luyện), nhưng bài đã tạo từ mẫu không tự cập nhật. Phần ghi Khác mẫu có
-            thể là nội dung mẫu mới, hoặc chỉnh sửa riêng của bạn.
+            Bài này được tạo từ mẫu {refresh.starter.course}. Phần ghi Khác mẫu có thể là nội dung
+            mẫu mới, hoặc chỉnh sửa riêng của bạn.
           </p>
-          <ul>
+          <ul className="text-points">
             <li>
-              Nội dung bản nháp được thay bằng mẫu mới nhất; tên, thứ tự và khóa học giữ nguyên.
+              <strong>Mất:</strong> chỉnh sửa riêng của bạn trong bản nháp.
             </li>
             <li>
-              Chỉnh sửa riêng của bạn trong bản nháp sẽ mất. Phiên bản đã xuất bản, lớp đang dùng và
-              bài đã giao không đổi.
+              <strong>Giữ nguyên:</strong> tên, thứ tự, khóa học, phiên bản đã xuất bản, lớp đang
+              dùng và bài đã giao.
             </li>
             <li>
-              Sau khi thay: xem lại, xuất bản, rồi bấm Cập nhật lên bản mới nhất ở mục Dùng bài
-              trong lớp khi muốn học viên thấy.
+              <strong>Để học viên thấy bản mới:</strong> xuất bản, rồi bấm Cập nhật lên bản mới nhất
+              ở mục Dùng bài trong lớp.
             </li>
           </ul>
           <StarterRefreshForm lessonId={refresh.lessonId} revision={refresh.revision} />

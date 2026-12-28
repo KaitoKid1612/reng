@@ -25,9 +25,8 @@ export default async function TeacherSignUpPage() {
     <div className="narrow-page">
       <h1>Đăng ký giáo viên</h1>
       <p>
-        Tạo tài khoản, xác nhận trách nhiệm nội dung rồi gửi yêu cầu giảng dạy; trong giai đoạn thử
-        nghiệm, quản trị viên mở quyền cho từng giáo viên. Nếu Reng gửi thư xác nhận, mở thư và bấm
-        liên kết trước.
+        Tạo tài khoản rồi gửi yêu cầu giảng dạy. Trong giai đoạn thử nghiệm, quản trị viên duyệt
+        từng giáo viên.
       </p>
       {isClassroomConfigured() ? (
         <>

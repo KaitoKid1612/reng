@@ -28,11 +28,11 @@ export function RemoveStudentButton({ classId, studentId }: RemoveStudentButtonP
     <form action={action} className="inline-form">
       <input type="hidden" name="classId" value={classId} />
       <input type="hidden" name="studentId" value={studentId} />
-      <p className="small">
-        Học viên sẽ không mở được bài học và bài tập của lớp, kể cả bài đang làm dở. Bài đã nộp
-        không bị xóa, nhưng học viên không còn trong bảng học viên và file CSV của lớp. Nếu còn mã
-        lớp, học viên vào lại được; muốn chặn thì đổi mã lớp.
-      </p>
+      <ul className="text-points small">
+        <li>Học viên không mở được bài của lớp nữa, kể cả bài đang làm dở.</li>
+        <li>Bài đã nộp không bị xóa, nhưng tên không còn trong bảng học viên và file CSV.</li>
+        <li>Còn mã lớp thì học viên vào lại được; muốn chặn thì đổi mã lớp.</li>
+      </ul>
       <div className="button-row">
         <Button type="submit" disabled={isPending}>
           Xác nhận xóa

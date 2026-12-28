@@ -17,11 +17,11 @@ export function WeeklyBoardForm({ classId, isOnBoard }: WeeklyBoardFormProps) {
   return (
     <form action={action} className="form-card" aria-labelledby="weekly-board-title">
       <h3 id="weekly-board-title">Bảng xếp hạng tuần</h3>
-      <p className="small muted">
-        Học viên của mọi lớp bạn bật mục này xếp hạng chung theo số câu đúng trong tuần (thứ Hai đến
-        Chủ nhật, mỗi bài tính lượt có điểm cao nhất). Bảng hiện ở trang Tiến độ với họ tên và điểm;
-        ai không muốn có thể tự ẩn mình ở trang Tài khoản.
-      </p>
+      <ul className="text-points small muted">
+        <li>Các lớp bạn bật mục này xếp hạng chung theo số câu đúng từ thứ Hai đến Chủ nhật.</li>
+        <li>Mỗi bài tính lượt có điểm cao nhất.</li>
+        <li>Học viên thấy họ tên và điểm của nhau ở trang Tiến độ, và tự ẩn mình được.</li>
+      </ul>
       <input type="hidden" name="classId" value={classId} />
       <label className="choice-label">
         <input type="checkbox" name="enabled" defaultChecked={isOnBoard} />
