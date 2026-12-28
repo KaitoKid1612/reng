@@ -5,6 +5,7 @@ Những thay đổi chính theo ngày, mới nhất ở trên. Báo cáo kiểm 
 ### 28/12/2026
 
 - **Giao diện gọn và rõ hơn:** số thứ tự nét không đè nhau; thanh tab báo còn tab bị che; thông báo bảng tuần và cảnh báo ở Luyện đề không lặp lại ([kết quả](testing/ui-check-2026-12-28.md)).
+- **Slide dễ đọc hơn:** giải thích mẫu câu chia từng ý, lựa chọn trắc nghiệm có số, nút Nghe to hơn, từ vựng thẳng lề; trên điện thoại dấu câu không rớt xuống một dòng riêng.
 
 ### 25/12/2026
 

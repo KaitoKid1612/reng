@@ -61,6 +61,9 @@
 .vocab-note {
   display: block;
 }
+.lesson-reader .audio-status {
+  justify-content: flex-start;
+}
 .lesson-reader h2[id] {
   scroll-margin-top: 24px;
 }
@@ -76,14 +79,15 @@
   .lesson-reader .vocabulary-list > li,
   .lesson-reader .vocabulary-list.has-pictures > li {
     grid-template-columns: minmax(0, 1fr) auto;
+    align-content: center;
     gap: 2px 12px;
     padding: 14px 0;
   }
   .lesson-reader .vocabulary-list.has-pictures > li {
-    grid-template-columns: 48px minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto auto;
   }
-  .lesson-reader .vocabulary-list > li > .vocab-picture-cell {
-    grid-column: 1;
+  .lesson-reader .vocabulary-list.has-pictures > li > .vocab-picture-cell {
+    grid-column: 2;
     grid-row: 1 / span 2;
   }
   .lesson-reader .vocabulary-list > li > div {
@@ -94,9 +98,6 @@
   }
   .lesson-reader .vocabulary-list > li > :is(div, span:not(.vocab-picture-cell)) {
     grid-column: 1;
-  }
-  .lesson-reader .vocabulary-list.has-pictures > li > :is(div, span:not(.vocab-picture-cell)) {
-    grid-column: 2;
   }
   .lesson-reader .vocabulary-list > li > .pronunciation-button {
     grid-column: -2;

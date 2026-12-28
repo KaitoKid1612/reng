@@ -1,12 +1,14 @@
 import Image from "next/image";
 
+import { GrammarExplain } from "@/components/lessons/grammar-explain";
 import { JapaneseText } from "@/components/lessons/japanese-text";
 import { PronunciationButton } from "@/components/lessons/pronunciation-button";
 import { SpeakerAvatar } from "@/components/lessons/speaker-avatar";
 import { VocabPicture } from "@/components/lessons/vocab-picture";
 import { SlideQuiz } from "@/components/slides/slide-quiz";
 import { dialogueSides } from "@/lib/characters";
-import { toPlainJapanese, toSpeechText } from "@/lib/japanese-text";
+import { explainPoints } from "@/lib/grammar-search";
+import { hasPhraseSpaces, toPlainJapanese, toSpeechText } from "@/lib/japanese-text";
 import { cn } from "@/lib/utils";
 
 import type { PublicLesson, PublicSlide } from "@/lib/lesson-schema";
@@ -132,19 +134,24 @@ function GrammarSlide({ slide, lesson }: SlideContentProps) {
   }
   const rows =
     2 * Math.ceil(lineUnits(grammar.pattern) / PATTERN_ROW_UNITS) +
-    Math.ceil(lineUnits(grammar.explain) / EXPLANATION_ROW_UNITS);
+    explainPoints(grammar.explain).reduce(
+      (total, point) => total + Math.ceil(lineUnits(point) / EXPLANATION_ROW_UNITS),
+      0,
+    );
   return (
     <div className="slide-grammar" data-size={rows > MAX_GRAMMAR_ROWS ? "compact" : undefined}>
       <h2>Mẫu câu</h2>
-      <p lang="ja" className="slide-japanese">
+      <p
+        lang="ja"
+        className="slide-japanese"
+        data-spaced={hasPhraseSpaces(grammar.pattern) || undefined}
+      >
         <JapaneseText text={grammar.pattern} />
       </p>
       <p className="slide-translation">
         <JapaneseText text={grammar.vi} />
       </p>
-      <p className="slide-explanation">
-        <JapaneseText text={grammar.explain} />
-      </p>
+      <GrammarExplain text={grammar.explain} className="slide-explanation" />
     </div>
   );
 }
@@ -175,7 +182,11 @@ function ExampleSlide({ slide, lesson, staticMode }: SlideContentProps) {
       <div className="slide-examples" data-size={size}>
         {grammar.examples.map((example, index) => (
           <div key={index}>
-            <p lang="ja" className="slide-japanese">
+            <p
+              lang="ja"
+              className="slide-japanese"
+              data-spaced={hasPhraseSpaces(example.jp) || undefined}
+            >
               <JapaneseText text={example.jp} />
             </p>
             <div className="slide-example-meaning">

@@ -70,6 +70,14 @@ export function toPlainJapanese(value: string) {
     .replace(FURIGANA, (_match, base: string) => base.trim());
 }
 
+// Beginner sentences are written with a space between phrases (わたしは 学生です。) and may only wrap
+// there; sentences without spaces wrap like ordinary Japanese.
+export function hasPhraseSpaces(value: string) {
+  return /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}ー、。] [\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}「（]/u.test(
+    toPlainJapanese(value),
+  );
+}
+
 // The written form and reading of every {漢字|かんじ} mark, in order.
 export function listFuriganaMarks(value: string) {
   return [...value.matchAll(FURIGANA)].map((match) => ({

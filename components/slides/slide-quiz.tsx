@@ -4,6 +4,7 @@ import { useState } from "react";
 
 import { FuriganaText } from "@/components/lessons/japanese-text";
 import { Button } from "@/components/ui/button";
+import { hasPhraseSpaces } from "@/lib/japanese-text";
 
 import type { PublicQuestion } from "@/lib/teaching-content";
 
@@ -62,7 +63,11 @@ export function SlideQuiz({ lesson, questionId, staticMode, lang = "ja" }: Slide
           <FuriganaText text={question.passage} />
         </p>
       )}
-      <p lang={lang} className="slide-japanese">
+      <p
+        lang={lang}
+        className="slide-japanese"
+        data-spaced={hasPhraseSpaces(question.prompt) || undefined}
+      >
         <FuriganaText text={question.prompt} />
       </p>
       {question.pieces && (
@@ -95,7 +100,7 @@ export function SlideQuiz({ lesson, questionId, staticMode, lang = "ja" }: Slide
       {question.options && (
         <ol className="slide-options">
           {question.options.map((option, index) => (
-            <li key={index} lang={lang}>
+            <li key={index} lang={lang} data-spaced={hasPhraseSpaces(option) || undefined}>
               <FuriganaText text={option} />
             </li>
           ))}

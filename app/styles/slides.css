@@ -179,6 +179,45 @@ body:has(.presenter-view) .site-footer {
   line-height: 1.8;
   max-width: 58ch;
 }
+/* A grammar slide: the meaning stands out from the notes, which run one sentence per line over the
+   whole width instead of one block. */
+.slide-grammar .slide-translation {
+  margin-bottom: 16px;
+  font-weight: 700;
+}
+.slide-grammar .slide-explanation {
+  max-width: none;
+  line-height: 1.6;
+}
+ul.slide-explanation {
+  margin: 0;
+  padding-left: 1.2em;
+  list-style: disc;
+}
+ul.slide-explanation > li::marker {
+  color: var(--brand-bell);
+}
+/* The site's button size nearly disappears on a shared 1280-pixel slide. */
+.slide-page .button {
+  gap: 10px;
+  font-size: 20px;
+}
+.slide-page .button svg {
+  width: 24px;
+  height: 24px;
+}
+/* Low enough to sit on a line of a full slide without pushing the rows apart. */
+.slide-page .pronunciation-button {
+  min-height: 40px;
+  padding: 2px 14px;
+}
+/* The button's own padding must not push it in from the text above it. */
+.slide-example-meaning .pronunciation-button {
+  margin-left: -14px;
+}
+.reveal[data-layout="portrait"] .slide-example-meaning .pronunciation-button {
+  margin-left: -28px;
+}
 .slide-title {
   text-align: center;
 }
@@ -206,9 +245,17 @@ body:has(.presenter-view) .site-footer {
 .slide-options {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px 40px;
+  gap: 14px 64px;
+  margin: 0 0 24px;
   padding-left: 48px;
-  font-size: 40px;
+  list-style: decimal;
+  font-size: 36px;
+  line-height: 1.4;
+}
+/* Numbered like the paper test, so the class can answer aloud by number. */
+.slide-options > li::marker {
+  color: var(--muted);
+  font-size: 0.8em;
 }
 /* Large slide text that wraps keeps a real last line instead of a scrap like 「ん。」 or one
    Vietnamese word; browsers without text-wrap simply break as before. */
@@ -217,13 +264,18 @@ body:has(.presenter-view) .site-footer {
 .slide-options > li {
   text-wrap: pretty;
 }
-/* Japanese on slides is written with a space between phrases, so it breaks there rather than
-   inside a word (痛／いです, ござ／いました); a phrase too long for the line may still break
-   anywhere, so nothing overflows. */
+/* Beginner Japanese is written with a space between phrases, so it breaks there rather than inside
+   a word (痛／いです, ござ／いました); a phrase too long for the line may still break anywhere, so
+   nothing overflows. Sentences without spaces break between phrases where the browser can tell
+   them apart, otherwise like ordinary Japanese: keep-all would push a lone 「。」 to the next line. */
 .slide-japanese,
 .slide-options > li {
-  word-break: keep-all;
+  word-break: auto-phrase;
   overflow-wrap: anywhere;
+}
+.slide-japanese[data-spaced],
+.slide-options > li[data-spaced] {
+  word-break: keep-all;
 }
 .quiz-feedback {
   border-left: 3px solid var(--correct);
@@ -464,6 +516,7 @@ body:has(.presenter-view) .site-footer {
   grid-template-areas:
     "word listen"
     "meaning meaning";
+  align-content: start;
   gap: 0 12px;
   margin-bottom: 0;
 }
@@ -529,11 +582,12 @@ body:has(.presenter-view) .site-footer {
   margin-bottom: 12px;
 }
 .slide-grammar[data-size="compact"] .slide-translation {
+  margin-bottom: 8px;
   font-size: 28px;
 }
 .slide-grammar[data-size="compact"] .slide-explanation {
   font-size: 26px;
-  line-height: 1.7;
+  line-height: 1.45;
 }
 .presenter-preview .slide-grammar[data-size="compact"] .slide-japanese {
   font-size: 26px;
@@ -607,7 +661,10 @@ rt {
   font-size: 20px;
 }
 .slide-page h2:has(+ .slide-dialogue-ja.is-compact),
-.slide-page h2:has(+ .slide-table[data-size="compact"]) {
+.slide-page h2:has(+ .slide-table[data-size="compact"]),
+.slide-page h2:has(+ .slide-vocabulary[data-size="compact"]),
+.slide-page h2:has(+ .slide-examples[data-size="dense"]),
+.slide-grammar[data-size] h2 {
   margin-bottom: 16px;
 }
 .slide-table {
@@ -705,9 +762,6 @@ rt {
 .reveal[data-layout="portrait"] .slide-match {
   grid-template-columns: minmax(0, 1fr);
 }
-.reveal[data-layout="portrait"] .slide-options {
-  padding-left: 0;
-}
 .reveal[data-layout="portrait"] .slide-vocabulary[data-size="compact"] > div > span:not([lang]) {
   font-size: 32px;
 }
@@ -751,11 +805,13 @@ rt {
 .reveal .slides > section[data-scroll]::after {
   content: "Kéo lên để xem tiếp ↓";
   position: sticky;
-  bottom: 0;
+  /* The slide's own bottom padding, or the text would show again below the hint. */
+  bottom: -32px;
   display: block;
   margin: 0 -28px;
   padding: 56px 0 8px;
   background: linear-gradient(transparent, var(--surface) 55%);
+  box-shadow: 0 40px 0 var(--surface);
   color: var(--muted);
   font-size: 26px;
   text-align: center;
@@ -766,6 +822,7 @@ rt {
 }
 /* Sideways the strip is short, so the hint takes less of it. */
 .reveal[data-layout="short"] .slides > section[data-scroll]::after {
+  bottom: -40px;
   padding: 32px 0 4px;
   font-size: 20px;
 }
