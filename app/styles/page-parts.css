@@ -281,12 +281,22 @@
   font-size: 15px;
 }
 @media (max-width: 600px) {
+  /* The bottom menu already stays on a phone's screen, so the tabs scroll away with the page. */
   .page-tabs-bar {
+    position: relative;
+    z-index: auto;
     margin-inline: -16px;
     padding-inline: 8px;
   }
   .page-tabs-bar a {
     padding-inline: 12px;
+  }
+  .page-tabs-panel .question-pick-actions {
+    top: 0;
+  }
+  .page-tabs-panel :is(h2, h3, section, details, li, div)[id],
+  .paged-list {
+    scroll-margin-top: 16px;
   }
   .paged-list-search {
     max-width: none;
