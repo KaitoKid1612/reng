@@ -192,6 +192,32 @@ test("daily practice publishes one assignment per class and Vietnam day, only wh
       2,
     );
 
+    // A set the teacher moved to the trash no longer holds its day: the next one takes its place in
+    // the run, and the trashed one stays in the trash.
+    const manage = (id: string, action: string) =>
+      db.query("select public.manage_assignment($1, $2, $3)", [TEACHER, id, action]);
+    const runOf = (date: string) =>
+      one<{ assignment_id: string }>(
+        "select assignment_id from public.daily_practice_runs where class_id = $1 and practice_date = $2",
+        [classRow.id, date],
+      );
+    const statusOf = async (id: string) =>
+      (await one<{ status: string }>("select status from public.assignments where id = $1", [id]))
+        .status;
+    await manage(first.id, "delete");
+    const again = await publish(tomorrow, ["q3"]);
+    assert.notEqual(again.id, first.id);
+    assert.equal((await runOf(tomorrow)).assignment_id, again.id);
+    assert.equal(await statusOf(first.id), "deleted");
+    assert.equal(await statusOf(again.id), "published");
+    assert.equal((await publish(tomorrow, ["q1"])).id, again.id, "the new set holds the day");
+    // Taking the old one back makes it an ordinary assignment; the day keeps its new set.
+    await manage(first.id, "restore");
+    assert.equal((await publish(tomorrow, ["q1"])).id, again.id);
+    // A closed set was given, so it still holds its day.
+    await manage(next.id, "close");
+    assert.equal((await publish(dayAfter, ["q1"])).id, next.id);
+
     await db.exec("reset role");
     await db.query("select set_config('request.jwt.claim.sub', $1, false)", [STUDENT]);
     await db.exec("set role authenticated");

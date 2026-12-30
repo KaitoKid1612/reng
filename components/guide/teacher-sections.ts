@@ -364,6 +364,7 @@ export const TEACHER_SECTIONS: readonly GuideSection[] = [
         points: [
           "Khoảng 6:00 sáng, hạn 23:59 cùng ngày. Nộp muộn vẫn được, tối đa 3 lượt.",
           "Muốn có bài ngay thì bấm **Giao bài hôm nay ngay**.",
+          "Giao nhầm thì xóa bài hôm nay, chỉnh lại số câu hay bài nguồn rồi bấm lại nút đó.",
           "Câu đổi mỗi ngày. Bài nguồn quá ít câu thì trang lớp sẽ cảnh báo.",
         ],
       },

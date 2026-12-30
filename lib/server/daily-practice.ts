@@ -177,8 +177,28 @@ export async function findDailyPracticeSource(
   return { status: "no_questions" };
 }
 
+async function describeExistingSet(assignmentId: string): Promise<DailyPracticeOutcome> {
+  const items = await selectRows(
+    createServiceClient()
+      .from("assignment_items")
+      .select("question_id")
+      .eq("assignment_id", assignmentId),
+    z.object({ question_id: z.string() }),
+  );
+  return { status: "exists", assignmentId, questionCount: items.length };
+}
+
+interface CreateDailyPracticeOptions {
+  // Give the day another set when the teacher has moved the first one to the trash.
+  replaceTrashed?: boolean;
+}
+
 // Shared by the morning job and the teacher's "today" button; the RPC makes both idempotent.
-async function createDailyPractice(classId: string, now: Date): Promise<DailyPracticeOutcome> {
+async function createDailyPractice(
+  classId: string,
+  now: Date,
+  { replaceTrashed = false }: CreateDailyPracticeOptions = {},
+): Promise<DailyPracticeOutcome> {
   const service = createServiceClient();
   const practiceDate = toVietnamDate(now);
   const classRow = await selectOptional(
@@ -199,25 +219,15 @@ async function createDailyPractice(classId: string, now: Date): Promise<DailyPra
   const existing = await selectOptional(
     service
       .from("daily_practice_runs")
-      .select("assignment_id")
+      .select("assignment_id, assignment:assignments!inner(status)")
       .eq("class_id", classId)
       .eq("practice_date", practiceDate)
       .maybeSingle(),
-    z.object({ assignment_id: z.uuid() }),
+    z.object({ assignment_id: z.uuid(), assignment: z.object({ status: z.string() }) }),
   );
-  if (existing) {
-    const existingItems = await selectRows(
-      service
-        .from("assignment_items")
-        .select("question_id")
-        .eq("assignment_id", existing.assignment_id),
-      z.object({ question_id: z.string() }),
-    );
-    return {
-      status: "exists",
-      assignmentId: existing.assignment_id,
-      questionCount: existingItems.length,
-    };
+  const isReplacing = replaceTrashed && existing?.assignment.status === "deleted";
+  if (existing && !isReplacing) {
+    return describeExistingSet(existing.assignment_id);
   }
   const source = await findDailyPracticeSource(classId, classRow.daily_practice_lesson_id, now);
   if (source.status !== "found") {
@@ -312,12 +322,17 @@ async function createDailyPractice(classId: string, now: Date): Promise<DailyPra
     },
     z.uuid(),
   );
+  // A database without migration 20261230044551 hands back the set in the trash: nothing was given.
+  if (assignmentId === existing?.assignment_id) {
+    return describeExistingSet(assignmentId);
+  }
   return { status: "created", assignmentId, questionCount: questionIds.length };
 }
 
+// Only the button replaces a set in the trash: the morning job leaves a day the teacher cleared.
 export async function createTodayPractice(teacherId: string, classId: string, now: Date) {
   await getTeacherClass(teacherId, classId);
-  return createDailyPractice(classId, now);
+  return createDailyPractice(classId, now, { replaceTrashed: true });
 }
 
 // The service error code (for example class_not_found for a suspended teacher) says what to fix.

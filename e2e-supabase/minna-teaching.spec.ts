@@ -44,6 +44,14 @@ async function teacherPage(browser: Browser) {
   return page;
 }
 
+async function runMorningJob(page: Page) {
+  const response = await page.request.get("/api/cron/daily-practice", {
+    headers: { Authorization: `Bearer ${process.env.E2E_CRON_SECRET}` },
+  });
+  expect(response.status()).toBe(200);
+  expect(await response.json()).toMatchObject({ failed: 0 });
+}
+
 // A full load each time: a hash-only jump right after a fragment step can lose the race with
 // the deck writing its own position back into the URL.
 async function openSlide(page: Page, position: number) {
@@ -161,15 +169,33 @@ test("the teacher opens a Japanese class, pins lesson 11 and assigns practice", 
   await expect(page.getByRole("heading", { name: DAILY_TITLE })).toBeVisible();
   await openTab(page, "Luyện tập hằng ngày");
   // The morning job reuses today's assignment instead of creating a second one.
-  const cron = await page.request.get("/api/cron/daily-practice", {
-    headers: { Authorization: `Bearer ${process.env.E2E_CRON_SECRET}` },
-  });
-  expect(cron.status()).toBe(200);
-  expect(await cron.json()).toMatchObject({ failed: 0 });
+  await runMorningJob(page);
   await today.click();
   await expect(page.getByText("Hôm nay lớp đã có bài luyện (7 câu).")).toBeVisible();
   await openTab(page, "Bài đã giao");
-  await expect(page.getByRole("heading", { name: DAILY_TITLE })).toHaveCount(1);
+  const dailySet = page.getByRole("heading", { name: DAILY_TITLE });
+  await expect(dailySet).toHaveCount(1);
+
+  // Once the teacher deletes today's set the job leaves the day alone, and the button gives another.
+  await page
+    .getByRole("listitem")
+    .filter({ has: dailySet })
+    .getByRole("button", { name: /^Sửa hoặc xóa/ })
+    .click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("button", { name: "Xóa bài", exact: true }).click();
+  await dialog.getByRole("button", { name: "Xác nhận xóa", exact: true }).click();
+  await expect(dailySet).toHaveCount(0);
+  await runMorningJob(page);
+  await page.reload();
+  await expect(page.getByText("Thùng rác (1)", { exact: true })).toBeVisible();
+  await expect(dailySet).toHaveCount(0);
+  await openTab(page, "Luyện tập hằng ngày");
+  await today.click();
+  await expect(page.getByText("Đã giao bài luyện hôm nay (7 câu)")).toBeVisible();
+  await openTab(page, "Bài đã giao");
+  await expect(dailySet).toHaveCount(1);
+  await expect(page.getByText("Thùng rác (1)", { exact: true })).toBeVisible();
   await page.context().close();
 });
 
