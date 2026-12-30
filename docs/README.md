@@ -94,6 +94,10 @@ Luồng soạn bài được chốt: giáo viên tự soạn theo mẫu, bắt �
 
 Mới nhất ở trên. Mỗi báo cáo ghi trạng thái lúc viết; phần "còn lại" của báo cáo cũ có thể đã được làm ở báo cáo sau.
 
+### 30/12/2026
+
+- Đề Reng N3 mở được trong lớp, bài hằng ngày không lấy câu của đề, giao lại bài hôm nay sau khi xóa: [đã sửa, kết quả](testing/exam-and-daily-fixes-2026-12-30.md).
+
 ### 28/12/2026
 
 - Rà giao diện bốn vai trò: [đã sửa, kết quả](testing/ui-check-2026-12-28.md).

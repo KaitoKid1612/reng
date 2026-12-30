@@ -700,7 +700,7 @@ Cùng cuốn sách với Đề 1 ở trên: file "BỘ ĐỀ 2" (đề 40 trang:
 - Mã câu `n3-rx-std-<dạng>-NN`: nửa đầu mỗi dạng thuộc đề 1, nửa sau đề 2; câu nghe 01–28 đề 1, 29–56 đề 2. Không trùng câu nào với 16 bài tuần, vì lớp N3 luyện hằng ngày từ câu của bài tuần.
 - Hai đề cố định `reng-n3-1`, `reng-n3-2` trong `content/jlpt/reng-exam-sets.json`. Bản in đề N3 ghi tiêu đề phần là 問題 như đề N3 thật; N5, N4 giữ もんだい.
 - Soạn: 5 agent (từ vựng, ngữ pháp, đọc hiểu, nghe đề 1, nghe đề 2), mỗi phần một agent khác soát.
-- Đưa vào lớp: `npm run audio:upload` trước khi đẩy code, rồi `npm run bank:sql -- --file content/review-banks/n3-jlpt-mock-standard.json --language ja-JP --class <mã lớp> --out n3-std.sql` (đọc lại, thêm `--commit`).
+- Đưa vào lớp: `npm run audio:upload` trước khi đẩy code, rồi `npm run bank:sql -- --file content/review-banks/n3-jlpt-mock-standard.json --language ja-JP --class <mã lớp> --out n3-std.sql` (đọc lại, thêm `--commit`). Từ 30/12/2026 lệnh này mới nhận file: ngân hàng trước đó chưa có slide nào. `tests/review-bank.test.ts` chạy cùng các bước kiểm tra của lệnh trên các ngân hàng trong repo, để lỗi kiểu này lộ ra trước khi nạp.
 - Kiểm tra: `tests/n3-jlpt-mock-bank.test.ts`, `tests/jlpt-exam-sets.test.ts`. `npm run audit:jlpt-bank` viết cho N4: với N3 nó báo nhầm chữ kanji N3 không furigana, lời dẫn 問題 và 7 câu nghe dùng chung lời hỏi chuẩn.
 
 ## Đề thi thử Reng cố định và bản in (23/11/2026)

@@ -136,7 +136,8 @@ Người dùng hỏi cách chấm, điểm liệt, phần nghe và cấu trúc �
     - Nộp phần hoặc nộp bài thì dừng ngay.
     - Đề không chia phần (ví dụ đề chỉ có phần nghe) giữ nút Nghe một lần ở từng câu.
   - **Đề không theo cấu trúc đề thật vẫn ra được nhưng ghi rõ.** Ví dụ đề ghép từ ngân hàng thiếu dạng câu (N5 25/20/20) hoặc đề còn thiếu câu (N4 07/2026: 70 câu). Form Thi thử JLPT, trang bắt đầu thi và phiếu điểm đều ghi "Đề này không theo đúng cấu trúc đề thật (65 câu, đề N5 thật có 67 câu), nên điểm /180 chỉ để tham khảo" (`describeJlptStructureGap`). Đề đúng cấu trúc hiện nay, hoặc đề cũ đủ phần nghe, không có dòng này.
-- **Tờ đề nghe như đề thật (01/12/2026):** câu nghe của đề Reng in "もんだいN　kばん" và lời hướng dẫn của もんだい ở câu đầu; câu hỏi và tình huống chỉ có trong bản ghi, như tờ đề thật. Câu mà bản ghi không đọc câu hỏi thì không vào đề ghép từ ngân hàng ([kiểm chứng](../testing/n4-difficulty-2026-12-01.md)).
+- **Tờ đề nghe như đề thật (01/12/2026):** câu nghe của đề Reng in "もんだいN　kばん" và lời hướng dẫn của もんだい ở câu đầu; câu hỏi và tình huống chỉ có trong bản ghi, như tờ đề thật. Câu mà bản ghi không đọc câu hỏi thì không vào đề ghép từ ngân hàng ([kiểm chứng](../testing/n4-difficulty-2026-12-01.md)). Câu 発話表現 của đề Reng N3 chỉ in lời hướng dẫn nên không thuộc loại này; trước 30/12/2026 chúng bị loại nhầm, làm lớp không mở được đề Reng N3 nào ([kiểm chứng](../testing/exam-and-daily-fixes-2026-12-30.md)).
+- **Đề không lẫn vào bài luyện hằng ngày (30/12/2026):** nguồn "Tự động" của bài hằng ngày bỏ qua đề thi, để học viên gặp câu của đề lần đầu khi thi ([BD](teaching-service.md)).
 - **Còn khác đề thật:** điểm là tỉ lệ câu đúng quy đổi. JLPT dùng điểm quy đổi theo độ khó từng câu (scaled score), nên đây chỉ là ước tính.
 
 ## Tạm dừng đề và nghe lại ở kết quả — 03/12/2026

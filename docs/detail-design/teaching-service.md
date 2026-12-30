@@ -246,7 +246,7 @@ Thiết kế sản phẩm ở [BD Luồng 7](../basic-design/teaching-service.md
 
 Mã nguồn:
 
-- `lib/server/daily-practice.ts`: `findDailyPracticeSource(classId, pinnedLessonId, now)` thử bài ghim khi đã mở (`orderDailySourceLessons` trong `lib/daily-practice.ts`), sau đó 20 bài mở mới nhất; dùng chung cho job sáng, nút "Giao bài hôm nay ngay" và trang lớp. `createDailyPractice` kiểm tra bài của ngày trước khi tìm nguồn, nên chạy lại hoặc bấm lần hai luôn trả bài đã có. Trang lớp chỉ tìm nguồn khi đang bật luyện hằng ngày. `components/teach/daily-practice-status.tsx` hiện trạng thái tự động/ghim/tạm dùng bài khác (`dailySourceState`) và cảnh báo khi `repeatsEveryDay(số câu, số câu/ngày)`. Form có ô "Lấy câu từ" liệt kê bài trong lớp (bài chưa mở có ghi chú).
+- `lib/server/daily-practice.ts`: `findDailyPracticeSource(classId, pinnedLessonId, now)` thử bài ghim khi đã mở (`orderDailySourceLessons` trong `lib/daily-practice.ts`), sau đó 20 bài mở mới nhất; dùng chung cho job sáng, nút "Giao bài hôm nay ngay" và trang lớp. `createDailyPractice` kiểm tra bài của ngày trước khi tìm nguồn, nên chạy lại hoặc bấm lần hai luôn trả bài đã có (trừ bài đã vào Thùng rác, [30/12/2026](#nguồn-tự-động-bỏ-đề-thi-giao-lại-bài-đã-xóa--30122026)). Trang lớp chỉ tìm nguồn khi đang bật luyện hằng ngày. `components/teach/daily-practice-status.tsx` hiện trạng thái tự động/ghim/tạm dùng bài khác (`dailySourceState`) và cảnh báo khi `repeatsEveryDay(số câu, số câu/ngày)`. Form có ô "Lấy câu từ" liệt kê bài trong lớp (bài chưa mở có ghi chú).
 - `lib/server/classes.ts`: `countsAsLearner` (lớp tự học hoặc không phải chủ lớp) dùng cho số học viên ở trang Giảng dạy; `createClass(..., isSelfStudy)` tạo lớp tự học với 1 chỗ, `join_enabled=false`. `lib/server/reports.ts` lọc chủ lớp khỏi danh sách, lượt nộp, lượt đang làm và số học viên đã rời; CSV và email tóm tắt dùng cùng báo cáo, email bỏ qua lớp tự học. Trang lớp tự học ẩn mã mời và ô sức chứa; trang Lớp của tôi ghi "Lớp tự học của bạn".
 - Nhật ký buổi dạy: `lib/class-sessions.ts` (schema form, chặn ngày sau hôm nay, đường dẫn `/lessons/[id]/slide?version=…#N`), `lib/server/class-sessions.ts` (kiểm tra chủ lớp bằng `getTeacherClass`, lấy phiên bản lớp đang ghim khi ghi, đọc 12 buổi gần nhất kèm tên/số phiên bản), Server Action `classSessionAction` (ghi/xóa), `components/teach/class-session-form.tsx`, `class-session-list.tsx`, `delete-session-button.tsx`.
 - Cập nhật từ mẫu: `findStarterForLesson` đọc `lessons.creation_fingerprint` (`starter:<id>`), `compareWithStarter` (`lib/starter-lessons.ts`) so từng phần vocab/grammar/slides/questions và danh sách hình (hình từ vựng, hình slide tiêu đề, slide hình) bằng `canonicalJson`, vì jsonb đổi thứ tự khóa; mẫu được đọc qua cùng schema nháp (`starterDraftFor`) nên bản vừa thay so bằng nhau. `loadLessonEditor` trả `differsFromStarter` để editor chỉ hiện link khi có khác biệt (lỗi đọc mẫu thì không hiện, editor vẫn mở). `loadStarterRefresh` và `replaceDraftWithStarter` (`lib/server/lessons.ts`) giữ metadata của giáo viên, ghi nội dung mẫu bằng cùng UPDATE có điều kiện revision như lưu nháp; trùng revision cũ trả conflict. Trang `app/teach/lessons/[id]/starter/page.tsx` với `refreshFromStarterAction` chuyển về editor sau khi thay; bản sao nháp trong trình duyệt dựa trên revision cũ bị bỏ khi editor mở lại.
@@ -696,7 +696,7 @@ Server lấy trạng thái đúng/sai của lượt nộp gần nhất mỗi bà
 
 ## Bài hằng ngày theo tiến độ của lớp — 16/12/2026
 
-- `followClassProgress(newestFirst, openLessons, reached)` (`lib/daily-practice.ts`): trong các bài dạy đang mở (`isCourseLesson`), xếp theo `order_no`, tìm bài xa nhất có trong `reached`; bỏ các bài dạy đứng sau nó (không có bài nào thì chỉ giữ bài dạy đầu tiên). Bài không phải bài dạy (ngân hàng ôn, đề) giữ nguyên vị trí.
+- `followClassProgress(newestFirst, openLessons, reached)` (`lib/daily-practice.ts`): trong các bài dạy đang mở (`isCourseLesson`), xếp theo `order_no`, tìm bài xa nhất có trong `reached`; bỏ các bài dạy đứng sau nó (không có bài nào thì chỉ giữ bài dạy đầu tiên). Ngân hàng ôn không phải bài dạy nên giữ nguyên vị trí; đề thi đã bị lọc trước đó từ [30/12/2026](#nguồn-tự-động-bỏ-đề-thi-giao-lại-bài-đã-xóa--30122026).
 - `findDailyPracticeSource` (`lib/server/daily-practice.ts`) đọc mọi bài của lớp bằng `listClassLessons` (trước đây truy vấn 20 bài mở mới nhất), xếp mới nhất trước theo `available_at` rồi `order_no`, lọc bằng `followClassProgress`, cắt `MAX_SOURCE_LESSONS`, rồi đặt bài ghim đang mở lên đầu như cũ. `listReachedLessonIds` lấy học viên đang trong lớp (`enrollments.left_at is null`), các bài họ có dòng `lesson_progress` (vị trí slide hoặc `read_completed_at`) và các bài trong `class_sessions` của lớp. Chủ lớp dạy không phải thành viên nên việc giáo viên xem slide không đẩy tiến độ.
 - Không có migration. Ngày 16/12/2026 chỉ hai lớp N3 trên production để Tự động; lớp Minna và lớp N4 ghim nguồn nên chỉ bị ảnh hưởng khi bài ghim không dùng được.
 
@@ -749,3 +749,22 @@ Server lấy trạng thái đúng/sai của lượt nộp gần nhất mỗi bà
 - Đọc `/api/me` hỏng không còn bị coi là khách: `accountAfterFailure` (`lib/account-refresh.ts`) giữ tài khoản đang biết. Chưa biết ai mà trình duyệt từng đăng nhập thì để ngỏ và `useAccountUnread` báo cho trang chủ; trình duyệt chưa từng đăng nhập thì là khách.
 - `HomeUnread` hiện lời báo và nút Thử lại, tự gọi lại ở sự kiện `online`. `useHomeAgenda` trả `{home, retry}`; đã có kế hoạch cũ thì vẫn giữ kế hoạch đó.
 - `describeJlptShortfall` (`lib/jlpt.ts`) dựng câu còn thiếu bao nhiêu điểm từ kết quả của `estimateJlptScore`.
+
+## Nguồn tự động bỏ đề thi, giao lại bài đã xóa — 30/12/2026
+
+Kết quả ở [báo cáo](../testing/exam-and-daily-fixes-2026-12-30.md).
+
+**Nguồn "Tự động" không lấy câu của đề thi**
+
+- `isMockExamLesson(firstQuestion)` (`lib/jlpt-exam-lessons.ts`) nhận ra bài là đề qua câu hỏi đầu tiên: tag `official:*` (đề có sẵn), `reng-exam:*` (đề Reng N4, N3), hoặc mã câu nằm trong đề Reng cố định (ngân hàng đề N5 soạn trước khi có tag). `tests/jlpt-exam-lessons.test.ts` chạy trên mọi đề, ngân hàng và bài mẫu trong repo.
+- `findMockExamVersionIds(versionIds)` (`lib/server/classes.ts`) chỉ đọc mã và tag của câu đầu trong `lesson_versions.content`, không tải cả đề.
+- `findDailyPracticeSource` lọc các bài đó khỏi danh sách tự động. Đề được chọn ở ô Lấy câu từ vẫn là nguồn. Không còn bài nào mà lớp có bài đang mở thì trả `only_exams`: trang lớp và nút Giao bài hôm nay ngay nói lớp chỉ có đề, job sáng tính là `skipped`.
+
+**Giao lại bài hôm nay sau khi xóa**
+
+- `daily_practice_runs` giữ một dòng mỗi lớp mỗi ngày. Dòng đó vẫn trỏ tới bài trong Thùng rác, nên trước đây bấm lại chỉ nhận "đã có bài" trong khi học viên không thấy gì.
+- Migration `20261230044551_replace_trashed_daily_set`: `publish_daily_practice` bỏ qua bài có `status = 'deleted'`, giao bài mới rồi đổi `assignment_id` của dòng đó (`service_role` được thêm quyền update đúng cột này). Bài cũ ở lại Thùng rác; khôi phục thì thành bài giao thường. Không sửa dữ liệu đã có.
+- `createDailyPractice(classId, now, { replaceTrashed })`: chỉ `createTodayPractice` (nút bấm) truyền `true`. Job sáng coi ngày đã xóa là đã xong.
+- Câu của bài mới chọn theo quy tắc cũ: chưa ai mở bài đã xóa và cài đặt không đổi thì gồm đúng các câu đó; đã có học viên mở thì tránh các câu đó.
+- Web và migration lên theo thứ tự nào cũng được. Web cũ không gọi hàm khi ngày đã có dòng; web mới gặp database chưa có migration thì nhận lại đúng bài trong Thùng rác và vẫn báo "đã có bài" như trước.
+- Test: `tests/daily-practice-migration.test.ts`, `e2e-supabase/minna-teaching.spec.ts` (xóa, job sáng không giao lại, bấm nút thì có bài mới), `e2e-supabase/exam-center.spec.ts` (nguồn tự động khi lớp có đề).

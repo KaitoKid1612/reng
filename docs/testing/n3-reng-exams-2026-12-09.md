@@ -23,4 +23,4 @@ Phạm vi: ngân hàng `content/review-banks/n3-jlpt-mock-standard.json` (204 c�
 ## Giao diện
 
 - Trang Luyện đề (giáo viên local) liệt kê **Đề thi thử Reng N3 số 1/2** trong nhóm N3; trang in `/exams/print/reng-n3-1` và `reng-n3-2` hiện đủ ba phần, 140 phút, không lỗi trang (Playwright 1280×900).
-- Chưa làm thử đề trực tuyến trong lớp; E2E đầy đủ chưa chạy.
+- Chưa làm thử đề trực tuyến trong lớp; E2E đầy đủ chưa chạy. Ngày 30/12/2026 làm thử thì phát hiện hai lỗi khiến lớp không mở được đề nào, [đã sửa](exam-and-daily-fixes-2026-12-30.md).

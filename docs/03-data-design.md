@@ -236,6 +236,7 @@ Tra cứu nhanh, cập nhật tới 25/11/2026; chi tiết ở dòng chú thích
 | `20261203090000_exam_pause` | `submissions.paused_at`, `paused_total`; `pause_attempt`, `resume_attempt`; `check_open_attempt` trả `paused` và tính giới hạn tại lúc dừng; `list_expired_attempts`, `submit_expired_attempt` không hết giờ lượt đang dừng; `guard_submission_change` cho `resume_attempt` dịch `started_at` ([DD](detail-design/phase-3.md#tạm-dừng-đề-và-nghe-lại-ở-kết-quả--03122026)) |
 | `20261207090000_jlpt_n3` | JLPT N3: `classes.daily_practice_format` nhận `jlpt-n3`; `daily_practice_size` và `set_daily_practice` 3–90; `publish_assignment` nhận 1–90 câu (bài hằng ngày đủ đề N3 là 84; web vẫn cho giáo viên chọn tối đa 70); `assignment_exams.level` và `publish_jlpt_mock_exam` nhận N3, đề thi thử 1–120 câu, điểm đạt N3 53% (95/180) ([BD](basic-design/n3-course.md)) |
 | `20261207090100_kanji_review_cards` | `record_review` cho lần chấm đầu tạo thẻ `kanji` như thẻ `vocab` ([BD](basic-design/kanji-practice.md#flashcard-và-lịch-ôn-kanji-theo-cấp--07122026)) |
+| `20261230044551_replace_trashed_daily_set` | `publish_daily_practice` không tính bài trong Thùng rác: giao bài mới cho ngày đó và đổi `daily_practice_runs.assignment_id`; không sửa dữ liệu đã có ([DD](detail-design/teaching-service.md#nguồn-tự-động-bỏ-đề-thi-giao-lại-bài-đã-xóa--30122026)) |
 
 ## Mở rộng dữ liệu dịch vụ
 

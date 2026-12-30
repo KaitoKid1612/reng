@@ -2,6 +2,12 @@
 
 Những thay đổi chính theo ngày, mới nhất ở trên. Báo cáo kiểm thử và rà soát đầy đủ ở [mục lục tài liệu](README.md#báo-cáo-kiểm-thử-và-rà-soát).
 
+### 30/12/2026
+
+- **Hai đề Reng N3 mở được trong lớp:** nạp được ngân hàng đề N3, thư viện đề có đủ đề số 1 và số 2, mỗi đề 102 câu, 140 phút ([kết quả](testing/exam-and-daily-fixes-2026-12-30.md)).
+- **Bài luyện hằng ngày không lấy câu của đề thi** khi để Tự động; muốn luyện bằng đề thì chọn đề ở ô Lấy câu từ. Lớp chỉ có đề thì trang lớp nói rõ.
+- **Xóa bài hôm nay rồi giao lại được:** bấm Giao bài hôm nay ngay là có bài mới. Cần migration `20261230044551_replace_trashed_daily_set`.
+
 ### 28/12/2026
 
 - **Giao diện gọn và rõ hơn:** số thứ tự nét không đè nhau; thanh tab báo còn tab bị che; thông báo bảng tuần và cảnh báo ở Luyện đề không lặp lại ([kết quả](testing/ui-check-2026-12-28.md)).

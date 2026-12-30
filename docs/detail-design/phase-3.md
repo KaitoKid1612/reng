@@ -373,6 +373,7 @@ Không đổi database. Kiểm chứng ở [báo cáo](../testing/jlpt-realism-2
   - `examBookletPrompts` (`lib/exam-listening.ts`) đổi prompt "課題理解｜…" của câu nghe Reng thành "もんだいN　kばん". Số k đếm theo もんだい trong đề. Câu đầu mỗi もんだい có lời hướng dẫn. Chỉ đổi khi `isListeningPromptSpoken` (`lib/jlpt-parts.ts`): 12 chữ đầu của câu hỏi (bỏ furigana, khoảng trắng) có trong lời thoại, hoặc là 即時応答.
   - `getStudentAssignment` áp dụng cho đề thi thử (`withExamBooklet`), `printedPrompt` của bản in cũng dùng quy tắc này.
   - `asksLikeJlptTest` loại câu nghe có prompt kiểu Reng mà lời thoại không đọc câu hỏi.
+    - Từ 30/12/2026 trừ câu 発話表現 chỉ in lời hướng dẫn (`printsOnlyInstruction`: phần sau "｜" kết thúc bằng 選んでください hoặc えらんでください): câu hỏi của phần này luôn là 何と言いますか và nằm trong bản ghi. Loại này có 8 câu của ngân hàng đề N3 (4 câu mỗi đề cố định, nên trước đó thư viện không có đề Reng N3 nào đủ câu) và 10 câu của bài tuần N3.
 
 ## Tạm dừng đề và nghe lại ở kết quả — 03/12/2026
 
