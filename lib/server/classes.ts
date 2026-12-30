@@ -5,6 +5,7 @@ import { randomInt } from "node:crypto";
 import { z } from "zod";
 
 import { subjectForLanguage } from "@/lib/class-settings";
+import { isMockExamLesson } from "@/lib/jlpt-exam-lessons";
 import { DAILY_FORMATS } from "@/lib/jlpt-parts";
 import { createJoinCode, isJoinCode } from "@/lib/join-code";
 import { compareLessons } from "@/lib/lesson-order";
@@ -15,6 +16,7 @@ import {
   selectEveryPageIn,
   selectOptional,
   selectRows,
+  selectRowsIn,
   ServiceError,
 } from "@/lib/server/supabase";
 import { lessonLanguage } from "@/lib/teaching-language";
@@ -435,6 +437,33 @@ export async function findListeningVersionIds(versionIds: readonly string[]) {
     );
   const [listen, dictation] = await Promise.all([byType("listen"), byType("dictation")]);
   return new Set([...listen, ...dictation].map((row) => row.id));
+}
+
+// Lesson versions that are mock exams, told from their first question alone: a class collects exams
+// over the months, and reading each one in full only to skip it would slow its page.
+export async function findMockExamVersionIds(versionIds: readonly string[]) {
+  const rows = await selectRowsIn(
+    versionIds,
+    (chunk) =>
+      createServiceClient()
+        .from("lesson_versions")
+        .select(
+          "id, question_id:content->questions->0->>id, question_tags:content->questions->0->tags",
+        )
+        .in("id", chunk),
+    z.object({
+      id: z.uuid(),
+      question_id: z.string().nullable(),
+      question_tags: z.array(z.string()).nullable(),
+    }),
+  );
+  return new Set(
+    rows
+      .filter(({ question_id: id, question_tags: tags }) =>
+        isMockExamLesson(id === null ? null : { id, tags: tags ?? [] }),
+      )
+      .map((row) => row.id),
+  );
 }
 
 export async function setClassLesson(

@@ -91,7 +91,7 @@ interface ProgressLesson {
 // Without a pin, daily sets follow the class's progress rather than the calendar: teaching lessons
 // after the furthest one a learner has started (slides opened or marked read) or the class has
 // taught are left out, even when open. A course opened all at once therefore starts at its first
-// lesson instead of its last. Banks and exams are not teaching lessons and always stay.
+// lesson instead of its last. Review banks are not teaching lessons and always stay.
 export function followClassProgress(
   newestFirst: readonly string[],
   openLessons: readonly ProgressLesson[],

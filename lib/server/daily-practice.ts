@@ -18,7 +18,7 @@ import {
 } from "@/lib/daily-practice";
 import { DAILY_FORMATS, dailyFormatLevel } from "@/lib/jlpt-parts";
 import { listAssignablePracticeQuestions } from "@/lib/server/assignments";
-import { getTeacherClass, listClassLessons } from "@/lib/server/classes";
+import { findMockExamVersionIds, getTeacherClass, listClassLessons } from "@/lib/server/classes";
 import {
   callRpc,
   createServiceClient,
@@ -34,13 +34,16 @@ import type { DailyFormat } from "@/lib/jlpt-parts";
 // How far back the morning job looks for an open lesson that has choice or fill questions.
 const MAX_SOURCE_LESSONS = 20;
 
+// only_exams: the open lessons are all mock exams, which daily practice takes only when picked.
+type NoDailySource = "no_lesson" | "only_exams" | "no_questions";
+
 export type DailyPracticeOutcome =
   | { status: "created" | "exists"; assignmentId: string; questionCount: number }
-  | { status: "disabled" | "no_lesson" | "no_questions" };
+  | { status: "disabled" | NoDailySource };
 
 export type DailyPracticeSource =
   | { status: "found"; lessonId: string; questions: AssignableQuestion[] }
-  | { status: "no_lesson" | "no_questions" };
+  | { status: NoDailySource };
 
 const classSchema = z.object({
   id: z.uuid(),
@@ -117,8 +120,9 @@ async function listReachedLessonIds(classId: string, lessonIds: readonly string[
 // The pinned lesson is used while it is open and has questions for daily sets. Otherwise the
 // newest open lesson with such questions keeps the daily habit going, because the newest lesson
 // may still be slides only; teaching lessons beyond the class's progress are skipped, so a
-// course opened all at once is practised in step with the learners. Listening questions join in
-// their share of the set.
+// course opened all at once is practised in step with the learners. Mock exams are skipped too:
+// learners should first meet their questions in the exam. Listening questions join in their share
+// of the set.
 export async function findDailyPracticeSource(
   classId: string,
   pinnedLessonId: string | null,
@@ -126,24 +130,30 @@ export async function findDailyPracticeSource(
 ): Promise<DailyPracticeSource> {
   const lessons = await listClassLessons(classId);
   const open = lessons.filter((lesson) => Date.parse(lesson.availableAt) <= now.getTime());
+  const [reached, examVersions] = await Promise.all([
+    listReachedLessonIds(
+      classId,
+      open.filter((lesson) => lesson.isCourseLesson).map((lesson) => lesson.lessonId),
+    ),
+    findMockExamVersionIds(
+      open.filter((lesson) => !lesson.isCourseLesson).map((lesson) => lesson.versionId),
+    ),
+  ]);
   const newestFirst = open
+    .filter((lesson) => !examVersions.has(lesson.versionId))
     .toSorted(
       (first, second) =>
         Date.parse(second.availableAt) - Date.parse(first.availableAt) ||
         second.orderNo - first.orderNo,
     )
     .map((lesson) => lesson.lessonId);
-  const reached = await listReachedLessonIds(
-    classId,
-    open.filter((lesson) => lesson.isCourseLesson).map((lesson) => lesson.lessonId),
-  );
   const isPinnedOpen = open.some((lesson) => lesson.lessonId === pinnedLessonId);
   const candidates = orderDailySourceLessons(
     followClassProgress(newestFirst, open, reached).slice(0, MAX_SOURCE_LESSONS),
     isPinnedOpen ? pinnedLessonId : null,
   );
   if (!candidates.length) {
-    return { status: "no_lesson" };
+    return { status: open.length ? "only_exams" : "no_lesson" };
   }
   const openUnits = openN3UnitTags(lessons, now);
   for (const lessonId of candidates) {

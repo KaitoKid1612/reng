@@ -5,6 +5,8 @@ interface DailyPracticeStatusProps {
   pinnedLessonId: string | null;
   pinnedTitle: string | null;
   source: { lessonId: string; title: string; questionCount: number } | null;
+  // Every open lesson is a mock exam, which only gives daily practice when picked.
+  hasOnlyExams: boolean;
 }
 
 export function DailyPracticeStatus({
@@ -12,12 +14,14 @@ export function DailyPracticeStatus({
   pinnedLessonId,
   pinnedTitle,
   source,
+  hasOnlyExams,
 }: DailyPracticeStatusProps) {
   if (!source) {
     return (
       <p className="notice-panel" role="status">
-        Lớp chưa có bài đang mở có câu luyện tự chấm, nên Reng chưa giao được bài luyện. Thêm bài có
-        câu hỏi vào lớp trước.
+        {hasOnlyExams
+          ? "Lớp chỉ có đề thi đang mở, nên Reng chưa giao bài luyện. Thêm bài học, hoặc chọn một đề ở ô Lấy câu từ."
+          : "Lớp chưa có bài đang mở có câu luyện tự chấm, nên Reng chưa giao được bài luyện. Thêm bài có câu hỏi vào lớp trước."}
       </p>
     );
   }

@@ -2,6 +2,8 @@ import { readFile } from "node:fs/promises";
 
 import { expect, test } from "@playwright/test";
 
+import { toVietnamInput } from "../lib/vietnam-time";
+
 import {
   RUN_ID,
   TEACHER,
@@ -261,6 +263,50 @@ test("a class with Reng's N3 bank opens both fixed N3 exams from its library", a
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Đề thi thử Reng N3 số 2");
   await expect(page.getByText(/102 câu/).first()).toBeVisible();
   await expect(page.getByRole("button", { name: "Bắt đầu thi" })).toBeVisible();
+});
+
+test("daily practice takes its questions from lessons, and from a mock exam only when picked", async ({
+  page,
+}) => {
+  const bankId = `${BANK_ID}-daily`;
+  await publishBank(bankId);
+  await signIn(page, TEACHER.email, TEACHER.password, "/teach/classes");
+  const classId = await createClassWithBank(page, `Luyện ngày N5 ${RUN_ID}`, bankId);
+  const status = page.locator(".daily-practice-status");
+  const source = page.getByLabel("Lấy câu từ");
+  const save = page.getByRole("button", { name: "Lưu", exact: true });
+  const today = page.getByRole("button", { name: "Giao bài hôm nay ngay", exact: true });
+
+  // Learners should first meet an exam's questions in the exam, so a class with nothing else gets
+  // no daily set and says why.
+  await page.goto(`/teach/classes/${classId}`);
+  await openTab(page, "Luyện tập hằng ngày");
+  await page.getByLabel("Mỗi ngày tự giao").selectOption("20");
+  await save.click();
+  await expect(status).toContainText("Lớp chỉ có đề thi đang mở, nên Reng chưa giao bài luyện.");
+  await today.click();
+  await expect(page.getByText(/^Lớp chỉ có đề thi đang mở\. Thêm bài học/)).toBeVisible();
+
+  // A lesson older than the exam is the source as soon as the class has one.
+  await page.goto(`/teach/classes/${classId}/assign`);
+  await openTab(page, "Nội dung lớp");
+  await page.locator("#class-lesson").selectOption("lesson-01");
+  await page
+    .getByLabel(/^Mở cho học viên từ/)
+    .fill(toVietnamInput(new Date(Date.now() - 86_400_000).toISOString()));
+  await page.getByRole("button", { name: "Lưu vào lớp", exact: true }).click();
+  await expect(page.getByText("Đã cập nhật nội dung lớp.")).toBeVisible();
+  await page.goto(`/teach/classes/${classId}`);
+  await openTab(page, "Luyện tập hằng ngày");
+  await expect(status).toContainText(
+    "Đang lấy câu tự động theo tiến độ của lớp: “Làm quen và chào hỏi”",
+  );
+
+  // The teacher may still practise with the exam by picking it.
+  await source.selectOption(bankId);
+  await today.click();
+  await expect(page.getByText("Đã giao bài luyện hôm nay (20 câu)")).toBeVisible();
+  await expect(status).toContainText(`Đang lấy câu từ “Đề Reng N5 ${RUN_ID}”`);
 });
 
 test("a class owner adds a whole JLPT test that ships with Reng and opens it, without a script", async ({

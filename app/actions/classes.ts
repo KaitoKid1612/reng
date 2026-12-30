@@ -413,6 +413,7 @@ const dailyFormatSchema = z.enum(DAILY_FORMATS);
 const TODAY_ERRORS = {
   disabled: "Chọn số câu và bấm Lưu trước khi giao bài hôm nay.",
   no_lesson: "Lớp chưa có bài học nào đang mở. Thêm bài vào lớp trước.",
+  only_exams: "Lớp chỉ có đề thi đang mở. Thêm bài học, hoặc chọn một đề ở ô Lấy câu từ.",
   no_questions: "Các bài đang mở của lớp chưa có câu luyện tự chấm.",
 } as const;
 

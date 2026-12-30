@@ -299,6 +299,7 @@ export default async function ClassReportPage({ params, searchParams }: ClassRep
                         }
                       : null
                   }
+                  hasOnlyExams={dailySource.status === "only_exams"}
                 />
                 {dailyLevel && jlptCoverage && (
                   <DailyJlptCoverage level={dailyLevel} rows={jlptCoverage} />

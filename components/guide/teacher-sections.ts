@@ -356,6 +356,7 @@ export const TEACHER_SECTIONS: readonly GuideSection[] = [
         points: [
           "Trong trang lớp, mở mục **Luyện tập hằng ngày**, chọn số câu (5–70) và bài ở ô **Lấy câu từ**, bấm **Lưu**.",
           "Để **Tự động** thì Reng lấy câu theo bài xa nhất học viên đã học hoặc lớp đã dạy tới.",
+          "Tự động không lấy câu của đề thi. Muốn luyện bằng đề thì chọn đề ở ô **Lấy câu từ**.",
         ],
       },
       {
