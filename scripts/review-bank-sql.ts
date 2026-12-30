@@ -2,12 +2,9 @@ import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { parseArgs } from "node:util";
 
-import { parseAssignableQuestion } from "../lib/assignment";
 import { BUNDLED_LISTENING_AUDIO } from "../lib/bundled-listening";
-import { findFuriganaProblems } from "../lib/lesson-draft";
-import { lessonDraftSchema } from "../lib/lesson-schema";
 import { buildBankPublishSql } from "../lib/review-bank-sql";
-import { BANK_LANGUAGES, findBankLanguageProblems } from "../lib/review-bank";
+import { BANK_LANGUAGES, parseReviewBank } from "../lib/review-bank";
 
 // Writes one SQL transaction (lib/review-bank-sql.ts) that publishes a review bank as the next
 // version of its lesson and moves the owner's classes that use the bank to that version. Audio of
@@ -37,23 +34,7 @@ async function main() {
   if (!language) {
     throw new Error(`--language must be one of ${BANK_LANGUAGES.join(", ")}.`);
   }
-  const bank = lessonDraftSchema.parse(JSON.parse(await readFile(resolve(values.file), "utf8")));
-  // Learners see furigana as written, so a broken mark or one that shows the answer stops here.
-  const furiganaProblems = findFuriganaProblems(bank.content.questions);
-  if (furiganaProblems.length) {
-    throw new Error(
-      `Furigana needs fixing:\n${furiganaProblems
-        .slice(0, 10)
-        .map((problem) => problem.message)
-        .join("\n")}`,
-    );
-  }
-  const problems = findBankLanguageProblems(bank.content, language);
-  if (problems.length) {
-    throw new Error(`The bank does not fit ${language}:\n${problems.slice(0, 10).join("\n")}`);
-  }
-  // A question the classroom cannot assign would stay out of every daily set.
-  bank.content.questions.forEach((question) => parseAssignableQuestion(question));
+  const bank = parseReviewBank(JSON.parse(await readFile(resolve(values.file), "utf8")), language);
   const lessonId = values.lesson ?? bank.id;
   // The editor refuses to publish a later version while any audio hash is unregistered.
   const audioHashes = [

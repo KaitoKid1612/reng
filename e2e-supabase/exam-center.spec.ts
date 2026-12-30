@@ -12,31 +12,53 @@ import {
   signIn,
 } from "./support";
 
-const BANK_ID = `n5-mock-${RUN_ID}`;
-const BANK_TITLE = `Đề Reng N5 ${RUN_ID}`;
+import type { Page } from "@playwright/test";
 
-// The repo's N5 mock bank (written in the test's parts, with bundled MP3s) becomes a lesson of the
-// E2E teacher, published through the same database function as the editor.
-async function publishBank(lessonId = BANK_ID) {
+const BANK_ID = `n5-mock-${RUN_ID}`;
+const BANK_FILES = {
+  n5: "content/review-banks/n5-jlpt-mock.json",
+  n3: "content/review-banks/n3-jlpt-mock-standard.json",
+};
+
+// One of the repo's mock banks (written in the test's parts, with bundled MP3s) becomes a lesson of
+// the E2E teacher, published through the same database function as the editor.
+async function publishBank(lessonId = BANK_ID, level: keyof typeof BANK_FILES = "n5") {
   const teacherId = await findUserId(TEACHER.email);
   if (!teacherId) {
     throw new Error("The E2E teacher is missing.");
   }
-  const bank = JSON.parse(await readFile("content/review-banks/n5-jlpt-mock.json", "utf8"));
+  const label = level.toUpperCase();
+  const bank = JSON.parse(await readFile(BANK_FILES[level], "utf8"));
   const published = await adminClient().rpc("publish_lesson", {
     p_lesson_id: lessonId,
     p_owner_id: teacherId,
     p_expected_revision: 0,
-    p_title: BANK_TITLE,
-    p_title_ja: "N5",
-    p_summary: "Đề Reng N5",
+    p_title: `Đề Reng ${label} ${RUN_ID}`,
+    p_title_ja: label,
+    p_summary: `Đề Reng ${label}`,
     p_order_no: 951,
-    p_course_id: "n5",
+    p_course_id: level,
     p_content: bank.content,
   });
   if (published.error) {
     throw published.error;
   }
+}
+
+// A self-study class of the signed-in teacher whose only lesson is the bank; the page ends on the
+// class's assign page.
+async function createClassWithBank(page: Page, className: string, bankId: string) {
+  await page.goto("/teach/classes");
+  await page.getByLabel("Tên lớp", { exact: true }).fill(className);
+  await page.getByLabel(/Lớp tự học của tôi/).check();
+  await page.getByRole("button", { name: "Tạo lớp", exact: true }).click();
+  await page.waitForURL(/\/teach\/classes\/[0-9a-f-]{36}$/);
+  const classId = page.url().split("/").at(-1) ?? "";
+  await page.goto(`/teach/classes/${classId}/assign`);
+  await page.locator("#class-lesson").selectOption(bankId);
+  await page.getByRole("button", { name: "Lưu vào lớp", exact: true }).click();
+  await expect(page.getByText("Đã cập nhật nội dung lớp.")).toBeVisible();
+  return classId;
 }
 
 test("a self-study learner opens Reng's N5 exams from the library and starts one", async ({
@@ -45,16 +67,7 @@ test("a self-study learner opens Reng's N5 exams from the library and starts one
   await publishBank();
   await signIn(page, TEACHER.email, TEACHER.password, "/teach/classes");
   const className = `Tự ôn N5 ${RUN_ID}`;
-  await page.getByLabel("Tên lớp", { exact: true }).fill(className);
-  await page.getByLabel(/Lớp tự học của tôi/).check();
-  await page.getByRole("button", { name: "Tạo lớp", exact: true }).click();
-  await page.waitForURL(/\/teach\/classes\/[0-9a-f-]{36}$/);
-  const classId = page.url().split("/").at(-1) ?? "";
-
-  await page.goto(`/teach/classes/${classId}/assign`);
-  await page.locator("#class-lesson").selectOption(BANK_ID);
-  await page.getByRole("button", { name: "Lưu vào lớp", exact: true }).click();
-  await expect(page.getByText("Đã cập nhật nội dung lớp.")).toBeVisible();
+  const classId = await createClassWithBank(page, className, BANK_ID);
   // The exam form previews the real N5 test for a bank written in its parts.
   await openTab(page, "Thi thử JLPT");
   const form = page.locator("section", {
@@ -118,15 +131,7 @@ test("a class owner opens the fixed Reng exam once and prints its booklets; a le
   await publishBank(bankId);
   await signIn(page, TEACHER.email, TEACHER.password, "/teach/classes");
   const className = `Đề cố định N5 ${RUN_ID}`;
-  await page.getByLabel("Tên lớp", { exact: true }).fill(className);
-  await page.getByLabel(/Lớp tự học của tôi/).check();
-  await page.getByRole("button", { name: "Tạo lớp", exact: true }).click();
-  await page.waitForURL(/\/teach\/classes\/[0-9a-f-]{36}$/);
-  const classId = page.url().split("/").at(-1) ?? "";
-  await page.goto(`/teach/classes/${classId}/assign`);
-  await page.locator("#class-lesson").selectOption(bankId);
-  await page.getByRole("button", { name: "Lưu vào lớp", exact: true }).click();
-  await expect(page.getByText("Đã cập nhật nội dung lớp.")).toBeVisible();
+  const classId = await createClassWithBank(page, className, bankId);
 
   await page.goto(`/exams?class=${classId}`, { timeout: 60_000 });
   const section = page.locator("section", { has: page.getByRole("heading", { name: className }) });
@@ -189,15 +194,7 @@ test("a self-study learner takes an exam part by part, then takes it again as a 
   await publishBank(bankId);
   await signIn(page, TEACHER.email, TEACHER.password, "/teach/classes");
   const className = `Làm lại N5 ${RUN_ID}`;
-  await page.getByLabel("Tên lớp", { exact: true }).fill(className);
-  await page.getByLabel(/Lớp tự học của tôi/).check();
-  await page.getByRole("button", { name: "Tạo lớp", exact: true }).click();
-  await page.waitForURL(/\/teach\/classes\/[0-9a-f-]{36}$/);
-  const classId = page.url().split("/").at(-1) ?? "";
-  await page.goto(`/teach/classes/${classId}/assign`);
-  await page.locator("#class-lesson").selectOption(bankId);
-  await page.getByRole("button", { name: "Lưu vào lớp", exact: true }).click();
-  await expect(page.getByText("Đã cập nhật nội dung lớp.")).toBeVisible();
+  const classId = await createClassWithBank(page, className, bankId);
 
   await page.goto(`/exams?class=${classId}`, { timeout: 60_000 });
   const section = page.locator("section", { has: page.getByRole("heading", { name: className }) });
@@ -238,6 +235,32 @@ test("a self-study learner takes an exam part by part, then takes it again as a 
   await expect(original.getByRole("button", { name: "Mở lại" })).toBeVisible();
   // A retake is not a new exam from the bank: the bank still offers its second exam next.
   await expect(bank).toContainText("Đề Reng N5 số 2");
+});
+
+test("a class with Reng's N3 bank opens both fixed N3 exams from its library", async ({ page }) => {
+  const bankId = `n3-mock-${RUN_ID}`;
+  await publishBank(bankId, "n3");
+  await signIn(page, TEACHER.email, TEACHER.password, "/teach/classes");
+  const className = `Đề cố định N3 ${RUN_ID}`;
+  const classId = await createClassWithBank(page, className, bankId);
+  const section = page.locator("section", { has: page.getByRole("heading", { name: className }) });
+  for (const title of ["Đề thi thử Reng N3 số 1", "Đề thi thử Reng N3 số 2"]) {
+    await page.goto(`/exams?class=${classId}`, { timeout: 60_000 });
+    await section
+      .locator(".exam-library-row", { hasText: title })
+      .getByRole("button", { name: "Mở đề này" })
+      .click();
+    await page.waitForURL(/\/exams\?.*(opened|error)=/, { timeout: 60_000 });
+    expect(new URL(page.url()).searchParams.get("error")).toBeNull();
+    await expect(section.locator(".exam-row", { hasText: title })).toContainText("140 phút");
+  }
+  await section
+    .locator(".exam-row", { hasText: "Đề thi thử Reng N3 số 2" })
+    .getByRole("link", { name: "Làm đề" })
+    .click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Đề thi thử Reng N3 số 2");
+  await expect(page.getByText(/102 câu/).first()).toBeVisible();
+  await expect(page.getByRole("button", { name: "Bắt đầu thi" })).toBeVisible();
 });
 
 test("a class owner adds a whole JLPT test that ships with Reng and opens it, without a script", async ({

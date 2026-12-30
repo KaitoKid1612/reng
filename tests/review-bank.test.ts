@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readdir, readFile } from "node:fs/promises";
 import { test } from "node:test";
 
 import rawN4Bank from "../content/review-banks/n4-comprehensive.json";
@@ -11,7 +12,7 @@ import {
 import { selectBalancedDailyQuestions } from "../lib/daily-practice";
 import { gradeQuestion } from "../lib/grading/grade";
 import { lessonContentSchema, lessonDraftSchema } from "../lib/lesson-schema";
-import { findBankLanguageProblems } from "../lib/review-bank";
+import { findBankLanguageProblems, parseReviewBank } from "../lib/review-bank";
 
 // A small Chinese bank in the same JSON shape as the Japanese one: the formats work for both.
 const chineseBank = lessonContentSchema.parse({
@@ -100,4 +101,17 @@ test("a bank must match the language it is imported for", () => {
   assert.ok(asChinese.some((problem) => problem.includes("vocab empty")));
   // Chinese questions do not belong in a Japanese bank.
   assert.equal(findBankLanguageProblems(chineseBank, "ja-JP").length, chineseBank.questions.length);
+});
+
+// Merged into the N4 bank on 02/11/2026: a list of questions, not a lesson bank:sql loads.
+const SOURCE_FILES = ["n4-minna-1-28-supplement.json"];
+
+test("every review bank in the repo loads with bank:sql", async () => {
+  const folder = "content/review-banks";
+  const files = (await readdir(folder)).filter((file) => !SOURCE_FILES.includes(file));
+  assert.ok(files.length >= 10);
+  for (const file of files) {
+    const bank: unknown = JSON.parse(await readFile(`${folder}/${file}`, "utf8"));
+    assert.doesNotThrow(() => parseReviewBank(bank, "ja-JP"), file);
+  }
 });

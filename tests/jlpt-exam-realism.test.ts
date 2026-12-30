@@ -40,6 +40,28 @@ test("発話表現 and 即時応答 questions that print their replies stay out 
   assert.equal(asksLikeJlptTest({ type: "choice", tags: ["kanji-reading"], options: ["a"] }), true);
 });
 
+test("a 発話表現 that prints only how to answer takes its question from the clip", () => {
+  const question = {
+    type: "listen",
+    tags: ["jlpt:n3", "listening-utterance"],
+    options: ["1", "2", "3"],
+    prompt:
+      "発話表現｜説明を聞いて、男の人が何と言うか、最もよいものを１から３の中から一つえらんでください。",
+    transcript: "ナレーター：男の人は先に帰ります。何と言いますか。男：１、お先に失礼します。",
+  };
+  assert.equal(asksLikeJlptTest(question), true);
+  // A printed situation the clip never tells still keeps the question out.
+  const untold = { ...question, prompt: "発話表現｜店でシャツを着てみたいです。何と言いますか。" };
+  assert.equal(asksLikeJlptTest(untold), false);
+  // Elsewhere the question differs each time, so an instruction alone asks nothing.
+  const unasked = {
+    ...question,
+    tags: ["jlpt:n3", "listening-task"],
+    prompt: "課題理解｜話を聞いて、最もよいものを一つえらんでください。",
+  };
+  assert.equal(asksLikeJlptTest(unasked), false);
+});
+
 test("the N4 daily bank still fills a real-size exam without its printed-reply questions", async () => {
   const bank = await readBank("content/review-banks/n4-daily-with-listening.json");
   // Ten 発話表現/即時応答 questions print their replies, and the ten older clips n4-mock-01…10

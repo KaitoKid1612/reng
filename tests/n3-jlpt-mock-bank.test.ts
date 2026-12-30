@@ -3,9 +3,10 @@ import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 
-import { describeExamSource, examTitleFor } from "@/lib/exam-library";
+import { describeExamSource, describeFixedExamSources, examTitleFor } from "@/lib/exam-library";
 import { composeJlptExam } from "@/lib/jlpt";
-import { jlptPartOf } from "@/lib/jlpt-parts";
+import { fixedRengExamSets } from "@/lib/jlpt-exam-sets";
+import { asksLikeJlptTest, jlptPartOf } from "@/lib/jlpt-parts";
 import { questionSchema } from "@/lib/lesson-schema";
 
 interface BankQuestion {
@@ -53,6 +54,36 @@ test("the N3 standard bank makes two whole N3 tests that share no question", asy
   const uses = first.questionIds.map((questionId) => ({ questionId, practiceDate: "2026-12-09" }));
   const second = composeJlptExam(candidates(bank), uses, "N3", "standard:2");
   assert.equal(second.questionIds.filter((id) => first.questionIds.includes(id)).length, 0);
+});
+
+test("a class that pins the N3 bank finds both fixed N3 exams in its library", async () => {
+  const bank = await loadQuestions("content/review-banks/n3-jlpt-mock-standard.json");
+  // The library reads a bank through this filter (listVersionExamQuestions), so one part it drops
+  // leaves the class without any N3 exam: the eight 発話表現 did until 30/12/2026.
+  const taken = bank.filter(asksLikeJlptTest);
+  assert.deepEqual(
+    bank.filter((question) => !taken.includes(question)).map((question) => question.id),
+    [],
+  );
+  const source = describeExamSource("bank", "", candidates(taken));
+  assert.ok(source?.kind === "bank");
+  assert.equal(source.totalExams, 2);
+  const fixed = describeFixedExamSources(
+    "bank",
+    "",
+    new Set(taken.map((question) => question.id)),
+    fixedRengExamSets(),
+  );
+  assert.deepEqual(
+    fixed.map((exam) => (exam.kind === "fixed" ? exam.setId : null)),
+    ["reng-n3-1", "reng-n3-2"],
+  );
+  // Those eight print only how to answer, so the clip has to ask the question.
+  for (const question of taken) {
+    if (question.tags.includes("listening-utterance")) {
+      assert.match(question.transcript ?? "", /何と言いますか/u, question.id);
+    }
+  }
 });
 
 test("the N3 exam bank keeps its listening identical to the voiced set", async () => {

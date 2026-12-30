@@ -10,7 +10,7 @@ import {
   fixedRengExamSets,
   JLPT_EXAM_SETS,
 } from "@/lib/jlpt-exam-sets";
-import { jlptPartOf, jlptTestParts } from "@/lib/jlpt-parts";
+import { asksLikeJlptTest, jlptPartOf, jlptTestParts } from "@/lib/jlpt-parts";
 
 import type { JlptLevel } from "@/lib/jlpt";
 import type { LessonQuestion } from "@/lib/lesson-schema";
@@ -69,6 +69,17 @@ test("each level prints the official tests, then the supplied tests, then Reng's
 test("an exam a class opened prints with the cover of its kind", () => {
   for (const set of JLPT_EXAM_SETS) {
     assert.equal(examSetKindOf(set.questions), set.kind, set.id);
+  }
+});
+
+test("the exam library takes every question of a fixed Reng exam, so a class can open it", () => {
+  for (const set of fixedRengExamSets()) {
+    const dropped = set.questions.filter((question) => !asksLikeJlptTest(question));
+    assert.deepEqual(
+      dropped.map((question) => question.id),
+      [],
+      set.id,
+    );
   }
 });
 

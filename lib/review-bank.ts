@@ -1,4 +1,8 @@
-import type { LessonContent } from "@/lib/lesson-schema";
+import { parseAssignableQuestion } from "@/lib/assignment";
+import { findFuriganaProblems } from "@/lib/lesson-draft";
+import { lessonDraftSchema } from "@/lib/lesson-schema";
+
+import type { LessonContent, LessonDraft } from "@/lib/lesson-schema";
 
 export const BANK_LANGUAGES = ["ja-JP", "zh-Hans", "zh-Hant"] as const;
 export type BankLanguage = (typeof BANK_LANGUAGES)[number];
@@ -28,4 +32,26 @@ export function findBankLanguageProblems(content: LessonContent, language: BankL
     problems.push("A Chinese bank keeps vocab empty; teach its words in a Chinese lesson.");
   }
   return problems;
+}
+
+/** A bank file ready to load (npm run bank:sql); throws what needs fixing in one that is not. */
+export function parseReviewBank(file: unknown, language: BankLanguage): LessonDraft {
+  const bank = lessonDraftSchema.parse(file);
+  // Learners see furigana as written, so a broken mark or one that shows the answer stops here.
+  const furiganaProblems = findFuriganaProblems(bank.content.questions);
+  if (furiganaProblems.length) {
+    throw new Error(
+      `Furigana needs fixing:\n${furiganaProblems
+        .slice(0, 10)
+        .map((problem) => problem.message)
+        .join("\n")}`,
+    );
+  }
+  const problems = findBankLanguageProblems(bank.content, language);
+  if (problems.length) {
+    throw new Error(`The bank does not fit ${language}:\n${problems.slice(0, 10).join("\n")}`);
+  }
+  // A question the classroom cannot assign would stay out of every daily set.
+  bank.content.questions.forEach((question) => parseAssignableQuestion(question));
+  return bank;
 }

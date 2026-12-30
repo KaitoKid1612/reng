@@ -146,10 +146,11 @@ export function asksLikeJlptTest(
 ) {
   // A mock exam leaves a listening question to its clip, as the real booklet does (01/12/2026);
   // one whose clip never says what the prompt asks cannot sit in an exam.
+  const printed = question.prompt ? printedListeningQuestion(question.prompt) : null;
   if (
     question.type === "listen" &&
-    question.prompt !== undefined &&
-    printedListeningQuestion(question.prompt) &&
+    printed &&
+    !printsOnlyInstruction(printed) &&
     !isListeningPromptSpoken(question)
   ) {
     return false;
@@ -175,6 +176,15 @@ export function printedListeningQuestion(prompt: string) {
   const trimmed = prompt.trim();
   const match = LISTENING_PART_LABEL.exec(trimmed);
   return match ? { part: match[1], text: trimmed.slice(match[0].length).trim() } : null;
+}
+
+const ANSWER_INSTRUCTION = /(?:選|えら)んでください。?$/u;
+
+// Every 発話表現 asks the same thing (何と言いますか), so the N3 prompts print only how to answer and
+// leave the situation and the question to the clip. In the other parts the question differs each
+// time, and an instruction alone would not ask it.
+function printsOnlyInstruction(printed: { part: string; text: string }) {
+  return printed.part === "発話表現" && ANSWER_INSTRUCTION.test(spokenText(printed.text));
 }
 
 /**
