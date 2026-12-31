@@ -76,7 +76,9 @@ test("a learner deletes their account: signed out for good, the class keeps a na
   await learnerPage.getByLabel("Email", { exact: true }).fill(learner.email);
   await learnerPage.getByLabel("Mật khẩu", { exact: true }).fill(learner.password);
   await learnerPage.getByRole("button", { name: "Đăng nhập", exact: true }).click();
-  await expect(learnerPage.getByRole("alert")).toBeVisible();
+  await expect(
+    learnerPage.getByRole("alert").filter({ hasText: "Email hoặc mật khẩu chưa đúng" }),
+  ).toBeVisible();
   await expect(learnerPage).toHaveURL(/\/sign-in/);
   await context.close();
 
