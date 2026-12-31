@@ -18,6 +18,8 @@ import type { ClassLesson, OwnedLesson } from "@/lib/server/classes";
 interface ClassLessonFormProps {
   classId: string;
   classLanguageTag: TeachingLanguageTag;
+  // The form above offers whole courses in the class's language.
+  hasStarterCourses: boolean;
   lessons: OwnedLesson[];
   classLessons: ClassLesson[];
   nextOrderNo: number;
@@ -27,6 +29,7 @@ interface ClassLessonFormProps {
 export function ClassLessonForm({
   classId,
   classLanguageTag,
+  hasStarterCourses,
   lessons,
   classLessons,
   nextOrderNo,
@@ -65,8 +68,7 @@ export function ClassLessonForm({
     return (
       <p className="notice-panel">
         Bạn chưa có bài học nào.{" "}
-        {classLanguageTag === "ja-JP" &&
-          "Bấm Thêm cả khoá vào lớp ở trên để dùng ngay bài mẫu, hoặc "}
+        {hasStarterCourses && "Bấm Thêm cả khoá vào lớp ở trên để dùng ngay bài mẫu, hoặc "}
         <Link href="/teach/lessons/new">tạo bài đầu tiên</Link> từ mẫu hoặc soạn mới, kiểm tra rồi
         xuất bản. Sau đó quay lại đây để lưu bài vào lớp.
       </p>

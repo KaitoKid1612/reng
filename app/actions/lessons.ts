@@ -4,6 +4,7 @@ import { refresh, revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
+import { findChineseStarter } from "@/lib/chinese-starters";
 import { getCurrentAccount } from "@/lib/server/account";
 import {
   createLesson,
@@ -17,6 +18,8 @@ import {
   setLessonVisibility,
 } from "@/lib/server/lessons";
 import { ServiceError } from "@/lib/server/supabase";
+import { createTeachingLessonFromStarter } from "@/lib/server/teaching-lessons";
+import { isChineseStarter } from "@/lib/starter-course-list";
 import { findStarterLesson } from "@/lib/starter-lessons";
 import { MAX_CSV_BYTES } from "@/lib/vocab-csv";
 
@@ -91,13 +94,17 @@ export async function createStarterLessonAction(
     starterId: formData.get("starterId"),
     requestId: formData.get("requestId"),
   });
-  const starter = parsed.success ? findStarterLesson(parsed.data.starterId) : undefined;
+  const starter = parsed.success
+    ? (findStarterLesson(parsed.data.starterId) ?? findChineseStarter(parsed.data.starterId))
+    : undefined;
   if (!parsed.success || !starter) {
     return { error: "Không tìm thấy bài mẫu này. Tải lại trang rồi thử lại." };
   }
   let lessonId: string;
   try {
-    lessonId = await createLessonFromStarter(teacherId, starter, parsed.data.requestId);
+    lessonId = isChineseStarter(starter)
+      ? await createTeachingLessonFromStarter(teacherId, starter, parsed.data.requestId)
+      : await createLessonFromStarter(teacherId, starter, parsed.data.requestId);
   } catch (error) {
     if (error instanceof ServiceError && error.code === "quota_exceeded") {
       return { error: "Tài khoản đã đạt giới hạn số bài. Lưu trữ bớt bài cũ rồi thử lại." };

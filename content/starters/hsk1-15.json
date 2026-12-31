@@ -1,0 +1,1215 @@
+{
+  "title": "Bài 15 – Ôn tập và nói nhiều hơn",
+  "order": 15,
+  "content": {
+    "schemaVersion": 2,
+    "context": {
+      "subject": "chinese",
+      "languageTag": "zh-Hans",
+      "instructionLanguageTag": "vi-VN",
+      "locale": "zh-CN"
+    },
+    "objectives": [
+      "Chỉ nhiều vật với 这些, 那些, 哪些",
+      "Nói “người thì …, người thì …”",
+      "Xếp đúng câu: ai + khi nào + ở đâu + làm gì",
+      "Chọn đúng 不 hay 没"
+    ],
+    "vocab": [
+      {
+        "id": "h15-v01",
+        "text": "些",
+        "reading": "xiē",
+        "meaning": "lượng từ chỉ một số lượng không nói rõ: một ít, vài",
+        "examples": [
+          {
+            "text": "我想买些水果。",
+            "reading": "Wǒ xiǎng mǎi xiē shuǐguǒ.",
+            "meaning": "Tôi muốn mua ít hoa quả."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h15-v02",
+        "text": "这些",
+        "reading": "zhèxiē",
+        "meaning": "những … này",
+        "examples": [
+          {
+            "text": "这些字我都会写。",
+            "reading": "Zhèxiē zì wǒ dōu huì xiě.",
+            "meaning": "Những chữ này tôi đều biết viết."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h15-v03",
+        "text": "那些",
+        "reading": "nàxiē",
+        "meaning": "những … kia, những … đó",
+        "examples": [
+          {
+            "text": "那些衣服真漂亮。",
+            "reading": "Nàxiē yīfu zhēn piàoliang.",
+            "meaning": "Những chiếc áo kia đẹp thật."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h15-v04",
+        "text": "哪些",
+        "reading": "nǎxiē",
+        "meaning": "những … nào",
+        "examples": [
+          {
+            "text": "你想买哪些东西？",
+            "reading": "Nǐ xiǎng mǎi nǎxiē dōngxi?",
+            "meaning": "Bạn muốn mua những thứ nào?"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h15-v05",
+        "text": "哪个",
+        "reading": "nǎge",
+        "meaning": "cái nào, … nào (chọn một)",
+        "examples": [
+          {
+            "text": "哪个杯子是你的？",
+            "reading": "Nǎge bēizi shì nǐ de?",
+            "meaning": "Cái cốc nào là của bạn?"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h15-v06",
+        "text": "小朋友",
+        "reading": "xiǎopéngyǒu",
+        "meaning": "em nhỏ, cháu bé (cách gọi trẻ em)",
+        "examples": [
+          {
+            "text": "小朋友，你几岁了？",
+            "reading": "Xiǎopéngyǒu, nǐ jǐ suì le?",
+            "meaning": "Cháu ơi, cháu mấy tuổi rồi?"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h15-v07",
+        "text": "有的",
+        "reading": "yǒude",
+        "meaning": "có người, có cái (một phần trong số đó)",
+        "examples": [
+          {
+            "text": "有的人喝茶，有的人喝水。",
+            "reading": "Yǒude rén hē chá, yǒude rén hē shuǐ.",
+            "meaning": "Có người uống trà, có người uống nước."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h15-v08",
+        "text": "有些",
+        "reading": "yǒuxiē",
+        "meaning": "một số, có những",
+        "examples": [
+          {
+            "text": "有些汉字我不会写。",
+            "reading": "Yǒuxiē Hànzì wǒ bú huì xiě.",
+            "meaning": "Có những chữ Hán tôi không biết viết."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h15-v09",
+        "text": "少",
+        "reading": "shǎo",
+        "meaning": "ít (trái nghĩa với 多)",
+        "examples": [
+          {
+            "text": "今天店里人很少。",
+            "reading": "Jīntiān diàn li rén hěn shǎo.",
+            "meaning": "Hôm nay trong tiệm ít người."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h15-v10",
+        "text": "一半",
+        "reading": "yíbàn",
+        "meaning": "một nửa",
+        "examples": [
+          {
+            "text": "这本书我看了一半。",
+            "reading": "Zhè běn shū wǒ kàn le yíbàn.",
+            "meaning": "Quyển sách này tôi đọc được một nửa rồi."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h15-v11",
+        "text": "读",
+        "reading": "dú",
+        "meaning": "đọc (thường là đọc thành tiếng)",
+        "examples": [
+          {
+            "text": "请大家读一下。",
+            "reading": "Qǐng dàjiā dú yíxià.",
+            "meaning": "Mời cả lớp đọc."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h15-v12",
+        "text": "读书",
+        "reading": "dúshū",
+        "meaning": "đọc sách; đi học, học hành",
+        "examples": [
+          {
+            "text": "我爸爸爱读书。",
+            "reading": "Wǒ bàba ài dúshū.",
+            "meaning": "Bố tôi thích đọc sách."
+          },
+          {
+            "text": "她在北京读书。",
+            "reading": "Tā zài Běijīng dúshū.",
+            "meaning": "Cô ấy đi học ở Bắc Kinh."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h15-v13",
+        "text": "问",
+        "reading": "wèn",
+        "meaning": "hỏi",
+        "examples": [
+          {
+            "text": "你问一下老师吧。",
+            "reading": "Nǐ wèn yíxià lǎoshī ba.",
+            "meaning": "Bạn hỏi thầy cô thử xem."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h15-v14",
+        "text": "问题",
+        "reading": "wèntí",
+        "meaning": "câu hỏi; vấn đề",
+        "examples": [
+          {
+            "text": "老师，我有一个问题。",
+            "reading": "Lǎoshī, wǒ yǒu yí gè wèntí.",
+            "meaning": "Thưa thầy, em có một câu hỏi."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h15-v15",
+        "text": "说话",
+        "reading": "shuōhuà",
+        "meaning": "nói chuyện, nói",
+        "examples": [
+          {
+            "text": "上课的时候不要说话。",
+            "reading": "Shàngkè de shíhou búyào shuōhuà.",
+            "meaning": "Trong giờ học đừng nói chuyện."
+          }
+        ],
+        "audio": null
+      }
+    ],
+    "grammar": [
+      {
+        "id": "h15-g1",
+        "pattern": "这些 / 那些 / 哪些 + danh từ",
+        "meaning": "những … này / kia / nào",
+        "explain": "些 đã thay cho lượng từ, nên sau 这些, 那些, 哪些 là danh từ luôn: 这些书, không phải 这些本书. Danh từ cũng không thêm 们. Hỏi chọn một thì dùng 哪个, chọn nhiều thì dùng 哪些.",
+        "examples": [
+          {
+            "text": "这些书都很好看。",
+            "reading": "Zhèxiē shū dōu hěn hǎokàn.",
+            "meaning": "Những quyển sách này đều hay."
+          },
+          {
+            "text": "那些人是谁？",
+            "reading": "Nàxiē rén shì shéi?",
+            "meaning": "Những người kia là ai?"
+          },
+          {
+            "text": "你认识哪些字？",
+            "reading": "Nǐ rènshi nǎxiē zì?",
+            "meaning": "Bạn biết những chữ nào?"
+          }
+        ]
+      },
+      {
+        "id": "h15-g2",
+        "pattern": "有的 …，有的 …",
+        "meaning": "người thì …, người thì …; cái thì …, cái thì …",
+        "explain": "Chia một nhóm thành từng phần. Có thể thêm danh từ sau 有的 (有的人) hoặc bỏ đi khi đã rõ. 有的 đứng ở đầu mỗi vế, làm chủ ngữ. Có thể nối hai hay ba vế.",
+        "examples": [
+          {
+            "text": "同学们有的读书，有的写字。",
+            "reading": "Tóngxuémen yǒude dúshū, yǒude xiě zì.",
+            "meaning": "Các bạn trong lớp người thì đọc sách, người thì viết chữ."
+          },
+          {
+            "text": "苹果有的大，有的小。",
+            "reading": "Píngguǒ yǒude dà, yǒude xiǎo.",
+            "meaning": "Táo có quả to, có quả nhỏ."
+          },
+          {
+            "text": "有的人坐车，有的人开车。",
+            "reading": "Yǒude rén zuò chē, yǒude rén kāichē.",
+            "meaning": "Có người đi xe, có người tự lái."
+          }
+        ]
+      },
+      {
+        "id": "h15-g3",
+        "pattern": "Ai + khi nào + ở đâu + làm gì",
+        "meaning": "trật tự câu cơ bản",
+        "explain": "Thời điểm (khi nào) và nơi chốn đều đứng TRƯỚC động từ, thời điểm đứng trước nơi chốn. Tiếng Việt nói “học ở nhà buổi tối”, tiếng Trung nói “buổi tối ở nhà học”. Thời điểm cũng có thể đứng đầu câu.",
+        "examples": [
+          {
+            "text": "我晚上在家学习汉语。",
+            "reading": "Wǒ wǎnshang zài jiā xuéxí Hànyǔ.",
+            "meaning": "Buổi tối tôi học tiếng Trung ở nhà."
+          },
+          {
+            "text": "他们星期六在饭店吃饭。",
+            "reading": "Tāmen xīngqīliù zài fàndiàn chīfàn.",
+            "meaning": "Thứ Bảy họ ăn cơm ở quán."
+          },
+          {
+            "text": "今天下午我在公司工作。",
+            "reading": "Jīntiān xiàwǔ wǒ zài gōngsī gōngzuò.",
+            "meaning": "Chiều nay tôi làm việc ở công ty."
+          }
+        ]
+      },
+      {
+        "id": "h15-g4",
+        "pattern": "不 … và 没(有) …",
+        "meaning": "không … và không có / đã không …",
+        "explain": "不 phủ định thói quen, ý muốn, tính từ và 是. 没(有) phủ định 有 và việc đã không xảy ra; khi đó bỏ 了 sau động từ. Tiếng Việt đều nói “không”, nên hãy hỏi: chuyện đã qua hay chuyện nói chung?",
+        "examples": [
+          {
+            "text": "我不喝牛奶。",
+            "reading": "Wǒ bù hē niúnǎi.",
+            "meaning": "Tôi không uống sữa."
+          },
+          {
+            "text": "昨天我没喝牛奶。",
+            "reading": "Zuótiān wǒ méi hē niúnǎi.",
+            "meaning": "Hôm qua tôi không uống sữa."
+          },
+          {
+            "text": "他没有时间。",
+            "reading": "Tā méiyǒu shíjiān.",
+            "meaning": "Anh ấy không có thời gian."
+          },
+          {
+            "text": "这个房间不大。",
+            "reading": "Zhège fángjiān bú dà.",
+            "meaning": "Căn phòng này không to."
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "h15-d01",
+        "speaker": "王老师",
+        "text": "请大家读一下这些汉字。",
+        "reading": "Qǐng dàjiā dú yíxià zhèxiē Hànzì.",
+        "meaning": "Mời cả lớp đọc những chữ Hán này.",
+        "audio": null
+      },
+      {
+        "id": "h15-d02",
+        "speaker": "兰",
+        "text": "老师，我能问一个问题吗？",
+        "reading": "Lǎoshī, wǒ néng wèn yí gè wèntí ma?",
+        "meaning": "Thưa thầy, em hỏi một câu được không ạ?",
+        "audio": null
+      },
+      {
+        "id": "h15-d03",
+        "speaker": "王老师",
+        "text": "可以，你问吧。",
+        "reading": "Kěyǐ, nǐ wèn ba.",
+        "meaning": "Được, em hỏi đi.",
+        "audio": null
+      },
+      {
+        "id": "h15-d04",
+        "speaker": "兰",
+        "text": "有些字我还不会读。",
+        "reading": "Yǒuxiē zì wǒ hái bú huì dú.",
+        "meaning": "Có mấy chữ em vẫn chưa biết đọc.",
+        "audio": null
+      },
+      {
+        "id": "h15-d05",
+        "speaker": "王老师",
+        "text": "哪些字？我们再读一下。",
+        "reading": "Nǎxiē zì? Wǒmen zài dú yíxià.",
+        "meaning": "Những chữ nào? Mình đọc lại nhé.",
+        "audio": null
+      },
+      {
+        "id": "h15-d06",
+        "speaker": "兰",
+        "text": "这个和那个。谢谢老师！",
+        "reading": "Zhège hé nàge. Xièxie lǎoshī!",
+        "meaning": "Chữ này và chữ kia ạ. Em cảm ơn thầy!",
+        "audio": null
+      },
+      {
+        "id": "h15-d07",
+        "speaker": "王明",
+        "text": "那些小朋友在做什么？",
+        "reading": "Nàxiē xiǎopéngyǒu zài zuò shénme?",
+        "meaning": "Các em nhỏ kia đang làm gì vậy?",
+        "audio": null
+      },
+      {
+        "id": "h15-d08",
+        "speaker": "南",
+        "text": "有的在读书，有的在玩。",
+        "reading": "Yǒude zài dúshū, yǒude zài wán.",
+        "meaning": "Em thì đọc sách, em thì chơi.",
+        "audio": null
+      },
+      {
+        "id": "h15-d09",
+        "speaker": "王明",
+        "text": "你认识他们吗？",
+        "reading": "Nǐ rènshi tāmen ma?",
+        "meaning": "Bạn có quen các em ấy không?",
+        "audio": null
+      },
+      {
+        "id": "h15-d10",
+        "speaker": "南",
+        "text": "认识一半。我弟弟也在那儿。",
+        "reading": "Rènshi yíbàn. Wǒ dìdi yě zài nàr.",
+        "meaning": "Quen một nửa. Em trai mình cũng ở đó.",
+        "audio": null
+      },
+      {
+        "id": "h15-d11",
+        "speaker": "王明",
+        "text": "哪个是你弟弟？",
+        "reading": "Nǎge shì nǐ dìdi?",
+        "meaning": "Em nào là em trai bạn?",
+        "audio": null
+      },
+      {
+        "id": "h15-d12",
+        "speaker": "南",
+        "text": "你看，他正在和老师说话。",
+        "reading": "Nǐ kàn, tā zhèngzài hé lǎoshī shuōhuà.",
+        "meaning": "Bạn nhìn kìa, nó đang nói chuyện với cô giáo.",
+        "audio": null
+      }
+    ],
+    "slides": [
+      {
+        "id": "g-title",
+        "type": "title",
+        "text": "Bài 15 – Ôn tập và nói nhiều hơn"
+      },
+      {
+        "id": "g-goals",
+        "type": "note",
+        "title": "Mục tiêu buổi học",
+        "body": "Chỉ nhiều vật với 这些, 那些, 哪些\nNói “người thì …, người thì …”\nXếp đúng câu: ai + khi nào + ở đâu + làm gì\nChọn đúng 不 hay 没"
+      },
+      {
+        "id": "h15-w01",
+        "type": "vocab",
+        "refs": ["h15-v01", "h15-v02"]
+      },
+      {
+        "id": "h15-w02",
+        "type": "vocab",
+        "refs": ["h15-v03", "h15-v04"]
+      },
+      {
+        "id": "h15-w03",
+        "type": "vocab",
+        "refs": ["h15-v05", "h15-v06"]
+      },
+      {
+        "id": "h15-w04",
+        "type": "vocab",
+        "refs": ["h15-v07", "h15-v08"]
+      },
+      {
+        "id": "h15-w05",
+        "type": "vocab",
+        "refs": ["h15-v09", "h15-v10"]
+      },
+      {
+        "id": "h15-w06",
+        "type": "vocab",
+        "refs": ["h15-v11", "h15-v12"]
+      },
+      {
+        "id": "h15-w07",
+        "type": "vocab",
+        "refs": ["h15-v13", "h15-v14"]
+      },
+      {
+        "id": "h15-w08",
+        "type": "vocab",
+        "refs": ["h15-v15"]
+      },
+      {
+        "id": "h15-n1",
+        "type": "note",
+        "title": "问题 không chỉ là “vấn đề”",
+        "body": "问题 đọc Hán Việt là “vấn đề”, nhưng trong lớp học nó thường là “câu hỏi”.\n我有一个问题。 Em có một câu hỏi.\n没问题！ Không vấn đề gì!\nHỏi đường, hỏi người lạ thì mở đầu bằng 请问: 请问，医院在哪儿？"
+      },
+      {
+        "id": "g-grammar-h15-g1",
+        "type": "grammar",
+        "ref": "h15-g1"
+      },
+      {
+        "id": "g-grammar-h15-g2",
+        "type": "grammar",
+        "ref": "h15-g2"
+      },
+      {
+        "id": "g-grammar-h15-g3",
+        "type": "grammar",
+        "ref": "h15-g3"
+      },
+      {
+        "id": "g-grammar-h15-g4",
+        "type": "grammar",
+        "ref": "h15-g4"
+      },
+      {
+        "id": "h15-n2",
+        "type": "note",
+        "title": "Ba chỗ người Việt hay sai",
+        "body": "1. Nơi chốn đứng trước động từ: 我在家吃饭, không phải 我吃饭在家.\n2. Người sở hữu đứng trước: 我的书 là “sách của tôi”.\n3. Tính từ không cần 是: 她很忙, không phải 她是忙."
+      },
+      {
+        "id": "g-dialogue-h15-d01",
+        "type": "dialogue",
+        "refs": ["h15-d01", "h15-d02", "h15-d03"]
+      },
+      {
+        "id": "g-dialogue-h15-d04",
+        "type": "dialogue",
+        "refs": ["h15-d04", "h15-d05", "h15-d06"]
+      },
+      {
+        "id": "g-dialogue-h15-d07",
+        "type": "dialogue",
+        "refs": ["h15-d07", "h15-d08", "h15-d09"]
+      },
+      {
+        "id": "g-dialogue-h15-d10",
+        "type": "dialogue",
+        "refs": ["h15-d10", "h15-d11", "h15-d12"]
+      },
+      {
+        "id": "h15-n3",
+        "type": "note",
+        "title": "Bạn đã học hết 300 từ HSK 1",
+        "body": "Giờ bạn đã biết chào hỏi, giới thiệu, mua đồ, hỏi đường, hẹn bạn và kể một ngày của mình.\nMỗi ngày hãy đọc to vài câu và tự hỏi: Ai? Khi nào? Ở đâu? Làm gì?\nChỗ nào còn quên thì mở lại bài cũ. 再见！"
+      },
+      {
+        "id": "g-quiz-h15-q01",
+        "type": "quiz",
+        "ref": "h15-q01"
+      },
+      {
+        "id": "g-quiz-h15-q02",
+        "type": "quiz",
+        "ref": "h15-q02"
+      },
+      {
+        "id": "g-quiz-h15-q06",
+        "type": "quiz",
+        "ref": "h15-q06"
+      },
+      {
+        "id": "g-quiz-h15-q07",
+        "type": "quiz",
+        "ref": "h15-q07"
+      },
+      {
+        "id": "g-quiz-h15-q11",
+        "type": "quiz",
+        "ref": "h15-q11"
+      },
+      {
+        "id": "g-quiz-h15-q12",
+        "type": "quiz",
+        "ref": "h15-q12"
+      },
+      {
+        "id": "g-quiz-h15-q13",
+        "type": "quiz",
+        "ref": "h15-q13"
+      },
+      {
+        "id": "g-quiz-h15-q21",
+        "type": "quiz",
+        "ref": "h15-q21"
+      },
+      {
+        "id": "g-homework",
+        "type": "note",
+        "title": "Luyện thêm sau buổi học",
+        "body": "Ôn lại từ và mẫu câu hôm nay, rồi làm bài tập giáo viên giao trong lớp."
+      }
+    ],
+    "questions": [
+      {
+        "id": "h15-q01",
+        "prompt": "Từ nào nghĩa là “câu hỏi, vấn đề”?",
+        "explain": "问题 (vấn đề) vừa là “câu hỏi” vừa là “vấn đề”. 名字 là tên, 时候 là lúc, 说话 là nói chuyện.",
+        "points": 1,
+        "tags": ["hsk1-15", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["名字", "时候", "说话", "问题"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h15-q02",
+        "prompt": "有些 nghĩa là gì?",
+        "explain": "有些 chỉ một phần không rõ bao nhiêu: 有些人 là “một số người”. “Một nửa” là 一半, “những … nào” là 哪些.",
+        "points": 1,
+        "tags": ["hsk1-15", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["tất cả", "một số, có những", "một nửa", "những cái nào"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h15-q03",
+        "prompt": "Từ nào trái nghĩa với 多?",
+        "explain": "多 là nhiều, 少 là ít. 小 là “nhỏ”, trái nghĩa với 大; hai chữ 少 và 小 nhìn khá giống nhau nên cần để ý.",
+        "points": 1,
+        "tags": ["hsk1-15", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["小", "半", "少", "晚"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h15-q04",
+        "prompt": "Chọn từ điền vào chỗ trống: “大家都在看电影，请不要____。”",
+        "explain": "Câu nghĩa là “Mọi người đang xem phim, xin đừng nói chuyện”. Sau 不要 là việc mình chủ động làm được: 说话. 听见 (nghe thấy) và 觉得 (cảm thấy) không phải việc như vậy, còn 好看 là tính từ.",
+        "points": 1,
+        "tags": ["hsk1-15", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["说话", "听见", "觉得", "好看"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h15-q05",
+        "prompt": "小朋友 thường dùng để gọi ai?",
+        "explain": "小朋友 là cách gọi thân mật dành cho trẻ em, kể cả em bé không quen. “Bạn trai” là 男朋友, “bạn cùng lớp” là 同学.",
+        "points": 1,
+        "tags": ["hsk1-15", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["bạn trai của mình", "bạn học cùng lớp", "người bạn thấp bé", "các em nhỏ"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h15-q06",
+        "prompt": "Chọn pinyin đúng của 问题.",
+        "explain": "问题 đọc là wèntí: 问 thanh 4, 题 thanh 2, âm t bật hơi.",
+        "points": 1,
+        "tags": ["hsk1-15", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["wéntì", "wèndí", "wèntí", "wěntí"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h15-q07",
+        "prompt": "Chọn pinyin đúng của 读.",
+        "explain": "读 đọc là dú, thanh 2, âm d không bật hơi, vần u.",
+        "points": 1,
+        "tags": ["hsk1-15", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["dú", "tú", "dù", "dóu"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h15-q08",
+        "prompt": "Chọn pinyin đúng của 说话.",
+        "explain": "说话 đọc là shuōhuà: 说 có sh cong lưỡi và vần uo, 话 thanh 4.",
+        "points": 1,
+        "tags": ["hsk1-15", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["shuōhuá", "shuōhuà", "suōhuà", "shōuhuà"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h15-q09",
+        "prompt": "Gõ pinyin có dấu của từ 这些 (những … này).",
+        "explain": "这些 đọc là zhèxiē: 这 thanh 4, 些 thanh 1.",
+        "points": 1,
+        "tags": ["hsk1-15", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "fill",
+        "inputMode": "pinyin",
+        "kanjiStrict": false,
+        "answer": ["zhèxiē"]
+      },
+      {
+        "id": "h15-q10",
+        "prompt": "Gõ pinyin có dấu của từ 一半 (một nửa).",
+        "explain": "一半 đọc là yíbàn: 半 thanh 4 nên 一 đổi sang thanh 2.",
+        "points": 1,
+        "tags": ["hsk1-15", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "fill",
+        "inputMode": "pinyin",
+        "kanjiStrict": false,
+        "answer": ["yíbàn", "yībàn"]
+      },
+      {
+        "id": "h15-q11",
+        "prompt": "“我会写____汉字。” (những chữ Hán này)",
+        "explain": "Sau 这些 là danh từ luôn: 这些汉字. 些 đã thay cho lượng từ nên không thêm 本 hay 个, cũng không thêm 们.",
+        "points": 1,
+        "tags": ["hsk1-15", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["这些本", "这些", "这个些", "这些们"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h15-q12",
+        "prompt": "“下课了，同学们有的回家，____去书店。”",
+        "explain": "Mẫu 有的 …，有的 …: “người thì về nhà, người thì đi hiệu sách”. 有点儿 là “hơi”, còn 哪个 và 哪些 dùng để hỏi.",
+        "points": 1,
+        "tags": ["hsk1-15", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["哪个", "有点儿", "哪些", "有的"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h15-q13",
+        "prompt": "“我妈妈____。” (Buổi sáng mẹ tôi mua thức ăn ở siêu thị.)",
+        "explain": "Trật tự là khi nào + ở đâu + làm gì: 早上 + 在超市 + 买菜. Đặt thời gian hay nơi chốn sau động từ là xếp theo thói quen tiếng Việt.",
+        "points": 1,
+        "tags": ["hsk1-15", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["买菜早上在超市", "在超市买菜早上", "早上在超市买菜", "买菜在超市早上"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h15-q14",
+        "prompt": "“昨天下大雨，我____去公司。” (hôm qua tôi đã không đến công ty)",
+        "explain": "Việc hôm qua đã không xảy ra thì dùng 没 + động từ: 没去. 不去 nói về ý muốn hay thói quen.",
+        "points": 1,
+        "tags": ["hsk1-15", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["没", "不", "不是", "没了"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h15-q15",
+        "prompt": "“谢谢，我____喝牛奶，请给我一点儿茶。” (tôi vốn không uống sữa)",
+        "explain": "Thói quen “không uống sữa” dùng 不喝. 没喝 là “đã không uống” trong một lần cụ thể, không phải thói quen.",
+        "points": 1,
+        "tags": ["hsk1-15", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["没", "没有", "不是", "不"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h15-q16",
+        "prompt": "Sắp xếp thành câu: “Buổi tối tôi học tiếng Trung ở nhà bạn.”",
+        "explain": "我晚上在朋友家学习汉语。 Ai + khi nào + ở đâu + làm gì; nơi chốn đứng trước động từ.",
+        "points": 1,
+        "tags": ["hsk1-15", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-qhjnd2",
+            "text": "我晚上在"
+          },
+          {
+            "id": "p-8hen6u",
+            "text": "朋友家"
+          },
+          {
+            "id": "p-kz5qmc",
+            "text": "学习"
+          },
+          {
+            "id": "p-nnd8b3",
+            "text": "汉语。"
+          }
+        ],
+        "answer": ["p-qhjnd2", "p-8hen6u", "p-kz5qmc", "p-nnd8b3"]
+      },
+      {
+        "id": "h15-q17",
+        "prompt": "Sắp xếp thành câu: “Những em nhỏ nào biết viết chữ Hán?”",
+        "explain": "哪些小朋友会写汉字？ 哪些 đứng trước danh từ, 会 đứng trước động từ 写.",
+        "points": 1,
+        "tags": ["hsk1-15", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-wh3s7d",
+            "text": "哪些小朋友"
+          },
+          {
+            "id": "p-a5492m",
+            "text": "会"
+          },
+          {
+            "id": "p-kh9jyx",
+            "text": "写汉字？"
+          }
+        ],
+        "answer": ["p-wh3s7d", "p-a5492m", "p-kh9jyx"]
+      },
+      {
+        "id": "h15-q18",
+        "prompt": "Sắp xếp thành câu: “Hôm qua tôi không đến công ty làm việc.”",
+        "explain": "昨天我没去公司上班。 Việc đã không xảy ra nên dùng 没; 去 + nơi chốn + việc làm ở đó.",
+        "points": 1,
+        "tags": ["hsk1-15", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-79uqx6",
+            "text": "昨天我"
+          },
+          {
+            "id": "p-azde5t",
+            "text": "没"
+          },
+          {
+            "id": "p-rt83sr",
+            "text": "去"
+          },
+          {
+            "id": "p-q5yu3w",
+            "text": "公司上班。"
+          }
+        ],
+        "answer": ["p-79uqx6", "p-azde5t", "p-rt83sr", "p-q5yu3w"]
+      },
+      {
+        "id": "h15-q19",
+        "prompt": "Nối từ với nghĩa.",
+        "explain": "问 là hỏi, 读 là đọc, 少 là ít, 一半 là một nửa, 那些 là những cái kia, 哪个 là cái nào.",
+        "points": 1,
+        "tags": ["hsk1-15", "hsk:match"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "match",
+        "left": ["问", "读", "少", "一半", "那些", "哪个"],
+        "right": ["cái nào", "ít", "hỏi", "đọc", "những cái kia", "một nửa"],
+        "answer": [
+          [0, 2],
+          [1, 3],
+          [2, 1],
+          [3, 5],
+          [4, 4],
+          [5, 0]
+        ]
+      },
+      {
+        "id": "h15-q20",
+        "prompt": "Ôn cả khoá: nối câu hỏi với câu trả lời.",
+        "explain": "什么名字 hỏi tên, 几点 hỏi giờ, 几口人 hỏi số người trong nhà, 多少钱 hỏi giá, 怎么去 hỏi cách đi, 哪国人 hỏi quốc tịch.",
+        "points": 1,
+        "tags": ["hsk1-15", "hsk:match"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "match",
+        "left": [
+          "你叫什么名字？",
+          "现在几点？",
+          "你家有几口人？",
+          "这本书多少钱？",
+          "你怎么去上班？",
+          "他是哪国人？"
+        ],
+        "right": ["二十块。", "我叫阮南。", "四口人。", "三点半。", "坐车去。", "中国人。"],
+        "answer": [
+          [0, 1],
+          [1, 3],
+          [2, 2],
+          [3, 0],
+          [4, 4],
+          [5, 5]
+        ]
+      },
+      {
+        "id": "h15-q21",
+        "prompt": "Cuối giờ, thầy giáo hỏi: “大家还有问题吗？” Bạn đáp thế nào?",
+        "explain": "Thầy hỏi còn câu hỏi nào không. 没有了 là “Không còn nữa ạ”, lịch sự thì thêm lời cảm ơn.",
+        "points": 1,
+        "tags": ["hsk1-15", "hsk:reply"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["是，我是学生。", "没有了，谢谢老师。", "这些书不贵。", "对不起，我不认识他。"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h15-q22",
+        "prompt": "Người bán hàng hỏi: “您好！您想买些什么？” Bạn đáp thế nào?",
+        "explain": "Người bán hỏi bạn muốn mua gì, nên bạn nói thứ mình muốn xem: “Tôi muốn xem mấy cái cốc kia”. Các câu khác không cho biết bạn cần gì.",
+        "points": 1,
+        "tags": ["hsk1-15", "hsk:reply"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": [
+          "我想看一下那些杯子。",
+          "我的杯子在家里。",
+          "昨天我没买东西。",
+          "不客气，再见。"
+        ],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h15-q23",
+        "passage": "这里有二十个学生学习汉语，一半是男的，一半是女的。有的是大学生，有的在公司工作。他们晚上七点上课。老师是北京人，他说话很好听。",
+        "prompt": "Ở đây có bao nhiêu học viên nữ?",
+        "explain": "Có 二十个学生 (20 người), 一半是女的 (một nửa là nữ), vậy có 10 người. Số 7 là giờ vào lớp, 20 là tổng số học viên.",
+        "points": 1,
+        "tags": ["hsk1-15", "hsk:reading"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["7", "15", "10", "20"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h15-q24",
+        "passage": "星期天，兰在家休息。上午她看书，看了一半。中午李月来了，她们做饭，吃饺子。下午有些朋友来玩，有的唱歌，有的看电视。晚上兰想睡觉了，她说明天再看书。",
+        "prompt": "Buổi chiều, các bạn của Lan làm gì?",
+        "explain": "Bài viết 下午有些朋友来玩，有的唱歌，有的看电视. Nấu ăn là buổi trưa, còn đọc sách là việc của Lan buổi sáng.",
+        "points": 1,
+        "tags": ["hsk1-15", "hsk:reading"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": [
+          "Cùng nhau làm sủi cảo",
+          "Người thì hát, người thì xem ti vi",
+          "Đọc nốt nửa quyển sách",
+          "Đi ngủ sớm"
+        ],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h15-q25",
+        "prompt": "Từ nào vừa có nghĩa “đọc sách”, vừa có nghĩa “đi học”?",
+        "explain": "读书 là “đọc sách”, và 在大学读书 là “học ở đại học”. 写字 là viết chữ, 上班 là đi làm.",
+        "points": 1,
+        "tags": ["hsk1-15", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["写字", "读书", "上班", "说话"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h15-q26",
+        "prompt": "那些 nghĩa là gì?",
+        "explain": "那 là “kia, đó”, thêm 些 thành số nhiều: “những … kia”. “Những … nào” là 哪些, chỉ khác ở thanh 3.",
+        "points": 1,
+        "tags": ["hsk1-15", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["những … này", "những … nào", "cái kia", "những … kia"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h15-q27",
+        "prompt": "Chọn từ điền vào chỗ trống: “我不知道这个字怎么写，想____一下老师。”",
+        "explain": "Không biết thì hỏi thầy cô: 问一下老师. 说, 读, 写 không đi với người nghe như vậy.",
+        "points": 1,
+        "tags": ["hsk1-15", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["问", "说", "读", "写"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h15-q28",
+        "prompt": "Chọn pinyin đúng của 少 (ít).",
+        "explain": "少 đọc là shǎo, thanh 3, âm sh cong lưỡi. xiǎo là cách đọc của 小 (nhỏ).",
+        "points": 1,
+        "tags": ["hsk1-15", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["sǎo", "xiǎo", "shǎo", "shāo"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h15-q29",
+        "prompt": "Chọn pinyin đúng của 小朋友.",
+        "explain": "小朋友 đọc là xiǎopéngyǒu: 朋 có p bật hơi và ng ở cuối.",
+        "points": 1,
+        "tags": ["hsk1-15", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["xiǎobéngyǒu", "xiǎopéngyǒu", "xiǎopényǒu", "shǎopéngyǒu"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h15-q30",
+        "prompt": "“____手机是你的？”“桌子上的那个。”",
+        "explain": "Câu trả lời chọn ra một chiếc: “chiếc trên bàn”, nên câu hỏi dùng 哪个 (cái nào). Hỏi chủ của đồ vật thì phải nói 谁的.",
+        "points": 1,
+        "tags": ["hsk1-15", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["哪儿", "怎么", "谁", "哪个"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h15-q31",
+        "prompt": "“这些衣服____。” (cái thì đắt, cái thì rẻ)",
+        "explain": "有的 đứng đầu mỗi vế, trước tính từ: 有的贵，有的便宜.",
+        "points": 1,
+        "tags": ["hsk1-15", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["有的贵，有的便宜", "贵有的，便宜有的", "有的贵，便宜有的", "的有贵，的有便宜"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h15-q32",
+        "prompt": "“我们____吃饭。” (sáu giờ tối, ở quán ăn)",
+        "explain": "Thời gian trước, nơi chốn sau, rồi mới đến động từ. Trong giờ giấc, 晚上 đứng trước 六点; 在 đứng trước 饭店.",
+        "points": 1,
+        "tags": ["hsk1-15", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["晚上六点饭店在", "六点晚上在饭店", "晚上六点在饭店", "在六点晚上饭店"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h15-q33",
+        "prompt": "“我____车，我坐出租车去上班。”",
+        "explain": "Phủ định của 有 luôn là 没有, không bao giờ là 不有. 不是车 thành “tôi không phải là xe”, sai nghĩa.",
+        "points": 1,
+        "tags": ["hsk1-15", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["不有", "没有", "不是", "没是"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h15-q34",
+        "prompt": "Sắp xếp thành câu: “Những đứa trẻ kia đang đọc sách trong trường.”",
+        "explain": "那些孩子正在学校里读书。 那些 đứng trước danh từ, nơi chốn đứng trước động từ.",
+        "points": 1,
+        "tags": ["hsk1-15", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-hmffxt",
+            "text": "那些"
+          },
+          {
+            "id": "p-6njpuq",
+            "text": "孩子"
+          },
+          {
+            "id": "p-p7avyw",
+            "text": "正在学校里"
+          },
+          {
+            "id": "p-97k9cz",
+            "text": "读书。"
+          }
+        ],
+        "answer": ["p-hmffxt", "p-6njpuq", "p-p7avyw", "p-97k9cz"]
+      },
+      {
+        "id": "h15-q35",
+        "prompt": "Sắp xếp thành câu: “Sáng thứ Hai thầy Vương không có tiết tiếng Trung.”",
+        "explain": "王老师星期一上午没有汉语课。 Đơn vị thời gian lớn đứng trước: thứ rồi mới đến buổi. Phủ định của 有 là 没有.",
+        "points": 1,
+        "tags": ["hsk1-15", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-e3cfss",
+            "text": "王老师星期一上午"
+          },
+          {
+            "id": "p-7fyv5d",
+            "text": "没有"
+          },
+          {
+            "id": "p-g6w4av",
+            "text": "汉语"
+          },
+          {
+            "id": "p-vg28hs",
+            "text": "课。"
+          }
+        ],
+        "answer": ["p-e3cfss", "p-7fyv5d", "p-g6w4av", "p-vg28hs"]
+      },
+      {
+        "id": "h15-q36",
+        "prompt": "Sắp xếp thành câu: “Ngày mai bạn học tiếng Trung ở đâu?”",
+        "explain": "明天你在哪儿学习汉语？ 在哪儿 đứng đúng chỗ của nơi chốn, trước động từ, không ra cuối câu như tiếng Việt.",
+        "points": 1,
+        "tags": ["hsk1-15", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-6erwme",
+            "text": "明天你"
+          },
+          {
+            "id": "p-qn2tmy",
+            "text": "在"
+          },
+          {
+            "id": "p-5t3ugc",
+            "text": "哪儿学习汉语？"
+          }
+        ],
+        "answer": ["p-6erwme", "p-qn2tmy", "p-5t3ugc"]
+      },
+      {
+        "id": "h15-q37",
+        "prompt": "Nối từ với pinyin.",
+        "explain": "那 (kia) thanh 4, 哪 (nào) thanh 3: 那些 nàxiē, 哪些 nǎxiē. Còn lại: 这些 zhèxiē, 哪个 nǎge, 有些 yǒuxiē.",
+        "points": 1,
+        "tags": ["hsk1-15", "hsk:match"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "match",
+        "left": ["这些", "那些", "哪些", "哪个", "有些"],
+        "right": ["yǒuxiē", "nǎge", "nǎxiē", "zhèxiē", "nàxiē"],
+        "answer": [
+          [0, 3],
+          [1, 4],
+          [2, 2],
+          [3, 1],
+          [4, 0]
+        ]
+      },
+      {
+        "id": "h15-q38",
+        "prompt": "Một em nhỏ chỉ vào quyển sách và hỏi: “请问，这个字怎么读？” Bạn đáp thế nào?",
+        "explain": "Em ấy hỏi chữ này đọc thế nào, nên bạn cho biết cách đọc: 这个字读“雪”. Ba câu kia không nói cách đọc.",
+        "points": 1,
+        "tags": ["hsk1-15", "hsk:reply"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["这个字读“雪”。", "那些字都很小。", "我会写一半。", "好，我们去玩吧。"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h15-q39",
+        "passage": "大家好！明天晚上七点我们上第十五课。请大家在家看一下书上的问题。有些问题不会做，没关系，明天上课的时候可以问我。王老师",
+        "prompt": "Nếu có câu chưa làm được thì học viên nên làm gì?",
+        "explain": "Thầy viết 明天上课的时候可以问我: ngày mai, trong giờ học, có thể hỏi thầy. Bảy giờ tối là giờ vào lớp.",
+        "points": 1,
+        "tags": ["hsk1-15", "hsk:reading"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": [
+          "Gọi điện cho thầy ngay hôm nay",
+          "Ở nhà, không cần đến lớp",
+          "Hỏi thầy trong giờ học ngày mai",
+          "Đến lớp trước bảy giờ để hỏi"
+        ],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h15-q40",
+        "passage": "这个店里有很多衣服。这些一百块一件，那些三百块一件。李月有五百块，她买了两件，一件一百的，一件三百的。她觉得衣服很漂亮，也不太贵。",
+        "prompt": "Mua xong, 李月 còn bao nhiêu tiền?",
+        "explain": "Hai chiếc hết 100 + 300 = 400 tệ. Cô ấy có 500 tệ nên còn 100 tệ; 400 tệ là số tiền đã tiêu.",
+        "points": 1,
+        "tags": ["hsk1-15", "hsk:reading"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["200 tệ", "400 tệ", "50 tệ", "100 tệ"],
+        "multiple": false,
+        "answer": [3]
+      }
+    ]
+  },
+  "authoring": {
+    "templateId": "vocabulary",
+    "templateVersion": 1,
+    "audience": "Người Việt mới bắt đầu học tiếng Trung",
+    "prerequisites": "Đã học bài 1–14 của khoá HSK 1.",
+    "difficulty": "beginner",
+    "step": 0,
+    "generatedSlides": {}
+  }
+}

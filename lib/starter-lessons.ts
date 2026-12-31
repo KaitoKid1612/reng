@@ -630,11 +630,7 @@ export const STARTER_COURSES: readonly StarterCourse[] = STARTER_LESSONS.reduce<
   [],
 );
 
-export function findStarterCourse(courseId: string) {
-  return STARTER_COURSES.find((course) => course.courseId === courseId);
-}
-
-export function starterFingerprint(starter: StarterLesson) {
+export function starterFingerprint(starter: { id: string }) {
   return `${STARTER_FINGERPRINT}${starter.id}`;
 }
 

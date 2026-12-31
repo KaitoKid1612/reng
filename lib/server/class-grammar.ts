@@ -23,7 +23,11 @@ import type { GrammarSource } from "@/lib/grammar-search";
 import type { PublicLesson } from "@/lib/lesson-schema";
 import type { Account } from "@/lib/server/account";
 
-const grammarVersionSchema = z.object({ id: z.string(), first_grammar: z.unknown() });
+const grammarVersionSchema = z.object({
+  id: z.string(),
+  schema_version: z.string().nullable(),
+  first_grammar: z.unknown(),
+});
 const lessonOriginSchema = z.object({
   id: z.string(),
   creation_fingerprint: z.string().nullable(),
@@ -61,6 +65,7 @@ export async function withTopicKeys(sources: readonly GrammarSource[]) {
 }
 
 // Version ids among these that have at least one grammar point, read without the rest of the content.
+// The lookup shows Japanese (schema 1) points only, so a Chinese class is not sent to an empty page.
 async function versionsWithGrammar(versionIds: readonly string[]) {
   if (!versionIds.length) {
     return new Set<string>();
@@ -68,13 +73,18 @@ async function versionsWithGrammar(versionIds: readonly string[]) {
   const rows = await selectRows(
     createServiceClient()
       .from("lesson_versions")
-      .select("id, first_grammar:content->grammar->0")
+      .select("id, schema_version:content->>schemaVersion, first_grammar:content->grammar->0")
       .in("id", [...versionIds]),
     grammarVersionSchema,
   );
   return new Set(
     rows
-      .filter((row) => row.first_grammar !== null && row.first_grammar !== undefined)
+      .filter(
+        (row) =>
+          row.schema_version !== "2" &&
+          row.first_grammar !== null &&
+          row.first_grammar !== undefined,
+      )
       .map((row) => row.id),
   );
 }

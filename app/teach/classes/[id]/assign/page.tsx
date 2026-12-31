@@ -25,7 +25,8 @@ import { asksLikeJlptTest } from "@/lib/jlpt-parts";
 import { listVersionPracticeQuestions } from "@/lib/server/assignments";
 import { getTeacherClass, listClassLessons, listOwnedLessons } from "@/lib/server/classes";
 import { loadOrNotFound } from "@/lib/server/pages";
-import { STARTER_COURSES, starterFingerprint } from "@/lib/starter-lessons";
+import { starterCoursesFor } from "@/lib/starter-course-list";
+import { starterFingerprint } from "@/lib/starter-lessons";
 import { shiftStudyDay, toStudyDay } from "@/lib/study-days";
 
 import type { Metadata } from "next";
@@ -115,7 +116,7 @@ export default async function AssignPage({ params }: AssignPageProps) {
         : [],
     ),
   );
-  const starterCourses = STARTER_COURSES.map((course) => ({
+  const starterCourses = starterCoursesFor(classRow.language_tag).map((course) => ({
     courseId: course.courseId,
     label: course.label,
     total: course.starters.length,
@@ -129,8 +130,8 @@ export default async function AssignPage({ params }: AssignPageProps) {
   const defaultCourseId = (
     (level && starterCourses.find((course) => course.label.includes(level))) ||
     starterCourses.find((course) => course.inClass < course.total) ||
-    starterCourses[0]
-  ).courseId;
+    starterCourses.at(0)
+  )?.courseId;
   const now = new Date();
   // A mock exam stays open a week by default, until 23:59 Vietnam time.
   const examDueAt = new Date(`${shiftStudyDay(toStudyDay(now), 7)}T23:59:00+07:00`).toISOString();
@@ -207,7 +208,7 @@ export default async function AssignPage({ params }: AssignPageProps) {
                 }))}
               />
             )}
-            {classRow.language_tag === "ja-JP" && classRow.active && (
+            {defaultCourseId && classRow.active && (
               <StarterCourseForm
                 classId={classRow.id}
                 courses={starterCourses}
@@ -220,6 +221,7 @@ export default async function AssignPage({ params }: AssignPageProps) {
               lessons={ownedLessons}
               classLessons={classLessons}
               classLanguageTag={classRow.language_tag}
+              hasStarterCourses={starterCourses.length > 0}
               nextOrderNo={Math.max(0, ...classLessons.map((lesson) => lesson.orderNo)) + 1}
               defaultAvailableAt={new Date().toISOString()}
             />

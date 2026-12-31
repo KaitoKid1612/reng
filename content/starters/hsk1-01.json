@@ -1,0 +1,1269 @@
+{
+  "title": "Bài 1 – Xin chào",
+  "order": 1,
+  "content": {
+    "schemaVersion": 2,
+    "context": {
+      "subject": "chinese",
+      "languageTag": "zh-Hans",
+      "instructionLanguageTag": "vi-VN",
+      "locale": "zh-CN"
+    },
+    "objectives": [
+      "Đọc được bốn thanh điệu và thanh nhẹ trong các từ của bài",
+      "Chào bạn bè, thầy cô và cả lớp cho đúng phép lịch sự",
+      "Nói cảm ơn, xin lỗi, tạm biệt và đáp lại cho phù hợp"
+    ],
+    "vocab": [
+      {
+        "id": "h01-v01",
+        "text": "你",
+        "reading": "nǐ",
+        "meaning": "bạn, anh, chị, em (chỉ người đang nghe)",
+        "examples": [
+          {
+            "text": "谢谢你！",
+            "reading": "Xièxie nǐ!",
+            "meaning": "Cảm ơn bạn!"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h01-v02",
+        "text": "您",
+        "reading": "nín",
+        "meaning": "ông, bà, thầy, cô, anh, chị (cách gọi lịch sự của 你)",
+        "examples": [
+          {
+            "text": "老师，您好！",
+            "reading": "Lǎoshī, nín hǎo!",
+            "meaning": "Em chào thầy ạ!"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h01-v03",
+        "text": "好",
+        "reading": "hǎo",
+        "meaning": "tốt, khoẻ; dùng trong lời chào; “được” khi đồng ý",
+        "examples": [
+          {
+            "text": "大家好！",
+            "reading": "Dàjiā hǎo!",
+            "meaning": "Chào mọi người!"
+          },
+          {
+            "text": "好，谢谢！",
+            "reading": "Hǎo, xièxie!",
+            "meaning": "Được, cảm ơn!"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h01-v04",
+        "text": "你好",
+        "reading": "nǐ hǎo",
+        "meaning": "xin chào (nói với một người)",
+        "examples": [
+          {
+            "text": "你好，李月！",
+            "reading": "Nǐ hǎo, Lǐ Yuè!",
+            "meaning": "Chào bạn, Lý Nguyệt!"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h01-v05",
+        "text": "我",
+        "reading": "wǒ",
+        "meaning": "tôi, mình, em",
+        "examples": [
+          {
+            "text": "我谢谢大家！",
+            "reading": "Wǒ xièxie dàjiā!",
+            "meaning": "Tôi xin cảm ơn mọi người!"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h01-v06",
+        "text": "们",
+        "reading": "men",
+        "meaning": "đứng sau từ chỉ người để nói số nhiều: các, chúng",
+        "examples": [
+          {
+            "text": "同学们好！",
+            "reading": "Tóngxuémen hǎo!",
+            "meaning": "Chào các bạn học!"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h01-v07",
+        "text": "你们",
+        "reading": "nǐmen",
+        "meaning": "các bạn, các anh chị, các em",
+        "examples": [
+          {
+            "text": "谢谢你们！",
+            "reading": "Xièxie nǐmen!",
+            "meaning": "Cảm ơn các bạn!"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h01-v08",
+        "text": "我们",
+        "reading": "wǒmen",
+        "meaning": "chúng tôi, chúng ta, chúng mình",
+        "examples": [
+          {
+            "text": "我们谢谢您！",
+            "reading": "Wǒmen xièxie nín!",
+            "meaning": "Chúng em cảm ơn thầy ạ!"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h01-v09",
+        "text": "他",
+        "reading": "tā",
+        "meaning": "anh ấy, ông ấy, cậu ấy (nam)",
+        "examples": [
+          {
+            "text": "他谢谢你。",
+            "reading": "Tā xièxie nǐ.",
+            "meaning": "Anh ấy cảm ơn bạn."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h01-v10",
+        "text": "她",
+        "reading": "tā",
+        "meaning": "cô ấy, chị ấy, bà ấy (nữ)",
+        "examples": [
+          {
+            "text": "谢谢她！",
+            "reading": "Xièxie tā!",
+            "meaning": "Cảm ơn cô ấy!"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h01-v11",
+        "text": "他们",
+        "reading": "tāmen",
+        "meaning": "họ, các anh ấy (nhóm nam, hoặc có cả nam và nữ)",
+        "examples": [
+          {
+            "text": "谢谢他们！",
+            "reading": "Xièxie tāmen!",
+            "meaning": "Cảm ơn họ!"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h01-v12",
+        "text": "她们",
+        "reading": "tāmen",
+        "meaning": "họ, các cô ấy (nhóm toàn nữ)",
+        "examples": [
+          {
+            "text": "她们谢谢老师。",
+            "reading": "Tāmen xièxie lǎoshī.",
+            "meaning": "Các bạn nữ ấy cảm ơn cô giáo."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h01-v13",
+        "text": "老师",
+        "reading": "lǎoshī",
+        "meaning": "thầy giáo, cô giáo",
+        "examples": [
+          {
+            "text": "王老师好！",
+            "reading": "Wáng lǎoshī hǎo!",
+            "meaning": "Em chào thầy Vương ạ!"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h01-v14",
+        "text": "同学",
+        "reading": "tóngxué",
+        "meaning": "bạn học, bạn cùng lớp; cũng dùng để gọi một học sinh",
+        "examples": [
+          {
+            "text": "同学，你好！",
+            "reading": "Tóngxué, nǐ hǎo!",
+            "meaning": "Chào bạn! (gọi một bạn học sinh)"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h01-v15",
+        "text": "谢谢",
+        "reading": "xièxie",
+        "meaning": "cảm ơn",
+        "examples": [
+          {
+            "text": "谢谢您，李老师！",
+            "reading": "Xièxie nín, Lǐ lǎoshī!",
+            "meaning": "Em cảm ơn cô Lý ạ!"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h01-v16",
+        "text": "不客气",
+        "reading": "bú kèqi",
+        "meaning": "không có gì, đừng khách sáo (đáp lại lời cảm ơn)",
+        "examples": [
+          {
+            "text": "不客气，再见！",
+            "reading": "Bú kèqi, zàijiàn!",
+            "meaning": "Không có gì, tạm biệt nhé!"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h01-v17",
+        "text": "对不起",
+        "reading": "duìbuqǐ",
+        "meaning": "xin lỗi",
+        "examples": [
+          {
+            "text": "对不起，老师！",
+            "reading": "Duìbuqǐ, lǎoshī!",
+            "meaning": "Em xin lỗi thầy ạ!"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h01-v18",
+        "text": "没关系",
+        "reading": "méi guānxi",
+        "meaning": "không sao đâu (đáp lại lời xin lỗi)",
+        "examples": [
+          {
+            "text": "没关系，王明。",
+            "reading": "Méi guānxi, Wáng Míng.",
+            "meaning": "Không sao đâu, Vương Minh."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h01-v19",
+        "text": "大家",
+        "reading": "dàjiā",
+        "meaning": "mọi người, cả lớp, tất cả",
+        "examples": [
+          {
+            "text": "谢谢大家！",
+            "reading": "Xièxie dàjiā!",
+            "meaning": "Cảm ơn mọi người!"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h01-v20",
+        "text": "再见",
+        "reading": "zàijiàn",
+        "meaning": "tạm biệt, hẹn gặp lại",
+        "examples": [
+          {
+            "text": "同学们，再见！",
+            "reading": "Tóngxuémen, zàijiàn!",
+            "meaning": "Tạm biệt các bạn!"
+          }
+        ],
+        "audio": null
+      }
+    ],
+    "grammar": [
+      {
+        "id": "h01-g1",
+        "pattern": "你 / 您 / 老师 / 大家 + 好",
+        "meaning": "Chào bạn / chào thầy cô / chào mọi người",
+        "explain": "Muốn chào ai, nói từ chỉ người đó trước rồi thêm 好. Tiếng Việt nói “chào thầy”, tiếng Trung nói ngược lại: 老师好. Với thầy cô, người lớn tuổi, khách, dùng 您好. Không chào bằng 好你 hay 好老师.",
+        "examples": [
+          {
+            "text": "您好！",
+            "reading": "Nín hǎo!",
+            "meaning": "Xin chào ông/bà ạ!"
+          },
+          {
+            "text": "你们好！",
+            "reading": "Nǐmen hǎo!",
+            "meaning": "Chào các bạn!"
+          },
+          {
+            "text": "李老师好！",
+            "reading": "Lǐ lǎoshī hǎo!",
+            "meaning": "Em chào cô Lý ạ!"
+          },
+          {
+            "text": "老师们好！",
+            "reading": "Lǎoshīmen hǎo!",
+            "meaning": "Em chào các thầy cô ạ!"
+          }
+        ]
+      },
+      {
+        "id": "h01-g2",
+        "pattern": "我 / 你 / 他 / 她 / 同学 / 老师 + 们",
+        "meaning": "chúng tôi, các bạn, họ, các bạn học, các thầy cô",
+        "explain": "们 đứng sau từ chỉ người để nói số nhiều, còn “các, chúng” của tiếng Việt đứng trước. Nhóm có cả nam và nữ viết 他们; 她们 chỉ dùng khi tất cả là nữ. 大家 đã là số nhiều nên không thêm 们.",
+        "examples": [
+          {
+            "text": "他们谢谢你。",
+            "reading": "Tāmen xièxie nǐ.",
+            "meaning": "Họ cảm ơn bạn."
+          },
+          {
+            "text": "谢谢老师们！",
+            "reading": "Xièxie lǎoshīmen!",
+            "meaning": "Cảm ơn các thầy cô!"
+          },
+          {
+            "text": "同学们，谢谢你们！",
+            "reading": "Tóngxuémen, xièxie nǐmen!",
+            "meaning": "Các bạn ơi, cảm ơn các bạn!"
+          }
+        ]
+      },
+      {
+        "id": "h01-g3",
+        "pattern": "谢谢 → 不客气，对不起 → 没关系",
+        "meaning": "Cảm ơn → Không có gì; Xin lỗi → Không sao",
+        "explain": "谢谢 có thể nói một mình hoặc thêm người ở sau: 谢谢你, 谢谢老师. Nghe 谢谢 thì đáp 不客气. Nghe 对不起 thì đáp 没关系, không đáp 不客气.",
+        "examples": [
+          {
+            "text": "谢谢你，王明！",
+            "reading": "Xièxie nǐ, Wáng Míng!",
+            "meaning": "Cảm ơn bạn, Vương Minh!"
+          },
+          {
+            "text": "不客气，阮兰！",
+            "reading": "Bú kèqi, Ruǎn Lán!",
+            "meaning": "Không có gì, Lan!"
+          },
+          {
+            "text": "对不起，李月！",
+            "reading": "Duìbuqǐ, Lǐ Yuè!",
+            "meaning": "Xin lỗi bạn, Lý Nguyệt!"
+          },
+          {
+            "text": "没关系，再见！",
+            "reading": "Méi guānxi, zàijiàn!",
+            "meaning": "Không sao đâu, tạm biệt!"
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "h01-d01",
+        "speaker": "王老师",
+        "text": "同学们好！",
+        "reading": "Tóngxuémen hǎo!",
+        "meaning": "Chào các em!",
+        "audio": null
+      },
+      {
+        "id": "h01-d02",
+        "speaker": "兰",
+        "text": "王老师，您好！",
+        "reading": "Wáng lǎoshī, nín hǎo!",
+        "meaning": "Em chào thầy Vương ạ!",
+        "audio": null
+      },
+      {
+        "id": "h01-d03",
+        "speaker": "南",
+        "text": "老师，对不起！",
+        "reading": "Lǎoshī, duìbuqǐ!",
+        "meaning": "Thầy ơi, em xin lỗi ạ! (Nam vào lớp muộn)",
+        "audio": null
+      },
+      {
+        "id": "h01-d04",
+        "speaker": "王老师",
+        "text": "没关系，阮南。",
+        "reading": "Méi guānxi, Ruǎn Nán.",
+        "meaning": "Không sao đâu, Nam.",
+        "audio": null
+      },
+      {
+        "id": "h01-d05",
+        "speaker": "南",
+        "text": "谢谢您！",
+        "reading": "Xièxie nín!",
+        "meaning": "Em cảm ơn thầy ạ!",
+        "audio": null
+      },
+      {
+        "id": "h01-d06",
+        "speaker": "王老师",
+        "text": "不客气！",
+        "reading": "Bú kèqi!",
+        "meaning": "Không có gì!",
+        "audio": null
+      },
+      {
+        "id": "h01-d07",
+        "speaker": "李月",
+        "text": "大家好！",
+        "reading": "Dàjiā hǎo!",
+        "meaning": "Chào mọi người!",
+        "audio": null
+      },
+      {
+        "id": "h01-d08",
+        "speaker": "兰",
+        "text": "你好，李月！",
+        "reading": "Nǐ hǎo, Lǐ Yuè!",
+        "meaning": "Chào bạn, Lý Nguyệt!",
+        "audio": null
+      },
+      {
+        "id": "h01-d09",
+        "speaker": "李月",
+        "text": "兰，谢谢你！",
+        "reading": "Lán, xièxie nǐ!",
+        "meaning": "Lan ơi, cảm ơn bạn nhé! (Lan đã giúp Lý Nguyệt)",
+        "audio": null
+      },
+      {
+        "id": "h01-d10",
+        "speaker": "兰",
+        "text": "不客气！",
+        "reading": "Bú kèqi!",
+        "meaning": "Không có gì!",
+        "audio": null
+      },
+      {
+        "id": "h01-d11",
+        "speaker": "李月",
+        "text": "王老师，再见！",
+        "reading": "Wáng lǎoshī, zàijiàn!",
+        "meaning": "Em chào thầy Vương, em về ạ!",
+        "audio": null
+      },
+      {
+        "id": "h01-d12",
+        "speaker": "王老师",
+        "text": "再见，同学们！",
+        "reading": "Zàijiàn, tóngxuémen!",
+        "meaning": "Tạm biệt các em!",
+        "audio": null
+      }
+    ],
+    "slides": [
+      {
+        "id": "g-title",
+        "type": "title",
+        "text": "Bài 1 – Xin chào"
+      },
+      {
+        "id": "g-goals",
+        "type": "note",
+        "title": "Mục tiêu buổi học",
+        "body": "Đọc được bốn thanh điệu và thanh nhẹ trong các từ của bài\nChào bạn bè, thầy cô và cả lớp cho đúng phép lịch sự\nNói cảm ơn, xin lỗi, tạm biệt và đáp lại cho phù hợp"
+      },
+      {
+        "id": "h01-n1",
+        "type": "note",
+        "title": "Bốn thanh điệu và thanh nhẹ",
+        "body": "Thanh 1 (mā): cao và đều, như không dấu nhưng cao hơn.\nThanh 2 (má): đi lên, gần giống dấu sắc.\nThanh 3 (mǎ): xuống thấp rồi hơi lên, gần giống dấu hỏi.\nThanh 4 (mà): rơi nhanh từ cao xuống. Đừng đọc như dấu huyền.\nThanh nhẹ (ma): ngắn, nhẹ, không có dấu.\nĐọc sai thanh là thành từ khác, nên hãy đọc to cùng thầy cô."
+      },
+      {
+        "id": "h01-w01",
+        "type": "vocab",
+        "refs": ["h01-v01", "h01-v02"]
+      },
+      {
+        "id": "h01-w02",
+        "type": "vocab",
+        "refs": ["h01-v03", "h01-v04"]
+      },
+      {
+        "id": "h01-w03",
+        "type": "vocab",
+        "refs": ["h01-v05", "h01-v06"]
+      },
+      {
+        "id": "h01-w04",
+        "type": "vocab",
+        "refs": ["h01-v07", "h01-v08"]
+      },
+      {
+        "id": "h01-w05",
+        "type": "vocab",
+        "refs": ["h01-v09", "h01-v10"]
+      },
+      {
+        "id": "h01-w06",
+        "type": "vocab",
+        "refs": ["h01-v11", "h01-v12"]
+      },
+      {
+        "id": "h01-w07",
+        "type": "vocab",
+        "refs": ["h01-v13", "h01-v14"]
+      },
+      {
+        "id": "h01-w08",
+        "type": "vocab",
+        "refs": ["h01-v15", "h01-v16"]
+      },
+      {
+        "id": "h01-w09",
+        "type": "vocab",
+        "refs": ["h01-v17", "h01-v18"]
+      },
+      {
+        "id": "h01-w10",
+        "type": "vocab",
+        "refs": ["h01-v19", "h01-v20"]
+      },
+      {
+        "id": "h01-n2",
+        "type": "note",
+        "title": "Đọc cho đúng",
+        "body": "Hai thanh 3 đứng liền nhau: chữ trước đọc thành thanh 2. 你好 viết nǐ hǎo, đọc ní hǎo.\nd (duì) đọc như “t”; t (tā, tóng) đọc như “th” của tiếng Việt.\nsh (lǎoshī): cong đầu lưỡi lên.\nx (xièxie): đầu lưỡi sau răng dưới, miệng hơi cười.\nk (kèqi) và q (qǐ): bật hơi mạnh.\n他 và 她 đọc giống hệt nhau, chỉ khác chữ viết."
+      },
+      {
+        "id": "g-grammar-h01-g1",
+        "type": "grammar",
+        "ref": "h01-g1"
+      },
+      {
+        "id": "g-grammar-h01-g2",
+        "type": "grammar",
+        "ref": "h01-g2"
+      },
+      {
+        "id": "g-grammar-h01-g3",
+        "type": "grammar",
+        "ref": "h01-g3"
+      },
+      {
+        "id": "g-dialogue-h01-d01",
+        "type": "dialogue",
+        "refs": ["h01-d01", "h01-d02", "h01-d03"]
+      },
+      {
+        "id": "g-dialogue-h01-d04",
+        "type": "dialogue",
+        "refs": ["h01-d04", "h01-d05", "h01-d06"]
+      },
+      {
+        "id": "g-dialogue-h01-d07",
+        "type": "dialogue",
+        "refs": ["h01-d07", "h01-d08", "h01-d09"]
+      },
+      {
+        "id": "g-dialogue-h01-d10",
+        "type": "dialogue",
+        "refs": ["h01-d10", "h01-d11", "h01-d12"]
+      },
+      {
+        "id": "h01-n3",
+        "type": "note",
+        "title": "Xưng hô ở lớp học",
+        "body": "老师 dùng cho cả thầy và cô.\nHọ đứng trước: 王老师 là thầy Vương, 李老师 là cô Lý.\nKhông gọi thầy cô bằng tên trống không.\nVới thầy cô, người lớn tuổi và khách, dùng 您.\nVới bạn bè, dùng 你.\n大家 có âm Hán Việt “đại gia” nhưng nghĩa là “mọi người”."
+      },
+      {
+        "id": "g-quiz-h01-q01",
+        "type": "quiz",
+        "ref": "h01-q01"
+      },
+      {
+        "id": "g-quiz-h01-q02",
+        "type": "quiz",
+        "ref": "h01-q02"
+      },
+      {
+        "id": "g-quiz-h01-q06",
+        "type": "quiz",
+        "ref": "h01-q06"
+      },
+      {
+        "id": "g-quiz-h01-q07",
+        "type": "quiz",
+        "ref": "h01-q07"
+      },
+      {
+        "id": "g-quiz-h01-q11",
+        "type": "quiz",
+        "ref": "h01-q11"
+      },
+      {
+        "id": "g-quiz-h01-q12",
+        "type": "quiz",
+        "ref": "h01-q12"
+      },
+      {
+        "id": "g-quiz-h01-q13",
+        "type": "quiz",
+        "ref": "h01-q13"
+      },
+      {
+        "id": "g-quiz-h01-q21",
+        "type": "quiz",
+        "ref": "h01-q21"
+      },
+      {
+        "id": "g-homework",
+        "type": "note",
+        "title": "Luyện thêm sau buổi học",
+        "body": "Ôn lại từ và mẫu câu hôm nay, rồi làm bài tập giáo viên giao trong lớp."
+      }
+    ],
+    "questions": [
+      {
+        "id": "h01-q01",
+        "prompt": "Từ nào nghĩa là “thầy giáo, cô giáo”?",
+        "explain": "老师 (lǎoshī) là thầy giáo hoặc cô giáo, dùng chung cho cả nam và nữ. 同学 là bạn học.",
+        "points": 1,
+        "tags": ["hsk1-01", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["同学", "大家", "老师", "我们"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h01-q02",
+        "prompt": "大家 nghĩa là gì?",
+        "explain": "大家 (dàjiā) nghĩa là mọi người. Âm Hán Việt là “đại gia” nhưng từ này không chỉ người giàu.",
+        "points": 1,
+        "tags": ["hsk1-01", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["mọi người", "đại gia, người giàu có", "gia đình lớn", "bạn cùng lớp"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h01-q03",
+        "prompt": "Tan học, bạn ra về và nói với cô Lý: “李老师，____！”",
+        "explain": "再见 (zàijiàn) là lời tạm biệt. 您好 dùng khi mới gặp, không dùng lúc ra về.",
+        "points": 1,
+        "tags": ["hsk1-01", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["您好", "没关系", "不客气", "再见"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h01-q04",
+        "prompt": "Từ nào nghĩa là “cảm ơn”?",
+        "explain": "谢谢 (xièxie) là cảm ơn. 对不起 là xin lỗi, 没关系 là không sao, 再见 là tạm biệt.",
+        "points": 1,
+        "tags": ["hsk1-01", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["对不起", "谢谢", "没关系", "再见"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h01-q05",
+        "prompt": "您 khác 你 ở điểm nào?",
+        "explain": "Cả hai đều chỉ một người đang nghe, nhưng 您 (nín) thể hiện sự kính trọng: dùng với thầy cô, người lớn tuổi, khách. Nói với nhiều người thì dùng 你们.",
+        "points": 1,
+        "tags": ["hsk1-01", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": [
+          "您 chỉ nhiều người",
+          "您 lịch sự hơn",
+          "您 chỉ dùng cho nữ",
+          "您 dùng để tự xưng"
+        ],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h01-q06",
+        "prompt": "Pinyin đúng của 老师 là gì?",
+        "explain": "老师 đọc là lǎoshī: thanh 3 rồi thanh 1. Âm sh phải cong lưỡi, khác với s.",
+        "points": 1,
+        "tags": ["hsk1-01", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["lǎosī", "lǎoshí", "lāoshī", "lǎoshī"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h01-q07",
+        "prompt": "Pinyin đúng của 再见 là gì?",
+        "explain": "再见 đọc là zàijiàn, cả hai chữ đều thanh 4. z đọc thẳng lưỡi, khác zh; j không bật hơi, khác q.",
+        "points": 1,
+        "tags": ["hsk1-01", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["zàijiàn", "zhàijiàn", "zàiqiàn", "zàijiān"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h01-q08",
+        "prompt": "Pinyin đúng của 谢谢 là gì?",
+        "explain": "谢谢 đọc là xièxie: chữ đầu thanh 4, chữ sau thanh nhẹ. Đọc xiéxie là sai thanh.",
+        "points": 1,
+        "tags": ["hsk1-01", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["jièjie", "xiéxie", "xièxie", "xiēxie"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h01-q09",
+        "prompt": "Gõ pinyin có dấu của từ 同学 (bạn học).",
+        "explain": "同学 đọc là tóngxué, cả hai chữ đều thanh 2. Sau x viết u nhưng đọc là ü.",
+        "points": 1,
+        "tags": ["hsk1-01", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "fill",
+        "inputMode": "pinyin",
+        "kanjiStrict": false,
+        "answer": ["tóngxué"]
+      },
+      {
+        "id": "h01-q10",
+        "prompt": "Gõ pinyin có dấu của từ 大家 (mọi người).",
+        "explain": "大家 đọc là dàjiā: chữ đầu thanh 4, chữ sau thanh 1.",
+        "points": 1,
+        "tags": ["hsk1-01", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "fill",
+        "inputMode": "pinyin",
+        "kanjiStrict": false,
+        "answer": ["dàjiā"]
+      },
+      {
+        "id": "h01-q11",
+        "prompt": "Bạn gặp một mình thầy Vương và lễ phép chào: “王老师，____！”",
+        "explain": "Từ chỉ người đứng trước, 好 đứng sau: 您好. 你们好 và 大家好 dùng để chào nhiều người, còn “好您” là sai trật tự.",
+        "points": 1,
+        "tags": ["hsk1-01", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["好您", "您好", "你们好", "大家好"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h01-q12",
+        "prompt": "Hai bạn học vừa giúp Nam. Nam nói với cả hai: “谢谢你____！”",
+        "explain": "Nói với hai người thì phải dùng số nhiều: 你 + 们 thành 你们 (các bạn). 谢谢你们！ là “Cảm ơn các bạn!”.",
+        "points": 1,
+        "tags": ["hsk1-01", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["好", "我", "她", "们"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h01-q13",
+        "prompt": "Hai bạn nữ vừa giúp bạn. Bạn nói với Nam “Cảm ơn các bạn ấy!”: “谢谢____！”",
+        "explain": "Cả hai người được nhắc tới đều là nữ nên viết 她们. 他们 dùng khi trong nhóm có nam. 你们 là các bạn đang nghe.",
+        "points": 1,
+        "tags": ["hsk1-01", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["她们", "他们", "你们", "我们"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h01-q14",
+        "prompt": "Nam lỡ giẫm vào chân Lý Nguyệt. 南：对不起！ 李月：____！",
+        "explain": "Đáp lại 对不起 (xin lỗi) là 没关系 (không sao). 不客气 chỉ dùng để đáp lại lời cảm ơn.",
+        "points": 1,
+        "tags": ["hsk1-01", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["不客气", "再见", "没关系", "你好"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h01-q15",
+        "prompt": "Bạn cảm ơn cô Lý một cách lịch sự: “谢谢____，李老师！”",
+        "explain": "谢谢 + người được cảm ơn: 谢谢您. 您好 là lời chào, không đứng sau 谢谢.",
+        "points": 1,
+        "tags": ["hsk1-01", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["您", "您好", "我", "们"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h01-q16",
+        "prompt": "Sắp xếp thành câu: “Chào các bạn học!”",
+        "explain": "同学们好！ 们 đứng ngay sau 同学 để chỉ số nhiều, 好 đứng cuối.",
+        "points": 1,
+        "tags": ["hsk1-01", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-cavfux",
+            "text": "同学"
+          },
+          {
+            "id": "p-frdjen",
+            "text": "们"
+          },
+          {
+            "id": "p-a35qzj",
+            "text": "好！"
+          }
+        ],
+        "answer": ["p-cavfux", "p-frdjen", "p-a35qzj"]
+      },
+      {
+        "id": "h01-q17",
+        "prompt": "Sắp xếp thành câu: “Em chào thầy Vương!”",
+        "explain": "王老师好！ Họ 王 đứng trước 老师, 好 đứng cuối câu.",
+        "points": 1,
+        "tags": ["hsk1-01", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-76tv7d",
+            "text": "王"
+          },
+          {
+            "id": "p-edyaex",
+            "text": "老师"
+          },
+          {
+            "id": "p-fznujv",
+            "text": "好！"
+          }
+        ],
+        "answer": ["p-76tv7d", "p-edyaex", "p-fznujv"]
+      },
+      {
+        "id": "h01-q18",
+        "prompt": "Sắp xếp thành câu: “Chúng em cảm ơn cô giáo.”",
+        "explain": "我们谢谢老师。 Trật tự giống tiếng Việt: người cảm ơn + 谢谢 + người được cảm ơn. “Chúng em” là 我们 nên 们 đi liền sau 我; 我谢谢老师们 lại là “Em cảm ơn các thầy cô”.",
+        "points": 1,
+        "tags": ["hsk1-01", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-tr3x89",
+            "text": "我"
+          },
+          {
+            "id": "p-2n7h6w",
+            "text": "们"
+          },
+          {
+            "id": "p-pbf63h",
+            "text": "谢谢"
+          },
+          {
+            "id": "p-5u7rwp",
+            "text": "老师。"
+          }
+        ],
+        "answer": ["p-tr3x89", "p-2n7h6w", "p-pbf63h", "p-5u7rwp"]
+      },
+      {
+        "id": "h01-q19",
+        "prompt": "Nối từ với nghĩa đúng.",
+        "explain": "同学 bạn học, 我们 chúng tôi, 对不起 xin lỗi, 再见 tạm biệt, 您 cách gọi lịch sự người đang nghe.",
+        "points": 1,
+        "tags": ["hsk1-01", "hsk:match"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "match",
+        "left": ["同学", "我们", "对不起", "再见", "您"],
+        "right": [
+          "tạm biệt",
+          "xin lỗi",
+          "chúng tôi, chúng ta",
+          "ông, bà, thầy, cô (lịch sự)",
+          "bạn học"
+        ],
+        "answer": [
+          [0, 4],
+          [1, 2],
+          [2, 1],
+          [3, 0],
+          [4, 3]
+        ]
+      },
+      {
+        "id": "h01-q20",
+        "prompt": "Nối câu nói với câu đáp phù hợp.",
+        "explain": "Cảm ơn thì đáp 不客气, xin lỗi thì đáp 没关系. Thầy cô chào lớp thì lớp chào lại 老师好; trò tạm biệt thì thầy cô cũng nói 再见.",
+        "points": 1,
+        "tags": ["hsk1-01", "hsk:match"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "match",
+        "left": ["谢谢你！", "对不起！", "同学们好！", "老师，再见！"],
+        "right": ["没关系！", "老师好！", "同学们，再见！", "不客气！"],
+        "answer": [
+          [0, 3],
+          [1, 0],
+          [2, 1],
+          [3, 2]
+        ]
+      },
+      {
+        "id": "h01-q21",
+        "prompt": "Bạn mới gặp Lý Nguyệt, bạn ấy nói: “你好！” Bạn đáp thế nào?",
+        "explain": "Nghe 你好 thì chào lại 你好. 不客气 để đáp lời cảm ơn, 没关系 để đáp lời xin lỗi.",
+        "points": 1,
+        "tags": ["hsk1-01", "hsk:reply"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["再见！", "不客气！", "你好！", "没关系！"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h01-q22",
+        "prompt": "Cuối giờ, cô Lý nói: “同学们，再见！” Bạn đáp thế nào?",
+        "explain": "Cô nói tạm biệt nên bạn cũng đáp 再见. 您好 là lời chào lúc gặp mặt.",
+        "points": 1,
+        "tags": ["hsk1-01", "hsk:reply"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["李老师，您好！", "李老师，再见！", "不客气，李老师！", "没关系，李老师！"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h01-q23",
+        "passage": "李老师：同学们好！\n同学们：老师好！\n南：老师，对不起！\n李老师：没关系，阮南。\n南：谢谢您！",
+        "prompt": "Theo đoạn hội thoại, câu nào đúng?",
+        "explain": "Nam nói 老师，对不起！ nên Nam là người xin lỗi, cô Lý đáp 没关系. Sau đó Nam cảm ơn cô (谢谢您), không phải cảm ơn cả lớp.",
+        "points": 1,
+        "tags": ["hsk1-01", "hsk:reading"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": [
+          "Cô Lý xin lỗi Nam.",
+          "Cả lớp xin lỗi cô Lý.",
+          "Nam cảm ơn cả lớp.",
+          "Nam xin lỗi cô Lý."
+        ],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h01-q24",
+        "passage": "王老师，您好！谢谢您！\n同学们，你们好！谢谢你们！\n老师，再见！同学们，再见！\n阮兰",
+        "prompt": "Đây là tấm thiệp Lan viết. Lan cảm ơn những ai?",
+        "explain": "Lan viết 谢谢您 cho thầy Vương và 谢谢你们 cho các bạn học (同学们). Tấm thiệp không nhắc tới cô Lý.",
+        "points": 1,
+        "tags": ["hsk1-01", "hsk:reading"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": [
+          "Thầy Vương và các bạn học",
+          "Chỉ thầy Vương",
+          "Chỉ các bạn học",
+          "Thầy Vương và cô Lý"
+        ],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h01-q25",
+        "prompt": "没关系 nghĩa là gì?",
+        "explain": "没关系 (méi guānxi) là “không sao đâu”, dùng khi người khác xin lỗi. “Đừng khách sáo” là 不客气.",
+        "points": 1,
+        "tags": ["hsk1-01", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["đừng khách sáo", "không sao đâu", "hẹn gặp lại", "xin lỗi"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h01-q26",
+        "prompt": "Từ nào chỉ một người nữ được nhắc tới (cô ấy, chị ấy)?",
+        "explain": "她 (tā) có bộ nữ 女 bên trái, chỉ “cô ấy”. 他 đọc giống hệt nhưng chỉ nam giới.",
+        "points": 1,
+        "tags": ["hsk1-01", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["他", "你", "您", "她"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h01-q27",
+        "prompt": "Thầy Vương bước vào và chào tất cả mọi người trong phòng: “____好！”",
+        "explain": "大家好！ là “Chào mọi người!”. 老师好 là lời học sinh chào thầy cô, còn 我 và 她 không dùng để chào người đang nghe.",
+        "points": 1,
+        "tags": ["hsk1-01", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["大家", "我", "老师", "她"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h01-q28",
+        "prompt": "Pinyin đúng của 不客气 là gì?",
+        "explain": "不客气 đọc là bú kèqi. k phải bật hơi, khác g; q khác x; 客 mang thanh 4.",
+        "points": 1,
+        "tags": ["hsk1-01", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["bú gèqi", "bú kèxi", "bú kèqi", "bú kēqi"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h01-q29",
+        "prompt": "Pinyin đúng của 对不起 là gì?",
+        "explain": "对不起 đọc là duìbuqǐ. d không bật hơi (gần như “t” tiếng Việt), q bật hơi, và 起 mang thanh 3.",
+        "points": 1,
+        "tags": ["hsk1-01", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["duìbuqǐ", "tuìbuqǐ", "duìbujǐ", "duìbuqī"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h01-q30",
+        "prompt": "Bạn gặp một vị khách lớn tuổi. Chọn cách chào kính trọng nhất: “____好！”",
+        "explain": "Với người lớn tuổi hoặc khách, 您好 là cách chào kính trọng. 你好 dùng với bạn bè; 他 và 们 không dùng để chào.",
+        "points": 1,
+        "tags": ["hsk1-01", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["你", "他", "们", "您"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h01-q31",
+        "prompt": "Nam nói với bạn, thay cho cả Nam và Lan: “____谢谢你！” (Bọn mình cảm ơn bạn!)",
+        "explain": "Người nói tính cả mình trong nhóm nên dùng 我们. 他们 là “họ”, không gồm người nói.",
+        "points": 1,
+        "tags": ["hsk1-01", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["他们", "我们", "你们", "她们"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h01-q32",
+        "prompt": "Lan (nữ) và Nam (nam) vừa giúp cả lớp. Cô Lý nói với lớp: “谢谢____！” (Cảm ơn hai bạn ấy!)",
+        "explain": "Nhóm có cả nam lẫn nữ thì viết 他们. 她们 chỉ dùng khi tất cả là nữ, còn 他 và 她 chỉ một người.",
+        "points": 1,
+        "tags": ["hsk1-01", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["她们", "他", "他们", "她"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h01-q33",
+        "prompt": "王明：____！ 兰：不客气！",
+        "explain": "Lan đáp 不客气 (không có gì), vậy trước đó Vương Minh đã cảm ơn. Nếu là 对不起 thì Lan sẽ đáp 没关系.",
+        "points": 1,
+        "tags": ["hsk1-01", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["谢谢你", "对不起", "你好", "再见"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h01-q34",
+        "prompt": "Sắp xếp thành câu: “Mọi người hãy cảm ơn thầy Vương nhé!”",
+        "explain": "大家谢谢王老师！ Đây là lời nhắc cả nhóm cảm ơn thầy: người cảm ơn đứng trước 谢谢, người được cảm ơn đứng sau. 王老师谢谢大家 lại là “Thầy Vương cảm ơn mọi người”.",
+        "points": 1,
+        "tags": ["hsk1-01", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-78amce",
+            "text": "大家"
+          },
+          {
+            "id": "p-jrmech",
+            "text": "谢谢"
+          },
+          {
+            "id": "p-yrrmtx",
+            "text": "王"
+          },
+          {
+            "id": "p-6utm6m",
+            "text": "老师！"
+          }
+        ],
+        "answer": ["p-78amce", "p-jrmech", "p-yrrmtx", "p-6utm6m"]
+      },
+      {
+        "id": "h01-q35",
+        "prompt": "Sắp xếp thành câu: “Họ cảm ơn bạn.”",
+        "explain": "他们谢谢你。 “Họ” là 他们 nên 们 đi với 他. 他谢谢你们 lại là “Anh ấy cảm ơn các bạn”.",
+        "points": 1,
+        "tags": ["hsk1-01", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-nf7qm5",
+            "text": "他"
+          },
+          {
+            "id": "p-65nuqc",
+            "text": "们"
+          },
+          {
+            "id": "p-3bvfcg",
+            "text": "谢谢"
+          },
+          {
+            "id": "p-4qrksp",
+            "text": "你。"
+          }
+        ],
+        "answer": ["p-nf7qm5", "p-65nuqc", "p-3bvfcg", "p-4qrksp"]
+      },
+      {
+        "id": "h01-q36",
+        "prompt": "Sắp xếp thành câu: “Chào các bạn!”",
+        "explain": "你们好！ Chào nhiều người thì thêm 们 sau 你, rồi mới đến 好.",
+        "points": 1,
+        "tags": ["hsk1-01", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-da769r",
+            "text": "你"
+          },
+          {
+            "id": "p-zx5tzt",
+            "text": "们"
+          },
+          {
+            "id": "p-fcvywm",
+            "text": "好！"
+          }
+        ],
+        "answer": ["p-da769r", "p-zx5tzt", "p-fcvywm"]
+      },
+      {
+        "id": "h01-q37",
+        "prompt": "Nối chữ với pinyin đúng.",
+        "explain": "我 wǒ, 你 nǐ, 您 nín, 他 tā, 好 hǎo, 们 men. 你 mang thanh 3, còn 您 mang thanh 2 và có âm n ở cuối.",
+        "points": 1,
+        "tags": ["hsk1-01", "hsk:match"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "match",
+        "left": ["我", "你", "您", "他", "好", "们"],
+        "right": ["hǎo", "nǐ", "wǒ", "nín", "men", "tā"],
+        "answer": [
+          [0, 2],
+          [1, 1],
+          [2, 3],
+          [3, 5],
+          [4, 0],
+          [5, 4]
+        ]
+      },
+      {
+        "id": "h01-q38",
+        "prompt": "Vương Minh làm rơi sách của bạn và nói: “对不起！” Bạn đáp thế nào?",
+        "explain": "Bạn ấy xin lỗi nên bạn đáp 没关系 (không sao đâu). 不客气 chỉ dùng khi được cảm ơn.",
+        "points": 1,
+        "tags": ["hsk1-01", "hsk:reply"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["不客气，王明！", "没关系，王明！", "你好，王明！", "谢谢你，王明！"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h01-q39",
+        "passage": "王明：李月，你好！\n李月：你好，王明！\n王明：谢谢你！\n李月：不客气。再见！\n王明：再见！",
+        "prompt": "Theo đoạn hội thoại, câu nào đúng?",
+        "explain": "Vương Minh nói 谢谢你 và Lý Nguyệt đáp 不客气. Trong đoạn không có ai nói 对不起.",
+        "points": 1,
+        "tags": ["hsk1-01", "hsk:reading"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": [
+          "Lý Nguyệt cảm ơn Vương Minh.",
+          "Lý Nguyệt xin lỗi Vương Minh.",
+          "Vương Minh cảm ơn Lý Nguyệt.",
+          "Vương Minh xin lỗi Lý Nguyệt."
+        ],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h01-q40",
+        "passage": "李月：大家好！\n兰：你好，李月！\n李月：兰，南，谢谢你们！\n兰：不客气！\n南：不客气！再见！",
+        "prompt": "Ai là người nói lời tạm biệt?",
+        "explain": "再见 nghĩa là tạm biệt, và chỉ có Nam (南) nói từ này. Lan và Lý Nguyệt chỉ chào, cảm ơn và đáp lời cảm ơn.",
+        "points": 1,
+        "tags": ["hsk1-01", "hsk:reading"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["Lan", "Lý Nguyệt", "Cả ba người", "Nam"],
+        "multiple": false,
+        "answer": [3]
+      }
+    ]
+  },
+  "authoring": {
+    "templateId": "vocabulary",
+    "templateVersion": 1,
+    "audience": "Người Việt mới bắt đầu học tiếng Trung",
+    "prerequisites": "",
+    "difficulty": "beginner",
+    "step": 0,
+    "generatedSlides": {}
+  }
+}

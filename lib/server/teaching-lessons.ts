@@ -8,8 +8,10 @@ import {
   teachingPublishedContentSchema,
 } from "@/lib/teaching-content";
 import { lessonIdSchema } from "@/lib/server/lessons";
-import { callRpc, ServiceError } from "@/lib/server/supabase";
+import { callRpc, createServiceClient, selectRows, ServiceError } from "@/lib/server/supabase";
+import { canonicalJson, starterFingerprint } from "@/lib/starter-lessons";
 
+import type { ChineseStarter } from "@/lib/chinese-starters";
 import type { TeachingDraft } from "@/lib/teaching-content";
 
 const editorSchema = teachingDraftSchema
@@ -64,6 +66,66 @@ export async function createTeachingLesson(
     },
     lessonIdSchema,
   );
+}
+
+export async function createTeachingLessonFromStarter(
+  teacherId: string,
+  starter: ChineseStarter,
+  requestId: string,
+) {
+  const { draft } = starter;
+  const lessonId = await callRpc(
+    "insert_lesson_copy",
+    {
+      p_teacher_id: teacherId,
+      p_request_id: requestId,
+      p_fingerprint: starterFingerprint(starter),
+      p_title: draft.title,
+      p_title_ja: "",
+      p_summary: "",
+      p_order: draft.order,
+      p_course_id: starter.courseId,
+      p_content: draft.content,
+      p_authoring: draft.authoring,
+      p_source_version_id: null,
+      p_attribution: null,
+    },
+    lessonIdSchema,
+  );
+  await confirmStarterAnswers(teacherId, lessonId, starter);
+  return lessonId;
+}
+
+/**
+ * Reng's review stands for the teacher's on a starter's own questions, so a lesson still equal to
+ * its starter can be published as it is; editing a question drops its confirmation as in any
+ * Chinese lesson. Returns the lesson's editor and whether it still equals the starter.
+ */
+export async function confirmStarterAnswers(
+  teacherId: string,
+  lessonId: string,
+  starter: ChineseStarter,
+) {
+  const editor = await loadTeachingEditor(teacherId, lessonId);
+  if (!editor) {
+    throw new ServiceError("not_found");
+  }
+  const isUntouched = canonicalJson(editor.content) === canonicalJson(starter.draft.content);
+  const questionIds = editor.content.questions.map((question) => question.id);
+  if (!isUntouched || questionIds.every((id) => editor.reviewedIds.includes(id))) {
+    return { editor, isUntouched };
+  }
+  const saved = await saveTeachingDraft(
+    teacherId,
+    lessonId,
+    editor.revision,
+    toTeachingDraft(editor),
+    questionIds,
+  );
+  if (saved.status === "conflict") {
+    throw new ServiceError("revision_conflict");
+  }
+  return { editor: saved.editor, isUntouched };
 }
 
 function parseDraft(value: unknown) {
@@ -162,6 +224,11 @@ export async function publishTeachingLesson(
   if (problems.length || !content.success) {
     return { status: "invalid", problems };
   }
+  // The lesson keeps the course it was made for, which orders it in lists and on the course map.
+  const [lesson] = await selectRows(
+    createServiceClient().from("lessons").select("course_id").eq("id", lessonId),
+    z.object({ course_id: z.string() }),
+  );
   try {
     const versionId = await callRpc(
       "publish_lesson",
@@ -173,7 +240,7 @@ export async function publishTeachingLesson(
         p_title_ja: "",
         p_summary: content.data.objectives.join("; "),
         p_order_no: editor.order,
-        p_course_id: "chinese",
+        p_course_id: lesson?.course_id || "chinese",
         p_content: content.data,
       },
       z.uuid(),

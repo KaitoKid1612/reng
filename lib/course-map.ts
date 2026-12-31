@@ -34,10 +34,11 @@ export interface TaggedAnswer {
 }
 
 export const N3_UNIT_COURSE_ID = "n3-unit";
+export const HSK1_COURSE_ID = "hsk1";
 
-// Minna uses a shared prefix across books; N3 uses the same two digits as its lesson IDs.
+// Minna uses a shared prefix across books; N3 and HSK 1 use the same two digits as their lesson IDs.
 export function stageTag(courseId: string, lessonOrder: number) {
-  if (courseId === N3_UNIT_COURSE_ID) {
+  if (courseId === N3_UNIT_COURSE_ID || courseId === HSK1_COURSE_ID) {
     return `${courseId}-${String(lessonOrder).padStart(2, "0")}`;
   }
   return courseId.startsWith("minna-") ? `minna-${lessonOrder}` : `${courseId}-${lessonOrder}`;

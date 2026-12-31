@@ -1,0 +1,1320 @@
+{
+  "title": "Bài 11 – Đi lại",
+  "order": 11,
+  "content": {
+    "schemaVersion": 2,
+    "context": {
+      "subject": "chinese",
+      "languageTag": "zh-Hans",
+      "instructionLanguageTag": "vi-VN",
+      "locale": "zh-CN"
+    },
+    "objectives": [
+      "Hỏi và nói đi bằng phương tiện gì",
+      "Hỏi đường và chỉ chỗ: 前边, 后边, 外边, 那边",
+      "Nói giờ đến nơi và giờ về nhà",
+      "Hỏi cách làm một việc với 怎么"
+    ],
+    "vocab": [
+      {
+        "id": "h11-v01",
+        "text": "车",
+        "reading": "chē",
+        "meaning": "xe",
+        "examples": [
+          {
+            "text": "我家没有车。",
+            "reading": "Wǒ jiā méiyǒu chē.",
+            "meaning": "Nhà tôi không có xe."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h11-v02",
+        "text": "出租车",
+        "reading": "chūzūchē",
+        "meaning": "xe taxi",
+        "examples": [
+          {
+            "text": "我坐出租车去学校。",
+            "reading": "Wǒ zuò chūzūchē qù xuéxiào.",
+            "meaning": "Tôi đi taxi đến trường."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h11-v03",
+        "text": "火车",
+        "reading": "huǒchē",
+        "meaning": "tàu hoả",
+        "examples": [
+          {
+            "text": "火车几点到？",
+            "reading": "Huǒchē jǐ diǎn dào?",
+            "meaning": "Mấy giờ tàu đến?"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h11-v04",
+        "text": "飞机",
+        "reading": "fēijī",
+        "meaning": "máy bay",
+        "examples": [
+          {
+            "text": "飞机上有很多人。",
+            "reading": "Fēijī shang yǒu hěn duō rén.",
+            "meaning": "Trên máy bay có rất nhiều người."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h11-v05",
+        "text": "坐",
+        "reading": "zuò",
+        "meaning": "ngồi; đi (xe, tàu, máy bay)",
+        "examples": [
+          {
+            "text": "请坐！",
+            "reading": "Qǐng zuò!",
+            "meaning": "Mời ngồi!"
+          },
+          {
+            "text": "他想坐飞机去北京。",
+            "reading": "Tā xiǎng zuò fēijī qù Běijīng.",
+            "meaning": "Anh ấy muốn đi máy bay đến Bắc Kinh."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h11-v06",
+        "text": "怎么",
+        "reading": "zěnme",
+        "meaning": "thế nào, bằng cách nào",
+        "examples": [
+          {
+            "text": "你怎么去学校？",
+            "reading": "Nǐ zěnme qù xuéxiào?",
+            "meaning": "Bạn đi đến trường bằng gì?"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h11-v07",
+        "text": "开",
+        "reading": "kāi",
+        "meaning": "lái (xe); mở; (tàu, xe) chạy",
+        "examples": [
+          {
+            "text": "姐姐开我的车去超市。",
+            "reading": "Jiějie kāi wǒ de chē qù chāoshì.",
+            "meaning": "Chị gái lái xe của tôi đi siêu thị."
+          },
+          {
+            "text": "他爸爸开了一个书店。",
+            "reading": "Tā bàba kāi le yí gè shūdiàn.",
+            "meaning": "Bố anh ấy đã mở một hiệu sách."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h11-v08",
+        "text": "开车",
+        "reading": "kāichē",
+        "meaning": "lái xe",
+        "examples": [
+          {
+            "text": "你会开车吗？",
+            "reading": "Nǐ huì kāichē ma?",
+            "meaning": "Bạn có biết lái xe không?"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h11-v09",
+        "text": "到",
+        "reading": "dào",
+        "meaning": "đến, tới nơi",
+        "examples": [
+          {
+            "text": "我们八点到学校。",
+            "reading": "Wǒmen bā diǎn dào xuéxiào.",
+            "meaning": "Tám giờ chúng tôi đến trường."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h11-v10",
+        "text": "回",
+        "reading": "huí",
+        "meaning": "về, trở về",
+        "examples": [
+          {
+            "text": "你今天几点回家？",
+            "reading": "Nǐ jīntiān jǐ diǎn huí jiā?",
+            "meaning": "Hôm nay mấy giờ bạn về nhà?"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h11-v11",
+        "text": "前",
+        "reading": "qián",
+        "meaning": "trước, phía trước",
+        "examples": [
+          {
+            "text": "学校前边有很多车。",
+            "reading": "Xuéxiào qiánbian yǒu hěn duō chē.",
+            "meaning": "Phía trước trường có rất nhiều xe."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h11-v12",
+        "text": "后",
+        "reading": "hòu",
+        "meaning": "sau, phía sau",
+        "examples": [
+          {
+            "text": "医院后边有一个商店。",
+            "reading": "Yīyuàn hòubian yǒu yí gè shāngdiàn.",
+            "meaning": "Phía sau bệnh viện có một cửa hàng."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h11-v13",
+        "text": "外",
+        "reading": "wài",
+        "meaning": "ngoài; (nước) ngoài",
+        "examples": [
+          {
+            "text": "我们学校有外国学生。",
+            "reading": "Wǒmen xuéxiào yǒu wàiguó xuéshēng.",
+            "meaning": "Trường chúng tôi có học sinh nước ngoài."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h11-v14",
+        "text": "外边",
+        "reading": "wàibian",
+        "meaning": "bên ngoài",
+        "examples": [
+          {
+            "text": "孩子们都在外边。",
+            "reading": "Háizimen dōu zài wàibian.",
+            "meaning": "Bọn trẻ đều ở bên ngoài."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h11-v15",
+        "text": "这边",
+        "reading": "zhèbiān",
+        "meaning": "bên này, phía này",
+        "examples": [
+          {
+            "text": "请坐这边。",
+            "reading": "Qǐng zuò zhèbiān.",
+            "meaning": "Mời ngồi bên này."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h11-v16",
+        "text": "那边",
+        "reading": "nàbiān",
+        "meaning": "bên kia, phía đó",
+        "examples": [
+          {
+            "text": "出租车在那边。",
+            "reading": "Chūzūchē zài nàbiān.",
+            "meaning": "Taxi ở bên kia."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h11-v17",
+        "text": "边",
+        "reading": "biān",
+        "meaning": "bên, phía (ghép sau từ chỉ vị trí)",
+        "examples": [
+          {
+            "text": "妹妹在我后边。",
+            "reading": "Mèimei zài wǒ hòubian.",
+            "meaning": "Em gái ở phía sau tôi."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h11-v18",
+        "text": "书店",
+        "reading": "shūdiàn",
+        "meaning": "hiệu sách",
+        "examples": [
+          {
+            "text": "我去书店买书。",
+            "reading": "Wǒ qù shūdiàn mǎi shū.",
+            "meaning": "Tôi đi hiệu sách mua sách."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h11-v19",
+        "text": "饭店",
+        "reading": "fàndiàn",
+        "meaning": "nhà hàng; khách sạn",
+        "examples": [
+          {
+            "text": "那个饭店的菜很好吃。",
+            "reading": "Nàge fàndiàn de cài hěn hǎochī.",
+            "meaning": "Món ăn của nhà hàng đó rất ngon."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h11-v20",
+        "text": "医院",
+        "reading": "yīyuàn",
+        "meaning": "bệnh viện",
+        "examples": [
+          {
+            "text": "请问，医院在哪儿？",
+            "reading": "Qǐngwèn, yīyuàn zài nǎr?",
+            "meaning": "Xin hỏi, bệnh viện ở đâu?"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h11-v21",
+        "text": "电影院",
+        "reading": "diànyǐngyuàn",
+        "meaning": "rạp chiếu phim",
+        "examples": [
+          {
+            "text": "电影院里有很多人。",
+            "reading": "Diànyǐngyuàn li yǒu hěn duō rén.",
+            "meaning": "Trong rạp chiếu phim có rất nhiều người."
+          }
+        ],
+        "audio": null
+      }
+    ],
+    "grammar": [
+      {
+        "id": "h11-g1",
+        "pattern": "怎么 + động từ",
+        "meaning": "… bằng cách nào? … thế nào?",
+        "explain": "怎么 đứng ngay trước động từ để hỏi cách làm: 怎么去, 怎么写. Tiếng Việt để “bằng gì, thế nào” ở cuối câu, tiếng Trung để trước động từ. Câu đã có 怎么 thì không thêm 吗.",
+        "examples": [
+          {
+            "text": "你怎么去书店？",
+            "reading": "Nǐ zěnme qù shūdiàn?",
+            "meaning": "Bạn đi hiệu sách bằng gì?"
+          },
+          {
+            "text": "这个汉字怎么写？",
+            "reading": "Zhège Hànzì zěnme xiě?",
+            "meaning": "Chữ Hán này viết thế nào?"
+          },
+          {
+            "text": "请问，这个中文怎么说？",
+            "reading": "Qǐngwèn, zhège Zhōngwén zěnme shuō?",
+            "meaning": "Xin hỏi, cái này tiếng Trung nói thế nào?"
+          }
+        ]
+      },
+      {
+        "id": "h11-g2",
+        "pattern": "坐 / 开 + phương tiện + 去 + nơi chốn",
+        "meaning": "đi đâu bằng phương tiện gì",
+        "explain": "Nói phương tiện trước, sau đó mới đến 去, 来, 回 và nơi chốn. 坐 dùng khi bạn là hành khách (taxi, tàu, máy bay). 开 dùng khi bạn tự lái: 开车去.",
+        "examples": [
+          {
+            "text": "我坐出租车去医院。",
+            "reading": "Wǒ zuò chūzūchē qù yīyuàn.",
+            "meaning": "Tôi đi taxi đến bệnh viện."
+          },
+          {
+            "text": "爸爸开车去饭店。",
+            "reading": "Bàba kāichē qù fàndiàn.",
+            "meaning": "Bố lái xe đến nhà hàng."
+          },
+          {
+            "text": "他们坐飞机回越南。",
+            "reading": "Tāmen zuò fēijī huí Yuènán.",
+            "meaning": "Họ đi máy bay về Việt Nam."
+          },
+          {
+            "text": "明天我们坐火车去北京。",
+            "reading": "Míngtiān wǒmen zuò huǒchē qù Běijīng.",
+            "meaning": "Ngày mai chúng tôi đi tàu hoả đến Bắc Kinh."
+          }
+        ]
+      },
+      {
+        "id": "h11-g3",
+        "pattern": "danh từ + 前边 / 后边 / 外边",
+        "meaning": "phía trước, phía sau, bên ngoài …",
+        "explain": "Từ chỉ vị trí đứng SAU danh từ, ngược với tiếng Việt: “trước trường” là 学校前边. Dùng 有 để nói ở đó có gì, dùng 在 để nói vật ở đâu. Khi đã rõ mốc thì dùng một mình được: 在外边, 在那边.",
+        "examples": [
+          {
+            "text": "学校前边有一个书店。",
+            "reading": "Xuéxiào qiánbian yǒu yí gè shūdiàn.",
+            "meaning": "Trước trường có một hiệu sách."
+          },
+          {
+            "text": "电影院在饭店后边。",
+            "reading": "Diànyǐngyuàn zài fàndiàn hòubian.",
+            "meaning": "Rạp chiếu phim ở phía sau nhà hàng."
+          },
+          {
+            "text": "出租车在医院外边。",
+            "reading": "Chūzūchē zài yīyuàn wàibian.",
+            "meaning": "Taxi ở bên ngoài bệnh viện."
+          },
+          {
+            "text": "那边没有椅子，请坐这边。",
+            "reading": "Nàbiān méiyǒu yǐzi, qǐng zuò zhèbiān.",
+            "meaning": "Bên kia không có ghế, mời ngồi bên này."
+          }
+        ]
+      },
+      {
+        "id": "h11-g4",
+        "pattern": "到 / 回 + nơi chốn",
+        "meaning": "đến nơi / trở về nơi",
+        "explain": "到 nói lúc tới nơi: 八点到学校. 回 nói việc trở về chỗ của mình: nhà, quê, nước mình, trường mình đang học. Nơi chốn đứng ngay sau 到, 回. 去 chỉ nói việc đi, chưa cho biết đã tới hay chưa.",
+        "examples": [
+          {
+            "text": "我们几点到北京？",
+            "reading": "Wǒmen jǐ diǎn dào Běijīng?",
+            "meaning": "Mấy giờ chúng ta đến Bắc Kinh?"
+          },
+          {
+            "text": "妈妈五点半回家。",
+            "reading": "Māma wǔ diǎn bàn huí jiā.",
+            "meaning": "Năm giờ rưỡi mẹ về nhà."
+          },
+          {
+            "text": "王老师明年回中国。",
+            "reading": "Wáng lǎoshī míngnián huí Zhōngguó.",
+            "meaning": "Sang năm thầy Vương về Trung Quốc."
+          },
+          {
+            "text": "哥哥昨天到了河内。",
+            "reading": "Gēge zuótiān dào le Hénèi.",
+            "meaning": "Hôm qua anh trai đã đến Hà Nội."
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "h11-d01",
+        "speaker": "兰",
+        "text": "王明，你怎么去书店？",
+        "reading": "Wáng Míng, nǐ zěnme qù shūdiàn?",
+        "meaning": "Vương Minh, bạn đi hiệu sách bằng gì?",
+        "audio": null
+      },
+      {
+        "id": "h11-d02",
+        "speaker": "王明",
+        "text": "我坐出租车去。你呢？",
+        "reading": "Wǒ zuò chūzūchē qù. Nǐ ne?",
+        "meaning": "Mình đi taxi. Còn bạn?",
+        "audio": null
+      },
+      {
+        "id": "h11-d03",
+        "speaker": "兰",
+        "text": "我哥哥开车。你坐我们的车，好吗？",
+        "reading": "Wǒ gēge kāichē. Nǐ zuò wǒmen de chē, hǎo ma?",
+        "meaning": "Anh mình lái xe. Bạn đi xe của bọn mình nhé?",
+        "audio": null
+      },
+      {
+        "id": "h11-d04",
+        "speaker": "王明",
+        "text": "太好了！车在哪儿？",
+        "reading": "Tài hǎo le! Chē zài nǎr?",
+        "meaning": "Tuyệt quá! Xe ở đâu?",
+        "audio": null
+      },
+      {
+        "id": "h11-d05",
+        "speaker": "兰",
+        "text": "你看，在那边，饭店前边。",
+        "reading": "Nǐ kàn, zài nàbiān, fàndiàn qiánbian.",
+        "meaning": "Bạn nhìn kìa, ở bên kia, trước nhà hàng.",
+        "audio": null
+      },
+      {
+        "id": "h11-d06",
+        "speaker": "王明",
+        "text": "好，谢谢你们！",
+        "reading": "Hǎo, xièxie nǐmen!",
+        "meaning": "Được, cảm ơn hai anh em nhé!",
+        "audio": null
+      },
+      {
+        "id": "h11-d07",
+        "speaker": "李月",
+        "text": "南，你什么时候回越南？",
+        "reading": "Nán, nǐ shénme shíhou huí Yuènán?",
+        "meaning": "Nam ơi, khi nào bạn về Việt Nam?",
+        "audio": null
+      },
+      {
+        "id": "h11-d08",
+        "speaker": "南",
+        "text": "星期六。我坐飞机回河内。",
+        "reading": "Xīngqīliù. Wǒ zuò fēijī huí Hénèi.",
+        "meaning": "Thứ bảy. Mình đi máy bay về Hà Nội.",
+        "audio": null
+      },
+      {
+        "id": "h11-d09",
+        "speaker": "李月",
+        "text": "飞机几点到？",
+        "reading": "Fēijī jǐ diǎn dào?",
+        "meaning": "Mấy giờ máy bay đến?",
+        "audio": null
+      },
+      {
+        "id": "h11-d10",
+        "speaker": "南",
+        "text": "下午四点到。",
+        "reading": "Xiàwǔ sì diǎn dào.",
+        "meaning": "Bốn giờ chiều đến.",
+        "audio": null
+      },
+      {
+        "id": "h11-d11",
+        "speaker": "李月",
+        "text": "到了河内，你怎么回家？",
+        "reading": "Dào le Hénèi, nǐ zěnme huí jiā?",
+        "meaning": "Đến Hà Nội rồi, bạn về nhà bằng gì?",
+        "audio": null
+      },
+      {
+        "id": "h11-d12",
+        "speaker": "南",
+        "text": "我爸爸开车来，我坐他的车。",
+        "reading": "Wǒ bàba kāichē lái, wǒ zuò tā de chē.",
+        "meaning": "Bố mình lái xe đến, mình đi xe của bố.",
+        "audio": null
+      }
+    ],
+    "slides": [
+      {
+        "id": "g-title",
+        "type": "title",
+        "text": "Bài 11 – Đi lại"
+      },
+      {
+        "id": "g-goals",
+        "type": "note",
+        "title": "Mục tiêu buổi học",
+        "body": "Hỏi và nói đi bằng phương tiện gì\nHỏi đường và chỉ chỗ: 前边, 后边, 外边, 那边\nNói giờ đến nơi và giờ về nhà\nHỏi cách làm một việc với 怎么"
+      },
+      {
+        "id": "h11-w01",
+        "type": "vocab",
+        "refs": ["h11-v01", "h11-v02"]
+      },
+      {
+        "id": "h11-w02",
+        "type": "vocab",
+        "refs": ["h11-v03", "h11-v04"]
+      },
+      {
+        "id": "h11-w03",
+        "type": "vocab",
+        "refs": ["h11-v05", "h11-v06"]
+      },
+      {
+        "id": "h11-w04",
+        "type": "vocab",
+        "refs": ["h11-v07", "h11-v08"]
+      },
+      {
+        "id": "h11-w05",
+        "type": "vocab",
+        "refs": ["h11-v09", "h11-v10"]
+      },
+      {
+        "id": "h11-w06",
+        "type": "vocab",
+        "refs": ["h11-v11", "h11-v12"]
+      },
+      {
+        "id": "h11-w07",
+        "type": "vocab",
+        "refs": ["h11-v13", "h11-v14"]
+      },
+      {
+        "id": "h11-w08",
+        "type": "vocab",
+        "refs": ["h11-v15", "h11-v16"]
+      },
+      {
+        "id": "h11-w09",
+        "type": "vocab",
+        "refs": ["h11-v17", "h11-v18"]
+      },
+      {
+        "id": "h11-w10",
+        "type": "vocab",
+        "refs": ["h11-v19", "h11-v20"]
+      },
+      {
+        "id": "h11-w11",
+        "type": "vocab",
+        "refs": ["h11-v21"]
+      },
+      {
+        "id": "h11-n1",
+        "type": "note",
+        "title": "Nhìn chữ cuối để đoán nghĩa",
+        "body": "车 (xa) là các loại xe: 火车, 出租车.\n店 (điếm) là cửa hàng: 书店, 商店, 饭店.\n院 (viện) là toà nhà, cơ sở: 医院, 电影院.\n饭店 có thể là nhà hàng, cũng có thể là khách sạn. Bạn nghe cả câu để đoán."
+      },
+      {
+        "id": "g-grammar-h11-g1",
+        "type": "grammar",
+        "ref": "h11-g1"
+      },
+      {
+        "id": "g-grammar-h11-g2",
+        "type": "grammar",
+        "ref": "h11-g2"
+      },
+      {
+        "id": "g-grammar-h11-g3",
+        "type": "grammar",
+        "ref": "h11-g3"
+      },
+      {
+        "id": "g-grammar-h11-g4",
+        "type": "grammar",
+        "ref": "h11-g4"
+      },
+      {
+        "id": "h11-n2",
+        "type": "note",
+        "title": "Tôi đi Bắc Kinh bằng tàu hoả",
+        "body": "Tiếng Việt thường nói nơi đến trước, phương tiện sau.\nTiếng Trung ngược lại: phương tiện trước, nơi đến sau.\n我坐火车去北京。\nTiếng Trung không dịch từng chữ “đi bằng”: chỉ cần 坐 + phương tiện."
+      },
+      {
+        "id": "g-dialogue-h11-d01",
+        "type": "dialogue",
+        "refs": ["h11-d01", "h11-d02", "h11-d03"]
+      },
+      {
+        "id": "g-dialogue-h11-d04",
+        "type": "dialogue",
+        "refs": ["h11-d04", "h11-d05", "h11-d06"]
+      },
+      {
+        "id": "g-dialogue-h11-d07",
+        "type": "dialogue",
+        "refs": ["h11-d07", "h11-d08", "h11-d09"]
+      },
+      {
+        "id": "g-dialogue-h11-d10",
+        "type": "dialogue",
+        "refs": ["h11-d10", "h11-d11", "h11-d12"]
+      },
+      {
+        "id": "h11-n3",
+        "type": "note",
+        "title": "Phát âm: chē, jī, huí",
+        "body": "车 chē: ch cuốn lưỡi và bật hơi, e đọc gần giống “ơ”, không đọc là “ê”.\n飞机 fēijī: j không cuốn lưỡi, đầu lưỡi chạm răng dưới.\n回 huí: vần ui đọc đủ là “uây”, thanh 2 đi lên."
+      },
+      {
+        "id": "g-quiz-h11-q01",
+        "type": "quiz",
+        "ref": "h11-q01"
+      },
+      {
+        "id": "g-quiz-h11-q02",
+        "type": "quiz",
+        "ref": "h11-q02"
+      },
+      {
+        "id": "g-quiz-h11-q06",
+        "type": "quiz",
+        "ref": "h11-q06"
+      },
+      {
+        "id": "g-quiz-h11-q07",
+        "type": "quiz",
+        "ref": "h11-q07"
+      },
+      {
+        "id": "g-quiz-h11-q11",
+        "type": "quiz",
+        "ref": "h11-q11"
+      },
+      {
+        "id": "g-quiz-h11-q12",
+        "type": "quiz",
+        "ref": "h11-q12"
+      },
+      {
+        "id": "g-quiz-h11-q13",
+        "type": "quiz",
+        "ref": "h11-q13"
+      },
+      {
+        "id": "g-quiz-h11-q21",
+        "type": "quiz",
+        "ref": "h11-q21"
+      },
+      {
+        "id": "g-homework",
+        "type": "note",
+        "title": "Luyện thêm sau buổi học",
+        "body": "Ôn lại từ và mẫu câu hôm nay, rồi làm bài tập giáo viên giao trong lớp."
+      }
+    ],
+    "questions": [
+      {
+        "id": "h11-q01",
+        "prompt": "Từ 饭店 nghĩa là gì?",
+        "explain": "饭店 (fàndiàn) là nhà hàng, cũng có khi là khách sạn. Hiệu sách là 书店, siêu thị là 超市, rạp chiếu phim là 电影院.",
+        "points": 1,
+        "tags": ["hsk1-11", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["hiệu sách", "siêu thị", "nhà hàng, khách sạn", "rạp chiếu phim"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h11-q02",
+        "prompt": "“Máy bay” tiếng Trung là gì?",
+        "explain": "飞机 (phi cơ) là máy bay. 手机 cũng có chữ 机 nhưng là điện thoại di động. 火车 là tàu hoả, 出租车 là taxi.",
+        "points": 1,
+        "tags": ["hsk1-11", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["飞机", "火车", "手机", "出租车"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h11-q03",
+        "prompt": "Từ 回 nghĩa là gì?",
+        "explain": "回 (huí) là trở về, ví dụ 回家 là về nhà. Ngồi là 坐, lái xe là 开车.",
+        "points": 1,
+        "tags": ["hsk1-11", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["ngồi", "lái xe", "đi ra ngoài", "về, trở về"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h11-q04",
+        "prompt": "“Phía sau” tiếng Trung là gì?",
+        "explain": "后 (hậu) là sau, 后边 là phía sau. 前边 là phía trước, 外边 là bên ngoài, 那边 là bên kia.",
+        "points": 1,
+        "tags": ["hsk1-11", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["前边", "后边", "外边", "那边"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h11-q05",
+        "prompt": "Chọn từ đúng: 请____！这儿有椅子。",
+        "explain": "Mời ngồi! Ở đây có ghế. 坐 là ngồi. 到 là đến nơi, 开 là mở hoặc lái, 卖 là bán.",
+        "points": 1,
+        "tags": ["hsk1-11", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["坐", "到", "开", "卖"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h11-q06",
+        "prompt": "Pinyin đúng của 怎么 (thế nào) là gì?",
+        "explain": "怎么 đọc là zěnme: z không cuốn lưỡi, vần en, thanh 3; 么 đọc nhẹ.",
+        "points": 1,
+        "tags": ["hsk1-11", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["zhěnme", "zěngme", "zénme", "zěnme"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h11-q07",
+        "prompt": "Pinyin đúng của 医院 (bệnh viện) là gì?",
+        "explain": "医院 đọc là yīyuàn: 医 thanh 1, 院 thanh 4 với vần üan. yīyuán sai thanh của chữ sau, yīyàn thiếu âm ü.",
+        "points": 1,
+        "tags": ["hsk1-11", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["yìyuàn", "yīyuàn", "yīyuán", "yīyàn"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h11-q08",
+        "prompt": "Pinyin đúng của 车 (xe) là gì?",
+        "explain": "车 đọc là chē: ch cuốn lưỡi, bật hơi, thanh 1. cē không cuốn lưỡi, zhē không bật hơi, chě sai thanh.",
+        "points": 1,
+        "tags": ["hsk1-11", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["cē", "chě", "chē", "zhē"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h11-q09",
+        "prompt": "Gõ pinyin có dấu của từ 火车 (tàu hoả).",
+        "explain": "火车 đọc là huǒchē: 火 thanh 3, 车 thanh 1. Trong vần uo, dấu đặt trên chữ o.",
+        "points": 1,
+        "tags": ["hsk1-11", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "fill",
+        "inputMode": "pinyin",
+        "kanjiStrict": false,
+        "answer": ["huǒchē"]
+      },
+      {
+        "id": "h11-q10",
+        "prompt": "Gõ pinyin có dấu của từ 到 (đến nơi).",
+        "explain": "到 đọc là dào, thanh 4. Trong vần ao, dấu đặt trên chữ a.",
+        "points": 1,
+        "tags": ["hsk1-11", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "fill",
+        "inputMode": "pinyin",
+        "kanjiStrict": false,
+        "answer": ["dào"]
+      },
+      {
+        "id": "h11-q11",
+        "prompt": "A: 你____去学校？ B: 我坐车去。",
+        "explain": "B trả lời đi bằng xe, nên A hỏi cách đi bằng 怎么 + 去. 什么 hỏi cái gì, 多少 hỏi số lượng, 谁 hỏi người.",
+        "points": 1,
+        "tags": ["hsk1-11", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["什么", "多少", "谁", "怎么"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h11-q12",
+        "prompt": "我不会开车，我____出租车去。",
+        "explain": "Tôi không biết lái xe, tôi đi taxi. Là hành khách thì dùng 坐. 开 là tự lái, trái với 不会开车.",
+        "points": 1,
+        "tags": ["hsk1-11", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["开", "回", "坐", "到"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h11-q13",
+        "prompt": "____有一个书店。 (Trước trường có một hiệu sách.)",
+        "explain": "Từ chỉ vị trí đứng sau danh từ: 学校前边. Đừng dịch theo thứ tự “trước + trường” của tiếng Việt.",
+        "points": 1,
+        "tags": ["hsk1-11", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["学校前边", "前边学校", "前学校边", "边前学校"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h11-q14",
+        "prompt": "A: 你什么时候____越南？ B: 明年。我的家在那儿。",
+        "explain": "Khi nào bạn về Việt Nam? Nhà của B ở đó nên dùng 回 (trở về). 坐 và 开 đi với phương tiện, không đi với nơi chốn như vậy.",
+        "points": 1,
+        "tags": ["hsk1-11", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["坐", "回", "开", "买"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h11-q15",
+        "prompt": "请问，这个汉字____？",
+        "explain": "Xin hỏi, chữ Hán này viết thế nào? 怎么 đứng trước động từ 写. Câu có 怎么 không thêm 吗.",
+        "points": 1,
+        "tags": ["hsk1-11", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["写怎么", "什么写", "写怎么吗", "怎么写"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h11-q16",
+        "prompt": "Sắp xếp thành câu: “Thầy giáo của bạn đi Bắc Kinh bằng cách nào?”",
+        "explain": "你的老师怎么去北京？ 怎么 đứng ngay trước động từ 去, không để cuối câu như “bằng cách nào” trong tiếng Việt.",
+        "points": 1,
+        "tags": ["hsk1-11", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-hcnk78",
+            "text": "你的"
+          },
+          {
+            "id": "p-nv7ddh",
+            "text": "老师"
+          },
+          {
+            "id": "p-8r93qh",
+            "text": "怎么"
+          },
+          {
+            "id": "p-adveb6",
+            "text": "去北京？"
+          }
+        ],
+        "answer": ["p-hcnk78", "p-nv7ddh", "p-8r93qh", "p-adveb6"]
+      },
+      {
+        "id": "h11-q17",
+        "prompt": "Sắp xếp thành câu: “Phía sau bệnh viện có một nhà hàng.”",
+        "explain": "医院后边有一个饭店。 Nơi chốn đứng đầu: 医院后边. Sau đó là 有 + đồ vật hoặc địa điểm có ở đó.",
+        "points": 1,
+        "tags": ["hsk1-11", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-uvz3nv",
+            "text": "医院后边"
+          },
+          {
+            "id": "p-k75dxc",
+            "text": "有"
+          },
+          {
+            "id": "p-tg69f5",
+            "text": "一个"
+          },
+          {
+            "id": "p-37bpy7",
+            "text": "饭店。"
+          }
+        ],
+        "answer": ["p-uvz3nv", "p-k75dxc", "p-tg69f5", "p-37bpy7"]
+      },
+      {
+        "id": "h11-q18",
+        "prompt": "Sắp xếp thành câu: “Thầy Vương muốn đi máy bay về Trung Quốc.”",
+        "explain": "王老师想坐飞机回中国。 想 đứng trước động từ. Phương tiện 坐飞机 nói trước, 回中国 nói sau.",
+        "points": 1,
+        "tags": ["hsk1-11", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-nerqwq",
+            "text": "王老师"
+          },
+          {
+            "id": "p-74s84g",
+            "text": "想"
+          },
+          {
+            "id": "p-m5b9hn",
+            "text": "坐"
+          },
+          {
+            "id": "p-ajrn6m",
+            "text": "飞机回"
+          },
+          {
+            "id": "p-tasysq",
+            "text": "中国。"
+          }
+        ],
+        "answer": ["p-nerqwq", "p-74s84g", "p-m5b9hn", "p-ajrn6m", "p-tasysq"]
+      },
+      {
+        "id": "h11-q19",
+        "prompt": "Nối từ với nghĩa đúng.",
+        "explain": "火车 tàu hoả, 开车 lái xe, 出租车 taxi, 医院 bệnh viện, 电影院 rạp chiếu phim, 书店 hiệu sách.",
+        "points": 1,
+        "tags": ["hsk1-11", "hsk:match"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "match",
+        "left": ["火车", "开车", "出租车", "医院", "电影院", "书店"],
+        "right": ["rạp chiếu phim", "tàu hoả", "bệnh viện", "lái xe", "hiệu sách", "taxi"],
+        "answer": [
+          [0, 1],
+          [1, 3],
+          [2, 5],
+          [3, 2],
+          [4, 0],
+          [5, 4]
+        ]
+      },
+      {
+        "id": "h11-q20",
+        "prompt": "Nối câu hỏi với câu trả lời.",
+        "explain": "怎么 hỏi cách đi, 几点 hỏi giờ, 哪儿 hỏi nơi chốn, 会……吗 hỏi có biết làm không, 谁 hỏi người.",
+        "points": 1,
+        "tags": ["hsk1-11", "hsk:match"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "match",
+        "left": ["你怎么来学校？", "火车几点到？", "医院在哪儿？", "你会开车吗？", "谁在外边？"],
+        "right": ["我坐车来。", "下午两点。", "在书店后边。", "我妹妹。", "不会。"],
+        "answer": [
+          [0, 0],
+          [1, 1],
+          [2, 2],
+          [3, 4],
+          [4, 3]
+        ]
+      },
+      {
+        "id": "h11-q21",
+        "prompt": "Một người hỏi đường: “请问，饭店在哪儿？” Bạn đáp thế nào?",
+        "explain": "Người đó hỏi nhà hàng ở đâu nên bạn chỉ chỗ: ở bên kia, trước bệnh viện. Các câu khác nói về phương tiện, giá món ăn và giờ đến.",
+        "points": 1,
+        "tags": ["hsk1-11", "hsk:reply"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["在那边，医院前边。", "我坐火车去。", "饭店的菜很贵。", "我们六点到。"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h11-q22",
+        "prompt": "Bạn cùng lớp hỏi: “你怎么回家？” Bạn đáp thế nào?",
+        "explain": "怎么 hỏi về nhà bằng cách nào, nên nói phương tiện: đi taxi. 八点 trả lời mấy giờ, 吃饭 trả lời về làm gì, 在河内 trả lời nhà ở đâu.",
+        "points": 1,
+        "tags": ["hsk1-11", "hsk:reply"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["我八点回家。", "我回家吃饭。", "我坐出租车回家。", "我家在河内。"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h11-q23",
+        "passage": "明天我和王明坐火车去北京。火车上午九点开，下午两点到。王明的爸爸开车来，我们坐他的车去王明家。星期天我坐飞机回河内。",
+        "prompt": "Người viết về Hà Nội bằng gì?",
+        "explain": "Câu cuối: 星期天我坐飞机回河内, chủ nhật đi máy bay về Hà Nội. Tàu hoả là để đi Bắc Kinh, xe của bố Vương Minh là để về nhà Vương Minh.",
+        "points": 1,
+        "tags": ["hsk1-11", "hsk:reading"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["Tàu hoả", "Máy bay", "Taxi", "Xe của bố Vương Minh"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h11-q24",
+        "passage": "我们学校前边有一个书店，后边有一个大超市。书店里有很多汉语书，不太贵。学校外边也有饭店，那儿的饺子很好吃，我和同学都喜欢去。",
+        "prompt": "Siêu thị ở đâu?",
+        "explain": "Bài viết 学校前边有一个书店，后边有一个大超市: trước trường là hiệu sách, sau trường là siêu thị lớn. 后边 ở đây là nói gọn của 学校后边. Nhà hàng thì ở bên ngoài trường.",
+        "points": 1,
+        "tags": ["hsk1-11", "hsk:reading"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["Phía trước trường", "Phía sau trường", "Bên trong trường", "Trong nhà hàng"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h11-q25",
+        "prompt": "Từ 外边 nghĩa là gì?",
+        "explain": "外 (ngoại) là ngoài, 外边 là bên ngoài. Bên trong là 里边, phía trước là 前边, bên này là 这边.",
+        "points": 1,
+        "tags": ["hsk1-11", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["bên trong", "bên ngoài", "phía trước", "bên này"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h11-q26",
+        "prompt": "“Đến nơi” là chữ nào?",
+        "explain": "到 (dào) là đến nơi, tới nơi. 去 chỉ nói việc đi, 回 là trở về, 坐 là ngồi hoặc đi xe.",
+        "points": 1,
+        "tags": ["hsk1-11", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["回", "坐", "去", "到"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h11-q27",
+        "prompt": "Chọn từ đúng: ____上有很多人，我们下午到河内。",
+        "explain": "Trên máy bay có rất nhiều người, buổi chiều chúng tôi đến Hà Nội. Với máy bay, tàu xe thì nói 上. Bệnh viện, hiệu sách, nhà hàng phải nói 里.",
+        "points": 1,
+        "tags": ["hsk1-11", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["飞机", "医院", "书店", "饭店"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h11-q28",
+        "prompt": "Pinyin đúng của 书店 (hiệu sách) là gì?",
+        "explain": "书店 đọc là shūdiàn: sh cuốn lưỡi, 书 thanh 1, 店 bắt đầu bằng d không bật hơi.",
+        "points": 1,
+        "tags": ["hsk1-11", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["sūdiàn", "shūtiàn", "shūdiàn", "shǔdiàn"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h11-q29",
+        "prompt": "Pinyin đúng của 出租车 (taxi) là gì?",
+        "explain": "出租车 đọc là chūzūchē, cả ba chữ đều thanh 1. 出 và 车 cuốn lưỡi (ch), còn 租 không cuốn lưỡi (z).",
+        "points": 1,
+        "tags": ["hsk1-11", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["chūzhūchē", "cūzūchē", "chūzǔchē", "chūzūchē"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h11-q30",
+        "prompt": "请问，这个菜____吃？",
+        "explain": "Xin hỏi, món này ăn thế nào? Hỏi cách làm dùng 怎么 + động từ. 什么 phải đứng sau động từ: 吃什么 là ăn gì.",
+        "points": 1,
+        "tags": ["hsk1-11", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["什么", "怎么", "多少", "哪"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h11-q31",
+        "prompt": "姐姐____超市。 (Chị gái lái xe đi siêu thị.)",
+        "explain": "Nói cách đi trước, rồi mới đến 去 và nơi chốn: 开车去超市.",
+        "points": 1,
+        "tags": ["hsk1-11", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["去开车", "车开去", "开车去", "开去车"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h11-q32",
+        "prompt": "孩子们在____。 (Bọn trẻ ở bên ngoài trường.)",
+        "explain": "Tiếng Trung nói danh từ trước, vị trí sau: 学校外边. “Bên ngoài trường” của tiếng Việt có thứ tự ngược lại.",
+        "points": 1,
+        "tags": ["hsk1-11", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["学校外边", "外边学校", "外学校边", "边外学校"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h11-q33",
+        "prompt": "现在四点，飞机五点____河内。",
+        "explain": "Bây giờ bốn giờ, năm giờ máy bay đến Hà Nội. 到 + nơi chốn nói lúc tới nơi. 坐, 开, 给 không ghép thẳng với 河内.",
+        "points": 1,
+        "tags": ["hsk1-11", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["坐", "开", "给", "到"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h11-q34",
+        "prompt": "Sắp xếp thành câu: “Rạp chiếu phim không ở trước nhà hàng.”",
+        "explain": "电影院不在饭店前边。 Nơi được nói đến đứng đầu, 不 đứng trước 在, rồi đến nơi làm mốc + 前边.",
+        "points": 1,
+        "tags": ["hsk1-11", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-jxzv53",
+            "text": "电影院"
+          },
+          {
+            "id": "p-zb3a3r",
+            "text": "不"
+          },
+          {
+            "id": "p-st75ag",
+            "text": "在"
+          },
+          {
+            "id": "p-epndr4",
+            "text": "饭店前边。"
+          }
+        ],
+        "answer": ["p-jxzv53", "p-zb3a3r", "p-st75ag", "p-epndr4"]
+      },
+      {
+        "id": "h11-q35",
+        "prompt": "Sắp xếp thành câu: “Con trai tôi không thích đi máy bay.”",
+        "explain": "我儿子不喜欢坐飞机。 不 đứng trước 喜欢, sau 喜欢 là việc làm 坐飞机. Đi máy bay với tư cách hành khách thì dùng 坐.",
+        "points": 1,
+        "tags": ["hsk1-11", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-6ntegr",
+            "text": "我儿子"
+          },
+          {
+            "id": "p-xqunnj",
+            "text": "不"
+          },
+          {
+            "id": "p-23rvqy",
+            "text": "喜欢"
+          },
+          {
+            "id": "p-keyps8",
+            "text": "坐飞机。"
+          }
+        ],
+        "answer": ["p-6ntegr", "p-xqunnj", "p-23rvqy", "p-keyps8"]
+      },
+      {
+        "id": "h11-q36",
+        "prompt": "Sắp xếp thành câu: “Bên kia có rất nhiều xe.”",
+        "explain": "那边有很多车。 Nơi chốn 那边 đứng đầu, 有 đứng giữa, 很多 đứng trước danh từ 车.",
+        "points": 1,
+        "tags": ["hsk1-11", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-w4dvvj",
+            "text": "那边"
+          },
+          {
+            "id": "p-q5tp9d",
+            "text": "有"
+          },
+          {
+            "id": "p-nas4dy",
+            "text": "很多车。"
+          }
+        ],
+        "answer": ["p-w4dvvj", "p-q5tp9d", "p-nas4dy"]
+      },
+      {
+        "id": "h11-q37",
+        "prompt": "Nối chữ với pinyin đúng.",
+        "explain": "坐 zuò (ngồi), 开 kāi (mở, lái), 回 huí (về), 前 qián (trước), 后 hòu (sau), 外 wài (ngoài).",
+        "points": 1,
+        "tags": ["hsk1-11", "hsk:match"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "match",
+        "left": ["坐", "开", "回", "前", "后", "外"],
+        "right": ["wài", "hòu", "kāi", "huí", "qián", "zuò"],
+        "answer": [
+          [0, 5],
+          [1, 2],
+          [2, 3],
+          [3, 4],
+          [4, 1],
+          [5, 0]
+        ]
+      },
+      {
+        "id": "h11-q38",
+        "prompt": "Bạn của bạn nói: “我不会开车，怎么去医院？” Bạn đáp thế nào?",
+        "explain": "Bạn ấy không biết lái xe và hỏi đến bệnh viện bằng cách nào, nên khuyên đi taxi. 你开车去 không hợp vì bạn ấy không biết lái.",
+        "points": 1,
+        "tags": ["hsk1-11", "hsk:reply"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["你开车去。", "你坐出租车去。", "医院很大。", "我去了医院。"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h11-q39",
+        "passage": "A：请问，大学怎么去？ B：你坐五号车去。 A：五号车在哪儿？ B：在那边，书店前边。 A：几点到大学？ B：现在两点，你两点半到。",
+        "prompt": "Xe số 5 ở đâu?",
+        "explain": "B nói 在那边，书店前边: ở bên kia, trước hiệu sách. Trường đại học là nơi cần đến, không phải chỗ có xe.",
+        "points": 1,
+        "tags": ["hsk1-11", "hsk:reading"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": [
+          "Trước hiệu sách",
+          "Trước trường đại học",
+          "Sau hiệu sách",
+          "Trong trường đại học"
+        ],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h11-q40",
+        "passage": "我叫阮南，家在河内，现在我在北京。明年一月三日我坐飞机回越南，飞机晚上八点到。哥哥开车来，我们九点半到家。我太高兴了！",
+        "prompt": "Mấy giờ Nam về đến nhà?",
+        "explain": "我们九点半到家: 9 giờ rưỡi tối về đến nhà. 8 giờ tối là lúc máy bay đến.",
+        "points": 1,
+        "tags": ["hsk1-11", "hsk:reading"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["8 giờ tối", "9 giờ tối", "9 giờ rưỡi tối", "8 giờ rưỡi tối"],
+        "multiple": false,
+        "answer": [2]
+      }
+    ]
+  },
+  "authoring": {
+    "templateId": "vocabulary",
+    "templateVersion": 1,
+    "audience": "Người Việt mới bắt đầu học tiếng Trung",
+    "prerequisites": "Đã học bài 1–10 của khoá HSK 1.",
+    "difficulty": "beginner",
+    "step": 0,
+    "generatedSlides": {}
+  }
+}

@@ -1,4 +1,4 @@
-import { N3_UNIT_COURSE_ID } from "@/lib/course-map";
+import { HSK1_COURSE_ID, N3_UNIT_COURSE_ID } from "@/lib/course-map";
 
 /**
  * Order of a teacher's lessons: course by course in teaching order (Minna Shokyū I, then II, then
@@ -50,6 +50,7 @@ export function courseGroupLabel(courseId: string) {
     [N3_UNIT_COURSE_ID]: "JLPT N3",
     "n4-grammar": "Tổng ôn ngữ pháp N4",
     "n4-tips": "Mẹo làm đề N4",
+    [HSK1_COURSE_ID]: "Tiếng Trung HSK 1",
     chinese: "Bài soạn theo mẫu",
   };
   if (named[courseId]) {

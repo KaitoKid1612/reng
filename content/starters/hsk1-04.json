@@ -1,0 +1,1279 @@
+{
+  "title": "Bài 4 – Gia đình tôi",
+  "order": 4,
+  "content": {
+    "schemaVersion": 2,
+    "context": {
+      "subject": "chinese",
+      "languageTag": "zh-Hans",
+      "instructionLanguageTag": "vi-VN",
+      "locale": "zh-CN"
+    },
+    "objectives": [
+      "Gọi tên các thành viên trong gia đình",
+      "Giới thiệu người thân bằng 这是… và 那是…",
+      "Hỏi và trả lời một người là ai, là người nhà của ai",
+      "Nói “A và B đều…”"
+    ],
+    "vocab": [
+      {
+        "id": "h04-v01",
+        "text": "爸爸",
+        "reading": "bàba",
+        "meaning": "bố, ba",
+        "examples": [
+          {
+            "text": "我爸爸是老师。",
+            "reading": "Wǒ bàba shì lǎoshī.",
+            "meaning": "Bố tôi là giáo viên."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h04-v02",
+        "text": "妈妈",
+        "reading": "māma",
+        "meaning": "mẹ, má",
+        "examples": [
+          {
+            "text": "我妈妈也是老师。",
+            "reading": "Wǒ māma yě shì lǎoshī.",
+            "meaning": "Mẹ tôi cũng là giáo viên."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h04-v03",
+        "text": "哥哥",
+        "reading": "gēge",
+        "meaning": "anh trai",
+        "examples": [
+          {
+            "text": "我有一个哥哥。",
+            "reading": "Wǒ yǒu yí gè gēge.",
+            "meaning": "Tôi có một anh trai."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h04-v04",
+        "text": "姐姐",
+        "reading": "jiějie",
+        "meaning": "chị gái",
+        "examples": [
+          {
+            "text": "我姐姐三十岁。",
+            "reading": "Wǒ jiějie sānshí suì.",
+            "meaning": "Chị gái tôi 30 tuổi."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h04-v05",
+        "text": "弟弟",
+        "reading": "dìdi",
+        "meaning": "em trai",
+        "examples": [
+          {
+            "text": "我没有弟弟。",
+            "reading": "Wǒ méiyǒu dìdi.",
+            "meaning": "Tôi không có em trai."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h04-v06",
+        "text": "妹妹",
+        "reading": "mèimei",
+        "meaning": "em gái",
+        "examples": [
+          {
+            "text": "我妹妹六岁。",
+            "reading": "Wǒ mèimei liù suì.",
+            "meaning": "Em gái tôi 6 tuổi."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h04-v07",
+        "text": "儿子",
+        "reading": "érzi",
+        "meaning": "con trai (của bố mẹ)",
+        "examples": [
+          {
+            "text": "她儿子叫王明。",
+            "reading": "Tā érzi jiào Wáng Míng.",
+            "meaning": "Con trai bà ấy tên là Vương Minh."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h04-v08",
+        "text": "女儿",
+        "reading": "nǚ'ér",
+        "meaning": "con gái (của bố mẹ)",
+        "examples": [
+          {
+            "text": "王老师有两个女儿。",
+            "reading": "Wáng lǎoshī yǒu liǎng gè nǚ'ér.",
+            "meaning": "Thầy Vương có hai con gái."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h04-v09",
+        "text": "孩子",
+        "reading": "háizi",
+        "meaning": "con, con cái; trẻ con",
+        "examples": [
+          {
+            "text": "你有几个孩子？",
+            "reading": "Nǐ yǒu jǐ gè háizi?",
+            "meaning": "Bạn có mấy con?"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h04-v10",
+        "text": "家人",
+        "reading": "jiārén",
+        "meaning": "người nhà, người trong gia đình",
+        "examples": [
+          {
+            "text": "你的家人都好吗？",
+            "reading": "Nǐ de jiārén dōu hǎo ma?",
+            "meaning": "Người nhà bạn đều khoẻ chứ?"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h04-v11",
+        "text": "男",
+        "reading": "nán",
+        "meaning": "nam (đứng trước danh từ chỉ người)",
+        "examples": [
+          {
+            "text": "我们有两个男老师。",
+            "reading": "Wǒmen yǒu liǎng gè nán lǎoshī.",
+            "meaning": "Chúng tôi có hai thầy giáo."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h04-v12",
+        "text": "女",
+        "reading": "nǚ",
+        "meaning": "nữ (đứng trước danh từ chỉ người)",
+        "examples": [
+          {
+            "text": "我有很多女同学。",
+            "reading": "Wǒ yǒu hěn duō nǚ tóngxué.",
+            "meaning": "Tôi có rất nhiều bạn học nữ."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h04-v13",
+        "text": "男朋友",
+        "reading": "nánpéngyou",
+        "meaning": "bạn trai (người yêu)",
+        "examples": [
+          {
+            "text": "我姐姐没有男朋友。",
+            "reading": "Wǒ jiějie méiyǒu nánpéngyou.",
+            "meaning": "Chị gái tôi không có bạn trai."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h04-v14",
+        "text": "女朋友",
+        "reading": "nǚpéngyou",
+        "meaning": "bạn gái (người yêu)",
+        "examples": [
+          {
+            "text": "他女朋友叫李月。",
+            "reading": "Tā nǚpéngyou jiào Lǐ Yuè.",
+            "meaning": "Bạn gái anh ấy tên là Lý Nguyệt."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h04-v15",
+        "text": "这",
+        "reading": "zhè",
+        "meaning": "đây, này (người hoặc vật ở gần)",
+        "examples": [
+          {
+            "text": "这是我妈妈。",
+            "reading": "Zhè shì wǒ māma.",
+            "meaning": "Đây là mẹ tôi."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h04-v16",
+        "text": "那",
+        "reading": "nà",
+        "meaning": "kia, đó (người hoặc vật ở xa)",
+        "examples": [
+          {
+            "text": "那是王老师。",
+            "reading": "Nà shì Wáng lǎoshī.",
+            "meaning": "Kia là thầy Vương."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h04-v17",
+        "text": "谁",
+        "reading": "shéi",
+        "meaning": "ai (từ để hỏi người)",
+        "examples": [
+          {
+            "text": "请问，他是谁？",
+            "reading": "Qǐngwèn, tā shì shéi?",
+            "meaning": "Xin hỏi, anh ấy là ai?"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h04-v18",
+        "text": "的",
+        "reading": "de",
+        "meaning": "của (đặt giữa người có và người/vật được có)",
+        "examples": [
+          {
+            "text": "王明是我的同学。",
+            "reading": "Wáng Míng shì wǒ de tóngxué.",
+            "meaning": "Vương Minh là bạn học của tôi."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h04-v19",
+        "text": "和",
+        "reading": "hé",
+        "meaning": "và, với (nối hai danh từ)",
+        "examples": [
+          {
+            "text": "我和兰是同学。",
+            "reading": "Wǒ hé Lán shì tóngxué.",
+            "meaning": "Tôi và Lan là bạn học."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h04-v20",
+        "text": "都",
+        "reading": "dōu",
+        "meaning": "đều (đứng trước động từ, tính từ)",
+        "examples": [
+          {
+            "text": "我们都是越南人。",
+            "reading": "Wǒmen dōu shì Yuènán rén.",
+            "meaning": "Chúng tôi đều là người Việt Nam."
+          }
+        ],
+        "audio": null
+      }
+    ],
+    "grammar": [
+      {
+        "id": "h04-g1",
+        "pattern": "A + 的 + B",
+        "meaning": "B của A",
+        "explain": "Người có đứng trước, thứ được có đứng sau, ngược với tiếng Việt: 我的老师 là “thầy của tôi”. Sau 我, 你, 他… mà là người thân thì thường bỏ 的: 我妈妈. Sau tên riêng thì giữ 的: 兰的妈妈.",
+        "examples": [
+          {
+            "text": "王老师是我的老师。",
+            "reading": "Wáng lǎoshī shì wǒ de lǎoshī.",
+            "meaning": "Thầy Vương là thầy giáo của tôi."
+          },
+          {
+            "text": "王明的弟弟也是学生。",
+            "reading": "Wáng Míng de dìdi yě shì xuésheng.",
+            "meaning": "Em trai của Vương Minh cũng là học sinh."
+          },
+          {
+            "text": "我爸爸是中国人。",
+            "reading": "Wǒ bàba shì Zhōngguó rén.",
+            "meaning": "Bố tôi là người Trung Quốc."
+          },
+          {
+            "text": "李月是我姐姐的朋友。",
+            "reading": "Lǐ Yuè shì wǒ jiějie de péngyou.",
+            "meaning": "Lý Nguyệt là bạn của chị gái tôi."
+          }
+        ]
+      },
+      {
+        "id": "h04-g2",
+        "pattern": "这 / 那 + 是",
+        "meaning": "Đây là… / Kia là…",
+        "explain": "这 chỉ người, vật ở gần; 那 chỉ người, vật ở xa. Dùng để giới thiệu người hoặc đồ vật. Phủ định: 这不是…. Câu hỏi có/không thì thêm 吗 ở cuối.",
+        "examples": [
+          {
+            "text": "这是我朋友。",
+            "reading": "Zhè shì wǒ péngyou.",
+            "meaning": "Đây là bạn tôi."
+          },
+          {
+            "text": "那是你妹妹吗？",
+            "reading": "Nà shì nǐ mèimei ma?",
+            "meaning": "Kia là em gái bạn à?"
+          },
+          {
+            "text": "这不是我的名字。",
+            "reading": "Zhè bú shì wǒ de míngzi.",
+            "meaning": "Đây không phải tên của tôi."
+          }
+        ]
+      },
+      {
+        "id": "h04-g3",
+        "pattern": "谁",
+        "meaning": "ai",
+        "explain": "谁 đứng đúng chỗ của người mà bạn muốn hỏi, các từ khác giữ nguyên vị trí. Đã có 谁 thì không thêm 吗. Hỏi “của ai” thì dùng 谁的.",
+        "examples": [
+          {
+            "text": "那是谁？",
+            "reading": "Nà shì shéi?",
+            "meaning": "Kia là ai?"
+          },
+          {
+            "text": "谁是李老师？",
+            "reading": "Shéi shì Lǐ lǎoshī?",
+            "meaning": "Ai là cô Lý?"
+          },
+          {
+            "text": "她是谁的女儿？",
+            "reading": "Tā shì shéi de nǚ'ér?",
+            "meaning": "Cô bé ấy là con gái của ai?"
+          }
+        ]
+      },
+      {
+        "id": "h04-g4",
+        "pattern": "A 和 B + 都",
+        "meaning": "A và B đều…",
+        "explain": "和 nối hai người hoặc hai vật; không dùng 和 để nối hai câu. 都 đứng sau chủ ngữ, trước động từ hoặc tính từ: 我们都是…, 他们都有….",
+        "examples": [
+          {
+            "text": "我和王明都是学生。",
+            "reading": "Wǒ hé Wáng Míng dōu shì xuésheng.",
+            "meaning": "Tôi và Vương Minh đều là học sinh."
+          },
+          {
+            "text": "他们都有孩子。",
+            "reading": "Tāmen dōu yǒu háizi.",
+            "meaning": "Họ đều có con."
+          },
+          {
+            "text": "爸爸和妈妈都很高兴。",
+            "reading": "Bàba hé māma dōu hěn gāoxìng.",
+            "meaning": "Bố và mẹ đều rất vui."
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "h04-d01",
+        "speaker": "王明",
+        "text": "兰，这是谁？",
+        "reading": "Lán, zhè shì shéi?",
+        "meaning": "Lan ơi, đây là ai?",
+        "audio": null
+      },
+      {
+        "id": "h04-d02",
+        "speaker": "兰",
+        "text": "这是我姐姐。",
+        "reading": "Zhè shì wǒ jiějie.",
+        "meaning": "Đây là chị gái tôi.",
+        "audio": null
+      },
+      {
+        "id": "h04-d03",
+        "speaker": "王明",
+        "text": "那是你妹妹吗？",
+        "reading": "Nà shì nǐ mèimei ma?",
+        "meaning": "Còn kia là em gái bạn à?",
+        "audio": null
+      },
+      {
+        "id": "h04-d04",
+        "speaker": "兰",
+        "text": "不是，那是我姐姐的女儿。",
+        "reading": "Bú shì, nà shì wǒ jiějie de nǚ'ér.",
+        "meaning": "Không, đó là con gái của chị tôi.",
+        "audio": null
+      },
+      {
+        "id": "h04-d05",
+        "speaker": "王明",
+        "text": "她几岁？",
+        "reading": "Tā jǐ suì?",
+        "meaning": "Cô bé mấy tuổi?",
+        "audio": null
+      },
+      {
+        "id": "h04-d06",
+        "speaker": "兰",
+        "text": "四岁。她哥哥九岁。",
+        "reading": "Sì suì. Tā gēge jiǔ suì.",
+        "meaning": "Bốn tuổi. Anh trai của bé chín tuổi.",
+        "audio": null
+      },
+      {
+        "id": "h04-d07",
+        "speaker": "李月",
+        "text": "南，你家有几口人？",
+        "reading": "Nán, nǐ jiā yǒu jǐ kǒu rén?",
+        "meaning": "Nam ơi, nhà bạn có mấy người?",
+        "audio": null
+      },
+      {
+        "id": "h04-d08",
+        "speaker": "南",
+        "text": "五口人。爸爸、妈妈、两个弟弟和我。",
+        "reading": "Wǔ kǒu rén. Bàba, māma, liǎng gè dìdi hé wǒ.",
+        "meaning": "Năm người. Bố, mẹ, hai em trai và tôi.",
+        "audio": null
+      },
+      {
+        "id": "h04-d09",
+        "speaker": "李月",
+        "text": "你的两个弟弟都是学生吗？",
+        "reading": "Nǐ de liǎng gè dìdi dōu shì xuésheng ma?",
+        "meaning": "Hai em trai bạn đều là học sinh à?",
+        "audio": null
+      },
+      {
+        "id": "h04-d10",
+        "speaker": "南",
+        "text": "对，他们都是学生。",
+        "reading": "Duì, tāmen dōu shì xuésheng.",
+        "meaning": "Đúng, các em đều là học sinh.",
+        "audio": null
+      },
+      {
+        "id": "h04-d11",
+        "speaker": "李月",
+        "text": "你有女朋友吗？",
+        "reading": "Nǐ yǒu nǚpéngyou ma?",
+        "meaning": "Bạn có bạn gái chưa?",
+        "audio": null
+      },
+      {
+        "id": "h04-d12",
+        "speaker": "南",
+        "text": "没有。你有男朋友吗？",
+        "reading": "Méiyǒu. Nǐ yǒu nánpéngyou ma?",
+        "meaning": "Chưa có. Bạn có bạn trai chưa?",
+        "audio": null
+      }
+    ],
+    "slides": [
+      {
+        "id": "g-title",
+        "type": "title",
+        "text": "Bài 4 – Gia đình tôi"
+      },
+      {
+        "id": "g-goals",
+        "type": "note",
+        "title": "Mục tiêu buổi học",
+        "body": "Gọi tên các thành viên trong gia đình\nGiới thiệu người thân bằng 这是… và 那是…\nHỏi và trả lời một người là ai, là người nhà của ai\nNói “A và B đều…”"
+      },
+      {
+        "id": "h04-w01",
+        "type": "vocab",
+        "refs": ["h04-v01", "h04-v02"]
+      },
+      {
+        "id": "h04-w02",
+        "type": "vocab",
+        "refs": ["h04-v03", "h04-v04"]
+      },
+      {
+        "id": "h04-w03",
+        "type": "vocab",
+        "refs": ["h04-v05", "h04-v06"]
+      },
+      {
+        "id": "h04-w04",
+        "type": "vocab",
+        "refs": ["h04-v07", "h04-v08"]
+      },
+      {
+        "id": "h04-w05",
+        "type": "vocab",
+        "refs": ["h04-v09", "h04-v10"]
+      },
+      {
+        "id": "h04-w06",
+        "type": "vocab",
+        "refs": ["h04-v11", "h04-v12"]
+      },
+      {
+        "id": "h04-w07",
+        "type": "vocab",
+        "refs": ["h04-v13", "h04-v14"]
+      },
+      {
+        "id": "h04-w08",
+        "type": "vocab",
+        "refs": ["h04-v15", "h04-v16"]
+      },
+      {
+        "id": "h04-w09",
+        "type": "vocab",
+        "refs": ["h04-v17", "h04-v18"]
+      },
+      {
+        "id": "h04-w10",
+        "type": "vocab",
+        "refs": ["h04-v19", "h04-v20"]
+      },
+      {
+        "id": "h04-n1",
+        "type": "note",
+        "title": "Âm tiết thứ hai đọc nhẹ",
+        "body": "Từ gọi người thân thường lặp lại hai âm tiết.\nÂm thứ nhất đọc rõ thanh, âm thứ hai đọc ngắn và nhẹ:\nbàba, māma, gēge, jiějie, dìdi, mèimei.\n子 trong 儿子, 孩子 cũng đọc nhẹ: zi.\nRiêng 女儿 thì 儿 đọc đủ thanh 2: nǚ'ér."
+      },
+      {
+        "id": "g-grammar-h04-g1",
+        "type": "grammar",
+        "ref": "h04-g1"
+      },
+      {
+        "id": "g-grammar-h04-g2",
+        "type": "grammar",
+        "ref": "h04-g2"
+      },
+      {
+        "id": "g-grammar-h04-g3",
+        "type": "grammar",
+        "ref": "h04-g3"
+      },
+      {
+        "id": "g-grammar-h04-g4",
+        "type": "grammar",
+        "ref": "h04-g4"
+      },
+      {
+        "id": "h04-n2",
+        "type": "note",
+        "title": "Dễ hiểu nhầm",
+        "body": "家人 có âm Hán Việt là “gia nhân”, nhưng nghĩa là người nhà, không phải người giúp việc.\n男朋友, 女朋友 là người yêu. Bạn bè bình thường thì chỉ nói 朋友.\nTiếng Việt xưng hô anh, chị, em. Tiếng Trung nói chuyện với bạn bè chỉ cần 我 và 你."
+      },
+      {
+        "id": "g-dialogue-h04-d01",
+        "type": "dialogue",
+        "refs": ["h04-d01", "h04-d02", "h04-d03"]
+      },
+      {
+        "id": "g-dialogue-h04-d04",
+        "type": "dialogue",
+        "refs": ["h04-d04", "h04-d05", "h04-d06"]
+      },
+      {
+        "id": "g-dialogue-h04-d07",
+        "type": "dialogue",
+        "refs": ["h04-d07", "h04-d08", "h04-d09"]
+      },
+      {
+        "id": "g-dialogue-h04-d10",
+        "type": "dialogue",
+        "refs": ["h04-d10", "h04-d11", "h04-d12"]
+      },
+      {
+        "id": "g-quiz-h04-q01",
+        "type": "quiz",
+        "ref": "h04-q01"
+      },
+      {
+        "id": "g-quiz-h04-q02",
+        "type": "quiz",
+        "ref": "h04-q02"
+      },
+      {
+        "id": "g-quiz-h04-q06",
+        "type": "quiz",
+        "ref": "h04-q06"
+      },
+      {
+        "id": "g-quiz-h04-q07",
+        "type": "quiz",
+        "ref": "h04-q07"
+      },
+      {
+        "id": "g-quiz-h04-q11",
+        "type": "quiz",
+        "ref": "h04-q11"
+      },
+      {
+        "id": "g-quiz-h04-q12",
+        "type": "quiz",
+        "ref": "h04-q12"
+      },
+      {
+        "id": "g-quiz-h04-q13",
+        "type": "quiz",
+        "ref": "h04-q13"
+      },
+      {
+        "id": "g-quiz-h04-q21",
+        "type": "quiz",
+        "ref": "h04-q21"
+      },
+      {
+        "id": "g-homework",
+        "type": "note",
+        "title": "Luyện thêm sau buổi học",
+        "body": "Ôn lại từ và mẫu câu hôm nay, rồi làm bài tập giáo viên giao trong lớp."
+      }
+    ],
+    "questions": [
+      {
+        "id": "h04-q01",
+        "prompt": "“Chị gái” tiếng Trung là gì?",
+        "explain": "姐姐 (jiějie) là chị gái. 妹妹 cũng là nữ nhưng là em gái; 哥哥 là anh trai, 弟弟 là em trai.",
+        "points": 1,
+        "tags": ["hsk1-04", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["哥哥", "妹妹", "姐姐", "弟弟"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h04-q02",
+        "prompt": "女儿 nghĩa là gì?",
+        "explain": "女儿 (nǚ'ér) là con gái của bố mẹ. Em gái là 妹妹, bạn gái là 女朋友.",
+        "points": 1,
+        "tags": ["hsk1-04", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["con gái (của bố mẹ)", "em gái", "bạn gái (người yêu)", "cô giáo"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h04-q03",
+        "prompt": "“Người nhà” tiếng Trung là gì?",
+        "explain": "家人 (jiārén) là người trong gia đình. 大家 cũng có chữ 家 nhưng nghĩa là “mọi người”.",
+        "points": 1,
+        "tags": ["hsk1-04", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["孩子", "大家", "朋友", "家人"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h04-q04",
+        "prompt": "Chọn từ đúng: 她没有____。 (Chị ấy không có bạn trai.)",
+        "explain": "男朋友 là bạn trai (người yêu). 女朋友 là bạn gái, 男老师 là thầy giáo, 儿子 là con trai của bố mẹ.",
+        "points": 1,
+        "tags": ["hsk1-04", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["女朋友", "男朋友", "男老师", "儿子"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h04-q05",
+        "prompt": "谁 nghĩa là gì?",
+        "explain": "谁 (shéi) dùng để hỏi người: ai. “Cái gì” là 什么, “nào” là 哪, “mấy” là 几.",
+        "points": 1,
+        "tags": ["hsk1-04", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["cái gì", "ai", "nào", "mấy"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h04-q06",
+        "prompt": "Chọn pinyin đúng của 孩子.",
+        "explain": "孩子 đọc là háizi: 孩 thanh 2, 子 đọc nhẹ, không mang thanh 4.",
+        "points": 1,
+        "tags": ["hsk1-04", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["hāizi", "háizì", "hǎizi", "háizi"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h04-q07",
+        "prompt": "Chọn pinyin đúng của 弟弟.",
+        "explain": "弟弟 đọc là dìdi: âm đầu d không bật hơi, âm thứ nhất thanh 4, âm thứ hai đọc nhẹ.",
+        "points": 1,
+        "tags": ["hsk1-04", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["dìdi", "tìti", "dídi", "dǐdi"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h04-q08",
+        "prompt": "Chọn pinyin đúng của 家人.",
+        "explain": "家人 đọc là jiārén: âm đầu là j, 人 mang thanh 2.",
+        "points": 1,
+        "tags": ["hsk1-04", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["qiārén", "jiārèn", "jiārén", "zhārén"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h04-q09",
+        "prompt": "Gõ pinyin có dấu của từ 妹妹 (em gái).",
+        "explain": "妹妹 đọc là mèimei: âm thứ nhất thanh 4, âm thứ hai đọc nhẹ nên không có dấu.",
+        "points": 1,
+        "tags": ["hsk1-04", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "fill",
+        "inputMode": "pinyin",
+        "kanjiStrict": false,
+        "answer": ["mèimei"]
+      },
+      {
+        "id": "h04-q10",
+        "prompt": "Gõ pinyin có dấu của từ 儿子 (con trai của bố mẹ).",
+        "explain": "儿子 đọc là érzi: 儿 thanh 2, 子 đọc nhẹ.",
+        "points": 1,
+        "tags": ["hsk1-04", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "fill",
+        "inputMode": "pinyin",
+        "kanjiStrict": false,
+        "answer": ["érzi"]
+      },
+      {
+        "id": "h04-q11",
+        "prompt": "____是老师。 (Mẹ của Lan là cô giáo.)",
+        "explain": "Người có đứng trước 的, người được nói đến đứng sau: 兰的妈妈. 妈妈的兰 là dịch theo thứ tự tiếng Việt nên sai.",
+        "points": 1,
+        "tags": ["hsk1-04", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["妈妈的兰", "兰妈妈的", "兰的妈妈", "妈妈兰的"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h04-q12",
+        "prompt": "A：____是你哥哥吗？ B：不是，他是我弟弟。",
+        "explain": "Câu hỏi là “Kia là anh trai bạn à?”. 那 (nà, thanh 4) là “kia”. 哪 (nǎ, thanh 3) viết gần giống 那 nhưng là từ để hỏi “nào”; câu đã có 吗 thì không dùng thêm từ để hỏi như 哪, 谁, 什么.",
+        "points": 1,
+        "tags": ["hsk1-04", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["什么", "那", "哪", "谁"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h04-q13",
+        "prompt": "A：那是____？ B：那是王老师。",
+        "explain": "Câu trả lời là một người nên phải hỏi bằng 谁 (ai). 什么 hỏi đồ vật, sự việc: “cái gì”.",
+        "points": 1,
+        "tags": ["hsk1-04", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["什么", "哪", "吗", "谁"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h04-q14",
+        "prompt": "兰和南____越南人。 (Lan và Nam đều là người Việt Nam.)",
+        "explain": "都 đứng trước động từ 是: 都是越南人. Bỏ 是 thì câu thiếu động từ; 是都 là sai thứ tự.",
+        "points": 1,
+        "tags": ["hsk1-04", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["都是", "是都", "都", "和是"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h04-q15",
+        "prompt": "我有一个哥哥____两个妹妹。",
+        "explain": "Câu nghĩa là “Tôi có một anh trai và hai em gái”. 和 nối hai danh từ. 也 (cũng) và 都 (đều) phải đứng trước động từ.",
+        "points": 1,
+        "tags": ["hsk1-04", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["都", "和", "也", "的"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h04-q16",
+        "prompt": "Sắp xếp thành câu: “Anh ấy là thầy giáo của bạn tôi.”",
+        "explain": "他是我朋友的老师。 “Bạn tôi” đứng trước 的, “thầy giáo” đứng sau.",
+        "points": 1,
+        "tags": ["hsk1-04", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-dcgvk7",
+            "text": "他是"
+          },
+          {
+            "id": "p-yfu8qz",
+            "text": "我朋友"
+          },
+          {
+            "id": "p-m8a65r",
+            "text": "的"
+          },
+          {
+            "id": "p-z4duxs",
+            "text": "老师。"
+          }
+        ],
+        "answer": ["p-dcgvk7", "p-yfu8qz", "p-m8a65r", "p-z4duxs"]
+      },
+      {
+        "id": "h04-q17",
+        "prompt": "Sắp xếp thành câu: “Bố và mẹ tôi đều rất khoẻ.”",
+        "explain": "我爸爸和妈妈都很好。 都 đứng sau chủ ngữ và trước 很好.",
+        "points": 1,
+        "tags": ["hsk1-04", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-kuvnfa",
+            "text": "我爸爸和妈妈"
+          },
+          {
+            "id": "p-u4ghnh",
+            "text": "都"
+          },
+          {
+            "id": "p-56wa49",
+            "text": "很"
+          },
+          {
+            "id": "p-54kfpq",
+            "text": "好。"
+          }
+        ],
+        "answer": ["p-kuvnfa", "p-u4ghnh", "p-56wa49", "p-54kfpq"]
+      },
+      {
+        "id": "h04-q18",
+        "prompt": "Sắp xếp thành câu: “Kia là con của ai?”",
+        "explain": "那是谁的孩子？ “Của ai” là 谁的, đứng trước 孩子. Đã có 谁 nên không cần 吗.",
+        "points": 1,
+        "tags": ["hsk1-04", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-wvna9v",
+            "text": "那是"
+          },
+          {
+            "id": "p-8p6xav",
+            "text": "谁的"
+          },
+          {
+            "id": "p-kz9np3",
+            "text": "孩子？"
+          }
+        ],
+        "answer": ["p-wvna9v", "p-8p6xav", "p-kz9np3"]
+      },
+      {
+        "id": "h04-q19",
+        "prompt": "Nối từ với nghĩa đúng.",
+        "explain": "哥哥 và 弟弟 là anh em trai; 儿子 là con của bố mẹ. 男 và 女 đứng trước danh từ để nói rõ nam hay nữ.",
+        "points": 1,
+        "tags": ["hsk1-04", "hsk:match"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "match",
+        "left": ["哥哥", "弟弟", "儿子", "男老师", "女同学"],
+        "right": ["con trai (của bố mẹ)", "bạn học nữ", "thầy giáo", "anh trai", "em trai"],
+        "answer": [
+          [0, 3],
+          [1, 4],
+          [2, 0],
+          [3, 2],
+          [4, 1]
+        ]
+      },
+      {
+        "id": "h04-q20",
+        "prompt": "Nối câu hỏi với câu trả lời phù hợp.",
+        "explain": "谁 hỏi người, 几口人 hỏi số người trong nhà, 什么名字 hỏi tên, 几岁 hỏi tuổi, còn câu có 吗 thì trả lời đúng hay không.",
+        "points": 1,
+        "tags": ["hsk1-04", "hsk:match"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "match",
+        "left": [
+          "他是谁？",
+          "你家有几口人？",
+          "她叫什么名字？",
+          "你女儿几岁？",
+          "你们都是学生吗？"
+        ],
+        "right": ["对，都是。", "他是我哥哥。", "四口人。", "她叫李月。", "三岁。"],
+        "answer": [
+          [0, 1],
+          [1, 2],
+          [2, 3],
+          [3, 4],
+          [4, 0]
+        ]
+      },
+      {
+        "id": "h04-q21",
+        "prompt": "Bạn cho bạn bè xem ảnh một bé gái. Một người hỏi: “这是你妹妹吗？” Bạn đáp thế nào?",
+        "explain": "Câu hỏi là “Đây là em gái bạn à?”. Câu đáp hợp lý: “Không, bé là con gái tôi”. Đã nói 对 (đúng) thì không thể nói tiếp là 弟弟 (em trai).",
+        "points": 1,
+        "tags": ["hsk1-04", "hsk:reply"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["对，她是我弟弟。", "是，我是你妹妹。", "她有两个妹妹。", "不是，她是我女儿。"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h04-q22",
+        "prompt": "Một người bạn hỏi thăm: “你的家人都好吗？” Bạn đáp thế nào?",
+        "explain": "Bạn ấy hỏi người nhà bạn có khoẻ không, nên đáp “Đều khoẻ, cảm ơn!”. 我家有五口人 nói về số người, 他们都是老师 nói về nghề nghiệp, đều không trả lời câu hỏi thăm.",
+        "points": 1,
+        "tags": ["hsk1-04", "hsk:reply"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["都很好，谢谢！", "不客气，再见！", "我家有五口人。", "他们都是老师。"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h04-q23",
+        "passage": "大家好！我叫阮兰，是越南人。我家有五口人：爸爸、妈妈、两个哥哥和我。我爸爸和妈妈都是老师，我的两个哥哥都是学生。",
+        "prompt": "Câu nào đúng với đoạn văn?",
+        "explain": "Đoạn văn viết 我爸爸和妈妈都是老师, nên mẹ Lan là cô giáo. Nhà Lan có 5 người, Lan có hai anh trai và cả hai đều là học sinh.",
+        "points": 1,
+        "tags": ["hsk1-04", "hsk:reading"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["兰有两个弟弟。", "兰家有四口人。", "兰的妈妈是老师。", "兰的哥哥都是老师。"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h04-q24",
+        "passage": "南：李月，那是谁？\n李月：那是王老师。\n南：他是你的老师吗？\n李月：不是，他是我姐姐的老师。\n南：你姐姐也是学生吗？\n李月：对。",
+        "prompt": "王老师是谁的老师？",
+        "explain": "Lý Nguyệt nói 他是我姐姐的老师: thầy Vương là thầy của chị gái Lý Nguyệt. Khi Nam hỏi có phải thầy của Lý Nguyệt không, bạn ấy trả lời 不是.",
+        "points": 1,
+        "tags": ["hsk1-04", "hsk:reading"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["李月", "李月的姐姐", "李月的妹妹", "南"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h04-q25",
+        "prompt": "“Con cái, trẻ con” (không nói rõ trai hay gái) tiếng Trung là gì?",
+        "explain": "孩子 (háizi) là con, trẻ con nói chung. 儿子 chỉ con trai, 女儿 chỉ con gái.",
+        "points": 1,
+        "tags": ["hsk1-04", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["儿子", "孩子", "女儿", "弟弟"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h04-q26",
+        "prompt": "都 nghĩa là gì?",
+        "explain": "都 (dōu) là “đều”. “Cũng” là 也, “và” là 和.",
+        "points": 1,
+        "tags": ["hsk1-04", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["và", "cũng", "không", "đều"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h04-q27",
+        "prompt": "我爸爸有两个儿子：我和他。我十岁，他八岁。他是我____。",
+        "explain": "Bố có hai con trai: tôi 10 tuổi, cậu ấy 8 tuổi. Cậu ấy nhỏ tuổi hơn nên là 弟弟 (em trai), không phải 哥哥 (anh trai).",
+        "points": 1,
+        "tags": ["hsk1-04", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["弟弟", "哥哥", "儿子", "爸爸"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h04-q28",
+        "prompt": "Chọn pinyin đúng của 女儿.",
+        "explain": "女儿 đọc là nǚ'ér: âm đầu n, nguyên âm ü có hai chấm, 儿 mang thanh 2.",
+        "points": 1,
+        "tags": ["hsk1-04", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["lǚ'ér", "nǔ'ér", "nǚ'ér", "nǚ'èr"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h04-q29",
+        "prompt": "Chọn pinyin đúng của 男朋友.",
+        "explain": "男朋友 đọc là nánpéngyou: 男 là nán (n, thanh 2), 朋 có âm p bật hơi, 友 đọc nhẹ.",
+        "points": 1,
+        "tags": ["hsk1-04", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["nánpéngyou", "lánpéngyou", "nánbéngyou", "nànpéngyou"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h04-q30",
+        "prompt": "她是____。 (Chị ấy là bạn gái của anh trai tôi.)",
+        "explain": "我哥哥 (anh trai tôi) đứng trước 的, 女朋友 đứng sau. Trong 我哥哥 không cần 的 vì là người thân.",
+        "points": 1,
+        "tags": ["hsk1-04", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["女朋友的我哥哥", "我的女朋友哥哥", "我哥哥的女朋友", "哥哥我的女朋友"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h04-q31",
+        "prompt": "____我的孩子。 (Đây không phải con tôi.)",
+        "explain": "这 (đây) đứng đầu câu, rồi đến 不是 (không phải): 这不是我的孩子. 不 phải đứng ngay trước 是, không đứng sau 是 hay trước 这.",
+        "points": 1,
+        "tags": ["hsk1-04", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["不是这", "这是不", "不这是", "这不是"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h04-q32",
+        "prompt": "____认识王明？ (Ai quen Vương Minh?)",
+        "explain": "Hỏi người làm chủ ngữ thì đặt 谁 ở đầu câu. 谁的 là “của ai”, không hợp vì ở đây hỏi “ai”; 什么 là “cái gì”, 几 là “mấy”.",
+        "points": 1,
+        "tags": ["hsk1-04", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["什么", "谁", "谁的", "几"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h04-q33",
+        "prompt": "我哥哥和姐姐____李老师。 (Anh trai và chị gái tôi đều quen cô Lý.)",
+        "explain": "都 đứng ngay trước động từ: 都认识. 和 chỉ nối hai danh từ, không đứng cạnh động từ như vậy.",
+        "points": 1,
+        "tags": ["hsk1-04", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["认识都", "都认识", "和认识", "认识和"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h04-q34",
+        "prompt": "Sắp xếp thành câu: “Con trai của Vương Minh tên là gì?”",
+        "explain": "王明的儿子叫什么名字？ Vương Minh đứng trước 的; từ để hỏi 什么 đứng sau 叫.",
+        "points": 1,
+        "tags": ["hsk1-04", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-rnzpv2",
+            "text": "王明"
+          },
+          {
+            "id": "p-aa2r8e",
+            "text": "的"
+          },
+          {
+            "id": "p-8gwbu2",
+            "text": "儿子"
+          },
+          {
+            "id": "p-3vtyrb",
+            "text": "叫"
+          },
+          {
+            "id": "p-4k77uy",
+            "text": "什么名字？"
+          }
+        ],
+        "answer": ["p-rnzpv2", "p-aa2r8e", "p-8gwbu2", "p-3vtyrb", "p-4k77uy"]
+      },
+      {
+        "id": "h04-q35",
+        "prompt": "Sắp xếp thành câu: “Kia không phải em trai tôi.”",
+        "explain": "那不是我弟弟。 不 đứng ngay trước 是; 我弟弟 không cần 的 vì là người thân.",
+        "points": 1,
+        "tags": ["hsk1-04", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-45y4mv",
+            "text": "那"
+          },
+          {
+            "id": "p-6t48sh",
+            "text": "不"
+          },
+          {
+            "id": "p-y48y6y",
+            "text": "是"
+          },
+          {
+            "id": "p-urvrmg",
+            "text": "我弟弟。"
+          }
+        ],
+        "answer": ["p-45y4mv", "p-6t48sh", "p-y48y6y", "p-urvrmg"]
+      },
+      {
+        "id": "h04-q36",
+        "prompt": "Sắp xếp thành câu: “Mẹ của Lan và mẹ tôi đều là cô giáo.”",
+        "explain": "兰的妈妈和我妈妈都是老师。 Sau tên riêng giữ 的 (兰的妈妈), sau 我 thì bỏ (我妈妈); 都 đứng trước 是.",
+        "points": 1,
+        "tags": ["hsk1-04", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-at23mx",
+            "text": "兰的妈妈"
+          },
+          {
+            "id": "p-rf7r48",
+            "text": "和我妈妈"
+          },
+          {
+            "id": "p-4xtn8a",
+            "text": "都"
+          },
+          {
+            "id": "p-x2g39u",
+            "text": "是老师。"
+          }
+        ],
+        "answer": ["p-at23mx", "p-rf7r48", "p-4xtn8a", "p-x2g39u"]
+      },
+      {
+        "id": "h04-q37",
+        "prompt": "Nối chữ Hán với pinyin đúng.",
+        "explain": "Các từ lặp như bàba, gēge, jiějie có âm thứ hai đọc nhẹ. 女 đọc là nǚ, 和 đọc là hé.",
+        "points": 1,
+        "tags": ["hsk1-04", "hsk:match"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "match",
+        "left": ["爸爸", "哥哥", "姐姐", "女朋友", "和"],
+        "right": ["bàba", "nǚpéngyou", "jiějie", "gēge", "hé"],
+        "answer": [
+          [0, 0],
+          [1, 3],
+          [2, 2],
+          [3, 1],
+          [4, 4]
+        ]
+      },
+      {
+        "id": "h04-q38",
+        "prompt": "Một đồng nghiệp mới hỏi: “你有几个孩子？” Bạn đáp thế nào?",
+        "explain": "几个孩子 hỏi số con, nên đáp “Hai đứa, đều là con gái”. 两岁 là “hai tuổi”, trả lời cho câu hỏi 几岁.",
+        "points": 1,
+        "tags": ["hsk1-04", "hsk:reply"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["两个，都是女儿。", "两岁，是我儿子。", "我家人都很好。", "他们是谁的孩子？"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h04-q39",
+        "passage": "这是我女朋友，她叫李月，是中国人。她家有四口人：爸爸、妈妈、弟弟和她。她爸爸是老师，我也认识他。",
+        "prompt": "Người viết đoạn này là ai?",
+        "explain": "Câu đầu là 这是我女朋友: “Đây là bạn gái tôi”, nên người viết là người yêu của Lý Nguyệt. Thầy giáo trong đoạn là bố của Lý Nguyệt.",
+        "points": 1,
+        "tags": ["hsk1-04", "hsk:reading"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": [
+          "Em trai của Lý Nguyệt",
+          "Bố của Lý Nguyệt",
+          "Người yêu của Lý Nguyệt",
+          "Thầy giáo của Lý Nguyệt"
+        ],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h04-q40",
+        "passage": "王老师：你们三个都是越南人吗？\n兰：不是。我和南是越南人，王明是中国人。\n王老师：你们都是朋友吗？\n兰：对，我们是同学，也是朋友。",
+        "prompt": "他们三个，谁不是越南人？",
+        "explain": "Lan nói 我和南是越南人，王明是中国人: Lan và Nam là người Việt, Vương Minh là người Trung Quốc.",
+        "points": 1,
+        "tags": ["hsk1-04", "hsk:reading"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["兰", "南", "兰和南", "王明"],
+        "multiple": false,
+        "answer": [3]
+      }
+    ]
+  },
+  "authoring": {
+    "templateId": "vocabulary",
+    "templateVersion": 1,
+    "audience": "Người Việt mới bắt đầu học tiếng Trung",
+    "prerequisites": "Đã học bài 1–3 của khoá HSK 1.",
+    "difficulty": "beginner",
+    "step": 0,
+    "generatedSlides": {}
+  }
+}

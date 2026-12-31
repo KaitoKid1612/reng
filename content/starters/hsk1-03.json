@@ -1,0 +1,1356 @@
+{
+  "title": "Bài 3 – Số đếm và tuổi",
+  "order": 3,
+  "content": {
+    "schemaVersion": 2,
+    "context": {
+      "subject": "chinese",
+      "languageTag": "zh-Hans",
+      "instructionLanguageTag": "vi-VN",
+      "locale": "zh-CN"
+    },
+    "objectives": [
+      "Đếm và đọc số từ 0 đến 99",
+      "Hỏi và nói nhà có mấy người",
+      "Nói “có”, “không có” với 有 và 没有",
+      "Nói tuổi và hỏi tuổi trẻ em"
+    ],
+    "vocab": [
+      {
+        "id": "h03-v01",
+        "text": "一",
+        "reading": "yī",
+        "meaning": "một; đọc yí hoặc yì khi đứng một mình trước lượng từ",
+        "examples": [
+          {
+            "text": "我认识一个北京人。",
+            "reading": "Wǒ rènshi yí gè Běijīng rén.",
+            "meaning": "Tôi quen một người Bắc Kinh."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h03-v02",
+        "text": "二",
+        "reading": "èr",
+        "meaning": "hai (khi đếm và đọc số)",
+        "examples": [
+          {
+            "text": "他十二岁。",
+            "reading": "Tā shí'èr suì.",
+            "meaning": "Em ấy mười hai tuổi."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h03-v03",
+        "text": "三",
+        "reading": "sān",
+        "meaning": "ba",
+        "examples": [
+          {
+            "text": "我们有三个老师。",
+            "reading": "Wǒmen yǒu sān gè lǎoshī.",
+            "meaning": "Chúng tôi có ba giáo viên."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h03-v04",
+        "text": "四",
+        "reading": "sì",
+        "meaning": "bốn",
+        "examples": [
+          {
+            "text": "她四岁。",
+            "reading": "Tā sì suì.",
+            "meaning": "Cô bé bốn tuổi."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h03-v05",
+        "text": "五",
+        "reading": "wǔ",
+        "meaning": "năm (số 5)",
+        "examples": [
+          {
+            "text": "我认识五个中国人。",
+            "reading": "Wǒ rènshi wǔ gè Zhōngguó rén.",
+            "meaning": "Tôi quen năm người Trung Quốc."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h03-v06",
+        "text": "六",
+        "reading": "liù",
+        "meaning": "sáu",
+        "examples": [
+          {
+            "text": "他家有六口人。",
+            "reading": "Tā jiā yǒu liù kǒu rén.",
+            "meaning": "Nhà anh ấy có sáu người."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h03-v07",
+        "text": "七",
+        "reading": "qī",
+        "meaning": "bảy",
+        "examples": [
+          {
+            "text": "他有七个越南朋友。",
+            "reading": "Tā yǒu qī gè Yuènán péngyou.",
+            "meaning": "Anh ấy có bảy người bạn Việt Nam."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h03-v08",
+        "text": "八",
+        "reading": "bā",
+        "meaning": "tám",
+        "examples": [
+          {
+            "text": "我朋友十八岁。",
+            "reading": "Wǒ péngyou shíbā suì.",
+            "meaning": "Bạn tôi mười tám tuổi."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h03-v09",
+        "text": "九",
+        "reading": "jiǔ",
+        "meaning": "chín",
+        "examples": [
+          {
+            "text": "李老师有九个学生。",
+            "reading": "Lǐ lǎoshī yǒu jiǔ gè xuéshēng.",
+            "meaning": "Cô Lý có chín học sinh."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h03-v10",
+        "text": "十",
+        "reading": "shí",
+        "meaning": "mười",
+        "examples": [
+          {
+            "text": "我们有十个人。",
+            "reading": "Wǒmen yǒu shí gè rén.",
+            "meaning": "Chúng tôi có mười người."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h03-v11",
+        "text": "零",
+        "reading": "líng",
+        "meaning": "số không",
+        "examples": [
+          {
+            "text": "三、二、一、零！",
+            "reading": "Sān, èr, yī, líng!",
+            "meaning": "Ba, hai, một, không!"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h03-v12",
+        "text": "两",
+        "reading": "liǎng",
+        "meaning": "hai (khi đếm người, vật: đứng trước lượng từ)",
+        "examples": [
+          {
+            "text": "我有两个中国朋友。",
+            "reading": "Wǒ yǒu liǎng gè Zhōngguó péngyou.",
+            "meaning": "Tôi có hai người bạn Trung Quốc."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h03-v13",
+        "text": "个",
+        "reading": "gè",
+        "meaning": "lượng từ thông dụng nhất, đứng giữa số và danh từ",
+        "examples": [
+          {
+            "text": "他有四个学生。",
+            "reading": "Tā yǒu sì gè xuéshēng.",
+            "meaning": "Thầy ấy có bốn học sinh."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h03-v14",
+        "text": "几",
+        "reading": "jǐ",
+        "meaning": "mấy (hỏi số ít, thường dưới 10)",
+        "examples": [
+          {
+            "text": "你有几个老师？",
+            "reading": "Nǐ yǒu jǐ gè lǎoshī?",
+            "meaning": "Bạn có mấy thầy cô?"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h03-v15",
+        "text": "口",
+        "reading": "kǒu",
+        "meaning": "lượng từ đếm người trong gia đình (nghĩa gốc: miệng)",
+        "examples": [
+          {
+            "text": "李月家有三口人。",
+            "reading": "Lǐ Yuè jiā yǒu sān kǒu rén.",
+            "meaning": "Nhà Lý Nguyệt có ba người."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h03-v16",
+        "text": "家",
+        "reading": "jiā",
+        "meaning": "nhà, gia đình",
+        "examples": [
+          {
+            "text": "你家有几口人？",
+            "reading": "Nǐ jiā yǒu jǐ kǒu rén?",
+            "meaning": "Nhà bạn có mấy người?"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h03-v17",
+        "text": "岁",
+        "reading": "suì",
+        "meaning": "tuổi (đứng ngay sau số)",
+        "examples": [
+          {
+            "text": "你几岁？",
+            "reading": "Nǐ jǐ suì?",
+            "meaning": "Cháu mấy tuổi?"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h03-v18",
+        "text": "多",
+        "reading": "duō",
+        "meaning": "nhiều",
+        "examples": [
+          {
+            "text": "他有很多朋友。",
+            "reading": "Tā yǒu hěn duō péngyou.",
+            "meaning": "Anh ấy có rất nhiều bạn."
+          },
+          {
+            "text": "我朋友不多。",
+            "reading": "Wǒ péngyou bù duō.",
+            "meaning": "Bạn của tôi không nhiều."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h03-v19",
+        "text": "有",
+        "reading": "yǒu",
+        "meaning": "có",
+        "examples": [
+          {
+            "text": "你有越南朋友吗？",
+            "reading": "Nǐ yǒu Yuènán péngyou ma?",
+            "meaning": "Bạn có bạn người Việt Nam không?"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h03-v20",
+        "text": "没有",
+        "reading": "méiyǒu",
+        "meaning": "không có",
+        "examples": [
+          {
+            "text": "我没有中国名字。",
+            "reading": "Wǒ méiyǒu Zhōngguó míngzi.",
+            "meaning": "Tôi không có tên tiếng Trung."
+          }
+        ],
+        "audio": null
+      }
+    ],
+    "grammar": [
+      {
+        "id": "h03-g1",
+        "pattern": "十一、二十、二十一 …… 九十九",
+        "meaning": "mười một, hai mươi, hai mươi mốt … chín mươi chín",
+        "explain": "Ghép số như tiếng Việt: 11 là 十一, 20 là 二十, 21 là 二十一. Dễ hơn tiếng Việt vì chữ số không đổi cách gọi như “mốt, lăm”: 15 là 十五, 25 là 二十五. Số 10 nói 十, không nói 一十. Hàng chục dùng 二十, không dùng 两十.",
+        "examples": [
+          {
+            "text": "王明二十一岁。",
+            "reading": "Wáng Míng èrshíyī suì.",
+            "meaning": "Vương Minh hai mươi mốt tuổi."
+          },
+          {
+            "text": "王老师有十五个学生。",
+            "reading": "Wáng lǎoshī yǒu shíwǔ gè xuéshēng.",
+            "meaning": "Thầy Vương có mười lăm học sinh."
+          },
+          {
+            "text": "我们有四十个人。",
+            "reading": "Wǒmen yǒu sìshí gè rén.",
+            "meaning": "Chúng tôi có bốn mươi người."
+          },
+          {
+            "text": "她九十九岁。",
+            "reading": "Tā jiǔshíjiǔ suì.",
+            "meaning": "Bà ấy chín mươi chín tuổi."
+          }
+        ]
+      },
+      {
+        "id": "h03-g2",
+        "pattern": "一 / 两 / 几 + 个 / 口 + 人",
+        "meaning": "một / hai / mấy + lượng từ + danh từ",
+        "explain": "Giữa số và danh từ phải có lượng từ. 个 dùng được với nhiều danh từ nhất, 口 đếm người trong nhà. “Hai” trước lượng từ là 两, không phải 二. Hỏi số lượng ít (thường dưới 10) thì dùng 几 + lượng từ, không thêm 吗.",
+        "examples": [
+          {
+            "text": "我有两个老师。",
+            "reading": "Wǒ yǒu liǎng gè lǎoshī.",
+            "meaning": "Tôi có hai giáo viên."
+          },
+          {
+            "text": "你家有几口人？",
+            "reading": "Nǐ jiā yǒu jǐ kǒu rén?",
+            "meaning": "Nhà bạn có mấy người?"
+          },
+          {
+            "text": "他有几个中国朋友？",
+            "reading": "Tā yǒu jǐ gè Zhōngguó péngyou?",
+            "meaning": "Anh ấy có mấy người bạn Trung Quốc?"
+          },
+          {
+            "text": "我认识一个中国老师。",
+            "reading": "Wǒ rènshi yí gè Zhōngguó lǎoshī.",
+            "meaning": "Tôi quen một thầy giáo Trung Quốc."
+          }
+        ]
+      },
+      {
+        "id": "h03-g3",
+        "pattern": "A + 有 / 没有 + B",
+        "meaning": "A có B / A không có B",
+        "explain": "有 đứng như “có” trong tiếng Việt. Phủ định luôn là 没有, không bao giờ nói 不有. Khi nói nhanh, 没有 có thể rút thành 没: 我没中国朋友. Muốn hỏi thì thêm 吗 ở cuối câu.",
+        "examples": [
+          {
+            "text": "我有中国朋友。",
+            "reading": "Wǒ yǒu Zhōngguó péngyou.",
+            "meaning": "Tôi có bạn người Trung Quốc."
+          },
+          {
+            "text": "他没有越南朋友。",
+            "reading": "Tā méiyǒu Yuènán péngyou.",
+            "meaning": "Anh ấy không có bạn người Việt Nam."
+          },
+          {
+            "text": "你有中国名字吗？",
+            "reading": "Nǐ yǒu Zhōngguó míngzi ma?",
+            "meaning": "Bạn có tên tiếng Trung không?"
+          },
+          {
+            "text": "王老师有很多学生。",
+            "reading": "Wáng lǎoshī yǒu hěn duō xuéshēng.",
+            "meaning": "Thầy Vương có rất nhiều học sinh."
+          }
+        ]
+      },
+      {
+        "id": "h03-g4",
+        "pattern": "A + 几岁？",
+        "meaning": "A mấy tuổi?",
+        "explain": "Nói tuổi: người + số + 岁, không cần 是: 她八岁. 几岁 dùng để hỏi trẻ nhỏ, khoảng dưới 10 tuổi. Hỏi bạn cùng lứa hoặc người lớn hơn thì nói 你多大？ (bao nhiêu tuổi; bạn học thuộc cả cụm này).",
+        "examples": [
+          {
+            "text": "你几岁？",
+            "reading": "Nǐ jǐ suì?",
+            "meaning": "Cháu mấy tuổi?"
+          },
+          {
+            "text": "她六岁。",
+            "reading": "Tā liù suì.",
+            "meaning": "Cô bé sáu tuổi."
+          },
+          {
+            "text": "他九岁，我十岁。",
+            "reading": "Tā jiǔ suì, wǒ shí suì.",
+            "meaning": "Bạn ấy chín tuổi, em mười tuổi."
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "h03-d01",
+        "speaker": "李月",
+        "text": "兰，你家有几口人？",
+        "reading": "Lán, nǐ jiā yǒu jǐ kǒu rén?",
+        "meaning": "Lan ơi, nhà bạn có mấy người?",
+        "audio": null
+      },
+      {
+        "id": "h03-d02",
+        "speaker": "兰",
+        "text": "我家有五口人。你家呢？",
+        "reading": "Wǒ jiā yǒu wǔ kǒu rén. Nǐ jiā ne?",
+        "meaning": "Nhà mình có năm người. Còn nhà bạn?",
+        "audio": null
+      },
+      {
+        "id": "h03-d03",
+        "speaker": "李月",
+        "text": "三口人。你有中国朋友吗？",
+        "reading": "Sān kǒu rén. Nǐ yǒu Zhōngguó péngyou ma?",
+        "meaning": "Ba người. Bạn có bạn người Trung Quốc không?",
+        "audio": null
+      },
+      {
+        "id": "h03-d04",
+        "speaker": "兰",
+        "text": "有，我有两个中国朋友。",
+        "reading": "Yǒu, wǒ yǒu liǎng gè Zhōngguó péngyou.",
+        "meaning": "Có, mình có hai người bạn Trung Quốc.",
+        "audio": null
+      },
+      {
+        "id": "h03-d05",
+        "speaker": "李月",
+        "text": "他们叫什么名字？",
+        "reading": "Tāmen jiào shénme míngzi?",
+        "meaning": "Họ tên là gì?",
+        "audio": null
+      },
+      {
+        "id": "h03-d06",
+        "speaker": "兰",
+        "text": "一个叫王明，一个叫李月！",
+        "reading": "Yí gè jiào Wáng Míng, yí gè jiào Lǐ Yuè!",
+        "meaning": "Một người tên Vương Minh, một người tên Lý Nguyệt!",
+        "audio": null
+      },
+      {
+        "id": "h03-d07",
+        "speaker": "南",
+        "text": "李老师，您有很多学生吗？",
+        "reading": "Lǐ lǎoshī, nín yǒu hěn duō xuéshēng ma?",
+        "meaning": "Cô Lý ơi, cô có nhiều học sinh không ạ?",
+        "audio": null
+      },
+      {
+        "id": "h03-d08",
+        "speaker": "李老师",
+        "text": "不多，我有八个学生。",
+        "reading": "Bù duō, wǒ yǒu bā gè xuéshēng.",
+        "meaning": "Không nhiều, cô có tám học sinh.",
+        "audio": null
+      },
+      {
+        "id": "h03-d09",
+        "speaker": "南",
+        "text": "他们几岁？",
+        "reading": "Tāmen jǐ suì?",
+        "meaning": "Các em ấy mấy tuổi ạ?",
+        "audio": null
+      },
+      {
+        "id": "h03-d10",
+        "speaker": "李老师",
+        "text": "两个六岁，六个七岁。",
+        "reading": "Liǎng gè liù suì, liù gè qī suì.",
+        "meaning": "Hai em sáu tuổi, sáu em bảy tuổi.",
+        "audio": null
+      },
+      {
+        "id": "h03-d11",
+        "speaker": "南",
+        "text": "您有中国学生吗？",
+        "reading": "Nín yǒu Zhōngguó xuéshēng ma?",
+        "meaning": "Cô có học sinh người Trung Quốc không ạ?",
+        "audio": null
+      },
+      {
+        "id": "h03-d12",
+        "speaker": "李老师",
+        "text": "没有，他们是越南人。",
+        "reading": "Méiyǒu, tāmen shì Yuènán rén.",
+        "meaning": "Không có, các em ấy là người Việt Nam.",
+        "audio": null
+      }
+    ],
+    "slides": [
+      {
+        "id": "g-title",
+        "type": "title",
+        "text": "Bài 3 – Số đếm và tuổi"
+      },
+      {
+        "id": "g-goals",
+        "type": "note",
+        "title": "Mục tiêu buổi học",
+        "body": "Đếm và đọc số từ 0 đến 99\nHỏi và nói nhà có mấy người\nNói “có”, “không có” với 有 và 没有\nNói tuổi và hỏi tuổi trẻ em"
+      },
+      {
+        "id": "h03-n1",
+        "type": "note",
+        "title": "一 có ba cách đọc",
+        "body": "Đếm số, đọc số: yī (一 yī, 十一 shíyī, 二十一 èrshíyī).\nTrước chữ thanh 4: yí (一个 yí gè, 一岁 yí suì).\nTrước chữ thanh 1, 2, 3: yì (一口 yì kǒu).\nTrong số lớn, chữ 一 ở cuối vẫn đọc yī: 十一个 shíyī gè.\nTrong khoá học này, pinyin của 一 được ghi đúng như khi đọc."
+      },
+      {
+        "id": "h03-w01",
+        "type": "vocab",
+        "refs": ["h03-v01", "h03-v02"]
+      },
+      {
+        "id": "h03-w02",
+        "type": "vocab",
+        "refs": ["h03-v03", "h03-v04"]
+      },
+      {
+        "id": "h03-w03",
+        "type": "vocab",
+        "refs": ["h03-v05", "h03-v06"]
+      },
+      {
+        "id": "h03-w04",
+        "type": "vocab",
+        "refs": ["h03-v07", "h03-v08"]
+      },
+      {
+        "id": "h03-w05",
+        "type": "vocab",
+        "refs": ["h03-v09", "h03-v10"]
+      },
+      {
+        "id": "h03-w06",
+        "type": "vocab",
+        "refs": ["h03-v11", "h03-v12"]
+      },
+      {
+        "id": "h03-w07",
+        "type": "vocab",
+        "refs": ["h03-v13", "h03-v14"]
+      },
+      {
+        "id": "h03-w08",
+        "type": "vocab",
+        "refs": ["h03-v15", "h03-v16"]
+      },
+      {
+        "id": "h03-w09",
+        "type": "vocab",
+        "refs": ["h03-v17", "h03-v18"]
+      },
+      {
+        "id": "h03-w10",
+        "type": "vocab",
+        "refs": ["h03-v19", "h03-v20"]
+      },
+      {
+        "id": "h03-n2",
+        "type": "note",
+        "title": "二 hay 两?",
+        "body": "Đếm số, đọc số: dùng 二 (一, 二, 三; 十二; 二十).\nMột mình trước lượng từ: dùng 两 (两个人, 两口人).\nTuổi cũng vậy: 两岁, nhưng 十二岁.\nTrong các số từ 12 đến 99 chỉ dùng 二: 十二个, 二十二个.\nKhông nói 二个 hay 两十."
+      },
+      {
+        "id": "g-grammar-h03-g1",
+        "type": "grammar",
+        "ref": "h03-g1"
+      },
+      {
+        "id": "g-grammar-h03-g2",
+        "type": "grammar",
+        "ref": "h03-g2"
+      },
+      {
+        "id": "g-grammar-h03-g3",
+        "type": "grammar",
+        "ref": "h03-g3"
+      },
+      {
+        "id": "g-grammar-h03-g4",
+        "type": "grammar",
+        "ref": "h03-g4"
+      },
+      {
+        "id": "h03-n3",
+        "type": "note",
+        "title": "几口人 và 几个人",
+        "body": "口 là “miệng”: đếm người trong nhà là đếm miệng ăn, giống “nhân khẩu”.\nHỏi về gia đình, người Trung Quốc quen nói 你家有几口人？\nĐếm bạn bè, học sinh, thầy cô thì dùng 个, không dùng 口.\nTừ 大家 ở bài 1 cũng có chữ 家 nhưng nghĩa là “mọi người”."
+      },
+      {
+        "id": "g-dialogue-h03-d01",
+        "type": "dialogue",
+        "refs": ["h03-d01", "h03-d02", "h03-d03"]
+      },
+      {
+        "id": "g-dialogue-h03-d04",
+        "type": "dialogue",
+        "refs": ["h03-d04", "h03-d05", "h03-d06"]
+      },
+      {
+        "id": "g-dialogue-h03-d07",
+        "type": "dialogue",
+        "refs": ["h03-d07", "h03-d08", "h03-d09"]
+      },
+      {
+        "id": "g-dialogue-h03-d10",
+        "type": "dialogue",
+        "refs": ["h03-d10", "h03-d11", "h03-d12"]
+      },
+      {
+        "id": "g-quiz-h03-q01",
+        "type": "quiz",
+        "ref": "h03-q01"
+      },
+      {
+        "id": "g-quiz-h03-q02",
+        "type": "quiz",
+        "ref": "h03-q02"
+      },
+      {
+        "id": "g-quiz-h03-q06",
+        "type": "quiz",
+        "ref": "h03-q06"
+      },
+      {
+        "id": "g-quiz-h03-q07",
+        "type": "quiz",
+        "ref": "h03-q07"
+      },
+      {
+        "id": "g-quiz-h03-q11",
+        "type": "quiz",
+        "ref": "h03-q11"
+      },
+      {
+        "id": "g-quiz-h03-q12",
+        "type": "quiz",
+        "ref": "h03-q12"
+      },
+      {
+        "id": "g-quiz-h03-q13",
+        "type": "quiz",
+        "ref": "h03-q13"
+      },
+      {
+        "id": "g-quiz-h03-q21",
+        "type": "quiz",
+        "ref": "h03-q21"
+      },
+      {
+        "id": "g-homework",
+        "type": "note",
+        "title": "Luyện thêm sau buổi học",
+        "body": "Ôn lại từ và mẫu câu hôm nay, rồi làm bài tập giáo viên giao trong lớp."
+      }
+    ],
+    "questions": [
+      {
+        "id": "h03-q01",
+        "prompt": "Chữ nào là số 8?",
+        "explain": "八 (bā) là 8. 六 là 6, 七 là 7, 九 là 9.",
+        "points": 1,
+        "tags": ["hsk1-03", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["九", "七", "六", "八"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h03-q02",
+        "prompt": "Trong câu “我家有五口人。”, 口 dùng để làm gì?",
+        "explain": "Câu này nghĩa là “Nhà tôi có năm người”. 口 là lượng từ đếm người trong gia đình; đếm bạn cùng lớp thì dùng 个.",
+        "points": 1,
+        "tags": ["hsk1-03", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": [
+          "đếm số ngôi nhà",
+          "đếm người trong gia đình",
+          "đếm số tuổi",
+          "đếm bạn cùng lớp"
+        ],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h03-q03",
+        "prompt": "我家 nghĩa là gì?",
+        "explain": "我 là tôi, 家 là nhà, gia đình. “Mọi người” là 大家, “bạn của tôi” là 我朋友.",
+        "points": 1,
+        "tags": ["hsk1-03", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["nhà bạn, gia đình bạn", "mọi người", "nhà tôi, gia đình tôi", "bạn của tôi"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h03-q04",
+        "prompt": "Chọn chữ đúng cho câu “Anh ấy có rất nhiều bạn.”: “他有很____朋友。”",
+        "explain": "很多 (hěn duō) là “rất nhiều”. 两, 几 và 个 không đứng sau 很.",
+        "points": 1,
+        "tags": ["hsk1-03", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["多", "两", "几", "个"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h03-q05",
+        "prompt": "Chữ nào là số 0?",
+        "explain": "零 (líng) là số 0. 两 là hai (trước lượng từ), 一 là 1, 十 là 10.",
+        "points": 1,
+        "tags": ["hsk1-03", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["两", "一", "零", "十"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h03-q06",
+        "prompt": "Pinyin đúng của 四 là gì?",
+        "explain": "四 đọc là sì: s thẳng lưỡi, thanh 4. shì là cách đọc của 是.",
+        "points": 1,
+        "tags": ["hsk1-03", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["shì", "sì", "sī", "cì"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h03-q07",
+        "prompt": "Pinyin đúng của 两 là gì?",
+        "explain": "两 đọc là liǎng: thanh 3, bắt đầu bằng l và kết thúc bằng ng.",
+        "points": 1,
+        "tags": ["hsk1-03", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["liáng", "niǎng", "liǎn", "liǎng"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h03-q08",
+        "prompt": "Pinyin đúng của 十 là gì?",
+        "explain": "十 đọc là shí: sh cong lưỡi, thanh 2. Phân biệt với số 4 đọc thẳng lưỡi, thanh 4.",
+        "points": 1,
+        "tags": ["hsk1-03", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["shí", "sí", "shì", "chí"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h03-q09",
+        "prompt": "Gõ pinyin có dấu của từ 口 (lượng từ đếm người trong nhà).",
+        "explain": "口 đọc là kǒu, thanh 3, k bật hơi. Dấu thanh đặt trên chữ o.",
+        "points": 1,
+        "tags": ["hsk1-03", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "fill",
+        "inputMode": "pinyin",
+        "kanjiStrict": false,
+        "answer": ["kǒu"]
+      },
+      {
+        "id": "h03-q10",
+        "prompt": "Gõ pinyin có dấu của từ 九 (số chín).",
+        "explain": "九 đọc là jiǔ, thanh 3. Dấu thanh đặt trên chữ u.",
+        "points": 1,
+        "tags": ["hsk1-03", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "fill",
+        "inputMode": "pinyin",
+        "kanjiStrict": false,
+        "answer": ["jiǔ"]
+      },
+      {
+        "id": "h03-q11",
+        "prompt": "Số 47 trong tiếng Trung là ____.",
+        "explain": "47 là bốn mươi bảy: 四十 + 七. 七十四 là 74. Giữa hàng chục và hàng đơn vị không thêm 零.",
+        "points": 1,
+        "tags": ["hsk1-03", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["四七十", "四十零七", "四十七", "七十四"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h03-q12",
+        "prompt": "Chọn cách nói đúng cho “Tôi có hai người bạn Trung Quốc.”: “我有____中国朋友。”",
+        "explain": "Trước danh từ cần có lượng từ 个, và “hai” trước lượng từ là 两: 两个中国朋友. Không nói 二个.",
+        "points": 1,
+        "tags": ["hsk1-03", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["两个", "二个", "两", "二"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h03-q13",
+        "prompt": "“你有中国名字吗？” – “我____中国名字。” (Người trả lời chưa có tên tiếng Trung.)",
+        "explain": "Phủ định của 有 luôn là 没有. 不有 không có trong tiếng Trung, còn 不是 nghĩa là “không phải là”.",
+        "points": 1,
+        "tags": ["hsk1-03", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["不有", "没有", "不是", "没是"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h03-q14",
+        "prompt": "“她____？” – “她六岁。”",
+        "explain": "Hỏi tuổi trẻ nhỏ dùng 几岁. 岁 đứng ngay sau 几, không cần thêm 个; không nói 什么岁.",
+        "points": 1,
+        "tags": ["hsk1-03", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["几个岁", "什么岁", "岁几", "几岁"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h03-q15",
+        "prompt": "“李老师，您有____学生？” – “我有八个学生。”",
+        "explain": "Hỏi số lượng ít: 几 + lượng từ + danh từ, tức là 几个学生. Bỏ 个 hoặc đặt 个 trước 几 đều sai.",
+        "points": 1,
+        "tags": ["hsk1-03", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["几", "个几", "几个", "什么个"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h03-q16",
+        "prompt": "Sắp xếp thành câu: “Nhà bạn có mấy người?”",
+        "explain": "你家有几口人？ 几 + 口 + 人: từ hỏi số lượng, lượng từ, rồi danh từ.",
+        "points": 1,
+        "tags": ["hsk1-03", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-sqwer3",
+            "text": "你家"
+          },
+          {
+            "id": "p-nesehz",
+            "text": "有"
+          },
+          {
+            "id": "p-mx7w3m",
+            "text": "几"
+          },
+          {
+            "id": "p-hj2gpx",
+            "text": "口"
+          },
+          {
+            "id": "p-vkxfmp",
+            "text": "人？"
+          }
+        ],
+        "answer": ["p-sqwer3", "p-nesehz", "p-mx7w3m", "p-hj2gpx", "p-vkxfmp"]
+      },
+      {
+        "id": "h03-q17",
+        "prompt": "Sắp xếp thành câu: “Cô Lý có mười hai học sinh.”",
+        "explain": "李老师有十二个学生。 12 là 十二; nếu đảo thành 二十 thì là 20. 个 đứng giữa số và 学生.",
+        "points": 1,
+        "tags": ["hsk1-03", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-m27wzq",
+            "text": "李老师"
+          },
+          {
+            "id": "p-xqzazu",
+            "text": "有"
+          },
+          {
+            "id": "p-gmxg6e",
+            "text": "十"
+          },
+          {
+            "id": "p-cj5txg",
+            "text": "二"
+          },
+          {
+            "id": "p-cyyt3j",
+            "text": "个"
+          },
+          {
+            "id": "p-5rgt4a",
+            "text": "学生。"
+          }
+        ],
+        "answer": ["p-m27wzq", "p-xqzazu", "p-gmxg6e", "p-cj5txg", "p-cyyt3j", "p-5rgt4a"]
+      },
+      {
+        "id": "h03-q18",
+        "prompt": "Sắp xếp thành câu: “Bạn tôi hai mươi mốt tuổi.”",
+        "explain": "我朋友二十一岁。 21 là 二十一, 岁 đứng ngay sau số, câu không cần 是.",
+        "points": 1,
+        "tags": ["hsk1-03", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-eqshyx",
+            "text": "我朋友"
+          },
+          {
+            "id": "p-akv9sx",
+            "text": "二"
+          },
+          {
+            "id": "p-kqn486",
+            "text": "十"
+          },
+          {
+            "id": "p-z2f8fz",
+            "text": "一"
+          },
+          {
+            "id": "p-bh37y7",
+            "text": "岁。"
+          }
+        ],
+        "answer": ["p-eqshyx", "p-akv9sx", "p-kqn486", "p-z2f8fz", "p-bh37y7"]
+      },
+      {
+        "id": "h03-q19",
+        "prompt": "Nối chữ với số.",
+        "explain": "Số đứng sau 十 là hàng đơn vị (十四 là 14), số đứng trước 十 là hàng chục (四十 là 40).",
+        "points": 1,
+        "tags": ["hsk1-03", "hsk:match"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "match",
+        "left": ["十四", "四十", "十七", "七十", "七十一"],
+        "right": ["17", "71", "40", "14", "70"],
+        "answer": [
+          [0, 3],
+          [1, 2],
+          [2, 0],
+          [3, 4],
+          [4, 1]
+        ]
+      },
+      {
+        "id": "h03-q20",
+        "prompt": "Nối câu hỏi với câu trả lời.",
+        "explain": "几口人 hỏi số người trong nhà, 几岁 hỏi tuổi, 几个 hỏi số lượng. Câu hỏi 有…吗 đáp bằng 有 hoặc 没有.",
+        "points": 1,
+        "tags": ["hsk1-03", "hsk:match"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "match",
+        "left": [
+          "你家有几口人？",
+          "你几岁？",
+          "你有几个老师？",
+          "你有中国朋友吗？",
+          "你叫什么名字？"
+        ],
+        "right": ["我叫阮南。", "两个。", "三口人。", "我九岁。", "没有。"],
+        "answer": [
+          [0, 2],
+          [1, 3],
+          [2, 1],
+          [3, 4],
+          [4, 0]
+        ]
+      },
+      {
+        "id": "h03-q21",
+        "prompt": "Lý Nguyệt hỏi: “你有几个中国同学？” Bạn đáp thế nào?",
+        "explain": "几个 hỏi số lượng bạn nên đáp số + 个: 六个中国同学. Các câu còn lại nói về số người trong nhà, tuổi và quốc tịch.",
+        "points": 1,
+        "tags": ["hsk1-03", "hsk:reply"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["我家有六口人。", "我有六个中国同学。", "我朋友十六岁。", "我也是越南人。"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h03-q22",
+        "prompt": "Bạn không có bạn người Trung Quốc. Vương Minh hỏi: “你有中国朋友吗？” Bạn đáp thế nào?",
+        "explain": "Câu hỏi dùng 有 nên trả lời “không” là 没有. 不是 chỉ trả lời câu hỏi có 是, và 不有 là cách nói sai.",
+        "points": 1,
+        "tags": ["hsk1-03", "hsk:reply"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["不有，你呢？", "不是，你呢？", "有，你呢？", "没有，你呢？"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h03-q23",
+        "passage": "我叫阮兰，我二十岁，我家有五口人。我有两个中国朋友，一个叫王明，一个叫李月。王明二十一岁，李月十九岁。",
+        "prompt": "Trong ba người Lan, Vương Minh và Lý Nguyệt, ai nhiều tuổi nhất?",
+        "explain": "Lan 20 tuổi (二十岁), Vương Minh 21 tuổi (二十一岁), Lý Nguyệt 19 tuổi (十九岁). Vậy Vương Minh nhiều tuổi nhất.",
+        "points": 1,
+        "tags": ["hsk1-03", "hsk:reading"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": [
+          "Vương Minh",
+          "Lan",
+          "Lý Nguyệt",
+          "Lan và Lý Nguyệt bằng tuổi nhau, nhiều nhất"
+        ],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h03-q24",
+        "passage": "李老师有九个学生，五个是越南人，四个是中国人。王老师没有中国学生，他有六个越南学生。",
+        "prompt": "Thầy Vương và cô Lý có tất cả bao nhiêu học sinh người Việt Nam?",
+        "explain": "Cô Lý có 5 học sinh Việt Nam (五个越南人), thầy Vương có 6 (六个越南学生), tất cả là 11. Con số 15 tính cả 4 học sinh Trung Quốc.",
+        "points": 1,
+        "tags": ["hsk1-03", "hsk:reading"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["9", "10", "11", "15"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h03-q25",
+        "prompt": "没有 nghĩa là gì?",
+        "explain": "没有 (méiyǒu) là “không có”. “Không phải” là 不是, “không sao” là 没关系.",
+        "points": 1,
+        "tags": ["hsk1-03", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["không có", "không phải", "không sao", "không quen"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h03-q26",
+        "prompt": "Chọn chữ đúng cho câu “Cô bé tám tuổi.”: “她八____。”",
+        "explain": "岁 (suì) là tuổi, đứng ngay sau số. 口 đếm người trong nhà, 个 là lượng từ chung.",
+        "points": 1,
+        "tags": ["hsk1-03", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["口", "个", "岁", "家"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h03-q27",
+        "prompt": "Chữ nào nghĩa là “mấy”, dùng để hỏi số lượng ít?",
+        "explain": "几 (jǐ) là “mấy”. 多 là nhiều, 哪 là nào, 两 là hai.",
+        "points": 1,
+        "tags": ["hsk1-03", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["多", "几", "哪", "两"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h03-q28",
+        "prompt": "Pinyin đúng của 岁 là gì?",
+        "explain": "岁 đọc là suì: s thẳng lưỡi, thanh 4. shuì có âm sh cong lưỡi, là từ khác.",
+        "points": 1,
+        "tags": ["hsk1-03", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["shuì", "suí", "cuì", "suì"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h03-q29",
+        "prompt": "Pinyin đúng của 六 là gì?",
+        "explain": "六 đọc là liù: thanh 4, vần iu, bắt đầu bằng l.",
+        "points": 1,
+        "tags": ["hsk1-03", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["liú", "liù", "lù", "niù"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h03-q30",
+        "prompt": "Thầy Vương có 28 học sinh: “王老师有____学生。”",
+        "explain": "28 là 二十八, rồi thêm 个 trước 学生. Hàng chục dùng 二十, không dùng 两十; 八十二 là 82.",
+        "points": 1,
+        "tags": ["hsk1-03", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["两十八个", "二八个", "二十八个", "八十二个"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h03-q31",
+        "prompt": "Chọn cách nói đúng cho “Cậu bé năm tuổi.”: “他____。”",
+        "explain": "Số đứng ngay trước 岁, không cần 个 hay 口: 他五岁.",
+        "points": 1,
+        "tags": ["hsk1-03", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["五岁", "五个岁", "岁五", "五口岁"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h03-q32",
+        "prompt": "“李月____？” – “有，她有两个越南朋友。”",
+        "explain": "Câu trả lời bắt đầu bằng 有 nên câu hỏi dùng 有…吗. 吗 đứng cuối câu, và 不有 là cách nói sai.",
+        "points": 1,
+        "tags": ["hsk1-03", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["是越南朋友吗", "有吗越南朋友", "不有越南朋友吗", "有越南朋友吗"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h03-q33",
+        "prompt": "Lan có ba người bạn học Trung Quốc: “兰有____中国同学。”",
+        "explain": "Số + lượng từ + danh từ: 三个中国同学. 口 chỉ đếm người trong gia đình, và không được bỏ lượng từ.",
+        "points": 1,
+        "tags": ["hsk1-03", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["三", "三个", "三口", "个三"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h03-q34",
+        "prompt": "Sắp xếp thành câu: “Tôi quen một người Hà Nội.”",
+        "explain": "我认识一个河内人。 一 + 个 đứng trước danh từ 河内人; tên nơi chốn đứng trước 人.",
+        "points": 1,
+        "tags": ["hsk1-03", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-pfqqnu",
+            "text": "我"
+          },
+          {
+            "id": "p-wxp8dm",
+            "text": "认识"
+          },
+          {
+            "id": "p-eemvum",
+            "text": "一"
+          },
+          {
+            "id": "p-x9ms33",
+            "text": "个"
+          },
+          {
+            "id": "p-drceyr",
+            "text": "河内"
+          },
+          {
+            "id": "p-6g8y24",
+            "text": "人。"
+          }
+        ],
+        "answer": ["p-pfqqnu", "p-wxp8dm", "p-eemvum", "p-x9ms33", "p-drceyr", "p-6g8y24"]
+      },
+      {
+        "id": "h03-q35",
+        "prompt": "Sắp xếp thành câu: “Lý Nguyệt cũng có hai người bạn Việt Nam.”",
+        "explain": "李月也有两个越南朋友。 也 đứng sau chủ ngữ, trước 有; “hai” trước lượng từ 个 là 两.",
+        "points": 1,
+        "tags": ["hsk1-03", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-e275tu",
+            "text": "李月"
+          },
+          {
+            "id": "p-3u6pwv",
+            "text": "也"
+          },
+          {
+            "id": "p-296mje",
+            "text": "有"
+          },
+          {
+            "id": "p-a7gwyw",
+            "text": "两"
+          },
+          {
+            "id": "p-anuq63",
+            "text": "个"
+          },
+          {
+            "id": "p-g69n6g",
+            "text": "越南朋友。"
+          }
+        ],
+        "answer": ["p-e275tu", "p-3u6pwv", "p-296mje", "p-a7gwyw", "p-anuq63", "p-g69n6g"]
+      },
+      {
+        "id": "h03-q36",
+        "prompt": "Sắp xếp thành câu: “Nhà thầy Vương có bảy người.”",
+        "explain": "王老师家有七口人。 “Nhà thầy Vương” là 王老师家, người đứng trước 家. Đếm người trong nhà dùng 口.",
+        "points": 1,
+        "tags": ["hsk1-03", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-xq6g33",
+            "text": "王老师"
+          },
+          {
+            "id": "p-pajygt",
+            "text": "家"
+          },
+          {
+            "id": "p-xrae4s",
+            "text": "有"
+          },
+          {
+            "id": "p-d3au4h",
+            "text": "七"
+          },
+          {
+            "id": "p-2xs5t9",
+            "text": "口"
+          },
+          {
+            "id": "p-77yj7m",
+            "text": "人。"
+          }
+        ],
+        "answer": ["p-xq6g33", "p-pajygt", "p-xrae4s", "p-d3au4h", "p-2xs5t9", "p-77yj7m"]
+      },
+      {
+        "id": "h03-q37",
+        "prompt": "Nối chữ với pinyin đúng.",
+        "explain": "七 qī, 九 jiǔ, 五 wǔ, 三 sān, 零 líng, 多 duō. 七 bật hơi, còn 九 không bật hơi.",
+        "points": 1,
+        "tags": ["hsk1-03", "hsk:match"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "match",
+        "left": ["七", "九", "五", "三", "零", "多"],
+        "right": ["qī", "líng", "sān", "jiǔ", "duō", "wǔ"],
+        "answer": [
+          [0, 0],
+          [1, 3],
+          [2, 5],
+          [3, 2],
+          [4, 1],
+          [5, 4]
+        ]
+      },
+      {
+        "id": "h03-q38",
+        "prompt": "Em gái bạn bảy tuổi. Cô Lý hỏi em: “你几岁？” Em ấy đáp thế nào?",
+        "explain": "几岁 hỏi tuổi nên đáp số + 岁: 我七岁. 七口人 là số người trong nhà.",
+        "points": 1,
+        "tags": ["hsk1-03", "hsk:reply"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["我有七个。", "我家有七口人。", "我七岁。", "我是七个人。"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h03-q39",
+        "passage": "李月：南，你家有几口人？\n南：四口人。你家呢？\n李月：我家有三口人。王明家呢？\n南：他家有五口人。",
+        "prompt": "Nhà ai đông người nhất?",
+        "explain": "Nhà Nam có 4 người, nhà Lý Nguyệt có 3 người, nhà Vương Minh có 5 người (五口人) nên đông nhất.",
+        "points": 1,
+        "tags": ["hsk1-03", "hsk:reading"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": [
+          "Nhà Nam",
+          "Nhà Lý Nguyệt",
+          "Nhà Nam và nhà Vương Minh đông bằng nhau",
+          "Nhà Vương Minh"
+        ],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h03-q40",
+        "passage": "大家好！我叫王明，我二十一岁。我认识很多越南人，我有两个越南朋友。一个叫阮南，他二十二岁。一个叫阮兰，她二十岁。",
+        "prompt": "Theo đoạn giới thiệu, câu nào đúng?",
+        "explain": "Vương Minh 21 tuổi, Nam 22 tuổi nên Nam hơn một tuổi; Lan 20 tuổi thì kém một tuổi. Vương Minh có hai người bạn Việt Nam nhưng quen rất nhiều người Việt (认识很多越南人).",
+        "points": 1,
+        "tags": ["hsk1-03", "hsk:reading"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": [
+          "Nam hơn Vương Minh một tuổi.",
+          "Lan hơn Vương Minh một tuổi.",
+          "Vương Minh chỉ quen hai người Việt Nam.",
+          "Vương Minh không có bạn người Việt Nam."
+        ],
+        "multiple": false,
+        "answer": [0]
+      }
+    ]
+  },
+  "authoring": {
+    "templateId": "vocabulary",
+    "templateVersion": 1,
+    "audience": "Người Việt mới bắt đầu học tiếng Trung",
+    "prerequisites": "Đã học bài 1–2 của khoá HSK 1.",
+    "difficulty": "beginner",
+    "step": 0,
+    "generatedSlides": {}
+  }
+}

@@ -1,0 +1,1347 @@
+{
+  "title": "Bài 8 – Đồ vật ở đâu?",
+  "order": 8,
+  "content": {
+    "schemaVersion": 2,
+    "context": {
+      "subject": "chinese",
+      "languageTag": "zh-Hans",
+      "instructionLanguageTag": "vi-VN",
+      "locale": "zh-CN"
+    },
+    "objectives": [
+      "Hỏi và nói người hoặc đồ vật ở đâu với 在 và 哪儿",
+      "Nói vị trí trên, dưới, trong với 上, 下, 里",
+      "Nói ở một nơi có cái gì với 有",
+      "Chỉ chỗ này, chỗ kia với 这儿, 那儿"
+    ],
+    "vocab": [
+      {
+        "id": "h08-v01",
+        "text": "在",
+        "reading": "zài",
+        "meaning": "ở, có mặt ở",
+        "examples": [
+          {
+            "text": "我今天在家。",
+            "reading": "Wǒ jīntiān zài jiā.",
+            "meaning": "Hôm nay tôi ở nhà."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h08-v02",
+        "text": "房间",
+        "reading": "fángjiān",
+        "meaning": "căn phòng",
+        "examples": [
+          {
+            "text": "这是我的房间。",
+            "reading": "Zhè shì wǒ de fángjiān.",
+            "meaning": "Đây là phòng của tôi."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h08-v03",
+        "text": "哪儿",
+        "reading": "nǎr",
+        "meaning": "ở đâu, đâu, chỗ nào",
+        "examples": [
+          {
+            "text": "你的书在哪儿？",
+            "reading": "Nǐ de shū zài nǎr?",
+            "meaning": "Sách của bạn ở đâu?"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h08-v04",
+        "text": "哪里",
+        "reading": "nǎlǐ",
+        "meaning": "ở đâu, đâu (như 哪儿)",
+        "examples": [
+          {
+            "text": "你家在哪里？",
+            "reading": "Nǐ jiā zài nǎlǐ?",
+            "meaning": "Nhà bạn ở đâu?"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h08-v05",
+        "text": "这儿",
+        "reading": "zhèr",
+        "meaning": "ở đây, chỗ này",
+        "examples": [
+          {
+            "text": "你的手机在这儿。",
+            "reading": "Nǐ de shǒujī zài zhèr.",
+            "meaning": "Điện thoại của bạn ở đây."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h08-v06",
+        "text": "这里",
+        "reading": "zhèlǐ",
+        "meaning": "ở đây, chỗ này (như 这儿)",
+        "examples": [
+          {
+            "text": "这里是我们学校。",
+            "reading": "Zhèlǐ shì wǒmen xuéxiào.",
+            "meaning": "Đây là trường chúng tôi."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h08-v07",
+        "text": "那儿",
+        "reading": "nàr",
+        "meaning": "ở kia, chỗ kia, chỗ đó",
+        "examples": [
+          {
+            "text": "王老师在那儿。",
+            "reading": "Wáng lǎoshī zài nàr.",
+            "meaning": "Thầy Vương ở đằng kia."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h08-v08",
+        "text": "那里",
+        "reading": "nàlǐ",
+        "meaning": "ở kia, chỗ đó (như 那儿)",
+        "examples": [
+          {
+            "text": "那里有很多人。",
+            "reading": "Nàlǐ yǒu hěn duō rén.",
+            "meaning": "Ở kia có rất nhiều người."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h08-v09",
+        "text": "上",
+        "reading": "shàng",
+        "meaning": "trên (đứng sau danh từ); vào học, theo học (上大学: học đại học)",
+        "examples": [
+          {
+            "text": "书在桌子上。",
+            "reading": "Shū zài zhuōzi shang.",
+            "meaning": "Sách ở trên bàn."
+          },
+          {
+            "text": "我弟弟明年上大学。",
+            "reading": "Wǒ dìdi míngnián shàng dàxué.",
+            "meaning": "Sang năm em trai tôi vào đại học."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h08-v10",
+        "text": "下",
+        "reading": "xià",
+        "meaning": "dưới (đứng sau danh từ); sau, tới (下个月: tháng sau)",
+        "examples": [
+          {
+            "text": "桌子下有什么？",
+            "reading": "Zhuōzi xià yǒu shénme?",
+            "meaning": "Dưới bàn có gì?"
+          },
+          {
+            "text": "我下个月去北京。",
+            "reading": "Wǒ xià gè yuè qù Běijīng.",
+            "meaning": "Tháng sau tôi đi Bắc Kinh."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h08-v11",
+        "text": "里",
+        "reading": "lǐ",
+        "meaning": "trong (đứng sau danh từ)",
+        "examples": [
+          {
+            "text": "她在房间里。",
+            "reading": "Tā zài fángjiān li.",
+            "meaning": "Cô ấy ở trong phòng."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h08-v12",
+        "text": "东西",
+        "reading": "dōngxi",
+        "meaning": "đồ, đồ vật, thứ",
+        "examples": [
+          {
+            "text": "那是什么东西？",
+            "reading": "Nà shì shénme dōngxi?",
+            "meaning": "Kia là cái gì thế?"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h08-v13",
+        "text": "桌子",
+        "reading": "zhuōzi",
+        "meaning": "cái bàn",
+        "examples": [
+          {
+            "text": "那是老师的桌子。",
+            "reading": "Nà shì lǎoshī de zhuōzi.",
+            "meaning": "Kia là bàn của giáo viên."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h08-v14",
+        "text": "椅子",
+        "reading": "yǐzi",
+        "meaning": "cái ghế (có lưng tựa)",
+        "examples": [
+          {
+            "text": "我的椅子很小。",
+            "reading": "Wǒ de yǐzi hěn xiǎo.",
+            "meaning": "Ghế của tôi rất nhỏ."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h08-v15",
+        "text": "书",
+        "reading": "shū",
+        "meaning": "sách",
+        "examples": [
+          {
+            "text": "这是谁的书？",
+            "reading": "Zhè shì shéi de shū?",
+            "meaning": "Đây là sách của ai?"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h08-v16",
+        "text": "本",
+        "reading": "běn",
+        "meaning": "quyển, cuốn (lượng từ cho sách, vở)",
+        "examples": [
+          {
+            "text": "我有三本汉语书。",
+            "reading": "Wǒ yǒu sān běn Hànyǔ shū.",
+            "meaning": "Tôi có ba quyển sách tiếng Trung."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h08-v17",
+        "text": "电脑",
+        "reading": "diànnǎo",
+        "meaning": "máy tính",
+        "examples": [
+          {
+            "text": "我的电脑在学校。",
+            "reading": "Wǒ de diànnǎo zài xuéxiào.",
+            "meaning": "Máy tính của tôi ở trường."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h08-v18",
+        "text": "手机",
+        "reading": "shǒujī",
+        "meaning": "điện thoại di động",
+        "examples": [
+          {
+            "text": "这是你的手机吗？",
+            "reading": "Zhè shì nǐ de shǒujī ma?",
+            "meaning": "Đây là điện thoại của bạn à?"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h08-v19",
+        "text": "看",
+        "reading": "kàn",
+        "meaning": "xem, nhìn; đọc (sách)",
+        "examples": [
+          {
+            "text": "晚上我看书。",
+            "reading": "Wǎnshang wǒ kàn shū.",
+            "meaning": "Buổi tối tôi đọc sách."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h08-v20",
+        "text": "杯子",
+        "reading": "bēizi",
+        "meaning": "cái cốc, cái ly",
+        "examples": [
+          {
+            "text": "我有两个杯子。",
+            "reading": "Wǒ yǒu liǎng gè bēizi.",
+            "meaning": "Tôi có hai cái cốc."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h08-v21",
+        "text": "大",
+        "reading": "dà",
+        "meaning": "to, lớn, rộng",
+        "examples": [
+          {
+            "text": "你们学校很大。",
+            "reading": "Nǐmen xuéxiào hěn dà.",
+            "meaning": "Trường các bạn rất rộng."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h08-v22",
+        "text": "小",
+        "reading": "xiǎo",
+        "meaning": "nhỏ, bé, chật",
+        "examples": [
+          {
+            "text": "他的手机很小。",
+            "reading": "Tā de shǒujī hěn xiǎo.",
+            "meaning": "Điện thoại của anh ấy rất nhỏ."
+          }
+        ],
+        "audio": null
+      }
+    ],
+    "grammar": [
+      {
+        "id": "h08-g1",
+        "pattern": "A 在 + nơi chốn",
+        "meaning": "A ở đâu",
+        "explain": "Dùng để nói người hoặc vật ở chỗ nào. 在 đã có nghĩa “ở”, không thêm 是. Phủ định: 不在. Muốn hỏi, đặt 哪儿 sau 在, hoặc thêm 吗 ở cuối câu.",
+        "examples": [
+          {
+            "text": "李老师在学校。",
+            "reading": "Lǐ lǎoshī zài xuéxiào.",
+            "meaning": "Cô Lý ở trường."
+          },
+          {
+            "text": "我爸爸不在家。",
+            "reading": "Wǒ bàba bú zài jiā.",
+            "meaning": "Bố tôi không ở nhà."
+          },
+          {
+            "text": "你妈妈在哪儿？",
+            "reading": "Nǐ māma zài nǎr?",
+            "meaning": "Mẹ bạn ở đâu?"
+          }
+        ]
+      },
+      {
+        "id": "h08-g2",
+        "pattern": "Danh từ + 里 / 上 / 下",
+        "meaning": "trong / trên / dưới cái gì",
+        "explain": "Từ chỉ vị trí đứng SAU danh từ, ngược với tiếng Việt: 桌子上 là “trên bàn”. Sau tên nước, tên thành phố không thêm 里: nói 在中国, không nói 在中国里.",
+        "examples": [
+          {
+            "text": "你的书在椅子上。",
+            "reading": "Nǐ de shū zài yǐzi shang.",
+            "meaning": "Sách của bạn ở trên ghế."
+          },
+          {
+            "text": "孩子们都在房间里。",
+            "reading": "Háizimen dōu zài fángjiān li.",
+            "meaning": "Bọn trẻ đều ở trong phòng."
+          },
+          {
+            "text": "我的杯子在桌子下。",
+            "reading": "Wǒ de bēizi zài zhuōzi xià.",
+            "meaning": "Cốc của tôi ở dưới bàn."
+          }
+        ]
+      },
+      {
+        "id": "h08-g3",
+        "pattern": "Nơi chốn + 有 + đồ vật / người",
+        "meaning": "ở đâu có cái gì, có ai",
+        "explain": "Nơi chốn đứng đầu câu, không cần 在. Phủ định: 没有. Phân biệt: 书在桌子上 trả lời “sách ở đâu?”, còn 桌子上有书 trả lời “trên bàn có gì?”.",
+        "examples": [
+          {
+            "text": "桌子上有一本书。",
+            "reading": "Zhuōzi shang yǒu yì běn shū.",
+            "meaning": "Trên bàn có một quyển sách."
+          },
+          {
+            "text": "我的房间里没有电脑。",
+            "reading": "Wǒ de fángjiān li méiyǒu diànnǎo.",
+            "meaning": "Trong phòng tôi không có máy tính."
+          },
+          {
+            "text": "椅子上有什么？",
+            "reading": "Yǐzi shang yǒu shénme?",
+            "meaning": "Trên ghế có gì?"
+          }
+        ]
+      },
+      {
+        "id": "h08-g4",
+        "pattern": "这儿 / 那儿 / 哪儿",
+        "meaning": "chỗ này / chỗ kia / chỗ nào",
+        "explain": "这儿 chỉ chỗ gần người nói, 那儿 chỉ chỗ xa. 哪儿 để hỏi, đứng đúng chỗ của câu trả lời, câu đó không thêm 吗. 这里, 那里, 哪里 có nghĩa như vậy.",
+        "examples": [
+          {
+            "text": "你去哪儿？",
+            "reading": "Nǐ qù nǎr?",
+            "meaning": "Bạn đi đâu?"
+          },
+          {
+            "text": "我们的老师在那儿。",
+            "reading": "Wǒmen de lǎoshī zài nàr.",
+            "meaning": "Thầy cô của chúng tôi ở đằng kia."
+          },
+          {
+            "text": "这儿有两个杯子。",
+            "reading": "Zhèr yǒu liǎng gè bēizi.",
+            "meaning": "Ở đây có hai cái cốc."
+          },
+          {
+            "text": "这里没有椅子，那里有。",
+            "reading": "Zhèlǐ méiyǒu yǐzi, nàlǐ yǒu.",
+            "meaning": "Ở đây không có ghế, ở kia có."
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "h08-d01",
+        "speaker": "南",
+        "text": "兰，我的手机在哪儿？",
+        "reading": "Lán, wǒ de shǒujī zài nǎr?",
+        "meaning": "Lan ơi, điện thoại của tớ ở đâu nhỉ?",
+        "audio": null
+      },
+      {
+        "id": "h08-d02",
+        "speaker": "兰",
+        "text": "在桌子上吗？",
+        "reading": "Zài zhuōzi shang ma?",
+        "meaning": "Có ở trên bàn không?",
+        "audio": null
+      },
+      {
+        "id": "h08-d03",
+        "speaker": "南",
+        "text": "不在，桌子上有书和电脑。",
+        "reading": "Bú zài, zhuōzi shang yǒu shū hé diànnǎo.",
+        "meaning": "Không, trên bàn có sách và máy tính.",
+        "audio": null
+      },
+      {
+        "id": "h08-d04",
+        "speaker": "兰",
+        "text": "椅子上有什么？",
+        "reading": "Yǐzi shang yǒu shénme?",
+        "meaning": "Trên ghế có gì?",
+        "audio": null
+      },
+      {
+        "id": "h08-d05",
+        "speaker": "南",
+        "text": "有一个杯子，没有手机。",
+        "reading": "Yǒu yí gè bēizi, méiyǒu shǒujī.",
+        "meaning": "Có một cái cốc, không có điện thoại.",
+        "audio": null
+      },
+      {
+        "id": "h08-d06",
+        "speaker": "兰",
+        "text": "你看，手机在这儿！",
+        "reading": "Nǐ kàn, shǒujī zài zhèr!",
+        "meaning": "Cậu xem, điện thoại ở đây này!",
+        "audio": null
+      },
+      {
+        "id": "h08-d07",
+        "speaker": "兰",
+        "text": "王明，你的房间在哪里？",
+        "reading": "Wáng Míng, nǐ de fángjiān zài nǎlǐ?",
+        "meaning": "Vương Minh, phòng của cậu ở đâu?",
+        "audio": null
+      },
+      {
+        "id": "h08-d08",
+        "speaker": "王明",
+        "text": "在那儿。我的房间很小。",
+        "reading": "Zài nàr. Wǒ de fángjiān hěn xiǎo.",
+        "meaning": "Ở kia. Phòng tớ nhỏ lắm.",
+        "audio": null
+      },
+      {
+        "id": "h08-d09",
+        "speaker": "兰",
+        "text": "不小！房间里有很多书。",
+        "reading": "Bù xiǎo! Fángjiān li yǒu hěn duō shū.",
+        "meaning": "Không nhỏ đâu! Trong phòng có nhiều sách thật.",
+        "audio": null
+      },
+      {
+        "id": "h08-d10",
+        "speaker": "王明",
+        "text": "对，我有五十本书。",
+        "reading": "Duì, wǒ yǒu wǔshí běn shū.",
+        "meaning": "Ừ, tớ có năm mươi quyển sách.",
+        "audio": null
+      },
+      {
+        "id": "h08-d11",
+        "speaker": "兰",
+        "text": "这是谁的东西？",
+        "reading": "Zhè shì shéi de dōngxi?",
+        "meaning": "Đây là đồ của ai thế?",
+        "audio": null
+      },
+      {
+        "id": "h08-d12",
+        "speaker": "王明",
+        "text": "我姐姐的。她今天不在家。",
+        "reading": "Wǒ jiějie de. Tā jīntiān bú zài jiā.",
+        "meaning": "Của chị tớ. Hôm nay chị ấy không ở nhà.",
+        "audio": null
+      }
+    ],
+    "slides": [
+      {
+        "id": "g-title",
+        "type": "title",
+        "text": "Bài 8 – Đồ vật ở đâu?"
+      },
+      {
+        "id": "g-goals",
+        "type": "note",
+        "title": "Mục tiêu buổi học",
+        "body": "Hỏi và nói người hoặc đồ vật ở đâu với 在 và 哪儿\nNói vị trí trên, dưới, trong với 上, 下, 里\nNói ở một nơi có cái gì với 有\nChỉ chỗ này, chỗ kia với 这儿, 那儿"
+      },
+      {
+        "id": "h08-w01",
+        "type": "vocab",
+        "refs": ["h08-v01", "h08-v02"]
+      },
+      {
+        "id": "h08-w02",
+        "type": "vocab",
+        "refs": ["h08-v03", "h08-v04"]
+      },
+      {
+        "id": "h08-w03",
+        "type": "vocab",
+        "refs": ["h08-v05", "h08-v06"]
+      },
+      {
+        "id": "h08-w04",
+        "type": "vocab",
+        "refs": ["h08-v07", "h08-v08"]
+      },
+      {
+        "id": "h08-w05",
+        "type": "vocab",
+        "refs": ["h08-v09", "h08-v10"]
+      },
+      {
+        "id": "h08-w06",
+        "type": "vocab",
+        "refs": ["h08-v11", "h08-v12"]
+      },
+      {
+        "id": "h08-w07",
+        "type": "vocab",
+        "refs": ["h08-v13", "h08-v14"]
+      },
+      {
+        "id": "h08-w08",
+        "type": "vocab",
+        "refs": ["h08-v15", "h08-v16"]
+      },
+      {
+        "id": "h08-w09",
+        "type": "vocab",
+        "refs": ["h08-v17", "h08-v18"]
+      },
+      {
+        "id": "h08-w10",
+        "type": "vocab",
+        "refs": ["h08-v19", "h08-v20"]
+      },
+      {
+        "id": "h08-w11",
+        "type": "vocab",
+        "refs": ["h08-v21", "h08-v22"]
+      },
+      {
+        "id": "h08-n1",
+        "type": "note",
+        "title": "东西 không phải “đông tây”",
+        "body": "Đọc dōngxi, âm sau nhẹ: đồ, đồ vật.\nĐọc dōngxī, thanh 1 cả hai âm: phía đông và phía tây.\nỞ bài này chỉ dùng nghĩa “đồ vật”."
+      },
+      {
+        "id": "h08-n2",
+        "type": "note",
+        "title": "哪儿 và 那儿: chỉ khác thanh",
+        "body": "哪儿 nǎr, thanh 3: ở đâu? (để hỏi)\n那儿 nàr, thanh 4: ở kia (để chỉ)\nCặp 哪里 nǎlǐ và 那里 nàlǐ cũng vậy.\nDạng có 儿 hay gặp ở miền Bắc Trung Quốc, dạng có 里 dùng ở khắp nơi."
+      },
+      {
+        "id": "g-grammar-h08-g1",
+        "type": "grammar",
+        "ref": "h08-g1"
+      },
+      {
+        "id": "g-grammar-h08-g2",
+        "type": "grammar",
+        "ref": "h08-g2"
+      },
+      {
+        "id": "g-grammar-h08-g3",
+        "type": "grammar",
+        "ref": "h08-g3"
+      },
+      {
+        "id": "g-grammar-h08-g4",
+        "type": "grammar",
+        "ref": "h08-g4"
+      },
+      {
+        "id": "h08-n3",
+        "type": "note",
+        "title": "Ngược với tiếng Việt",
+        "body": "trên bàn → 桌子上 (bàn + trên)\ndưới ghế → 椅子下 (ghế + dưới)\ntrong phòng → 房间里 (phòng + trong)\nĐứng sau danh từ, 上 và 里 thường đọc nhẹ: zhuōzi shang, fángjiān li."
+      },
+      {
+        "id": "g-dialogue-h08-d01",
+        "type": "dialogue",
+        "refs": ["h08-d01", "h08-d02", "h08-d03"]
+      },
+      {
+        "id": "g-dialogue-h08-d04",
+        "type": "dialogue",
+        "refs": ["h08-d04", "h08-d05", "h08-d06"]
+      },
+      {
+        "id": "g-dialogue-h08-d07",
+        "type": "dialogue",
+        "refs": ["h08-d07", "h08-d08", "h08-d09"]
+      },
+      {
+        "id": "g-dialogue-h08-d10",
+        "type": "dialogue",
+        "refs": ["h08-d10", "h08-d11", "h08-d12"]
+      },
+      {
+        "id": "g-quiz-h08-q01",
+        "type": "quiz",
+        "ref": "h08-q01"
+      },
+      {
+        "id": "g-quiz-h08-q02",
+        "type": "quiz",
+        "ref": "h08-q02"
+      },
+      {
+        "id": "g-quiz-h08-q06",
+        "type": "quiz",
+        "ref": "h08-q06"
+      },
+      {
+        "id": "g-quiz-h08-q07",
+        "type": "quiz",
+        "ref": "h08-q07"
+      },
+      {
+        "id": "g-quiz-h08-q11",
+        "type": "quiz",
+        "ref": "h08-q11"
+      },
+      {
+        "id": "g-quiz-h08-q12",
+        "type": "quiz",
+        "ref": "h08-q12"
+      },
+      {
+        "id": "g-quiz-h08-q13",
+        "type": "quiz",
+        "ref": "h08-q13"
+      },
+      {
+        "id": "g-quiz-h08-q21",
+        "type": "quiz",
+        "ref": "h08-q21"
+      },
+      {
+        "id": "g-homework",
+        "type": "note",
+        "title": "Luyện thêm sau buổi học",
+        "body": "Ôn lại từ và mẫu câu hôm nay, rồi làm bài tập giáo viên giao trong lớp."
+      }
+    ],
+    "questions": [
+      {
+        "id": "h08-q01",
+        "prompt": "Từ nào nghĩa là “điện thoại di động”?",
+        "explain": "手机 là điện thoại di động. 电脑 là máy tính, 桌子 là cái bàn, 房间 là căn phòng.",
+        "points": 1,
+        "tags": ["hsk1-08", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["电脑", "手机", "桌子", "房间"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h08-q02",
+        "prompt": "Trong câu 这是谁的东西？, “东西” nghĩa là gì?",
+        "explain": "Câu này hỏi: Đây là đồ của ai? 东西 đọc dōngxi là đồ vật. Đừng dịch từng chữ thành “đông tây”.",
+        "points": 1,
+        "tags": ["hsk1-08", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["căn phòng", "quyển sách", "phía đông và phía tây", "đồ, đồ vật"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h08-q03",
+        "prompt": "我的书很多，有六十____。",
+        "explain": "Sách của tôi rất nhiều, có sáu mươi quyển. Lượng từ của sách là 本. 口 đếm người trong nhà, 岁 là tuổi, 个 không dùng cho sách.",
+        "points": 1,
+        "tags": ["hsk1-08", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["本", "个", "口", "岁"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h08-q04",
+        "prompt": "“椅子” nghĩa là gì?",
+        "explain": "椅子 là cái ghế. Cái bàn là 桌子, cái cốc là 杯子, máy tính là 电脑.",
+        "points": 1,
+        "tags": ["hsk1-08", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["cái bàn", "cái cốc", "cái ghế", "máy tính"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h08-q05",
+        "prompt": "他的房间不大，很____。",
+        "explain": "Phòng anh ấy không rộng, rất nhỏ. Trái nghĩa với 大 là 小. Vế trước đã nói 不大 nên không thể chọn 大.",
+        "points": 1,
+        "tags": ["hsk1-08", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["大", "小", "晚", "忙"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h08-q06",
+        "prompt": "Pinyin đúng của từ 桌子 là gì?",
+        "explain": "桌子 đọc là zhuōzi: âm đầu zh uốn lưỡi, vần uo, thanh 1, chữ 子 đọc nhẹ.",
+        "points": 1,
+        "tags": ["hsk1-08", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["zhuōzi", "zuōzi", "zhōuzi", "zhuózi"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h08-q07",
+        "prompt": "Pinyin đúng của từ 电脑 là gì?",
+        "explain": "电脑 đọc là diànnǎo: thanh 4 rồi thanh 3. Âm đầu của chữ sau là n, đừng đọc thành l.",
+        "points": 1,
+        "tags": ["hsk1-08", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["diànlǎo", "diǎnnǎo", "diànnǎo", "diànnào"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h08-q08",
+        "prompt": "Pinyin đúng của từ 哪里 là gì?",
+        "explain": "哪里 (ở đâu) viết là nǎlǐ, chữ đầu thanh 3. nàlǐ, thanh 4, là 那里 (ở kia).",
+        "points": 1,
+        "tags": ["hsk1-08", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["nàlǐ", "nálì", "nǎnǐ", "nǎlǐ"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h08-q09",
+        "prompt": "Gõ pinyin có dấu của từ 杯子 (cái cốc).",
+        "explain": "杯子 đọc là bēizi: chữ đầu thanh 1, chữ 子 đọc nhẹ nên không có dấu.",
+        "points": 1,
+        "tags": ["hsk1-08", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "fill",
+        "inputMode": "pinyin",
+        "kanjiStrict": false,
+        "answer": ["bēizi"]
+      },
+      {
+        "id": "h08-q10",
+        "prompt": "Gõ pinyin có dấu của từ 书 (sách).",
+        "explain": "书 đọc là shū, âm đầu sh uốn lưỡi, thanh 1.",
+        "points": 1,
+        "tags": ["hsk1-08", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "fill",
+        "inputMode": "pinyin",
+        "kanjiStrict": false,
+        "answer": ["shū"]
+      },
+      {
+        "id": "h08-q11",
+        "prompt": "我的杯子____这儿。",
+        "explain": "Cốc của tôi ở đây: vật + 在 + nơi chốn. 是 nối hai thứ là một, 有 nghĩa là “có” nên không dùng để nói vật ở đâu.",
+        "points": 1,
+        "tags": ["hsk1-08", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["是", "在", "有", "去"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h08-q12",
+        "prompt": "Điền cho đúng nghĩa “Điện thoại ở trên ghế.”: 手机在____。",
+        "explain": "“Trên ghế” là 椅子上: danh từ trước, 上 sau. 上椅子 là ghép theo trật tự tiếng Việt, 椅子下 là dưới ghế.",
+        "points": 1,
+        "tags": ["hsk1-08", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["椅子上", "上椅子", "椅子下", "上的椅子"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h08-q13",
+        "prompt": "椅子上____三本书。",
+        "explain": "Trên ghế có ba quyển sách: nơi chốn + 有 + đồ vật. 在 dùng khi đồ vật đứng đầu câu: 书在椅子上.",
+        "points": 1,
+        "tags": ["hsk1-08", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["在", "会", "去", "有"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h08-q14",
+        "prompt": "这儿有桌子，____椅子。",
+        "explain": "Ở đây có bàn, không có ghế. 有 luôn phủ định bằng 没有, không bao giờ nói 不有.",
+        "points": 1,
+        "tags": ["hsk1-08", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["不有", "不在", "没有", "有不"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h08-q15",
+        "prompt": "“星期天你们去____？” “我们去北京。”",
+        "explain": "Câu trả lời là một nơi (Bắc Kinh), nên câu hỏi dùng 哪儿: Chủ nhật các bạn đi đâu? 什么 hỏi cái gì, 谁 hỏi ai, 几点 hỏi giờ.",
+        "points": 1,
+        "tags": ["hsk1-08", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["哪儿", "什么", "谁", "几点"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h08-q16",
+        "prompt": "Sắp xếp thành câu: “Trên bàn có hai cái cốc.”",
+        "explain": "桌子上有两个杯子。 Nơi chốn đứng đầu câu, 上 đứng sau 桌子.",
+        "points": 1,
+        "tags": ["hsk1-08", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-wt837m",
+            "text": "桌子"
+          },
+          {
+            "id": "p-rdkyzy",
+            "text": "上"
+          },
+          {
+            "id": "p-n3v4ua",
+            "text": "有"
+          },
+          {
+            "id": "p-3uxbye",
+            "text": "两个杯子。"
+          }
+        ],
+        "answer": ["p-wt837m", "p-rdkyzy", "p-n3v4ua", "p-3uxbye"]
+      },
+      {
+        "id": "h08-q17",
+        "prompt": "Sắp xếp thành câu: “Điện thoại của bạn ở đâu?”",
+        "explain": "你的手机在哪儿？ 哪儿 đứng sau 在, đúng chỗ của câu trả lời.",
+        "points": 1,
+        "tags": ["hsk1-08", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-rt3s5t",
+            "text": "你的"
+          },
+          {
+            "id": "p-xva4yb",
+            "text": "手机"
+          },
+          {
+            "id": "p-da97mm",
+            "text": "在"
+          },
+          {
+            "id": "p-h84mmm",
+            "text": "哪儿？"
+          }
+        ],
+        "answer": ["p-rt3s5t", "p-xva4yb", "p-da97mm", "p-h84mmm"]
+      },
+      {
+        "id": "h08-q18",
+        "prompt": "Sắp xếp thành câu: “Cô Lý không ở trường.”",
+        "explain": "李老师不在学校。 不 đứng trước 在, nơi chốn đứng sau 在.",
+        "points": 1,
+        "tags": ["hsk1-08", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-tkkcy8",
+            "text": "李老师"
+          },
+          {
+            "id": "p-sugedm",
+            "text": "不"
+          },
+          {
+            "id": "p-ty6cav",
+            "text": "在"
+          },
+          {
+            "id": "p-fu428m",
+            "text": "学校。"
+          }
+        ],
+        "answer": ["p-tkkcy8", "p-sugedm", "p-ty6cav", "p-fu428m"]
+      },
+      {
+        "id": "h08-q19",
+        "prompt": "Nối từ với nghĩa.",
+        "explain": "这儿 là ở đây, 那儿 là ở kia, 哪儿 dùng để hỏi ở đâu. 房间 là căn phòng, 看 là xem, nhìn.",
+        "points": 1,
+        "tags": ["hsk1-08", "hsk:match"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "match",
+        "left": ["这儿", "那儿", "哪儿", "房间", "看"],
+        "right": ["ở đâu", "căn phòng", "xem, nhìn", "ở kia", "ở đây"],
+        "answer": [
+          [0, 4],
+          [1, 3],
+          [2, 0],
+          [3, 1],
+          [4, 2]
+        ]
+      },
+      {
+        "id": "h08-q20",
+        "prompt": "Nối câu hỏi với câu trả lời.",
+        "explain": "什么 hỏi vật, 谁 hỏi người, 哪里 hỏi nơi chốn, 谁的 hỏi của ai. Câu hỏi có tính từ 大 thì trả lời bằng 大.",
+        "points": 1,
+        "tags": ["hsk1-08", "hsk:match"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "match",
+        "left": [
+          "桌子上有什么？",
+          "谁在房间里？",
+          "你家在哪里？",
+          "这是谁的杯子？",
+          "你的房间大吗？"
+        ],
+        "right": ["在河内。", "有一本书。", "很大。", "我弟弟。", "是王明的。"],
+        "answer": [
+          [0, 1],
+          [1, 3],
+          [2, 0],
+          [3, 4],
+          [4, 2]
+        ]
+      },
+      {
+        "id": "h08-q21",
+        "prompt": "Lan hỏi: “你的书在哪儿？” Bạn đáp thế nào?",
+        "explain": "哪儿 hỏi nơi chốn, nên đáp: Ở trên ghế. Các câu còn lại nói số lượng, chủ của sách và việc đọc sách.",
+        "points": 1,
+        "tags": ["hsk1-08", "hsk:reply"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["有三本书。", "是我的书。", "我晚上看书。", "在椅子上。"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h08-q22",
+        "prompt": "Có người hỏi: “请问，李老师在吗？” Bạn đáp thế nào?",
+        "explain": "Câu hỏi dùng 在 (có ở đây không) nên trả lời 在 hoặc 不在: Có, cô ấy ở trong phòng.",
+        "points": 1,
+        "tags": ["hsk1-08", "hsk:reply"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["是，她是老师。", "在，她在房间里。", "有，她有很多书。", "对，她叫李月。"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h08-q23",
+        "passage": "这是我的房间。房间不大。桌子上有电脑和两本书，椅子上有我的手机。桌子下没有东西。我的杯子不在这儿，在我姐姐的房间里。",
+        "prompt": "Cái cốc ở đâu?",
+        "explain": "我的杯子不在这儿，在我姐姐的房间里: cốc không ở đây mà ở trong phòng chị gái. Trên bàn có máy tính và sách, trên ghế có điện thoại, dưới bàn không có gì.",
+        "points": 1,
+        "tags": ["hsk1-08", "hsk:reading"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": [
+          "Trên bàn, cạnh máy tính",
+          "Trên ghế, cạnh điện thoại",
+          "Trong phòng chị gái",
+          "Dưới gầm bàn"
+        ],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h08-q24",
+        "passage": "南，你好！我今天在学校，下午五点半下课。你的书在我家，在我房间的桌子上。现在我妈妈在家。你六点来，我也在家。兰",
+        "prompt": "Sách của Nam ở đâu?",
+        "explain": "你的书在我家，在我房间的桌子上: sách ở nhà Lan, trên bàn trong phòng Lan. Trường là nơi Lan đang học, không phải chỗ để sách.",
+        "points": 1,
+        "tags": ["hsk1-08", "hsk:reading"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": [
+          "Trên bàn trong phòng của Lan",
+          "Ở trường của Lan",
+          "Trong phòng của mẹ Lan",
+          "Trên ghế ở nhà Lan"
+        ],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h08-q25",
+        "prompt": "“杯子” nghĩa là gì?",
+        "explain": "杯子 là cái cốc. Bàn là 桌子, ghế là 椅子, cả ba đều kết thúc bằng 子 đọc nhẹ.",
+        "points": 1,
+        "tags": ["hsk1-08", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["cái bàn", "quyển sách", "cái cốc", "cái ghế"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h08-q26",
+        "prompt": "Từ nào nghĩa là “máy tính”?",
+        "explain": "电脑 là máy tính, Hán Việt là “điện não”. 手机 là điện thoại di động, 房间 là căn phòng, 东西 là đồ vật.",
+        "points": 1,
+        "tags": ["hsk1-08", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["电脑", "手机", "房间", "东西"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h08-q27",
+        "prompt": "晚上我不____手机，我写汉字。",
+        "explain": "Buổi tối tôi không xem điện thoại, tôi viết chữ Hán. Xem điện thoại là 看手机.",
+        "points": 1,
+        "tags": ["hsk1-08", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["说", "看", "去", "写"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h08-q28",
+        "prompt": "Pinyin đúng của từ 房间 là gì?",
+        "explain": "房间 đọc là fángjiān: thanh 2 rồi thanh 1. Chữ đầu có vần ang, không phải an.",
+        "points": 1,
+        "tags": ["hsk1-08", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["fángjiàn", "fāngjiān", "fánjiān", "fángjiān"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h08-q29",
+        "prompt": "Pinyin đúng của từ 椅子 là gì?",
+        "explain": "椅子 đọc là yǐzi: chữ đầu thanh 3, chữ 子 là zi đọc nhẹ, không uốn lưỡi thành zhi.",
+        "points": 1,
+        "tags": ["hsk1-08", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["yǐzi", "yìzi", "yǔzi", "yǐzhi"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h08-q30",
+        "prompt": "李月____家，她在学校。",
+        "explain": "Lý Nguyệt không ở nhà, cô ấy ở trường. Phủ định của 在 là 不在, 不 đứng trước.",
+        "points": 1,
+        "tags": ["hsk1-08", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["不是", "不在", "在不", "不有"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h08-q31",
+        "prompt": "Điền cho đúng nghĩa “Trong phòng có ai?”: ____有谁？",
+        "explain": "“Trong phòng” là 房间里: danh từ trước, 里 sau. 里房间 là ghép theo trật tự tiếng Việt.",
+        "points": 1,
+        "tags": ["hsk1-08", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["里房间", "房间上", "房间里", "里的房间"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h08-q32",
+        "prompt": "河内____很多大学。",
+        "explain": "Hà Nội có rất nhiều trường đại học: nơi chốn + 有 + thứ có ở đó. 在 đứng trước nơi chốn, không đứng sau nơi chốn như thế này.",
+        "points": 1,
+        "tags": ["hsk1-08", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["在", "是", "去", "有"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h08-q33",
+        "prompt": "你看，____有一个手机，是谁的？",
+        "explain": "Bạn xem, ở đây có một chiếc điện thoại, của ai thế? Đang chỉ một chỗ cho người khác xem nên dùng 这儿. 哪儿 dùng để hỏi ở đâu.",
+        "points": 1,
+        "tags": ["hsk1-08", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["这儿", "哪儿", "什么", "什么时候"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h08-q34",
+        "prompt": "Sắp xếp thành câu: “Trường chúng tôi có rất nhiều sinh viên Trung Quốc.”",
+        "explain": "我们学校有很多中国学生。 Nơi chốn + 有 + người. 中国 đứng trước 学生 để nói rõ sinh viên nước nào.",
+        "points": 1,
+        "tags": ["hsk1-08", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-accuff",
+            "text": "我们"
+          },
+          {
+            "id": "p-nbudem",
+            "text": "学校"
+          },
+          {
+            "id": "p-ugcwn3",
+            "text": "有"
+          },
+          {
+            "id": "p-zaq6av",
+            "text": "很多中国学生。"
+          }
+        ],
+        "answer": ["p-accuff", "p-nbudem", "p-ugcwn3", "p-zaq6av"]
+      },
+      {
+        "id": "h08-q35",
+        "prompt": "Sắp xếp thành câu: “Máy tính của anh ấy có ở đây không?”",
+        "explain": "他的电脑在这儿吗？ Vật + 在 + nơi chốn, 吗 đứng cuối câu.",
+        "points": 1,
+        "tags": ["hsk1-08", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-eewksr",
+            "text": "他的"
+          },
+          {
+            "id": "p-7ce97x",
+            "text": "电脑"
+          },
+          {
+            "id": "p-sesnsm",
+            "text": "在"
+          },
+          {
+            "id": "p-8vwucv",
+            "text": "这儿"
+          },
+          {
+            "id": "p-pg9f45",
+            "text": "吗？"
+          }
+        ],
+        "answer": ["p-eewksr", "p-7ce97x", "p-sesnsm", "p-8vwucv", "p-pg9f45"]
+      },
+      {
+        "id": "h08-q36",
+        "prompt": "Sắp xếp thành câu: “Dưới ghế có gì?”",
+        "explain": "椅子下有什么？ 下 đứng sau 椅子, 什么 đứng ở chỗ của đồ vật cần hỏi.",
+        "points": 1,
+        "tags": ["hsk1-08", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-gk9mwr",
+            "text": "椅子"
+          },
+          {
+            "id": "p-accpge",
+            "text": "下"
+          },
+          {
+            "id": "p-f96mx2",
+            "text": "有"
+          },
+          {
+            "id": "p-mpyr2u",
+            "text": "什么？"
+          }
+        ],
+        "answer": ["p-gk9mwr", "p-accpge", "p-f96mx2", "p-mpyr2u"]
+      },
+      {
+        "id": "h08-q37",
+        "prompt": "Nối từ với pinyin.",
+        "explain": "这里 đọc zhèlǐ, 那里 đọc nàlǐ, 东西 đọc dōngxi với âm sau nhẹ, 手机 đọc shǒujī, 桌子 đọc zhuōzi.",
+        "points": 1,
+        "tags": ["hsk1-08", "hsk:match"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "match",
+        "left": ["这里", "那里", "东西", "手机", "桌子"],
+        "right": ["zhèlǐ", "zhuōzi", "shǒujī", "dōngxi", "nàlǐ"],
+        "answer": [
+          [0, 0],
+          [1, 4],
+          [2, 3],
+          [3, 2],
+          [4, 1]
+        ]
+      },
+      {
+        "id": "h08-q38",
+        "prompt": "Lan cầm một cái cốc và hỏi: “这是你的杯子吗？” Bạn đáp thế nào?",
+        "explain": "Câu hỏi dùng 是 nên trả lời 是 hoặc 不是: Không phải, của em trai tôi. 在 và 没有 không trả lời cho câu hỏi này.",
+        "points": 1,
+        "tags": ["hsk1-08", "hsk:reply"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["不在，他在学校。", "没有，我有手机。", "不是，是我弟弟的。", "在，在桌子上。"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h08-q39",
+        "passage": "兰：王明，你家有几个房间？王明：有四个。我和弟弟的房间很大，我爸爸妈妈的房间很小。兰：你姐姐的房间呢？王明：也很大。她的房间里有很多书。",
+        "prompt": "Phòng của ai nhỏ?",
+        "explain": "我爸爸妈妈的房间很小: phòng của bố mẹ rất nhỏ. Phòng của Vương Minh và em trai rất rộng, phòng của chị gái cũng rộng (也很大).",
+        "points": 1,
+        "tags": ["hsk1-08", "hsk:reading"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": [
+          "Phòng của Vương Minh và em trai",
+          "Phòng của bố mẹ Vương Minh",
+          "Phòng của chị gái Vương Minh",
+          "Phòng của Lan"
+        ],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h08-q40",
+        "passage": "同学们好！老师的桌子上有一个手机和一本汉语书。手机很小。书里有一个名字，是“阮南”。这是谁的东西？我今天在学校，六点下课。李老师",
+        "prompt": "Câu nào đúng với thông báo?",
+        "explain": "书里有一个名字，是“阮南”: trong sách có tên Nguyễn Nam. Trên bàn có một điện thoại và một quyển sách, cô Lý ở trường đến sáu giờ.",
+        "points": 1,
+        "tags": ["hsk1-08", "hsk:reading"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": [
+          "Trên bàn có hai quyển sách.",
+          "Điện thoại để trên ghế.",
+          "Cô Lý hôm nay không ở trường.",
+          "Trong sách có tên Nguyễn Nam."
+        ],
+        "multiple": false,
+        "answer": [3]
+      }
+    ]
+  },
+  "authoring": {
+    "templateId": "vocabulary",
+    "templateVersion": 1,
+    "audience": "Người Việt mới bắt đầu học tiếng Trung",
+    "prerequisites": "Đã học bài 1–7 của khoá HSK 1.",
+    "difficulty": "beginner",
+    "step": 0,
+    "generatedSlides": {}
+  }
+}

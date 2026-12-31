@@ -1,0 +1,1313 @@
+{
+  "title": "Bài 5 – Hôm nay là ngày mấy?",
+  "order": 5,
+  "content": {
+    "schemaVersion": 2,
+    "context": {
+      "subject": "chinese",
+      "languageTag": "zh-Hans",
+      "instructionLanguageTag": "vi-VN",
+      "locale": "zh-CN"
+    },
+    "objectives": [
+      "Hỏi và nói ngày, tháng, năm, thứ",
+      "Hỏi khi nào ai đó đến bằng 什么时候",
+      "Nói mình bận hay không bận với 很 và 不"
+    ],
+    "vocab": [
+      {
+        "id": "h05-v01",
+        "text": "年",
+        "reading": "nián",
+        "meaning": "năm",
+        "examples": [
+          {
+            "text": "一年有十二个月。",
+            "reading": "Yì nián yǒu shí'èr gè yuè.",
+            "meaning": "Một năm có mười hai tháng."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h05-v02",
+        "text": "月",
+        "reading": "yuè",
+        "meaning": "tháng; mặt trăng",
+        "examples": [
+          {
+            "text": "他三月来越南。",
+            "reading": "Tā sān yuè lái Yuènán.",
+            "meaning": "Tháng Ba anh ấy đến Việt Nam."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h05-v03",
+        "text": "日",
+        "reading": "rì",
+        "meaning": "ngày trong tháng (thường dùng khi viết)",
+        "examples": [
+          {
+            "text": "今天是一月一日。",
+            "reading": "Jīntiān shì yī yuè yī rì.",
+            "meaning": "Hôm nay là ngày 1 tháng 1."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h05-v04",
+        "text": "号",
+        "reading": "hào",
+        "meaning": "ngày trong tháng (thường dùng khi nói); số",
+        "examples": [
+          {
+            "text": "今天十八号。",
+            "reading": "Jīntiān shíbā hào.",
+            "meaning": "Hôm nay là ngày 18."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h05-v05",
+        "text": "星期",
+        "reading": "xīngqī",
+        "meaning": "tuần; ghép với số để nói thứ trong tuần",
+        "examples": [
+          {
+            "text": "今天星期几？",
+            "reading": "Jīntiān xīngqī jǐ?",
+            "meaning": "Hôm nay thứ mấy?"
+          },
+          {
+            "text": "一年有五十二个星期。",
+            "reading": "Yì nián yǒu wǔshí'èr gè xīngqī.",
+            "meaning": "Một năm có 52 tuần."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h05-v06",
+        "text": "天",
+        "reading": "tiān",
+        "meaning": "ngày (để đếm: một ngày, hai ngày); trời",
+        "examples": [
+          {
+            "text": "一个星期有七天。",
+            "reading": "Yí gè xīngqī yǒu qī tiān.",
+            "meaning": "Một tuần có bảy ngày."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h05-v07",
+        "text": "星期日",
+        "reading": "xīngqīrì",
+        "meaning": "Chủ nhật (thường dùng khi viết)",
+        "examples": [
+          {
+            "text": "一月三日是星期日。",
+            "reading": "Yī yuè sān rì shì xīngqīrì.",
+            "meaning": "Ngày 3 tháng 1 là Chủ nhật."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h05-v08",
+        "text": "星期天",
+        "reading": "xīngqītiān",
+        "meaning": "Chủ nhật (thường dùng khi nói)",
+        "examples": [
+          {
+            "text": "星期天你忙吗？",
+            "reading": "Xīngqītiān nǐ máng ma?",
+            "meaning": "Chủ nhật bạn có bận không?"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h05-v09",
+        "text": "昨天",
+        "reading": "zuótiān",
+        "meaning": "hôm qua",
+        "examples": [
+          {
+            "text": "昨天星期四。",
+            "reading": "Zuótiān xīngqīsì.",
+            "meaning": "Hôm qua là thứ Năm."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h05-v10",
+        "text": "今天",
+        "reading": "jīntiān",
+        "meaning": "hôm nay",
+        "examples": [
+          {
+            "text": "今天星期五。",
+            "reading": "Jīntiān xīngqīwǔ.",
+            "meaning": "Hôm nay là thứ Sáu."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h05-v11",
+        "text": "明天",
+        "reading": "míngtiān",
+        "meaning": "ngày mai",
+        "examples": [
+          {
+            "text": "明天星期六。",
+            "reading": "Míngtiān xīngqīliù.",
+            "meaning": "Ngày mai là thứ Bảy."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h05-v12",
+        "text": "第",
+        "reading": "dì",
+        "meaning": "thứ (đặt trước số để chỉ thứ tự: thứ nhất, thứ hai…)",
+        "examples": [
+          {
+            "text": "她是我第一个中国朋友。",
+            "reading": "Tā shì wǒ dì yī gè Zhōngguó péngyou.",
+            "meaning": "Cô ấy là người bạn Trung Quốc đầu tiên của tôi."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h05-v13",
+        "text": "去年",
+        "reading": "qùnián",
+        "meaning": "năm ngoái",
+        "examples": [
+          {
+            "text": "去年我十九岁。",
+            "reading": "Qùnián wǒ shíjiǔ suì.",
+            "meaning": "Năm ngoái tôi 19 tuổi."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h05-v14",
+        "text": "今年",
+        "reading": "jīnnián",
+        "meaning": "năm nay",
+        "examples": [
+          {
+            "text": "今年我二十岁。",
+            "reading": "Jīnnián wǒ èrshí suì.",
+            "meaning": "Năm nay tôi 20 tuổi."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h05-v15",
+        "text": "明年",
+        "reading": "míngnián",
+        "meaning": "năm sau, sang năm",
+        "examples": [
+          {
+            "text": "李老师明年来河内。",
+            "reading": "Lǐ lǎoshī míngnián lái Hénèi.",
+            "meaning": "Sang năm cô Lý đến Hà Nội."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h05-v16",
+        "text": "时候",
+        "reading": "shíhou",
+        "meaning": "lúc, khi; 什么时候 là “khi nào”",
+        "examples": [
+          {
+            "text": "你什么时候来？",
+            "reading": "Nǐ shénme shíhou lái?",
+            "meaning": "Khi nào bạn đến?"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h05-v17",
+        "text": "来",
+        "reading": "lái",
+        "meaning": "đến, tới (về phía người nói)",
+        "examples": [
+          {
+            "text": "王老师明天来。",
+            "reading": "Wáng lǎoshī míngtiān lái.",
+            "meaning": "Ngày mai thầy Vương đến."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h05-v18",
+        "text": "忙",
+        "reading": "máng",
+        "meaning": "bận",
+        "examples": [
+          {
+            "text": "我今天很忙。",
+            "reading": "Wǒ jīntiān hěn máng.",
+            "meaning": "Hôm nay tôi rất bận."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h05-v19",
+        "text": "事",
+        "reading": "shì",
+        "meaning": "việc, chuyện",
+        "examples": [
+          {
+            "text": "我明天有事。",
+            "reading": "Wǒ míngtiān yǒu shì.",
+            "meaning": "Ngày mai tôi có việc."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h05-v20",
+        "text": "没事",
+        "reading": "méishì",
+        "meaning": "không sao; rảnh, không có việc gì",
+        "examples": [
+          {
+            "text": "没事，谢谢你！",
+            "reading": "Méishì, xièxie nǐ!",
+            "meaning": "Tôi không sao, cảm ơn bạn!"
+          },
+          {
+            "text": "我星期天没事。",
+            "reading": "Wǒ xīngqītiān méishì.",
+            "meaning": "Chủ nhật tôi rảnh."
+          }
+        ],
+        "audio": null
+      }
+    ],
+    "grammar": [
+      {
+        "id": "h05-g1",
+        "pattern": "……年……月……号 / 日",
+        "meaning": "ngày … tháng … năm …",
+        "explain": "Nói từ lớn đến bé: năm, tháng, ngày, rồi đến thứ. Ngược với tiếng Việt. Năm đọc từng chữ số: 2027 là 二零二七年. Khi nói thường dùng 号, khi viết thường dùng 日.",
+        "examples": [
+          {
+            "text": "今天是二零二七年一月一日。",
+            "reading": "Jīntiān shì èr líng èr qī nián yī yuè yī rì.",
+            "meaning": "Hôm nay là ngày 1 tháng 1 năm 2027."
+          },
+          {
+            "text": "明天是二月三号，星期三。",
+            "reading": "Míngtiān shì èr yuè sān hào, xīngqīsān.",
+            "meaning": "Ngày mai là thứ Tư, ngày 3 tháng 2."
+          },
+          {
+            "text": "今天几月几号？",
+            "reading": "Jīntiān jǐ yuè jǐ hào?",
+            "meaning": "Hôm nay là ngày mấy tháng mấy?"
+          }
+        ]
+      },
+      {
+        "id": "h05-g2",
+        "pattern": "今天 + 星期一",
+        "meaning": "Hôm nay (là) thứ Hai",
+        "explain": "Khi nói thứ, ngày tháng, tuổi, có thể bỏ 是: 今天星期一. Có 是 cũng đúng. Nhưng câu phủ định thì bắt buộc có 是: 今天不是星期一.",
+        "examples": [
+          {
+            "text": "今天星期一。",
+            "reading": "Jīntiān xīngqīyī.",
+            "meaning": "Hôm nay thứ Hai."
+          },
+          {
+            "text": "昨天几号？",
+            "reading": "Zuótiān jǐ hào?",
+            "meaning": "Hôm qua ngày mấy?"
+          },
+          {
+            "text": "我弟弟今年八岁。",
+            "reading": "Wǒ dìdi jīnnián bā suì.",
+            "meaning": "Em trai tôi năm nay 8 tuổi."
+          },
+          {
+            "text": "今天不是星期三。",
+            "reading": "Jīntiān bú shì xīngqīsān.",
+            "meaning": "Hôm nay không phải thứ Tư."
+          }
+        ]
+      },
+      {
+        "id": "h05-g3",
+        "pattern": "什么时候 + 来",
+        "meaning": "khi nào đến?",
+        "explain": "什么时候 đứng trước động từ, thường ngay sau chủ ngữ. Không đặt ở cuối câu như “Bạn đến khi nào?”. Khi trả lời, từ chỉ thời gian cũng đứng trước động từ. Không thêm 吗.",
+        "examples": [
+          {
+            "text": "你朋友什么时候来？",
+            "reading": "Nǐ péngyou shénme shíhou lái?",
+            "meaning": "Khi nào bạn của bạn đến?"
+          },
+          {
+            "text": "她星期六来。",
+            "reading": "Tā xīngqīliù lái.",
+            "meaning": "Thứ Bảy cô ấy đến."
+          },
+          {
+            "text": "你们什么时候来越南？",
+            "reading": "Nǐmen shénme shíhou lái Yuènán?",
+            "meaning": "Khi nào các bạn đến Việt Nam?"
+          }
+        ]
+      },
+      {
+        "id": "h05-g4",
+        "pattern": "很 / 不 + 忙",
+        "meaning": "bận / không bận",
+        "explain": "Trước tính từ không dùng 是. Câu khẳng định thường thêm 很; 很 ở đây đọc nhẹ, không nhất thiết là “rất”. Phủ định thì thay 很 bằng 不: 不忙. Câu hỏi có 吗 thường không cần 很: 你忙吗？",
+        "examples": [
+          {
+            "text": "我爸爸很忙。",
+            "reading": "Wǒ bàba hěn máng.",
+            "meaning": "Bố tôi bận."
+          },
+          {
+            "text": "我明天不忙。",
+            "reading": "Wǒ míngtiān bù máng.",
+            "meaning": "Ngày mai tôi không bận."
+          },
+          {
+            "text": "你今天忙吗？",
+            "reading": "Nǐ jīntiān máng ma?",
+            "meaning": "Hôm nay bạn có bận không?"
+          },
+          {
+            "text": "我妈妈今天很高兴。",
+            "reading": "Wǒ māma jīntiān hěn gāoxìng.",
+            "meaning": "Hôm nay mẹ tôi rất vui."
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "h05-d01",
+        "speaker": "兰",
+        "text": "李月，今天星期几？",
+        "reading": "Lǐ Yuè, jīntiān xīngqī jǐ?",
+        "meaning": "Lý Nguyệt ơi, hôm nay thứ mấy?",
+        "audio": null
+      },
+      {
+        "id": "h05-d02",
+        "speaker": "李月",
+        "text": "星期四，一月七号。",
+        "reading": "Xīngqīsì, yī yuè qī hào.",
+        "meaning": "Thứ Năm, ngày 7 tháng 1.",
+        "audio": null
+      },
+      {
+        "id": "h05-d03",
+        "speaker": "兰",
+        "text": "我朋友明天来河内！",
+        "reading": "Wǒ péngyou míngtiān lái Hénèi!",
+        "meaning": "Ngày mai bạn tôi đến Hà Nội!",
+        "audio": null
+      },
+      {
+        "id": "h05-d04",
+        "speaker": "李月",
+        "text": "是你男朋友吗？",
+        "reading": "Shì nǐ nánpéngyou ma?",
+        "meaning": "Là bạn trai của bạn à?",
+        "audio": null
+      },
+      {
+        "id": "h05-d05",
+        "speaker": "兰",
+        "text": "不是，是我的中国同学。",
+        "reading": "Bú shì, shì wǒ de Zhōngguó tóngxué.",
+        "meaning": "Không, là bạn học người Trung Quốc của tôi.",
+        "audio": null
+      },
+      {
+        "id": "h05-d06",
+        "speaker": "李月",
+        "text": "你今天很高兴！",
+        "reading": "Nǐ jīntiān hěn gāoxìng!",
+        "meaning": "Hôm nay bạn vui quá!",
+        "audio": null
+      },
+      {
+        "id": "h05-d07",
+        "speaker": "王明",
+        "text": "南，你今天忙吗？",
+        "reading": "Nán, nǐ jīntiān máng ma?",
+        "meaning": "Nam ơi, hôm nay bạn có bận không?",
+        "audio": null
+      },
+      {
+        "id": "h05-d08",
+        "speaker": "南",
+        "text": "很忙，我今天有事。",
+        "reading": "Hěn máng, wǒ jīntiān yǒu shì.",
+        "meaning": "Bận lắm, hôm nay tôi có việc.",
+        "audio": null
+      },
+      {
+        "id": "h05-d09",
+        "speaker": "王明",
+        "text": "你什么时候没事？",
+        "reading": "Nǐ shénme shíhou méishì?",
+        "meaning": "Khi nào bạn rảnh?",
+        "audio": null
+      },
+      {
+        "id": "h05-d10",
+        "speaker": "南",
+        "text": "星期六也很忙，星期天没事。",
+        "reading": "Xīngqīliù yě hěn máng, xīngqītiān méishì.",
+        "meaning": "Thứ Bảy cũng bận, Chủ nhật thì rảnh.",
+        "audio": null
+      },
+      {
+        "id": "h05-d11",
+        "speaker": "王明",
+        "text": "星期天你来我家，好吗？",
+        "reading": "Xīngqītiān nǐ lái wǒ jiā, hǎo ma?",
+        "meaning": "Chủ nhật bạn đến nhà tôi nhé?",
+        "audio": null
+      },
+      {
+        "id": "h05-d12",
+        "speaker": "南",
+        "text": "好，谢谢你！",
+        "reading": "Hǎo, xièxie nǐ!",
+        "meaning": "Được, cảm ơn bạn!",
+        "audio": null
+      }
+    ],
+    "slides": [
+      {
+        "id": "g-title",
+        "type": "title",
+        "text": "Bài 5 – Hôm nay là ngày mấy?"
+      },
+      {
+        "id": "g-goals",
+        "type": "note",
+        "title": "Mục tiêu buổi học",
+        "body": "Hỏi và nói ngày, tháng, năm, thứ\nHỏi khi nào ai đó đến bằng 什么时候\nNói mình bận hay không bận với 很 và 不"
+      },
+      {
+        "id": "h05-w01",
+        "type": "vocab",
+        "refs": ["h05-v01", "h05-v02"]
+      },
+      {
+        "id": "h05-w02",
+        "type": "vocab",
+        "refs": ["h05-v03", "h05-v04"]
+      },
+      {
+        "id": "h05-w03",
+        "type": "vocab",
+        "refs": ["h05-v05", "h05-v06"]
+      },
+      {
+        "id": "h05-w04",
+        "type": "vocab",
+        "refs": ["h05-v07", "h05-v08"]
+      },
+      {
+        "id": "h05-w05",
+        "type": "vocab",
+        "refs": ["h05-v09", "h05-v10"]
+      },
+      {
+        "id": "h05-w06",
+        "type": "vocab",
+        "refs": ["h05-v11", "h05-v12"]
+      },
+      {
+        "id": "h05-w07",
+        "type": "vocab",
+        "refs": ["h05-v13", "h05-v14"]
+      },
+      {
+        "id": "h05-w08",
+        "type": "vocab",
+        "refs": ["h05-v15", "h05-v16"]
+      },
+      {
+        "id": "h05-w09",
+        "type": "vocab",
+        "refs": ["h05-v17", "h05-v18"]
+      },
+      {
+        "id": "h05-w10",
+        "type": "vocab",
+        "refs": ["h05-v19", "h05-v20"]
+      },
+      {
+        "id": "h05-n1",
+        "type": "note",
+        "title": "Thứ trong tuần: trừ đi 1",
+        "body": "Tiếng Trung đếm thứ từ 1, tiếng Việt đếm từ 2:\n星期一 = thứ Hai, 星期二 = thứ Ba\n星期三 = thứ Tư, 星期四 = thứ Năm\n星期五 = thứ Sáu, 星期六 = thứ Bảy\nCứ lấy số tiếng Việt trừ đi 1. Riêng Chủ nhật không dùng số: 星期日 hoặc 星期天."
+      },
+      {
+        "id": "g-grammar-h05-g1",
+        "type": "grammar",
+        "ref": "h05-g1"
+      },
+      {
+        "id": "g-grammar-h05-g2",
+        "type": "grammar",
+        "ref": "h05-g2"
+      },
+      {
+        "id": "g-grammar-h05-g3",
+        "type": "grammar",
+        "ref": "h05-g3"
+      },
+      {
+        "id": "g-grammar-h05-g4",
+        "type": "grammar",
+        "ref": "h05-g4"
+      },
+      {
+        "id": "h05-n2",
+        "type": "note",
+        "title": "Tháng Hai hay hai tháng?",
+        "body": "二月 là tháng Hai, 两个月 là hai tháng.\n二号 là ngày mùng 2, 两天 là hai ngày.\nNói tên tháng, ngày thì dùng 二; đếm số lượng thì dùng 两.\n一 trong ngày tháng và thứ tự giữ thanh 1: yī yuè, yī hào, dì yī.\nKhi đếm thì đổi thanh: yì tiān, yì nián, yí gè yuè."
+      },
+      {
+        "id": "g-dialogue-h05-d01",
+        "type": "dialogue",
+        "refs": ["h05-d01", "h05-d02", "h05-d03"]
+      },
+      {
+        "id": "g-dialogue-h05-d04",
+        "type": "dialogue",
+        "refs": ["h05-d04", "h05-d05", "h05-d06"]
+      },
+      {
+        "id": "g-dialogue-h05-d07",
+        "type": "dialogue",
+        "refs": ["h05-d07", "h05-d08", "h05-d09"]
+      },
+      {
+        "id": "g-dialogue-h05-d10",
+        "type": "dialogue",
+        "refs": ["h05-d10", "h05-d11", "h05-d12"]
+      },
+      {
+        "id": "g-quiz-h05-q01",
+        "type": "quiz",
+        "ref": "h05-q01"
+      },
+      {
+        "id": "g-quiz-h05-q02",
+        "type": "quiz",
+        "ref": "h05-q02"
+      },
+      {
+        "id": "g-quiz-h05-q06",
+        "type": "quiz",
+        "ref": "h05-q06"
+      },
+      {
+        "id": "g-quiz-h05-q07",
+        "type": "quiz",
+        "ref": "h05-q07"
+      },
+      {
+        "id": "g-quiz-h05-q11",
+        "type": "quiz",
+        "ref": "h05-q11"
+      },
+      {
+        "id": "g-quiz-h05-q12",
+        "type": "quiz",
+        "ref": "h05-q12"
+      },
+      {
+        "id": "g-quiz-h05-q13",
+        "type": "quiz",
+        "ref": "h05-q13"
+      },
+      {
+        "id": "g-quiz-h05-q21",
+        "type": "quiz",
+        "ref": "h05-q21"
+      },
+      {
+        "id": "g-homework",
+        "type": "note",
+        "title": "Luyện thêm sau buổi học",
+        "body": "Ôn lại từ và mẫu câu hôm nay, rồi làm bài tập giáo viên giao trong lớp."
+      }
+    ],
+    "questions": [
+      {
+        "id": "h05-q01",
+        "prompt": "“Hôm qua” tiếng Trung là gì?",
+        "explain": "昨天 (zuótiān) là hôm qua. 今天 là hôm nay, 明天 là ngày mai, 去年 là năm ngoái.",
+        "points": 1,
+        "tags": ["hsk1-05", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["明天", "昨天", "今天", "去年"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h05-q02",
+        "prompt": "明年 nghĩa là gì?",
+        "explain": "明年 (míngnián) là năm sau. 明 cũng có trong 明天 (ngày mai), nhưng 年 là năm, 天 là ngày.",
+        "points": 1,
+        "tags": ["hsk1-05", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["năm nay", "năm ngoái", "ngày mai", "năm sau"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h05-q03",
+        "prompt": "“Thứ Ba” tiếng Trung là gì?",
+        "explain": "Tiếng Trung gọi thứ Hai là 星期一, nên thứ Ba là 星期二. 星期三 là thứ Tư.",
+        "points": 1,
+        "tags": ["hsk1-05", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["星期二", "星期三", "星期四", "星期日"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h05-q04",
+        "prompt": "Chọn từ đúng: 一个星期有七____。",
+        "explain": "Câu nghĩa là “Một tuần có bảy ngày”. Đếm số ngày dùng 天. 七号 là “ngày mùng 7”, không dùng để đếm.",
+        "points": 1,
+        "tags": ["hsk1-05", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["月", "年", "天", "号"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h05-q05",
+        "prompt": "忙 nghĩa là gì?",
+        "explain": "忙 (máng) là bận. “Vui” là 高兴; muốn nói rảnh thì dùng 没事 hoặc 不忙.",
+        "points": 1,
+        "tags": ["hsk1-05", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["vui", "khoẻ", "rảnh", "bận"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h05-q06",
+        "prompt": "Chọn pinyin đúng của 去年.",
+        "explain": "去年 đọc là qùnián: âm đầu q bật hơi, 去 thanh 4, 年 thanh 2.",
+        "points": 1,
+        "tags": ["hsk1-05", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["qùnián", "jùnián", "qúnián", "chùnián"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h05-q07",
+        "prompt": "Chọn pinyin đúng của 时候.",
+        "explain": "时候 đọc là shíhou: âm đầu sh uốn lưỡi, 时 thanh 2, 候 đọc nhẹ và có vần ou.",
+        "points": 1,
+        "tags": ["hsk1-05", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["síhou", "shìhou", "shíhou", "shíhuo"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h05-q08",
+        "prompt": "Chọn pinyin đúng của 星期.",
+        "explain": "星期 đọc là xīngqī: 星 có vần ing, 期 có âm q bật hơi, cả hai đều thanh 1.",
+        "points": 1,
+        "tags": ["hsk1-05", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["xīngjī", "xīngqī", "xīnqī", "xīngxī"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h05-q09",
+        "prompt": "Gõ pinyin có dấu của từ 今天 (hôm nay).",
+        "explain": "今天 đọc là jīntiān, cả hai âm tiết đều thanh 1.",
+        "points": 1,
+        "tags": ["hsk1-05", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "fill",
+        "inputMode": "pinyin",
+        "kanjiStrict": false,
+        "answer": ["jīntiān"]
+      },
+      {
+        "id": "h05-q10",
+        "prompt": "Gõ pinyin có dấu của từ 没事 (không sao; rảnh).",
+        "explain": "没事 đọc là méishì: 没 thanh 2, 事 thanh 4.",
+        "points": 1,
+        "tags": ["hsk1-05", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "fill",
+        "inputMode": "pinyin",
+        "kanjiStrict": false,
+        "answer": ["méishì"]
+      },
+      {
+        "id": "h05-q11",
+        "prompt": "今天是____。 (Hôm nay là ngày 5 tháng 3 năm 2027.)",
+        "explain": "Tiếng Trung nói từ lớn đến bé: năm, tháng, ngày. 五号三月二零二七年 là dịch theo thứ tự tiếng Việt nên sai.",
+        "points": 1,
+        "tags": ["hsk1-05", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": [
+          "二零二七年三月五号",
+          "五号三月二零二七年",
+          "三月五号二零二七年",
+          "二零二七年五号三月"
+        ],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h05-q12",
+        "prompt": "今天____星期六，今天星期五。",
+        "explain": "Câu nghĩa là “Hôm nay không phải thứ Bảy, hôm nay thứ Sáu”. Câu khẳng định có thể bỏ 是, nhưng phủ định phải nói đủ 不是.",
+        "points": 1,
+        "tags": ["hsk1-05", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["不", "没有", "很", "不是"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h05-q13",
+        "prompt": "A：王老师____？ B：他星期五来。",
+        "explain": "什么时候 đứng trước động từ 来. 来什么时候 là đặt “khi nào” ở cuối như tiếng Việt, tiếng Trung không nói vậy.",
+        "points": 1,
+        "tags": ["hsk1-05", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["来什么时候", "时候什么来", "什么来时候", "什么时候来"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h05-q14",
+        "prompt": "我星期天没事，我____。",
+        "explain": "没事 là rảnh, nên vế sau phải là “không bận”. Phủ định tính từ chỉ cần 不: 不忙, không dùng 不是 hay 没有.",
+        "points": 1,
+        "tags": ["hsk1-05", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["很忙", "不忙", "不是忙", "没有忙"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h05-q15",
+        "prompt": "今天几月几____？ (Hôm nay là ngày mấy tháng mấy?)",
+        "explain": "Hỏi ngày trong tháng dùng 几号 (khi viết có thể dùng 几日). 几天 là “mấy ngày”, để hỏi số lượng.",
+        "points": 1,
+        "tags": ["hsk1-05", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["天", "年", "号", "星期"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h05-q16",
+        "prompt": "Sắp xếp thành câu: “Khi nào các bạn đến nhà tôi?”",
+        "explain": "你们什么时候来我家？ “Khi nào” đứng trước động từ 来, “nhà tôi” đứng sau 来.",
+        "points": 1,
+        "tags": ["hsk1-05", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-76ydn6",
+            "text": "你们"
+          },
+          {
+            "id": "p-u45anb",
+            "text": "什么"
+          },
+          {
+            "id": "p-xs934p",
+            "text": "时候来"
+          },
+          {
+            "id": "p-uxa37g",
+            "text": "我家？"
+          }
+        ],
+        "answer": ["p-76ydn6", "p-u45anb", "p-xs934p", "p-uxa37g"]
+      },
+      {
+        "id": "h05-q17",
+        "prompt": "Sắp xếp thành câu: “Cô Lý đến Bắc Kinh vào ngày 8 tháng 5 năm nay.”",
+        "explain": "李老师今年五月八号来北京。 Thời gian nói từ lớn đến bé (năm, tháng, ngày) và đứng trước động từ 来.",
+        "points": 1,
+        "tags": ["hsk1-05", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-crwkue",
+            "text": "李老师今年"
+          },
+          {
+            "id": "p-r3qzfk",
+            "text": "五月"
+          },
+          {
+            "id": "p-3pxmrf",
+            "text": "八号"
+          },
+          {
+            "id": "p-wkqg6x",
+            "text": "来"
+          },
+          {
+            "id": "p-3rtfue",
+            "text": "北京。"
+          }
+        ],
+        "answer": ["p-crwkue", "p-r3qzfk", "p-3pxmrf", "p-wkqg6x", "p-3rtfue"]
+      },
+      {
+        "id": "h05-q18",
+        "prompt": "Sắp xếp thành câu: “Bạn Trung Quốc của tôi cũng rất bận.”",
+        "explain": "我的中国朋友也很忙。 也 đứng trước 很, và trước tính từ 忙 không có 是.",
+        "points": 1,
+        "tags": ["hsk1-05", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-k5rw8f",
+            "text": "我的"
+          },
+          {
+            "id": "p-48p2u6",
+            "text": "中国"
+          },
+          {
+            "id": "p-bpxnkb",
+            "text": "朋友"
+          },
+          {
+            "id": "p-mdywrx",
+            "text": "也"
+          },
+          {
+            "id": "p-2jgkar",
+            "text": "很"
+          },
+          {
+            "id": "p-dkpqaw",
+            "text": "忙。"
+          }
+        ],
+        "answer": ["p-k5rw8f", "p-48p2u6", "p-bpxnkb", "p-mdywrx", "p-2jgkar", "p-dkpqaw"]
+      },
+      {
+        "id": "h05-q19",
+        "prompt": "Nối từ với nghĩa đúng.",
+        "explain": "十月 là tên tháng, 十个月 là đếm số tháng. 十号 là ngày trong tháng, 十天 là đếm số ngày; thêm 第 thì thành thứ tự.",
+        "points": 1,
+        "tags": ["hsk1-05", "hsk:match"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "match",
+        "left": ["十月", "十天", "十号", "第十天", "十个月"],
+        "right": ["mười tháng", "mười ngày", "tháng Mười", "ngày thứ mười", "ngày mùng 10"],
+        "answer": [
+          [0, 2],
+          [1, 1],
+          [2, 4],
+          [3, 3],
+          [4, 0]
+        ]
+      },
+      {
+        "id": "h05-q20",
+        "prompt": "Nối câu hỏi với câu trả lời phù hợp.",
+        "explain": "几号 hỏi ngày, 星期几 hỏi thứ, 什么时候 hỏi thời gian, 谁 hỏi người; câu có 吗 thì trả lời có hoặc không.",
+        "points": 1,
+        "tags": ["hsk1-05", "hsk:match"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "match",
+        "left": ["今天几号？", "明天星期几？", "你什么时候来？", "你忙吗？", "谁明天来你家？"],
+        "right": ["我六月来。", "今天十二号。", "我朋友。", "不忙，没事。", "明天星期天。"],
+        "answer": [
+          [0, 1],
+          [1, 4],
+          [2, 0],
+          [3, 3],
+          [4, 2]
+        ]
+      },
+      {
+        "id": "h05-q21",
+        "prompt": "Một người vô ý va vào bạn và nói: “对不起！” Bạn đáp thế nào?",
+        "explain": "没事 là “không sao”, dùng để đáp lời xin lỗi, giống 没关系. 不客气 dùng để đáp lời cảm ơn.",
+        "points": 1,
+        "tags": ["hsk1-05", "hsk:reply"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["没事！", "不客气！", "你好！", "谢谢你！"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h05-q22",
+        "prompt": "Bạn cùng lớp muốn rủ bạn sang chơi, hỏi: “你星期六忙吗？” Bạn đáp thế nào?",
+        "explain": "Câu hỏi là “Thứ Bảy bạn có bận không?”, nên phải nói về việc mình bận hay rảnh. 星期六王老师很忙 là nói thầy Vương bận, không phải bạn.",
+        "points": 1,
+        "tags": ["hsk1-05", "hsk:reply"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": [
+          "星期六是六号。",
+          "今天不是星期六。",
+          "不忙，星期六我没事。",
+          "星期六王老师很忙。"
+        ],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h05-q23",
+        "passage": "我的中国朋友叫王明。他二月三号来河内，三号是星期三。他二月五号来我家，那天我没事。我很高兴！",
+        "prompt": "Vương Minh đến nhà người viết vào thứ mấy?",
+        "explain": "Ngày 3 là 星期三 (thứ Tư). Vương Minh đến nhà vào ngày 5, sau đó hai ngày, tức là 星期五 = thứ Sáu. Thứ Tư là ngày Vương Minh đến Hà Nội.",
+        "points": 1,
+        "tags": ["hsk1-05", "hsk:reading"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["Thứ Tư", "Thứ Sáu", "Thứ Năm", "Chủ nhật"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h05-q24",
+        "passage": "我叫兰，今年二十岁，是学生。我有一个姐姐和一个弟弟。我姐姐今年二十五岁，她有一个儿子。她儿子去年两岁。",
+        "prompt": "兰的姐姐的儿子今年几岁？",
+        "explain": "Đoạn văn viết 她儿子去年两岁: năm ngoái bé 2 tuổi, vậy năm nay bé 3 tuổi. 两岁 là tuổi của năm ngoái.",
+        "points": 1,
+        "tags": ["hsk1-05", "hsk:reading"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["三岁", "两岁", "四岁", "五岁"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h05-q25",
+        "prompt": "“Năm ngoái” tiếng Trung là gì?",
+        "explain": "去年 (qùnián) là năm ngoái. 今年 là năm nay, 明年 là năm sau, 昨天 là hôm qua.",
+        "points": 1,
+        "tags": ["hsk1-05", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["明年", "昨天", "去年", "今年"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h05-q26",
+        "prompt": "来 nghĩa là gì?",
+        "explain": "来 (lái) là đến, tới. “Gọi” là 叫, “có” là 有, “quen” là 认识.",
+        "points": 1,
+        "tags": ["hsk1-05", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["đến", "gọi", "có", "quen"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h05-q27",
+        "prompt": "Điền ngày tiếp theo: 星期五、星期六、____。",
+        "explain": "Sau 星期六 (thứ Bảy) là Chủ nhật: 星期日 hoặc 星期天. Tiếng Trung không nói 星期七.",
+        "points": 1,
+        "tags": ["hsk1-05", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["星期七", "星期日", "星期一", "星期四"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h05-q28",
+        "prompt": "Chọn pinyin đúng của 明年.",
+        "explain": "明年 đọc là míngnián: cả hai âm tiết đều thanh 2, 明 có vần ing.",
+        "points": 1,
+        "tags": ["hsk1-05", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["míngniàn", "mínnián", "mìngnián", "míngnián"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h05-q29",
+        "prompt": "Chọn pinyin đúng của 忙.",
+        "explain": "忙 đọc là máng: vần ang, thanh 2.",
+        "points": 1,
+        "tags": ["hsk1-05", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["mǎng", "máng", "mán", "màng"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h05-q30",
+        "prompt": "王明____来河内。 (Vương Minh đến Hà Nội ngày 10 tháng 4.)",
+        "explain": "Tháng nói trước, ngày nói sau: 四月十号. Ngày trong tháng dùng 号; 十天 là “mười ngày”, để đếm số ngày.",
+        "points": 1,
+        "tags": ["hsk1-05", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["十号四月", "四月十天", "十天四月", "四月十号"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h05-q31",
+        "prompt": "昨天____，今天星期三。",
+        "explain": "Hôm nay là 星期三 (thứ Tư) thì hôm qua là 星期二 (thứ Ba). Khi nói thứ có thể đặt thẳng sau 昨天, không thêm 很 hay 有.",
+        "points": 1,
+        "tags": ["hsk1-05", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["星期二", "星期四", "很星期二", "有星期二"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h05-q32",
+        "prompt": "南今天很高兴，他爸爸也____。",
+        "explain": "Câu nghĩa là “Hôm nay Nam rất vui, bố bạn ấy cũng rất vui”. Trước tính từ dùng 很, không dùng 是; 很 phải đứng trước 高兴.",
+        "points": 1,
+        "tags": ["hsk1-05", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["是高兴", "高兴很", "很高兴", "高兴是"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h05-q33",
+        "prompt": "李老师____。 (Cô Lý đến nhà chúng tôi vào thứ Bảy.)",
+        "explain": "Từ chỉ thời gian đứng trước động từ, đúng chỗ của 什么时候: 星期六来. Đặt 星期六 ở cuối câu là thói quen tiếng Việt.",
+        "points": 1,
+        "tags": ["hsk1-05", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["来我们家星期六", "来星期六我们家", "我们家来星期六", "星期六来我们家"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h05-q34",
+        "prompt": "Sắp xếp thành câu: “Thầy Vương đến Việt Nam ngày mấy tháng mấy?”",
+        "explain": "王老师几月几号来越南？ Hỏi tháng trước, ngày sau, rồi mới đến động từ 来.",
+        "points": 1,
+        "tags": ["hsk1-05", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-hvgh83",
+            "text": "王老师几月"
+          },
+          {
+            "id": "p-akjyy7",
+            "text": "几号"
+          },
+          {
+            "id": "p-r7nvzj",
+            "text": "来"
+          },
+          {
+            "id": "p-fh2mdh",
+            "text": "越南？"
+          }
+        ],
+        "answer": ["p-hvgh83", "p-akjyy7", "p-r7nvzj", "p-fh2mdh"]
+      },
+      {
+        "id": "h05-q35",
+        "prompt": "Sắp xếp thành câu: “Hôm nay là ngày đầu tiên của chúng tôi.”",
+        "explain": "今天是我们的第一天。 第 đứng trước số: 第一天 là ngày đầu tiên.",
+        "points": 1,
+        "tags": ["hsk1-05", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-vk5s4b",
+            "text": "今天是"
+          },
+          {
+            "id": "p-b5tu3v",
+            "text": "我们"
+          },
+          {
+            "id": "p-j5vgr7",
+            "text": "的"
+          },
+          {
+            "id": "p-8y9t4g",
+            "text": "第"
+          },
+          {
+            "id": "p-bm2ktu",
+            "text": "一天。"
+          }
+        ],
+        "answer": ["p-vk5s4b", "p-b5tu3v", "p-j5vgr7", "p-8y9t4g", "p-bm2ktu"]
+      },
+      {
+        "id": "h05-q36",
+        "prompt": "Sắp xếp thành câu: “Con trai cô ấy năm nay cũng mười tuổi.”",
+        "explain": "她儿子今年也十岁。 Nói tuổi không cần 是; 也 đứng ngay trước 十岁.",
+        "points": 1,
+        "tags": ["hsk1-05", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-t2r2fj",
+            "text": "她儿子今年"
+          },
+          {
+            "id": "p-dkpr94",
+            "text": "也"
+          },
+          {
+            "id": "p-mt9cc6",
+            "text": "十"
+          },
+          {
+            "id": "p-7cz5va",
+            "text": "岁。"
+          }
+        ],
+        "answer": ["p-t2r2fj", "p-dkpr94", "p-mt9cc6", "p-7cz5va"]
+      },
+      {
+        "id": "h05-q37",
+        "prompt": "Nối chữ Hán với pinyin đúng.",
+        "explain": "昨 đọc là zuó (thanh 2), 今 đọc là jīn (thanh 1). 候 trong 时候 đọc nhẹ, 事 trong 没事 đọc thanh 4.",
+        "points": 1,
+        "tags": ["hsk1-05", "hsk:match"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "match",
+        "left": ["昨天", "时候", "没事", "今年", "来"],
+        "right": ["zuótiān", "lái", "shíhou", "méishì", "jīnnián"],
+        "answer": [
+          [0, 0],
+          [1, 2],
+          [2, 3],
+          [3, 4],
+          [4, 1]
+        ]
+      },
+      {
+        "id": "h05-q38",
+        "prompt": "Bạn mời một người bạn ngày mai đến nhà. Người ấy nói: “对不起，我明天有事。” Bạn đáp thế nào?",
+        "explain": "Bạn ấy xin lỗi vì mai có việc, nên đáp “Không sao, thế Chủ nhật thì sao?”. Hôm qua (昨天) đã qua rồi, còn 不客气 là để đáp lời cảm ơn.",
+        "points": 1,
+        "tags": ["hsk1-05", "hsk:reply"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["没关系，昨天呢？", "没关系，星期天呢？", "不客气，再见！", "很高兴认识你！"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h05-q39",
+        "passage": "李月：兰，你妈妈什么时候来北京？\n兰：八月二号，星期一。\n李月：你爸爸也来吗？\n兰：我爸爸今年很忙，他明年来。",
+        "prompt": "Câu nào đúng với đoạn hội thoại?",
+        "explain": "Lan nói 我爸爸今年很忙，他明年来: năm nay bố bận, sang năm bố mới đến. Mẹ Lan đến ngày 2 tháng 8, 星期一 là thứ Hai.",
+        "points": 1,
+        "tags": ["hsk1-05", "hsk:reading"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": [
+          "Năm nay bố Lan bận.",
+          "Mẹ Lan đến vào Chủ nhật.",
+          "Bố Lan đến vào tháng Tám năm nay.",
+          "Sang năm mẹ Lan mới đến Bắc Kinh."
+        ],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h05-q40",
+        "passage": "同学们好！今天是九月一号，星期三，是我们的第一天。王老师今天来，李老师星期五来，她今天和明天都很忙。",
+        "prompt": "李老师几号来？",
+        "explain": "Hôm nay là 1 tháng 9, 星期三. Cô Lý đến vào 星期五, tức là hai ngày sau: 九月三号. 星期五 là thứ Sáu chứ không phải ngày mùng 5.",
+        "points": 1,
+        "tags": ["hsk1-05", "hsk:reading"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["九月一号", "九月二号", "九月三号", "九月五号"],
+        "multiple": false,
+        "answer": [2]
+      }
+    ]
+  },
+  "authoring": {
+    "templateId": "vocabulary",
+    "templateVersion": 1,
+    "audience": "Người Việt mới bắt đầu học tiếng Trung",
+    "prerequisites": "Đã học bài 1–4 của khoá HSK 1.",
+    "difficulty": "beginner",
+    "step": 0,
+    "generatedSlides": {}
+  }
+}

@@ -1,0 +1,1263 @@
+{
+  "title": "Bài 6 – Một ngày của tôi",
+  "order": 6,
+  "content": {
+    "schemaVersion": 2,
+    "context": {
+      "subject": "chinese",
+      "languageTag": "zh-Hans",
+      "instructionLanguageTag": "vi-VN",
+      "locale": "zh-CN"
+    },
+    "objectives": [
+      "Hỏi và nói giờ: giờ đúng, giờ rưỡi, giờ kèm phút",
+      "Kể một ngày của mình: mấy giờ dậy, ăn, ngủ",
+      "Đặt buổi, giờ đúng chỗ trong câu"
+    ],
+    "vocab": [
+      {
+        "id": "h06-v01",
+        "text": "现在",
+        "reading": "xiànzài",
+        "meaning": "bây giờ",
+        "examples": [
+          {
+            "text": "现在几点？",
+            "reading": "Xiànzài jǐ diǎn?",
+            "meaning": "Bây giờ mấy giờ?"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h06-v02",
+        "text": "点",
+        "reading": "diǎn",
+        "meaning": "giờ (đọc giờ trên đồng hồ)",
+        "examples": [
+          {
+            "text": "王老师两点来。",
+            "reading": "Wáng lǎoshī liǎng diǎn lái.",
+            "meaning": "Thầy Vương đến lúc 2 giờ."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h06-v03",
+        "text": "分",
+        "reading": "fēn",
+        "meaning": "phút (đọc giờ trên đồng hồ)",
+        "examples": [
+          {
+            "text": "现在九点十分。",
+            "reading": "Xiànzài jiǔ diǎn shí fēn.",
+            "meaning": "Bây giờ là 9 giờ 10 phút."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h06-v04",
+        "text": "半",
+        "reading": "bàn",
+        "meaning": "rưỡi, nửa",
+        "examples": [
+          {
+            "text": "现在三点半。",
+            "reading": "Xiànzài sān diǎn bàn.",
+            "meaning": "Bây giờ là 3 giờ rưỡi."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h06-v05",
+        "text": "早上",
+        "reading": "zǎoshang",
+        "meaning": "buổi sáng (sáng sớm)",
+        "examples": [
+          {
+            "text": "王老师，早上好！",
+            "reading": "Wáng lǎoshī, zǎoshang hǎo!",
+            "meaning": "Em chào thầy Vương buổi sáng ạ!"
+          },
+          {
+            "text": "我早上很忙。",
+            "reading": "Wǒ zǎoshang hěn máng.",
+            "meaning": "Buổi sáng tôi rất bận."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h06-v06",
+        "text": "上午",
+        "reading": "shàngwǔ",
+        "meaning": "buổi sáng (trước 12 giờ trưa)",
+        "examples": [
+          {
+            "text": "明天上午你忙吗？",
+            "reading": "Míngtiān shàngwǔ nǐ máng ma?",
+            "meaning": "Sáng mai bạn có bận không?"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h06-v07",
+        "text": "中午",
+        "reading": "zhōngwǔ",
+        "meaning": "buổi trưa",
+        "examples": [
+          {
+            "text": "我们中午十二点吃饭。",
+            "reading": "Wǒmen zhōngwǔ shí'èr diǎn chī fàn.",
+            "meaning": "Chúng tôi ăn cơm lúc 12 giờ trưa."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h06-v08",
+        "text": "下午",
+        "reading": "xiàwǔ",
+        "meaning": "buổi chiều",
+        "examples": [
+          {
+            "text": "李老师下午三点来。",
+            "reading": "Lǐ lǎoshī xiàwǔ sān diǎn lái.",
+            "meaning": "Cô Lý đến lúc 3 giờ chiều."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h06-v09",
+        "text": "晚上",
+        "reading": "wǎnshang",
+        "meaning": "buổi tối, ban đêm",
+        "examples": [
+          {
+            "text": "今天晚上我没事。",
+            "reading": "Jīntiān wǎnshang wǒ méishì.",
+            "meaning": "Tối nay tôi rảnh."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h06-v10",
+        "text": "白天",
+        "reading": "báitiān",
+        "meaning": "ban ngày",
+        "examples": [
+          {
+            "text": "我爸爸白天很忙。",
+            "reading": "Wǒ bàba báitiān hěn máng.",
+            "meaning": "Ban ngày bố tôi rất bận."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h06-v11",
+        "text": "早",
+        "reading": "zǎo",
+        "meaning": "sớm; lời chào buổi sáng",
+        "examples": [
+          {
+            "text": "你今天很早！",
+            "reading": "Nǐ jīntiān hěn zǎo!",
+            "meaning": "Hôm nay bạn đến sớm thế!"
+          },
+          {
+            "text": "老师早！",
+            "reading": "Lǎoshī zǎo!",
+            "meaning": "Em chào thầy cô buổi sáng ạ!"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h06-v12",
+        "text": "晚",
+        "reading": "wǎn",
+        "meaning": "muộn, trễ",
+        "examples": [
+          {
+            "text": "他十二点睡觉，很晚。",
+            "reading": "Tā shí'èr diǎn shuìjiào, hěn wǎn.",
+            "meaning": "Anh ấy 12 giờ mới ngủ, muộn lắm."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h06-v13",
+        "text": "起床",
+        "reading": "qǐchuáng",
+        "meaning": "ngủ dậy, ra khỏi giường",
+        "examples": [
+          {
+            "text": "我六点起床。",
+            "reading": "Wǒ liù diǎn qǐchuáng.",
+            "meaning": "Tôi dậy lúc 6 giờ."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h06-v14",
+        "text": "睡觉",
+        "reading": "shuìjiào",
+        "meaning": "ngủ, đi ngủ",
+        "examples": [
+          {
+            "text": "孩子们九点睡觉。",
+            "reading": "Háizimen jiǔ diǎn shuìjiào.",
+            "meaning": "Bọn trẻ đi ngủ lúc 9 giờ."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h06-v15",
+        "text": "睡",
+        "reading": "shuì",
+        "meaning": "ngủ (nói gọn của 睡觉)",
+        "examples": [
+          {
+            "text": "你晚上几点睡？",
+            "reading": "Nǐ wǎnshang jǐ diǎn shuì?",
+            "meaning": "Buổi tối mấy giờ bạn ngủ?"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h06-v16",
+        "text": "吃",
+        "reading": "chī",
+        "meaning": "ăn",
+        "examples": [
+          {
+            "text": "你吃什么？",
+            "reading": "Nǐ chī shénme?",
+            "meaning": "Bạn ăn gì?"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h06-v17",
+        "text": "饭",
+        "reading": "fàn",
+        "meaning": "cơm, bữa ăn",
+        "examples": [
+          {
+            "text": "我和家人吃饭。",
+            "reading": "Wǒ hé jiārén chī fàn.",
+            "meaning": "Tôi ăn cơm với người nhà."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h06-v18",
+        "text": "早饭",
+        "reading": "zǎofàn",
+        "meaning": "bữa sáng",
+        "examples": [
+          {
+            "text": "妈妈六点半吃早饭。",
+            "reading": "Māma liù diǎn bàn chī zǎofàn.",
+            "meaning": "Mẹ ăn sáng lúc 6 giờ rưỡi."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h06-v19",
+        "text": "午饭",
+        "reading": "wǔfàn",
+        "meaning": "bữa trưa",
+        "examples": [
+          {
+            "text": "你们几点吃午饭？",
+            "reading": "Nǐmen jǐ diǎn chī wǔfàn?",
+            "meaning": "Mấy giờ các bạn ăn trưa?"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h06-v20",
+        "text": "晚饭",
+        "reading": "wǎnfàn",
+        "meaning": "bữa tối",
+        "examples": [
+          {
+            "text": "我们家七点吃晚饭。",
+            "reading": "Wǒmen jiā qī diǎn chī wǎnfàn.",
+            "meaning": "Nhà tôi ăn tối lúc 7 giờ."
+          }
+        ],
+        "audio": null
+      }
+    ],
+    "grammar": [
+      {
+        "id": "h06-g1",
+        "pattern": "……点……分 / ……点半",
+        "meaning": "… giờ … phút / … giờ rưỡi",
+        "explain": "Giờ đúng chỉ cần 点: 七点. Rưỡi là 半: 七点半. Hai giờ là 两点, không nói 二点. Phút nhỏ hơn 10 thì thường thêm 零: 八点零五分. Hỏi giờ bằng 几点.",
+        "examples": [
+          {
+            "text": "现在两点二十分。",
+            "reading": "Xiànzài liǎng diǎn èrshí fēn.",
+            "meaning": "Bây giờ là 2 giờ 20 phút."
+          },
+          {
+            "text": "现在八点零五分。",
+            "reading": "Xiànzài bā diǎn líng wǔ fēn.",
+            "meaning": "Bây giờ là 8 giờ 5 phút."
+          },
+          {
+            "text": "我十点半睡觉。",
+            "reading": "Wǒ shí diǎn bàn shuìjiào.",
+            "meaning": "Tôi đi ngủ lúc 10 giờ rưỡi."
+          }
+        ]
+      },
+      {
+        "id": "h06-g2",
+        "pattern": "我 + 六点 + 起床",
+        "meaning": "Tôi dậy lúc 6 giờ",
+        "explain": "Từ chỉ thời gian đứng sau chủ ngữ hoặc ở đầu câu, nhưng luôn trước động từ. Tiếng Việt nói “dậy lúc 6 giờ”, tiếng Trung nói “6 giờ dậy” và không cần từ nào cho “lúc”.",
+        "examples": [
+          {
+            "text": "我妹妹七点起床。",
+            "reading": "Wǒ mèimei qī diǎn qǐchuáng.",
+            "meaning": "Em gái tôi dậy lúc 7 giờ."
+          },
+          {
+            "text": "明天你几点来？",
+            "reading": "Míngtiān nǐ jǐ diǎn lái?",
+            "meaning": "Ngày mai mấy giờ bạn đến?"
+          },
+          {
+            "text": "你们什么时候吃晚饭？",
+            "reading": "Nǐmen shénme shíhou chī wǎnfàn?",
+            "meaning": "Khi nào các bạn ăn tối?"
+          }
+        ]
+      },
+      {
+        "id": "h06-g3",
+        "pattern": "晚上 + 八点",
+        "meaning": "8 giờ tối",
+        "explain": "Thời gian nói từ lớn đến bé: ngày, buổi, giờ, phút. “8 giờ tối mai” là 明天晚上八点, ngược hẳn với tiếng Việt. Buổi luôn đứng trước giờ, không nói 八点晚上.",
+        "examples": [
+          {
+            "text": "现在是下午四点。",
+            "reading": "Xiànzài shì xiàwǔ sì diǎn.",
+            "meaning": "Bây giờ là 4 giờ chiều."
+          },
+          {
+            "text": "我早上六点半起床。",
+            "reading": "Wǒ zǎoshang liù diǎn bàn qǐchuáng.",
+            "meaning": "Tôi dậy lúc 6 giờ rưỡi sáng."
+          },
+          {
+            "text": "王老师明天上午九点来。",
+            "reading": "Wáng lǎoshī míngtiān shàngwǔ jiǔ diǎn lái.",
+            "meaning": "Thầy Vương đến lúc 9 giờ sáng mai."
+          },
+          {
+            "text": "星期六晚上七点我们吃饭。",
+            "reading": "Xīngqīliù wǎnshang qī diǎn wǒmen chī fàn.",
+            "meaning": "7 giờ tối thứ Bảy chúng tôi ăn cơm."
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "h06-d01",
+        "speaker": "妈妈",
+        "text": "南，起床！",
+        "reading": "Nán, qǐchuáng!",
+        "meaning": "Nam ơi, dậy đi con!",
+        "audio": null
+      },
+      {
+        "id": "h06-d02",
+        "speaker": "南",
+        "text": "妈妈，现在几点？",
+        "reading": "Māma, xiànzài jǐ diǎn?",
+        "meaning": "Mẹ ơi, bây giờ mấy giờ ạ?",
+        "audio": null
+      },
+      {
+        "id": "h06-d03",
+        "speaker": "妈妈",
+        "text": "早上七点半。",
+        "reading": "Zǎoshang qī diǎn bàn.",
+        "meaning": "7 giờ rưỡi sáng rồi.",
+        "audio": null
+      },
+      {
+        "id": "h06-d04",
+        "speaker": "南",
+        "text": "今天星期天，我没事。",
+        "reading": "Jīntiān xīngqītiān, wǒ méishì.",
+        "meaning": "Hôm nay Chủ nhật, con rảnh mà.",
+        "audio": null
+      },
+      {
+        "id": "h06-d05",
+        "speaker": "妈妈",
+        "text": "王明八点来我们家。",
+        "reading": "Wáng Míng bā diǎn lái wǒmen jiā.",
+        "meaning": "8 giờ Vương Minh đến nhà mình đấy.",
+        "audio": null
+      },
+      {
+        "id": "h06-d06",
+        "speaker": "南",
+        "text": "对！我现在起床！",
+        "reading": "Duì! Wǒ xiànzài qǐchuáng!",
+        "meaning": "Đúng rồi! Con dậy ngay đây!",
+        "audio": null
+      },
+      {
+        "id": "h06-d07",
+        "speaker": "李月",
+        "text": "兰，你晚上几点睡觉？",
+        "reading": "Lán, nǐ wǎnshang jǐ diǎn shuìjiào?",
+        "meaning": "Lan ơi, buổi tối mấy giờ bạn đi ngủ?",
+        "audio": null
+      },
+      {
+        "id": "h06-d08",
+        "speaker": "兰",
+        "text": "十二点。我白天很忙。",
+        "reading": "Shí'èr diǎn. Wǒ báitiān hěn máng.",
+        "meaning": "12 giờ. Ban ngày tôi bận lắm.",
+        "audio": null
+      },
+      {
+        "id": "h06-d09",
+        "speaker": "李月",
+        "text": "很晚！你早上几点起床？",
+        "reading": "Hěn wǎn! Nǐ zǎoshang jǐ diǎn qǐchuáng?",
+        "meaning": "Muộn thế! Buổi sáng mấy giờ bạn dậy?",
+        "audio": null
+      },
+      {
+        "id": "h06-d10",
+        "speaker": "兰",
+        "text": "六点。六点半吃早饭。你呢？",
+        "reading": "Liù diǎn. Liù diǎn bàn chī zǎofàn. Nǐ ne?",
+        "meaning": "6 giờ. 6 giờ rưỡi ăn sáng. Còn bạn?",
+        "audio": null
+      },
+      {
+        "id": "h06-d11",
+        "speaker": "李月",
+        "text": "我十点睡，五点半起床。",
+        "reading": "Wǒ shí diǎn shuì, wǔ diǎn bàn qǐchuáng.",
+        "meaning": "Tôi ngủ lúc 10 giờ, dậy lúc 5 giờ rưỡi.",
+        "audio": null
+      },
+      {
+        "id": "h06-d12",
+        "speaker": "兰",
+        "text": "很早！我爸爸也五点半起床。",
+        "reading": "Hěn zǎo! Wǒ bàba yě wǔ diǎn bàn qǐchuáng.",
+        "meaning": "Sớm thế! Bố tôi cũng dậy lúc 5 giờ rưỡi.",
+        "audio": null
+      }
+    ],
+    "slides": [
+      {
+        "id": "g-title",
+        "type": "title",
+        "text": "Bài 6 – Một ngày của tôi"
+      },
+      {
+        "id": "g-goals",
+        "type": "note",
+        "title": "Mục tiêu buổi học",
+        "body": "Hỏi và nói giờ: giờ đúng, giờ rưỡi, giờ kèm phút\nKể một ngày của mình: mấy giờ dậy, ăn, ngủ\nĐặt buổi, giờ đúng chỗ trong câu"
+      },
+      {
+        "id": "h06-w01",
+        "type": "vocab",
+        "refs": ["h06-v01", "h06-v02"]
+      },
+      {
+        "id": "h06-w02",
+        "type": "vocab",
+        "refs": ["h06-v03", "h06-v04"]
+      },
+      {
+        "id": "h06-w03",
+        "type": "vocab",
+        "refs": ["h06-v05", "h06-v06"]
+      },
+      {
+        "id": "h06-w04",
+        "type": "vocab",
+        "refs": ["h06-v07", "h06-v08"]
+      },
+      {
+        "id": "h06-w05",
+        "type": "vocab",
+        "refs": ["h06-v09", "h06-v10"]
+      },
+      {
+        "id": "h06-w06",
+        "type": "vocab",
+        "refs": ["h06-v11", "h06-v12"]
+      },
+      {
+        "id": "h06-w07",
+        "type": "vocab",
+        "refs": ["h06-v13", "h06-v14"]
+      },
+      {
+        "id": "h06-w08",
+        "type": "vocab",
+        "refs": ["h06-v15", "h06-v16"]
+      },
+      {
+        "id": "h06-w09",
+        "type": "vocab",
+        "refs": ["h06-v17", "h06-v18"]
+      },
+      {
+        "id": "h06-w10",
+        "type": "vocab",
+        "refs": ["h06-v19", "h06-v20"]
+      },
+      {
+        "id": "h06-n1",
+        "type": "note",
+        "title": "Các buổi trong ngày",
+        "body": "早上: sáng sớm, lúc mới dậy và ăn sáng.\n上午: từ khoảng 8, 9 giờ đến gần 12 giờ trưa.\n中午: quanh 12 giờ trưa.\n下午: từ khoảng 1 giờ đến 6 giờ chiều.\n晚上: buổi tối và cả đêm trước khi ngủ, nên 11 giờ đêm cũng là 晚上十一点."
+      },
+      {
+        "id": "g-grammar-h06-g1",
+        "type": "grammar",
+        "ref": "h06-g1"
+      },
+      {
+        "id": "g-grammar-h06-g2",
+        "type": "grammar",
+        "ref": "h06-g2"
+      },
+      {
+        "id": "g-grammar-h06-g3",
+        "type": "grammar",
+        "ref": "h06-g3"
+      },
+      {
+        "id": "h06-n2",
+        "type": "note",
+        "title": "Nhớ từ bằng âm Hán Việt",
+        "body": "午 là “ngọ”: 上午 trước ngọ, 中午 giữa ngọ, 下午 sau ngọ.\n早 là “tảo” trong “tảo hôn” (cưới sớm).\n晚 là “vãn” trong “vãn bối” (lớp người sau).\n起床 là “khởi sàng”: “khởi” là đứng dậy, “sàng” là giường, giống “sàng” trong “lâm sàng”.\nGhép 早, 午, 晚 với 饭 là có tên ba bữa ăn."
+      },
+      {
+        "id": "g-dialogue-h06-d01",
+        "type": "dialogue",
+        "refs": ["h06-d01", "h06-d02", "h06-d03"]
+      },
+      {
+        "id": "g-dialogue-h06-d04",
+        "type": "dialogue",
+        "refs": ["h06-d04", "h06-d05", "h06-d06"]
+      },
+      {
+        "id": "g-dialogue-h06-d07",
+        "type": "dialogue",
+        "refs": ["h06-d07", "h06-d08", "h06-d09"]
+      },
+      {
+        "id": "g-dialogue-h06-d10",
+        "type": "dialogue",
+        "refs": ["h06-d10", "h06-d11", "h06-d12"]
+      },
+      {
+        "id": "g-quiz-h06-q01",
+        "type": "quiz",
+        "ref": "h06-q01"
+      },
+      {
+        "id": "g-quiz-h06-q02",
+        "type": "quiz",
+        "ref": "h06-q02"
+      },
+      {
+        "id": "g-quiz-h06-q06",
+        "type": "quiz",
+        "ref": "h06-q06"
+      },
+      {
+        "id": "g-quiz-h06-q07",
+        "type": "quiz",
+        "ref": "h06-q07"
+      },
+      {
+        "id": "g-quiz-h06-q11",
+        "type": "quiz",
+        "ref": "h06-q11"
+      },
+      {
+        "id": "g-quiz-h06-q12",
+        "type": "quiz",
+        "ref": "h06-q12"
+      },
+      {
+        "id": "g-quiz-h06-q13",
+        "type": "quiz",
+        "ref": "h06-q13"
+      },
+      {
+        "id": "g-quiz-h06-q21",
+        "type": "quiz",
+        "ref": "h06-q21"
+      },
+      {
+        "id": "g-homework",
+        "type": "note",
+        "title": "Luyện thêm sau buổi học",
+        "body": "Ôn lại từ và mẫu câu hôm nay, rồi làm bài tập giáo viên giao trong lớp."
+      }
+    ],
+    "questions": [
+      {
+        "id": "h06-q01",
+        "prompt": "“Buổi chiều” tiếng Trung là gì?",
+        "explain": "下午 (xiàwǔ) là buổi chiều, sau giờ ngọ. 上午 là buổi sáng, 中午 là buổi trưa, 晚上 là buổi tối.",
+        "points": 1,
+        "tags": ["hsk1-06", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["上午", "中午", "晚上", "下午"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h06-q02",
+        "prompt": "起床 nghĩa là gì?",
+        "explain": "起床 (qǐchuáng) là ngủ dậy, ra khỏi giường. “Đi ngủ” là 睡觉.",
+        "points": 1,
+        "tags": ["hsk1-06", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["đi ngủ", "ngủ dậy", "ăn sáng", "đến sớm"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h06-q03",
+        "prompt": "Chọn từ đúng: 他十二点吃____。 (Anh ấy ăn trưa lúc 12 giờ.)",
+        "explain": "“Bữa trưa” là 午饭. 中午 là “buổi trưa”, chỉ thời gian nên không thể ăn được. 早饭 là bữa sáng, 晚饭 là bữa tối.",
+        "points": 1,
+        "tags": ["hsk1-06", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["早饭", "晚饭", "午饭", "中午"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h06-q04",
+        "prompt": "九点半 là mấy giờ?",
+        "explain": "半 là rưỡi (nửa giờ), nên 九点半 là 9 giờ 30. 8:30 phải nói là 八点半.",
+        "points": 1,
+        "tags": ["hsk1-06", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["9:30", "9:15", "9:45", "8:30"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h06-q05",
+        "prompt": "“Ban ngày” tiếng Trung là gì?",
+        "explain": "白天 (báitiān) là ban ngày, lúc trời sáng. 今天 cũng có chữ 天 nhưng nghĩa là hôm nay; 早上 là buổi sáng sớm.",
+        "points": 1,
+        "tags": ["hsk1-06", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["早上", "今天", "白天", "星期天"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h06-q06",
+        "prompt": "Chọn pinyin đúng của 睡觉.",
+        "explain": "睡觉 đọc là shuìjiào: âm đầu sh uốn lưỡi, 觉 là jiào, cả hai đều thanh 4.",
+        "points": 1,
+        "tags": ["hsk1-06", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["suìjiào", "shuìjiào", "shuìjiǎo", "shuìqiào"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h06-q07",
+        "prompt": "Chọn pinyin đúng của 早上.",
+        "explain": "早上 đọc là zǎoshang: 早 có âm đầu z (không uốn lưỡi) và thanh 3, 上 đọc nhẹ với âm đầu sh.",
+        "points": 1,
+        "tags": ["hsk1-06", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["zhǎoshang", "zǎosang", "záoshang", "zǎoshang"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h06-q08",
+        "prompt": "Chọn pinyin đúng của 吃.",
+        "explain": "吃 đọc là chī: ch uốn lưỡi và bật hơi, thanh 1. qī là cách đọc của số 七.",
+        "points": 1,
+        "tags": ["hsk1-06", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["chī", "qī", "cī", "chí"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h06-q09",
+        "prompt": "Gõ pinyin có dấu của từ 现在 (bây giờ).",
+        "explain": "现在 đọc là xiànzài, cả hai âm tiết đều thanh 4.",
+        "points": 1,
+        "tags": ["hsk1-06", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "fill",
+        "inputMode": "pinyin",
+        "kanjiStrict": false,
+        "answer": ["xiànzài"]
+      },
+      {
+        "id": "h06-q10",
+        "prompt": "Gõ pinyin có dấu của từ 晚饭 (bữa tối).",
+        "explain": "晚饭 đọc là wǎnfàn: 晚 thanh 3, 饭 thanh 4.",
+        "points": 1,
+        "tags": ["hsk1-06", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "fill",
+        "inputMode": "pinyin",
+        "kanjiStrict": false,
+        "answer": ["wǎnfàn"]
+      },
+      {
+        "id": "h06-q11",
+        "prompt": "现在____。 (Bây giờ là 2 giờ 10 phút.)",
+        "explain": "“2 giờ” là 两点, không nói 二点, và không thêm 个 trước 点. Giờ nói trước, phút nói sau.",
+        "points": 1,
+        "tags": ["hsk1-06", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["二点十分", "两点十分", "十分两点", "两个点十分"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h06-q12",
+        "prompt": "我妹妹____。 (Em gái tôi đi ngủ lúc 9 giờ rưỡi tối.)",
+        "explain": "Thời gian đứng trước động từ, và buổi đứng trước giờ: 晚上九点半睡觉. Đặt 睡觉 lên trước là theo thứ tự tiếng Việt.",
+        "points": 1,
+        "tags": ["hsk1-06", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["晚上九点半睡觉", "睡觉晚上九点半", "九点半晚上睡觉", "睡觉九点半晚上"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h06-q13",
+        "prompt": "王老师____来。 (Thầy Vương đến lúc 8 giờ sáng mai.)",
+        "explain": "Nói từ lớn đến bé: ngày, buổi, giờ, nên là 明天早上八点. 八点早上明天 là dịch theo thứ tự tiếng Việt.",
+        "points": 1,
+        "tags": ["hsk1-06", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["八点早上明天", "早上明天八点", "明天早上八点", "明天八点早上"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h06-q14",
+        "prompt": "现在八点____五分。 (Bây giờ là 8 giờ 5 phút.)",
+        "explain": "Phút nhỏ hơn 10 thì thường thêm 零: 八点零五分. 半 là rưỡi (30 phút), không đi kèm số phút nữa.",
+        "points": 1,
+        "tags": ["hsk1-06", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["半", "个", "和", "零"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h06-q15",
+        "prompt": "A：你们____？ B：我们六点半吃晚饭。",
+        "explain": "几点 hỏi thời gian nên đứng trước động từ, đúng chỗ của 六点半 trong câu trả lời: 几点吃晚饭.",
+        "points": 1,
+        "tags": ["hsk1-06", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["吃晚饭几点", "吃几点晚饭", "几点晚饭吃", "几点吃晚饭"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h06-q16",
+        "prompt": "Sắp xếp thành câu: “Bây giờ là 9 giờ 20 phút tối.”",
+        "explain": "现在是晚上九点二十分。 Buổi đứng trước, rồi đến giờ và phút.",
+        "points": 1,
+        "tags": ["hsk1-06", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-tshuga",
+            "text": "现在是"
+          },
+          {
+            "id": "p-6574tc",
+            "text": "晚上"
+          },
+          {
+            "id": "p-x3cc6t",
+            "text": "九点"
+          },
+          {
+            "id": "p-bgneeb",
+            "text": "二十"
+          },
+          {
+            "id": "p-3zvtp2",
+            "text": "分。"
+          }
+        ],
+        "answer": ["p-tshuga", "p-6574tc", "p-x3cc6t", "p-bgneeb", "p-3zvtp2"]
+      },
+      {
+        "id": "h06-q17",
+        "prompt": "Sắp xếp thành câu: “Con trai tôi ăn cơm lúc 11 giờ rưỡi trưa.”",
+        "explain": "我儿子中午十一点半吃饭。 Thời gian (buổi, giờ, rưỡi) đứng trước động từ 吃.",
+        "points": 1,
+        "tags": ["hsk1-06", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-y5zm4d",
+            "text": "我儿子中午"
+          },
+          {
+            "id": "p-96unuv",
+            "text": "十一点"
+          },
+          {
+            "id": "p-k3bfq8",
+            "text": "半"
+          },
+          {
+            "id": "p-k3ax6u",
+            "text": "吃"
+          },
+          {
+            "id": "p-fux2fr",
+            "text": "饭。"
+          }
+        ],
+        "answer": ["p-y5zm4d", "p-96unuv", "p-k3bfq8", "p-k3ax6u", "p-fux2fr"]
+      },
+      {
+        "id": "h06-q18",
+        "prompt": "Sắp xếp thành câu: “Sáng mai mấy giờ bạn dậy?”",
+        "explain": "你明天早上几点起床？ “Sáng mai” nói là 明天早上, ngày trước buổi sau; 几点 đứng trước 起床.",
+        "points": 1,
+        "tags": ["hsk1-06", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-jgfuex",
+            "text": "你明天"
+          },
+          {
+            "id": "p-nm5tge",
+            "text": "早上"
+          },
+          {
+            "id": "p-m55d7e",
+            "text": "几点"
+          },
+          {
+            "id": "p-pcruwm",
+            "text": "起床？"
+          }
+        ],
+        "answer": ["p-jgfuex", "p-nm5tge", "p-m55d7e", "p-pcruwm"]
+      },
+      {
+        "id": "h06-q19",
+        "prompt": "Nối từ với nghĩa đúng.",
+        "explain": "Từ có 饭 là bữa ăn, từ có 午 hoặc 上 ở đây là buổi trong ngày. 早 đứng một mình là “sớm”.",
+        "points": 1,
+        "tags": ["hsk1-06", "hsk:match"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "match",
+        "left": ["早饭", "中午", "晚上", "早", "睡觉"],
+        "right": ["buổi trưa", "sớm", "bữa sáng", "ngủ", "buổi tối"],
+        "answer": [
+          [0, 2],
+          [1, 0],
+          [2, 4],
+          [3, 1],
+          [4, 3]
+        ]
+      },
+      {
+        "id": "h06-q20",
+        "prompt": "Nối cách đọc với giờ trên đồng hồ.",
+        "explain": "Số đứng trước 点 là giờ, số đứng trước 分 là phút. Phút nhỏ hơn 10 có thêm 零.",
+        "points": 1,
+        "tags": ["hsk1-06", "hsk:match"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "match",
+        "left": ["两点零五分", "两点半", "五点零二分", "五点二十分", "十点十二分", "十二点十分"],
+        "right": ["2:30", "10:12", "5:20", "2:05", "12:10", "5:02"],
+        "answer": [
+          [0, 3],
+          [1, 0],
+          [2, 5],
+          [3, 2],
+          [4, 1],
+          [5, 4]
+        ]
+      },
+      {
+        "id": "h06-q21",
+        "prompt": "Bạn cùng phòng mới hỏi: “你晚上几点睡觉？” Bạn đáp thế nào?",
+        "explain": "Câu hỏi là “Buổi tối mấy giờ bạn đi ngủ?”, nên đáp giờ ngủ: “11 giờ, còn bạn?”. 起床 là ngủ dậy, còn 现在八点十分 là nói giờ hiện tại.",
+        "points": 1,
+        "tags": ["hsk1-06", "hsk:reply"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["我六点半起床。", "十一点，你呢？", "现在八点十分。", "我晚上很忙。"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h06-q22",
+        "prompt": "Buổi sáng, cô giáo vào lớp và nói: “同学们早！” Bạn đáp thế nào?",
+        "explain": "早 là lời chào buổi sáng, nên đáp lại 老师早. 晚上好 chỉ dùng buổi tối, 再见 là lời tạm biệt.",
+        "points": 1,
+        "tags": ["hsk1-06", "hsk:reply"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["老师早！", "老师，晚上好！", "老师，再见！", "没关系，老师！"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h06-q23",
+        "passage": "我叫王明，是老师。我早上五点半起床，六点吃早饭。我白天很忙，中午十二点吃午饭。晚上七点我和家人吃晚饭，十点半睡觉。",
+        "prompt": "Vương Minh ăn sáng sau khi ngủ dậy bao lâu?",
+        "explain": "五点半起床 là dậy lúc 5:30, 六点吃早饭 là ăn sáng lúc 6:00, vậy cách nhau 30 phút.",
+        "points": 1,
+        "tags": ["hsk1-06", "hsk:reading"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["5 phút", "1 tiếng", "30 phút", "1 tiếng rưỡi"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h06-q24",
+        "passage": "李月：南，你明天忙吗？\n南：上午很忙，下午没事。\n李月：明天下午三点兰来我家，你也三点来，好吗？\n南：好！你们几点吃晚饭？\n李月：六点半。",
+        "prompt": "南什么时候来李月家？",
+        "explain": "Lý Nguyệt mời 明天下午三点…你也三点来, Nam đáp 好. 六点半 là giờ ăn tối, còn sáng mai thì Nam bận.",
+        "points": 1,
+        "tags": ["hsk1-06", "hsk:reading"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["明天上午", "今天下午三点", "明天下午三点", "明天晚上六点半"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h06-q25",
+        "prompt": "“Buổi trưa” tiếng Trung là gì?",
+        "explain": "中午 (zhōngwǔ) là buổi trưa. 午饭 là bữa trưa, 上午 là buổi sáng, 下午 là buổi chiều.",
+        "points": 1,
+        "tags": ["hsk1-06", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["中午", "上午", "下午", "午饭"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h06-q26",
+        "prompt": "睡 nghĩa là gì?",
+        "explain": "睡 (shuì) là ngủ, nói gọn của 睡觉. “Dậy” là 起床, “ăn” là 吃, “đến” là 来.",
+        "points": 1,
+        "tags": ["hsk1-06", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["dậy", "ăn", "ngủ", "đến"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h06-q27",
+        "prompt": "Chọn từ đúng: 我姐姐晚上十点吃晚饭，很____。 (Chị tôi 10 giờ tối mới ăn tối, muộn lắm.)",
+        "explain": "晚 đứng một mình là “muộn”. 早 là “sớm”, ngược nghĩa; 忙 là “bận”.",
+        "points": 1,
+        "tags": ["hsk1-06", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["早", "忙", "好", "晚"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h06-q28",
+        "prompt": "Chọn pinyin đúng của 起床.",
+        "explain": "起床 đọc là qǐchuáng: 起 có âm q bật hơi, 床 có âm ch bật hơi và vần uang.",
+        "points": 1,
+        "tags": ["hsk1-06", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["jǐchuáng", "qǐchuáng", "qǐzhuáng", "qǐchuán"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h06-q29",
+        "prompt": "Chọn pinyin đúng của 下午.",
+        "explain": "下午 đọc là xiàwǔ: 下 thanh 4, 午 thanh 3.",
+        "points": 1,
+        "tags": ["hsk1-06", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["shàwǔ", "xiàwù", "xiàwǔ", "xiāwǔ"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h06-q30",
+        "prompt": "李老师下午____来。 (Cô Lý đến lúc 3 giờ rưỡi chiều.)",
+        "explain": "半 đứng sau 点: 三点半. Đã dùng 半 thì không thêm 分.",
+        "points": 1,
+        "tags": ["hsk1-06", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["半三点", "三点半", "三半点", "三点半分"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h06-q31",
+        "prompt": "A：你爸爸____起床？ B：五点二十分。",
+        "explain": "Câu trả lời là một giờ cụ thể, nên hỏi bằng 几点 (mấy giờ). 几号 hỏi ngày trong tháng.",
+        "points": 1,
+        "tags": ["hsk1-06", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["几点", "几号", "几分", "几个"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h06-q32",
+        "prompt": "她儿子____起床。 (Con trai chị ấy dậy lúc 6 giờ sáng.)",
+        "explain": "Buổi đứng trước, giờ đứng sau: 早上六点. “Giờ” là 点, còn 分 là “phút”.",
+        "points": 1,
+        "tags": ["hsk1-06", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["六点早上", "早上六分", "六分早上", "早上六点"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h06-q33",
+        "prompt": "我哥哥____，晚上很忙。 (Anh trai tôi ngủ ban ngày, buổi tối rất bận.)",
+        "explain": "Từ chỉ thời gian 白天 đứng trước động từ 睡觉. 睡觉白天 là đặt thời gian ở cuối như tiếng Việt.",
+        "points": 1,
+        "tags": ["hsk1-06", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["睡觉白天", "白天的睡觉", "白天睡觉", "白天觉睡"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h06-q34",
+        "prompt": "Sắp xếp thành câu: “Mẹ tôi đến nhà tôi lúc 10 giờ sáng thứ Bảy.”",
+        "explain": "我妈妈星期六上午十点来我家。 Thời gian đi từ lớn đến bé: thứ, buổi, giờ, rồi mới đến động từ.",
+        "points": 1,
+        "tags": ["hsk1-06", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-ff2gk8",
+            "text": "我妈妈星期六"
+          },
+          {
+            "id": "p-aymh4u",
+            "text": "上午"
+          },
+          {
+            "id": "p-q9tbw8",
+            "text": "十点"
+          },
+          {
+            "id": "p-y33vdf",
+            "text": "来"
+          },
+          {
+            "id": "p-27nprv",
+            "text": "我家。"
+          }
+        ],
+        "answer": ["p-ff2gk8", "p-aymh4u", "p-q9tbw8", "p-y33vdf", "p-27nprv"]
+      },
+      {
+        "id": "h06-q35",
+        "prompt": "Sắp xếp thành câu: “Buổi sáng các bạn ăn sáng lúc mấy giờ?”",
+        "explain": "你们早上几点吃早饭？ 几点 đứng trước động từ 吃, không đứng cuối câu.",
+        "points": 1,
+        "tags": ["hsk1-06", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-s2crpr",
+            "text": "你们早上"
+          },
+          {
+            "id": "p-87hgp3",
+            "text": "几点"
+          },
+          {
+            "id": "p-45u9tb",
+            "text": "吃早饭？"
+          }
+        ],
+        "answer": ["p-s2crpr", "p-87hgp3", "p-45u9tb"]
+      },
+      {
+        "id": "h06-q36",
+        "prompt": "Sắp xếp thành câu: “Chị gái của Lan ban ngày rất bận.”",
+        "explain": "兰的姐姐白天很忙。 Từ chỉ thời gian 白天 đứng trước 很忙, và trước tính từ không có 是.",
+        "points": 1,
+        "tags": ["hsk1-06", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-wvvahx",
+            "text": "兰的"
+          },
+          {
+            "id": "p-7tcy5t",
+            "text": "姐姐白天"
+          },
+          {
+            "id": "p-x85par",
+            "text": "很"
+          },
+          {
+            "id": "p-g5xg7v",
+            "text": "忙。"
+          }
+        ],
+        "answer": ["p-wvvahx", "p-7tcy5t", "p-x85par", "p-g5xg7v"]
+      },
+      {
+        "id": "h06-q37",
+        "prompt": "Nối câu hỏi với câu trả lời phù hợp.",
+        "explain": "几点 hỏi giờ, 几号 hỏi ngày, 几岁 hỏi tuổi, 谁 hỏi người; câu có 吗 thì trả lời có hoặc không.",
+        "points": 1,
+        "tags": ["hsk1-06", "hsk:match"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "match",
+        "left": ["现在几点？", "今天几号？", "你和谁吃晚饭？", "你白天忙吗？", "你弟弟几岁？"],
+        "right": ["他九岁。", "八点十分。", "和我妈妈。", "不忙，我没事。", "二十号。"],
+        "answer": [
+          [0, 1],
+          [1, 4],
+          [2, 2],
+          [3, 3],
+          [4, 0]
+        ]
+      },
+      {
+        "id": "h06-q38",
+        "prompt": "Một người bạn mời: “明天晚上七点你来我家，好吗？” Bạn đáp thế nào?",
+        "explain": "Bạn ấy mời đến nhà lúc 7 giờ tối mai. Không đến được thì nói “Xin lỗi, tối mai tôi có việc”. 昨天晚上 là tối qua nên không hợp.",
+        "points": 1,
+        "tags": ["hsk1-06", "hsk:reply"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": [
+          "对不起，明天晚上我有事。",
+          "没关系，现在七点。",
+          "好，我昨天晚上来。",
+          "不客气，我家七点吃饭。"
+        ],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h06-q39",
+        "passage": "星期日兰没事。她早上九点起床，九点半吃早饭。中午十二点半她和姐姐吃午饭。下午三点朋友们来她家，晚上七点大家吃晚饭。",
+        "prompt": "Câu nào đúng với đoạn văn?",
+        "explain": "下午三点朋友们来她家: bạn bè đến lúc 3 giờ chiều. 9 giờ là lúc Lan dậy, 9 rưỡi mới ăn sáng, và Lan ăn trưa với chị gái.",
+        "points": 1,
+        "tags": ["hsk1-06", "hsk:reading"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["兰九点吃早饭。", "兰星期日很忙。", "兰和朋友们吃午饭。", "朋友们下午来兰家。"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h06-q40",
+        "passage": "同学们，早上好！明天是星期五。王老师上午八点来，李老师下午两点半来。中午十一点半大家吃午饭，晚上六点吃晚饭。",
+        "prompt": "Cô Lý đến lúc mấy giờ?",
+        "explain": "李老师下午两点半来: cô Lý đến lúc 2 giờ rưỡi chiều, tức là 14:30. 8:00 là giờ thầy Vương đến, 11:30 là giờ ăn trưa.",
+        "points": 1,
+        "tags": ["hsk1-06", "hsk:reading"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["8:00", "14:30", "11:30", "18:00"],
+        "multiple": false,
+        "answer": [1]
+      }
+    ]
+  },
+  "authoring": {
+    "templateId": "vocabulary",
+    "templateVersion": 1,
+    "audience": "Người Việt mới bắt đầu học tiếng Trung",
+    "prerequisites": "Đã học bài 1–5 của khoá HSK 1.",
+    "difficulty": "beginner",
+    "step": 0,
+    "generatedSlides": {}
+  }
+}

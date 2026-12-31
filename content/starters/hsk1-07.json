@@ -1,0 +1,1286 @@
+{
+  "title": "Bài 7 – Ở trường",
+  "order": 7,
+  "content": {
+    "schemaVersion": 2,
+    "context": {
+      "subject": "chinese",
+      "languageTag": "zh-Hans",
+      "instructionLanguageTag": "vi-VN",
+      "locale": "zh-CN"
+    },
+    "objectives": [
+      "Nói mình biết hoặc không biết làm gì với 会",
+      "Nói mình đi đâu, để làm gì với 去",
+      "Nói việc mình làm và không làm, đặt đúng chỗ của 不",
+      "Hỏi và trả lời về giờ vào học, giờ tan học"
+    ],
+    "vocab": [
+      {
+        "id": "h07-v01",
+        "text": "学校",
+        "reading": "xuéxiào",
+        "meaning": "trường học",
+        "examples": [
+          {
+            "text": "这是我们的学校。",
+            "reading": "Zhè shì wǒmen de xuéxiào.",
+            "meaning": "Đây là trường của chúng tôi."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h07-v02",
+        "text": "课",
+        "reading": "kè",
+        "meaning": "tiết học, buổi học, môn học",
+        "examples": [
+          {
+            "text": "今天下午我有课。",
+            "reading": "Jīntiān xiàwǔ wǒ yǒu kè.",
+            "meaning": "Chiều nay tôi có tiết học."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h07-v03",
+        "text": "小学",
+        "reading": "xiǎoxué",
+        "meaning": "trường tiểu học",
+        "examples": [
+          {
+            "text": "那是我儿子的小学。",
+            "reading": "Nà shì wǒ érzi de xiǎoxué.",
+            "meaning": "Kia là trường tiểu học của con trai tôi."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h07-v04",
+        "text": "小学生",
+        "reading": "xiǎoxuéshēng",
+        "meaning": "học sinh tiểu học",
+        "examples": [
+          {
+            "text": "我妹妹是小学生。",
+            "reading": "Wǒ mèimei shì xiǎoxuéshēng.",
+            "meaning": "Em gái tôi là học sinh tiểu học."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h07-v05",
+        "text": "中学",
+        "reading": "zhōngxué",
+        "meaning": "trường trung học (cả cấp 2 và cấp 3)",
+        "examples": [
+          {
+            "text": "我姐姐是中学老师。",
+            "reading": "Wǒ jiějie shì zhōngxué lǎoshī.",
+            "meaning": "Chị gái tôi là giáo viên trung học."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h07-v06",
+        "text": "中学生",
+        "reading": "zhōngxuéshēng",
+        "meaning": "học sinh trung học (cấp 2, cấp 3)",
+        "examples": [
+          {
+            "text": "他们都是中学生。",
+            "reading": "Tāmen dōu shì zhōngxuéshēng.",
+            "meaning": "Các bạn ấy đều là học sinh trung học."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h07-v07",
+        "text": "大学",
+        "reading": "dàxué",
+        "meaning": "trường đại học",
+        "examples": [
+          {
+            "text": "这是河内大学。",
+            "reading": "Zhè shì Hénèi Dàxué.",
+            "meaning": "Đây là Trường Đại học Hà Nội."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h07-v08",
+        "text": "大学生",
+        "reading": "dàxuéshēng",
+        "meaning": "sinh viên đại học",
+        "examples": [
+          {
+            "text": "你是大学生吗？",
+            "reading": "Nǐ shì dàxuéshēng ma?",
+            "meaning": "Bạn là sinh viên à?"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h07-v09",
+        "text": "学",
+        "reading": "xué",
+        "meaning": "học (một môn, một kỹ năng)",
+        "examples": [
+          {
+            "text": "你学什么？",
+            "reading": "Nǐ xué shénme?",
+            "meaning": "Bạn học gì?"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h07-v10",
+        "text": "学习",
+        "reading": "xuéxí",
+        "meaning": "học, học tập; học bài",
+        "examples": [
+          {
+            "text": "我们晚上学习。",
+            "reading": "Wǒmen wǎnshang xuéxí.",
+            "meaning": "Buổi tối chúng tôi học bài."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h07-v11",
+        "text": "去",
+        "reading": "qù",
+        "meaning": "đi, đi đến (một nơi)",
+        "examples": [
+          {
+            "text": "星期六我去北京。",
+            "reading": "Xīngqīliù wǒ qù Běijīng.",
+            "meaning": "Thứ Bảy tôi đi Bắc Kinh."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h07-v12",
+        "text": "上学",
+        "reading": "shàngxué",
+        "meaning": "đi học (đến trường học)",
+        "examples": [
+          {
+            "text": "我女儿七点上学。",
+            "reading": "Wǒ nǚ'ér qī diǎn shàngxué.",
+            "meaning": "Con gái tôi đi học lúc bảy giờ."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h07-v13",
+        "text": "上课",
+        "reading": "shàngkè",
+        "meaning": "vào học, học trên lớp",
+        "examples": [
+          {
+            "text": "我们八点上课。",
+            "reading": "Wǒmen bā diǎn shàngkè.",
+            "meaning": "Chúng tôi vào học lúc tám giờ."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h07-v14",
+        "text": "下课",
+        "reading": "xiàkè",
+        "meaning": "tan học, hết tiết",
+        "examples": [
+          {
+            "text": "你几点下课？",
+            "reading": "Nǐ jǐ diǎn xiàkè?",
+            "meaning": "Mấy giờ bạn tan học?"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h07-v15",
+        "text": "汉语",
+        "reading": "Hànyǔ",
+        "meaning": "tiếng Trung, tiếng Hán",
+        "examples": [
+          {
+            "text": "他的汉语很好。",
+            "reading": "Tā de Hànyǔ hěn hǎo.",
+            "meaning": "Tiếng Trung của anh ấy rất tốt."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h07-v16",
+        "text": "中文",
+        "reading": "Zhōngwén",
+        "meaning": "tiếng Trung (cả nói và viết)",
+        "examples": [
+          {
+            "text": "你会说中文吗？",
+            "reading": "Nǐ huì shuō Zhōngwén ma?",
+            "meaning": "Bạn biết nói tiếng Trung không?"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h07-v17",
+        "text": "汉字",
+        "reading": "Hànzì",
+        "meaning": "chữ Hán",
+        "examples": [
+          {
+            "text": "我会写二十个汉字。",
+            "reading": "Wǒ huì xiě èrshí gè Hànzì.",
+            "meaning": "Tôi biết viết hai mươi chữ Hán."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h07-v18",
+        "text": "字",
+        "reading": "zì",
+        "meaning": "chữ",
+        "examples": [
+          {
+            "text": "这是什么字？",
+            "reading": "Zhè shì shénme zì?",
+            "meaning": "Đây là chữ gì?"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h07-v19",
+        "text": "说",
+        "reading": "shuō",
+        "meaning": "nói",
+        "examples": [
+          {
+            "text": "他们说汉语。",
+            "reading": "Tāmen shuō Hànyǔ.",
+            "meaning": "Họ nói tiếng Trung."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h07-v20",
+        "text": "写",
+        "reading": "xiě",
+        "meaning": "viết",
+        "examples": [
+          {
+            "text": "我儿子写汉字。",
+            "reading": "Wǒ érzi xiě Hànzì.",
+            "meaning": "Con trai tôi viết chữ Hán."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h07-v21",
+        "text": "会",
+        "reading": "huì",
+        "meaning": "biết (làm gì, nhờ đã học)",
+        "examples": [
+          {
+            "text": "我会说汉语。",
+            "reading": "Wǒ huì shuō Hànyǔ.",
+            "meaning": "Tôi biết nói tiếng Trung."
+          },
+          {
+            "text": "我不会写汉字。",
+            "reading": "Wǒ bú huì xiě Hànzì.",
+            "meaning": "Tôi không biết viết chữ Hán."
+          }
+        ],
+        "audio": null
+      }
+    ],
+    "grammar": [
+      {
+        "id": "h07-g1",
+        "pattern": "A 会 + động từ",
+        "meaning": "A biết làm gì (nhờ học)",
+        "explain": "会 đứng ngay trước động từ, nói về việc biết làm nhờ học, như nói một thứ tiếng hay viết chữ. Phủ định: 不会 + động từ. Câu hỏi thêm 吗 ở cuối. Trả lời ngắn: 会 hoặc 不会. 认识 là quen biết người, nhận ra chữ, không đứng trước động từ.",
+        "examples": [
+          {
+            "text": "你会说汉语吗？",
+            "reading": "Nǐ huì shuō Hànyǔ ma?",
+            "meaning": "Bạn biết nói tiếng Trung không?"
+          },
+          {
+            "text": "她不会写我的名字。",
+            "reading": "Tā bú huì xiě wǒ de míngzi.",
+            "meaning": "Cô ấy không biết viết tên của tôi."
+          },
+          {
+            "text": "我爸爸会说中文，也会写汉字。",
+            "reading": "Wǒ bàba huì shuō Zhōngwén, yě huì xiě Hànzì.",
+            "meaning": "Bố tôi biết nói tiếng Trung, cũng biết viết chữ Hán."
+          }
+        ]
+      },
+      {
+        "id": "h07-g2",
+        "pattern": "A 去 + nơi chốn (+ làm gì)",
+        "meaning": "A đi đâu (để làm gì)",
+        "explain": "Nơi chốn đứng ngay sau 去, không cần thêm từ nào. Việc sẽ làm đứng sau nơi chốn, giống tiếng Việt. Khác tiếng Việt: từ chỉ thời gian đứng trước 去, không đứng cuối câu. Phủ định: 不去.",
+        "examples": [
+          {
+            "text": "明天我不去学校。",
+            "reading": "Míngtiān wǒ bú qù xuéxiào.",
+            "meaning": "Ngày mai tôi không đến trường."
+          },
+          {
+            "text": "李月去北京学习。",
+            "reading": "Lǐ Yuè qù Běijīng xuéxí.",
+            "meaning": "Lý Nguyệt đi Bắc Kinh học."
+          },
+          {
+            "text": "我们去王明家吃晚饭。",
+            "reading": "Wǒmen qù Wáng Míng jiā chī wǎnfàn.",
+            "meaning": "Chúng tôi đến nhà Vương Minh ăn tối."
+          }
+        ]
+      },
+      {
+        "id": "h07-g3",
+        "pattern": "A (不) + động từ + tân ngữ",
+        "meaning": "A (không) làm gì",
+        "explain": "Trật tự giống tiếng Việt: người + động từ + vật. 不 đứng ngay trước động từ, dùng khi nói thói quen hoặc việc không định làm. Không đặt 不 sau động từ. Riêng 有 không đi với 不, phải nói 没有.",
+        "examples": [
+          {
+            "text": "我们学习汉语。",
+            "reading": "Wǒmen xuéxí Hànyǔ.",
+            "meaning": "Chúng tôi học tiếng Trung."
+          },
+          {
+            "text": "我哥哥不吃早饭。",
+            "reading": "Wǒ gēge bù chī zǎofàn.",
+            "meaning": "Anh trai tôi không ăn sáng."
+          },
+          {
+            "text": "你写什么？",
+            "reading": "Nǐ xiě shénme?",
+            "meaning": "Bạn viết gì thế?"
+          },
+          {
+            "text": "星期天我们不上课。",
+            "reading": "Xīngqītiān wǒmen bú shàngkè.",
+            "meaning": "Chủ nhật chúng tôi không lên lớp."
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "h07-d01",
+        "speaker": "王明",
+        "text": "兰，早上好！",
+        "reading": "Lán, zǎoshang hǎo!",
+        "meaning": "Lan, chào buổi sáng!",
+        "audio": null
+      },
+      {
+        "id": "h07-d02",
+        "speaker": "兰",
+        "text": "你好！你去学校吗？",
+        "reading": "Nǐ hǎo! Nǐ qù xuéxiào ma?",
+        "meaning": "Chào cậu! Cậu đến trường à?",
+        "audio": null
+      },
+      {
+        "id": "h07-d03",
+        "speaker": "王明",
+        "text": "对，我上午有课。你呢？",
+        "reading": "Duì, wǒ shàngwǔ yǒu kè. Nǐ ne?",
+        "meaning": "Ừ, sáng nay tớ có tiết. Còn cậu?",
+        "audio": null
+      },
+      {
+        "id": "h07-d04",
+        "speaker": "兰",
+        "text": "我也去学校。我学汉语。",
+        "reading": "Wǒ yě qù xuéxiào. Wǒ xué Hànyǔ.",
+        "meaning": "Tớ cũng đến trường. Tớ học tiếng Trung.",
+        "audio": null
+      },
+      {
+        "id": "h07-d05",
+        "speaker": "王明",
+        "text": "你会写汉字吗？",
+        "reading": "Nǐ huì xiě Hànzì ma?",
+        "meaning": "Cậu biết viết chữ Hán không?",
+        "audio": null
+      },
+      {
+        "id": "h07-d06",
+        "speaker": "兰",
+        "text": "会，我会写三十个字。",
+        "reading": "Huì, wǒ huì xiě sānshí gè zì.",
+        "meaning": "Có, tớ biết viết ba mươi chữ.",
+        "audio": null
+      },
+      {
+        "id": "h07-d07",
+        "speaker": "李月",
+        "text": "南，你今天几点下课？",
+        "reading": "Nán, nǐ jīntiān jǐ diǎn xiàkè?",
+        "meaning": "Nam, hôm nay mấy giờ cậu tan học?",
+        "audio": null
+      },
+      {
+        "id": "h07-d08",
+        "speaker": "南",
+        "text": "我四点半下课。",
+        "reading": "Wǒ sì diǎn bàn xiàkè.",
+        "meaning": "Bốn rưỡi tớ tan học.",
+        "audio": null
+      },
+      {
+        "id": "h07-d09",
+        "speaker": "李月",
+        "text": "晚上你学习吗？",
+        "reading": "Wǎnshang nǐ xuéxí ma?",
+        "meaning": "Buổi tối cậu có học bài không?",
+        "audio": null
+      },
+      {
+        "id": "h07-d10",
+        "speaker": "南",
+        "text": "不学习，我去朋友家吃饭。",
+        "reading": "Bù xuéxí, wǒ qù péngyou jiā chī fàn.",
+        "meaning": "Không, tớ đến nhà bạn ăn cơm.",
+        "audio": null
+      },
+      {
+        "id": "h07-d11",
+        "speaker": "李月",
+        "text": "你朋友也是大学生吗？",
+        "reading": "Nǐ péngyou yě shì dàxuéshēng ma?",
+        "meaning": "Bạn cậu cũng là sinh viên à?",
+        "audio": null
+      },
+      {
+        "id": "h07-d12",
+        "speaker": "南",
+        "text": "不是，他是中学老师。",
+        "reading": "Bú shì, tā shì zhōngxué lǎoshī.",
+        "meaning": "Không, anh ấy là giáo viên trung học.",
+        "audio": null
+      }
+    ],
+    "slides": [
+      {
+        "id": "g-title",
+        "type": "title",
+        "text": "Bài 7 – Ở trường"
+      },
+      {
+        "id": "g-goals",
+        "type": "note",
+        "title": "Mục tiêu buổi học",
+        "body": "Nói mình biết hoặc không biết làm gì với 会\nNói mình đi đâu, để làm gì với 去\nNói việc mình làm và không làm, đặt đúng chỗ của 不\nHỏi và trả lời về giờ vào học, giờ tan học"
+      },
+      {
+        "id": "h07-w01",
+        "type": "vocab",
+        "refs": ["h07-v01", "h07-v02"]
+      },
+      {
+        "id": "h07-w02",
+        "type": "vocab",
+        "refs": ["h07-v03", "h07-v04"]
+      },
+      {
+        "id": "h07-w03",
+        "type": "vocab",
+        "refs": ["h07-v05", "h07-v06"]
+      },
+      {
+        "id": "h07-w04",
+        "type": "vocab",
+        "refs": ["h07-v07", "h07-v08"]
+      },
+      {
+        "id": "h07-w05",
+        "type": "vocab",
+        "refs": ["h07-v09", "h07-v10"]
+      },
+      {
+        "id": "h07-w06",
+        "type": "vocab",
+        "refs": ["h07-v11", "h07-v12"]
+      },
+      {
+        "id": "h07-w07",
+        "type": "vocab",
+        "refs": ["h07-v13", "h07-v14"]
+      },
+      {
+        "id": "h07-w08",
+        "type": "vocab",
+        "refs": ["h07-v15", "h07-v16"]
+      },
+      {
+        "id": "h07-w09",
+        "type": "vocab",
+        "refs": ["h07-v17", "h07-v18"]
+      },
+      {
+        "id": "h07-w10",
+        "type": "vocab",
+        "refs": ["h07-v19", "h07-v20"]
+      },
+      {
+        "id": "h07-w11",
+        "type": "vocab",
+        "refs": ["h07-v21"]
+      },
+      {
+        "id": "h07-n1",
+        "type": "note",
+        "title": "Từ quen mà khác một chút",
+        "body": "学生 dùng cho cả học sinh và sinh viên.\nMuốn nói rõ: 小学生, 中学生, 大学生.\n中学 gồm cả cấp 2 và cấp 3.\n汉语 và 中文 đều là tiếng Trung. Khi nói “học tiếng Trung”, dùng từ nào cũng được."
+      },
+      {
+        "id": "g-grammar-h07-g1",
+        "type": "grammar",
+        "ref": "h07-g1"
+      },
+      {
+        "id": "g-grammar-h07-g2",
+        "type": "grammar",
+        "ref": "h07-g2"
+      },
+      {
+        "id": "g-grammar-h07-g3",
+        "type": "grammar",
+        "ref": "h07-g3"
+      },
+      {
+        "id": "h07-n2",
+        "type": "note",
+        "title": "上学, 上课 hay 去学校?",
+        "body": "上学: đi học, nói về việc đến trường của học sinh.\n上课: vào học, học trên lớp.\n去学校: đi đến trường, không nhất thiết để học.\nBa cụm này đã đủ nghĩa. Không nói 上课汉语 mà nói 学汉语."
+      },
+      {
+        "id": "g-dialogue-h07-d01",
+        "type": "dialogue",
+        "refs": ["h07-d01", "h07-d02", "h07-d03"]
+      },
+      {
+        "id": "g-dialogue-h07-d04",
+        "type": "dialogue",
+        "refs": ["h07-d04", "h07-d05", "h07-d06"]
+      },
+      {
+        "id": "g-dialogue-h07-d07",
+        "type": "dialogue",
+        "refs": ["h07-d07", "h07-d08", "h07-d09"]
+      },
+      {
+        "id": "g-dialogue-h07-d10",
+        "type": "dialogue",
+        "refs": ["h07-d10", "h07-d11", "h07-d12"]
+      },
+      {
+        "id": "g-quiz-h07-q01",
+        "type": "quiz",
+        "ref": "h07-q01"
+      },
+      {
+        "id": "g-quiz-h07-q02",
+        "type": "quiz",
+        "ref": "h07-q02"
+      },
+      {
+        "id": "g-quiz-h07-q06",
+        "type": "quiz",
+        "ref": "h07-q06"
+      },
+      {
+        "id": "g-quiz-h07-q07",
+        "type": "quiz",
+        "ref": "h07-q07"
+      },
+      {
+        "id": "g-quiz-h07-q11",
+        "type": "quiz",
+        "ref": "h07-q11"
+      },
+      {
+        "id": "g-quiz-h07-q12",
+        "type": "quiz",
+        "ref": "h07-q12"
+      },
+      {
+        "id": "g-quiz-h07-q13",
+        "type": "quiz",
+        "ref": "h07-q13"
+      },
+      {
+        "id": "g-quiz-h07-q21",
+        "type": "quiz",
+        "ref": "h07-q21"
+      },
+      {
+        "id": "g-homework",
+        "type": "note",
+        "title": "Luyện thêm sau buổi học",
+        "body": "Ôn lại từ và mẫu câu hôm nay, rồi làm bài tập giáo viên giao trong lớp."
+      }
+    ],
+    "questions": [
+      {
+        "id": "h07-q01",
+        "prompt": "Từ nào nghĩa là “tan học”?",
+        "explain": "下课 là tan học, hết tiết. 上课 ngược lại: vào học. 上学 là đi học, 下午 là buổi chiều.",
+        "points": 1,
+        "tags": ["hsk1-07", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["上课", "上学", "下课", "下午"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h07-q02",
+        "prompt": "“中学生” nghĩa là gì?",
+        "explain": "中学 là trường trung học, 中学生 là người học ở đó: học sinh trung học. Sinh viên đại học là 大学生, học sinh tiểu học là 小学生.",
+        "points": 1,
+        "tags": ["hsk1-07", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": [
+          "học sinh trung học",
+          "sinh viên đại học",
+          "học sinh tiểu học",
+          "giáo viên trung học"
+        ],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h07-q03",
+        "prompt": "我妹妹九岁，她是____。",
+        "explain": "Em gái tôi chín tuổi, em là học sinh tiểu học: 小学生. 小学 chỉ là tên loại trường, không chỉ người.",
+        "points": 1,
+        "tags": ["hsk1-07", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["大学生", "小学", "小学老师", "小学生"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h07-q04",
+        "prompt": "Từ nào nghĩa là “viết”?",
+        "explain": "写 là viết. 说 là nói, 学 là học, 会 là biết làm gì.",
+        "points": 1,
+        "tags": ["hsk1-07", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["说", "写", "学", "会"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h07-q05",
+        "prompt": "“汉字” nghĩa là gì?",
+        "explain": "字 là chữ, 汉字 là chữ Hán. Tiếng Trung là 汉语 hoặc 中文.",
+        "points": 1,
+        "tags": ["hsk1-07", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["chữ Hán", "tiếng Trung", "người Trung Quốc", "tên tiếng Trung"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h07-q06",
+        "prompt": "Pinyin đúng của từ 学校 là gì?",
+        "explain": "学校 đọc là xuéxiào: thanh 2 rồi thanh 4. Vần của 学 là üe (viết xue), không phải ie.",
+        "points": 1,
+        "tags": ["hsk1-07", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["xuéxiāo", "xuéxiào", "xiéxiào", "xuéshào"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h07-q07",
+        "prompt": "Pinyin đúng của từ 汉语 là gì?",
+        "explain": "汉语 đọc là Hànyǔ: thanh 4 rồi thanh 3. Đọc Hányǔ (thanh 2) sẽ thành tiếng Hàn Quốc.",
+        "points": 1,
+        "tags": ["hsk1-07", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["Hányǔ", "Hànyù", "Hànnǔ", "Hànyǔ"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h07-q08",
+        "prompt": "Pinyin đúng của từ 去 là gì?",
+        "explain": "去 đọc là qù, âm đầu q bật hơi, thanh 4. Chữ u sau q đọc là ü. Âm j không bật hơi, còn qǔ sai thanh.",
+        "points": 1,
+        "tags": ["hsk1-07", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["chù", "jù", "qù", "qǔ"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h07-q09",
+        "prompt": "Gõ pinyin có dấu của từ 写 (viết).",
+        "explain": "写 đọc là xiě, thanh 3. Dấu thanh đặt trên chữ e.",
+        "points": 1,
+        "tags": ["hsk1-07", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "fill",
+        "inputMode": "pinyin",
+        "kanjiStrict": false,
+        "answer": ["xiě"]
+      },
+      {
+        "id": "h07-q10",
+        "prompt": "Gõ pinyin có dấu của từ 上课 (vào học).",
+        "explain": "上课 đọc là shàngkè, cả hai âm đều thanh 4. Âm đầu là sh, không phải s.",
+        "points": 1,
+        "tags": ["hsk1-07", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "fill",
+        "inputMode": "pinyin",
+        "kanjiStrict": false,
+        "answer": ["shàngkè", "shàng kè"]
+      },
+      {
+        "id": "h07-q11",
+        "prompt": "“你姐姐会说中文吗？” “她____，我哥哥会。”",
+        "explain": "Câu hỏi dùng 会 thì trả lời 会 hoặc 不会: Chị ấy không biết, anh trai tôi biết. 不是 trả lời câu hỏi dùng 是, 没有 trả lời câu hỏi dùng 有.",
+        "points": 1,
+        "tags": ["hsk1-07", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["不会", "不是", "没有", "不叫"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h07-q12",
+        "prompt": "我弟弟四岁，他____汉字。",
+        "explain": "Em trai tôi bốn tuổi, em không biết viết chữ Hán. Trật tự là 不 + 会 + động từ. 会 không phủ định bằng 没有.",
+        "points": 1,
+        "tags": ["hsk1-07", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["会不写", "不写会", "不会写", "没有会写"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h07-q13",
+        "prompt": "李月____。",
+        "explain": "Sáng mai Lý Nguyệt đến trường học bài. Thời gian đứng trước 去, nơi chốn đứng ngay sau 去, rồi mới đến việc làm. Đặt thời gian ở cuối câu là theo thói quen tiếng Việt.",
+        "points": 1,
+        "tags": ["hsk1-07", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": [
+          "去学校学习明天上午",
+          "明天上午去学校学习",
+          "去学习学校明天上午",
+          "明天上午学习去学校"
+        ],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h07-q14",
+        "prompt": "晚上王明____朋友家吃饭。",
+        "explain": "Buổi tối Vương Minh đến nhà bạn ăn cơm: 去 + nơi chốn + làm gì. 上学 đã đủ nghĩa “đi học”, không đi với nơi chốn phía sau.",
+        "points": 1,
+        "tags": ["hsk1-07", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["是", "有", "上学", "去"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h07-q15",
+        "prompt": "明天是星期天，我们____。",
+        "explain": "Mai là Chủ nhật, chúng tôi không lên lớp. 不 đứng trước động từ, không đứng sau. 有 phải phủ định bằng 没有 nên 不有课 sai.",
+        "points": 1,
+        "tags": ["hsk1-07", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["上课不", "不有课", "不上课", "不是课"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h07-q16",
+        "prompt": "Sắp xếp thành câu: “Anh trai tôi đi Bắc Kinh học tiếng Trung.”",
+        "explain": "我哥哥去北京学汉语。 Trật tự: người + 去 + nơi chốn + việc làm.",
+        "points": 1,
+        "tags": ["hsk1-07", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-mkzcj9",
+            "text": "我哥哥"
+          },
+          {
+            "id": "p-3sh6rp",
+            "text": "去"
+          },
+          {
+            "id": "p-9nb95s",
+            "text": "北京"
+          },
+          {
+            "id": "p-6ahnp2",
+            "text": "学汉语。"
+          }
+        ],
+        "answer": ["p-mkzcj9", "p-3sh6rp", "p-9nb95s", "p-6ahnp2"]
+      },
+      {
+        "id": "h07-q17",
+        "prompt": "Sắp xếp thành câu: “Mẹ bạn có biết nói tiếng Trung không?”",
+        "explain": "你妈妈会说汉语吗？ 会 đứng trước động từ 说, 吗 đứng cuối câu.",
+        "points": 1,
+        "tags": ["hsk1-07", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-uwvr36",
+            "text": "你妈妈"
+          },
+          {
+            "id": "p-w483vf",
+            "text": "会"
+          },
+          {
+            "id": "p-7pvyg3",
+            "text": "说汉语"
+          },
+          {
+            "id": "p-ckff7g",
+            "text": "吗？"
+          }
+        ],
+        "answer": ["p-uwvr36", "p-w483vf", "p-7pvyg3", "p-ckff7g"]
+      },
+      {
+        "id": "h07-q18",
+        "prompt": "Sắp xếp thành câu: “Chiều nay tất cả chúng tôi đều không có tiết học.”",
+        "explain": "今天下午我们都没有课。 都 đứng sau người và trước 没有.",
+        "points": 1,
+        "tags": ["hsk1-07", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-ryf4qc",
+            "text": "今天下午我们"
+          },
+          {
+            "id": "p-u9jzdb",
+            "text": "都"
+          },
+          {
+            "id": "p-3rv8jz",
+            "text": "没有课。"
+          }
+        ],
+        "answer": ["p-ryf4qc", "p-u9jzdb", "p-3rv8jz"]
+      },
+      {
+        "id": "h07-q19",
+        "prompt": "Nối từ với nghĩa.",
+        "explain": "学校 là trường học, 去 là đi, 说 là nói, 学习 là học tập, 会 là biết làm một việc nhờ đã học.",
+        "points": 1,
+        "tags": ["hsk1-07", "hsk:match"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "match",
+        "left": ["学校", "去", "说", "学习", "会"],
+        "right": ["nói", "biết (làm gì)", "đi", "trường học", "học tập"],
+        "answer": [
+          [0, 3],
+          [1, 2],
+          [2, 0],
+          [3, 4],
+          [4, 1]
+        ]
+      },
+      {
+        "id": "h07-q20",
+        "prompt": "Nối câu hỏi với câu trả lời.",
+        "explain": "几点 hỏi giờ, 什么 hỏi cái gì, 谁 hỏi ai. Câu hỏi có 是 trả lời bằng 不是, câu hỏi có 有 trả lời bằng 没有.",
+        "points": 1,
+        "tags": ["hsk1-07", "hsk:match"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "match",
+        "left": ["你几点下课？", "你是大学生吗？", "你学什么？", "谁去学校？", "你今天有课吗？"],
+        "right": ["没有。", "王明去。", "我学汉语。", "四点半。", "不是，我是中学生。"],
+        "answer": [
+          [0, 3],
+          [1, 4],
+          [2, 2],
+          [3, 1],
+          [4, 0]
+        ]
+      },
+      {
+        "id": "h07-q21",
+        "prompt": "Một người bạn mới quen hỏi: “你们几点上课？” Bạn đáp thế nào?",
+        "explain": "几点上课 hỏi mấy giờ vào học, nên đáp: Chúng tôi vào học lúc tám giờ. Câu có 下课 nói giờ tan học, câu có 星期一 nói thứ chứ không nói giờ.",
+        "points": 1,
+        "tags": ["hsk1-07", "hsk:reply"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["我们五点下课。", "我们八点上课。", "我们星期一上课。", "我们学汉语。"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h07-q22",
+        "prompt": "Lan hỏi: “明天你去学校吗？” Bạn đáp thế nào?",
+        "explain": "Câu hỏi dùng 去 nên trả lời 去 hoặc 不去: Không đi, mai tôi không có tiết. Các câu còn lại trả lời cho câu hỏi khác.",
+        "points": 1,
+        "tags": ["hsk1-07", "hsk:reply"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": [
+          "不去，明天我没有课。",
+          "对，这是我的学校。",
+          "有，明天是星期一。",
+          "会，我会写汉字。"
+        ],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h07-q23",
+        "passage": "大家好！我叫阮南，今年十九岁，是大学生。我学习汉语。我会说汉语，不会写汉字。我妹妹是中学生，她不学汉语。",
+        "prompt": "Câu nào đúng về Nam?",
+        "explain": "Bài viết 我会说汉语: tôi biết nói tiếng Trung. Nam là sinh viên (大学生), không biết viết chữ Hán (不会写汉字), còn em gái không học tiếng Trung (她不学汉语).",
+        "points": 1,
+        "tags": ["hsk1-07", "hsk:reading"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": [
+          "Nam là học sinh trung học.",
+          "Nam biết viết chữ Hán.",
+          "Em gái Nam cũng học tiếng Trung.",
+          "Nam biết nói tiếng Trung."
+        ],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h07-q24",
+        "passage": "李月，你好！今天我八点上课，十一点半下课。下午我没有课，我去学校学习。晚上我去朋友家吃饭。你呢？兰",
+        "prompt": "Buổi chiều Lan làm gì?",
+        "explain": "下午我没有课，我去学校学习: chiều không có tiết nhưng Lan vẫn đến trường học bài. Đến nhà bạn ăn cơm là buổi tối, lên lớp là buổi sáng.",
+        "points": 1,
+        "tags": ["hsk1-07", "hsk:reading"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": [
+          "Đến trường học bài",
+          "Đến nhà bạn ăn cơm",
+          "Lên lớp đến mười một rưỡi",
+          "Đến nhà Lý Nguyệt"
+        ],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h07-q25",
+        "prompt": "“上学” nghĩa là gì?",
+        "explain": "上学 là đi học, đến trường học. Tan học là 下课, trường học là 学校, học sinh là 学生.",
+        "points": 1,
+        "tags": ["hsk1-07", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["tan học", "đi học", "trường học", "học sinh"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h07-q26",
+        "prompt": "Từ nào nghĩa là “nói”?",
+        "explain": "说 là nói. 叫 là tên là, gọi là. 写 là viết, 会 là biết làm gì.",
+        "points": 1,
+        "tags": ["hsk1-07", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["写", "会", "叫", "说"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h07-q27",
+        "prompt": "我妈妈的学生都是六岁和七岁的孩子。她是____老师。",
+        "explain": "Học sinh của mẹ tôi đều sáu, bảy tuổi, nên mẹ là giáo viên tiểu học: 小学老师. 中学 và 大学 dành cho học sinh lớn hơn.",
+        "points": 1,
+        "tags": ["hsk1-07", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["小学", "中学", "大学", "学生"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h07-q28",
+        "prompt": "Pinyin đúng của từ 说 là gì?",
+        "explain": "说 đọc là shuō: âm đầu sh uốn lưỡi, vần uo, thanh 1. shōu là vần ou, khác vần uo.",
+        "points": 1,
+        "tags": ["hsk1-07", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["suō", "shuò", "shuō", "shōu"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h07-q29",
+        "prompt": "Pinyin đúng của từ 中文 là gì?",
+        "explain": "中文 đọc là Zhōngwén: thanh 1 rồi thanh 2. Âm đầu zh uốn lưỡi và không bật hơi, khác z và ch.",
+        "points": 1,
+        "tags": ["hsk1-07", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["Zōngwén", "Zhōngwén", "Zhōngwèn", "Chōngwén"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h07-q30",
+        "prompt": "“谁会写你的名字？” “王老师____。”",
+        "explain": "Câu hỏi: Ai biết viết tên bạn? Trả lời ngắn lặp lại 会: Thầy Vương biết. Không thay 会 bằng 是 hay 有.",
+        "points": 1,
+        "tags": ["hsk1-07", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["是", "有", "叫", "会"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h07-q31",
+        "prompt": "明年我姐姐____。",
+        "explain": "Sang năm chị tôi đi Trung Quốc học tiếng Trung. Nơi chốn 中国 đứng ngay sau 去, việc làm 学汉语 đứng sau nơi chốn.",
+        "points": 1,
+        "tags": ["hsk1-07", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["去中国学汉语", "学汉语中国去", "去学汉语中国", "去汉语学中国"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h07-q32",
+        "prompt": "今天的课，我们说汉语，____。",
+        "explain": "Tiết hôm nay chúng tôi nói tiếng Trung, không viết chữ Hán. 不 đứng ngay trước động từ 写, rồi mới đến 汉字.",
+        "points": 1,
+        "tags": ["hsk1-07", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["写不汉字", "写汉字不", "不写汉字", "不汉字写"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h07-q33",
+        "prompt": "晚上七点，他们____。",
+        "explain": "Bảy giờ tối họ học tiếng Trung: động từ 学习 + tân ngữ 汉语. 很 đi với tính từ, không đứng trước 学习.",
+        "points": 1,
+        "tags": ["hsk1-07", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["汉语学习", "学习汉语", "很学习汉语", "学习是汉语"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h07-q34",
+        "prompt": "Sắp xếp thành câu: “Con gái tôi không biết viết tên của thầy Vương.”",
+        "explain": "我女儿不会写王老师的名字。 不 đứng trước 会, 会 đứng trước động từ.",
+        "points": 1,
+        "tags": ["hsk1-07", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-7m3r7r",
+            "text": "我女儿"
+          },
+          {
+            "id": "p-y83jqx",
+            "text": "不"
+          },
+          {
+            "id": "p-feb3cb",
+            "text": "会"
+          },
+          {
+            "id": "p-s6x86s",
+            "text": "写王老师的名字。"
+          }
+        ],
+        "answer": ["p-7m3r7r", "p-y83jqx", "p-feb3cb", "p-s6x86s"]
+      },
+      {
+        "id": "h07-q35",
+        "prompt": "Sắp xếp thành câu: “Ai đến nhà cô Lý ăn tối?”",
+        "explain": "谁去李老师家吃晚饭？ 谁 đứng đầu vì hỏi về người làm, sau đó là 去 + nơi chốn + việc làm.",
+        "points": 1,
+        "tags": ["hsk1-07", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-q9wvfw",
+            "text": "谁"
+          },
+          {
+            "id": "p-wqd89j",
+            "text": "去李老师家"
+          },
+          {
+            "id": "p-jfkjkg",
+            "text": "吃晚饭？"
+          }
+        ],
+        "answer": ["p-q9wvfw", "p-wqd89j", "p-jfkjkg"]
+      },
+      {
+        "id": "h07-q36",
+        "prompt": "Sắp xếp thành câu: “Chị gái tôi cũng biết viết chữ Hán.”",
+        "explain": "我姐姐也会写汉字。 也 đứng sau người và trước 会.",
+        "points": 1,
+        "tags": ["hsk1-07", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-gnebye",
+            "text": "我姐姐"
+          },
+          {
+            "id": "p-tvmr6m",
+            "text": "也"
+          },
+          {
+            "id": "p-9haa5z",
+            "text": "会"
+          },
+          {
+            "id": "p-xshzf9",
+            "text": "写汉字。"
+          }
+        ],
+        "answer": ["p-gnebye", "p-tvmr6m", "p-9haa5z", "p-xshzf9"]
+      },
+      {
+        "id": "h07-q37",
+        "prompt": "Nối từ với pinyin.",
+        "explain": "学 luôn đọc xué: 小学 xiǎoxué, 学习 xuéxí, 上学 shàngxué. 下课 đọc xiàkè, 汉字 đọc Hànzì.",
+        "points": 1,
+        "tags": ["hsk1-07", "hsk:match"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "match",
+        "left": ["小学", "学习", "下课", "上学", "汉字"],
+        "right": ["xuéxí", "xiàkè", "shàngxué", "Hànzì", "xiǎoxué"],
+        "answer": [
+          [0, 4],
+          [1, 0],
+          [2, 1],
+          [3, 2],
+          [4, 3]
+        ]
+      },
+      {
+        "id": "h07-q38",
+        "prompt": "Một người bạn khen: “你的汉语很好！” Bạn đáp thế nào?",
+        "explain": "Được khen thì cảm ơn: 谢谢！ 不客气 đáp lại lời cảm ơn, 没关系 đáp lại lời xin lỗi, 对不起 là xin lỗi.",
+        "points": 1,
+        "tags": ["hsk1-07", "hsk:reply"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["谢谢！", "没关系！", "不客气！", "对不起！"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h07-q39",
+        "passage": "同学们好！明天上午我们八点半上课，十点下课。我们写汉字，也说汉语。明天下午没有课。王老师",
+        "prompt": "Buổi học ngày mai dài bao lâu?",
+        "explain": "八点半上课，十点下课: vào học 8 giờ 30, tan học 10 giờ, tức là một tiếng rưỡi. Nếu bỏ sót 半 bạn sẽ tính nhầm thành hai tiếng.",
+        "points": 1,
+        "tags": ["hsk1-07", "hsk:reading"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["Một tiếng", "Hai tiếng", "Hai tiếng rưỡi", "Một tiếng rưỡi"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h07-q40",
+        "passage": "李月：南，星期六你有课吗？南：没有，我去朋友家。李月：你们学习吗？南：不学习。我们吃饭，说汉语。我朋友是中国人。",
+        "prompt": "Thứ Bảy Nam làm gì?",
+        "explain": "Nam đến nhà bạn (去朋友家), hai người không học bài (不学习) mà ăn cơm và nói tiếng Trung (我们吃饭，说汉语).",
+        "points": 1,
+        "tags": ["hsk1-07", "hsk:reading"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": [
+          "Đến trường học tiếng Trung",
+          "Đến nhà bạn học bài",
+          "Đến nhà bạn ăn cơm và nói tiếng Trung",
+          "Đến nhà bạn viết chữ Hán"
+        ],
+        "multiple": false,
+        "answer": [2]
+      }
+    ]
+  },
+  "authoring": {
+    "templateId": "vocabulary",
+    "templateVersion": 1,
+    "audience": "Người Việt mới bắt đầu học tiếng Trung",
+    "prerequisites": "Đã học bài 1–6 của khoá HSK 1.",
+    "difficulty": "beginner",
+    "step": 0,
+    "generatedSlides": {}
+  }
+}

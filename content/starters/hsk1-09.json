@@ -1,0 +1,1311 @@
+{
+  "title": "Bài 9 – Ăn gì, uống gì?",
+  "order": 9,
+  "content": {
+    "schemaVersion": 2,
+    "context": {
+      "subject": "chinese",
+      "languageTag": "zh-Hans",
+      "instructionLanguageTag": "vi-VN",
+      "locale": "zh-CN"
+    },
+    "objectives": [
+      "Nói mình muốn ăn gì, uống gì với 想 và 要",
+      "Nói mình thích hoặc không thích gì với 喜欢",
+      "Xin một thứ lịch sự với 请给我…",
+      "Mời khách uống trà, ăn hoa quả"
+    ],
+    "vocab": [
+      {
+        "id": "h09-v01",
+        "text": "喝",
+        "reading": "hē",
+        "meaning": "uống",
+        "examples": [
+          {
+            "text": "你喝什么？",
+            "reading": "Nǐ hē shénme?",
+            "meaning": "Bạn uống gì?"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h09-v02",
+        "text": "水",
+        "reading": "shuǐ",
+        "meaning": "nước",
+        "examples": [
+          {
+            "text": "我喝水，谢谢！",
+            "reading": "Wǒ hē shuǐ, xièxie!",
+            "meaning": "Tôi uống nước, cảm ơn!"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h09-v03",
+        "text": "茶",
+        "reading": "chá",
+        "meaning": "trà, chè",
+        "examples": [
+          {
+            "text": "我爸爸喜欢喝茶。",
+            "reading": "Wǒ bàba xǐhuan hē chá.",
+            "meaning": "Bố tôi thích uống trà."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h09-v04",
+        "text": "牛奶",
+        "reading": "niúnǎi",
+        "meaning": "sữa bò, sữa",
+        "examples": [
+          {
+            "text": "孩子们早上喝牛奶。",
+            "reading": "Háizimen zǎoshang hē niúnǎi.",
+            "meaning": "Buổi sáng bọn trẻ uống sữa."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h09-v05",
+        "text": "米饭",
+        "reading": "mǐfàn",
+        "meaning": "cơm trắng",
+        "examples": [
+          {
+            "text": "中午我吃米饭。",
+            "reading": "Zhōngwǔ wǒ chī mǐfàn.",
+            "meaning": "Buổi trưa tôi ăn cơm."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h09-v06",
+        "text": "面条儿",
+        "reading": "miàntiáor",
+        "meaning": "mì sợi",
+        "examples": [
+          {
+            "text": "妈妈的面条儿很好吃。",
+            "reading": "Māma de miàntiáor hěn hǎochī.",
+            "meaning": "Mì của mẹ rất ngon."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h09-v07",
+        "text": "面包",
+        "reading": "miànbāo",
+        "meaning": "bánh mì",
+        "examples": [
+          {
+            "text": "我早饭吃面包。",
+            "reading": "Wǒ zǎofàn chī miànbāo.",
+            "meaning": "Bữa sáng tôi ăn bánh mì."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h09-v08",
+        "text": "鸡蛋",
+        "reading": "jīdàn",
+        "meaning": "trứng gà",
+        "examples": [
+          {
+            "text": "桌子上有三个鸡蛋。",
+            "reading": "Zhuōzi shang yǒu sān gè jīdàn.",
+            "meaning": "Trên bàn có ba quả trứng gà."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h09-v09",
+        "text": "包子",
+        "reading": "bāozi",
+        "meaning": "bánh bao (có nhân)",
+        "examples": [
+          {
+            "text": "我要两个包子。",
+            "reading": "Wǒ yào liǎng gè bāozi.",
+            "meaning": "Tôi lấy hai cái bánh bao."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h09-v10",
+        "text": "饺子",
+        "reading": "jiǎozi",
+        "meaning": "sủi cảo",
+        "examples": [
+          {
+            "text": "今天晚上我们吃饺子。",
+            "reading": "Jīntiān wǎnshang wǒmen chī jiǎozi.",
+            "meaning": "Tối nay chúng tôi ăn sủi cảo."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h09-v11",
+        "text": "水果",
+        "reading": "shuǐguǒ",
+        "meaning": "hoa quả, trái cây",
+        "examples": [
+          {
+            "text": "你喜欢吃什么水果？",
+            "reading": "Nǐ xǐhuan chī shénme shuǐguǒ?",
+            "meaning": "Bạn thích ăn hoa quả gì?"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h09-v12",
+        "text": "苹果",
+        "reading": "píngguǒ",
+        "meaning": "quả táo",
+        "examples": [
+          {
+            "text": "请给我一个苹果。",
+            "reading": "Qǐng gěi wǒ yí gè píngguǒ.",
+            "meaning": "Cho tôi một quả táo."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h09-v13",
+        "text": "菜",
+        "reading": "cài",
+        "meaning": "món ăn; rau",
+        "examples": [
+          {
+            "text": "我很喜欢吃中国菜。",
+            "reading": "Wǒ hěn xǐhuan chī Zhōngguó cài.",
+            "meaning": "Tôi rất thích ăn món Trung Quốc."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h09-v14",
+        "text": "好吃",
+        "reading": "hǎochī",
+        "meaning": "ngon (đồ ăn)",
+        "examples": [
+          {
+            "text": "你家的菜很好吃！",
+            "reading": "Nǐ jiā de cài hěn hǎochī!",
+            "meaning": "Món ăn nhà bạn rất ngon!"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h09-v15",
+        "text": "喜欢",
+        "reading": "xǐhuan",
+        "meaning": "thích",
+        "examples": [
+          {
+            "text": "我喜欢北京。",
+            "reading": "Wǒ xǐhuan Běijīng.",
+            "meaning": "Tôi thích Bắc Kinh."
+          },
+          {
+            "text": "我妹妹喜欢看书。",
+            "reading": "Wǒ mèimei xǐhuan kàn shū.",
+            "meaning": "Em gái tôi thích đọc sách."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h09-v16",
+        "text": "想",
+        "reading": "xiǎng",
+        "meaning": "muốn (làm gì); nhớ (ai); nghĩ",
+        "examples": [
+          {
+            "text": "我想学汉语。",
+            "reading": "Wǒ xiǎng xué Hànyǔ.",
+            "meaning": "Tôi muốn học tiếng Trung."
+          },
+          {
+            "text": "我很想妈妈。",
+            "reading": "Wǒ hěn xiǎng māma.",
+            "meaning": "Tôi rất nhớ mẹ."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h09-v17",
+        "text": "要",
+        "reading": "yào",
+        "meaning": "cần, muốn có, lấy (khi gọi món, mua đồ)",
+        "examples": [
+          {
+            "text": "你要什么？",
+            "reading": "Nǐ yào shénme?",
+            "meaning": "Bạn lấy gì?"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h09-v18",
+        "text": "一些",
+        "reading": "yìxiē",
+        "meaning": "một ít, một số",
+        "examples": [
+          {
+            "text": "桌子上有一些水果。",
+            "reading": "Zhuōzi shang yǒu yìxiē shuǐguǒ.",
+            "meaning": "Trên bàn có một ít hoa quả."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h09-v19",
+        "text": "请",
+        "reading": "qǐng",
+        "meaning": "xin mời (làm gì); mời, đãi (ai ăn uống)",
+        "examples": [
+          {
+            "text": "请喝茶！",
+            "reading": "Qǐng hē chá!",
+            "meaning": "Mời bạn uống trà!"
+          },
+          {
+            "text": "明天我请你吃饭。",
+            "reading": "Míngtiān wǒ qǐng nǐ chī fàn.",
+            "meaning": "Mai tôi mời bạn đi ăn."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h09-v20",
+        "text": "给",
+        "reading": "gěi",
+        "meaning": "cho, đưa cho",
+        "examples": [
+          {
+            "text": "妈妈给我一个面包。",
+            "reading": "Māma gěi wǒ yí gè miànbāo.",
+            "meaning": "Mẹ cho tôi một cái bánh mì."
+          }
+        ],
+        "audio": null
+      }
+    ],
+    "grammar": [
+      {
+        "id": "h09-g1",
+        "pattern": "想 + động từ / 要 + danh từ",
+        "meaning": "muốn làm gì / cần, lấy thứ gì",
+        "explain": "Sau 想 là việc muốn làm, sau 要 là thứ cần lấy, hay dùng khi gọi món. Phủ định: 不想 + động từ, 不要 + danh từ. Muốn uống trà thì nói 我想喝茶, không bỏ động từ 喝.",
+        "examples": [
+          {
+            "text": "你想喝什么？",
+            "reading": "Nǐ xiǎng hē shénme?",
+            "meaning": "Bạn muốn uống gì?"
+          },
+          {
+            "text": "我不想吃面条儿。",
+            "reading": "Wǒ bù xiǎng chī miàntiáor.",
+            "meaning": "Tôi không muốn ăn mì."
+          },
+          {
+            "text": "我要三个包子。",
+            "reading": "Wǒ yào sān gè bāozi.",
+            "meaning": "Tôi lấy ba cái bánh bao."
+          },
+          {
+            "text": "我不要牛奶。",
+            "reading": "Wǒ bú yào niúnǎi.",
+            "meaning": "Tôi không lấy sữa."
+          }
+        ]
+      },
+      {
+        "id": "h09-g2",
+        "pattern": "喜欢 + danh từ / động từ",
+        "meaning": "thích cái gì / thích làm gì",
+        "explain": "Sau 喜欢 là người, vật hoặc việc làm. Với đồ ăn, đồ uống, thường nói rõ 喜欢吃, 喜欢喝. Rất thích: 很喜欢. Không thích: 不喜欢, không dùng 没有.",
+        "examples": [
+          {
+            "text": "我很喜欢我们的老师。",
+            "reading": "Wǒ hěn xǐhuan wǒmen de lǎoshī.",
+            "meaning": "Tôi rất thích thầy cô của chúng tôi."
+          },
+          {
+            "text": "我姐姐喜欢吃水果。",
+            "reading": "Wǒ jiějie xǐhuan chī shuǐguǒ.",
+            "meaning": "Chị gái tôi thích ăn hoa quả."
+          },
+          {
+            "text": "他不喜欢喝牛奶。",
+            "reading": "Tā bù xǐhuan hē niúnǎi.",
+            "meaning": "Anh ấy không thích uống sữa."
+          }
+        ]
+      },
+      {
+        "id": "h09-g3",
+        "pattern": "请给我 + đồ vật",
+        "meaning": "cho tôi…, làm ơn đưa tôi…",
+        "explain": "Cách xin hoặc gọi món lịch sự. 请 đứng đầu câu, người nhận đứng ngay sau 给, rồi mới đến số lượng và đồ vật. Trật tự giống “cho tôi hai quả táo”. Có thể thay 我 bằng người khác.",
+        "examples": [
+          {
+            "text": "请给我两个苹果。",
+            "reading": "Qǐng gěi wǒ liǎng gè píngguǒ.",
+            "meaning": "Cho tôi hai quả táo."
+          },
+          {
+            "text": "请给我一本书。",
+            "reading": "Qǐng gěi wǒ yì běn shū.",
+            "meaning": "Làm ơn đưa tôi một quyển sách."
+          },
+          {
+            "text": "请给他一些水。",
+            "reading": "Qǐng gěi tā yìxiē shuǐ.",
+            "meaning": "Cho anh ấy một ít nước."
+          }
+        ]
+      },
+      {
+        "id": "h09-g4",
+        "pattern": "一些 + danh từ",
+        "meaning": "một ít…, một số…",
+        "explain": "Nói số lượng không rõ và không nhiều. Dùng được cả với thứ đếm được (sách, bạn bè) và không đếm được (nước, cơm). Đã có 一些 thì không thêm số khác hay lượng từ 个, 本.",
+        "examples": [
+          {
+            "text": "请给我一些米饭。",
+            "reading": "Qǐng gěi wǒ yìxiē mǐfàn.",
+            "meaning": "Cho tôi một ít cơm."
+          },
+          {
+            "text": "房间里有一些书。",
+            "reading": "Fángjiān li yǒu yìxiē shū.",
+            "meaning": "Trong phòng có một số sách."
+          },
+          {
+            "text": "我有一些中国朋友。",
+            "reading": "Wǒ yǒu yìxiē Zhōngguó péngyou.",
+            "meaning": "Tôi có một số người bạn Trung Quốc."
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "h09-d01",
+        "speaker": "李月",
+        "text": "兰，你想喝什么？",
+        "reading": "Lán, nǐ xiǎng hē shénme?",
+        "meaning": "Lan, cậu muốn uống gì?",
+        "audio": null
+      },
+      {
+        "id": "h09-d02",
+        "speaker": "兰",
+        "text": "我想喝茶，谢谢！",
+        "reading": "Wǒ xiǎng hē chá, xièxie!",
+        "meaning": "Tớ muốn uống trà, cảm ơn cậu!",
+        "audio": null
+      },
+      {
+        "id": "h09-d03",
+        "speaker": "李月",
+        "text": "请喝茶！这儿有苹果，很好吃。",
+        "reading": "Qǐng hē chá! Zhèr yǒu píngguǒ, hěn hǎochī.",
+        "meaning": "Mời cậu uống trà! Ở đây có táo, ngon lắm.",
+        "audio": null
+      },
+      {
+        "id": "h09-d04",
+        "speaker": "兰",
+        "text": "谢谢！我喜欢吃苹果。",
+        "reading": "Xièxie! Wǒ xǐhuan chī píngguǒ.",
+        "meaning": "Cảm ơn cậu! Tớ thích ăn táo.",
+        "audio": null
+      },
+      {
+        "id": "h09-d05",
+        "speaker": "李月",
+        "text": "晚上我们吃饺子，你想吃吗？",
+        "reading": "Wǎnshang wǒmen chī jiǎozi, nǐ xiǎng chī ma?",
+        "meaning": "Tối nay nhà tớ ăn sủi cảo, cậu có muốn ăn không?",
+        "audio": null
+      },
+      {
+        "id": "h09-d06",
+        "speaker": "兰",
+        "text": "想！我很喜欢中国菜。",
+        "reading": "Xiǎng! Wǒ hěn xǐhuan Zhōngguó cài.",
+        "meaning": "Có chứ! Tớ rất thích món Trung Quốc.",
+        "audio": null
+      },
+      {
+        "id": "h09-d07",
+        "speaker": "王明",
+        "text": "南，早上好！你要什么？",
+        "reading": "Nán, zǎoshang hǎo! Nǐ yào shénme?",
+        "meaning": "Nam, chào buổi sáng! Cậu lấy gì?",
+        "audio": null
+      },
+      {
+        "id": "h09-d08",
+        "speaker": "南",
+        "text": "请给我两个包子。",
+        "reading": "Qǐng gěi wǒ liǎng gè bāozi.",
+        "meaning": "Cho tớ hai cái bánh bao.",
+        "audio": null
+      },
+      {
+        "id": "h09-d09",
+        "speaker": "王明",
+        "text": "你要牛奶吗？",
+        "reading": "Nǐ yào niúnǎi ma?",
+        "meaning": "Cậu lấy sữa không?",
+        "audio": null
+      },
+      {
+        "id": "h09-d10",
+        "speaker": "南",
+        "text": "不要，请给我一些水。",
+        "reading": "Bú yào, qǐng gěi wǒ yìxiē shuǐ.",
+        "meaning": "Không, cho tớ ít nước.",
+        "audio": null
+      },
+      {
+        "id": "h09-d11",
+        "speaker": "王明",
+        "text": "这儿也有面包和鸡蛋。",
+        "reading": "Zhèr yě yǒu miànbāo hé jīdàn.",
+        "meaning": "Ở đây cũng có bánh mì và trứng gà.",
+        "audio": null
+      },
+      {
+        "id": "h09-d12",
+        "speaker": "南",
+        "text": "好，我要一个鸡蛋。",
+        "reading": "Hǎo, wǒ yào yí gè jīdàn.",
+        "meaning": "Được, tớ lấy một quả trứng.",
+        "audio": null
+      }
+    ],
+    "slides": [
+      {
+        "id": "g-title",
+        "type": "title",
+        "text": "Bài 9 – Ăn gì, uống gì?"
+      },
+      {
+        "id": "g-goals",
+        "type": "note",
+        "title": "Mục tiêu buổi học",
+        "body": "Nói mình muốn ăn gì, uống gì với 想 và 要\nNói mình thích hoặc không thích gì với 喜欢\nXin một thứ lịch sự với 请给我…\nMời khách uống trà, ăn hoa quả"
+      },
+      {
+        "id": "h09-w01",
+        "type": "vocab",
+        "refs": ["h09-v01", "h09-v02"]
+      },
+      {
+        "id": "h09-w02",
+        "type": "vocab",
+        "refs": ["h09-v03", "h09-v04"]
+      },
+      {
+        "id": "h09-w03",
+        "type": "vocab",
+        "refs": ["h09-v05", "h09-v06"]
+      },
+      {
+        "id": "h09-w04",
+        "type": "vocab",
+        "refs": ["h09-v07", "h09-v08"]
+      },
+      {
+        "id": "h09-w05",
+        "type": "vocab",
+        "refs": ["h09-v09", "h09-v10"]
+      },
+      {
+        "id": "h09-w06",
+        "type": "vocab",
+        "refs": ["h09-v11", "h09-v12"]
+      },
+      {
+        "id": "h09-w07",
+        "type": "vocab",
+        "refs": ["h09-v13", "h09-v14"]
+      },
+      {
+        "id": "h09-w08",
+        "type": "vocab",
+        "refs": ["h09-v15", "h09-v16"]
+      },
+      {
+        "id": "h09-w09",
+        "type": "vocab",
+        "refs": ["h09-v17", "h09-v18"]
+      },
+      {
+        "id": "h09-w10",
+        "type": "vocab",
+        "refs": ["h09-v19", "h09-v20"]
+      },
+      {
+        "id": "h09-n1",
+        "type": "note",
+        "title": "Đừng dịch theo âm Hán Việt",
+        "body": "包子 “bao tử” là bánh bao, không phải dạ dày.\n面条儿 là mì sợi, không phải miến.\n菜 vừa là món ăn vừa là rau: 中国菜 là món Trung Quốc.\n饭 là cơm hoặc bữa ăn, còn cơm trắng nói rõ là 米饭."
+      },
+      {
+        "id": "g-grammar-h09-g1",
+        "type": "grammar",
+        "ref": "h09-g1"
+      },
+      {
+        "id": "g-grammar-h09-g2",
+        "type": "grammar",
+        "ref": "h09-g2"
+      },
+      {
+        "id": "g-grammar-h09-g3",
+        "type": "grammar",
+        "ref": "h09-g3"
+      },
+      {
+        "id": "g-grammar-h09-g4",
+        "type": "grammar",
+        "ref": "h09-g4"
+      },
+      {
+        "id": "h09-n2",
+        "type": "note",
+        "title": "我想喝茶 hay 我要茶?",
+        "body": "我想喝茶: tôi muốn uống trà (nói ý muốn).\n我要茶: tôi lấy trà (gọi món, chọn đồ).\nTrước người hoặc nơi chốn, 想 nghĩa là “nhớ”: 我想家 là tôi nhớ nhà.\nVì vậy đừng nói 我想茶 khi gọi trà."
+      },
+      {
+        "id": "g-dialogue-h09-d01",
+        "type": "dialogue",
+        "refs": ["h09-d01", "h09-d02", "h09-d03"]
+      },
+      {
+        "id": "g-dialogue-h09-d04",
+        "type": "dialogue",
+        "refs": ["h09-d04", "h09-d05", "h09-d06"]
+      },
+      {
+        "id": "g-dialogue-h09-d07",
+        "type": "dialogue",
+        "refs": ["h09-d07", "h09-d08", "h09-d09"]
+      },
+      {
+        "id": "g-dialogue-h09-d10",
+        "type": "dialogue",
+        "refs": ["h09-d10", "h09-d11", "h09-d12"]
+      },
+      {
+        "id": "h09-n3",
+        "type": "note",
+        "title": "Mời khách",
+        "body": "Chữ 请 đứng đầu câu mời:\n请喝茶！ Mời uống trà!\n请吃水果！ Mời ăn hoa quả!\nNgười được mời đáp: 谢谢！\nLời mời này không cần thêm từ xưng hô như “mời bác”, “mời em”."
+      },
+      {
+        "id": "g-quiz-h09-q01",
+        "type": "quiz",
+        "ref": "h09-q01"
+      },
+      {
+        "id": "g-quiz-h09-q02",
+        "type": "quiz",
+        "ref": "h09-q02"
+      },
+      {
+        "id": "g-quiz-h09-q06",
+        "type": "quiz",
+        "ref": "h09-q06"
+      },
+      {
+        "id": "g-quiz-h09-q07",
+        "type": "quiz",
+        "ref": "h09-q07"
+      },
+      {
+        "id": "g-quiz-h09-q11",
+        "type": "quiz",
+        "ref": "h09-q11"
+      },
+      {
+        "id": "g-quiz-h09-q12",
+        "type": "quiz",
+        "ref": "h09-q12"
+      },
+      {
+        "id": "g-quiz-h09-q13",
+        "type": "quiz",
+        "ref": "h09-q13"
+      },
+      {
+        "id": "g-quiz-h09-q21",
+        "type": "quiz",
+        "ref": "h09-q21"
+      },
+      {
+        "id": "g-homework",
+        "type": "note",
+        "title": "Luyện thêm sau buổi học",
+        "body": "Ôn lại từ và mẫu câu hôm nay, rồi làm bài tập giáo viên giao trong lớp."
+      }
+    ],
+    "questions": [
+      {
+        "id": "h09-q01",
+        "prompt": "“包子” nghĩa là gì?",
+        "explain": "包子 là bánh bao có nhân. Âm Hán Việt là “bao tử” nhưng không có nghĩa dạ dày. Bánh mì là 面包, sủi cảo là 饺子.",
+        "points": 1,
+        "tags": ["hsk1-09", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["bánh mì", "sủi cảo", "dạ dày", "bánh bao"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h09-q02",
+        "prompt": "Từ nào nghĩa là “hoa quả”?",
+        "explain": "水果 là hoa quả, trái cây nói chung. 面条儿 là mì sợi, 鸡蛋 là trứng gà, 面包 là bánh mì.",
+        "points": 1,
+        "tags": ["hsk1-09", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["面条儿", "水果", "鸡蛋", "面包"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h09-q03",
+        "prompt": "中午我吃包子，____水。",
+        "explain": "Buổi trưa tôi ăn bánh bao, uống nước. Với đồ uống như 水 dùng 喝, còn 吃 dùng với đồ ăn.",
+        "points": 1,
+        "tags": ["hsk1-09", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["吃", "写", "喝", "说"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h09-q04",
+        "prompt": "“鸡蛋” nghĩa là gì?",
+        "explain": "鸡蛋 là trứng gà, Hán Việt là “kê đản”. Sữa bò là 牛奶, mì sợi là 面条儿.",
+        "points": 1,
+        "tags": ["hsk1-09", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["trứng gà", "thịt gà", "sữa bò", "mì sợi"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h09-q05",
+        "prompt": "Từ nào nghĩa là “ngon”?",
+        "explain": "好吃 là ngon, nói về đồ ăn. 喜欢 là thích, 高兴 là vui, 你好 là xin chào.",
+        "points": 1,
+        "tags": ["hsk1-09", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["喜欢", "高兴", "你好", "好吃"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h09-q06",
+        "prompt": "Pinyin đúng của từ 饺子 là gì?",
+        "explain": "饺子 đọc là jiǎozi: âm đầu j, thanh 3. Đọc jiàozi (thanh 4) là sai thanh, qiǎozi là bật hơi nhầm.",
+        "points": 1,
+        "tags": ["hsk1-09", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["jiàozi", "qiǎozi", "jiǎozi", "zhǎozi"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h09-q07",
+        "prompt": "Pinyin đúng của từ 水果 là gì?",
+        "explain": "水果 viết là shuǐguǒ, hai chữ đều thanh 3. Âm đầu của 水 là sh, vần của 果 là uo, không phải ou.",
+        "points": 1,
+        "tags": ["hsk1-09", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["shuǐguǒ", "suǐguǒ", "shuìguǒ", "shuǐgǒu"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h09-q08",
+        "prompt": "Pinyin đúng của từ 请 là gì?",
+        "explain": "请 đọc là qǐng, thanh 3, âm đầu q bật hơi. Âm j không bật hơi, x là âm xát.",
+        "points": 1,
+        "tags": ["hsk1-09", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["qīng", "qǐng", "jǐng", "xǐng"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h09-q09",
+        "prompt": "Gõ pinyin có dấu của từ 茶 (trà).",
+        "explain": "茶 đọc là chá: âm đầu ch bật hơi, uốn lưỡi, thanh 2.",
+        "points": 1,
+        "tags": ["hsk1-09", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "fill",
+        "inputMode": "pinyin",
+        "kanjiStrict": false,
+        "answer": ["chá"]
+      },
+      {
+        "id": "h09-q10",
+        "prompt": "Gõ pinyin có dấu của từ 米饭 (cơm trắng).",
+        "explain": "米饭 đọc là mǐfàn: thanh 3 rồi thanh 4.",
+        "points": 1,
+        "tags": ["hsk1-09", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "fill",
+        "inputMode": "pinyin",
+        "kanjiStrict": false,
+        "answer": ["mǐfàn", "mǐ fàn"]
+      },
+      {
+        "id": "h09-q11",
+        "prompt": "“你想吃什么？” “我____。”",
+        "explain": "Tôi muốn ăn mì: 想 + động từ 吃 + món ăn. Bỏ 吃 thành 想面条儿 là lỗi hay gặp, vì 想 + danh từ nghĩa là nhớ.",
+        "points": 1,
+        "tags": ["hsk1-09", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["想面条儿", "吃想面条儿", "是想面条儿", "想吃面条儿"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h09-q12",
+        "prompt": "我不吃鸡蛋，我____两个包子。",
+        "explain": "Tôi không ăn trứng gà, tôi lấy hai cái bánh bao. 要 đứng trước thứ cần lấy. 会 phải đi với động từ, còn 去 và 在 đi với nơi chốn.",
+        "points": 1,
+        "tags": ["hsk1-09", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["去", "要", "在", "会"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h09-q13",
+        "prompt": "我姐姐____鸡蛋。",
+        "explain": "Chị tôi không thích ăn trứng gà. 喜欢 phủ định bằng 不, đứng ngay trước 喜欢, không dùng 没有.",
+        "points": 1,
+        "tags": ["hsk1-09", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["不喜欢吃", "喜欢吃不", "没有喜欢吃", "不有喜欢吃"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h09-q14",
+        "prompt": "请____一个苹果。",
+        "explain": "Cho tôi một quả táo: 请 + 给 + người nhận + đồ vật. Người nhận 我 đứng sau 给 và không thêm 的.",
+        "points": 1,
+        "tags": ["hsk1-09", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["我给", "给我的", "给我", "我要"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h09-q15",
+        "prompt": "桌子上有____面包。",
+        "explain": "Trên bàn có một ít bánh mì. 一些 đứng ngay trước danh từ. 几 và 两 cần thêm lượng từ (两个), còn 二个 thì không dùng.",
+        "points": 1,
+        "tags": ["hsk1-09", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["几", "一些", "二个", "两"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h09-q16",
+        "prompt": "Sắp xếp thành câu: “Làm ơn cho tôi hai quả trứng gà.”",
+        "explain": "请给我两个鸡蛋。 Người nhận 我 đứng ngay sau 给, số lượng đứng trước đồ vật.",
+        "points": 1,
+        "tags": ["hsk1-09", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-qkqk9j",
+            "text": "请"
+          },
+          {
+            "id": "p-m2v2xa",
+            "text": "给"
+          },
+          {
+            "id": "p-ymuzu9",
+            "text": "我"
+          },
+          {
+            "id": "p-wnuj76",
+            "text": "两个鸡蛋。"
+          }
+        ],
+        "answer": ["p-qkqk9j", "p-m2v2xa", "p-ymuzu9", "p-wnuj76"]
+      },
+      {
+        "id": "h09-q17",
+        "prompt": "Sắp xếp thành câu: “Em trai tôi không thích uống sữa.”",
+        "explain": "我弟弟不喜欢喝牛奶。 不 đứng trước 喜欢, việc làm đứng sau 喜欢.",
+        "points": 1,
+        "tags": ["hsk1-09", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-hq3qjx",
+            "text": "我弟弟"
+          },
+          {
+            "id": "p-vuhjrd",
+            "text": "不"
+          },
+          {
+            "id": "p-btah9t",
+            "text": "喜欢"
+          },
+          {
+            "id": "p-ar8m4u",
+            "text": "喝牛奶。"
+          }
+        ],
+        "answer": ["p-hq3qjx", "p-vuhjrd", "p-btah9t", "p-ar8m4u"]
+      },
+      {
+        "id": "h09-q18",
+        "prompt": "Sắp xếp thành câu: “Buổi trưa bạn muốn ăn gì?”",
+        "explain": "中午你想吃什么？ 什么 đứng sau 吃, ở chỗ của món ăn. Câu có 什么 không thêm 吗.",
+        "points": 1,
+        "tags": ["hsk1-09", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-yfrjjr",
+            "text": "中午你"
+          },
+          {
+            "id": "p-693da7",
+            "text": "想"
+          },
+          {
+            "id": "p-c8jrfx",
+            "text": "吃"
+          },
+          {
+            "id": "p-2v2yxw",
+            "text": "什么？"
+          }
+        ],
+        "answer": ["p-yfrjjr", "p-693da7", "p-c8jrfx", "p-2v2yxw"]
+      },
+      {
+        "id": "h09-q19",
+        "prompt": "Nối từ với nghĩa.",
+        "explain": "水 là nước, 菜 là món ăn, 给 là cho, 请 là mời, 一些 là một ít.",
+        "points": 1,
+        "tags": ["hsk1-09", "hsk:match"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "match",
+        "left": ["水", "菜", "给", "请", "一些"],
+        "right": ["mời", "món ăn", "nước", "một ít", "cho, đưa cho"],
+        "answer": [
+          [0, 2],
+          [1, 1],
+          [2, 4],
+          [3, 0],
+          [4, 3]
+        ]
+      },
+      {
+        "id": "h09-q20",
+        "prompt": "Nối câu hỏi với câu trả lời.",
+        "explain": "什么 hỏi thứ gì, 几个 hỏi số lượng, 谁 hỏi ai, 哪儿 hỏi ở đâu. Câu hỏi có 好吃 thì trả lời bằng 好吃.",
+        "points": 1,
+        "tags": ["hsk1-09", "hsk:match"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "match",
+        "left": [
+          "你想喝什么？",
+          "你有几个苹果？",
+          "谁喜欢吃饺子？",
+          "面条儿好吃吗？",
+          "水果在哪儿？"
+        ],
+        "right": ["我妹妹。", "在桌子上。", "很好吃。", "有三个。", "我想喝水。"],
+        "answer": [
+          [0, 4],
+          [1, 3],
+          [2, 0],
+          [3, 2],
+          [4, 1]
+        ]
+      },
+      {
+        "id": "h09-q21",
+        "prompt": "Lý Nguyệt hỏi: “你喜欢吃中国菜吗？” Bạn đáp thế nào?",
+        "explain": "Câu hỏi dùng 喜欢 nên trả lời 喜欢 hoặc 不喜欢: Thích, món Trung Quốc rất ngon. Các câu còn lại không nói về việc thích hay không.",
+        "points": 1,
+        "tags": ["hsk1-09", "hsk:reply"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": [
+          "是，我是中国人。",
+          "对，这是中国菜。",
+          "喜欢，中国菜很好吃。",
+          "有，我有中国朋友。"
+        ],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h09-q22",
+        "prompt": "Người bán hàng hỏi: “你要牛奶吗？” Bạn đáp thế nào?",
+        "explain": "Câu hỏi dùng 要 nên trả lời 要 hoặc 不要: Không lấy, cho tôi trà. 不是, 不在, 不会 trả lời cho những câu hỏi khác.",
+        "points": 1,
+        "tags": ["hsk1-09", "hsk:reply"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": [
+          "不要，请给我茶。",
+          "不是，这是牛奶。",
+          "不在，牛奶在那儿。",
+          "不会，我喝牛奶。"
+        ],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h09-q23",
+        "passage": "我叫兰，我是越南人。早上我吃面包，喝牛奶。中午我在学校，我吃米饭。晚上我和家人吃饭，妈妈的菜很好吃。我喜欢吃水果，不喜欢吃鸡蛋。",
+        "prompt": "Buổi sáng Lan ăn uống gì?",
+        "explain": "早上我吃面包，喝牛奶: buổi sáng Lan ăn bánh mì, uống sữa. Cơm trắng là bữa trưa, còn trứng gà thì Lan không thích.",
+        "points": 1,
+        "tags": ["hsk1-09", "hsk:reading"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["Bánh mì và sữa", "Cơm trắng và trứng gà", "Bánh mì và trà", "Hoa quả và nước"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h09-q24",
+        "passage": "王明：李月，明天我请你吃晚饭。你想吃什么？李月：谢谢！我想吃饺子。王明：你想喝茶吗？李月：不想，我喝水。王明：好！",
+        "prompt": "Câu nào đúng?",
+        "explain": "明天我请你吃晚饭: ngày mai Vương Minh mời Lý Nguyệt ăn tối. Lý Nguyệt muốn ăn sủi cảo (饺子) và uống nước, không uống trà.",
+        "points": 1,
+        "tags": ["hsk1-09", "hsk:reading"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": [
+          "Lý Nguyệt muốn uống trà.",
+          "Hai người ăn trưa ngày mai.",
+          "Lý Nguyệt muốn ăn mì.",
+          "Vương Minh mời Lý Nguyệt ăn tối."
+        ],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h09-q25",
+        "prompt": "“牛奶” nghĩa là gì?",
+        "explain": "牛奶 là sữa bò. 牛 là bò, 奶 là sữa. Nước là 水, trà là 茶.",
+        "points": 1,
+        "tags": ["hsk1-09", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["sữa bò", "thịt bò", "nước", "trà"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h09-q26",
+        "prompt": "Từ nào nghĩa là “thích”?",
+        "explain": "喜欢 là thích. 高兴 là vui, 认识 là quen biết, 好吃 là ngon.",
+        "points": 1,
+        "tags": ["hsk1-09", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["高兴", "认识", "喜欢", "好吃"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h09-q27",
+        "prompt": "“你想喝什么？” “请给我一些____。”",
+        "explain": "Câu hỏi có 喝 (uống) nên phải chọn đồ uống: 茶 là trà. Ba từ còn lại đều là đồ ăn.",
+        "points": 1,
+        "tags": ["hsk1-09", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["包子", "面条儿", "鸡蛋", "茶"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h09-q28",
+        "prompt": "Pinyin đúng của từ 喜欢 là gì?",
+        "explain": "喜欢 đọc là xǐhuan: chữ đầu x, thanh 3, chữ sau đọc nhẹ. Âm x đầu lưỡi hạ thấp, không uốn lưỡi như sh.",
+        "points": 1,
+        "tags": ["hsk1-09", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["shǐhuan", "xǐhuan", "xīhuan", "xǐfan"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h09-q29",
+        "prompt": "Pinyin đúng của từ 菜 là gì?",
+        "explain": "菜 đọc là cài: âm đầu c bật hơi, thanh 4. zài là 在 (ở), không bật hơi.",
+        "points": 1,
+        "tags": ["hsk1-09", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["chài", "zài", "cài", "cāi"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h09-q30",
+        "prompt": "“你想吃什么？” “我____三个饺子。”",
+        "explain": "Sau chỗ trống là danh từ (ba cái sủi cảo), nên dùng 要: Tôi lấy ba cái sủi cảo. 想 và 会 cần động từ phía sau: 我想吃三个饺子.",
+        "points": 1,
+        "tags": ["hsk1-09", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["要", "想", "请", "会"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h09-q31",
+        "prompt": "我哥哥喜欢____书，他的房间里有很多书。",
+        "explain": "Anh tôi thích đọc sách. Sau 喜欢 có thể là động từ: 喜欢看书. Đọc sách là 看书.",
+        "points": 1,
+        "tags": ["hsk1-09", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["喝", "看", "去", "在"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h09-q32",
+        "prompt": "请给____。",
+        "explain": "Cho tôi một ít nước: sau 给 là người nhận 我, rồi đến 一些水. 一些 đứng trước danh từ 水.",
+        "points": 1,
+        "tags": ["hsk1-09", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["我水一些", "一些水我", "水我一些", "我一些水"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h09-q33",
+        "prompt": "____，他们都喜欢吃越南菜。",
+        "explain": "Tôi có một số bạn Trung Quốc, họ đều thích ăn món Việt Nam. 一些 đứng trước danh từ, sau động từ 有.",
+        "points": 1,
+        "tags": ["hsk1-09", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["我一些有中国朋友", "我有中国朋友一些", "我有一些中国朋友", "一些我有中国朋友"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h09-q34",
+        "prompt": "Sắp xếp thành câu: “Các bạn có muốn uống trà không?”",
+        "explain": "你们想喝茶吗？ 想 đứng trước động từ 喝, 吗 đứng cuối câu.",
+        "points": 1,
+        "tags": ["hsk1-09", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-mfa2yy",
+            "text": "你们"
+          },
+          {
+            "id": "p-edenwb",
+            "text": "想"
+          },
+          {
+            "id": "p-578n8m",
+            "text": "喝茶"
+          },
+          {
+            "id": "p-ekzhpx",
+            "text": "吗？"
+          }
+        ],
+        "answer": ["p-mfa2yy", "p-edenwb", "p-578n8m", "p-ekzhpx"]
+      },
+      {
+        "id": "h09-q35",
+        "prompt": "Sắp xếp thành câu: “Trong phòng có một ít hoa quả.”",
+        "explain": "房间里有一些水果。 Nơi chốn đứng đầu, 里 đứng sau 房间, rồi đến 有.",
+        "points": 1,
+        "tags": ["hsk1-09", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-mugf53",
+            "text": "房间"
+          },
+          {
+            "id": "p-srxxdy",
+            "text": "里"
+          },
+          {
+            "id": "p-9ukaz6",
+            "text": "有"
+          },
+          {
+            "id": "p-9q6utq",
+            "text": "一些水果。"
+          }
+        ],
+        "answer": ["p-mugf53", "p-srxxdy", "p-9ukaz6", "p-9q6utq"]
+      },
+      {
+        "id": "h09-q36",
+        "prompt": "Sắp xếp thành câu: “Con gái tôi không muốn ăn bánh mì.”",
+        "explain": "我女儿不想吃面包。 不 đứng trước 想, việc muốn làm đứng sau 想.",
+        "points": 1,
+        "tags": ["hsk1-09", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-qsz8k3",
+            "text": "我女儿"
+          },
+          {
+            "id": "p-b9xcjp",
+            "text": "不"
+          },
+          {
+            "id": "p-ddtucm",
+            "text": "想"
+          },
+          {
+            "id": "p-tvr6g3",
+            "text": "吃面包。"
+          }
+        ],
+        "answer": ["p-qsz8k3", "p-b9xcjp", "p-ddtucm", "p-tvr6g3"]
+      },
+      {
+        "id": "h09-q37",
+        "prompt": "Nối từ với pinyin.",
+        "explain": "包 trong 包子 và 面包 đều đọc bāo. 饺子 là jiǎozi, 鸡蛋 là jīdàn, 米饭 là mǐfàn, 苹果 là píngguǒ.",
+        "points": 1,
+        "tags": ["hsk1-09", "hsk:match"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "match",
+        "left": ["包子", "饺子", "面包", "鸡蛋", "米饭", "苹果"],
+        "right": ["jiǎozi", "bāozi", "jīdàn", "miànbāo", "mǐfàn", "píngguǒ"],
+        "answer": [
+          [0, 1],
+          [1, 0],
+          [2, 3],
+          [3, 2],
+          [4, 4],
+          [5, 5]
+        ]
+      },
+      {
+        "id": "h09-q38",
+        "prompt": "Bạn đang ăn ở nhà Lan, Lan hỏi: “我的饺子好吃吗？” Bạn đáp thế nào?",
+        "explain": "Câu hỏi là: Sủi cảo của tớ có ngon không? Đáp: Rất ngon, cảm ơn! Các câu còn lại nói đó là món gì, ở đâu, có mấy cái.",
+        "points": 1,
+        "tags": ["hsk1-09", "hsk:reply"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["对，是饺子。", "在桌子上。", "有两个。", "很好吃，谢谢！"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h09-q39",
+        "passage": "南，我上午在学校，十二点下课。桌子上有一些面包和鸡蛋，是你的早饭。水果在我的房间里。晚上我们去李老师家吃饺子。妈妈",
+        "prompt": "Hoa quả ở đâu?",
+        "explain": "Người viết là mẹ, nên 水果在我的房间里 nghĩa là hoa quả ở trong phòng của mẹ. Trên bàn có bánh mì và trứng gà.",
+        "points": 1,
+        "tags": ["hsk1-09", "hsk:reading"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["Trong phòng của mẹ", "Trên bàn", "Ở trường của mẹ", "Ở nhà cô Lý"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h09-q40",
+        "passage": "我家有四口人。爸爸喜欢喝茶，喜欢吃面条儿。妈妈喜欢吃水果。弟弟喜欢喝牛奶。我不喜欢喝牛奶，我喜欢喝茶。",
+        "prompt": "Trong nhà, ai thích uống trà?",
+        "explain": "爸爸喜欢喝茶 và 我喜欢喝茶: bố và người viết thích uống trà. Em trai thích uống sữa, mẹ thích ăn hoa quả.",
+        "points": 1,
+        "tags": ["hsk1-09", "hsk:reading"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["Mẹ và em trai", "Bố và người viết", "Em trai và người viết", "Bố và mẹ"],
+        "multiple": false,
+        "answer": [1]
+      }
+    ]
+  },
+  "authoring": {
+    "templateId": "vocabulary",
+    "templateVersion": 1,
+    "audience": "Người Việt mới bắt đầu học tiếng Trung",
+    "prerequisites": "Đã học bài 1–8 của khoá HSK 1.",
+    "difficulty": "beginner",
+    "step": 0,
+    "generatedSlides": {}
+  }
+}

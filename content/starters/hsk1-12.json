@@ -1,0 +1,1303 @@
+{
+  "title": "Bài 12 – Công việc và gọi điện",
+  "order": 12,
+  "content": {
+    "schemaVersion": 2,
+    "context": {
+      "subject": "chinese",
+      "languageTag": "zh-Hans",
+      "instructionLanguageTag": "vi-VN",
+      "locale": "zh-CN"
+    },
+    "objectives": [
+      "Nói mình làm việc, học, ăn ở đâu",
+      "Nói việc đang diễn ra với 正在",
+      "Nói làm việc gì trong bao lâu",
+      "Gọi điện, hỏi tìm người và xin phép với 可以"
+    ],
+    "vocab": [
+      {
+        "id": "h12-v01",
+        "text": "工作",
+        "reading": "gōngzuò",
+        "meaning": "làm việc; công việc",
+        "examples": [
+          {
+            "text": "我姐姐在医院工作。",
+            "reading": "Wǒ jiějie zài yīyuàn gōngzuò.",
+            "meaning": "Chị gái tôi làm việc ở bệnh viện."
+          },
+          {
+            "text": "我喜欢我的工作。",
+            "reading": "Wǒ xǐhuan wǒ de gōngzuò.",
+            "meaning": "Tôi thích công việc của tôi."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h12-v02",
+        "text": "公司",
+        "reading": "gōngsī",
+        "meaning": "công ty",
+        "examples": [
+          {
+            "text": "他们公司有三百个人。",
+            "reading": "Tāmen gōngsī yǒu sānbǎi gè rén.",
+            "meaning": "Công ty họ có ba trăm người."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h12-v03",
+        "text": "上班",
+        "reading": "shàngbān",
+        "meaning": "đi làm, vào ca làm",
+        "examples": [
+          {
+            "text": "我早上八点上班。",
+            "reading": "Wǒ zǎoshang bā diǎn shàngbān.",
+            "meaning": "Tám giờ sáng tôi đi làm."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h12-v04",
+        "text": "下班",
+        "reading": "xiàbān",
+        "meaning": "tan làm",
+        "examples": [
+          {
+            "text": "你今天几点下班？",
+            "reading": "Nǐ jīntiān jǐ diǎn xiàbān?",
+            "meaning": "Hôm nay mấy giờ bạn tan làm?"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h12-v05",
+        "text": "医生",
+        "reading": "yīshēng",
+        "meaning": "bác sĩ",
+        "examples": [
+          {
+            "text": "我妈妈是医生。",
+            "reading": "Wǒ māma shì yīshēng.",
+            "meaning": "Mẹ tôi là bác sĩ."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h12-v06",
+        "text": "住",
+        "reading": "zhù",
+        "meaning": "ở, sống ở (đâu)",
+        "examples": [
+          {
+            "text": "我住在河内。",
+            "reading": "Wǒ zhù zài Hénèi.",
+            "meaning": "Tôi sống ở Hà Nội."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h12-v07",
+        "text": "电话",
+        "reading": "diànhuà",
+        "meaning": "điện thoại; số điện thoại; cuộc gọi",
+        "examples": [
+          {
+            "text": "你的电话是多少？",
+            "reading": "Nǐ de diànhuà shì duōshao?",
+            "meaning": "Số điện thoại của bạn là bao nhiêu?"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h12-v08",
+        "text": "打电话",
+        "reading": "dǎ diànhuà",
+        "meaning": "gọi điện; gọi cho ai: 给 + người + 打电话",
+        "examples": [
+          {
+            "text": "我晚上给妈妈打电话。",
+            "reading": "Wǒ wǎnshang gěi māma dǎ diànhuà.",
+            "meaning": "Buổi tối tôi gọi điện cho mẹ."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h12-v09",
+        "text": "喂",
+        "reading": "wèi",
+        "meaning": "a lô (khi nghe, gọi điện thoại)",
+        "examples": [
+          {
+            "text": "喂，你好！我是阮兰。",
+            "reading": "Wèi, nǐ hǎo! Wǒ shì Ruǎn Lán.",
+            "meaning": "A lô, chào bạn! Mình là Nguyễn Lan."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h12-v10",
+        "text": "找",
+        "reading": "zhǎo",
+        "meaning": "tìm; tìm gặp (ai)",
+        "examples": [
+          {
+            "text": "请问，您找谁？",
+            "reading": "Qǐngwèn, nín zhǎo shéi?",
+            "meaning": "Xin hỏi, ông tìm ai ạ?"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h12-v11",
+        "text": "知道",
+        "reading": "zhīdào",
+        "meaning": "biết (một thông tin)",
+        "examples": [
+          {
+            "text": "我不知道他的名字。",
+            "reading": "Wǒ bù zhīdào tā de míngzi.",
+            "meaning": "Tôi không biết tên anh ấy."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h12-v12",
+        "text": "可以",
+        "reading": "kěyǐ",
+        "meaning": "có thể, được phép",
+        "examples": [
+          {
+            "text": "我可以坐这儿吗？",
+            "reading": "Wǒ kěyǐ zuò zhèr ma?",
+            "meaning": "Tôi ngồi đây được không?"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h12-v13",
+        "text": "一下",
+        "reading": "yíxià",
+        "meaning": "một chút, một lát (đứng sau động từ)",
+        "examples": [
+          {
+            "text": "请来一下。",
+            "reading": "Qǐng lái yíxià.",
+            "meaning": "Mời bạn đến đây một chút."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h12-v14",
+        "text": "正在",
+        "reading": "zhèngzài",
+        "meaning": "đang (làm gì)",
+        "examples": [
+          {
+            "text": "他们正在上课。",
+            "reading": "Tāmen zhèngzài shàngkè.",
+            "meaning": "Họ đang trong giờ học."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h12-v15",
+        "text": "时间",
+        "reading": "shíjiān",
+        "meaning": "thời gian",
+        "examples": [
+          {
+            "text": "你明天有时间吗？",
+            "reading": "Nǐ míngtiān yǒu shíjiān ma?",
+            "meaning": "Ngày mai bạn có thời gian không?"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h12-v16",
+        "text": "小时",
+        "reading": "xiǎoshí",
+        "meaning": "tiếng, giờ đồng hồ (khoảng thời gian)",
+        "examples": [
+          {
+            "text": "我昨天睡了七个小时。",
+            "reading": "Wǒ zuótiān shuì le qī gè xiǎoshí.",
+            "meaning": "Hôm qua tôi ngủ bảy tiếng."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h12-v17",
+        "text": "分钟",
+        "reading": "fēnzhōng",
+        "meaning": "phút (khoảng thời gian)",
+        "examples": [
+          {
+            "text": "我们休息十分钟。",
+            "reading": "Wǒmen xiūxi shí fēnzhōng.",
+            "meaning": "Chúng ta nghỉ mười phút."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h12-v18",
+        "text": "休息",
+        "reading": "xiūxi",
+        "meaning": "nghỉ, nghỉ ngơi",
+        "examples": [
+          {
+            "text": "星期天我在家休息。",
+            "reading": "Xīngqītiān wǒ zài jiā xiūxi.",
+            "meaning": "Chủ nhật tôi nghỉ ở nhà."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h12-v19",
+        "text": "做",
+        "reading": "zuò",
+        "meaning": "làm",
+        "examples": [
+          {
+            "text": "你下午做什么？",
+            "reading": "Nǐ xiàwǔ zuò shénme?",
+            "meaning": "Buổi chiều bạn làm gì?"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h12-v20",
+        "text": "做饭",
+        "reading": "zuò fàn",
+        "meaning": "nấu cơm, nấu ăn",
+        "examples": [
+          {
+            "text": "我爸爸会做饭。",
+            "reading": "Wǒ bàba huì zuò fàn.",
+            "meaning": "Bố tôi biết nấu ăn."
+          }
+        ],
+        "audio": null
+      }
+    ],
+    "grammar": [
+      {
+        "id": "h12-g1",
+        "pattern": "在 + nơi chốn + động từ",
+        "meaning": "làm gì ở đâu",
+        "explain": "Tiếng Việt nói “làm việc ở công ty”, tiếng Trung nói nơi chốn trước: 在公司工作. Từ chỉ thời gian đứng trước 在: 我今天在家吃饭. Phủ định thì đặt 不 trước 在. Riêng 住 thường nói 住在 + nơi chốn: 住在河内.",
+        "examples": [
+          {
+            "text": "我在公司工作。",
+            "reading": "Wǒ zài gōngsī gōngzuò.",
+            "meaning": "Tôi làm việc ở công ty."
+          },
+          {
+            "text": "李月今天在家做饭。",
+            "reading": "Lǐ Yuè jīntiān zài jiā zuò fàn.",
+            "meaning": "Hôm nay Lý Nguyệt nấu cơm ở nhà."
+          },
+          {
+            "text": "你在哪儿工作？",
+            "reading": "Nǐ zài nǎr gōngzuò?",
+            "meaning": "Bạn làm việc ở đâu?"
+          },
+          {
+            "text": "我不在学校吃午饭。",
+            "reading": "Wǒ bú zài xuéxiào chī wǔfàn.",
+            "meaning": "Tôi không ăn trưa ở trường."
+          }
+        ]
+      },
+      {
+        "id": "h12-g2",
+        "pattern": "正在 + động từ",
+        "meaning": "đang làm gì",
+        "explain": "正在 đứng trước động từ, giống “đang” trong tiếng Việt, nói việc diễn ra đúng lúc này. Không dùng với 是, 有, 知道, 喜欢: “tôi đang có thời gian” chỉ nói là 我有时间.",
+        "examples": [
+          {
+            "text": "妈妈正在做饭。",
+            "reading": "Māma zhèngzài zuò fàn.",
+            "meaning": "Mẹ đang nấu cơm."
+          },
+          {
+            "text": "王医生正在打电话。",
+            "reading": "Wáng yīshēng zhèngzài dǎ diànhuà.",
+            "meaning": "Bác sĩ Vương đang gọi điện."
+          },
+          {
+            "text": "你正在做什么？",
+            "reading": "Nǐ zhèngzài zuò shénme?",
+            "meaning": "Bạn đang làm gì?"
+          }
+        ]
+      },
+      {
+        "id": "h12-g3",
+        "pattern": "động từ + (了) + số + 个小时 / 分钟",
+        "meaning": "làm gì trong bao lâu",
+        "explain": "Khoảng thời gian đứng sau động từ, việc đã xong thì thêm 了. Nói 两个小时 nhưng 十分钟 (không có 个). “Nửa tiếng” là 半个小时. Có tân ngữ thì tân ngữ đứng sau cùng: 学了一个小时汉语.",
+        "examples": [
+          {
+            "text": "他昨天工作了九个小时。",
+            "reading": "Tā zuótiān gōngzuò le jiǔ gè xiǎoshí.",
+            "meaning": "Hôm qua anh ấy làm việc chín tiếng."
+          },
+          {
+            "text": "你睡了几个小时？",
+            "reading": "Nǐ shuì le jǐ gè xiǎoshí?",
+            "meaning": "Bạn đã ngủ mấy tiếng?"
+          },
+          {
+            "text": "我学了一个小时汉语。",
+            "reading": "Wǒ xué le yí gè xiǎoshí Hànyǔ.",
+            "meaning": "Tôi đã học tiếng Trung một tiếng."
+          },
+          {
+            "text": "我们休息二十分钟。",
+            "reading": "Wǒmen xiūxi èrshí fēnzhōng.",
+            "meaning": "Chúng ta nghỉ hai mươi phút."
+          }
+        ]
+      },
+      {
+        "id": "h12-g4",
+        "pattern": "可以 + động từ + (一下) + 吗？",
+        "meaning": "… được không?",
+        "explain": "Dùng để xin phép hoặc nhờ việc. 可以 đứng trước động từ. 一下 đứng sau động từ, làm lời nói nhẹ nhàng hơn: “một chút”. Đồng ý thì đáp 可以, không được thì đáp 不可以.",
+        "examples": [
+          {
+            "text": "我可以看一下吗？",
+            "reading": "Wǒ kěyǐ kàn yíxià ma?",
+            "meaning": "Tôi xem một chút được không?"
+          },
+          {
+            "text": "我可以休息一下吗？",
+            "reading": "Wǒ kěyǐ xiūxi yíxià ma?",
+            "meaning": "Tôi nghỉ một lát được không?"
+          },
+          {
+            "text": "你可以来一下吗？",
+            "reading": "Nǐ kěyǐ lái yíxià ma?",
+            "meaning": "Bạn đến đây một chút được không?"
+          },
+          {
+            "text": "这里不可以打电话。",
+            "reading": "Zhèlǐ bù kěyǐ dǎ diànhuà.",
+            "meaning": "Ở đây không được gọi điện thoại."
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "h12-d01",
+        "speaker": "兰",
+        "text": "喂，是李月吗？我是兰。",
+        "reading": "Wèi, shì Lǐ Yuè ma? Wǒ shì Lán.",
+        "meaning": "A lô, Lý Nguyệt phải không? Mình là Lan.",
+        "audio": null
+      },
+      {
+        "id": "h12-d02",
+        "speaker": "李月",
+        "text": "兰，你好！我正在做饭。",
+        "reading": "Lán, nǐ hǎo! Wǒ zhèngzài zuò fàn.",
+        "meaning": "Chào Lan! Mình đang nấu cơm.",
+        "audio": null
+      },
+      {
+        "id": "h12-d03",
+        "speaker": "兰",
+        "text": "你明天晚上有时间吗？",
+        "reading": "Nǐ míngtiān wǎnshang yǒu shíjiān ma?",
+        "meaning": "Tối mai bạn có thời gian không?",
+        "audio": null
+      },
+      {
+        "id": "h12-d04",
+        "speaker": "李月",
+        "text": "有。我明天五点下班。",
+        "reading": "Yǒu. Wǒ míngtiān wǔ diǎn xiàbān.",
+        "meaning": "Có. Ngày mai năm giờ mình tan làm.",
+        "audio": null
+      },
+      {
+        "id": "h12-d05",
+        "speaker": "兰",
+        "text": "我们六点去吃饺子，可以吗？",
+        "reading": "Wǒmen liù diǎn qù chī jiǎozi, kěyǐ ma?",
+        "meaning": "Sáu giờ chúng mình đi ăn sủi cảo, được không?",
+        "audio": null
+      },
+      {
+        "id": "h12-d06",
+        "speaker": "李月",
+        "text": "可以！我下班给你打电话。",
+        "reading": "Kěyǐ! Wǒ xiàbān gěi nǐ dǎ diànhuà.",
+        "meaning": "Được chứ! Tan làm mình gọi cho bạn.",
+        "audio": null
+      },
+      {
+        "id": "h12-d07",
+        "speaker": "南",
+        "text": "您好！我找王明，他在吗？",
+        "reading": "Nín hǎo! Wǒ zhǎo Wáng Míng, tā zài ma?",
+        "meaning": "Chào chị! Tôi tìm Vương Minh, anh ấy có ở đây không?",
+        "audio": null
+      },
+      {
+        "id": "h12-d08",
+        "speaker": "女士",
+        "text": "他正在打电话，请坐一下。",
+        "reading": "Tā zhèngzài dǎ diànhuà, qǐng zuò yíxià.",
+        "meaning": "Anh ấy đang gọi điện, mời anh ngồi một lát.",
+        "audio": null
+      },
+      {
+        "id": "h12-d09",
+        "speaker": "南",
+        "text": "谢谢！您知道他几点下班吗？",
+        "reading": "Xièxie! Nín zhīdào tā jǐ diǎn xiàbān ma?",
+        "meaning": "Cảm ơn chị! Chị có biết mấy giờ anh ấy tan làm không?",
+        "audio": null
+      },
+      {
+        "id": "h12-d10",
+        "speaker": "女士",
+        "text": "六点下班。他今天工作九个小时。",
+        "reading": "Liù diǎn xiàbān. Tā jīntiān gōngzuò jiǔ gè xiǎoshí.",
+        "meaning": "Sáu giờ tan làm ạ. Hôm nay anh ấy làm chín tiếng.",
+        "audio": null
+      },
+      {
+        "id": "h12-d11",
+        "speaker": "南",
+        "text": "我可以喝一点儿水吗？",
+        "reading": "Wǒ kěyǐ hē yìdiǎnr shuǐ ma?",
+        "meaning": "Tôi uống một chút nước được không?",
+        "audio": null
+      },
+      {
+        "id": "h12-d12",
+        "speaker": "女士",
+        "text": "可以，水在那边。",
+        "reading": "Kěyǐ, shuǐ zài nàbiān.",
+        "meaning": "Được ạ, nước ở bên kia.",
+        "audio": null
+      }
+    ],
+    "slides": [
+      {
+        "id": "g-title",
+        "type": "title",
+        "text": "Bài 12 – Công việc và gọi điện"
+      },
+      {
+        "id": "g-goals",
+        "type": "note",
+        "title": "Mục tiêu buổi học",
+        "body": "Nói mình làm việc, học, ăn ở đâu\nNói việc đang diễn ra với 正在\nNói làm việc gì trong bao lâu\nGọi điện, hỏi tìm người và xin phép với 可以"
+      },
+      {
+        "id": "h12-w01",
+        "type": "vocab",
+        "refs": ["h12-v01", "h12-v02"]
+      },
+      {
+        "id": "h12-w02",
+        "type": "vocab",
+        "refs": ["h12-v03", "h12-v04"]
+      },
+      {
+        "id": "h12-w03",
+        "type": "vocab",
+        "refs": ["h12-v05", "h12-v06"]
+      },
+      {
+        "id": "h12-w04",
+        "type": "vocab",
+        "refs": ["h12-v07", "h12-v08"]
+      },
+      {
+        "id": "h12-w05",
+        "type": "vocab",
+        "refs": ["h12-v09", "h12-v10"]
+      },
+      {
+        "id": "h12-w06",
+        "type": "vocab",
+        "refs": ["h12-v11", "h12-v12"]
+      },
+      {
+        "id": "h12-w07",
+        "type": "vocab",
+        "refs": ["h12-v13", "h12-v14"]
+      },
+      {
+        "id": "h12-w08",
+        "type": "vocab",
+        "refs": ["h12-v15", "h12-v16"]
+      },
+      {
+        "id": "h12-w09",
+        "type": "vocab",
+        "refs": ["h12-v17", "h12-v18"]
+      },
+      {
+        "id": "h12-w10",
+        "type": "vocab",
+        "refs": ["h12-v19", "h12-v20"]
+      },
+      {
+        "id": "h12-n1",
+        "type": "note",
+        "title": "Từ Hán Việt dễ nhầm",
+        "body": "工作 là “công tác” nhưng nghĩa là làm việc, công việc, không phải đi công tác xa.\n医生 là “y sinh” nhưng nghĩa là bác sĩ.\n知道 là biết một thông tin. Quen biết một người thì dùng 认识: 我认识他."
+      },
+      {
+        "id": "g-grammar-h12-g1",
+        "type": "grammar",
+        "ref": "h12-g1"
+      },
+      {
+        "id": "g-grammar-h12-g2",
+        "type": "grammar",
+        "ref": "h12-g2"
+      },
+      {
+        "id": "g-grammar-h12-g3",
+        "type": "grammar",
+        "ref": "h12-g3"
+      },
+      {
+        "id": "g-grammar-h12-g4",
+        "type": "grammar",
+        "ref": "h12-g4"
+      },
+      {
+        "id": "h12-n2",
+        "type": "note",
+        "title": "“Ba giờ” có hai cách nói",
+        "body": "三点: lúc 3 giờ, đứng trước động từ.\n我三点休息。 Tôi nghỉ lúc 3 giờ.\n三个小时: 3 tiếng đồng hồ, đứng sau động từ.\n我休息三个小时。 Tôi nghỉ 3 tiếng.\nTương tự, 十分 là phút trên đồng hồ, 十分钟 là khoảng 10 phút."
+      },
+      {
+        "id": "g-dialogue-h12-d01",
+        "type": "dialogue",
+        "refs": ["h12-d01", "h12-d02", "h12-d03"]
+      },
+      {
+        "id": "g-dialogue-h12-d04",
+        "type": "dialogue",
+        "refs": ["h12-d04", "h12-d05", "h12-d06"]
+      },
+      {
+        "id": "g-dialogue-h12-d07",
+        "type": "dialogue",
+        "refs": ["h12-d07", "h12-d08", "h12-d09"]
+      },
+      {
+        "id": "g-dialogue-h12-d10",
+        "type": "dialogue",
+        "refs": ["h12-d10", "h12-d11", "h12-d12"]
+      },
+      {
+        "id": "h12-n3",
+        "type": "note",
+        "title": "喂 khi nghe điện thoại",
+        "body": "Danh sách từ HSK ghi 喂 là wèi (thanh 4). Khi nghe máy, người Trung Quốc thường lên giọng thành wéi (thanh 2). Cả hai đều nghe được.\nGặp mặt trực tiếp thì đừng gọi người khác bằng 喂 vì nghe thiếu lịch sự. Hãy nói 你好 hoặc 请问."
+      },
+      {
+        "id": "g-quiz-h12-q01",
+        "type": "quiz",
+        "ref": "h12-q01"
+      },
+      {
+        "id": "g-quiz-h12-q02",
+        "type": "quiz",
+        "ref": "h12-q02"
+      },
+      {
+        "id": "g-quiz-h12-q06",
+        "type": "quiz",
+        "ref": "h12-q06"
+      },
+      {
+        "id": "g-quiz-h12-q07",
+        "type": "quiz",
+        "ref": "h12-q07"
+      },
+      {
+        "id": "g-quiz-h12-q11",
+        "type": "quiz",
+        "ref": "h12-q11"
+      },
+      {
+        "id": "g-quiz-h12-q12",
+        "type": "quiz",
+        "ref": "h12-q12"
+      },
+      {
+        "id": "g-quiz-h12-q13",
+        "type": "quiz",
+        "ref": "h12-q13"
+      },
+      {
+        "id": "g-quiz-h12-q21",
+        "type": "quiz",
+        "ref": "h12-q21"
+      },
+      {
+        "id": "g-homework",
+        "type": "note",
+        "title": "Luyện thêm sau buổi học",
+        "body": "Ôn lại từ và mẫu câu hôm nay, rồi làm bài tập giáo viên giao trong lớp."
+      }
+    ],
+    "questions": [
+      {
+        "id": "h12-q01",
+        "prompt": "Từ 工作 nghĩa là gì?",
+        "explain": "工作 (gōngzuò) là làm việc hoặc công việc. Âm Hán Việt “công tác” dễ làm bạn nghĩ đến đi công tác. Công ty là 公司.",
+        "points": 1,
+        "tags": ["hsk1-12", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["đi công tác xa", "công ty", "công nhân", "làm việc, công việc"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h12-q02",
+        "prompt": "“Bác sĩ” tiếng Trung là gì?",
+        "explain": "医生 (y sinh) là bác sĩ. 医院 là bệnh viện, 学生 là học sinh, 先生 là ông, ngài.",
+        "points": 1,
+        "tags": ["hsk1-12", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["医院", "医生", "学生", "先生"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h12-q03",
+        "prompt": "Chọn từ đúng: 你____他的电话吗？我想给他打电话。",
+        "explain": "Bạn có biết số điện thoại của anh ấy không? Biết một thông tin dùng 知道. 认识 là quen biết người hoặc nhận ra chữ, không dùng cho số điện thoại.",
+        "points": 1,
+        "tags": ["hsk1-12", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["认识", "可以", "知道", "正在"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h12-q04",
+        "prompt": "Từ 下班 nghĩa là gì?",
+        "explain": "下班 là tan làm. Đi làm là 上班, hết giờ học là 下课, nghỉ ngơi là 休息.",
+        "points": 1,
+        "tags": ["hsk1-12", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["tan làm", "đi làm", "tan học", "nghỉ ngơi"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h12-q05",
+        "prompt": "Chọn từ đúng: 我的手机在哪儿？我正在____手机。",
+        "explain": "Điện thoại của tôi ở đâu? Tôi đang tìm điện thoại. 找 là tìm. 住 là ở, 坐 là ngồi, 到 là đến nơi.",
+        "points": 1,
+        "tags": ["hsk1-12", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["住", "坐", "找", "到"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h12-q06",
+        "prompt": "Pinyin đúng của 知道 (biết) là gì?",
+        "explain": "知道 đọc là zhīdào: zh cuốn lưỡi, 知 thanh 1, 道 bắt đầu bằng d không bật hơi, thanh 4.",
+        "points": 1,
+        "tags": ["hsk1-12", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["zīdào", "zhīdào", "zhídào", "zhītào"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h12-q07",
+        "prompt": "Pinyin đúng của 小时 (tiếng đồng hồ) là gì?",
+        "explain": "小时 đọc là xiǎoshí: 小 bắt đầu bằng x không cuốn lưỡi, 时 bắt đầu bằng sh cuốn lưỡi và mang thanh 2.",
+        "points": 1,
+        "tags": ["hsk1-12", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["xiǎosí", "shǎoshí", "xiǎoshì", "xiǎoshí"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h12-q08",
+        "prompt": "Pinyin đúng của 休息 (nghỉ ngơi) là gì?",
+        "explain": "休息 đọc là xiūxi: 休 có vần iu, thanh 1; 息 đọc nhẹ. Cả hai chữ đều bắt đầu bằng x, không phải q.",
+        "points": 1,
+        "tags": ["hsk1-12", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["xiūxi", "xūxi", "xiǔxi", "xiūqi"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h12-q09",
+        "prompt": "Gõ pinyin có dấu của từ 住 (ở, sống ở).",
+        "explain": "住 đọc là zhù: zh cuốn lưỡi, thanh 4.",
+        "points": 1,
+        "tags": ["hsk1-12", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "fill",
+        "inputMode": "pinyin",
+        "kanjiStrict": false,
+        "answer": ["zhù"]
+      },
+      {
+        "id": "h12-q10",
+        "prompt": "Gõ pinyin có dấu của từ 时间 (thời gian).",
+        "explain": "时间 đọc là shíjiān: 时 thanh 2, 间 thanh 1. Trong vần ian, dấu đặt trên chữ a.",
+        "points": 1,
+        "tags": ["hsk1-12", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "fill",
+        "inputMode": "pinyin",
+        "kanjiStrict": false,
+        "answer": ["shíjiān"]
+      },
+      {
+        "id": "h12-q11",
+        "prompt": "李月____午饭。 (Lý Nguyệt ăn trưa ở công ty.)",
+        "explain": "Nơi chốn đứng trước động từ: 在公司 + 吃午饭. Đừng dịch theo thứ tự “ăn … ở công ty”.",
+        "points": 1,
+        "tags": ["hsk1-12", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["吃在公司", "公司在吃", "在公司吃", "吃公司在"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h12-q12",
+        "prompt": "哥哥____。 (Anh trai đang nấu cơm.)",
+        "explain": "正在 đứng trước cả cụm động từ 做饭, giống “đang nấu cơm”.",
+        "points": 1,
+        "tags": ["hsk1-12", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["正在做饭", "做饭正在", "正在饭做", "做正在饭"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h12-q13",
+        "prompt": "昨天我太忙了，晚上睡了____。",
+        "explain": "Hôm qua tôi bận quá, buổi tối ngủ năm tiếng. Sau 睡了 là khoảng thời gian: 五个小时. 五点 là lúc 5 giờ, phải đứng trước động từ.",
+        "points": 1,
+        "tags": ["hsk1-12", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["五点", "五个小时", "五小时个", "五点半"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h12-q14",
+        "prompt": "请问，我____坐这儿吗？",
+        "explain": "Xin hỏi, tôi ngồi đây được không? Xin phép dùng 可以 + động từ. 一下 chỉ đứng sau động từ.",
+        "points": 1,
+        "tags": ["hsk1-12", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["知道", "正在", "一下", "可以"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h12-q15",
+        "prompt": "孩子们____，现在上课。 (Bọn trẻ đã nghỉ mười phút, bây giờ vào học.)",
+        "explain": "了 đứng sau động từ 休息, rồi đến khoảng thời gian. 分钟 đi thẳng với số, không thêm 个.",
+        "points": 1,
+        "tags": ["hsk1-12", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["休息了十分钟", "休息了十个分钟", "十分钟了休息", "了休息十分钟"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h12-q16",
+        "prompt": "Sắp xếp thành câu: “Chúng tôi đều ăn trưa ở trường.”",
+        "explain": "我们都在学校吃午饭。 都 đứng sau 我们. 在 + nơi chốn đứng trước động từ 吃, ngược với tiếng Việt.",
+        "points": 1,
+        "tags": ["hsk1-12", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-wr35c3",
+            "text": "我们"
+          },
+          {
+            "id": "p-bv5k8h",
+            "text": "都"
+          },
+          {
+            "id": "p-8f6tne",
+            "text": "在"
+          },
+          {
+            "id": "p-tuh23b",
+            "text": "学校吃午饭。"
+          }
+        ],
+        "answer": ["p-wr35c3", "p-bv5k8h", "p-8f6tne", "p-tuh23b"]
+      },
+      {
+        "id": "h12-q17",
+        "prompt": "Sắp xếp thành câu: “Tôi suy nghĩ một chút được không?”",
+        "explain": "我可以想一下吗？ 可以 đứng trước động từ 想 (ở đây nghĩa là suy nghĩ), 一下 đứng ngay sau động từ, 吗 ở cuối câu.",
+        "points": 1,
+        "tags": ["hsk1-12", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-5m3vt9",
+            "text": "我可以"
+          },
+          {
+            "id": "p-c6ut9j",
+            "text": "想"
+          },
+          {
+            "id": "p-nz98br",
+            "text": "一下"
+          },
+          {
+            "id": "p-erqqfw",
+            "text": "吗？"
+          }
+        ],
+        "answer": ["p-5m3vt9", "p-c6ut9j", "p-nz98br", "p-erqqfw"]
+      },
+      {
+        "id": "h12-q18",
+        "prompt": "Sắp xếp thành câu: “Bố đã làm việc mười tiếng.”",
+        "explain": "爸爸工作了十个小时。 了 đứng sau động từ 工作, khoảng thời gian 十个小时 đứng sau cùng.",
+        "points": 1,
+        "tags": ["hsk1-12", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-5489ka",
+            "text": "爸爸"
+          },
+          {
+            "id": "p-cdm4v6",
+            "text": "工作了"
+          },
+          {
+            "id": "p-7wjfxu",
+            "text": "十个"
+          },
+          {
+            "id": "p-ykhg9h",
+            "text": "小时。"
+          }
+        ],
+        "answer": ["p-5489ka", "p-cdm4v6", "p-7wjfxu", "p-ykhg9h"]
+      },
+      {
+        "id": "h12-q19",
+        "prompt": "Nối từ với nghĩa đúng.",
+        "explain": "上班 đi làm, 公司 công ty, 休息 nghỉ ngơi, 做饭 nấu cơm, 打电话 gọi điện thoại, 找 tìm.",
+        "points": 1,
+        "tags": ["hsk1-12", "hsk:match"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "match",
+        "left": ["上班", "公司", "休息", "做饭", "打电话", "找"],
+        "right": ["công ty", "nấu cơm", "tìm", "đi làm", "nghỉ ngơi", "gọi điện thoại"],
+        "answer": [
+          [0, 3],
+          [1, 0],
+          [2, 4],
+          [3, 1],
+          [4, 5],
+          [5, 2]
+        ]
+      },
+      {
+        "id": "h12-q20",
+        "prompt": "Nối câu hỏi với câu trả lời.",
+        "explain": "哪儿 hỏi nơi chốn, 几点 hỏi giờ trên đồng hồ, 几个小时 hỏi bao lâu, 谁 hỏi người, 做什么 hỏi việc đang làm.",
+        "points": 1,
+        "tags": ["hsk1-12", "hsk:match"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "match",
+        "left": [
+          "你在哪儿工作？",
+          "你几点上班？",
+          "你昨天睡了几个小时？",
+          "喂，您找谁？",
+          "妈妈正在做什么？"
+        ],
+        "right": ["八点半。", "我找李老师。", "在医院。", "她正在做饭。", "六个小时。"],
+        "answer": [
+          [0, 2],
+          [1, 0],
+          [2, 4],
+          [3, 1],
+          [4, 3]
+        ]
+      },
+      {
+        "id": "h12-q21",
+        "prompt": "Có người gọi điện đến hỏi: “喂，请问，王老师在吗？” Bạn đáp thế nào?",
+        "explain": "Người gọi hỏi thầy Vương có ở đó không. Trả lời: không, thầy đang trong giờ dạy. Các câu còn lại không cho biết thầy có ở đó hay không.",
+        "points": 1,
+        "tags": ["hsk1-12", "hsk:reply"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["王老师是中国人。", "我认识王老师。", "再见，王老师。", "不在，他正在上课。"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h12-q22",
+        "prompt": "Bạn cùng lớp hỏi: “我可以看一下你的书吗？” Bạn đáp thế nào?",
+        "explain": "Bạn ấy xin xem sách của bạn một chút. Đồng ý thì nói 可以，给你: được, đây bạn. Các câu khác không trả lời lời xin phép.",
+        "points": 1,
+        "tags": ["hsk1-12", "hsk:reply"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["我看了两个小时。", "可以，给你。", "那是谁的书？", "我知道那个书店。"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h12-q23",
+        "passage": "我叫李月，在一个大公司工作。我开车二十分钟到公司。我上午八点半上班，下午五点半下班，中午休息一个小时。今天太忙了，我六点半下班。",
+        "prompt": "Buổi trưa Lý Nguyệt được nghỉ bao lâu?",
+        "explain": "中午休息一个小时: buổi trưa nghỉ một tiếng. 20 phút là thời gian lái xe đến công ty.",
+        "points": 1,
+        "tags": ["hsk1-12", "hsk:reading"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["20 phút", "30 phút", "1 tiếng", "2 tiếng"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h12-q24",
+        "passage": "兰，我是王明。昨天我给你打电话，你不在。今天晚上我在家做饺子，你有时间吗？南也来。你知道我家在哪儿，七点到，可以吗？",
+        "prompt": "Vương Minh nhắn tin để làm gì?",
+        "explain": "Vương Minh nói tối nay làm sủi cảo ở nhà, hỏi Lan có thời gian không và 7 giờ đến được không. Lan đã biết nhà rồi (你知道我家在哪儿), và bữa ăn ở nhà chứ không ở nhà hàng.",
+        "points": 1,
+        "tags": ["hsk1-12", "hsk:reading"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": [
+          "Hỏi Lan nhà ở đâu",
+          "Mời Lan đến nhà ăn sủi cảo",
+          "Nhờ Lan gọi điện cho Nam",
+          "Hẹn Lan đi nhà hàng"
+        ],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h12-q25",
+        "prompt": "“Nghỉ ngơi” tiếng Trung là gì?",
+        "explain": "休息 (xiūxi) là nghỉ ngơi. 睡觉 là đi ngủ, 工作 là làm việc, 上班 là đi làm.",
+        "points": 1,
+        "tags": ["hsk1-12", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["休息", "工作", "睡觉", "上班"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h12-q26",
+        "prompt": "Chọn từ đúng: 我爸爸____在北京，我和妈妈在河内。",
+        "explain": "Bố tôi sống ở Bắc Kinh, tôi và mẹ ở Hà Nội. 住在 + nơi chốn là sống ở đâu. 找 là tìm, 做 là làm, 休息 là nghỉ ngơi.",
+        "points": 1,
+        "tags": ["hsk1-12", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["找", "做", "住", "休息"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h12-q27",
+        "prompt": "Khi nhấc máy nghe điện thoại, người Trung Quốc thường nói từ nào trước tiên?",
+        "explain": "喂 là “a lô”. 对 là đúng, 请 là mời, 再见 là tạm biệt, nói khi kết thúc.",
+        "points": 1,
+        "tags": ["hsk1-12", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["对", "喂", "请", "再见"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h12-q28",
+        "prompt": "Pinyin đúng của 上班 (đi làm) là gì?",
+        "explain": "上班 đọc là shàngbān: 上 thanh 4 với sh cuốn lưỡi, 班 có vần an, không phải ang.",
+        "points": 1,
+        "tags": ["hsk1-12", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["shàngbāng", "shāngbān", "sàngbān", "shàngbān"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h12-q29",
+        "prompt": "Pinyin đúng của 找 (tìm) là gì?",
+        "explain": "找 đọc là zhǎo: zh cuốn lưỡi, thanh 3. zǎo là cách đọc của 早 (sớm).",
+        "points": 1,
+        "tags": ["hsk1-12", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["zǎo", "zhǎo", "zhāo", "jiǎo"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h12-q30",
+        "prompt": "A: 你____学习汉语？ B: 在大学。",
+        "explain": "B trả lời ở trường đại học nên A hỏi nơi chốn: 在哪儿 + động từ. Hỏi nơi chốn không dùng 在什么.",
+        "points": 1,
+        "tags": ["hsk1-12", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["在哪儿", "哪儿在", "在什么", "在谁"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h12-q31",
+        "prompt": "喂，你好！我____开车，晚上给你打电话，好吗？",
+        "explain": "A lô, chào bạn! Tôi đang lái xe, buổi tối tôi gọi cho bạn nhé? Việc đang diễn ra dùng 正在 + động từ.",
+        "points": 1,
+        "tags": ["hsk1-12", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["一下", "知道", "住在", "正在"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h12-q32",
+        "prompt": "他们学了____汉语。",
+        "explain": "Họ đã học tiếng Trung hai tiếng. Khoảng thời gian đứng sau động từ và trước tân ngữ. 两点半 là lúc 2 giờ rưỡi, không phải bao lâu.",
+        "points": 1,
+        "tags": ["hsk1-12", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["两点半", "小时两个", "两个小时", "两小时个"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h12-q33",
+        "prompt": "你的电脑很新，我可以____吗？",
+        "explain": "Máy tính của bạn mới thật, tôi xem một chút được không? 一下 đứng ngay sau động từ 看.",
+        "points": 1,
+        "tags": ["hsk1-12", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["一下看", "看一下", "看下一", "一看下"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h12-q34",
+        "prompt": "Sắp xếp thành câu: “Bạn có biết cô ấy sống ở đâu không?”",
+        "explain": "你知道她住在哪儿吗？ Câu hỏi nhỏ 她住在哪儿 đứng sau 知道, 吗 ở cuối hỏi “có biết không”.",
+        "points": 1,
+        "tags": ["hsk1-12", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-tjmhb7",
+            "text": "你知道她"
+          },
+          {
+            "id": "p-w5qmh7",
+            "text": "住在"
+          },
+          {
+            "id": "p-xgphsf",
+            "text": "哪儿"
+          },
+          {
+            "id": "p-zr35dq",
+            "text": "吗？"
+          }
+        ],
+        "answer": ["p-tjmhb7", "p-w5qmh7", "p-xgphsf", "p-zr35dq"]
+      },
+      {
+        "id": "h12-q35",
+        "prompt": "Sắp xếp thành câu: “Các học sinh đang viết chữ Hán.”",
+        "explain": "学生们正在写汉字。 正在 đứng trước động từ 写, tân ngữ 汉字 đứng sau.",
+        "points": 1,
+        "tags": ["hsk1-12", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-zzdzs3",
+            "text": "学生们"
+          },
+          {
+            "id": "p-wsde4u",
+            "text": "正在"
+          },
+          {
+            "id": "p-d28ka8",
+            "text": "写汉字。"
+          }
+        ],
+        "answer": ["p-zzdzs3", "p-wsde4u", "p-d28ka8"]
+      },
+      {
+        "id": "h12-q36",
+        "prompt": "Sắp xếp thành câu: “Hôm nay tôi không làm việc ở công ty.”",
+        "explain": "我今天不在公司工作。 不 đứng trước 在, cả cụm nơi chốn đứng trước động từ 工作.",
+        "points": 1,
+        "tags": ["hsk1-12", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-5kgw5j",
+            "text": "我今天"
+          },
+          {
+            "id": "p-pca262",
+            "text": "不"
+          },
+          {
+            "id": "p-b5d4te",
+            "text": "在"
+          },
+          {
+            "id": "p-z877ux",
+            "text": "公司工作。"
+          }
+        ],
+        "answer": ["p-5kgw5j", "p-pca262", "p-b5d4te", "p-z877ux"]
+      },
+      {
+        "id": "h12-q37",
+        "prompt": "Nối từ với pinyin đúng.",
+        "explain": "工作 gōngzuò, 公司 gōngsī, 分钟 fēnzhōng, 电话 diànhuà, 可以 kěyǐ, 医生 yīshēng.",
+        "points": 1,
+        "tags": ["hsk1-12", "hsk:match"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "match",
+        "left": ["工作", "公司", "分钟", "电话", "可以", "医生"],
+        "right": ["kěyǐ", "fēnzhōng", "diànhuà", "gōngsī", "gōngzuò", "yīshēng"],
+        "answer": [
+          [0, 4],
+          [1, 3],
+          [2, 1],
+          [3, 2],
+          [4, 0],
+          [5, 5]
+        ]
+      },
+      {
+        "id": "h12-q38",
+        "prompt": "Đồng nghiệp hỏi: “你今天几点下班？” Bạn đáp thế nào?",
+        "explain": "几点 hỏi lúc mấy giờ nên trả lời giờ: 五点半. 八个小时 và 十分钟 là khoảng thời gian, 在公司 là nơi chốn.",
+        "points": 1,
+        "tags": ["hsk1-12", "hsk:reply"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["我工作八个小时。", "我在公司上班。", "我休息十分钟。", "我五点半下班。"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h12-q39",
+        "passage": "A：喂，请问，李医生在吗？ B：他不在，今天他休息。 A：他明天几点上班？ B：明天上午八点。 A：好，谢谢！我明天给他打电话。",
+        "prompt": "Vì sao hôm nay không gặp được bác sĩ Lý?",
+        "explain": "B nói 他不在，今天他休息: bác sĩ không có ở đó, hôm nay bác sĩ nghỉ. Gọi điện là việc người gọi định làm vào ngày mai.",
+        "points": 1,
+        "tags": ["hsk1-12", "hsk:reading"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": [
+          "Bác sĩ đang gọi điện",
+          "Bác sĩ đã tan làm",
+          "Hôm nay bác sĩ nghỉ",
+          "Bác sĩ đang ăn trưa"
+        ],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h12-q40",
+        "passage": "昨天是星期天，我不上班。上午我在家看了一个小时书，下午学了两个小时汉语。晚上爸爸做饭，我给哥哥打电话。他正在公司工作，太忙了！",
+        "prompt": "Chiều hôm qua người viết làm gì?",
+        "explain": "下午学了两个小时汉语: buổi chiều học tiếng Trung hai tiếng. Đọc sách là buổi sáng, nấu cơm là bố, làm việc ở công ty là anh trai.",
+        "points": 1,
+        "tags": ["hsk1-12", "hsk:reading"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["Học tiếng Trung", "Đọc sách", "Nấu cơm", "Làm việc ở công ty"],
+        "multiple": false,
+        "answer": [0]
+      }
+    ]
+  },
+  "authoring": {
+    "templateId": "vocabulary",
+    "templateVersion": 1,
+    "audience": "Người Việt mới bắt đầu học tiếng Trung",
+    "prerequisites": "Đã học bài 1–11 của khoá HSK 1.",
+    "difficulty": "beginner",
+    "step": 0,
+    "generatedSlides": {}
+  }
+}

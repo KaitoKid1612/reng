@@ -1,0 +1,1342 @@
+{
+  "title": "Bài 2 – Bạn tên là gì?",
+  "order": 2,
+  "content": {
+    "schemaVersion": 2,
+    "context": {
+      "subject": "chinese",
+      "languageTag": "zh-Hans",
+      "instructionLanguageTag": "vi-VN",
+      "locale": "zh-CN"
+    },
+    "objectives": [
+      "Hỏi và nói tên, quốc tịch",
+      "Nói “là”, “không phải là” và hỏi câu có – không với 吗",
+      "Hỏi lại người đối diện bằng 呢 và nói “cũng” với 也"
+    ],
+    "vocab": [
+      {
+        "id": "h02-v01",
+        "text": "叫",
+        "reading": "jiào",
+        "meaning": "tên là, gọi là",
+        "examples": [
+          {
+            "text": "我叫阮兰。",
+            "reading": "Wǒ jiào Ruǎn Lán.",
+            "meaning": "Tôi tên là Nguyễn Lan."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h02-v02",
+        "text": "名字",
+        "reading": "míngzi",
+        "meaning": "tên",
+        "examples": [
+          {
+            "text": "你叫什么名字？",
+            "reading": "Nǐ jiào shénme míngzi?",
+            "meaning": "Bạn tên là gì?"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h02-v03",
+        "text": "什么",
+        "reading": "shénme",
+        "meaning": "gì, cái gì",
+        "examples": [
+          {
+            "text": "他叫什么？",
+            "reading": "Tā jiào shénme?",
+            "meaning": "Anh ấy tên gì?"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h02-v04",
+        "text": "请问",
+        "reading": "qǐngwèn",
+        "meaning": "xin hỏi (mở đầu câu hỏi lịch sự)",
+        "examples": [
+          {
+            "text": "请问，您是王老师吗？",
+            "reading": "Qǐngwèn, nín shì Wáng lǎoshī ma?",
+            "meaning": "Xin hỏi, thầy có phải là thầy Vương không ạ?"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h02-v05",
+        "text": "是",
+        "reading": "shì",
+        "meaning": "là",
+        "examples": [
+          {
+            "text": "她是老师。",
+            "reading": "Tā shì lǎoshī.",
+            "meaning": "Cô ấy là giáo viên."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h02-v06",
+        "text": "不",
+        "reading": "bù",
+        "meaning": "không (phủ định); đọc bú trước thanh 4",
+        "examples": [
+          {
+            "text": "我不是老师。",
+            "reading": "Wǒ bú shì lǎoshī.",
+            "meaning": "Tôi không phải là giáo viên."
+          },
+          {
+            "text": "他不高兴。",
+            "reading": "Tā bù gāoxìng.",
+            "meaning": "Anh ấy không vui."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h02-v07",
+        "text": "吗",
+        "reading": "ma",
+        "meaning": "đặt cuối câu để hỏi: … không? … phải không?",
+        "examples": [
+          {
+            "text": "你是学生吗？",
+            "reading": "Nǐ shì xuéshēng ma?",
+            "meaning": "Bạn có phải là học sinh không?"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h02-v08",
+        "text": "对",
+        "reading": "duì",
+        "meaning": "đúng, phải",
+        "examples": [
+          {
+            "text": "对，他叫王明。",
+            "reading": "Duì, tā jiào Wáng Míng.",
+            "meaning": "Đúng, anh ấy tên là Vương Minh."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h02-v09",
+        "text": "人",
+        "reading": "rén",
+        "meaning": "người",
+        "examples": [
+          {
+            "text": "他是北京人。",
+            "reading": "Tā shì Běijīng rén.",
+            "meaning": "Anh ấy là người Bắc Kinh."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h02-v10",
+        "text": "国",
+        "reading": "guó",
+        "meaning": "nước, quốc gia",
+        "examples": [
+          {
+            "text": "她是哪国人？",
+            "reading": "Tā shì nǎ guó rén?",
+            "meaning": "Cô ấy là người nước nào?"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h02-v11",
+        "text": "中国",
+        "reading": "Zhōngguó",
+        "meaning": "Trung Quốc",
+        "examples": [
+          {
+            "text": "李月是中国人。",
+            "reading": "Lǐ Yuè shì Zhōngguó rén.",
+            "meaning": "Lý Nguyệt là người Trung Quốc."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h02-v12",
+        "text": "哪",
+        "reading": "nǎ",
+        "meaning": "nào (để hỏi)",
+        "examples": [
+          {
+            "text": "请问，你们是哪国人？",
+            "reading": "Qǐngwèn, nǐmen shì nǎ guó rén?",
+            "meaning": "Xin hỏi, các bạn là người nước nào?"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h02-v13",
+        "text": "学生",
+        "reading": "xuéshēng",
+        "meaning": "học sinh, sinh viên",
+        "examples": [
+          {
+            "text": "我们是学生。",
+            "reading": "Wǒmen shì xuéshēng.",
+            "meaning": "Chúng tôi là học sinh."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h02-v14",
+        "text": "朋友",
+        "reading": "péngyou",
+        "meaning": "bạn, bạn bè",
+        "examples": [
+          {
+            "text": "王明是我朋友。",
+            "reading": "Wáng Míng shì wǒ péngyou.",
+            "meaning": "Vương Minh là bạn tôi."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h02-v15",
+        "text": "也",
+        "reading": "yě",
+        "meaning": "cũng",
+        "examples": [
+          {
+            "text": "我也是越南人。",
+            "reading": "Wǒ yě shì Yuènán rén.",
+            "meaning": "Tôi cũng là người Việt Nam."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h02-v16",
+        "text": "呢",
+        "reading": "ne",
+        "meaning": "đặt sau một từ để hỏi lại: còn … thì sao?",
+        "examples": [
+          {
+            "text": "我叫兰，你呢？",
+            "reading": "Wǒ jiào Lán, nǐ ne?",
+            "meaning": "Mình tên là Lan, còn bạn?"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h02-v17",
+        "text": "先生",
+        "reading": "xiānsheng",
+        "meaning": "ông, anh (gọi người nam một cách lịch sự)",
+        "examples": [
+          {
+            "text": "王先生，您好！",
+            "reading": "Wáng xiānsheng, nín hǎo!",
+            "meaning": "Chào ông Vương ạ!"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h02-v18",
+        "text": "女士",
+        "reading": "nǚshì",
+        "meaning": "bà, cô, chị (gọi người nữ một cách lịch sự)",
+        "examples": [
+          {
+            "text": "李女士，再见！",
+            "reading": "Lǐ nǚshì, zàijiàn!",
+            "meaning": "Tạm biệt bà Lý ạ!"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h02-v19",
+        "text": "很",
+        "reading": "hěn",
+        "meaning": "rất; thường đứng trước tính từ",
+        "examples": [
+          {
+            "text": "老师很好。",
+            "reading": "Lǎoshī hěn hǎo.",
+            "meaning": "Thầy giáo rất tốt."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h02-v20",
+        "text": "高兴",
+        "reading": "gāoxìng",
+        "meaning": "vui, vui mừng",
+        "examples": [
+          {
+            "text": "我很高兴！",
+            "reading": "Wǒ hěn gāoxìng!",
+            "meaning": "Mình vui lắm!"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h02-v21",
+        "text": "认识",
+        "reading": "rènshi",
+        "meaning": "quen, biết (một người)",
+        "examples": [
+          {
+            "text": "很高兴认识你！",
+            "reading": "Hěn gāoxìng rènshi nǐ!",
+            "meaning": "Rất vui được quen bạn!"
+          },
+          {
+            "text": "你认识她吗？",
+            "reading": "Nǐ rènshi tā ma?",
+            "meaning": "Bạn có quen cô ấy không?"
+          }
+        ],
+        "audio": null
+      }
+    ],
+    "grammar": [
+      {
+        "id": "h02-g1",
+        "pattern": "A + 是 / 不是 + B",
+        "meaning": "A là B / A không phải là B",
+        "explain": "是 nối hai danh từ, giống “là”. Phủ định thì thêm 不 trước 是: 不是 (bú shì). 是 không thay đổi theo người. Trước tính từ không dùng 是: “tôi rất vui” là 我很高兴, không phải 我是高兴.",
+        "examples": [
+          {
+            "text": "我是越南人。",
+            "reading": "Wǒ shì Yuènán rén.",
+            "meaning": "Tôi là người Việt Nam."
+          },
+          {
+            "text": "她是李老师。",
+            "reading": "Tā shì Lǐ lǎoshī.",
+            "meaning": "Cô ấy là cô Lý."
+          },
+          {
+            "text": "王明不是老师。",
+            "reading": "Wáng Míng bú shì lǎoshī.",
+            "meaning": "Vương Minh không phải là giáo viên."
+          },
+          {
+            "text": "我们不是中国人。",
+            "reading": "Wǒmen bú shì Zhōngguó rén.",
+            "meaning": "Chúng tôi không phải là người Trung Quốc."
+          }
+        ]
+      },
+      {
+        "id": "h02-g2",
+        "pattern": "…… + 吗？",
+        "meaning": "… không? / … phải không?",
+        "explain": "Giữ nguyên câu kể, thêm 吗 vào cuối là thành câu hỏi có – không. Câu có 是 thì đáp 对, 是 hoặc 不是. Câu có động từ khác thì thường nhắc lại động từ: 认识 hoặc 不认识. Câu đã có 什么 hay 哪 thì không thêm 吗.",
+        "examples": [
+          {
+            "text": "您是王先生吗？",
+            "reading": "Nín shì Wáng xiānsheng ma?",
+            "meaning": "Ông có phải là ông Vương không ạ?"
+          },
+          {
+            "text": "你认识李月吗？",
+            "reading": "Nǐ rènshi Lǐ Yuè ma?",
+            "meaning": "Bạn có quen Lý Nguyệt không?"
+          },
+          {
+            "text": "他叫阮南吗？",
+            "reading": "Tā jiào Ruǎn Nán ma?",
+            "meaning": "Anh ấy tên là Nguyễn Nam phải không?"
+          }
+        ]
+      },
+      {
+        "id": "h02-g3",
+        "pattern": "叫什么名字？ / 是哪国人？",
+        "meaning": "tên là gì? / là người nước nào?",
+        "explain": "Từ hỏi đứng đúng chỗ của câu trả lời, không đảo lên đầu câu: 我叫兰 → 你叫什么？ Khác tiếng Việt, 什么 và 哪 đứng trước danh từ: 什么名字 (tên gì), 哪国 (nước nào).",
+        "examples": [
+          {
+            "text": "请问，您叫什么名字？",
+            "reading": "Qǐngwèn, nín jiào shénme míngzi?",
+            "meaning": "Xin hỏi, chị tên là gì ạ?"
+          },
+          {
+            "text": "你们老师叫什么名字？",
+            "reading": "Nǐmen lǎoshī jiào shénme míngzi?",
+            "meaning": "Thầy cô của các bạn tên là gì?"
+          },
+          {
+            "text": "你是哪国人？",
+            "reading": "Nǐ shì nǎ guó rén?",
+            "meaning": "Bạn là người nước nào?"
+          }
+        ]
+      },
+      {
+        "id": "h02-g4",
+        "pattern": "A + 也 …… / A + 呢？",
+        "meaning": "A cũng … / còn A thì sao?",
+        "explain": "也 đứng sau chủ ngữ, trước động từ và trước cả 不: 我也是, 我也不是. Không đặt 也 ở đầu câu. 呢 đứng ngay sau người muốn hỏi, để hỏi lại đúng chuyện vừa nói: 我是学生，你呢？",
+        "examples": [
+          {
+            "text": "兰是学生，我也是学生。",
+            "reading": "Lán shì xuéshēng, wǒ yě shì xuéshēng.",
+            "meaning": "Lan là học sinh, mình cũng là học sinh."
+          },
+          {
+            "text": "我也不认识他。",
+            "reading": "Wǒ yě bú rènshi tā.",
+            "meaning": "Mình cũng không quen anh ấy."
+          },
+          {
+            "text": "我是越南人，你呢？",
+            "reading": "Wǒ shì Yuènán rén, nǐ ne?",
+            "meaning": "Mình là người Việt Nam, còn bạn?"
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "h02-d01",
+        "speaker": "王明",
+        "text": "你好！你叫什么名字？",
+        "reading": "Nǐ hǎo! Nǐ jiào shénme míngzi?",
+        "meaning": "Chào bạn! Bạn tên là gì?",
+        "audio": null
+      },
+      {
+        "id": "h02-d02",
+        "speaker": "兰",
+        "text": "我叫阮兰。你呢？",
+        "reading": "Wǒ jiào Ruǎn Lán. Nǐ ne?",
+        "meaning": "Mình tên là Nguyễn Lan. Còn bạn?",
+        "audio": null
+      },
+      {
+        "id": "h02-d03",
+        "speaker": "王明",
+        "text": "我叫王明。你是哪国人？",
+        "reading": "Wǒ jiào Wáng Míng. Nǐ shì nǎ guó rén?",
+        "meaning": "Mình tên là Vương Minh. Bạn là người nước nào?",
+        "audio": null
+      },
+      {
+        "id": "h02-d04",
+        "speaker": "兰",
+        "text": "我是越南人。你是中国人吗？",
+        "reading": "Wǒ shì Yuènán rén. Nǐ shì Zhōngguó rén ma?",
+        "meaning": "Mình là người Việt Nam. Bạn là người Trung Quốc phải không?",
+        "audio": null
+      },
+      {
+        "id": "h02-d05",
+        "speaker": "王明",
+        "text": "对。很高兴认识你！",
+        "reading": "Duì. Hěn gāoxìng rènshi nǐ!",
+        "meaning": "Đúng rồi. Rất vui được quen bạn!",
+        "audio": null
+      },
+      {
+        "id": "h02-d06",
+        "speaker": "兰",
+        "text": "认识你我也很高兴！",
+        "reading": "Rènshi nǐ wǒ yě hěn gāoxìng!",
+        "meaning": "Mình cũng rất vui được quen bạn!",
+        "audio": null
+      },
+      {
+        "id": "h02-d07",
+        "speaker": "李女士",
+        "text": "请问，您是王先生吗？",
+        "reading": "Qǐngwèn, nín shì Wáng xiānsheng ma?",
+        "meaning": "Xin hỏi, anh có phải là ông Vương không ạ?",
+        "audio": null
+      },
+      {
+        "id": "h02-d08",
+        "speaker": "南",
+        "text": "不是，我叫阮南，我是学生。",
+        "reading": "Bú shì, wǒ jiào Ruǎn Nán, wǒ shì xuéshēng.",
+        "meaning": "Không phải ạ, em tên là Nguyễn Nam, em là sinh viên.",
+        "audio": null
+      },
+      {
+        "id": "h02-d09",
+        "speaker": "李女士",
+        "text": "对不起！你认识王先生吗？",
+        "reading": "Duìbuqǐ! Nǐ rènshi Wáng xiānsheng ma?",
+        "meaning": "Xin lỗi em! Em có quen ông Vương không?",
+        "audio": null
+      },
+      {
+        "id": "h02-d10",
+        "speaker": "南",
+        "text": "认识，他是我们老师。",
+        "reading": "Rènshi, tā shì wǒmen lǎoshī.",
+        "meaning": "Có ạ, thầy ấy là thầy của bọn em.",
+        "audio": null
+      },
+      {
+        "id": "h02-d11",
+        "speaker": "李女士",
+        "text": "我是他朋友。谢谢你！",
+        "reading": "Wǒ shì tā péngyou. Xièxie nǐ!",
+        "meaning": "Chị là bạn của thầy ấy. Cảm ơn em nhé!",
+        "audio": null
+      },
+      {
+        "id": "h02-d12",
+        "speaker": "南",
+        "text": "不客气！",
+        "reading": "Bú kèqi!",
+        "meaning": "Không có gì ạ!",
+        "audio": null
+      }
+    ],
+    "slides": [
+      {
+        "id": "g-title",
+        "type": "title",
+        "text": "Bài 2 – Bạn tên là gì?"
+      },
+      {
+        "id": "g-goals",
+        "type": "note",
+        "title": "Mục tiêu buổi học",
+        "body": "Hỏi và nói tên, quốc tịch\nNói “là”, “không phải là” và hỏi câu có – không với 吗\nHỏi lại người đối diện bằng 呢 và nói “cũng” với 也"
+      },
+      {
+        "id": "h02-n1",
+        "type": "note",
+        "title": "不 đổi thanh khi nói",
+        "body": "不 đọc riêng là bù (thanh 4).\nTrước một chữ thanh 4, 不 đọc thành bú: 不是 bú shì, 不认识 bú rènshi.\nTrước thanh 1, 2, 3 vẫn đọc bù: 不高兴 bù gāoxìng, 不好 bù hǎo.\nTrong khoá học này, pinyin của 不 được ghi đúng như khi đọc.\nHai thanh 3 vẫn đổi như bài 1: 很好 viết hěn hǎo, đọc hén hǎo."
+      },
+      {
+        "id": "h02-w01",
+        "type": "vocab",
+        "refs": ["h02-v01", "h02-v02"]
+      },
+      {
+        "id": "h02-w02",
+        "type": "vocab",
+        "refs": ["h02-v03", "h02-v04"]
+      },
+      {
+        "id": "h02-w03",
+        "type": "vocab",
+        "refs": ["h02-v05", "h02-v06"]
+      },
+      {
+        "id": "h02-w04",
+        "type": "vocab",
+        "refs": ["h02-v07", "h02-v08"]
+      },
+      {
+        "id": "h02-w05",
+        "type": "vocab",
+        "refs": ["h02-v09", "h02-v10"]
+      },
+      {
+        "id": "h02-w06",
+        "type": "vocab",
+        "refs": ["h02-v11", "h02-v12"]
+      },
+      {
+        "id": "h02-w07",
+        "type": "vocab",
+        "refs": ["h02-v13", "h02-v14"]
+      },
+      {
+        "id": "h02-w08",
+        "type": "vocab",
+        "refs": ["h02-v15", "h02-v16"]
+      },
+      {
+        "id": "h02-w09",
+        "type": "vocab",
+        "refs": ["h02-v17", "h02-v18"]
+      },
+      {
+        "id": "h02-w10",
+        "type": "vocab",
+        "refs": ["h02-v19", "h02-v20"]
+      },
+      {
+        "id": "h02-w11",
+        "type": "vocab",
+        "refs": ["h02-v21"]
+      },
+      {
+        "id": "h02-n2",
+        "type": "note",
+        "title": "Từ Hán Việt dễ hiểu nhầm",
+        "body": "先生 (tiên sinh): ông, anh; cách gọi lịch sự hằng ngày.\n女士 (nữ sĩ): bà, cô; không phải nhà thơ nữ.\n认识 (nhận thức): quen biết một người.\n高兴 (cao hứng): vui.\n学生 (học sinh): cả học sinh lẫn sinh viên.\n朋友 là bạn bè nói chung, 同学 là bạn học cùng lớp, cùng trường."
+      },
+      {
+        "id": "g-grammar-h02-g1",
+        "type": "grammar",
+        "ref": "h02-g1"
+      },
+      {
+        "id": "g-grammar-h02-g2",
+        "type": "grammar",
+        "ref": "h02-g2"
+      },
+      {
+        "id": "g-grammar-h02-g3",
+        "type": "grammar",
+        "ref": "h02-g3"
+      },
+      {
+        "id": "g-grammar-h02-g4",
+        "type": "grammar",
+        "ref": "h02-g4"
+      },
+      {
+        "id": "h02-n3",
+        "type": "note",
+        "title": "Họ tên và quốc tịch",
+        "body": "Người Trung Quốc cũng nói họ trước, tên sau: 王明 là họ 王, tên 明.\nGọi lịch sự: họ + 先生 / 女士 / 老师, ví dụ 王先生, 李女士.\nTiếng Việt nói “ông Vương”, tiếng Trung nói ngược lại: 王先生.\nQuốc tịch cũng ngược: “người Việt Nam” là 越南人, “người Trung Quốc” là 中国人."
+      },
+      {
+        "id": "g-dialogue-h02-d01",
+        "type": "dialogue",
+        "refs": ["h02-d01", "h02-d02", "h02-d03"]
+      },
+      {
+        "id": "g-dialogue-h02-d04",
+        "type": "dialogue",
+        "refs": ["h02-d04", "h02-d05", "h02-d06"]
+      },
+      {
+        "id": "g-dialogue-h02-d07",
+        "type": "dialogue",
+        "refs": ["h02-d07", "h02-d08", "h02-d09"]
+      },
+      {
+        "id": "g-dialogue-h02-d10",
+        "type": "dialogue",
+        "refs": ["h02-d10", "h02-d11", "h02-d12"]
+      },
+      {
+        "id": "g-quiz-h02-q01",
+        "type": "quiz",
+        "ref": "h02-q01"
+      },
+      {
+        "id": "g-quiz-h02-q02",
+        "type": "quiz",
+        "ref": "h02-q02"
+      },
+      {
+        "id": "g-quiz-h02-q06",
+        "type": "quiz",
+        "ref": "h02-q06"
+      },
+      {
+        "id": "g-quiz-h02-q07",
+        "type": "quiz",
+        "ref": "h02-q07"
+      },
+      {
+        "id": "g-quiz-h02-q11",
+        "type": "quiz",
+        "ref": "h02-q11"
+      },
+      {
+        "id": "g-quiz-h02-q12",
+        "type": "quiz",
+        "ref": "h02-q12"
+      },
+      {
+        "id": "g-quiz-h02-q13",
+        "type": "quiz",
+        "ref": "h02-q13"
+      },
+      {
+        "id": "g-quiz-h02-q21",
+        "type": "quiz",
+        "ref": "h02-q21"
+      },
+      {
+        "id": "g-homework",
+        "type": "note",
+        "title": "Luyện thêm sau buổi học",
+        "body": "Ôn lại từ và mẫu câu hôm nay, rồi làm bài tập giáo viên giao trong lớp."
+      }
+    ],
+    "questions": [
+      {
+        "id": "h02-q01",
+        "prompt": "朋友 nghĩa là gì?",
+        "explain": "朋友 (péngyou, bằng hữu) là bạn, bạn bè. Học sinh là 学生, thầy cô giáo là 老师.",
+        "points": 1,
+        "tags": ["hsk1-02", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["người yêu", "bạn bè", "học sinh", "thầy cô giáo"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h02-q02",
+        "prompt": "Trong câu “王先生，您好！”, 先生 nghĩa là gì?",
+        "explain": "先生 (xiānsheng) đặt sau họ để gọi người nam một cách lịch sự: 王先生 là ông Vương. Gọi người nữ thì dùng 女士.",
+        "points": 1,
+        "tags": ["hsk1-02", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["bà, cô (gọi lịch sự)", "bác sĩ", "học sinh", "ông, anh (gọi lịch sự)"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h02-q03",
+        "prompt": "Từ nào nghĩa là “tên”?",
+        "explain": "名字 (míngzi, danh tự) là tên. 什么 nghĩa là “gì”: 什么名字 là “tên gì”.",
+        "points": 1,
+        "tags": ["hsk1-02", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["名字", "什么", "认识", "请问"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h02-q04",
+        "prompt": "Bạn mở đầu câu hỏi lịch sự với một người lạ: “____，您是李女士吗？”",
+        "explain": "请问 (qǐngwèn, xin hỏi) đứng đầu câu hỏi để tỏ ra lịch sự. 不客气 và 没关系 là lời đáp, không mở đầu câu hỏi.",
+        "points": 1,
+        "tags": ["hsk1-02", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["认识", "不客气", "请问", "没关系"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h02-q05",
+        "prompt": "Chọn từ đúng cho câu “Tôi không quen anh ấy.”: “我不____他。”",
+        "explain": "我不认识他。 认识 (rènshi) là động từ “quen, biết ai”. 高兴 là “vui”; 名字 và 朋友 là danh từ nên không đứng sau 不 ở đây.",
+        "points": 1,
+        "tags": ["hsk1-02", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["高兴", "名字", "朋友", "认识"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h02-q06",
+        "prompt": "Pinyin đúng của 认识 là gì?",
+        "explain": "认识 đọc là rènshi: r không phải l, sh cong lưỡi, 认 mang thanh 4.",
+        "points": 1,
+        "tags": ["hsk1-02", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["rènshi", "lènshi", "rènsi", "rénshi"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h02-q07",
+        "prompt": "Pinyin đúng của 中国 là gì?",
+        "explain": "中国 đọc là Zhōngguó: thanh 1 rồi thanh 2. zh cong lưỡi, không bật hơi; ch thì bật hơi.",
+        "points": 1,
+        "tags": ["hsk1-02", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["Zōngguó", "Zhōngguǒ", "Zhōngguó", "Chōngguó"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h02-q08",
+        "prompt": "Pinyin đúng của 女士 là gì?",
+        "explain": "女士 đọc là nǚshì. 女 có âm ü (chu môi mà đọc “i”), khác với u; 士 mang thanh 4.",
+        "points": 1,
+        "tags": ["hsk1-02", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["nǔshì", "nǚshì", "nǚsì", "nǚshí"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h02-q09",
+        "prompt": "Gõ pinyin có dấu của từ 名字 (tên).",
+        "explain": "名字 đọc là míngzi: chữ đầu thanh 2, chữ sau thanh nhẹ nên không có dấu.",
+        "points": 1,
+        "tags": ["hsk1-02", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "fill",
+        "inputMode": "pinyin",
+        "kanjiStrict": false,
+        "answer": ["míngzi"]
+      },
+      {
+        "id": "h02-q10",
+        "prompt": "Gõ pinyin có dấu của từ 朋友 (bạn bè).",
+        "explain": "朋友 đọc là péngyou: chữ đầu thanh 2, chữ sau thanh nhẹ nên không có dấu.",
+        "points": 1,
+        "tags": ["hsk1-02", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "fill",
+        "inputMode": "pinyin",
+        "kanjiStrict": false,
+        "answer": ["péngyou"]
+      },
+      {
+        "id": "h02-q11",
+        "prompt": "Nam là học sinh, không phải giáo viên: “阮南____老师。”",
+        "explain": "阮南不是老师。 Phủ định của 是 là 不是, 不 đứng trước. Dùng một mình 不 thì thiếu “là”, còn 也是 nghĩa là “cũng là”.",
+        "points": 1,
+        "tags": ["hsk1-02", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["是不", "不", "也是", "不是"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h02-q12",
+        "prompt": "“你是越南人____？” – “对，我是越南人。”",
+        "explain": "Câu trả lời là 对 (đúng), nên câu hỏi là câu có – không với 吗 ở cuối. 呢 dùng để hỏi lại, ngay sau người được hỏi: 你呢？",
+        "points": 1,
+        "tags": ["hsk1-02", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["呢", "吗", "也", "什么"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h02-q13",
+        "prompt": "“你叫____名字？” – “我叫李月。”",
+        "explain": "Hỏi tên dùng 什么名字, 什么 đứng trước 名字. Tiếng Trung không nói 哪名字; 吗 và 呢 không đứng trước danh từ.",
+        "points": 1,
+        "tags": ["hsk1-02", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["哪", "吗", "什么", "呢"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h02-q14",
+        "prompt": "“我是学生。” – “我____是学生。” (Mình cũng là học sinh.)",
+        "explain": "也 (cũng) đứng sau chủ ngữ, trước 是: 我也是学生。 很 không đứng trước 是 trong câu này.",
+        "points": 1,
+        "tags": ["hsk1-02", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["也", "呢", "很", "吗"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h02-q15",
+        "prompt": "“她是____？” – “她是中国人。”",
+        "explain": "“Người nước nào” là 哪国人: 哪 đứng trước 国, 人 đứng cuối. “人哪国” là dịch từng chữ từ tiếng Việt.",
+        "points": 1,
+        "tags": ["hsk1-02", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["人哪国", "哪国人", "国哪人", "哪人国"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h02-q16",
+        "prompt": "Sắp xếp thành câu: “Bạn có quen cô ấy không?”",
+        "explain": "你认识她吗？ Giữ trật tự câu kể rồi thêm 吗 ở cuối. 她认识你吗 lại là “Cô ấy có quen bạn không?”.",
+        "points": 1,
+        "tags": ["hsk1-02", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-zxewp4",
+            "text": "你"
+          },
+          {
+            "id": "p-rsfckp",
+            "text": "认识"
+          },
+          {
+            "id": "p-ac8z3n",
+            "text": "她"
+          },
+          {
+            "id": "p-pr69f7",
+            "text": "吗？"
+          }
+        ],
+        "answer": ["p-zxewp4", "p-rsfckp", "p-ac8z3n", "p-pr69f7"]
+      },
+      {
+        "id": "h02-q17",
+        "prompt": "Sắp xếp thành câu: “Cô ấy cũng là người Trung Quốc.”",
+        "explain": "她也是中国人。 也 đứng sau chủ ngữ và trước 是; tên nước đứng trước 人.",
+        "points": 1,
+        "tags": ["hsk1-02", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-5nwh8j",
+            "text": "她"
+          },
+          {
+            "id": "p-p3xf8n",
+            "text": "也"
+          },
+          {
+            "id": "p-z7yxcn",
+            "text": "是"
+          },
+          {
+            "id": "p-q4ugp7",
+            "text": "中国"
+          },
+          {
+            "id": "p-8nyndx",
+            "text": "人。"
+          }
+        ],
+        "answer": ["p-5nwh8j", "p-p3xf8n", "p-z7yxcn", "p-q4ugp7", "p-8nyndx"]
+      },
+      {
+        "id": "h02-q18",
+        "prompt": "Sắp xếp thành câu: “Thầy giáo của các bạn là người nước nào?”",
+        "explain": "你们老师是哪国人？ Từ hỏi 哪 đứng trước 国 và ở đúng chỗ của câu trả lời, không lên đầu câu.",
+        "points": 1,
+        "tags": ["hsk1-02", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-yjcv5z",
+            "text": "你们老师"
+          },
+          {
+            "id": "p-mg3ey8",
+            "text": "是"
+          },
+          {
+            "id": "p-vpuk9m",
+            "text": "哪"
+          },
+          {
+            "id": "p-ygw49e",
+            "text": "国"
+          },
+          {
+            "id": "p-tm3usf",
+            "text": "人？"
+          }
+        ],
+        "answer": ["p-yjcv5z", "p-mg3ey8", "p-vpuk9m", "p-ygw49e", "p-tm3usf"]
+      },
+      {
+        "id": "h02-q19",
+        "prompt": "Nối câu hỏi với câu trả lời.",
+        "explain": "Hỏi 什么名字 thì đáp tên, 哪国人 thì đáp quốc tịch. Hỏi 是…吗 thì đáp 是 hoặc 不是; hỏi 认识…吗 thì đáp 认识 hoặc 不认识.",
+        "points": 1,
+        "tags": ["hsk1-02", "hsk:match"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "match",
+        "left": ["你叫什么名字？", "你是哪国人？", "你是学生吗？", "你认识李月吗？"],
+        "right": ["我叫王明。", "认识，她是我朋友。", "不是，我是老师。", "我是越南人。"],
+        "answer": [
+          [0, 0],
+          [1, 3],
+          [2, 2],
+          [3, 1]
+        ]
+      },
+      {
+        "id": "h02-q20",
+        "prompt": "Nối từ với nghĩa đúng.",
+        "explain": "高兴 vui, 认识 quen biết, 请问 xin hỏi, 女士 bà hoặc cô, 国 nước.",
+        "points": 1,
+        "tags": ["hsk1-02", "hsk:match"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "match",
+        "left": ["高兴", "认识", "请问", "女士", "国"],
+        "right": ["xin hỏi", "nước, quốc gia", "vui", "bà, cô (gọi lịch sự)", "quen biết"],
+        "answer": [
+          [0, 2],
+          [1, 4],
+          [2, 0],
+          [3, 3],
+          [4, 1]
+        ]
+      },
+      {
+        "id": "h02-q21",
+        "prompt": "Một người bạn mới nói: “很高兴认识你！” Bạn đáp thế nào?",
+        "explain": "Bạn ấy nói “rất vui được quen bạn”, bạn đáp “mình cũng rất vui được quen bạn”. 不客气 đáp lời cảm ơn, 没关系 đáp lời xin lỗi.",
+        "points": 1,
+        "tags": ["hsk1-02", "hsk:reply"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["认识你我也很高兴！", "不客气，再见！", "没关系！", "我不认识你！"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h02-q22",
+        "prompt": "Bạn tên là Nguyễn Lan. Có người hỏi: “请问，您是王女士吗？” Bạn đáp thế nào?",
+        "explain": "Bạn không phải là bà Vương nên đáp 不是, rồi nói tên mình. 对 nghĩa là “đúng”, sẽ trái với sự thật.",
+        "points": 1,
+        "tags": ["hsk1-02", "hsk:reply"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["对，我叫阮兰。", "不是，我是王女士。", "不是，我叫阮兰。", "对，我是王女士。"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h02-q23",
+        "passage": "大家好！我叫阮南，我是越南人，我是学生。李月是我朋友，她是中国人，她也是学生。认识大家很高兴！",
+        "prompt": "Lý Nguyệt là ai?",
+        "explain": "Nam viết 李月是我朋友，她是中国人，她也是学生: là bạn, người Trung Quốc, cũng là học sinh.",
+        "points": 1,
+        "tags": ["hsk1-02", "hsk:reading"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": [
+          "Cô giáo người Trung Quốc của Nam",
+          "Bạn người Việt Nam của Nam, cũng là học sinh",
+          "Bạn người Trung Quốc của Nam, là giáo viên",
+          "Bạn người Trung Quốc của Nam, cũng là học sinh"
+        ],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h02-q24",
+        "passage": "兰：请问，您是李先生吗？\n王先生：不是，我是王先生。李先生是我朋友。\n兰：对不起！\n王先生：没关系。你是学生吗？\n兰：对，我是学生。",
+        "prompt": "Theo đoạn hội thoại, câu nào đúng?",
+        "explain": "Ông Vương nói 李先生是我朋友 nên hai người quen nhau. Lan nhầm người nên Lan mới là người xin lỗi, và Lan là học sinh.",
+        "points": 1,
+        "tags": ["hsk1-02", "hsk:reading"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": [
+          "Lan là bạn của ông Vương.",
+          "Ông Vương quen ông Lý.",
+          "Lan là giáo viên.",
+          "Ông Vương xin lỗi Lan."
+        ],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h02-q25",
+        "prompt": "Từ nào nghĩa là “vui”?",
+        "explain": "高兴 (gāoxìng) là vui. 认识 là quen biết, 请问 là xin hỏi, 名字 là tên.",
+        "points": 1,
+        "tags": ["hsk1-02", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["认识", "请问", "高兴", "名字"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h02-q26",
+        "prompt": "Chữ 国 trong 中国 và 哪国人 nghĩa là gì?",
+        "explain": "国 (guó, quốc) là nước. 人 là người, 哪 là nào.",
+        "points": 1,
+        "tags": ["hsk1-02", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["nước, quốc gia", "người", "nào", "thành phố"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h02-q27",
+        "prompt": "Bạn gọi lịch sự một phụ nữ họ Lý: “李____，您好！”",
+        "explain": "李女士 là bà Lý, cô Lý. 先生 chỉ gọi người nam; 朋友 không đặt sau họ để gọi như vậy.",
+        "points": 1,
+        "tags": ["hsk1-02", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["先生", "朋友", "名字", "女士"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h02-q28",
+        "prompt": "Pinyin đúng của 请问 là gì?",
+        "explain": "请问 đọc là qǐngwèn. q bật hơi, khác j; 请 kết thúc bằng ng, không phải n; 问 mang thanh 4.",
+        "points": 1,
+        "tags": ["hsk1-02", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["jǐngwèn", "qǐngwèn", "qǐnwèn", "qǐngwén"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h02-q29",
+        "prompt": "Pinyin đúng của 高兴 là gì?",
+        "explain": "高兴 đọc là gāoxìng: thanh 1 rồi thanh 4. g không bật hơi, khác k; vần cuối là ing.",
+        "points": 1,
+        "tags": ["hsk1-02", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["kāoxìng", "gāoxìn", "gāoxīng", "gāoxìng"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h02-q30",
+        "prompt": "“我叫王明，你____？” – “我叫阮兰。”",
+        "explain": "你呢？ là “còn bạn thì sao?”, hỏi lại đúng chuyện vừa nói. 吗 phải đứng cuối một câu đầy đủ, không nói 你吗 ở đây.",
+        "points": 1,
+        "tags": ["hsk1-02", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["呢", "吗", "也", "什么"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h02-q31",
+        "prompt": "“您是老师吗？” – “不，我____老师，我是学生。”",
+        "explain": "Câu trả lời bắt đầu bằng 不 và người nói là học sinh, nên phải là 我不是老师. Chỉ dùng 不 thì thiếu 是.",
+        "points": 1,
+        "tags": ["hsk1-02", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["是", "不", "不是", "也是"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h02-q32",
+        "prompt": "Lan không quen anh ấy. Bạn nói “Mình cũng không quen anh ấy.”: “我____他。”",
+        "explain": "也 đứng trước 不, 不 đứng trước động từ: 我也不认识他。 Trật tự này giống “cũng không quen” của tiếng Việt.",
+        "points": 1,
+        "tags": ["hsk1-02", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["不也认识", "也不认识", "不认识也", "认识也不"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h02-q33",
+        "prompt": "Bạn muốn hỏi “Bạn của cậu có phải là học sinh không?”: “____？”",
+        "explain": "Giữ nguyên câu kể 你朋友是学生 rồi thêm 吗 vào cuối cùng. 吗 không đứng đầu hay giữa câu.",
+        "points": 1,
+        "tags": ["hsk1-02", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["你朋友吗是学生", "吗你朋友是学生", "你朋友是吗学生", "你朋友是学生吗"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h02-q34",
+        "prompt": "Sắp xếp thành câu: “Tôi không quen bạn của anh ấy.”",
+        "explain": "我不认识他朋友。 “Bạn của anh ấy” là 他朋友, người đứng trước. 我朋友不认识他 lại là “Bạn tôi không quen anh ấy”.",
+        "points": 1,
+        "tags": ["hsk1-02", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-qbjfvf",
+            "text": "我"
+          },
+          {
+            "id": "p-x7suk5",
+            "text": "不"
+          },
+          {
+            "id": "p-g25uah",
+            "text": "认识"
+          },
+          {
+            "id": "p-bk6j7k",
+            "text": "他"
+          },
+          {
+            "id": "p-xyt8m3",
+            "text": "朋友。"
+          }
+        ],
+        "answer": ["p-qbjfvf", "p-x7suk5", "p-g25uah", "p-bk6j7k", "p-xyt8m3"]
+      },
+      {
+        "id": "h02-q35",
+        "prompt": "Sắp xếp thành câu: “Anh ấy cũng tên là Vương Minh à?”",
+        "explain": "他也叫王明吗？ 也 đứng trước động từ 叫, 吗 đứng cuối câu.",
+        "points": 1,
+        "tags": ["hsk1-02", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-wedsk7",
+            "text": "他"
+          },
+          {
+            "id": "p-cekmht",
+            "text": "也"
+          },
+          {
+            "id": "p-ctj8d5",
+            "text": "叫"
+          },
+          {
+            "id": "p-bzqyxn",
+            "text": "王明"
+          },
+          {
+            "id": "p-p8m5cv",
+            "text": "吗？"
+          }
+        ],
+        "answer": ["p-wedsk7", "p-cekmht", "p-ctj8d5", "p-bzqyxn", "p-p8m5cv"]
+      },
+      {
+        "id": "h02-q36",
+        "prompt": "Sắp xếp thành câu: “Chúng tôi không phải là người Bắc Kinh.”",
+        "explain": "我们不是北京人。 不 đứng trước 是, tên nơi chốn đứng trước 人.",
+        "points": 1,
+        "tags": ["hsk1-02", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-enxugg",
+            "text": "我们"
+          },
+          {
+            "id": "p-bdktmg",
+            "text": "不"
+          },
+          {
+            "id": "p-xr22rm",
+            "text": "是"
+          },
+          {
+            "id": "p-usmwzd",
+            "text": "北京"
+          },
+          {
+            "id": "p-djt988",
+            "text": "人。"
+          }
+        ],
+        "answer": ["p-enxugg", "p-bdktmg", "p-xr22rm", "p-usmwzd", "p-djt988"]
+      },
+      {
+        "id": "h02-q37",
+        "prompt": "Nối chữ với pinyin đúng.",
+        "explain": "叫 jiào, 也 yě, 很 hěn, 哪 nǎ, 对 duì, 是 shì. 也, 很, 哪 mang thanh 3; 叫, 对, 是 mang thanh 4.",
+        "points": 1,
+        "tags": ["hsk1-02", "hsk:match"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "match",
+        "left": ["叫", "也", "很", "哪", "对", "是"],
+        "right": ["shì", "yě", "nǎ", "hěn", "duì", "jiào"],
+        "answer": [
+          [0, 5],
+          [1, 1],
+          [2, 3],
+          [3, 2],
+          [4, 4],
+          [5, 0]
+        ]
+      },
+      {
+        "id": "h02-q38",
+        "prompt": "Bạn mới người Trung Quốc hỏi: “你是哪国人？” Bạn đáp thế nào?",
+        "explain": "哪国人 hỏi quốc tịch nên đáp 我是越南人. 我叫… trả lời câu hỏi về tên.",
+        "points": 1,
+        "tags": ["hsk1-02", "hsk:reply"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["我是越南人，你呢？", "我叫阮南，你呢？", "对，我是学生。", "我也认识他。"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h02-q39",
+        "passage": "李老师：同学，你好！你叫什么名字？\n兰：老师好！我叫阮兰。\n李老师：你是中国人吗？\n兰：不是，我是越南人。",
+        "prompt": "Theo đoạn hội thoại, câu nào đúng?",
+        "explain": "Cô Lý phải hỏi 你叫什么名字 nên trước đó cô chưa biết tên Lan. Lan nói mình không phải người Trung Quốc mà là người Việt Nam.",
+        "points": 1,
+        "tags": ["hsk1-02", "hsk:reading"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": [
+          "Lan là người Trung Quốc.",
+          "Cô Lý mới biết tên của Lan.",
+          "Lan hỏi tên của cô Lý.",
+          "Lan là bạn của cô Lý."
+        ],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h02-q40",
+        "passage": "您好！我叫王明，我是中国人，我是学生。我朋友叫阮兰，她也是学生。她不是中国人，她是越南人。您呢？您叫什么名字？",
+        "prompt": "Vương Minh và Lan giống nhau ở điểm nào?",
+        "explain": "Vương Minh viết 我是学生 và 她也是学生 nên cả hai là học sinh. Vương Minh là người Trung Quốc, còn Lan là người Việt Nam.",
+        "points": 1,
+        "tags": ["hsk1-02", "hsk:reading"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": [
+          "Cả hai là người Trung Quốc.",
+          "Cả hai là người Việt Nam.",
+          "Cả hai là học sinh.",
+          "Cả hai là giáo viên."
+        ],
+        "multiple": false,
+        "answer": [2]
+      }
+    ]
+  },
+  "authoring": {
+    "templateId": "vocabulary",
+    "templateVersion": 1,
+    "audience": "Người Việt mới bắt đầu học tiếng Trung",
+    "prerequisites": "Đã học bài 1 của khoá HSK 1.",
+    "difficulty": "beginner",
+    "step": 0,
+    "generatedSlides": {}
+  }
+}

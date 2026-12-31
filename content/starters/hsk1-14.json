@@ -1,0 +1,1321 @@
+{
+  "title": "Bài 14 – Sở thích",
+  "order": 14,
+  "content": {
+    "schemaVersion": 2,
+    "context": {
+      "subject": "chinese",
+      "languageTag": "zh-Hans",
+      "instructionLanguageTag": "vi-VN",
+      "locale": "zh-CN"
+    },
+    "objectives": [
+      "Kể sở thích: xem phim, xem ti vi, nghe nhạc, hát",
+      "Phân biệt nhìn với nhìn thấy, nghe với nghe thấy",
+      "Đếm và tả chó mèo với lượng từ 只",
+      "Nhờ người khác làm lại bằng 再"
+    ],
+    "vocab": [
+      {
+        "id": "h14-v01",
+        "text": "电影",
+        "reading": "diànyǐng",
+        "meaning": "phim (điện ảnh)",
+        "examples": [
+          {
+            "text": "我们晚上看电影吧。",
+            "reading": "Wǒmen wǎnshang kàn diànyǐng ba.",
+            "meaning": "Tối nay mình xem phim nhé."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h14-v02",
+        "text": "电视",
+        "reading": "diànshì",
+        "meaning": "ti vi, truyền hình",
+        "examples": [
+          {
+            "text": "爸爸在家看电视。",
+            "reading": "Bàba zài jiā kàn diànshì.",
+            "meaning": "Bố xem ti vi ở nhà."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h14-v03",
+        "text": "听",
+        "reading": "tīng",
+        "meaning": "nghe",
+        "examples": [
+          {
+            "text": "你听，外边下雨了。",
+            "reading": "Nǐ tīng, wàibian xià yǔ le.",
+            "meaning": "Bạn nghe kìa, ngoài trời mưa rồi."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h14-v04",
+        "text": "听见",
+        "reading": "tīngjiàn",
+        "meaning": "nghe thấy",
+        "examples": [
+          {
+            "text": "对不起，我没听见。",
+            "reading": "Duìbuqǐ, wǒ méi tīngjiàn.",
+            "meaning": "Xin lỗi, tôi không nghe thấy."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h14-v05",
+        "text": "见",
+        "reading": "jiàn",
+        "meaning": "gặp; thấy",
+        "examples": [
+          {
+            "text": "明天见！",
+            "reading": "Míngtiān jiàn!",
+            "meaning": "Mai gặp nhé!"
+          },
+          {
+            "text": "我想见你的家人。",
+            "reading": "Wǒ xiǎng jiàn nǐ de jiārén.",
+            "meaning": "Tôi muốn gặp người nhà bạn."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h14-v06",
+        "text": "看见",
+        "reading": "kànjiàn",
+        "meaning": "nhìn thấy",
+        "examples": [
+          {
+            "text": "我看见王老师了。",
+            "reading": "Wǒ kànjiàn Wáng lǎoshī le.",
+            "meaning": "Tôi nhìn thấy thầy Vương rồi."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h14-v07",
+        "text": "唱",
+        "reading": "chàng",
+        "meaning": "hát",
+        "examples": [
+          {
+            "text": "你会唱中文歌吗？",
+            "reading": "Nǐ huì chàng Zhōngwén gē ma?",
+            "meaning": "Bạn biết hát bài hát tiếng Trung không?"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h14-v08",
+        "text": "歌",
+        "reading": "gē",
+        "meaning": "bài hát; 唱歌: ca hát",
+        "examples": [
+          {
+            "text": "她很喜欢唱歌。",
+            "reading": "Tā hěn xǐhuan chàng gē.",
+            "meaning": "Cô ấy rất thích ca hát."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h14-v09",
+        "text": "好听",
+        "reading": "hǎotīng",
+        "meaning": "hay, nghe êm tai",
+        "examples": [
+          {
+            "text": "你的名字真好听。",
+            "reading": "Nǐ de míngzi zhēn hǎotīng.",
+            "meaning": "Tên của bạn nghe hay thật."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h14-v10",
+        "text": "好看",
+        "reading": "hǎokàn",
+        "meaning": "đẹp, ưa nhìn; hay (phim, sách)",
+        "examples": [
+          {
+            "text": "这件衣服很好看。",
+            "reading": "Zhè jiàn yīfu hěn hǎokàn.",
+            "meaning": "Chiếc áo này rất đẹp."
+          },
+          {
+            "text": "昨天的电影很好看。",
+            "reading": "Zuótiān de diànyǐng hěn hǎokàn.",
+            "meaning": "Bộ phim hôm qua rất hay."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h14-v11",
+        "text": "玩",
+        "reading": "wán",
+        "meaning": "chơi, đi chơi",
+        "examples": [
+          {
+            "text": "星期天来我家玩吧。",
+            "reading": "Xīngqītiān lái wǒ jiā wán ba.",
+            "meaning": "Chủ nhật đến nhà mình chơi nhé."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h14-v12",
+        "text": "好玩儿",
+        "reading": "hǎowánr",
+        "meaning": "vui, thú vị (chơi thích)",
+        "examples": [
+          {
+            "text": "北京很好玩儿。",
+            "reading": "Běijīng hěn hǎowánr.",
+            "meaning": "Bắc Kinh chơi rất thích."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h14-v13",
+        "text": "猫",
+        "reading": "māo",
+        "meaning": "con mèo",
+        "examples": [
+          {
+            "text": "猫在椅子上睡觉。",
+            "reading": "Māo zài yǐzi shang shuìjiào.",
+            "meaning": "Con mèo ngủ trên ghế."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h14-v14",
+        "text": "狗",
+        "reading": "gǒu",
+        "meaning": "con chó",
+        "examples": [
+          {
+            "text": "我女儿想要一只狗。",
+            "reading": "Wǒ nǚ'ér xiǎng yào yì zhī gǒu.",
+            "meaning": "Con gái tôi muốn có một con chó."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h14-v15",
+        "text": "只",
+        "reading": "zhī",
+        "meaning": "con (lượng từ cho chó, mèo và nhiều con vật khác)",
+        "examples": [
+          {
+            "text": "他家有两只小猫。",
+            "reading": "Tā jiā yǒu liǎng zhī xiǎo māo.",
+            "meaning": "Nhà anh ấy có hai con mèo nhỏ."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h14-v16",
+        "text": "它",
+        "reading": "tā",
+        "meaning": "nó (con vật, đồ vật)",
+        "examples": [
+          {
+            "text": "它叫什么名字？",
+            "reading": "Tā jiào shénme míngzi?",
+            "meaning": "Nó tên là gì?"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h14-v17",
+        "text": "它们",
+        "reading": "tāmen",
+        "meaning": "chúng, chúng nó (con vật, đồ vật)",
+        "examples": [
+          {
+            "text": "它们都是我家的狗。",
+            "reading": "Tāmen dōu shì wǒ jiā de gǒu.",
+            "meaning": "Chúng đều là chó nhà tôi."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h14-v18",
+        "text": "漂亮",
+        "reading": "piàoliang",
+        "meaning": "đẹp, xinh",
+        "examples": [
+          {
+            "text": "你的新车真漂亮！",
+            "reading": "Nǐ de xīn chē zhēn piàoliang!",
+            "meaning": "Xe mới của bạn đẹp thật!"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h14-v19",
+        "text": "爱",
+        "reading": "ài",
+        "meaning": "yêu; thích, hay (làm gì)",
+        "examples": [
+          {
+            "text": "我爱我的家人。",
+            "reading": "Wǒ ài wǒ de jiārén.",
+            "meaning": "Tôi yêu gia đình tôi."
+          },
+          {
+            "text": "弟弟爱吃苹果。",
+            "reading": "Dìdi ài chī píngguǒ.",
+            "meaning": "Em trai thích ăn táo."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h14-v20",
+        "text": "再",
+        "reading": "zài",
+        "meaning": "lại, lần nữa (việc sắp làm)",
+        "examples": [
+          {
+            "text": "请再说一下。",
+            "reading": "Qǐng zài shuō yíxià.",
+            "meaning": "Xin nói lại một chút."
+          }
+        ],
+        "audio": null
+      }
+    ],
+    "grammar": [
+      {
+        "id": "h14-g1",
+        "pattern": "看 / 听 và 看见 / 听见",
+        "meaning": "nhìn / nghe và nhìn thấy / nghe thấy",
+        "explain": "看, 听 là hành động có chủ ý; 看见, 听见 là kết quả: đã thấy, đã nghe được. Tiếng Việt cũng thêm “thấy” như vậy. Nói “không nhìn thấy” (việc đã rồi) dùng 没看见, không dùng 不看见.",
+        "examples": [
+          {
+            "text": "你看，那儿有一只猫！",
+            "reading": "Nǐ kàn, nàr yǒu yì zhī māo!",
+            "meaning": "Bạn nhìn kìa, đằng kia có một con mèo!"
+          },
+          {
+            "text": "我没看见你的手机。",
+            "reading": "Wǒ méi kànjiàn nǐ de shǒujī.",
+            "meaning": "Tôi không nhìn thấy điện thoại của bạn."
+          },
+          {
+            "text": "她在听歌。",
+            "reading": "Tā zài tīng gē.",
+            "meaning": "Cô ấy đang nghe nhạc."
+          },
+          {
+            "text": "你听见了吗？",
+            "reading": "Nǐ tīngjiàn le ma?",
+            "meaning": "Bạn có nghe thấy không?"
+          }
+        ]
+      },
+      {
+        "id": "h14-g2",
+        "pattern": "好听 / 好看 / 好玩儿 / 好吃",
+        "meaning": "hay, đẹp, vui, ngon",
+        "explain": "好 ghép với một số động từ thành tính từ: nghe hay, nhìn đẹp, chơi vui, ăn ngon. Dùng như mọi tính từ: thêm 很, 真, 非常 ở trước, không cần 是. Phim và sách hay thì khen 好看, không khen 好听.",
+        "examples": [
+          {
+            "text": "他唱歌非常好听。",
+            "reading": "Tā chàng gē fēicháng hǎotīng.",
+            "meaning": "Anh ấy hát rất hay."
+          },
+          {
+            "text": "这本书不好看。",
+            "reading": "Zhè běn shū bù hǎokàn.",
+            "meaning": "Quyển sách này không hay."
+          },
+          {
+            "text": "河内好玩儿吗？",
+            "reading": "Hénèi hǎowánr ma?",
+            "meaning": "Hà Nội chơi có vui không?"
+          }
+        ]
+      },
+      {
+        "id": "h14-g3",
+        "pattern": "Số / 这 / 那 / 几 + 只 + con vật",
+        "meaning": "… con …",
+        "explain": "只 (zhī) là lượng từ cho chó, mèo và nhiều con vật khác, giống chữ “con”. Không bỏ được 只 giữa số và danh từ. “Hai con” là 两只, không phải 二只. Nói “con mèo này” là 这只猫.",
+        "examples": [
+          {
+            "text": "我朋友家有三只狗。",
+            "reading": "Wǒ péngyou jiā yǒu sān zhī gǒu.",
+            "meaning": "Nhà bạn tôi có ba con chó."
+          },
+          {
+            "text": "这只猫是谁的？",
+            "reading": "Zhè zhī māo shì shéi de?",
+            "meaning": "Con mèo này của ai?"
+          },
+          {
+            "text": "你看见了几只？",
+            "reading": "Nǐ kànjiàn le jǐ zhī?",
+            "meaning": "Bạn nhìn thấy mấy con?"
+          }
+        ]
+      },
+      {
+        "id": "h14-g4",
+        "pattern": "再 + động từ",
+        "meaning": "… lại, … lần nữa",
+        "explain": "再 đứng TRƯỚC động từ, còn tiếng Việt thường để “lại” ở sau: “nói lại” là 再说. 再 dùng cho việc chưa xảy ra: lời nhờ, lời hẹn, lời rủ. Nếu có từ chỉ thời gian, thời gian đứng trước 再.",
+        "examples": [
+          {
+            "text": "我们再听一下吧。",
+            "reading": "Wǒmen zài tīng yíxià ba.",
+            "meaning": "Mình nghe lại một chút nhé."
+          },
+          {
+            "text": "你明天再来吧。",
+            "reading": "Nǐ míngtiān zài lái ba.",
+            "meaning": "Mai bạn lại đến nhé."
+          },
+          {
+            "text": "请再给我一个。",
+            "reading": "Qǐng zài gěi wǒ yí gè.",
+            "meaning": "Cho tôi thêm một cái nữa."
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "h14-d01",
+        "speaker": "李月",
+        "text": "兰，你家的猫呢？我没看见它。",
+        "reading": "Lán, nǐ jiā de māo ne? Wǒ méi kànjiàn tā.",
+        "meaning": "Lan ơi, con mèo nhà bạn đâu? Mình không thấy nó.",
+        "audio": null
+      },
+      {
+        "id": "h14-d02",
+        "speaker": "兰",
+        "text": "你看，它在桌子下。",
+        "reading": "Nǐ kàn, tā zài zhuōzi xià.",
+        "meaning": "Bạn nhìn này, nó ở dưới bàn.",
+        "audio": null
+      },
+      {
+        "id": "h14-d03",
+        "speaker": "李月",
+        "text": "真漂亮！它叫什么？",
+        "reading": "Zhēn piàoliang! Tā jiào shénme?",
+        "meaning": "Xinh thật! Nó tên là gì?",
+        "audio": null
+      },
+      {
+        "id": "h14-d04",
+        "speaker": "兰",
+        "text": "它叫包子，两岁了。",
+        "reading": "Tā jiào Bāozi, liǎng suì le.",
+        "meaning": "Nó tên là Bánh Bao, hai tuổi rồi.",
+        "audio": null
+      },
+      {
+        "id": "h14-d05",
+        "speaker": "李月",
+        "text": "你家还有狗吗？",
+        "reading": "Nǐ jiā hái yǒu gǒu ma?",
+        "meaning": "Nhà bạn còn có chó nữa không?",
+        "audio": null
+      },
+      {
+        "id": "h14-d06",
+        "speaker": "兰",
+        "text": "有两只，它们在外边玩。",
+        "reading": "Yǒu liǎng zhī, tāmen zài wàibian wán.",
+        "meaning": "Có hai con, chúng đang chơi ở ngoài.",
+        "audio": null
+      },
+      {
+        "id": "h14-d07",
+        "speaker": "王明",
+        "text": "我听见你唱歌了，真好听！",
+        "reading": "Wǒ tīngjiàn nǐ chàng gē le, zhēn hǎotīng!",
+        "meaning": "Mình nghe thấy bạn hát rồi, hay thật!",
+        "audio": null
+      },
+      {
+        "id": "h14-d08",
+        "speaker": "南",
+        "text": "谢谢！我很爱唱中文歌。",
+        "reading": "Xièxie! Wǒ hěn ài chàng Zhōngwén gē.",
+        "meaning": "Cảm ơn! Mình rất thích hát nhạc Trung.",
+        "audio": null
+      },
+      {
+        "id": "h14-d09",
+        "speaker": "王明",
+        "text": "再唱一个吧！",
+        "reading": "Zài chàng yí gè ba!",
+        "meaning": "Hát thêm một bài nữa đi!",
+        "audio": null
+      },
+      {
+        "id": "h14-d10",
+        "speaker": "南",
+        "text": "不唱了，我想看电视。",
+        "reading": "Bú chàng le, wǒ xiǎng kàn diànshì.",
+        "meaning": "Không hát nữa đâu, mình muốn xem ti vi.",
+        "audio": null
+      },
+      {
+        "id": "h14-d11",
+        "speaker": "王明",
+        "text": "我们去电影院看电影吧。",
+        "reading": "Wǒmen qù diànyǐngyuàn kàn diànyǐng ba.",
+        "meaning": "Mình ra rạp xem phim đi.",
+        "audio": null
+      },
+      {
+        "id": "h14-d12",
+        "speaker": "南",
+        "text": "好！今天的电影好看吗？",
+        "reading": "Hǎo! Jīntiān de diànyǐng hǎokàn ma?",
+        "meaning": "Được! Phim hôm nay có hay không?",
+        "audio": null
+      }
+    ],
+    "slides": [
+      {
+        "id": "g-title",
+        "type": "title",
+        "text": "Bài 14 – Sở thích"
+      },
+      {
+        "id": "g-goals",
+        "type": "note",
+        "title": "Mục tiêu buổi học",
+        "body": "Kể sở thích: xem phim, xem ti vi, nghe nhạc, hát\nPhân biệt nhìn với nhìn thấy, nghe với nghe thấy\nĐếm và tả chó mèo với lượng từ 只\nNhờ người khác làm lại bằng 再"
+      },
+      {
+        "id": "h14-w01",
+        "type": "vocab",
+        "refs": ["h14-v01", "h14-v02"]
+      },
+      {
+        "id": "h14-w02",
+        "type": "vocab",
+        "refs": ["h14-v03", "h14-v04"]
+      },
+      {
+        "id": "h14-w03",
+        "type": "vocab",
+        "refs": ["h14-v05", "h14-v06"]
+      },
+      {
+        "id": "h14-w04",
+        "type": "vocab",
+        "refs": ["h14-v07", "h14-v08"]
+      },
+      {
+        "id": "h14-w05",
+        "type": "vocab",
+        "refs": ["h14-v09", "h14-v10"]
+      },
+      {
+        "id": "h14-w06",
+        "type": "vocab",
+        "refs": ["h14-v11", "h14-v12"]
+      },
+      {
+        "id": "h14-w07",
+        "type": "vocab",
+        "refs": ["h14-v13", "h14-v14"]
+      },
+      {
+        "id": "h14-w08",
+        "type": "vocab",
+        "refs": ["h14-v15", "h14-v16"]
+      },
+      {
+        "id": "h14-w09",
+        "type": "vocab",
+        "refs": ["h14-v17", "h14-v18"]
+      },
+      {
+        "id": "h14-w10",
+        "type": "vocab",
+        "refs": ["h14-v19", "h14-v20"]
+      },
+      {
+        "id": "h14-n1",
+        "type": "note",
+        "title": "Ba chữ tā",
+        "body": "他 (anh ấy), 她 (cô ấy) và 它 (nó) đều đọc là tā.\nNghe thì giống nhau, chỉ khi viết mới phân biệt được.\n它 dùng cho con vật và đồ vật: 它是我的猫。\nSố nhiều cũng vậy: 他们, 她们, 它们 đều đọc là tāmen."
+      },
+      {
+        "id": "g-grammar-h14-g1",
+        "type": "grammar",
+        "ref": "h14-g1"
+      },
+      {
+        "id": "g-grammar-h14-g2",
+        "type": "grammar",
+        "ref": "h14-g2"
+      },
+      {
+        "id": "g-grammar-h14-g3",
+        "type": "grammar",
+        "ref": "h14-g3"
+      },
+      {
+        "id": "g-grammar-h14-g4",
+        "type": "grammar",
+        "ref": "h14-g4"
+      },
+      {
+        "id": "h14-n2",
+        "type": "note",
+        "title": "再见 nghĩa là gì?",
+        "body": "再 (lại) + 见 (gặp) = 再见, đúng nghĩa là “hẹn gặp lại”.\nBiết hẹn lúc nào thì thay 再 bằng thời gian:\n明天见！ Mai gặp nhé!\n星期六见！ Thứ Bảy gặp nhé!"
+      },
+      {
+        "id": "g-dialogue-h14-d01",
+        "type": "dialogue",
+        "refs": ["h14-d01", "h14-d02", "h14-d03"]
+      },
+      {
+        "id": "g-dialogue-h14-d04",
+        "type": "dialogue",
+        "refs": ["h14-d04", "h14-d05", "h14-d06"]
+      },
+      {
+        "id": "g-dialogue-h14-d07",
+        "type": "dialogue",
+        "refs": ["h14-d07", "h14-d08", "h14-d09"]
+      },
+      {
+        "id": "g-dialogue-h14-d10",
+        "type": "dialogue",
+        "refs": ["h14-d10", "h14-d11", "h14-d12"]
+      },
+      {
+        "id": "g-quiz-h14-q01",
+        "type": "quiz",
+        "ref": "h14-q01"
+      },
+      {
+        "id": "g-quiz-h14-q02",
+        "type": "quiz",
+        "ref": "h14-q02"
+      },
+      {
+        "id": "g-quiz-h14-q06",
+        "type": "quiz",
+        "ref": "h14-q06"
+      },
+      {
+        "id": "g-quiz-h14-q07",
+        "type": "quiz",
+        "ref": "h14-q07"
+      },
+      {
+        "id": "g-quiz-h14-q11",
+        "type": "quiz",
+        "ref": "h14-q11"
+      },
+      {
+        "id": "g-quiz-h14-q12",
+        "type": "quiz",
+        "ref": "h14-q12"
+      },
+      {
+        "id": "g-quiz-h14-q13",
+        "type": "quiz",
+        "ref": "h14-q13"
+      },
+      {
+        "id": "g-quiz-h14-q21",
+        "type": "quiz",
+        "ref": "h14-q21"
+      },
+      {
+        "id": "g-homework",
+        "type": "note",
+        "title": "Luyện thêm sau buổi học",
+        "body": "Ôn lại từ và mẫu câu hôm nay, rồi làm bài tập giáo viên giao trong lớp."
+      }
+    ],
+    "questions": [
+      {
+        "id": "h14-q01",
+        "prompt": "Từ nào nghĩa là “ti vi”?",
+        "explain": "电视 là ti vi. Bốn từ đều có chữ 电 (điện): 电影 là phim, 电脑 là máy tính, 电话 là điện thoại.",
+        "points": 1,
+        "tags": ["hsk1-14", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["电影", "电脑", "电视", "电话"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h14-q02",
+        "prompt": "漂亮 nghĩa là gì?",
+        "explain": "漂亮 là “đẹp, xinh”, dùng cho người, đồ vật và con vật. “Vui, thú vị” là 好玩儿, “êm tai” là 好听.",
+        "points": 1,
+        "tags": ["hsk1-14", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["đẹp, xinh", "vui, thú vị", "hay, êm tai", "mới"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h14-q03",
+        "prompt": "Chọn từ điền vào chỗ trống: “我家有两只小____。”",
+        "explain": "只 là lượng từ cho con vật, nên chỉ 狗 (chó) hợp. Sách đi với 本; xe và cửa hàng cũng không đếm bằng 只.",
+        "points": 1,
+        "tags": ["hsk1-14", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["车", "书", "店", "狗"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h14-q04",
+        "prompt": "Chọn từ điền vào chỗ trống: “他会____中文歌。”",
+        "explain": "“Hát bài hát” là 唱歌. 说 dùng với tiếng nói (说汉语), không dùng với 歌.",
+        "points": 1,
+        "tags": ["hsk1-14", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["说", "唱", "玩", "穿"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h14-q05",
+        "prompt": "Muốn khen một giọng hát “hay, êm tai”, bạn dùng từ nào?",
+        "explain": "听 là nghe nên 好听 là “nghe hay”. 好看 khen thứ mình nhìn, 好吃 khen món ăn, 好玩儿 khen chỗ chơi hay trò chơi.",
+        "points": 1,
+        "tags": ["hsk1-14", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["好听", "好看", "好吃", "好玩儿"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h14-q06",
+        "prompt": "Chọn pinyin đúng của 电影.",
+        "explain": "电影 đọc là diànyǐng: 电 thanh 4 với âm d, 影 thanh 3 và có ng ở cuối.",
+        "points": 1,
+        "tags": ["hsk1-14", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["diànyǐn", "diànyǐng", "tiànyǐng", "diányǐng"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h14-q07",
+        "prompt": "Chọn pinyin đúng của 猫.",
+        "explain": "猫 đọc là māo, thanh 1: giọng cao và ngang, vần ao.",
+        "points": 1,
+        "tags": ["hsk1-14", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["máo", "mǎo", "mōu", "māo"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h14-q08",
+        "prompt": "Chọn pinyin đúng của 唱.",
+        "explain": "唱 đọc là chàng, thanh 4, âm ch bật hơi và có ng ở cuối. zh là âm không bật hơi.",
+        "points": 1,
+        "tags": ["hsk1-14", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["chàn", "zhàng", "chàng", "cháng"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h14-q09",
+        "prompt": "Gõ pinyin có dấu của từ 听见 (nghe thấy).",
+        "explain": "听见 đọc là tīngjiàn: 听 thanh 1, 见 thanh 4.",
+        "points": 1,
+        "tags": ["hsk1-14", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "fill",
+        "inputMode": "pinyin",
+        "kanjiStrict": false,
+        "answer": ["tīngjiàn"]
+      },
+      {
+        "id": "h14-q10",
+        "prompt": "Gõ pinyin có dấu của từ 狗 (con chó).",
+        "explain": "狗 đọc là gǒu, thanh 3. Dấu thanh đặt trên chữ o.",
+        "points": 1,
+        "tags": ["hsk1-14", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "fill",
+        "inputMode": "pinyin",
+        "kanjiStrict": false,
+        "answer": ["gǒu"]
+      },
+      {
+        "id": "h14-q11",
+        "prompt": "“我找了一下，____你的手机。” (Tôi tìm rồi, không nhìn thấy điện thoại của bạn.)",
+        "explain": "“Không nhìn thấy” là kết quả của việc đã xảy ra, nên dùng 没看见. 没看 chỉ là “không xem”, còn 不看见 là cách nói sai.",
+        "points": 1,
+        "tags": ["hsk1-14", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["没看见", "不看见", "没看", "不看"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h14-q12",
+        "prompt": "“我姐姐唱歌____。” (Chị tôi hát rất hay.)",
+        "explain": "好听 là một tính từ liền khối, 很 đứng trước nó: 很好听. Không tách 好 và 听 ra.",
+        "points": 1,
+        "tags": ["hsk1-14", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["好听很", "很听好", "很好听", "好很听"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h14-q13",
+        "prompt": "“桌子下有两____猫。”",
+        "explain": "Đếm mèo dùng 只: 两只猫. 口 đếm người trong nhà, 本 đếm sách, 件 đếm quần áo.",
+        "points": 1,
+        "tags": ["hsk1-14", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["口", "只", "本", "件"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h14-q14",
+        "prompt": "“对不起，我没听见，请你____。” (nói lại một chút)",
+        "explain": "再 đứng trước động từ, 一下 đứng sau động từ: 再说一下. Tiếng Việt để “lại” sau “nói” nên dễ xếp nhầm thành 说再.",
+        "points": 1,
+        "tags": ["hsk1-14", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["说再一下", "说一下再", "一下再说", "再说一下"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h14-q15",
+        "prompt": "“你____！那只狗真大！” (Bạn nhìn kìa!)",
+        "explain": "Bảo ai đó hướng mắt nhìn thì dùng hành động 看: 你看！ 看见 là kết quả “đã thấy”, không dùng để bảo người khác nhìn.",
+        "points": 1,
+        "tags": ["hsk1-14", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["看见", "看", "听见", "见"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h14-q16",
+        "prompt": "Sắp xếp thành câu: “Nhà bạn tôi có ba con mèo.”",
+        "explain": "我朋友家有三只猫。 Thứ tự là số + lượng từ + con vật, giống “ba con mèo”.",
+        "points": 1,
+        "tags": ["hsk1-14", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-ga26fy",
+            "text": "我朋友家"
+          },
+          {
+            "id": "p-57rq46",
+            "text": "有"
+          },
+          {
+            "id": "p-wk4mkb",
+            "text": "三"
+          },
+          {
+            "id": "p-gf9fks",
+            "text": "只"
+          },
+          {
+            "id": "p-ne3qkh",
+            "text": "猫。"
+          }
+        ],
+        "answer": ["p-ga26fy", "p-57rq46", "p-wk4mkb", "p-gf9fks", "p-ne3qkh"]
+      },
+      {
+        "id": "h14-q17",
+        "prompt": "Sắp xếp thành câu: “Cô ấy vô cùng thích nghe nhạc Trung.”",
+        "explain": "她非常喜欢听中文歌。 非常 đứng trước 喜欢, sau 喜欢 là động từ 听 và tân ngữ.",
+        "points": 1,
+        "tags": ["hsk1-14", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-85bqtp",
+            "text": "她"
+          },
+          {
+            "id": "p-h2avk5",
+            "text": "非常"
+          },
+          {
+            "id": "p-ysyrfd",
+            "text": "喜欢"
+          },
+          {
+            "id": "p-evkkqb",
+            "text": "听"
+          },
+          {
+            "id": "p-49uzqa",
+            "text": "中文歌。"
+          }
+        ],
+        "answer": ["p-85bqtp", "p-h2avk5", "p-ysyrfd", "p-evkkqb", "p-49uzqa"]
+      },
+      {
+        "id": "h14-q18",
+        "prompt": "Sắp xếp thành câu: “Ngày mai các bạn lại đến nhà tôi chơi nhé.”",
+        "explain": "明天你们再来我家玩吧。 再 đứng trước 来, nơi đến 我家 đứng trước 玩, 吧 đứng cuối.",
+        "points": 1,
+        "tags": ["hsk1-14", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-8dc87y",
+            "text": "明天你们"
+          },
+          {
+            "id": "p-4mcdn5",
+            "text": "再来"
+          },
+          {
+            "id": "p-grgvc7",
+            "text": "我家"
+          },
+          {
+            "id": "p-f9v5fm",
+            "text": "玩"
+          },
+          {
+            "id": "p-jwfzxj",
+            "text": "吧。"
+          }
+        ],
+        "answer": ["p-8dc87y", "p-4mcdn5", "p-grgvc7", "p-f9v5fm", "p-jwfzxj"]
+      },
+      {
+        "id": "h14-q19",
+        "prompt": "Nối từ với nghĩa.",
+        "explain": "歌 là bài hát, 玩 là chơi, 爱 là yêu, 它 là nó (con vật, đồ vật), 见 là gặp.",
+        "points": 1,
+        "tags": ["hsk1-14", "hsk:match"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "match",
+        "left": ["歌", "玩", "爱", "它", "见"],
+        "right": ["bài hát", "yêu", "chơi", "gặp", "nó"],
+        "answer": [
+          [0, 0],
+          [1, 2],
+          [2, 1],
+          [3, 4],
+          [4, 3]
+        ]
+      },
+      {
+        "id": "h14-q20",
+        "prompt": "Nối câu hỏi với câu trả lời.",
+        "explain": "谁 hỏi người, 几岁 hỏi tuổi, 怎么样 hỏi nhận xét, 哪儿 hỏi nơi chốn, 什么 hỏi đồ vật hay món ăn.",
+        "points": 1,
+        "tags": ["hsk1-14", "hsk:match"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "match",
+        "left": [
+          "你看见谁了？",
+          "你的猫几岁了？",
+          "昨天的电影怎么样？",
+          "孩子们在哪儿玩？",
+          "你爱吃什么？"
+        ],
+        "right": ["王老师。", "非常好看。", "包子和饺子。", "在学校里。", "两岁。"],
+        "answer": [
+          [0, 0],
+          [1, 4],
+          [2, 1],
+          [3, 3],
+          [4, 2]
+        ]
+      },
+      {
+        "id": "h14-q21",
+        "prompt": "Một người bạn nhìn con chó của bạn và nói: “真漂亮！它叫什么名字？” Bạn đáp thế nào?",
+        "explain": "Người ta khen và hỏi tên con chó: cảm ơn rồi nói 它叫小雪. 我叫… là nói tên của chính bạn.",
+        "points": 1,
+        "tags": ["hsk1-14", "hsk:reply"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["我叫小雪。", "它在家睡觉。", "谢谢！它叫小雪。", "它是一只狗。"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h14-q22",
+        "prompt": "Cô giáo nói với cả lớp: “明天八点上课，大家听见了吗？” Bạn đáp thế nào?",
+        "explain": "Cô dặn mai tám giờ vào học rồi hỏi cả lớp có nghe thấy không, câu đáp là 听见了. 没看见 nói về mắt nhìn, không phải tai nghe.",
+        "points": 1,
+        "tags": ["hsk1-14", "hsk:reply"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["没看见，老师。", "我爱听歌，老师。", "谢谢老师，再见。", "听见了，老师。"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h14-q23",
+        "passage": "我家有一只狗和两只猫。狗叫大王，它很爱玩。猫还很小，它们爱睡觉，白天睡，晚上也睡。晚上我看电视，大王在外边玩，猫在椅子上睡觉。",
+        "prompt": "Con nào thích ngủ?",
+        "explain": "Bài viết 猫还很小，它们爱睡觉; 它们 là hai con mèo (两只猫). Con chó 大王 thì thích chơi (很爱玩).",
+        "points": 1,
+        "tags": ["hsk1-14", "hsk:reading"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["Hai con mèo", "Con chó", "Cả ba con", "Chỉ một con mèo"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h14-q24",
+        "passage": "兰：明天晚上你有时间吗？我们去看电影吧。南：明天不能去，我要学习。星期六怎么样？兰：可以，下午三点吧。南：好，我们在电影院见。",
+        "prompt": "Lan và Nam đi xem phim lúc nào?",
+        "explain": "Nam bận tối mai và đề nghị 星期六; Lan đồng ý rồi hẹn 下午三点. Vậy là ba giờ chiều thứ Bảy.",
+        "points": 1,
+        "tags": ["hsk1-14", "hsk:reading"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["Tối mai", "Ba giờ chiều thứ Bảy", "Ba giờ chiều mai", "Tối thứ Bảy"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h14-q25",
+        "prompt": "Từ nào nghĩa là “chơi”?",
+        "explain": "玩 (wán) là “chơi”. 唱 là hát, 坐 là ngồi, 听 là nghe.",
+        "points": 1,
+        "tags": ["hsk1-14", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["玩", "唱", "坐", "听"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h14-q26",
+        "prompt": "Trong câu “星期六见！”, 见 nghĩa là gì?",
+        "explain": "星期六见 là “Thứ Bảy gặp nhé”. 见 ở đây là “gặp”, giống trong 再见. “Xem” là 看.",
+        "points": 1,
+        "tags": ["hsk1-14", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["đi chơi", "xem", "gặp", "nghỉ"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h14-q27",
+        "prompt": "Chọn từ điền vào chỗ trống: “妈妈做的饺子很好吃，我们都____吃。”",
+        "explain": "爱 + động từ nghĩa là “thích làm gì”: 爱吃 là “thích ăn”. Ba từ còn lại không ghép được với 吃.",
+        "points": 1,
+        "tags": ["hsk1-14", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["见", "爱", "玩", "听"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h14-q28",
+        "prompt": "Chọn pinyin đúng của 漂亮.",
+        "explain": "漂亮 đọc là piàoliang: âm p bật hơi, 漂 thanh 4, 亮 đọc nhẹ với âm đầu l.",
+        "points": 1,
+        "tags": ["hsk1-14", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["biàoliang", "piāoliang", "piàoniang", "piàoliang"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h14-q29",
+        "prompt": "Chọn pinyin đúng của 听.",
+        "explain": "听 đọc là tīng: âm t bật hơi, thanh 1, có ng ở cuối.",
+        "points": 1,
+        "tags": ["hsk1-14", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["tīng", "tīn", "dīng", "tǐng"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h14-q30",
+        "prompt": "“昨天我在超市____李老师了。” (tình cờ nhìn thấy)",
+        "explain": "Nhìn thấy ai đó là 看见. 看 chỉ là hành động nhìn, còn 好看 là tính từ “đẹp”.",
+        "points": 1,
+        "tags": ["hsk1-14", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["看", "听", "看见", "好看"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h14-q31",
+        "prompt": "“这本书很____，我还想看。”",
+        "explain": "Khen sách hay thì dùng 好看, vì sách là thứ để đọc bằng mắt. 好听 khen bài hát, giọng nói; 好吃 và 好喝 khen đồ ăn, đồ uống.",
+        "points": 1,
+        "tags": ["hsk1-14", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["好听", "好看", "好吃", "好喝"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h14-q32",
+        "prompt": "“你看见了____？”“三只。”",
+        "explain": "Câu trả lời dùng 只, lượng từ của con vật, nên câu hỏi là 几只狗. Sách trả lời bằng 本, quần áo bằng 件, người bằng 个.",
+        "points": 1,
+        "tags": ["hsk1-14", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["几本书", "几件衣服", "几个人", "几只狗"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h14-q33",
+        "prompt": "“今天太晚了，我们____。” (mai mình lại đến nhé)",
+        "explain": "Từ chỉ thời gian đứng trước, rồi đến 再 + động từ: 明天再来吧. 再 không đứng sau 来.",
+        "points": 1,
+        "tags": ["hsk1-14", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["明天再来吧", "再明天来吧", "明天来再吧", "再来明天吧"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h14-q34",
+        "prompt": "Sắp xếp thành câu: “Em trai tôi đang xem ti vi trong phòng.”",
+        "explain": "我弟弟正在房间里看电视。 Nơi chốn đứng trước động từ 看, ngược với tiếng Việt.",
+        "points": 1,
+        "tags": ["hsk1-14", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-tcns6u",
+            "text": "我弟弟"
+          },
+          {
+            "id": "p-dvjsgq",
+            "text": "正在房间里"
+          },
+          {
+            "id": "p-4jfsgw",
+            "text": "看"
+          },
+          {
+            "id": "p-cwtvrb",
+            "text": "电视。"
+          }
+        ],
+        "answer": ["p-tcns6u", "p-dvjsgq", "p-4jfsgw", "p-cwtvrb"]
+      },
+      {
+        "id": "h14-q35",
+        "prompt": "Sắp xếp thành câu: “Con mèo nhỏ của cô ấy vô cùng xinh.”",
+        "explain": "她的小猫非常漂亮。 Người sở hữu đứng trước, và tính từ không cần 是.",
+        "points": 1,
+        "tags": ["hsk1-14", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-7azw4a",
+            "text": "她的"
+          },
+          {
+            "id": "p-rxtk3w",
+            "text": "小猫"
+          },
+          {
+            "id": "p-ygrk5b",
+            "text": "非常"
+          },
+          {
+            "id": "p-7a5hja",
+            "text": "漂亮。"
+          }
+        ],
+        "answer": ["p-7azw4a", "p-rxtk3w", "p-ygrk5b", "p-7a5hja"]
+      },
+      {
+        "id": "h14-q36",
+        "prompt": "Sắp xếp thành câu: “Trong cửa hàng đó có rất nhiều chó con.”",
+        "explain": "那个商店里有很多小狗。 Nơi chốn + 有 + thứ có ở đó; 那个 đứng trước 商店.",
+        "points": 1,
+        "tags": ["hsk1-14", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-haju62",
+            "text": "那个"
+          },
+          {
+            "id": "p-f24s2n",
+            "text": "商店里"
+          },
+          {
+            "id": "p-z36wwk",
+            "text": "有"
+          },
+          {
+            "id": "p-3y8ttk",
+            "text": "很多"
+          },
+          {
+            "id": "p-zzszr5",
+            "text": "小狗。"
+          }
+        ],
+        "answer": ["p-haju62", "p-f24s2n", "p-z36wwk", "p-3y8ttk", "p-zzszr5"]
+      },
+      {
+        "id": "h14-q37",
+        "prompt": "Nối từ với pinyin.",
+        "explain": "歌 gē (bài hát), 狗 gǒu (chó), 再 zài (lại), 只 zhī (con), 它 tā (nó), 爱 ài (yêu). Chú ý 只 có zh cong lưỡi, 再 có z không cong lưỡi.",
+        "points": 1,
+        "tags": ["hsk1-14", "hsk:match"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "match",
+        "left": ["歌", "狗", "再", "只", "它", "爱"],
+        "right": ["zài", "gǒu", "ài", "gē", "zhī", "tā"],
+        "answer": [
+          [0, 3],
+          [1, 1],
+          [2, 0],
+          [3, 4],
+          [4, 5],
+          [5, 2]
+        ]
+      },
+      {
+        "id": "h14-q38",
+        "prompt": "Nam hỏi: “星期天我们去哪儿玩？” Bạn đáp thế nào?",
+        "explain": "Nam hỏi Chủ nhật đi đâu chơi, nên bạn đưa ra một gợi ý: “Đi xem phim nhé, được không?”. Câu có 昨天 kể chuyện đã qua, câu có 星期六 nói về ngày khác.",
+        "points": 1,
+        "tags": ["hsk1-14", "hsk:reply"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": [
+          "昨天我去了河内。",
+          "去看电影吧，怎么样？",
+          "那里有两只小猫。",
+          "星期六我不忙。"
+        ],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h14-q39",
+        "passage": "王明很爱听歌，早上坐车的时候听，中午吃饭的时候也听。他也会唱中文歌。昨天晚上他在朋友家唱歌，大家都说很好听，请他再唱一个。",
+        "prompt": "Mọi người thấy 王明 hát thế nào?",
+        "explain": "Bài viết 大家都说很好听 (ai cũng khen hay) và 请他再唱一个 (mời hát thêm một bài nữa).",
+        "points": 1,
+        "tags": ["hsk1-14", "hsk:reading"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": [
+          "Không hay lắm",
+          "Hay, nhưng nghe một bài là đủ",
+          "Hay, và muốn nghe thêm một bài",
+          "Chưa ai nghe anh ấy hát"
+        ],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h14-q40",
+        "passage": "大家好！我在找我家的小猫。它叫小雪，一岁，非常漂亮。昨天中午它还在家，下午我没看见它。大家看见它了吗？请给我打电话，谢谢！",
+        "prompt": "Người viết muốn mọi người làm gì?",
+        "explain": "Người viết đang tìm mèo (我在找我家的小猫) và nhờ ai thấy nó thì gọi điện: 请给我打电话. Con mèo đã có tên là 小雪.",
+        "points": 1,
+        "tags": ["hsk1-14", "hsk:reading"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": [
+          "Mua giúp một con mèo",
+          "Đặt tên cho con mèo",
+          "Đến nhà chơi với con mèo",
+          "Gọi điện nếu thấy con mèo"
+        ],
+        "multiple": false,
+        "answer": [3]
+      }
+    ]
+  },
+  "authoring": {
+    "templateId": "vocabulary",
+    "templateVersion": 1,
+    "audience": "Người Việt mới bắt đầu học tiếng Trung",
+    "prerequisites": "Đã học bài 1–13 của khoá HSK 1.",
+    "difficulty": "beginner",
+    "step": 0,
+    "generatedSlides": {}
+  }
+}

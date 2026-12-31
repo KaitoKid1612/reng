@@ -8,16 +8,18 @@ import { CreateTeachingLessonForm } from "@/components/teaching/create-teaching-
 import { buttonVariants } from "@/components/ui/button";
 import { PageTabPanel, PageTabs } from "@/components/ui/page-tabs";
 import { PagedList } from "@/components/ui/paged-list";
+import { HSK1_STARTERS } from "@/lib/chinese-starters";
 import { requireTeacher } from "@/lib/server/account";
-import { listOwnedLessons } from "@/lib/server/classes";
+import { listOwnedLessons, listTeacherClasses } from "@/lib/server/classes";
 import {
-  findStarterForLesson,
   MINNA_STARTERS,
   N3_STARTERS,
   N4_REVIEW_STARTERS,
   N4_TIPS_STARTERS,
+  starterFingerprint,
 } from "@/lib/starter-lessons";
 
+import type { ChineseStarter } from "@/lib/chinese-starters";
 import type { StarterLesson } from "@/lib/starter-lessons";
 import type { Metadata } from "next";
 
@@ -27,26 +29,34 @@ const STARTERS_PER_PAGE = 9;
 
 export default async function NewLessonPage() {
   const account = await requireTeacher("/teach/lessons/new");
-  const lessons = await listOwnedLessons(account.id);
+  const [lessons, classes] = await Promise.all([
+    listOwnedLessons(account.id),
+    listTeacherClasses(account.id),
+  ]);
   const nextOrder = lessons.length + 1;
   // A revisit can open the lesson already made from a starter instead of making a duplicate.
-  const lessonFromStarter = new Map(
-    lessons.flatMap((lesson) => {
-      const starter = findStarterForLesson(lesson.creationFingerprint);
-      return starter ? [[starter.id, lesson] as const] : [];
-    }),
+  const lessonByFingerprint = new Map(
+    lessons.flatMap((lesson) =>
+      lesson.creationFingerprint ? [[lesson.creationFingerprint, lesson] as const] : [],
+    ),
   );
-  const renderStarters = (starters: readonly StarterLesson[]) => (
+  const lessonFrom = (starter: { id: string }) =>
+    lessonByFingerprint.get(starterFingerprint(starter));
+  // A teacher of Chinese classes only starts on the Chinese lessons.
+  const active = classes.filter((item) => item.active);
+  const teachesOnlyChinese =
+    active.length > 0 && active.every((item) => item.language_tag !== "ja-JP");
+  const renderStarters = (starters: readonly (StarterLesson | ChineseStarter)[]) => (
     <PagedList
       className="starter-grid"
       pageSize={STARTERS_PER_PAGE}
       unit="bài mẫu"
       searchLabel="Tìm bài mẫu, ví dụ Bài 12"
       // A course is made in order, so the list opens at the first one not made yet.
-      startKey={starters.find((starter) => !lessonFromStarter.has(starter.id))?.id}
+      startKey={starters.find((starter) => !lessonFrom(starter))?.id}
       items={starters.map((starter) => {
         const { content } = starter.draft;
-        const existing = lessonFromStarter.get(starter.id);
+        const existing = lessonFrom(starter);
         return {
           key: starter.id,
           text: starter.draft.title,
@@ -96,11 +106,13 @@ export default async function NewLessonPage() {
       </div>
       <PageTabs
         label="Chọn cách soạn bài"
+        startTab={teachesOnlyChinese ? "hsk-1" : undefined}
         tabs={[
           { id: "minna", label: "Bài mẫu Minna", count: MINNA_STARTERS.length },
           { id: "ngu-phap-n4", label: "Tổng ôn ngữ pháp N4", count: N4_REVIEW_STARTERS.length },
           { id: "meo-thi-n4", label: "Mẹo học và thi N4", count: N4_TIPS_STARTERS.length },
           { id: "on-n3", label: "Ôn JLPT N3", count: N3_STARTERS.length },
+          { id: "hsk-1", label: "Tiếng Trung HSK 1", count: HSK1_STARTERS.length },
           { id: "soan-tieng-nhat", label: "Soạn tiếng Nhật từ đầu" },
           { id: "soan-tieng-trung", label: "Soạn tiếng Trung" },
         ]}
@@ -135,6 +147,14 @@ export default async function NewLessonPage() {
               Ôn JLPT N3 theo tuần
             </h2>
             {renderStarters(N3_STARTERS)}
+          </section>
+        </PageTabPanel>
+        <PageTabPanel id="hsk-1">
+          <section className="section-block" aria-labelledby="hsk1-starter-title">
+            <h2 id="hsk1-starter-title" className="visually-hidden">
+              Khoá tiếng Trung HSK 1
+            </h2>
+            {renderStarters(HSK1_STARTERS)}
           </section>
         </PageTabPanel>
         <PageTabPanel id="soan-tieng-nhat">

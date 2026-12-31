@@ -1,0 +1,1309 @@
+{
+  "title": "Bài 13 – Thời tiết và sức khoẻ",
+  "order": 13,
+  "content": {
+    "schemaVersion": 2,
+    "context": {
+      "subject": "chinese",
+      "languageTag": "zh-Hans",
+      "instructionLanguageTag": "vi-VN",
+      "locale": "zh-CN"
+    },
+    "objectives": [
+      "Hỏi và trả lời về thời tiết với 怎么样",
+      "Nói mức độ: hơi lạnh, rất lạnh, lạnh thật",
+      "Báo một thay đổi bằng 了 ở cuối câu",
+      "Khuyên đừng làm gì và rủ cùng làm gì"
+    ],
+    "vocab": [
+      {
+        "id": "h13-v01",
+        "text": "天气",
+        "reading": "tiānqì",
+        "meaning": "thời tiết",
+        "examples": [
+          {
+            "text": "今天天气很好。",
+            "reading": "Jīntiān tiānqì hěn hǎo.",
+            "meaning": "Hôm nay thời tiết đẹp."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h13-v02",
+        "text": "怎么样",
+        "reading": "zěnmeyàng",
+        "meaning": "thế nào, ra sao; (cuối lời rủ) được không",
+        "examples": [
+          {
+            "text": "那个饭店怎么样？",
+            "reading": "Nàge fàndiàn zěnmeyàng?",
+            "meaning": "Quán ăn đó thế nào?"
+          },
+          {
+            "text": "我们喝茶，怎么样？",
+            "reading": "Wǒmen hē chá, zěnmeyàng?",
+            "meaning": "Mình uống trà nhé, được không?"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h13-v03",
+        "text": "冷",
+        "reading": "lěng",
+        "meaning": "lạnh",
+        "examples": [
+          {
+            "text": "你冷吗？",
+            "reading": "Nǐ lěng ma?",
+            "meaning": "Bạn có lạnh không?"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h13-v04",
+        "text": "热",
+        "reading": "rè",
+        "meaning": "nóng",
+        "examples": [
+          {
+            "text": "请给我一点儿热水。",
+            "reading": "Qǐng gěi wǒ yìdiǎnr rè shuǐ.",
+            "meaning": "Cho tôi xin một ít nước nóng."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h13-v05",
+        "text": "雨",
+        "reading": "yǔ",
+        "meaning": "mưa (danh từ)",
+        "examples": [
+          {
+            "text": "外边的雨很大。",
+            "reading": "Wàibian de yǔ hěn dà.",
+            "meaning": "Mưa ngoài kia rất to."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h13-v06",
+        "text": "下雨",
+        "reading": "xià yǔ",
+        "meaning": "trời mưa, đổ mưa",
+        "examples": [
+          {
+            "text": "昨天下雨了。",
+            "reading": "Zuótiān xià yǔ le.",
+            "meaning": "Hôm qua trời mưa."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h13-v07",
+        "text": "雪",
+        "reading": "xuě",
+        "meaning": "tuyết; 下雪: tuyết rơi",
+        "examples": [
+          {
+            "text": "河内不下雪。",
+            "reading": "Hénèi bú xià xuě.",
+            "meaning": "Hà Nội không có tuyết rơi."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h13-v08",
+        "text": "还",
+        "reading": "hái",
+        "meaning": "vẫn, vẫn còn; còn (thêm nữa)",
+        "examples": [
+          {
+            "text": "他还在睡觉。",
+            "reading": "Tā hái zài shuìjiào.",
+            "meaning": "Anh ấy vẫn đang ngủ."
+          },
+          {
+            "text": "你还要什么？",
+            "reading": "Nǐ hái yào shénme?",
+            "meaning": "Bạn còn cần gì nữa?"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h13-v09",
+        "text": "有点儿",
+        "reading": "yǒudiǎnr",
+        "meaning": "hơi, có phần (thường là điều không vừa ý)",
+        "examples": [
+          {
+            "text": "这件衣服有点儿贵。",
+            "reading": "Zhè jiàn yīfu yǒudiǎnr guì.",
+            "meaning": "Chiếc áo này hơi đắt."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h13-v10",
+        "text": "非常",
+        "reading": "fēicháng",
+        "meaning": "rất, vô cùng (mạnh hơn 很)",
+        "examples": [
+          {
+            "text": "这里的菜非常好吃。",
+            "reading": "Zhèlǐ de cài fēicháng hǎochī.",
+            "meaning": "Món ăn ở đây ngon vô cùng."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h13-v11",
+        "text": "真",
+        "reading": "zhēn",
+        "meaning": "thật, thật là",
+        "examples": [
+          {
+            "text": "今天真热！",
+            "reading": "Jīntiān zhēn rè!",
+            "meaning": "Hôm nay nóng thật!"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h13-v12",
+        "text": "觉得",
+        "reading": "juéde",
+        "meaning": "cảm thấy; thấy rằng, cho rằng",
+        "examples": [
+          {
+            "text": "我觉得很冷。",
+            "reading": "Wǒ juéde hěn lěng.",
+            "meaning": "Tôi thấy rất lạnh."
+          },
+          {
+            "text": "你觉得怎么样？",
+            "reading": "Nǐ juéde zěnmeyàng?",
+            "meaning": "Bạn thấy thế nào?"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h13-v13",
+        "text": "病",
+        "reading": "bìng",
+        "meaning": "bệnh; bị ốm",
+        "examples": [
+          {
+            "text": "他病了，没来上班。",
+            "reading": "Tā bìng le, méi lái shàngbān.",
+            "meaning": "Anh ấy ốm rồi, không đi làm."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h13-v14",
+        "text": "生病",
+        "reading": "shēngbìng",
+        "meaning": "bị ốm, đổ bệnh",
+        "examples": [
+          {
+            "text": "我女儿生病了。",
+            "reading": "Wǒ nǚ'ér shēngbìng le.",
+            "meaning": "Con gái tôi bị ốm rồi."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h13-v15",
+        "text": "看病",
+        "reading": "kànbìng",
+        "meaning": "đi khám bệnh; khám bệnh",
+        "examples": [
+          {
+            "text": "妈妈去医院看病。",
+            "reading": "Māma qù yīyuàn kànbìng.",
+            "meaning": "Mẹ đi bệnh viện khám bệnh."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h13-v16",
+        "text": "能",
+        "reading": "néng",
+        "meaning": "có thể (đủ sức, đủ điều kiện làm)",
+        "examples": [
+          {
+            "text": "你明天能来吗？",
+            "reading": "Nǐ míngtiān néng lái ma?",
+            "meaning": "Ngày mai bạn đến được không?"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h13-v17",
+        "text": "不要",
+        "reading": "búyào",
+        "meaning": "đừng, chớ",
+        "examples": [
+          {
+            "text": "不要喝冷水。",
+            "reading": "Búyào hē lěng shuǐ.",
+            "meaning": "Đừng uống nước lạnh."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h13-v18",
+        "text": "吧",
+        "reading": "ba",
+        "meaning": "trợ từ cuối câu để rủ, khuyên: nhé, đi, thôi",
+        "examples": [
+          {
+            "text": "我们回家吧。",
+            "reading": "Wǒmen huí jiā ba.",
+            "meaning": "Mình về nhà thôi."
+          }
+        ],
+        "audio": null
+      }
+    ],
+    "grammar": [
+      {
+        "id": "h13-g1",
+        "pattern": "A 怎么样？",
+        "meaning": "A thế nào?",
+        "explain": "Dùng để hỏi tình hình hoặc ý kiến. 怎么样 đứng cuối câu, giống “thế nào” trong tiếng Việt. Đặt sau một lời đề nghị, nó nghĩa là “được không?”. Khác 怎么: 怎么 cần động từ theo sau (怎么去).",
+        "examples": [
+          {
+            "text": "北京的天气怎么样？",
+            "reading": "Běijīng de tiānqì zěnmeyàng?",
+            "meaning": "Thời tiết Bắc Kinh thế nào?"
+          },
+          {
+            "text": "你的新工作怎么样？",
+            "reading": "Nǐ de xīn gōngzuò zěnmeyàng?",
+            "meaning": "Công việc mới của bạn thế nào?"
+          },
+          {
+            "text": "我们明天去，怎么样？",
+            "reading": "Wǒmen míngtiān qù, zěnmeyàng?",
+            "meaning": "Mai mình đi, được không?"
+          }
+        ]
+      },
+      {
+        "id": "h13-g2",
+        "pattern": "有点儿 / 非常 / 真 + tính từ",
+        "meaning": "hơi … / vô cùng … / … thật",
+        "explain": "Cả ba đứng TRƯỚC tính từ. 有点儿 thường nói điều không vừa ý. 真 là lời cảm thán; tiếng Việt nói “lạnh thật”, tiếng Trung đảo lại: 真冷. Đã có một từ mức độ thì không thêm 很 nữa.",
+        "examples": [
+          {
+            "text": "房间里有点儿热。",
+            "reading": "Fángjiān li yǒudiǎnr rè.",
+            "meaning": "Trong phòng hơi nóng."
+          },
+          {
+            "text": "他今天非常忙。",
+            "reading": "Tā jīntiān fēicháng máng.",
+            "meaning": "Hôm nay anh ấy vô cùng bận."
+          },
+          {
+            "text": "外边真冷！",
+            "reading": "Wàibian zhēn lěng!",
+            "meaning": "Bên ngoài lạnh thật!"
+          }
+        ]
+      },
+      {
+        "id": "h13-g3",
+        "pattern": "Câu + 了",
+        "meaning": "… rồi; không … nữa",
+        "explain": "了 ở cuối câu báo rằng tình hình đã khác trước, gần với “rồi” trong tiếng Việt. Với câu phủ định, 不 … 了 nghĩa là “không … nữa”. Trong 买了书 (Bài 10), 了 đứng sau động từ và chỉ việc đã làm.",
+        "examples": [
+          {
+            "text": "天气热了。",
+            "reading": "Tiānqì rè le.",
+            "meaning": "Trời nóng lên rồi."
+          },
+          {
+            "text": "我儿子五岁了。",
+            "reading": "Wǒ érzi wǔ suì le.",
+            "meaning": "Con trai tôi năm tuổi rồi."
+          },
+          {
+            "text": "现在不下雨了。",
+            "reading": "Xiànzài bú xià yǔ le.",
+            "meaning": "Bây giờ không mưa nữa."
+          },
+          {
+            "text": "我不想去了。",
+            "reading": "Wǒ bù xiǎng qù le.",
+            "meaning": "Tôi không muốn đi nữa."
+          }
+        ]
+      },
+      {
+        "id": "h13-g4",
+        "pattern": "不要 + động từ; câu + 吧",
+        "meaning": "đừng …; … nhé, … đi",
+        "explain": "不要 đứng trước động từ để khuyên hoặc cấm; thêm 请 thì lịch sự hơn. 吧 đứng cuối câu, làm lời rủ hay lời khuyên nhẹ đi. 不要 … 了 nghĩa là “đừng … nữa”.",
+        "examples": [
+          {
+            "text": "请不要坐这儿。",
+            "reading": "Qǐng búyào zuò zhèr.",
+            "meaning": "Xin đừng ngồi ở đây."
+          },
+          {
+            "text": "不要工作了，休息吧。",
+            "reading": "Búyào gōngzuò le, xiūxi ba.",
+            "meaning": "Đừng làm việc nữa, nghỉ đi."
+          },
+          {
+            "text": "我们坐出租车去吧。",
+            "reading": "Wǒmen zuò chūzūchē qù ba.",
+            "meaning": "Mình đi taxi nhé."
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "h13-d01",
+        "speaker": "李月",
+        "text": "喂，兰，北京天气怎么样？",
+        "reading": "Wèi, Lán, Běijīng tiānqì zěnmeyàng?",
+        "meaning": "Alô, Lan à, thời tiết Bắc Kinh thế nào?",
+        "audio": null
+      },
+      {
+        "id": "h13-d02",
+        "speaker": "兰",
+        "text": "非常冷！现在下雪了。",
+        "reading": "Fēicháng lěng! Xiànzài xià xuě le.",
+        "meaning": "Lạnh lắm! Bây giờ có tuyết rơi rồi.",
+        "audio": null
+      },
+      {
+        "id": "h13-d03",
+        "speaker": "李月",
+        "text": "真的吗？河内正在下雨，不冷。",
+        "reading": "Zhēn de ma? Hénèi zhèngzài xià yǔ, bù lěng.",
+        "meaning": "Thật à? Hà Nội đang mưa, không lạnh.",
+        "audio": null
+      },
+      {
+        "id": "h13-d04",
+        "speaker": "兰",
+        "text": "我在外边看雪，真高兴！",
+        "reading": "Wǒ zài wàibian kàn xuě, zhēn gāoxìng!",
+        "meaning": "Mình đang ở ngoài ngắm tuyết, vui thật!",
+        "audio": null
+      },
+      {
+        "id": "h13-d05",
+        "speaker": "李月",
+        "text": "外边太冷了，你回家吧。",
+        "reading": "Wàibian tài lěng le, nǐ huí jiā ba.",
+        "meaning": "Ngoài trời lạnh quá, bạn về nhà đi.",
+        "audio": null
+      },
+      {
+        "id": "h13-d06",
+        "speaker": "兰",
+        "text": "好，我回家喝热茶。",
+        "reading": "Hǎo, wǒ huí jiā hē rè chá.",
+        "meaning": "Ừ, mình về nhà uống trà nóng.",
+        "audio": null
+      },
+      {
+        "id": "h13-d07",
+        "speaker": "王明",
+        "text": "阮南，十点了，你还在睡觉吗？",
+        "reading": "Ruǎn Nán, shí diǎn le, nǐ hái zài shuìjiào ma?",
+        "meaning": "Nguyễn Nam, mười giờ rồi, bạn vẫn đang ngủ à?",
+        "audio": null
+      },
+      {
+        "id": "h13-d08",
+        "speaker": "南",
+        "text": "我生病了，觉得有点儿冷。",
+        "reading": "Wǒ shēngbìng le, juéde yǒudiǎnr lěng.",
+        "meaning": "Mình ốm rồi, thấy hơi lạnh.",
+        "audio": null
+      },
+      {
+        "id": "h13-d09",
+        "speaker": "王明",
+        "text": "你今天能去上课吗？",
+        "reading": "Nǐ jīntiān néng qù shàngkè ma?",
+        "meaning": "Hôm nay bạn đi học được không?",
+        "audio": null
+      },
+      {
+        "id": "h13-d10",
+        "speaker": "南",
+        "text": "我觉得不能去了。",
+        "reading": "Wǒ juéde bù néng qù le.",
+        "meaning": "Mình thấy là không đi được nữa rồi.",
+        "audio": null
+      },
+      {
+        "id": "h13-d11",
+        "speaker": "王明",
+        "text": "不要去上课了，我们去看病吧。",
+        "reading": "Búyào qù shàngkè le, wǒmen qù kànbìng ba.",
+        "meaning": "Đừng đi học nữa, mình đi khám bệnh đi.",
+        "audio": null
+      },
+      {
+        "id": "h13-d12",
+        "speaker": "南",
+        "text": "好，谢谢你！",
+        "reading": "Hǎo, xièxie nǐ!",
+        "meaning": "Được, cảm ơn bạn!",
+        "audio": null
+      }
+    ],
+    "slides": [
+      {
+        "id": "g-title",
+        "type": "title",
+        "text": "Bài 13 – Thời tiết và sức khoẻ"
+      },
+      {
+        "id": "g-goals",
+        "type": "note",
+        "title": "Mục tiêu buổi học",
+        "body": "Hỏi và trả lời về thời tiết với 怎么样\nNói mức độ: hơi lạnh, rất lạnh, lạnh thật\nBáo một thay đổi bằng 了 ở cuối câu\nKhuyên đừng làm gì và rủ cùng làm gì"
+      },
+      {
+        "id": "h13-w01",
+        "type": "vocab",
+        "refs": ["h13-v01", "h13-v02"]
+      },
+      {
+        "id": "h13-w02",
+        "type": "vocab",
+        "refs": ["h13-v03", "h13-v04"]
+      },
+      {
+        "id": "h13-w03",
+        "type": "vocab",
+        "refs": ["h13-v05", "h13-v06"]
+      },
+      {
+        "id": "h13-w04",
+        "type": "vocab",
+        "refs": ["h13-v07", "h13-v08"]
+      },
+      {
+        "id": "h13-w05",
+        "type": "vocab",
+        "refs": ["h13-v09", "h13-v10"]
+      },
+      {
+        "id": "h13-w06",
+        "type": "vocab",
+        "refs": ["h13-v11", "h13-v12"]
+      },
+      {
+        "id": "h13-w07",
+        "type": "vocab",
+        "refs": ["h13-v13", "h13-v14"]
+      },
+      {
+        "id": "h13-w08",
+        "type": "vocab",
+        "refs": ["h13-v15", "h13-v16"]
+      },
+      {
+        "id": "h13-w09",
+        "type": "vocab",
+        "refs": ["h13-v17", "h13-v18"]
+      },
+      {
+        "id": "h13-n1",
+        "type": "note",
+        "title": "有点儿 hay 一点儿?",
+        "body": "有点儿 đứng TRƯỚC tính từ: 有点儿冷 (hơi lạnh).\n一点儿 đứng trước DANH TỪ: 喝一点儿水 (uống một ít nước).\nTiếng Việt đều có chữ “một chút” nên rất dễ lẫn.\nKhông nói 一点儿冷 để chỉ “hơi lạnh”."
+      },
+      {
+        "id": "g-grammar-h13-g1",
+        "type": "grammar",
+        "ref": "h13-g1"
+      },
+      {
+        "id": "g-grammar-h13-g2",
+        "type": "grammar",
+        "ref": "h13-g2"
+      },
+      {
+        "id": "g-grammar-h13-g3",
+        "type": "grammar",
+        "ref": "h13-g3"
+      },
+      {
+        "id": "g-grammar-h13-g4",
+        "type": "grammar",
+        "ref": "h13-g4"
+      },
+      {
+        "id": "h13-n2",
+        "type": "note",
+        "title": "能, 会 và 可以",
+        "body": "会: biết làm nhờ học. 我会开车。\n能: có đủ sức, đủ điều kiện. 我病了，不能开车。\n可以: được phép. 这里可以坐吗？\nTiếng Việt hay dùng chung chữ “được”, tiếng Trung thì tách ra."
+      },
+      {
+        "id": "g-dialogue-h13-d01",
+        "type": "dialogue",
+        "refs": ["h13-d01", "h13-d02", "h13-d03"]
+      },
+      {
+        "id": "g-dialogue-h13-d04",
+        "type": "dialogue",
+        "refs": ["h13-d04", "h13-d05", "h13-d06"]
+      },
+      {
+        "id": "g-dialogue-h13-d07",
+        "type": "dialogue",
+        "refs": ["h13-d07", "h13-d08", "h13-d09"]
+      },
+      {
+        "id": "g-dialogue-h13-d10",
+        "type": "dialogue",
+        "refs": ["h13-d10", "h13-d11", "h13-d12"]
+      },
+      {
+        "id": "h13-n3",
+        "type": "note",
+        "title": "Ốm thì uống nước nóng",
+        "body": "Khi bạn kêu mệt hay lạnh, người Trung Quốc rất hay khuyên: 喝一点儿热水吧。\nĐó là một cách quan tâm rất quen thuộc.\nNhiều quán ăn cũng mời khách nước nóng hoặc trà nóng."
+      },
+      {
+        "id": "g-quiz-h13-q01",
+        "type": "quiz",
+        "ref": "h13-q01"
+      },
+      {
+        "id": "g-quiz-h13-q02",
+        "type": "quiz",
+        "ref": "h13-q02"
+      },
+      {
+        "id": "g-quiz-h13-q06",
+        "type": "quiz",
+        "ref": "h13-q06"
+      },
+      {
+        "id": "g-quiz-h13-q07",
+        "type": "quiz",
+        "ref": "h13-q07"
+      },
+      {
+        "id": "g-quiz-h13-q11",
+        "type": "quiz",
+        "ref": "h13-q11"
+      },
+      {
+        "id": "g-quiz-h13-q12",
+        "type": "quiz",
+        "ref": "h13-q12"
+      },
+      {
+        "id": "g-quiz-h13-q13",
+        "type": "quiz",
+        "ref": "h13-q13"
+      },
+      {
+        "id": "g-quiz-h13-q21",
+        "type": "quiz",
+        "ref": "h13-q21"
+      },
+      {
+        "id": "g-homework",
+        "type": "note",
+        "title": "Luyện thêm sau buổi học",
+        "body": "Ôn lại từ và mẫu câu hôm nay, rồi làm bài tập giáo viên giao trong lớp."
+      }
+    ],
+    "questions": [
+      {
+        "id": "h13-q01",
+        "prompt": "Từ nào nghĩa là “nóng”?",
+        "explain": "热 (rè) là “nóng”, Hán Việt là “nhiệt”. 冷 thì ngược lại, nghĩa là “lạnh”.",
+        "points": 1,
+        "tags": ["hsk1-13", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["冷", "热", "雪", "病"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h13-q02",
+        "prompt": "觉得 nghĩa là gì?",
+        "explain": "觉得 dùng để nói cảm giác hoặc ý kiến của mình: 我觉得很冷. “Biết một việc” là 知道, “muốn” là 想.",
+        "points": 1,
+        "tags": ["hsk1-13", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": [
+          "biết (một việc)",
+          "muốn (làm gì)",
+          "thích (ai, cái gì)",
+          "cảm thấy, thấy rằng"
+        ],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h13-q03",
+        "prompt": "Chọn từ điền vào chỗ trống: “我生病了，要去医院____。”",
+        "explain": "Câu nghĩa là “Tôi ốm rồi, phải đi bệnh viện khám bệnh”. 看病 là “khám bệnh”; 看书 cũng có chữ 看 nhưng nghĩa là “đọc sách”.",
+        "points": 1,
+        "tags": ["hsk1-13", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["看病", "看书", "上课", "买菜"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h13-q04",
+        "prompt": "Muốn nói “vô cùng”, mạnh hơn cả 很, bạn dùng từ nào?",
+        "explain": "非常 là “rất, vô cùng”. 有点儿 chỉ là “hơi”, còn 一点儿 và 一些 nói về số lượng ít.",
+        "points": 1,
+        "tags": ["hsk1-13", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["有点儿", "一点儿", "非常", "一些"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h13-q05",
+        "prompt": "Chọn từ điền vào chỗ trống: “现在十点了，他____在睡觉。”",
+        "explain": "Câu nghĩa là “Mười giờ rồi mà anh ấy vẫn đang ngủ”. 还 là “vẫn”. 都 cần nhiều người, mà ở đây chỉ có một mình 他.",
+        "points": 1,
+        "tags": ["hsk1-13", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["都", "还", "很", "太"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h13-q06",
+        "prompt": "Chọn pinyin đúng của 天气.",
+        "explain": "天气 đọc là tiānqì: 天 thanh 1, 气 thanh 4 và là âm q bật hơi, không phải j.",
+        "points": 1,
+        "tags": ["hsk1-13", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["tiānjì", "tiánqì", "diānqì", "tiānqì"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h13-q07",
+        "prompt": "Chọn pinyin đúng của 热.",
+        "explain": "热 đọc là rè, thanh 4, âm đầu là r cong lưỡi. Đọc thành lè là sai âm đầu.",
+        "points": 1,
+        "tags": ["hsk1-13", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["rè", "lè", "ré", "rì"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h13-q08",
+        "prompt": "Chọn pinyin đúng của 觉得.",
+        "explain": "觉得 đọc là juéde: 觉 thanh 2, âm j không bật hơi; 得 đọc nhẹ.",
+        "points": 1,
+        "tags": ["hsk1-13", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["xuéde", "quéde", "juéde", "juède"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h13-q09",
+        "prompt": "Gõ pinyin có dấu của từ 下雨 (trời mưa).",
+        "explain": "下雨 đọc là xià yǔ: 下 thanh 4, 雨 thanh 3.",
+        "points": 1,
+        "tags": ["hsk1-13", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "fill",
+        "inputMode": "pinyin",
+        "kanjiStrict": false,
+        "answer": ["xià yǔ", "xiàyǔ"]
+      },
+      {
+        "id": "h13-q10",
+        "prompt": "Gõ pinyin có dấu của từ 冷 (lạnh).",
+        "explain": "冷 đọc là lěng, thanh 3, có ng ở cuối.",
+        "points": 1,
+        "tags": ["hsk1-13", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "fill",
+        "inputMode": "pinyin",
+        "kanjiStrict": false,
+        "answer": ["lěng"]
+      },
+      {
+        "id": "h13-q11",
+        "prompt": "“这件衣服____？”“很便宜，我很喜欢。”",
+        "explain": "Người trả lời nêu nhận xét, nên câu hỏi là “Chiếc áo này thế nào?”: 怎么样. 怎么 phải có động từ theo sau, ví dụ 怎么去.",
+        "points": 1,
+        "tags": ["hsk1-13", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["什么", "怎么", "怎么样", "哪儿"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h13-q12",
+        "prompt": "“我觉得房间里____冷，你呢？”",
+        "explain": "“Hơi lạnh” là 有点儿冷: 有点儿 đứng trước tính từ. 一点儿 và 一些 đứng trước danh từ, 一下 đứng sau động từ.",
+        "points": 1,
+        "tags": ["hsk1-13", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["一点儿", "有点儿", "一些", "一下"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h13-q13",
+        "prompt": "“上午天气很好，现在____，我们回家吧。”",
+        "explain": "Buổi sáng trời đẹp, bây giờ đã khác: 下雨了 (mưa rồi). 了 cuối câu báo sự thay đổi. 吧 dùng để rủ hay khuyên, không dùng để báo trời mưa.",
+        "points": 1,
+        "tags": ["hsk1-13", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["下雨吗", "了下雨", "下雨吧", "下雨了"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h13-q14",
+        "prompt": "“妈妈正在休息，你____叫她。” (Mẹ đang nghỉ, con đừng gọi mẹ.)",
+        "explain": "“Đừng” là 不要 + động từ. 没有 nói việc không xảy ra, 不想 là “không muốn”, đều không phải lời khuyên.",
+        "points": 1,
+        "tags": ["hsk1-13", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["不要", "没有", "不会", "不想"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h13-q15",
+        "prompt": "“六点了，我们下班____。” (Sáu giờ rồi, mình tan làm thôi.)",
+        "explain": "吧 ở cuối câu là lời rủ “… thôi, … nhé”. 吗 và 呢 biến câu thành câu hỏi, không hợp với lời rủ này.",
+        "points": 1,
+        "tags": ["hsk1-13", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["吗", "的", "吧", "呢"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h13-q16",
+        "prompt": "Sắp xếp thành câu: “Bố vẫn đang ngủ trong phòng.”",
+        "explain": "爸爸还在房间里睡觉。 还 (vẫn) đứng ngay sau chủ ngữ, nơi chốn 在房间里 đứng trước động từ.",
+        "points": 1,
+        "tags": ["hsk1-13", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-5xkma5",
+            "text": "爸爸"
+          },
+          {
+            "id": "p-f7tha7",
+            "text": "还"
+          },
+          {
+            "id": "p-wv7wnf",
+            "text": "在房间里"
+          },
+          {
+            "id": "p-y2mtum",
+            "text": "睡觉。"
+          }
+        ],
+        "answer": ["p-5xkma5", "p-f7tha7", "p-wv7wnf", "p-y2mtum"]
+      },
+      {
+        "id": "h13-q17",
+        "prompt": "Sắp xếp thành câu: “Ngày mai bạn đến nhà tôi được không?”",
+        "explain": "明天你能来我家吗？ 能 đứng trước động từ 来, không đứng cuối câu như chữ “được” trong tiếng Việt.",
+        "points": 1,
+        "tags": ["hsk1-13", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-cp2xe5",
+            "text": "明天你"
+          },
+          {
+            "id": "p-e6mbgg",
+            "text": "能"
+          },
+          {
+            "id": "p-qg8wqj",
+            "text": "来"
+          },
+          {
+            "id": "p-m8kqyp",
+            "text": "我家"
+          },
+          {
+            "id": "p-y7332r",
+            "text": "吗？"
+          }
+        ],
+        "answer": ["p-cp2xe5", "p-e6mbgg", "p-qg8wqj", "p-m8kqyp", "p-y7332r"]
+      },
+      {
+        "id": "h13-q18",
+        "prompt": "Sắp xếp thành câu: “Đừng mua đồ ở cửa hàng đó.”",
+        "explain": "不要在那个商店买东西。 不要 đứng đầu, nơi chốn đứng trước động từ 买, khác với tiếng Việt.",
+        "points": 1,
+        "tags": ["hsk1-13", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-yyz5xm",
+            "text": "不要在"
+          },
+          {
+            "id": "p-pn63ts",
+            "text": "那个商店"
+          },
+          {
+            "id": "p-ekkjj8",
+            "text": "买"
+          },
+          {
+            "id": "p-gfpbtq",
+            "text": "东西。"
+          }
+        ],
+        "answer": ["p-yyz5xm", "p-pn63ts", "p-ekkjj8", "p-gfpbtq"]
+      },
+      {
+        "id": "h13-q19",
+        "prompt": "Nối từ với nghĩa.",
+        "explain": "雪 là tuyết, 病 là bệnh, 能 là có thể, 真 là thật là, 还 là vẫn.",
+        "points": 1,
+        "tags": ["hsk1-13", "hsk:match"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "match",
+        "left": ["雪", "病", "能", "真", "还"],
+        "right": ["tuyết", "có thể", "thật là", "vẫn", "bệnh"],
+        "answer": [
+          [0, 0],
+          [1, 4],
+          [2, 1],
+          [3, 2],
+          [4, 3]
+        ]
+      },
+      {
+        "id": "h13-q20",
+        "prompt": "Nối câu hỏi với câu trả lời.",
+        "explain": "怎么样 hỏi tình hình, 怎么去 hỏi cách đi, 谁 hỏi người, 什么时候 hỏi thời gian, 多少钱 hỏi giá.",
+        "points": 1,
+        "tags": ["hsk1-13", "hsk:match"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "match",
+        "left": [
+          "今天天气怎么样？",
+          "你怎么去医院？",
+          "谁生病了？",
+          "你什么时候去看病？",
+          "包子多少钱一个？"
+        ],
+        "right": ["我弟弟。", "明天上午。", "两块。", "坐出租车去。", "非常热。"],
+        "answer": [
+          [0, 4],
+          [1, 3],
+          [2, 0],
+          [3, 1],
+          [4, 2]
+        ]
+      },
+      {
+        "id": "h13-q21",
+        "prompt": "Bạn cùng lớp gọi điện: “我生病了，今天不能去上课了。” Bạn đáp thế nào?",
+        "explain": "Bạn ấy ốm, không đi học được, nên bạn khuyên “Bạn ở nhà nghỉ đi”. 不客气 chỉ dùng khi người khác cảm ơn mình.",
+        "points": 1,
+        "tags": ["hsk1-13", "hsk:reply"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": [
+          "你在家休息吧。",
+          "天气非常好，谢谢。",
+          "不客气，我也去上课。",
+          "他是医生，不是学生。"
+        ],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h13-q22",
+        "prompt": "Bạn của bạn nói: “下雪了！我们去外边看雪吧！” Bạn đáp thế nào?",
+        "explain": "Đây là lời rủ ra ngoài ngắm tuyết. “Được, để mình đi mặc thêm áo” là câu nhận lời hợp lý; ba câu kia nói chuyện khác.",
+        "points": 1,
+        "tags": ["hsk1-13", "hsk:reply"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": [
+          "我昨天看了一本书。",
+          "不对，那是我的椅子。",
+          "我觉得这个菜很好吃。",
+          "好，我去穿件衣服。"
+        ],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h13-q23",
+        "passage": "妈妈，我到北京了。这里非常冷，昨天下雪了，今天还在下雪。我买了一件新衣服，不贵。河内天气怎么样？还热吗？",
+        "prompt": "Hôm nay thời tiết ở Bắc Kinh thế nào?",
+        "explain": "Người viết nói 这里非常冷 (rất lạnh) và 今天还在下雪 (hôm nay tuyết vẫn đang rơi). Chữ 还 cho biết tuyết chưa ngừng.",
+        "points": 1,
+        "tags": ["hsk1-13", "hsk:reading"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": [
+          "Trời nóng và có mưa.",
+          "Trời rất lạnh, tuyết vẫn rơi.",
+          "Trời lạnh, tuyết đã ngừng rơi.",
+          "Trời hơi lạnh, chưa có tuyết."
+        ],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h13-q24",
+        "passage": "王老师：阮南来了吗？王明：没来，他生病了。早上我们去了医院，医生说他要在家休息两天。王老师：星期五他能来上课吗？王明：我觉得能。",
+        "prompt": "Bác sĩ nói Nam phải làm gì?",
+        "explain": "王明 kể: 医生说他要在家休息两天, tức là nghỉ ở nhà (在家) hai ngày. Thứ Sáu là ngày thầy hỏi Nam có đi học được không.",
+        "points": 1,
+        "tags": ["hsk1-13", "hsk:reading"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": [
+          "Nghỉ ở nhà hai ngày",
+          "Uống nhiều nước nóng",
+          "Thứ Sáu quay lại bệnh viện",
+          "Ở lại bệnh viện hai ngày"
+        ],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h13-q25",
+        "prompt": "Từ nào nghĩa là “bị ốm”?",
+        "explain": "生病 là “bị ốm”. 看病 là “đi khám bệnh”, 医生 là “bác sĩ”, 医院 là “bệnh viện”.",
+        "points": 1,
+        "tags": ["hsk1-13", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["看病", "医生", "生病", "医院"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h13-q26",
+        "prompt": "有点儿 trong câu “我有点儿忙” nghĩa là gì?",
+        "explain": "有点儿忙 là “hơi bận”. “Rất” là 很 hoặc 非常, “vẫn” là 还.",
+        "points": 1,
+        "tags": ["hsk1-13", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["hơi", "rất", "vẫn", "không"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h13-q27",
+        "prompt": "Chọn từ điền vào chỗ trống: “我明天要上班，不____去你家。”",
+        "explain": "Câu nghĩa là “Mai tôi phải đi làm, không đến nhà bạn được”. 能 đứng trước động từ và cho biết có đủ điều kiện hay không.",
+        "points": 1,
+        "tags": ["hsk1-13", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["真", "吧", "冷", "能"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h13-q28",
+        "prompt": "Chọn pinyin đúng của 非常.",
+        "explain": "非常 đọc là fēicháng: 非 thanh 1, 常 thanh 2, âm ch bật hơi và có ng ở cuối.",
+        "points": 1,
+        "tags": ["hsk1-13", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["fēichán", "fēicháng", "fěicháng", "fēizháng"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h13-q29",
+        "prompt": "Chọn pinyin đúng của 怎么样.",
+        "explain": "怎么样 đọc là zěnmeyàng: 怎 thanh 3, âm z không cong lưỡi; 样 thanh 4.",
+        "points": 1,
+        "tags": ["hsk1-13", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["zhěnmeyàng", "zěnmeyān", "zěnmeyàng", "zénmeyàng"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h13-q30",
+        "prompt": "“____？”“我觉得很好，菜也不贵。”",
+        "explain": "Câu trả lời là nhận xét “Tôi thấy rất ổn, món cũng không đắt”, nên câu hỏi phải hỏi ý kiến: 怎么样. 在哪儿 hỏi địa điểm, 怎么去 hỏi cách đi.",
+        "points": 1,
+        "tags": ["hsk1-13", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["那个饭店怎么样", "那个饭店在哪儿", "那个饭店是谁的", "你怎么去那个饭店"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h13-q31",
+        "prompt": "“外边____！” (Tuyết ngoài kia to thật!)",
+        "explain": "真 đứng ngay trước tính từ: 雪真大. Tiếng Việt để “thật” ở cuối nên dễ viết nhầm thành 雪大真. Đã có 真 thì không thêm 很.",
+        "points": 1,
+        "tags": ["hsk1-13", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["真雪大", "雪大真", "雪很真大", "雪真大"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h13-q32",
+        "prompt": "“爸爸昨天很忙，今天____。” (hôm nay không bận nữa)",
+        "explain": "“Không … nữa” là 不 … 了, với 了 ở cuối câu: 今天不忙了. 了 không chen vào giữa 不 và 忙.",
+        "points": 1,
+        "tags": ["hsk1-13", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["了不忙", "不忙了", "不了忙", "不忙呢"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h13-q33",
+        "prompt": "“太晚了，____。” (Muộn quá rồi, mình về nhà thôi.)",
+        "explain": "吧 luôn đứng ở cuối câu rủ: 我们回家吧. Nó không đứng trước động từ và không tách 回 với 家.",
+        "points": 1,
+        "tags": ["hsk1-13", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["我们吧回家", "吧我们回家", "我们回家吧", "我们回吧家"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h13-q34",
+        "prompt": "Sắp xếp thành câu: “Mẹ tôi thấy hoa quả ở đây rất rẻ.”",
+        "explain": "我妈妈觉得这里的水果非常便宜。 Sau 觉得 là cả một ý kiến; 这里的 đứng trước 水果, ngược với tiếng Việt.",
+        "points": 1,
+        "tags": ["hsk1-13", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-535d3g",
+            "text": "我妈妈觉得"
+          },
+          {
+            "id": "p-msts7v",
+            "text": "这里的"
+          },
+          {
+            "id": "p-kess2n",
+            "text": "水果"
+          },
+          {
+            "id": "p-tjt5fr",
+            "text": "非常"
+          },
+          {
+            "id": "p-bevrwt",
+            "text": "便宜。"
+          }
+        ],
+        "answer": ["p-535d3g", "p-msts7v", "p-kess2n", "p-tjt5fr", "p-bevrwt"]
+      },
+      {
+        "id": "h13-q35",
+        "prompt": "Sắp xếp thành câu: “Chị tôi không muốn ra ngoài nữa.”",
+        "explain": "我姐姐不想去外边了。 不 … 了 là “không … nữa”, 了 đứng cuối câu.",
+        "points": 1,
+        "tags": ["hsk1-13", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-wkex4p",
+            "text": "我姐姐"
+          },
+          {
+            "id": "p-4r8wnq",
+            "text": "不想"
+          },
+          {
+            "id": "p-n2h8q4",
+            "text": "去"
+          },
+          {
+            "id": "p-hfqc6f",
+            "text": "外边"
+          },
+          {
+            "id": "p-w7rzyr",
+            "text": "了。"
+          }
+        ],
+        "answer": ["p-wkex4p", "p-4r8wnq", "p-n2h8q4", "p-hfqc6f", "p-w7rzyr"]
+      },
+      {
+        "id": "h13-q36",
+        "prompt": "Sắp xếp thành câu: “Mình đi taxi đến bệnh viện nhé.”",
+        "explain": "我们坐出租车去医院吧。 Phương tiện đứng trước 去 + nơi đến, 吧 đứng cuối câu.",
+        "points": 1,
+        "tags": ["hsk1-13", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-dgv7gz",
+            "text": "我们"
+          },
+          {
+            "id": "p-m8gdvu",
+            "text": "坐出租车去"
+          },
+          {
+            "id": "p-4nenuc",
+            "text": "医院"
+          },
+          {
+            "id": "p-28vtm9",
+            "text": "吧。"
+          }
+        ],
+        "answer": ["p-dgv7gz", "p-m8gdvu", "p-4nenuc", "p-28vtm9"]
+      },
+      {
+        "id": "h13-q37",
+        "prompt": "Nối từ với pinyin.",
+        "explain": "冷 lěng (lạnh), 热 rè (nóng), 雨 yǔ (mưa), 雪 xuě (tuyết), 能 néng (có thể). Chú ý lěng và néng khác nhau ở âm đầu l và n.",
+        "points": 1,
+        "tags": ["hsk1-13", "hsk:match"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "match",
+        "left": ["冷", "热", "雨", "雪", "能"],
+        "right": ["néng", "xuě", "lěng", "rè", "yǔ"],
+        "answer": [
+          [0, 2],
+          [1, 3],
+          [2, 4],
+          [3, 1],
+          [4, 0]
+        ]
+      },
+      {
+        "id": "h13-q38",
+        "prompt": "Lan đến nhà bạn chơi và nói: “我觉得有点儿冷。” Bạn đáp thế nào?",
+        "explain": "Lan thấy hơi lạnh nên bạn mời “Uống chút trà nóng đi”. Câu có 贵 nói về giá tiền, không liên quan đến lạnh.",
+        "points": 1,
+        "tags": ["hsk1-13", "hsk:reply"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["对，他是北京人。", "不客气，再见。", "我也觉得有点儿贵。", "喝一点儿热茶吧。"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h13-q39",
+        "passage": "今天星期六，天气真好，不冷也不热。上午我和朋友去书店买书，下午我们在外边喝茶。晚上下雨了，我们坐出租车回家。",
+        "prompt": "Lúc họ về nhà, trời thế nào?",
+        "explain": "Câu cuối viết 晚上下雨了，我们坐出租车回家: buổi tối trời đổ mưa nên họ về bằng taxi. Trời đẹp là chuyện lúc ban ngày.",
+        "points": 1,
+        "tags": ["hsk1-13", "hsk:reading"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": [
+          "Trời mưa",
+          "Trời rất nóng",
+          "Trời có tuyết",
+          "Trời đẹp, không nóng không lạnh"
+        ],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h13-q40",
+        "passage": "同学们好！今天下大雪，学校外边不能开车，请大家不要来学校。上午没有课。下午两点，请大家在家里看电脑，王老师在电脑上给大家上课。谢谢！",
+        "prompt": "Lúc hai giờ chiều, các bạn học sinh cần làm gì?",
+        "explain": "Thông báo viết 下午两点，请大家在家里看电脑: ở nhà, học qua máy tính. Chỉ buổi sáng mới không có tiết (上午没有课).",
+        "points": 1,
+        "tags": ["hsk1-13", "hsk:reading"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": [
+          "Đến trường gặp thầy Vương",
+          "Ở nhà học qua máy tính",
+          "Nghỉ, vì cả ngày không có tiết",
+          "Lái xe đến nhà thầy Vương"
+        ],
+        "multiple": false,
+        "answer": [1]
+      }
+    ]
+  },
+  "authoring": {
+    "templateId": "vocabulary",
+    "templateVersion": 1,
+    "audience": "Người Việt mới bắt đầu học tiếng Trung",
+    "prerequisites": "Đã học bài 1–12 của khoá HSK 1.",
+    "difficulty": "beginner",
+    "step": 0,
+    "generatedSlides": {}
+  }
+}

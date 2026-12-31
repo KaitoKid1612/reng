@@ -1,0 +1,1362 @@
+{
+  "title": "Bài 10 – Đi mua sắm",
+  "order": 10,
+  "content": {
+    "schemaVersion": 2,
+    "context": {
+      "subject": "chinese",
+      "languageTag": "zh-Hans",
+      "instructionLanguageTag": "vi-VN",
+      "locale": "zh-CN"
+    },
+    "objectives": [
+      "Hỏi và nói giá tiền với 多少钱, 块, 元",
+      "Chê đắt và xin bớt giá bằng câu ngắn",
+      "Chỉ đúng món đồ muốn mua: 这个, 那件衣服",
+      "Kể mình đã mua gì, chưa mua gì"
+    ],
+    "vocab": [
+      {
+        "id": "h10-v01",
+        "text": "买",
+        "reading": "mǎi",
+        "meaning": "mua",
+        "examples": [
+          {
+            "text": "我想买一个手机。",
+            "reading": "Wǒ xiǎng mǎi yí gè shǒujī.",
+            "meaning": "Tôi muốn mua một chiếc điện thoại."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h10-v02",
+        "text": "卖",
+        "reading": "mài",
+        "meaning": "bán",
+        "examples": [
+          {
+            "text": "请问，这儿卖水果吗？",
+            "reading": "Qǐngwèn, zhèr mài shuǐguǒ ma?",
+            "meaning": "Xin hỏi, ở đây có bán hoa quả không?"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h10-v03",
+        "text": "钱",
+        "reading": "qián",
+        "meaning": "tiền",
+        "examples": [
+          {
+            "text": "我今天没有钱。",
+            "reading": "Wǒ jīntiān méiyǒu qián.",
+            "meaning": "Hôm nay tôi không có tiền."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h10-v04",
+        "text": "多少",
+        "reading": "duōshao",
+        "meaning": "bao nhiêu (hỏi số lượng, số tiền)",
+        "examples": [
+          {
+            "text": "苹果多少钱？",
+            "reading": "Píngguǒ duōshao qián?",
+            "meaning": "Táo bao nhiêu tiền?"
+          },
+          {
+            "text": "你们学校有多少学生？",
+            "reading": "Nǐmen xuéxiào yǒu duōshao xuéshēng?",
+            "meaning": "Trường các bạn có bao nhiêu học sinh?"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h10-v05",
+        "text": "块",
+        "reading": "kuài",
+        "meaning": "đồng, tệ (dùng khi nói); lượng từ: miếng, cục",
+        "examples": [
+          {
+            "text": "一个面包八块钱。",
+            "reading": "Yí gè miànbāo bā kuài qián.",
+            "meaning": "Một cái bánh mì tám tệ."
+          },
+          {
+            "text": "请给我一块面包。",
+            "reading": "Qǐng gěi wǒ yí kuài miànbāo.",
+            "meaning": "Cho tôi xin một miếng bánh mì."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h10-v06",
+        "text": "元",
+        "reading": "yuán",
+        "meaning": "đồng, tệ (hay viết trên bảng giá, hoá đơn)",
+        "examples": [
+          {
+            "text": "这本书三十元。",
+            "reading": "Zhè běn shū sānshí yuán.",
+            "meaning": "Quyển sách này 30 tệ."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h10-v07",
+        "text": "百",
+        "reading": "bǎi",
+        "meaning": "trăm",
+        "examples": [
+          {
+            "text": "这个杯子一百块钱。",
+            "reading": "Zhège bēizi yìbǎi kuài qián.",
+            "meaning": "Cái cốc này một trăm tệ."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h10-v08",
+        "text": "千",
+        "reading": "qiān",
+        "meaning": "nghìn",
+        "examples": [
+          {
+            "text": "我的手机两千元。",
+            "reading": "Wǒ de shǒujī liǎngqiān yuán.",
+            "meaning": "Điện thoại của tôi giá hai nghìn tệ."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h10-v09",
+        "text": "贵",
+        "reading": "guì",
+        "meaning": "đắt",
+        "examples": [
+          {
+            "text": "这个电脑很贵。",
+            "reading": "Zhège diànnǎo hěn guì.",
+            "meaning": "Chiếc máy tính này rất đắt."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h10-v10",
+        "text": "便宜",
+        "reading": "piányi",
+        "meaning": "rẻ",
+        "examples": [
+          {
+            "text": "那儿的水果很便宜。",
+            "reading": "Nàr de shuǐguǒ hěn piányi.",
+            "meaning": "Hoa quả ở đó rất rẻ."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h10-v11",
+        "text": "太",
+        "reading": "tài",
+        "meaning": "quá, lắm (đứng trước tính từ)",
+        "examples": [
+          {
+            "text": "这件衣服太大了。",
+            "reading": "Zhè jiàn yīfu tài dà le.",
+            "meaning": "Chiếc áo này to quá."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h10-v12",
+        "text": "了",
+        "reading": "le",
+        "meaning": "trợ từ: đứng sau động từ, cho biết việc đã xong; cũng đi với 太",
+        "examples": [
+          {
+            "text": "我买了一本书。",
+            "reading": "Wǒ mǎi le yì běn shū.",
+            "meaning": "Tôi đã mua một quyển sách."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h10-v13",
+        "text": "商店",
+        "reading": "shāngdiàn",
+        "meaning": "cửa hàng",
+        "examples": [
+          {
+            "text": "那个商店很大。",
+            "reading": "Nàge shāngdiàn hěn dà.",
+            "meaning": "Cửa hàng đó rất lớn."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h10-v14",
+        "text": "店",
+        "reading": "diàn",
+        "meaning": "tiệm, quán, cửa hàng (cách nói ngắn)",
+        "examples": [
+          {
+            "text": "这个店卖包子。",
+            "reading": "Zhège diàn mài bāozi.",
+            "meaning": "Tiệm này bán bánh bao."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h10-v15",
+        "text": "超市",
+        "reading": "chāoshì",
+        "meaning": "siêu thị",
+        "examples": [
+          {
+            "text": "妈妈去超市买菜。",
+            "reading": "Māma qù chāoshì mǎi cài.",
+            "meaning": "Mẹ đi siêu thị mua thức ăn."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h10-v16",
+        "text": "一点儿",
+        "reading": "yìdiǎnr",
+        "meaning": "một chút, một ít",
+        "examples": [
+          {
+            "text": "我想喝一点儿水。",
+            "reading": "Wǒ xiǎng hē yìdiǎnr shuǐ.",
+            "meaning": "Tôi muốn uống một chút nước."
+          },
+          {
+            "text": "便宜一点儿，好吗？",
+            "reading": "Piányi yìdiǎnr, hǎo ma?",
+            "meaning": "Rẻ hơn một chút được không?"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h10-v17",
+        "text": "衣服",
+        "reading": "yīfu",
+        "meaning": "quần áo",
+        "examples": [
+          {
+            "text": "我喜欢你的衣服。",
+            "reading": "Wǒ xǐhuan nǐ de yīfu.",
+            "meaning": "Tôi thích bộ đồ của bạn."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h10-v18",
+        "text": "件",
+        "reading": "jiàn",
+        "meaning": "lượng từ cho áo, đồ mặc và cho sự việc",
+        "examples": [
+          {
+            "text": "我买了两件衣服。",
+            "reading": "Wǒ mǎi le liǎng jiàn yīfu.",
+            "meaning": "Tôi đã mua hai chiếc áo."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h10-v19",
+        "text": "穿",
+        "reading": "chuān",
+        "meaning": "mặc (quần áo), đi (giày)",
+        "examples": [
+          {
+            "text": "你今天穿什么？",
+            "reading": "Nǐ jīntiān chuān shénme?",
+            "meaning": "Hôm nay bạn mặc gì?"
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h10-v20",
+        "text": "新",
+        "reading": "xīn",
+        "meaning": "mới",
+        "examples": [
+          {
+            "text": "这是我的新手机。",
+            "reading": "Zhè shì wǒ de xīn shǒujī.",
+            "meaning": "Đây là điện thoại mới của tôi."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h10-v21",
+        "text": "这个",
+        "reading": "zhège",
+        "meaning": "cái này; … này",
+        "examples": [
+          {
+            "text": "我要这个。",
+            "reading": "Wǒ yào zhège.",
+            "meaning": "Tôi lấy cái này."
+          }
+        ],
+        "audio": null
+      },
+      {
+        "id": "h10-v22",
+        "text": "那个",
+        "reading": "nàge",
+        "meaning": "cái kia, cái đó; … kia, … đó",
+        "examples": [
+          {
+            "text": "那个太贵了。",
+            "reading": "Nàge tài guì le.",
+            "meaning": "Cái kia đắt quá."
+          }
+        ],
+        "audio": null
+      }
+    ],
+    "grammar": [
+      {
+        "id": "h10-g1",
+        "pattern": "… 多少钱？",
+        "meaning": "… bao nhiêu tiền?",
+        "explain": "Đặt 多少钱 ngay sau món đồ, không cần 是. Trả lời bằng số + 块 (khi nói, có thể thêm 钱) hoặc số + 元 (hay viết). Hai tệ nói là 两块. 几 thường hỏi số nhỏ và cần lượng từ; 多少 hỏi số bất kỳ.",
+        "examples": [
+          {
+            "text": "这个多少钱？",
+            "reading": "Zhège duōshao qián?",
+            "meaning": "Cái này bao nhiêu tiền?"
+          },
+          {
+            "text": "一个苹果两块钱。",
+            "reading": "Yí gè píngguǒ liǎng kuài qián.",
+            "meaning": "Một quả táo hai tệ."
+          },
+          {
+            "text": "那本书四十五元。",
+            "reading": "Nà běn shū sìshíwǔ yuán.",
+            "meaning": "Quyển sách kia 45 tệ."
+          },
+          {
+            "text": "两件衣服多少钱？",
+            "reading": "Liǎng jiàn yīfu duōshao qián?",
+            "meaning": "Hai chiếc áo bao nhiêu tiền?"
+          }
+        ]
+      },
+      {
+        "id": "h10-g2",
+        "pattern": "太 + tính từ + 了",
+        "meaning": "… quá!",
+        "explain": "太 đứng trước tính từ, 了 đứng cuối câu. Dùng để chê (太贵了) hoặc để khen, vui mừng (太好了). Muốn nói “không … lắm” thì dùng 不太 + tính từ và bỏ 了: 不太贵.",
+        "examples": [
+          {
+            "text": "这件衣服太贵了。",
+            "reading": "Zhè jiàn yīfu tài guì le.",
+            "meaning": "Chiếc áo này đắt quá."
+          },
+          {
+            "text": "太好了！明天没有课。",
+            "reading": "Tài hǎo le! Míngtiān méiyǒu kè.",
+            "meaning": "Tuyệt quá! Ngày mai không có tiết học."
+          },
+          {
+            "text": "你们的饺子太好吃了！",
+            "reading": "Nǐmen de jiǎozi tài hǎochī le!",
+            "meaning": "Sủi cảo của các bạn ngon quá!"
+          },
+          {
+            "text": "这个店的菜不太贵。",
+            "reading": "Zhège diàn de cài bú tài guì.",
+            "meaning": "Món ăn ở quán này không đắt lắm."
+          }
+        ]
+      },
+      {
+        "id": "h10-g3",
+        "pattern": "这 / 那 + lượng từ + danh từ",
+        "meaning": "… này, … kia",
+        "explain": "Ngược với tiếng Việt: “chiếc áo này” là 这件衣服, 这 đứng đầu. Giữa 这 / 那 và danh từ cần lượng từ: 件 cho áo, 本 cho sách, 个 cho nhiều thứ khác. Có số thì đặt số trước lượng từ: 这两件. Đã rõ là gì thì bỏ danh từ.",
+        "examples": [
+          {
+            "text": "我喜欢这件衣服。",
+            "reading": "Wǒ xǐhuan zhè jiàn yīfu.",
+            "meaning": "Tôi thích chiếc áo này."
+          },
+          {
+            "text": "那个手机多少钱？",
+            "reading": "Nàge shǒujī duōshao qián?",
+            "meaning": "Chiếc điện thoại kia bao nhiêu tiền?"
+          },
+          {
+            "text": "这两本书很新。",
+            "reading": "Zhè liǎng běn shū hěn xīn.",
+            "meaning": "Hai quyển sách này rất mới."
+          },
+          {
+            "text": "我不要这个，我要那个。",
+            "reading": "Wǒ bú yào zhège, wǒ yào nàge.",
+            "meaning": "Tôi không lấy cái này, tôi lấy cái kia."
+          }
+        ]
+      },
+      {
+        "id": "h10-g4",
+        "pattern": "động từ + 了 (+ tân ngữ)",
+        "meaning": "đã làm gì",
+        "explain": "Tiếng Việt đặt “đã” trước động từ, tiếng Trung đặt 了 ngay sau động từ. Tân ngữ thường kèm số lượng: 买了两本书. Nói “chưa, không làm” thì dùng 没 (没有) + động từ và bỏ 了: 我没买. Không dùng 了 cho thói quen.",
+        "examples": [
+          {
+            "text": "我昨天买了三件衣服。",
+            "reading": "Wǒ zuótiān mǎi le sān jiàn yīfu.",
+            "meaning": "Hôm qua tôi đã mua ba chiếc áo."
+          },
+          {
+            "text": "妈妈买了一些水果。",
+            "reading": "Māma mǎi le yìxiē shuǐguǒ.",
+            "meaning": "Mẹ đã mua một ít hoa quả."
+          },
+          {
+            "text": "你买了什么？",
+            "reading": "Nǐ mǎi le shénme?",
+            "meaning": "Bạn đã mua gì?"
+          },
+          {
+            "text": "我没买那个手机。",
+            "reading": "Wǒ méi mǎi nàge shǒujī.",
+            "meaning": "Tôi đã không mua chiếc điện thoại đó."
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "h10-d01",
+        "speaker": "李月",
+        "text": "兰，这是你的新衣服吗？",
+        "reading": "Lán, zhè shì nǐ de xīn yīfu ma?",
+        "meaning": "Lan ơi, đây là áo mới của bạn à?",
+        "audio": null
+      },
+      {
+        "id": "h10-d02",
+        "speaker": "兰",
+        "text": "对，我昨天买了两件。",
+        "reading": "Duì, wǒ zuótiān mǎi le liǎng jiàn.",
+        "meaning": "Ừ, hôm qua mình mua hai chiếc.",
+        "audio": null
+      },
+      {
+        "id": "h10-d03",
+        "speaker": "李月",
+        "text": "一件多少钱？",
+        "reading": "Yí jiàn duōshao qián?",
+        "meaning": "Bao nhiêu tiền một chiếc?",
+        "audio": null
+      },
+      {
+        "id": "h10-d04",
+        "speaker": "兰",
+        "text": "一件八十块，很便宜。",
+        "reading": "Yí jiàn bāshí kuài, hěn piányi.",
+        "meaning": "Tám mươi tệ một chiếc, rẻ lắm.",
+        "audio": null
+      },
+      {
+        "id": "h10-d05",
+        "speaker": "李月",
+        "text": "太好了！我也想买一件。",
+        "reading": "Tài hǎo le! Wǒ yě xiǎng mǎi yí jiàn.",
+        "meaning": "Tuyệt quá! Mình cũng muốn mua một chiếc.",
+        "audio": null
+      },
+      {
+        "id": "h10-d06",
+        "speaker": "兰",
+        "text": "好，明天我们去那个商店。",
+        "reading": "Hǎo, míngtiān wǒmen qù nàge shāngdiàn.",
+        "meaning": "Được, ngày mai chúng mình đến cửa hàng đó.",
+        "audio": null
+      },
+      {
+        "id": "h10-d07",
+        "speaker": "女士",
+        "text": "您好！您想买什么？",
+        "reading": "Nín hǎo! Nín xiǎng mǎi shénme?",
+        "meaning": "Chào anh! Anh muốn mua gì ạ?",
+        "audio": null
+      },
+      {
+        "id": "h10-d08",
+        "speaker": "南",
+        "text": "你好！这件衣服多少钱？",
+        "reading": "Nǐ hǎo! Zhè jiàn yīfu duōshao qián?",
+        "meaning": "Chào chị! Chiếc áo này bao nhiêu tiền?",
+        "audio": null
+      },
+      {
+        "id": "h10-d09",
+        "speaker": "女士",
+        "text": "这件三百五十块。",
+        "reading": "Zhè jiàn sānbǎi wǔshí kuài.",
+        "meaning": "Chiếc này 350 tệ.",
+        "audio": null
+      },
+      {
+        "id": "h10-d10",
+        "speaker": "南",
+        "text": "太贵了！便宜一点儿，好吗？",
+        "reading": "Tài guì le! Piányi yìdiǎnr, hǎo ma?",
+        "meaning": "Đắt quá! Bớt một chút được không?",
+        "audio": null
+      },
+      {
+        "id": "h10-d11",
+        "speaker": "女士",
+        "text": "那件便宜，一百二十块。",
+        "reading": "Nà jiàn piányi, yìbǎi èrshí kuài.",
+        "meaning": "Chiếc kia rẻ, 120 tệ.",
+        "audio": null
+      },
+      {
+        "id": "h10-d12",
+        "speaker": "南",
+        "text": "好，我要那件。给你钱。",
+        "reading": "Hǎo, wǒ yào nà jiàn. Gěi nǐ qián.",
+        "meaning": "Được, tôi lấy chiếc đó. Gửi chị tiền.",
+        "audio": null
+      }
+    ],
+    "slides": [
+      {
+        "id": "g-title",
+        "type": "title",
+        "text": "Bài 10 – Đi mua sắm"
+      },
+      {
+        "id": "g-goals",
+        "type": "note",
+        "title": "Mục tiêu buổi học",
+        "body": "Hỏi và nói giá tiền với 多少钱, 块, 元\nChê đắt và xin bớt giá bằng câu ngắn\nChỉ đúng món đồ muốn mua: 这个, 那件衣服\nKể mình đã mua gì, chưa mua gì"
+      },
+      {
+        "id": "h10-n1",
+        "type": "note",
+        "title": "买 và 卖: khác nhau một thanh",
+        "body": "买 mǎi (thanh 3, “mãi”) = mua.\n卖 mài (thanh 4, “mại”) = bán.\nMẹo nhớ mặt chữ: 卖 có thêm chữ 十 ở trên đầu.\nĐọc sai thanh là người nghe hiểu ngược: 我买手机 là tôi mua, 我卖手机 là tôi bán."
+      },
+      {
+        "id": "h10-w01",
+        "type": "vocab",
+        "refs": ["h10-v01", "h10-v02"]
+      },
+      {
+        "id": "h10-w02",
+        "type": "vocab",
+        "refs": ["h10-v03", "h10-v04"]
+      },
+      {
+        "id": "h10-w03",
+        "type": "vocab",
+        "refs": ["h10-v05", "h10-v06"]
+      },
+      {
+        "id": "h10-w04",
+        "type": "vocab",
+        "refs": ["h10-v07", "h10-v08"]
+      },
+      {
+        "id": "h10-w05",
+        "type": "vocab",
+        "refs": ["h10-v09", "h10-v10"]
+      },
+      {
+        "id": "h10-w06",
+        "type": "vocab",
+        "refs": ["h10-v11", "h10-v12"]
+      },
+      {
+        "id": "h10-w07",
+        "type": "vocab",
+        "refs": ["h10-v13", "h10-v14"]
+      },
+      {
+        "id": "h10-w08",
+        "type": "vocab",
+        "refs": ["h10-v15", "h10-v16"]
+      },
+      {
+        "id": "h10-w09",
+        "type": "vocab",
+        "refs": ["h10-v17", "h10-v18"]
+      },
+      {
+        "id": "h10-w10",
+        "type": "vocab",
+        "refs": ["h10-v19", "h10-v20"]
+      },
+      {
+        "id": "h10-w11",
+        "type": "vocab",
+        "refs": ["h10-v21", "h10-v22"]
+      },
+      {
+        "id": "h10-n2",
+        "type": "note",
+        "title": "Chữ quen mà nghĩa khác",
+        "body": "便宜 có âm Hán Việt là “tiện nghi” nhưng nghĩa là rẻ. Đọc piányi.\n贵 là “quý” nhưng khi nói giá thì nghĩa là đắt.\n买东西 là mua đồ, đi mua sắm. 东西 ở đây không phải là hướng đông tây."
+      },
+      {
+        "id": "g-grammar-h10-g1",
+        "type": "grammar",
+        "ref": "h10-g1"
+      },
+      {
+        "id": "g-grammar-h10-g2",
+        "type": "grammar",
+        "ref": "h10-g2"
+      },
+      {
+        "id": "g-grammar-h10-g3",
+        "type": "grammar",
+        "ref": "h10-g3"
+      },
+      {
+        "id": "g-grammar-h10-g4",
+        "type": "grammar",
+        "ref": "h10-g4"
+      },
+      {
+        "id": "h10-n3",
+        "type": "note",
+        "title": "Đọc số hàng trăm, hàng nghìn",
+        "body": "100: 一百 yìbǎi\n105: 一百零五 (có số 0 ở giữa thì đọc 零)\n150: 一百五十\n200: 两百 (nói 二百 cũng đúng)\n2.000: 两千\nTiếng Trung luôn đọc cả số 1: 一百, 一千."
+      },
+      {
+        "id": "g-dialogue-h10-d01",
+        "type": "dialogue",
+        "refs": ["h10-d01", "h10-d02", "h10-d03"]
+      },
+      {
+        "id": "g-dialogue-h10-d04",
+        "type": "dialogue",
+        "refs": ["h10-d04", "h10-d05", "h10-d06"]
+      },
+      {
+        "id": "g-dialogue-h10-d07",
+        "type": "dialogue",
+        "refs": ["h10-d07", "h10-d08", "h10-d09"]
+      },
+      {
+        "id": "g-dialogue-h10-d10",
+        "type": "dialogue",
+        "refs": ["h10-d10", "h10-d11", "h10-d12"]
+      },
+      {
+        "id": "g-quiz-h10-q01",
+        "type": "quiz",
+        "ref": "h10-q01"
+      },
+      {
+        "id": "g-quiz-h10-q02",
+        "type": "quiz",
+        "ref": "h10-q02"
+      },
+      {
+        "id": "g-quiz-h10-q06",
+        "type": "quiz",
+        "ref": "h10-q06"
+      },
+      {
+        "id": "g-quiz-h10-q07",
+        "type": "quiz",
+        "ref": "h10-q07"
+      },
+      {
+        "id": "g-quiz-h10-q11",
+        "type": "quiz",
+        "ref": "h10-q11"
+      },
+      {
+        "id": "g-quiz-h10-q12",
+        "type": "quiz",
+        "ref": "h10-q12"
+      },
+      {
+        "id": "g-quiz-h10-q13",
+        "type": "quiz",
+        "ref": "h10-q13"
+      },
+      {
+        "id": "g-quiz-h10-q21",
+        "type": "quiz",
+        "ref": "h10-q21"
+      },
+      {
+        "id": "g-homework",
+        "type": "note",
+        "title": "Luyện thêm sau buổi học",
+        "body": "Ôn lại từ và mẫu câu hôm nay, rồi làm bài tập giáo viên giao trong lớp."
+      }
+    ],
+    "questions": [
+      {
+        "id": "h10-q01",
+        "prompt": "Từ 便宜 nghĩa là gì?",
+        "explain": "便宜 (piányi) nghĩa là rẻ. Âm Hán Việt là “tiện nghi” nên dễ hiểu nhầm. “Đắt” là 贵, “mới” là 新.",
+        "points": 1,
+        "tags": ["hsk1-10", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["tiện nghi", "rẻ", "đắt", "mới"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h10-q02",
+        "prompt": "Chữ nào nghĩa là “bán”?",
+        "explain": "卖 (mài) là bán, có thêm chữ 十 ở trên. 买 (mǎi) là mua. 贵 là đắt, 钱 là tiền.",
+        "points": 1,
+        "tags": ["hsk1-10", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["买", "贵", "钱", "卖"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h10-q03",
+        "prompt": "“Siêu thị” tiếng Trung là gì?",
+        "explain": "超市 (chāoshì) đọc theo âm Hán Việt đúng là “siêu thị”. 商店 là cửa hàng nói chung, 学校 là trường học, 房间 là căn phòng.",
+        "points": 1,
+        "tags": ["hsk1-10", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["超市", "商店", "学校", "房间"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h10-q04",
+        "prompt": "Số 1.500 viết bằng chữ Hán thế nào?",
+        "explain": "一千 là 1.000, 五百 là 500, ghép lại là 1.500. 一百五十 là 150, 五千一百 là 5.100, 一千零五十 là 1.050.",
+        "points": 1,
+        "tags": ["hsk1-10", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["一百五十", "五千一百", "一千五百", "一千零五十"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h10-q05",
+        "prompt": "Chọn từ đúng: 今天我想____新衣服。",
+        "explain": "Hôm nay tôi muốn mặc áo mới. Mặc quần áo dùng 穿. 喝 là uống, 写 là viết, 叫 là gọi, tên là.",
+        "points": 1,
+        "tags": ["hsk1-10", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["喝", "穿", "写", "叫"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h10-q06",
+        "prompt": "Pinyin đúng của 衣服 (quần áo) là gì?",
+        "explain": "衣服 đọc là yīfu: 衣 thanh 1, 服 đọc nhẹ. Các cách còn lại sai thanh của 衣 hoặc sai phụ âm đầu f.",
+        "points": 1,
+        "tags": ["hsk1-10", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["yīfu", "yífu", "yīhu", "yìfu"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h10-q07",
+        "prompt": "Pinyin đúng của 钱 (tiền) là gì?",
+        "explain": "钱 đọc là qián: phụ âm q có bật hơi, vần ian, thanh 2. qiǎn sai thanh, jián sai phụ âm đầu, qiáng sai vần.",
+        "points": 1,
+        "tags": ["hsk1-10", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["qiǎn", "jián", "qián", "qiáng"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h10-q08",
+        "prompt": "Pinyin đúng của 多少 (bao nhiêu) là gì?",
+        "explain": "多少 đọc là duōshao: 多 có vần uo và thanh 1, 少 bắt đầu bằng sh và đọc nhẹ khi hỏi “bao nhiêu”.",
+        "points": 1,
+        "tags": ["hsk1-10", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["dōushao", "duōsao", "duòshao", "duōshao"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h10-q09",
+        "prompt": "Gõ pinyin có dấu của từ 商店 (cửa hàng).",
+        "explain": "商店 đọc là shāngdiàn: 商 thanh 1, 店 thanh 4. Chú ý sh cuốn lưỡi và vần ang.",
+        "points": 1,
+        "tags": ["hsk1-10", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "fill",
+        "inputMode": "pinyin",
+        "kanjiStrict": false,
+        "answer": ["shāngdiàn"]
+      },
+      {
+        "id": "h10-q10",
+        "prompt": "Gõ pinyin có dấu của từ 贵 (đắt).",
+        "explain": "贵 đọc là guì, thanh 4. Vần viết là ui, dấu đặt trên chữ i.",
+        "points": 1,
+        "tags": ["hsk1-10", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "fill",
+        "inputMode": "pinyin",
+        "kanjiStrict": false,
+        "answer": ["guì"]
+      },
+      {
+        "id": "h10-q11",
+        "prompt": "A: 这个面包____？ B: 六块钱。",
+        "explain": "B trả lời giá sáu tệ nên A hỏi giá bằng 多少钱. 几点 hỏi giờ, 多少个 hỏi số lượng, 什么时候 hỏi khi nào.",
+        "points": 1,
+        "tags": ["hsk1-10", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["几点", "多少钱", "多少个", "什么时候"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h10-q12",
+        "prompt": "这件衣服____，我不买。",
+        "explain": "Chiếc áo này đắt quá, tôi không mua. Trật tự luôn là 太 + tính từ + 了.",
+        "points": 1,
+        "tags": ["hsk1-10", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["太贵了", "太了贵", "贵太了", "了太贵"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h10-q13",
+        "prompt": "我喜欢____。 (Tôi thích chiếc áo kia.)",
+        "explain": "Trật tự là 那 + lượng từ 件 + danh từ 衣服. Tiếng Việt để “kia” ở cuối, tiếng Trung để 那 lên đầu.",
+        "points": 1,
+        "tags": ["hsk1-10", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["那衣服件", "件那衣服", "那件衣服", "衣服件那"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h10-q14",
+        "prompt": "昨天我____两本书。",
+        "explain": "Hôm qua tôi đã mua hai quyển sách. 了 đứng ngay sau động từ. Đã phủ định bằng 没 thì bỏ 了, còn 不买了 không đi với 昨天 và 两本书.",
+        "points": 1,
+        "tags": ["hsk1-10", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["了买", "没买了", "不买了", "买了"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h10-q15",
+        "prompt": "A: 你买了那个手机吗？ B: 太贵了，我____。",
+        "explain": "B thấy đắt quá nên không mua. Phủ định việc đã qua là 没 + động từ, và không giữ 了 nữa.",
+        "points": 1,
+        "tags": ["hsk1-10", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["没买", "没买了", "买没", "了没买"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h10-q16",
+        "prompt": "Sắp xếp thành câu: “Bạn muốn mua bao nhiêu táo?”",
+        "explain": "你想买多少苹果？ 想 đứng trước động từ 买, 多少 đứng trước danh từ 苹果, đúng chỗ của “bao nhiêu” trong tiếng Việt.",
+        "points": 1,
+        "tags": ["hsk1-10", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-b65496",
+            "text": "你"
+          },
+          {
+            "id": "p-jjgfbu",
+            "text": "想"
+          },
+          {
+            "id": "p-ka8zpg",
+            "text": "买"
+          },
+          {
+            "id": "p-57rmkw",
+            "text": "多少苹果？"
+          }
+        ],
+        "answer": ["p-b65496", "p-jjgfbu", "p-ka8zpg", "p-57rmkw"]
+      },
+      {
+        "id": "h10-q17",
+        "prompt": "Sắp xếp thành câu: “Hôm qua mẹ đã mua một chiếc áo mới.”",
+        "explain": "妈妈昨天买了一件新衣服。 了 đứng ngay sau 买. Số + lượng từ 一件 đứng trước, rồi đến 新衣服 (áo mới).",
+        "points": 1,
+        "tags": ["hsk1-10", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-ms2z2z",
+            "text": "妈妈昨天"
+          },
+          {
+            "id": "p-h7dvqe",
+            "text": "买了"
+          },
+          {
+            "id": "p-rz7k3c",
+            "text": "一件新"
+          },
+          {
+            "id": "p-uqfpfe",
+            "text": "衣服。"
+          }
+        ],
+        "answer": ["p-ms2z2z", "p-h7dvqe", "p-rz7k3c", "p-uqfpfe"]
+      },
+      {
+        "id": "h10-q18",
+        "prompt": "Sắp xếp thành câu: “Hai chiếc áo này đắt quá.”",
+        "explain": "这两件衣服太贵了。 这 đứng đầu, rồi đến số, lượng từ và danh từ. 太 và 了 kẹp tính từ 贵 ở giữa.",
+        "points": 1,
+        "tags": ["hsk1-10", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-tbwwf8",
+            "text": "这两"
+          },
+          {
+            "id": "p-kjd7z2",
+            "text": "件衣服"
+          },
+          {
+            "id": "p-6drnnq",
+            "text": "太"
+          },
+          {
+            "id": "p-ujpmux",
+            "text": "贵"
+          },
+          {
+            "id": "p-6dq6a7",
+            "text": "了。"
+          }
+        ],
+        "answer": ["p-tbwwf8", "p-kjd7z2", "p-6drnnq", "p-ujpmux", "p-6dq6a7"]
+      },
+      {
+        "id": "h10-q19",
+        "prompt": "Nối từ với nghĩa đúng.",
+        "explain": "贵 đắt, 便宜 rẻ, 新 mới, 穿 mặc, 钱 tiền.",
+        "points": 1,
+        "tags": ["hsk1-10", "hsk:match"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "match",
+        "left": ["贵", "便宜", "新", "穿", "钱"],
+        "right": ["rẻ", "mới", "mặc", "đắt", "tiền"],
+        "answer": [
+          [0, 3],
+          [1, 0],
+          [2, 1],
+          [3, 2],
+          [4, 4]
+        ]
+      },
+      {
+        "id": "h10-q20",
+        "prompt": "Nối câu hỏi với câu trả lời.",
+        "explain": "多少钱 hỏi giá, 什么 hỏi vật, 几个 hỏi số lượng, 哪儿 hỏi nơi chốn, 谁的 hỏi của ai.",
+        "points": 1,
+        "tags": ["hsk1-10", "hsk:match"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "match",
+        "left": [
+          "这件衣服多少钱？",
+          "你昨天买了什么？",
+          "你要几个苹果？",
+          "超市在哪儿？",
+          "那是谁的手机？"
+        ],
+        "right": ["一百二十块。", "我要五个。", "我买了两本书。", "在那儿。", "我哥哥的。"],
+        "answer": [
+          [0, 0],
+          [1, 2],
+          [2, 1],
+          [3, 3],
+          [4, 4]
+        ]
+      },
+      {
+        "id": "h10-q21",
+        "prompt": "Người bán hàng hỏi bạn: “您想买什么？” Bạn đáp thế nào?",
+        "explain": "Người bán hỏi bạn muốn mua gì, nên bạn nói món mình muốn mua. 一百块钱 là trả lời giá, 我没买衣服 là “tôi đã không mua áo”, 这儿卖衣服 là “ở đây bán quần áo”.",
+        "points": 1,
+        "tags": ["hsk1-10", "hsk:reply"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["一百块钱。", "我没买衣服。", "我想买一件衣服。", "这儿卖衣服。"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h10-q22",
+        "prompt": "Người bán nói: “这件衣服五百块。” Bạn thấy đắt và muốn trả giá. Bạn đáp thế nào?",
+        "explain": "太贵了 là chê đắt, 便宜一点儿，好吗 là xin bớt một chút. Ba câu còn lại đều đồng ý mua với giá đó.",
+        "points": 1,
+        "tags": ["hsk1-10", "hsk:reply"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": [
+          "太便宜了，我要两件。",
+          "太贵了，便宜一点儿，好吗？",
+          "太好了，给你五百块。",
+          "不贵，我买这件。"
+        ],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h10-q23",
+        "passage": "今天是星期六。上午我和妈妈去超市，买了牛奶和水果。下午我们去了一个商店，我买了一件新衣服，一百五十块。妈妈没买衣服。",
+        "prompt": "Buổi chiều, người viết đã mua gì?",
+        "explain": "Bài viết 下午……我买了一件新衣服: buổi chiều mua một chiếc áo mới. Sữa và hoa quả là mua buổi sáng ở siêu thị. Mẹ thì không mua áo.",
+        "points": 1,
+        "tags": ["hsk1-10", "hsk:reading"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["Sữa và hoa quả", "Một chiếc áo cho mẹ", "Không mua gì", "Một chiếc áo mới"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h10-q24",
+        "passage": "学生商店：一个杯子十五元，一本书二十元，一件衣服八十元。星期六和星期日，买两件衣服一百四十元。",
+        "prompt": "Chủ nhật, Lan mua hai chiếc áo và một cái cốc ở đây. Lan trả bao nhiêu tiền?",
+        "explain": "Thứ bảy và chủ nhật, hai chiếc áo giá 140 tệ. Thêm một cái cốc 15 tệ là 155 tệ. 175 tệ là tính theo giá ngày thường: 80 + 80 + 15.",
+        "points": 1,
+        "tags": ["hsk1-10", "hsk:reading"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["155 tệ", "175 tệ", "140 tệ", "95 tệ"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h10-q25",
+        "prompt": "Chữ nào nghĩa là “nghìn”?",
+        "explain": "千 (qiān) là nghìn. 百 là trăm, 十 là mười, 元 là đơn vị tiền.",
+        "points": 1,
+        "tags": ["hsk1-10", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["百", "十", "千", "元"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h10-q26",
+        "prompt": "Chọn từ đúng: 请问，你们店____牛奶吗？我想买一些。",
+        "explain": "Xin hỏi, cửa hàng của anh chị có bán sữa không? Tôi muốn mua một ít. Cửa hàng thì bán (卖, thanh 4), khách thì mua (买, thanh 3).",
+        "points": 1,
+        "tags": ["hsk1-10", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["卖", "买", "喝", "想"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h10-q27",
+        "prompt": "Lượng từ 件 dùng để đếm thứ nào?",
+        "explain": "一件衣服 là một chiếc áo. Sách dùng 本, người trong nhà dùng 口, bánh bao dùng 个.",
+        "points": 1,
+        "tags": ["hsk1-10", "hsk:vocab"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["sách", "người trong nhà", "bánh bao", "áo"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h10-q28",
+        "prompt": "Pinyin đúng của 超市 (siêu thị) là gì?",
+        "explain": "超市 đọc là chāoshì: cả ch và sh đều cuốn lưỡi, 超 thanh 1, 市 thanh 4.",
+        "points": 1,
+        "tags": ["hsk1-10", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["cāoshì", "chāoshì", "chāosì", "chǎoshì"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h10-q29",
+        "prompt": "Pinyin đúng của 穿 (mặc) là gì?",
+        "explain": "穿 đọc là chuān: phụ âm ch cuốn lưỡi, vần uan, thanh 1. chuāng sai vần, chuán sai thanh, cuān sai phụ âm đầu.",
+        "points": 1,
+        "tags": ["hsk1-10", "hsk:pinyin"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["chuāng", "chuán", "cuān", "chuān"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h10-q30",
+        "prompt": "A: 四个包子多少钱？ B: ____。",
+        "explain": "多少钱 hỏi giá nên trả lời bằng số tiền: 十二块. 个 đếm đồ vật, 岁 nói tuổi, 号 nói ngày.",
+        "points": 1,
+        "tags": ["hsk1-10", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["十二块", "十二个", "十二岁", "十二号"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h10-q31",
+        "prompt": "我们有八个人，这个房间____。",
+        "explain": "Chúng tôi có tám người, căn phòng này nhỏ quá. Trật tự là 太 + 小 + 了. Đã có 太 thì không thêm 很.",
+        "points": 1,
+        "tags": ["hsk1-10", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["太了小", "太小了", "小太了", "太很小"],
+        "multiple": false,
+        "answer": [1]
+      },
+      {
+        "id": "h10-q32",
+        "prompt": "____两件衣服是谁的？",
+        "explain": "Hai chiếc áo này là của ai? Đã có số và lượng từ 两件 thì chỉ cần 这 ở trước. 这个 và 这件 đã có lượng từ rồi nên bị thừa.",
+        "points": 1,
+        "tags": ["hsk1-10", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["这个", "这件", "这", "件"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h10-q33",
+        "prompt": "A: 你早上吃了什么？ B: 我____两个鸡蛋。",
+        "explain": "Buổi sáng tôi đã ăn hai quả trứng. 了 đứng sau động từ 吃. 没 không đi với 了, còn 不吃了 không ghép với 两个鸡蛋 để kể việc đã qua.",
+        "points": 1,
+        "tags": ["hsk1-10", "hsk:grammar"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["吃了", "了吃", "没吃了", "不吃了"],
+        "multiple": false,
+        "answer": [0]
+      },
+      {
+        "id": "h10-q34",
+        "prompt": "Sắp xếp thành câu: “Cửa hàng đó không bán sữa.”",
+        "explain": "那个商店不卖牛奶。 那个 đứng trước danh từ 商店, 不 đứng trước động từ 卖.",
+        "points": 1,
+        "tags": ["hsk1-10", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-bzk5ks",
+            "text": "那个"
+          },
+          {
+            "id": "p-b2x2mb",
+            "text": "商店"
+          },
+          {
+            "id": "p-75gfnj",
+            "text": "不"
+          },
+          {
+            "id": "p-m5894e",
+            "text": "卖牛奶。"
+          }
+        ],
+        "answer": ["p-bzk5ks", "p-b2x2mb", "p-75gfnj", "p-m5894e"]
+      },
+      {
+        "id": "h10-q35",
+        "prompt": "Sắp xếp thành câu: “Tôi muốn uống một chút trà.”",
+        "explain": "我想喝一点儿茶。 一点儿 đứng trước danh từ 茶, giống “một chút trà” trong tiếng Việt.",
+        "points": 1,
+        "tags": ["hsk1-10", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-r2b4qs",
+            "text": "我"
+          },
+          {
+            "id": "p-e5nav5",
+            "text": "想"
+          },
+          {
+            "id": "p-3wyw6u",
+            "text": "喝"
+          },
+          {
+            "id": "p-mrrf86",
+            "text": "一点儿茶。"
+          }
+        ],
+        "answer": ["p-r2b4qs", "p-e5nav5", "p-3wyw6u", "p-mrrf86"]
+      },
+      {
+        "id": "h10-q36",
+        "prompt": "Sắp xếp thành câu: “Đồ ở tiệm này không đắt lắm.”",
+        "explain": "这个店的东西不太贵。 Nơi chốn + 的 đứng trước 东西. 不太贵 là “không đắt lắm”, không có 了.",
+        "points": 1,
+        "tags": ["hsk1-10", "hsk:order"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "order",
+        "tokens": [
+          {
+            "id": "p-qs3mhg",
+            "text": "这个店"
+          },
+          {
+            "id": "p-t69u5k",
+            "text": "的"
+          },
+          {
+            "id": "p-zvbnxy",
+            "text": "东西"
+          },
+          {
+            "id": "p-zmamuw",
+            "text": "不太"
+          },
+          {
+            "id": "p-5uhjgx",
+            "text": "贵。"
+          }
+        ],
+        "answer": ["p-qs3mhg", "p-t69u5k", "p-zvbnxy", "p-zmamuw", "p-5uhjgx"]
+      },
+      {
+        "id": "h10-q37",
+        "prompt": "Nối chữ với pinyin đúng.",
+        "explain": "买 mǎi (mua) và 卖 mài (bán) chỉ khác thanh. 百 bǎi, 店 diàn, 件 jiàn, 元 yuán.",
+        "points": 1,
+        "tags": ["hsk1-10", "hsk:match"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "match",
+        "left": ["买", "卖", "百", "店", "件", "元"],
+        "right": ["mǎi", "bǎi", "mài", "diàn", "jiàn", "yuán"],
+        "answer": [
+          [0, 0],
+          [1, 2],
+          [2, 1],
+          [3, 3],
+          [4, 4],
+          [5, 5]
+        ]
+      },
+      {
+        "id": "h10-q38",
+        "prompt": "Một người bạn hỏi: “这是你的新手机吗？多少钱？” Bạn đáp thế nào?",
+        "explain": "Bạn ấy hỏi đây có phải điện thoại mới không và giá bao nhiêu. 对，两千块 trả lời cả hai ý. 两千个 là hai nghìn cái, 两个 là hai cái, đều không phải giá tiền. 在那个商店 trả lời ở đâu, không trả lời giá.",
+        "points": 1,
+        "tags": ["hsk1-10", "hsk:reply"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["对，两千个。", "对，我有两个。", "对，在那个商店。", "对，两千块。"],
+        "multiple": false,
+        "answer": [3]
+      },
+      {
+        "id": "h10-q39",
+        "passage": "A：请问，这个大杯子多少钱？ B：二十五块。 A：太贵了！那个小杯子呢？ B：那个十八块。 A：好，我要两个小杯子。",
+        "prompt": "Người mua phải trả bao nhiêu tiền?",
+        "explain": "Người mua lấy hai cái cốc nhỏ, mỗi cái 18 tệ: 18 × 2 = 36 tệ. 50 tệ là giá hai cái cốc to, 43 tệ là một to một nhỏ.",
+        "points": 1,
+        "tags": ["hsk1-10", "hsk:reading"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": ["18 tệ", "43 tệ", "36 tệ", "50 tệ"],
+        "multiple": false,
+        "answer": [2]
+      },
+      {
+        "id": "h10-q40",
+        "passage": "李月，我和南在超市。这儿的水果很便宜，我们买了十个苹果和一些面包。饺子太贵了，我们没买。你想吃什么？",
+        "prompt": "Vì sao họ không mua sủi cảo?",
+        "explain": "Tin nhắn viết 饺子太贵了，我们没买: sủi cảo đắt quá nên họ không mua. Các lý do khác không có trong tin nhắn.",
+        "points": 1,
+        "tags": ["hsk1-10", "hsk:reading"],
+        "gradingProfile": "zh-exact-v1",
+        "type": "choice",
+        "options": [
+          "Vì không ngon",
+          "Vì đắt quá",
+          "Vì siêu thị không bán",
+          "Vì Lý Nguyệt không thích"
+        ],
+        "multiple": false,
+        "answer": [1]
+      }
+    ]
+  },
+  "authoring": {
+    "templateId": "vocabulary",
+    "templateVersion": 1,
+    "audience": "Người Việt mới bắt đầu học tiếng Trung",
+    "prerequisites": "Đã học bài 1–9 của khoá HSK 1.",
+    "difficulty": "beginner",
+    "step": 0,
+    "generatedSlides": {}
+  }
+}

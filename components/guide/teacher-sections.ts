@@ -158,8 +158,12 @@ export const TEACHER_SECTIONS: readonly GuideSection[] = [
     isSequence: true,
     topics: [
       {
+        title: "Dùng bài mẫu HSK 1",
+        text: "Ở **Tạo bài mới**, mục **Tiếng Trung HSK 1** có 15 bài đủ 300 từ HSK 1; bấm tạo rồi sửa theo lớp bạn.",
+      },
+      {
         title: "Chọn loại bài",
-        text: "Ở **Tạo bài mới**, chọn **Soạn tiếng Trung**, rồi chọn giản thể hoặc phồn thể, mẫu bài và mục tiêu đầu tiên.",
+        text: "Hoặc ở **Tạo bài mới**, chọn **Soạn tiếng Trung**, rồi chọn giản thể hoặc phồn thể, mẫu bài và mục tiêu đầu tiên.",
       },
       {
         title: "Đi qua năm bước",
@@ -268,9 +272,9 @@ export const TEACHER_SECTIONS: readonly GuideSection[] = [
         ],
       },
       {
-        title: "Thêm cả khoá (lớp tiếng Nhật)",
+        title: "Thêm cả khoá",
         points: [
-          "Bấm **Thêm cả khoá từ bài mẫu**: Minna Sơ cấp I, II, ngữ pháp N4, mẹo thi N4 hoặc JLPT N3.",
+          "Bấm **Thêm cả khoá từ bài mẫu**. Lớp tiếng Nhật: Minna Sơ cấp I, II, ngữ pháp N4, mẹo thi N4 hoặc JLPT N3. Lớp tiếng Trung giản thể: HSK 1.",
           "Chọn giờ mở bài đầu và nhịp mở: cùng lúc, mỗi ngày hoặc mỗi tuần một bài.",
           "Bài bạn đã tạo từ mẫu được dùng lại. Bài còn nháp chưa xuất bản bị bỏ qua và được báo tên.",
         ],
