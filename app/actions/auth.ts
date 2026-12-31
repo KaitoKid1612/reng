@@ -1,5 +1,6 @@
 "use server";
 
+import { isAuthRetryableFetchError } from "@supabase/supabase-js";
 import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
@@ -36,6 +37,7 @@ export interface AuthFormState {
 
 const UNAVAILABLE = "Tài khoản chưa được kích hoạt trên hệ thống này.";
 const SESSION_EXPIRED = "Phiên đăng nhập đã hết. Đăng nhập lại rồi thử lại nhé.";
+const UNREACHABLE = "Chưa kết nối được để đăng nhập. Kiểm tra mạng rồi thử lại sau ít phút nhé.";
 const RATE_LIMITED = "Bạn thao tác hơi nhanh. Đợi vài phút rồi thử lại nhé.";
 
 const email = z.email("Email chưa đúng định dạng.").max(254);
@@ -162,6 +164,9 @@ async function signInWithPassword(
   }
   if (error && isRateLimited(error)) {
     return { error: RATE_LIMITED };
+  }
+  if (error && isAuthRetryableFetchError(error)) {
+    return { error: UNREACHABLE };
   }
   if (error || !data.user) {
     return { error: "Email hoặc mật khẩu chưa đúng." };
