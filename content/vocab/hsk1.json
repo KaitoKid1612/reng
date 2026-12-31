@@ -1,0 +1,3967 @@
+{
+  "level": "hsk1",
+  "lessons": [
+    {
+      "lesson": 1,
+      "title": "Xin chào"
+    },
+    {
+      "lesson": 2,
+      "title": "Bạn tên là gì?"
+    },
+    {
+      "lesson": 3,
+      "title": "Số đếm và tuổi"
+    },
+    {
+      "lesson": 4,
+      "title": "Gia đình tôi"
+    },
+    {
+      "lesson": 5,
+      "title": "Hôm nay là ngày mấy?"
+    },
+    {
+      "lesson": 6,
+      "title": "Một ngày của tôi"
+    },
+    {
+      "lesson": 7,
+      "title": "Ở trường"
+    },
+    {
+      "lesson": 8,
+      "title": "Đồ vật ở đâu?"
+    },
+    {
+      "lesson": 9,
+      "title": "Ăn gì, uống gì?"
+    },
+    {
+      "lesson": 10,
+      "title": "Đi mua sắm"
+    },
+    {
+      "lesson": 11,
+      "title": "Đi lại"
+    },
+    {
+      "lesson": 12,
+      "title": "Công việc và gọi điện"
+    },
+    {
+      "lesson": 13,
+      "title": "Thời tiết và sức khoẻ"
+    },
+    {
+      "lesson": 14,
+      "title": "Sở thích"
+    },
+    {
+      "lesson": 15,
+      "title": "Ôn tập và nói nhiều hơn"
+    }
+  ],
+  "items": [
+    {
+      "id": "h01-v01",
+      "lesson": 1,
+      "word": "你",
+      "reading": "nǐ",
+      "hanViet": "nhĩ",
+      "meaning": "bạn, anh, chị, em (chỉ người đang nghe)",
+      "example": {
+        "text": "谢谢你！",
+        "reading": "Xièxie nǐ!",
+        "meaning": "Cảm ơn bạn!"
+      }
+    },
+    {
+      "id": "h01-v02",
+      "lesson": 1,
+      "word": "您",
+      "reading": "nín",
+      "hanViet": "nâm",
+      "meaning": "ông, bà, thầy, cô, anh, chị (cách gọi lịch sự của 你)",
+      "example": {
+        "text": "老师，您好！",
+        "reading": "Lǎoshī, nín hǎo!",
+        "meaning": "Em chào thầy ạ!"
+      }
+    },
+    {
+      "id": "h01-v03",
+      "lesson": 1,
+      "word": "好",
+      "reading": "hǎo",
+      "hanViet": "hảo",
+      "meaning": "tốt, khoẻ; dùng trong lời chào; “được” khi đồng ý",
+      "example": {
+        "text": "大家好！",
+        "reading": "Dàjiā hǎo!",
+        "meaning": "Chào mọi người!"
+      }
+    },
+    {
+      "id": "h01-v04",
+      "lesson": 1,
+      "word": "你好",
+      "reading": "nǐ hǎo",
+      "hanViet": "nhĩ hảo",
+      "meaning": "xin chào (nói với một người)",
+      "example": {
+        "text": "你好，李月！",
+        "reading": "Nǐ hǎo, Lǐ Yuè!",
+        "meaning": "Chào bạn, Lý Nguyệt!"
+      }
+    },
+    {
+      "id": "h01-v05",
+      "lesson": 1,
+      "word": "我",
+      "reading": "wǒ",
+      "hanViet": "ngã",
+      "meaning": "tôi, mình, em",
+      "example": {
+        "text": "我谢谢大家！",
+        "reading": "Wǒ xièxie dàjiā!",
+        "meaning": "Tôi xin cảm ơn mọi người!"
+      }
+    },
+    {
+      "id": "h01-v06",
+      "lesson": 1,
+      "word": "们",
+      "reading": "men",
+      "hanViet": "môn",
+      "meaning": "đứng sau từ chỉ người để nói số nhiều: các, chúng",
+      "example": {
+        "text": "同学们好！",
+        "reading": "Tóngxuémen hǎo!",
+        "meaning": "Chào các bạn học!"
+      }
+    },
+    {
+      "id": "h01-v07",
+      "lesson": 1,
+      "word": "你们",
+      "reading": "nǐmen",
+      "hanViet": "nhĩ môn",
+      "meaning": "các bạn, các anh chị, các em",
+      "example": {
+        "text": "谢谢你们！",
+        "reading": "Xièxie nǐmen!",
+        "meaning": "Cảm ơn các bạn!"
+      }
+    },
+    {
+      "id": "h01-v08",
+      "lesson": 1,
+      "word": "我们",
+      "reading": "wǒmen",
+      "hanViet": "ngã môn",
+      "meaning": "chúng tôi, chúng ta, chúng mình",
+      "example": {
+        "text": "我们谢谢您！",
+        "reading": "Wǒmen xièxie nín!",
+        "meaning": "Chúng em cảm ơn thầy ạ!"
+      }
+    },
+    {
+      "id": "h01-v09",
+      "lesson": 1,
+      "word": "他",
+      "reading": "tā",
+      "hanViet": "tha",
+      "meaning": "anh ấy, ông ấy, cậu ấy (nam)",
+      "example": {
+        "text": "他谢谢你。",
+        "reading": "Tā xièxie nǐ.",
+        "meaning": "Anh ấy cảm ơn bạn."
+      }
+    },
+    {
+      "id": "h01-v10",
+      "lesson": 1,
+      "word": "她",
+      "reading": "tā",
+      "hanViet": "tha",
+      "meaning": "cô ấy, chị ấy, bà ấy (nữ)",
+      "example": {
+        "text": "谢谢她！",
+        "reading": "Xièxie tā!",
+        "meaning": "Cảm ơn cô ấy!"
+      }
+    },
+    {
+      "id": "h01-v11",
+      "lesson": 1,
+      "word": "他们",
+      "reading": "tāmen",
+      "hanViet": "tha môn",
+      "meaning": "họ, các anh ấy (nhóm nam, hoặc có cả nam và nữ)",
+      "example": {
+        "text": "谢谢他们！",
+        "reading": "Xièxie tāmen!",
+        "meaning": "Cảm ơn họ!"
+      }
+    },
+    {
+      "id": "h01-v12",
+      "lesson": 1,
+      "word": "她们",
+      "reading": "tāmen",
+      "hanViet": "tha môn",
+      "meaning": "họ, các cô ấy (nhóm toàn nữ)",
+      "example": {
+        "text": "她们谢谢老师。",
+        "reading": "Tāmen xièxie lǎoshī.",
+        "meaning": "Các bạn nữ ấy cảm ơn cô giáo."
+      }
+    },
+    {
+      "id": "h01-v13",
+      "lesson": 1,
+      "word": "老师",
+      "reading": "lǎoshī",
+      "hanViet": "lão sư",
+      "meaning": "thầy giáo, cô giáo",
+      "example": {
+        "text": "王老师好！",
+        "reading": "Wáng lǎoshī hǎo!",
+        "meaning": "Em chào thầy Vương ạ!"
+      }
+    },
+    {
+      "id": "h01-v14",
+      "lesson": 1,
+      "word": "同学",
+      "reading": "tóngxué",
+      "hanViet": "đồng học",
+      "meaning": "bạn học, bạn cùng lớp; cũng dùng để gọi một học sinh",
+      "example": {
+        "text": "同学，你好！",
+        "reading": "Tóngxué, nǐ hǎo!",
+        "meaning": "Chào bạn! (gọi một bạn học sinh)"
+      }
+    },
+    {
+      "id": "h01-v15",
+      "lesson": 1,
+      "word": "谢谢",
+      "reading": "xièxie",
+      "hanViet": "tạ tạ",
+      "meaning": "cảm ơn",
+      "example": {
+        "text": "谢谢您，李老师！",
+        "reading": "Xièxie nín, Lǐ lǎoshī!",
+        "meaning": "Em cảm ơn cô Lý ạ!"
+      }
+    },
+    {
+      "id": "h01-v16",
+      "lesson": 1,
+      "word": "不客气",
+      "reading": "bú kèqi",
+      "hanViet": "bất khách khí",
+      "meaning": "không có gì, đừng khách sáo (đáp lại lời cảm ơn)",
+      "example": {
+        "text": "不客气，再见！",
+        "reading": "Bú kèqi, zàijiàn!",
+        "meaning": "Không có gì, tạm biệt nhé!"
+      }
+    },
+    {
+      "id": "h01-v17",
+      "lesson": 1,
+      "word": "对不起",
+      "reading": "duìbuqǐ",
+      "hanViet": "đối bất khởi",
+      "meaning": "xin lỗi",
+      "example": {
+        "text": "对不起，老师！",
+        "reading": "Duìbuqǐ, lǎoshī!",
+        "meaning": "Em xin lỗi thầy ạ!"
+      }
+    },
+    {
+      "id": "h01-v18",
+      "lesson": 1,
+      "word": "没关系",
+      "reading": "méi guānxi",
+      "hanViet": "một quan hệ",
+      "meaning": "không sao đâu (đáp lại lời xin lỗi)",
+      "example": {
+        "text": "没关系，王明。",
+        "reading": "Méi guānxi, Wáng Míng.",
+        "meaning": "Không sao đâu, Vương Minh."
+      }
+    },
+    {
+      "id": "h01-v19",
+      "lesson": 1,
+      "word": "大家",
+      "reading": "dàjiā",
+      "hanViet": "đại gia",
+      "meaning": "mọi người, cả lớp, tất cả",
+      "example": {
+        "text": "谢谢大家！",
+        "reading": "Xièxie dàjiā!",
+        "meaning": "Cảm ơn mọi người!"
+      }
+    },
+    {
+      "id": "h01-v20",
+      "lesson": 1,
+      "word": "再见",
+      "reading": "zàijiàn",
+      "hanViet": "tái kiến",
+      "meaning": "tạm biệt, hẹn gặp lại",
+      "example": {
+        "text": "同学们，再见！",
+        "reading": "Tóngxuémen, zàijiàn!",
+        "meaning": "Tạm biệt các bạn!"
+      }
+    },
+    {
+      "id": "h02-v01",
+      "lesson": 2,
+      "word": "叫",
+      "reading": "jiào",
+      "hanViet": "khiếu",
+      "meaning": "tên là, gọi là",
+      "example": {
+        "text": "我叫阮兰。",
+        "reading": "Wǒ jiào Ruǎn Lán.",
+        "meaning": "Tôi tên là Nguyễn Lan."
+      }
+    },
+    {
+      "id": "h02-v02",
+      "lesson": 2,
+      "word": "名字",
+      "reading": "míngzi",
+      "hanViet": "danh tự",
+      "meaning": "tên",
+      "example": {
+        "text": "你叫什么名字？",
+        "reading": "Nǐ jiào shénme míngzi?",
+        "meaning": "Bạn tên là gì?"
+      }
+    },
+    {
+      "id": "h02-v03",
+      "lesson": 2,
+      "word": "什么",
+      "reading": "shénme",
+      "hanViet": "thập ma",
+      "meaning": "gì, cái gì",
+      "example": {
+        "text": "他叫什么？",
+        "reading": "Tā jiào shénme?",
+        "meaning": "Anh ấy tên gì?"
+      }
+    },
+    {
+      "id": "h02-v04",
+      "lesson": 2,
+      "word": "请问",
+      "reading": "qǐngwèn",
+      "hanViet": "thỉnh vấn",
+      "meaning": "xin hỏi (mở đầu câu hỏi lịch sự)",
+      "example": {
+        "text": "请问，您是王老师吗？",
+        "reading": "Qǐngwèn, nín shì Wáng lǎoshī ma?",
+        "meaning": "Xin hỏi, thầy có phải là thầy Vương không ạ?"
+      }
+    },
+    {
+      "id": "h02-v05",
+      "lesson": 2,
+      "word": "是",
+      "reading": "shì",
+      "hanViet": "thị",
+      "meaning": "là",
+      "example": {
+        "text": "她是老师。",
+        "reading": "Tā shì lǎoshī.",
+        "meaning": "Cô ấy là giáo viên."
+      }
+    },
+    {
+      "id": "h02-v06",
+      "lesson": 2,
+      "word": "不",
+      "reading": "bù",
+      "hanViet": "bất",
+      "meaning": "không (phủ định); đọc bú trước thanh 4",
+      "example": {
+        "text": "我不是老师。",
+        "reading": "Wǒ bú shì lǎoshī.",
+        "meaning": "Tôi không phải là giáo viên."
+      }
+    },
+    {
+      "id": "h02-v07",
+      "lesson": 2,
+      "word": "吗",
+      "reading": "ma",
+      "hanViet": "ma",
+      "meaning": "đặt cuối câu để hỏi: … không? … phải không?",
+      "example": {
+        "text": "你是学生吗？",
+        "reading": "Nǐ shì xuéshēng ma?",
+        "meaning": "Bạn có phải là học sinh không?"
+      }
+    },
+    {
+      "id": "h02-v08",
+      "lesson": 2,
+      "word": "对",
+      "reading": "duì",
+      "hanViet": "đối",
+      "meaning": "đúng, phải",
+      "example": {
+        "text": "对，他叫王明。",
+        "reading": "Duì, tā jiào Wáng Míng.",
+        "meaning": "Đúng, anh ấy tên là Vương Minh."
+      }
+    },
+    {
+      "id": "h02-v09",
+      "lesson": 2,
+      "word": "人",
+      "reading": "rén",
+      "hanViet": "nhân",
+      "meaning": "người",
+      "example": {
+        "text": "他是北京人。",
+        "reading": "Tā shì Běijīng rén.",
+        "meaning": "Anh ấy là người Bắc Kinh."
+      }
+    },
+    {
+      "id": "h02-v10",
+      "lesson": 2,
+      "word": "国",
+      "reading": "guó",
+      "hanViet": "quốc",
+      "meaning": "nước, quốc gia",
+      "example": {
+        "text": "她是哪国人？",
+        "reading": "Tā shì nǎ guó rén?",
+        "meaning": "Cô ấy là người nước nào?"
+      }
+    },
+    {
+      "id": "h02-v11",
+      "lesson": 2,
+      "word": "中国",
+      "reading": "Zhōngguó",
+      "hanViet": "Trung Quốc",
+      "meaning": "Trung Quốc",
+      "example": {
+        "text": "李月是中国人。",
+        "reading": "Lǐ Yuè shì Zhōngguó rén.",
+        "meaning": "Lý Nguyệt là người Trung Quốc."
+      }
+    },
+    {
+      "id": "h02-v12",
+      "lesson": 2,
+      "word": "哪",
+      "reading": "nǎ",
+      "hanViet": "nả",
+      "meaning": "nào (để hỏi)",
+      "example": {
+        "text": "请问，你们是哪国人？",
+        "reading": "Qǐngwèn, nǐmen shì nǎ guó rén?",
+        "meaning": "Xin hỏi, các bạn là người nước nào?"
+      }
+    },
+    {
+      "id": "h02-v13",
+      "lesson": 2,
+      "word": "学生",
+      "reading": "xuéshēng",
+      "hanViet": "học sinh",
+      "meaning": "học sinh, sinh viên",
+      "example": {
+        "text": "我们是学生。",
+        "reading": "Wǒmen shì xuéshēng.",
+        "meaning": "Chúng tôi là học sinh."
+      }
+    },
+    {
+      "id": "h02-v14",
+      "lesson": 2,
+      "word": "朋友",
+      "reading": "péngyou",
+      "hanViet": "bằng hữu",
+      "meaning": "bạn, bạn bè",
+      "example": {
+        "text": "王明是我朋友。",
+        "reading": "Wáng Míng shì wǒ péngyou.",
+        "meaning": "Vương Minh là bạn tôi."
+      }
+    },
+    {
+      "id": "h02-v15",
+      "lesson": 2,
+      "word": "也",
+      "reading": "yě",
+      "hanViet": "dã",
+      "meaning": "cũng",
+      "example": {
+        "text": "我也是越南人。",
+        "reading": "Wǒ yě shì Yuènán rén.",
+        "meaning": "Tôi cũng là người Việt Nam."
+      }
+    },
+    {
+      "id": "h02-v16",
+      "lesson": 2,
+      "word": "呢",
+      "reading": "ne",
+      "hanViet": "ni",
+      "meaning": "đặt sau một từ để hỏi lại: còn … thì sao?",
+      "example": {
+        "text": "我叫兰，你呢？",
+        "reading": "Wǒ jiào Lán, nǐ ne?",
+        "meaning": "Mình tên là Lan, còn bạn?"
+      }
+    },
+    {
+      "id": "h02-v17",
+      "lesson": 2,
+      "word": "先生",
+      "reading": "xiānsheng",
+      "hanViet": "tiên sinh",
+      "meaning": "ông, anh (gọi người nam một cách lịch sự)",
+      "example": {
+        "text": "王先生，您好！",
+        "reading": "Wáng xiānsheng, nín hǎo!",
+        "meaning": "Chào ông Vương ạ!"
+      }
+    },
+    {
+      "id": "h02-v18",
+      "lesson": 2,
+      "word": "女士",
+      "reading": "nǚshì",
+      "hanViet": "nữ sĩ",
+      "meaning": "bà, cô, chị (gọi người nữ một cách lịch sự)",
+      "example": {
+        "text": "李女士，再见！",
+        "reading": "Lǐ nǚshì, zàijiàn!",
+        "meaning": "Tạm biệt bà Lý ạ!"
+      }
+    },
+    {
+      "id": "h02-v19",
+      "lesson": 2,
+      "word": "很",
+      "reading": "hěn",
+      "hanViet": "ngận",
+      "meaning": "rất; thường đứng trước tính từ",
+      "example": {
+        "text": "老师很好。",
+        "reading": "Lǎoshī hěn hǎo.",
+        "meaning": "Thầy giáo rất tốt."
+      }
+    },
+    {
+      "id": "h02-v20",
+      "lesson": 2,
+      "word": "高兴",
+      "reading": "gāoxìng",
+      "hanViet": "cao hứng",
+      "meaning": "vui, vui mừng",
+      "example": {
+        "text": "我很高兴！",
+        "reading": "Wǒ hěn gāoxìng!",
+        "meaning": "Mình vui lắm!"
+      }
+    },
+    {
+      "id": "h02-v21",
+      "lesson": 2,
+      "word": "认识",
+      "reading": "rènshi",
+      "hanViet": "nhận thức",
+      "meaning": "quen, biết (một người)",
+      "example": {
+        "text": "很高兴认识你！",
+        "reading": "Hěn gāoxìng rènshi nǐ!",
+        "meaning": "Rất vui được quen bạn!"
+      }
+    },
+    {
+      "id": "h03-v01",
+      "lesson": 3,
+      "word": "一",
+      "reading": "yī",
+      "hanViet": "nhất",
+      "meaning": "một; đọc yí hoặc yì khi đứng một mình trước lượng từ",
+      "example": {
+        "text": "我认识一个北京人。",
+        "reading": "Wǒ rènshi yí gè Běijīng rén.",
+        "meaning": "Tôi quen một người Bắc Kinh."
+      }
+    },
+    {
+      "id": "h03-v02",
+      "lesson": 3,
+      "word": "二",
+      "reading": "èr",
+      "hanViet": "nhị",
+      "meaning": "hai (khi đếm và đọc số)",
+      "example": {
+        "text": "他十二岁。",
+        "reading": "Tā shí'èr suì.",
+        "meaning": "Em ấy mười hai tuổi."
+      }
+    },
+    {
+      "id": "h03-v03",
+      "lesson": 3,
+      "word": "三",
+      "reading": "sān",
+      "hanViet": "tam",
+      "meaning": "ba",
+      "example": {
+        "text": "我们有三个老师。",
+        "reading": "Wǒmen yǒu sān gè lǎoshī.",
+        "meaning": "Chúng tôi có ba giáo viên."
+      }
+    },
+    {
+      "id": "h03-v04",
+      "lesson": 3,
+      "word": "四",
+      "reading": "sì",
+      "hanViet": "tứ",
+      "meaning": "bốn",
+      "example": {
+        "text": "她四岁。",
+        "reading": "Tā sì suì.",
+        "meaning": "Cô bé bốn tuổi."
+      }
+    },
+    {
+      "id": "h03-v05",
+      "lesson": 3,
+      "word": "五",
+      "reading": "wǔ",
+      "hanViet": "ngũ",
+      "meaning": "năm (số 5)",
+      "example": {
+        "text": "我认识五个中国人。",
+        "reading": "Wǒ rènshi wǔ gè Zhōngguó rén.",
+        "meaning": "Tôi quen năm người Trung Quốc."
+      }
+    },
+    {
+      "id": "h03-v06",
+      "lesson": 3,
+      "word": "六",
+      "reading": "liù",
+      "hanViet": "lục",
+      "meaning": "sáu",
+      "example": {
+        "text": "他家有六口人。",
+        "reading": "Tā jiā yǒu liù kǒu rén.",
+        "meaning": "Nhà anh ấy có sáu người."
+      }
+    },
+    {
+      "id": "h03-v07",
+      "lesson": 3,
+      "word": "七",
+      "reading": "qī",
+      "hanViet": "thất",
+      "meaning": "bảy",
+      "example": {
+        "text": "他有七个越南朋友。",
+        "reading": "Tā yǒu qī gè Yuènán péngyou.",
+        "meaning": "Anh ấy có bảy người bạn Việt Nam."
+      }
+    },
+    {
+      "id": "h03-v08",
+      "lesson": 3,
+      "word": "八",
+      "reading": "bā",
+      "hanViet": "bát",
+      "meaning": "tám",
+      "example": {
+        "text": "我朋友十八岁。",
+        "reading": "Wǒ péngyou shíbā suì.",
+        "meaning": "Bạn tôi mười tám tuổi."
+      }
+    },
+    {
+      "id": "h03-v09",
+      "lesson": 3,
+      "word": "九",
+      "reading": "jiǔ",
+      "hanViet": "cửu",
+      "meaning": "chín",
+      "example": {
+        "text": "李老师有九个学生。",
+        "reading": "Lǐ lǎoshī yǒu jiǔ gè xuéshēng.",
+        "meaning": "Cô Lý có chín học sinh."
+      }
+    },
+    {
+      "id": "h03-v10",
+      "lesson": 3,
+      "word": "十",
+      "reading": "shí",
+      "hanViet": "thập",
+      "meaning": "mười",
+      "example": {
+        "text": "我们有十个人。",
+        "reading": "Wǒmen yǒu shí gè rén.",
+        "meaning": "Chúng tôi có mười người."
+      }
+    },
+    {
+      "id": "h03-v11",
+      "lesson": 3,
+      "word": "零",
+      "reading": "líng",
+      "hanViet": "linh",
+      "meaning": "số không",
+      "example": {
+        "text": "三、二、一、零！",
+        "reading": "Sān, èr, yī, líng!",
+        "meaning": "Ba, hai, một, không!"
+      }
+    },
+    {
+      "id": "h03-v12",
+      "lesson": 3,
+      "word": "两",
+      "reading": "liǎng",
+      "hanViet": "lưỡng",
+      "meaning": "hai (khi đếm người, vật: đứng trước lượng từ)",
+      "example": {
+        "text": "我有两个中国朋友。",
+        "reading": "Wǒ yǒu liǎng gè Zhōngguó péngyou.",
+        "meaning": "Tôi có hai người bạn Trung Quốc."
+      }
+    },
+    {
+      "id": "h03-v13",
+      "lesson": 3,
+      "word": "个",
+      "reading": "gè",
+      "hanViet": "cá",
+      "meaning": "lượng từ thông dụng nhất, đứng giữa số và danh từ",
+      "example": {
+        "text": "他有四个学生。",
+        "reading": "Tā yǒu sì gè xuéshēng.",
+        "meaning": "Thầy ấy có bốn học sinh."
+      }
+    },
+    {
+      "id": "h03-v14",
+      "lesson": 3,
+      "word": "几",
+      "reading": "jǐ",
+      "hanViet": "kỷ",
+      "meaning": "mấy (hỏi số ít, thường dưới 10)",
+      "example": {
+        "text": "你有几个老师？",
+        "reading": "Nǐ yǒu jǐ gè lǎoshī?",
+        "meaning": "Bạn có mấy thầy cô?"
+      }
+    },
+    {
+      "id": "h03-v15",
+      "lesson": 3,
+      "word": "口",
+      "reading": "kǒu",
+      "hanViet": "khẩu",
+      "meaning": "lượng từ đếm người trong gia đình (nghĩa gốc: miệng)",
+      "example": {
+        "text": "李月家有三口人。",
+        "reading": "Lǐ Yuè jiā yǒu sān kǒu rén.",
+        "meaning": "Nhà Lý Nguyệt có ba người."
+      }
+    },
+    {
+      "id": "h03-v16",
+      "lesson": 3,
+      "word": "家",
+      "reading": "jiā",
+      "hanViet": "gia",
+      "meaning": "nhà, gia đình",
+      "example": {
+        "text": "你家有几口人？",
+        "reading": "Nǐ jiā yǒu jǐ kǒu rén?",
+        "meaning": "Nhà bạn có mấy người?"
+      }
+    },
+    {
+      "id": "h03-v17",
+      "lesson": 3,
+      "word": "岁",
+      "reading": "suì",
+      "hanViet": "tuế",
+      "meaning": "tuổi (đứng ngay sau số)",
+      "example": {
+        "text": "你几岁？",
+        "reading": "Nǐ jǐ suì?",
+        "meaning": "Cháu mấy tuổi?"
+      }
+    },
+    {
+      "id": "h03-v18",
+      "lesson": 3,
+      "word": "多",
+      "reading": "duō",
+      "hanViet": "đa",
+      "meaning": "nhiều",
+      "example": {
+        "text": "他有很多朋友。",
+        "reading": "Tā yǒu hěn duō péngyou.",
+        "meaning": "Anh ấy có rất nhiều bạn."
+      }
+    },
+    {
+      "id": "h03-v19",
+      "lesson": 3,
+      "word": "有",
+      "reading": "yǒu",
+      "hanViet": "hữu",
+      "meaning": "có",
+      "example": {
+        "text": "你有越南朋友吗？",
+        "reading": "Nǐ yǒu Yuènán péngyou ma?",
+        "meaning": "Bạn có bạn người Việt Nam không?"
+      }
+    },
+    {
+      "id": "h03-v20",
+      "lesson": 3,
+      "word": "没有",
+      "reading": "méiyǒu",
+      "hanViet": "một hữu",
+      "meaning": "không có",
+      "example": {
+        "text": "我没有中国名字。",
+        "reading": "Wǒ méiyǒu Zhōngguó míngzi.",
+        "meaning": "Tôi không có tên tiếng Trung."
+      }
+    },
+    {
+      "id": "h04-v01",
+      "lesson": 4,
+      "word": "爸爸",
+      "reading": "bàba",
+      "hanViet": "bả bả",
+      "meaning": "bố, ba",
+      "example": {
+        "text": "我爸爸是老师。",
+        "reading": "Wǒ bàba shì lǎoshī.",
+        "meaning": "Bố tôi là giáo viên."
+      }
+    },
+    {
+      "id": "h04-v02",
+      "lesson": 4,
+      "word": "妈妈",
+      "reading": "māma",
+      "hanViet": "ma ma",
+      "meaning": "mẹ, má",
+      "example": {
+        "text": "我妈妈也是老师。",
+        "reading": "Wǒ māma yě shì lǎoshī.",
+        "meaning": "Mẹ tôi cũng là giáo viên."
+      }
+    },
+    {
+      "id": "h04-v03",
+      "lesson": 4,
+      "word": "哥哥",
+      "reading": "gēge",
+      "hanViet": "ca ca",
+      "meaning": "anh trai",
+      "example": {
+        "text": "我有一个哥哥。",
+        "reading": "Wǒ yǒu yí gè gēge.",
+        "meaning": "Tôi có một anh trai."
+      }
+    },
+    {
+      "id": "h04-v04",
+      "lesson": 4,
+      "word": "姐姐",
+      "reading": "jiějie",
+      "hanViet": "thư thư",
+      "meaning": "chị gái",
+      "example": {
+        "text": "我姐姐三十岁。",
+        "reading": "Wǒ jiějie sānshí suì.",
+        "meaning": "Chị gái tôi 30 tuổi."
+      }
+    },
+    {
+      "id": "h04-v05",
+      "lesson": 4,
+      "word": "弟弟",
+      "reading": "dìdi",
+      "hanViet": "đệ đệ",
+      "meaning": "em trai",
+      "example": {
+        "text": "我没有弟弟。",
+        "reading": "Wǒ méiyǒu dìdi.",
+        "meaning": "Tôi không có em trai."
+      }
+    },
+    {
+      "id": "h04-v06",
+      "lesson": 4,
+      "word": "妹妹",
+      "reading": "mèimei",
+      "hanViet": "muội muội",
+      "meaning": "em gái",
+      "example": {
+        "text": "我妹妹六岁。",
+        "reading": "Wǒ mèimei liù suì.",
+        "meaning": "Em gái tôi 6 tuổi."
+      }
+    },
+    {
+      "id": "h04-v07",
+      "lesson": 4,
+      "word": "儿子",
+      "reading": "érzi",
+      "hanViet": "nhi tử",
+      "meaning": "con trai (của bố mẹ)",
+      "example": {
+        "text": "她儿子叫王明。",
+        "reading": "Tā érzi jiào Wáng Míng.",
+        "meaning": "Con trai bà ấy tên là Vương Minh."
+      }
+    },
+    {
+      "id": "h04-v08",
+      "lesson": 4,
+      "word": "女儿",
+      "reading": "nǚ'ér",
+      "hanViet": "nữ nhi",
+      "meaning": "con gái (của bố mẹ)",
+      "example": {
+        "text": "王老师有两个女儿。",
+        "reading": "Wáng lǎoshī yǒu liǎng gè nǚ'ér.",
+        "meaning": "Thầy Vương có hai con gái."
+      }
+    },
+    {
+      "id": "h04-v09",
+      "lesson": 4,
+      "word": "孩子",
+      "reading": "háizi",
+      "hanViet": "hài tử",
+      "meaning": "con, con cái; trẻ con",
+      "example": {
+        "text": "你有几个孩子？",
+        "reading": "Nǐ yǒu jǐ gè háizi?",
+        "meaning": "Bạn có mấy con?"
+      }
+    },
+    {
+      "id": "h04-v10",
+      "lesson": 4,
+      "word": "家人",
+      "reading": "jiārén",
+      "hanViet": "gia nhân",
+      "meaning": "người nhà, người trong gia đình",
+      "example": {
+        "text": "你的家人都好吗？",
+        "reading": "Nǐ de jiārén dōu hǎo ma?",
+        "meaning": "Người nhà bạn đều khoẻ chứ?"
+      }
+    },
+    {
+      "id": "h04-v11",
+      "lesson": 4,
+      "word": "男",
+      "reading": "nán",
+      "hanViet": "nam",
+      "meaning": "nam (đứng trước danh từ chỉ người)",
+      "example": {
+        "text": "我们有两个男老师。",
+        "reading": "Wǒmen yǒu liǎng gè nán lǎoshī.",
+        "meaning": "Chúng tôi có hai thầy giáo."
+      }
+    },
+    {
+      "id": "h04-v12",
+      "lesson": 4,
+      "word": "女",
+      "reading": "nǚ",
+      "hanViet": "nữ",
+      "meaning": "nữ (đứng trước danh từ chỉ người)",
+      "example": {
+        "text": "我有很多女同学。",
+        "reading": "Wǒ yǒu hěn duō nǚ tóngxué.",
+        "meaning": "Tôi có rất nhiều bạn học nữ."
+      }
+    },
+    {
+      "id": "h04-v13",
+      "lesson": 4,
+      "word": "男朋友",
+      "reading": "nánpéngyou",
+      "hanViet": "nam bằng hữu",
+      "meaning": "bạn trai (người yêu)",
+      "example": {
+        "text": "我姐姐没有男朋友。",
+        "reading": "Wǒ jiějie méiyǒu nánpéngyou.",
+        "meaning": "Chị gái tôi không có bạn trai."
+      }
+    },
+    {
+      "id": "h04-v14",
+      "lesson": 4,
+      "word": "女朋友",
+      "reading": "nǚpéngyou",
+      "hanViet": "nữ bằng hữu",
+      "meaning": "bạn gái (người yêu)",
+      "example": {
+        "text": "他女朋友叫李月。",
+        "reading": "Tā nǚpéngyou jiào Lǐ Yuè.",
+        "meaning": "Bạn gái anh ấy tên là Lý Nguyệt."
+      }
+    },
+    {
+      "id": "h04-v15",
+      "lesson": 4,
+      "word": "这",
+      "reading": "zhè",
+      "hanViet": "giá",
+      "meaning": "đây, này (người hoặc vật ở gần)",
+      "example": {
+        "text": "这是我妈妈。",
+        "reading": "Zhè shì wǒ māma.",
+        "meaning": "Đây là mẹ tôi."
+      }
+    },
+    {
+      "id": "h04-v16",
+      "lesson": 4,
+      "word": "那",
+      "reading": "nà",
+      "hanViet": "na",
+      "meaning": "kia, đó (người hoặc vật ở xa)",
+      "example": {
+        "text": "那是王老师。",
+        "reading": "Nà shì Wáng lǎoshī.",
+        "meaning": "Kia là thầy Vương."
+      }
+    },
+    {
+      "id": "h04-v17",
+      "lesson": 4,
+      "word": "谁",
+      "reading": "shéi",
+      "hanViet": "thuỳ",
+      "meaning": "ai (từ để hỏi người)",
+      "example": {
+        "text": "请问，他是谁？",
+        "reading": "Qǐngwèn, tā shì shéi?",
+        "meaning": "Xin hỏi, anh ấy là ai?"
+      }
+    },
+    {
+      "id": "h04-v18",
+      "lesson": 4,
+      "word": "的",
+      "reading": "de",
+      "hanViet": "đích",
+      "meaning": "của (đặt giữa người có và người/vật được có)",
+      "example": {
+        "text": "王明是我的同学。",
+        "reading": "Wáng Míng shì wǒ de tóngxué.",
+        "meaning": "Vương Minh là bạn học của tôi."
+      }
+    },
+    {
+      "id": "h04-v19",
+      "lesson": 4,
+      "word": "和",
+      "reading": "hé",
+      "hanViet": "hoà",
+      "meaning": "và, với (nối hai danh từ)",
+      "example": {
+        "text": "我和兰是同学。",
+        "reading": "Wǒ hé Lán shì tóngxué.",
+        "meaning": "Tôi và Lan là bạn học."
+      }
+    },
+    {
+      "id": "h04-v20",
+      "lesson": 4,
+      "word": "都",
+      "reading": "dōu",
+      "hanViet": "đô",
+      "meaning": "đều (đứng trước động từ, tính từ)",
+      "example": {
+        "text": "我们都是越南人。",
+        "reading": "Wǒmen dōu shì Yuènán rén.",
+        "meaning": "Chúng tôi đều là người Việt Nam."
+      }
+    },
+    {
+      "id": "h05-v01",
+      "lesson": 5,
+      "word": "年",
+      "reading": "nián",
+      "hanViet": "niên",
+      "meaning": "năm",
+      "example": {
+        "text": "一年有十二个月。",
+        "reading": "Yì nián yǒu shí'èr gè yuè.",
+        "meaning": "Một năm có mười hai tháng."
+      }
+    },
+    {
+      "id": "h05-v02",
+      "lesson": 5,
+      "word": "月",
+      "reading": "yuè",
+      "hanViet": "nguyệt",
+      "meaning": "tháng; mặt trăng",
+      "example": {
+        "text": "他三月来越南。",
+        "reading": "Tā sān yuè lái Yuènán.",
+        "meaning": "Tháng Ba anh ấy đến Việt Nam."
+      }
+    },
+    {
+      "id": "h05-v03",
+      "lesson": 5,
+      "word": "日",
+      "reading": "rì",
+      "hanViet": "nhật",
+      "meaning": "ngày trong tháng (thường dùng khi viết)",
+      "example": {
+        "text": "今天是一月一日。",
+        "reading": "Jīntiān shì yī yuè yī rì.",
+        "meaning": "Hôm nay là ngày 1 tháng 1."
+      }
+    },
+    {
+      "id": "h05-v04",
+      "lesson": 5,
+      "word": "号",
+      "reading": "hào",
+      "hanViet": "hiệu",
+      "meaning": "ngày trong tháng (thường dùng khi nói); số",
+      "example": {
+        "text": "今天十八号。",
+        "reading": "Jīntiān shíbā hào.",
+        "meaning": "Hôm nay là ngày 18."
+      }
+    },
+    {
+      "id": "h05-v05",
+      "lesson": 5,
+      "word": "星期",
+      "reading": "xīngqī",
+      "hanViet": "tinh kỳ",
+      "meaning": "tuần; ghép với số để nói thứ trong tuần",
+      "example": {
+        "text": "今天星期几？",
+        "reading": "Jīntiān xīngqī jǐ?",
+        "meaning": "Hôm nay thứ mấy?"
+      }
+    },
+    {
+      "id": "h05-v06",
+      "lesson": 5,
+      "word": "天",
+      "reading": "tiān",
+      "hanViet": "thiên",
+      "meaning": "ngày (để đếm: một ngày, hai ngày); trời",
+      "example": {
+        "text": "一个星期有七天。",
+        "reading": "Yí gè xīngqī yǒu qī tiān.",
+        "meaning": "Một tuần có bảy ngày."
+      }
+    },
+    {
+      "id": "h05-v07",
+      "lesson": 5,
+      "word": "星期日",
+      "reading": "xīngqīrì",
+      "hanViet": "tinh kỳ nhật",
+      "meaning": "Chủ nhật (thường dùng khi viết)",
+      "example": {
+        "text": "一月三日是星期日。",
+        "reading": "Yī yuè sān rì shì xīngqīrì.",
+        "meaning": "Ngày 3 tháng 1 là Chủ nhật."
+      }
+    },
+    {
+      "id": "h05-v08",
+      "lesson": 5,
+      "word": "星期天",
+      "reading": "xīngqītiān",
+      "hanViet": "tinh kỳ thiên",
+      "meaning": "Chủ nhật (thường dùng khi nói)",
+      "example": {
+        "text": "星期天你忙吗？",
+        "reading": "Xīngqītiān nǐ máng ma?",
+        "meaning": "Chủ nhật bạn có bận không?"
+      }
+    },
+    {
+      "id": "h05-v09",
+      "lesson": 5,
+      "word": "昨天",
+      "reading": "zuótiān",
+      "hanViet": "tạc thiên",
+      "meaning": "hôm qua",
+      "example": {
+        "text": "昨天星期四。",
+        "reading": "Zuótiān xīngqīsì.",
+        "meaning": "Hôm qua là thứ Năm."
+      }
+    },
+    {
+      "id": "h05-v10",
+      "lesson": 5,
+      "word": "今天",
+      "reading": "jīntiān",
+      "hanViet": "kim thiên",
+      "meaning": "hôm nay",
+      "example": {
+        "text": "今天星期五。",
+        "reading": "Jīntiān xīngqīwǔ.",
+        "meaning": "Hôm nay là thứ Sáu."
+      }
+    },
+    {
+      "id": "h05-v11",
+      "lesson": 5,
+      "word": "明天",
+      "reading": "míngtiān",
+      "hanViet": "minh thiên",
+      "meaning": "ngày mai",
+      "example": {
+        "text": "明天星期六。",
+        "reading": "Míngtiān xīngqīliù.",
+        "meaning": "Ngày mai là thứ Bảy."
+      }
+    },
+    {
+      "id": "h05-v12",
+      "lesson": 5,
+      "word": "第",
+      "reading": "dì",
+      "hanViet": "đệ",
+      "meaning": "thứ (đặt trước số để chỉ thứ tự: thứ nhất, thứ hai…)",
+      "example": {
+        "text": "她是我第一个中国朋友。",
+        "reading": "Tā shì wǒ dì yī gè Zhōngguó péngyou.",
+        "meaning": "Cô ấy là người bạn Trung Quốc đầu tiên của tôi."
+      }
+    },
+    {
+      "id": "h05-v13",
+      "lesson": 5,
+      "word": "去年",
+      "reading": "qùnián",
+      "hanViet": "khứ niên",
+      "meaning": "năm ngoái",
+      "example": {
+        "text": "去年我十九岁。",
+        "reading": "Qùnián wǒ shíjiǔ suì.",
+        "meaning": "Năm ngoái tôi 19 tuổi."
+      }
+    },
+    {
+      "id": "h05-v14",
+      "lesson": 5,
+      "word": "今年",
+      "reading": "jīnnián",
+      "hanViet": "kim niên",
+      "meaning": "năm nay",
+      "example": {
+        "text": "今年我二十岁。",
+        "reading": "Jīnnián wǒ èrshí suì.",
+        "meaning": "Năm nay tôi 20 tuổi."
+      }
+    },
+    {
+      "id": "h05-v15",
+      "lesson": 5,
+      "word": "明年",
+      "reading": "míngnián",
+      "hanViet": "minh niên",
+      "meaning": "năm sau, sang năm",
+      "example": {
+        "text": "李老师明年来河内。",
+        "reading": "Lǐ lǎoshī míngnián lái Hénèi.",
+        "meaning": "Sang năm cô Lý đến Hà Nội."
+      }
+    },
+    {
+      "id": "h05-v16",
+      "lesson": 5,
+      "word": "时候",
+      "reading": "shíhou",
+      "hanViet": "thời hậu",
+      "meaning": "lúc, khi; 什么时候 là “khi nào”",
+      "example": {
+        "text": "你什么时候来？",
+        "reading": "Nǐ shénme shíhou lái?",
+        "meaning": "Khi nào bạn đến?"
+      }
+    },
+    {
+      "id": "h05-v17",
+      "lesson": 5,
+      "word": "来",
+      "reading": "lái",
+      "hanViet": "lai",
+      "meaning": "đến, tới (về phía người nói)",
+      "example": {
+        "text": "王老师明天来。",
+        "reading": "Wáng lǎoshī míngtiān lái.",
+        "meaning": "Ngày mai thầy Vương đến."
+      }
+    },
+    {
+      "id": "h05-v18",
+      "lesson": 5,
+      "word": "忙",
+      "reading": "máng",
+      "hanViet": "mang",
+      "meaning": "bận",
+      "example": {
+        "text": "我今天很忙。",
+        "reading": "Wǒ jīntiān hěn máng.",
+        "meaning": "Hôm nay tôi rất bận."
+      }
+    },
+    {
+      "id": "h05-v19",
+      "lesson": 5,
+      "word": "事",
+      "reading": "shì",
+      "hanViet": "sự",
+      "meaning": "việc, chuyện",
+      "example": {
+        "text": "我明天有事。",
+        "reading": "Wǒ míngtiān yǒu shì.",
+        "meaning": "Ngày mai tôi có việc."
+      }
+    },
+    {
+      "id": "h05-v20",
+      "lesson": 5,
+      "word": "没事",
+      "reading": "méishì",
+      "hanViet": "một sự",
+      "meaning": "không sao; rảnh, không có việc gì",
+      "example": {
+        "text": "没事，谢谢你！",
+        "reading": "Méishì, xièxie nǐ!",
+        "meaning": "Tôi không sao, cảm ơn bạn!"
+      }
+    },
+    {
+      "id": "h06-v01",
+      "lesson": 6,
+      "word": "现在",
+      "reading": "xiànzài",
+      "hanViet": "hiện tại",
+      "meaning": "bây giờ",
+      "example": {
+        "text": "现在几点？",
+        "reading": "Xiànzài jǐ diǎn?",
+        "meaning": "Bây giờ mấy giờ?"
+      }
+    },
+    {
+      "id": "h06-v02",
+      "lesson": 6,
+      "word": "点",
+      "reading": "diǎn",
+      "hanViet": "điểm",
+      "meaning": "giờ (đọc giờ trên đồng hồ)",
+      "example": {
+        "text": "王老师两点来。",
+        "reading": "Wáng lǎoshī liǎng diǎn lái.",
+        "meaning": "Thầy Vương đến lúc 2 giờ."
+      }
+    },
+    {
+      "id": "h06-v03",
+      "lesson": 6,
+      "word": "分",
+      "reading": "fēn",
+      "hanViet": "phân",
+      "meaning": "phút (đọc giờ trên đồng hồ)",
+      "example": {
+        "text": "现在九点十分。",
+        "reading": "Xiànzài jiǔ diǎn shí fēn.",
+        "meaning": "Bây giờ là 9 giờ 10 phút."
+      }
+    },
+    {
+      "id": "h06-v04",
+      "lesson": 6,
+      "word": "半",
+      "reading": "bàn",
+      "hanViet": "bán",
+      "meaning": "rưỡi, nửa",
+      "example": {
+        "text": "现在三点半。",
+        "reading": "Xiànzài sān diǎn bàn.",
+        "meaning": "Bây giờ là 3 giờ rưỡi."
+      }
+    },
+    {
+      "id": "h06-v05",
+      "lesson": 6,
+      "word": "早上",
+      "reading": "zǎoshang",
+      "hanViet": "tảo thượng",
+      "meaning": "buổi sáng (sáng sớm)",
+      "example": {
+        "text": "王老师，早上好！",
+        "reading": "Wáng lǎoshī, zǎoshang hǎo!",
+        "meaning": "Em chào thầy Vương buổi sáng ạ!"
+      }
+    },
+    {
+      "id": "h06-v06",
+      "lesson": 6,
+      "word": "上午",
+      "reading": "shàngwǔ",
+      "hanViet": "thượng ngọ",
+      "meaning": "buổi sáng (trước 12 giờ trưa)",
+      "example": {
+        "text": "明天上午你忙吗？",
+        "reading": "Míngtiān shàngwǔ nǐ máng ma?",
+        "meaning": "Sáng mai bạn có bận không?"
+      }
+    },
+    {
+      "id": "h06-v07",
+      "lesson": 6,
+      "word": "中午",
+      "reading": "zhōngwǔ",
+      "hanViet": "trung ngọ",
+      "meaning": "buổi trưa",
+      "example": {
+        "text": "我们中午十二点吃饭。",
+        "reading": "Wǒmen zhōngwǔ shí'èr diǎn chī fàn.",
+        "meaning": "Chúng tôi ăn cơm lúc 12 giờ trưa."
+      }
+    },
+    {
+      "id": "h06-v08",
+      "lesson": 6,
+      "word": "下午",
+      "reading": "xiàwǔ",
+      "hanViet": "hạ ngọ",
+      "meaning": "buổi chiều",
+      "example": {
+        "text": "李老师下午三点来。",
+        "reading": "Lǐ lǎoshī xiàwǔ sān diǎn lái.",
+        "meaning": "Cô Lý đến lúc 3 giờ chiều."
+      }
+    },
+    {
+      "id": "h06-v09",
+      "lesson": 6,
+      "word": "晚上",
+      "reading": "wǎnshang",
+      "hanViet": "vãn thượng",
+      "meaning": "buổi tối, ban đêm",
+      "example": {
+        "text": "今天晚上我没事。",
+        "reading": "Jīntiān wǎnshang wǒ méishì.",
+        "meaning": "Tối nay tôi rảnh."
+      }
+    },
+    {
+      "id": "h06-v10",
+      "lesson": 6,
+      "word": "白天",
+      "reading": "báitiān",
+      "hanViet": "bạch thiên",
+      "meaning": "ban ngày",
+      "example": {
+        "text": "我爸爸白天很忙。",
+        "reading": "Wǒ bàba báitiān hěn máng.",
+        "meaning": "Ban ngày bố tôi rất bận."
+      }
+    },
+    {
+      "id": "h06-v11",
+      "lesson": 6,
+      "word": "早",
+      "reading": "zǎo",
+      "hanViet": "tảo",
+      "meaning": "sớm; lời chào buổi sáng",
+      "example": {
+        "text": "你今天很早！",
+        "reading": "Nǐ jīntiān hěn zǎo!",
+        "meaning": "Hôm nay bạn đến sớm thế!"
+      }
+    },
+    {
+      "id": "h06-v12",
+      "lesson": 6,
+      "word": "晚",
+      "reading": "wǎn",
+      "hanViet": "vãn",
+      "meaning": "muộn, trễ",
+      "example": {
+        "text": "他十二点睡觉，很晚。",
+        "reading": "Tā shí'èr diǎn shuìjiào, hěn wǎn.",
+        "meaning": "Anh ấy 12 giờ mới ngủ, muộn lắm."
+      }
+    },
+    {
+      "id": "h06-v13",
+      "lesson": 6,
+      "word": "起床",
+      "reading": "qǐchuáng",
+      "hanViet": "khởi sàng",
+      "meaning": "ngủ dậy, ra khỏi giường",
+      "example": {
+        "text": "我六点起床。",
+        "reading": "Wǒ liù diǎn qǐchuáng.",
+        "meaning": "Tôi dậy lúc 6 giờ."
+      }
+    },
+    {
+      "id": "h06-v14",
+      "lesson": 6,
+      "word": "睡觉",
+      "reading": "shuìjiào",
+      "hanViet": "thuỵ giác",
+      "meaning": "ngủ, đi ngủ",
+      "example": {
+        "text": "孩子们九点睡觉。",
+        "reading": "Háizimen jiǔ diǎn shuìjiào.",
+        "meaning": "Bọn trẻ đi ngủ lúc 9 giờ."
+      }
+    },
+    {
+      "id": "h06-v15",
+      "lesson": 6,
+      "word": "睡",
+      "reading": "shuì",
+      "hanViet": "thuỵ",
+      "meaning": "ngủ (nói gọn của 睡觉)",
+      "example": {
+        "text": "你晚上几点睡？",
+        "reading": "Nǐ wǎnshang jǐ diǎn shuì?",
+        "meaning": "Buổi tối mấy giờ bạn ngủ?"
+      }
+    },
+    {
+      "id": "h06-v16",
+      "lesson": 6,
+      "word": "吃",
+      "reading": "chī",
+      "hanViet": "ngật",
+      "meaning": "ăn",
+      "example": {
+        "text": "你吃什么？",
+        "reading": "Nǐ chī shénme?",
+        "meaning": "Bạn ăn gì?"
+      }
+    },
+    {
+      "id": "h06-v17",
+      "lesson": 6,
+      "word": "饭",
+      "reading": "fàn",
+      "hanViet": "phạn",
+      "meaning": "cơm, bữa ăn",
+      "example": {
+        "text": "我和家人吃饭。",
+        "reading": "Wǒ hé jiārén chī fàn.",
+        "meaning": "Tôi ăn cơm với người nhà."
+      }
+    },
+    {
+      "id": "h06-v18",
+      "lesson": 6,
+      "word": "早饭",
+      "reading": "zǎofàn",
+      "hanViet": "tảo phạn",
+      "meaning": "bữa sáng",
+      "example": {
+        "text": "妈妈六点半吃早饭。",
+        "reading": "Māma liù diǎn bàn chī zǎofàn.",
+        "meaning": "Mẹ ăn sáng lúc 6 giờ rưỡi."
+      }
+    },
+    {
+      "id": "h06-v19",
+      "lesson": 6,
+      "word": "午饭",
+      "reading": "wǔfàn",
+      "hanViet": "ngọ phạn",
+      "meaning": "bữa trưa",
+      "example": {
+        "text": "你们几点吃午饭？",
+        "reading": "Nǐmen jǐ diǎn chī wǔfàn?",
+        "meaning": "Mấy giờ các bạn ăn trưa?"
+      }
+    },
+    {
+      "id": "h06-v20",
+      "lesson": 6,
+      "word": "晚饭",
+      "reading": "wǎnfàn",
+      "hanViet": "vãn phạn",
+      "meaning": "bữa tối",
+      "example": {
+        "text": "我们家七点吃晚饭。",
+        "reading": "Wǒmen jiā qī diǎn chī wǎnfàn.",
+        "meaning": "Nhà tôi ăn tối lúc 7 giờ."
+      }
+    },
+    {
+      "id": "h07-v01",
+      "lesson": 7,
+      "word": "学校",
+      "reading": "xuéxiào",
+      "hanViet": "học hiệu",
+      "meaning": "trường học",
+      "example": {
+        "text": "这是我们的学校。",
+        "reading": "Zhè shì wǒmen de xuéxiào.",
+        "meaning": "Đây là trường của chúng tôi."
+      }
+    },
+    {
+      "id": "h07-v02",
+      "lesson": 7,
+      "word": "课",
+      "reading": "kè",
+      "hanViet": "khoá",
+      "meaning": "tiết học, buổi học, môn học",
+      "example": {
+        "text": "今天下午我有课。",
+        "reading": "Jīntiān xiàwǔ wǒ yǒu kè.",
+        "meaning": "Chiều nay tôi có tiết học."
+      }
+    },
+    {
+      "id": "h07-v03",
+      "lesson": 7,
+      "word": "小学",
+      "reading": "xiǎoxué",
+      "hanViet": "tiểu học",
+      "meaning": "trường tiểu học",
+      "example": {
+        "text": "那是我儿子的小学。",
+        "reading": "Nà shì wǒ érzi de xiǎoxué.",
+        "meaning": "Kia là trường tiểu học của con trai tôi."
+      }
+    },
+    {
+      "id": "h07-v04",
+      "lesson": 7,
+      "word": "小学生",
+      "reading": "xiǎoxuéshēng",
+      "hanViet": "tiểu học sinh",
+      "meaning": "học sinh tiểu học",
+      "example": {
+        "text": "我妹妹是小学生。",
+        "reading": "Wǒ mèimei shì xiǎoxuéshēng.",
+        "meaning": "Em gái tôi là học sinh tiểu học."
+      }
+    },
+    {
+      "id": "h07-v05",
+      "lesson": 7,
+      "word": "中学",
+      "reading": "zhōngxué",
+      "hanViet": "trung học",
+      "meaning": "trường trung học (cả cấp 2 và cấp 3)",
+      "example": {
+        "text": "我姐姐是中学老师。",
+        "reading": "Wǒ jiějie shì zhōngxué lǎoshī.",
+        "meaning": "Chị gái tôi là giáo viên trung học."
+      }
+    },
+    {
+      "id": "h07-v06",
+      "lesson": 7,
+      "word": "中学生",
+      "reading": "zhōngxuéshēng",
+      "hanViet": "trung học sinh",
+      "meaning": "học sinh trung học (cấp 2, cấp 3)",
+      "example": {
+        "text": "他们都是中学生。",
+        "reading": "Tāmen dōu shì zhōngxuéshēng.",
+        "meaning": "Các bạn ấy đều là học sinh trung học."
+      }
+    },
+    {
+      "id": "h07-v07",
+      "lesson": 7,
+      "word": "大学",
+      "reading": "dàxué",
+      "hanViet": "đại học",
+      "meaning": "trường đại học",
+      "example": {
+        "text": "这是河内大学。",
+        "reading": "Zhè shì Hénèi Dàxué.",
+        "meaning": "Đây là Trường Đại học Hà Nội."
+      }
+    },
+    {
+      "id": "h07-v08",
+      "lesson": 7,
+      "word": "大学生",
+      "reading": "dàxuéshēng",
+      "hanViet": "đại học sinh",
+      "meaning": "sinh viên đại học",
+      "example": {
+        "text": "你是大学生吗？",
+        "reading": "Nǐ shì dàxuéshēng ma?",
+        "meaning": "Bạn là sinh viên à?"
+      }
+    },
+    {
+      "id": "h07-v09",
+      "lesson": 7,
+      "word": "学",
+      "reading": "xué",
+      "hanViet": "học",
+      "meaning": "học (một môn, một kỹ năng)",
+      "example": {
+        "text": "你学什么？",
+        "reading": "Nǐ xué shénme?",
+        "meaning": "Bạn học gì?"
+      }
+    },
+    {
+      "id": "h07-v10",
+      "lesson": 7,
+      "word": "学习",
+      "reading": "xuéxí",
+      "hanViet": "học tập",
+      "meaning": "học, học tập; học bài",
+      "example": {
+        "text": "我们晚上学习。",
+        "reading": "Wǒmen wǎnshang xuéxí.",
+        "meaning": "Buổi tối chúng tôi học bài."
+      }
+    },
+    {
+      "id": "h07-v11",
+      "lesson": 7,
+      "word": "去",
+      "reading": "qù",
+      "hanViet": "khứ",
+      "meaning": "đi, đi đến (một nơi)",
+      "example": {
+        "text": "星期六我去北京。",
+        "reading": "Xīngqīliù wǒ qù Běijīng.",
+        "meaning": "Thứ Bảy tôi đi Bắc Kinh."
+      }
+    },
+    {
+      "id": "h07-v12",
+      "lesson": 7,
+      "word": "上学",
+      "reading": "shàngxué",
+      "hanViet": "thượng học",
+      "meaning": "đi học (đến trường học)",
+      "example": {
+        "text": "我女儿七点上学。",
+        "reading": "Wǒ nǚ'ér qī diǎn shàngxué.",
+        "meaning": "Con gái tôi đi học lúc bảy giờ."
+      }
+    },
+    {
+      "id": "h07-v13",
+      "lesson": 7,
+      "word": "上课",
+      "reading": "shàngkè",
+      "hanViet": "thượng khoá",
+      "meaning": "vào học, học trên lớp",
+      "example": {
+        "text": "我们八点上课。",
+        "reading": "Wǒmen bā diǎn shàngkè.",
+        "meaning": "Chúng tôi vào học lúc tám giờ."
+      }
+    },
+    {
+      "id": "h07-v14",
+      "lesson": 7,
+      "word": "下课",
+      "reading": "xiàkè",
+      "hanViet": "hạ khoá",
+      "meaning": "tan học, hết tiết",
+      "example": {
+        "text": "你几点下课？",
+        "reading": "Nǐ jǐ diǎn xiàkè?",
+        "meaning": "Mấy giờ bạn tan học?"
+      }
+    },
+    {
+      "id": "h07-v15",
+      "lesson": 7,
+      "word": "汉语",
+      "reading": "Hànyǔ",
+      "hanViet": "Hán ngữ",
+      "meaning": "tiếng Trung, tiếng Hán",
+      "example": {
+        "text": "他的汉语很好。",
+        "reading": "Tā de Hànyǔ hěn hǎo.",
+        "meaning": "Tiếng Trung của anh ấy rất tốt."
+      }
+    },
+    {
+      "id": "h07-v16",
+      "lesson": 7,
+      "word": "中文",
+      "reading": "Zhōngwén",
+      "hanViet": "Trung văn",
+      "meaning": "tiếng Trung (cả nói và viết)",
+      "example": {
+        "text": "你会说中文吗？",
+        "reading": "Nǐ huì shuō Zhōngwén ma?",
+        "meaning": "Bạn biết nói tiếng Trung không?"
+      }
+    },
+    {
+      "id": "h07-v17",
+      "lesson": 7,
+      "word": "汉字",
+      "reading": "Hànzì",
+      "hanViet": "Hán tự",
+      "meaning": "chữ Hán",
+      "example": {
+        "text": "我会写二十个汉字。",
+        "reading": "Wǒ huì xiě èrshí gè Hànzì.",
+        "meaning": "Tôi biết viết hai mươi chữ Hán."
+      }
+    },
+    {
+      "id": "h07-v18",
+      "lesson": 7,
+      "word": "字",
+      "reading": "zì",
+      "hanViet": "tự",
+      "meaning": "chữ",
+      "example": {
+        "text": "这是什么字？",
+        "reading": "Zhè shì shénme zì?",
+        "meaning": "Đây là chữ gì?"
+      }
+    },
+    {
+      "id": "h07-v19",
+      "lesson": 7,
+      "word": "说",
+      "reading": "shuō",
+      "hanViet": "thuyết",
+      "meaning": "nói",
+      "example": {
+        "text": "他们说汉语。",
+        "reading": "Tāmen shuō Hànyǔ.",
+        "meaning": "Họ nói tiếng Trung."
+      }
+    },
+    {
+      "id": "h07-v20",
+      "lesson": 7,
+      "word": "写",
+      "reading": "xiě",
+      "hanViet": "tả",
+      "meaning": "viết",
+      "example": {
+        "text": "我儿子写汉字。",
+        "reading": "Wǒ érzi xiě Hànzì.",
+        "meaning": "Con trai tôi viết chữ Hán."
+      }
+    },
+    {
+      "id": "h07-v21",
+      "lesson": 7,
+      "word": "会",
+      "reading": "huì",
+      "hanViet": "hội",
+      "meaning": "biết (làm gì, nhờ đã học)",
+      "example": {
+        "text": "我会说汉语。",
+        "reading": "Wǒ huì shuō Hànyǔ.",
+        "meaning": "Tôi biết nói tiếng Trung."
+      }
+    },
+    {
+      "id": "h08-v01",
+      "lesson": 8,
+      "word": "在",
+      "reading": "zài",
+      "hanViet": "tại",
+      "meaning": "ở, có mặt ở",
+      "example": {
+        "text": "我今天在家。",
+        "reading": "Wǒ jīntiān zài jiā.",
+        "meaning": "Hôm nay tôi ở nhà."
+      }
+    },
+    {
+      "id": "h08-v02",
+      "lesson": 8,
+      "word": "房间",
+      "reading": "fángjiān",
+      "hanViet": "phòng gian",
+      "meaning": "căn phòng",
+      "example": {
+        "text": "这是我的房间。",
+        "reading": "Zhè shì wǒ de fángjiān.",
+        "meaning": "Đây là phòng của tôi."
+      }
+    },
+    {
+      "id": "h08-v03",
+      "lesson": 8,
+      "word": "哪儿",
+      "reading": "nǎr",
+      "hanViet": "nả nhi",
+      "meaning": "ở đâu, đâu, chỗ nào",
+      "example": {
+        "text": "你的书在哪儿？",
+        "reading": "Nǐ de shū zài nǎr?",
+        "meaning": "Sách của bạn ở đâu?"
+      }
+    },
+    {
+      "id": "h08-v04",
+      "lesson": 8,
+      "word": "哪里",
+      "reading": "nǎlǐ",
+      "hanViet": "nả lý",
+      "meaning": "ở đâu, đâu (như 哪儿)",
+      "example": {
+        "text": "你家在哪里？",
+        "reading": "Nǐ jiā zài nǎlǐ?",
+        "meaning": "Nhà bạn ở đâu?"
+      }
+    },
+    {
+      "id": "h08-v05",
+      "lesson": 8,
+      "word": "这儿",
+      "reading": "zhèr",
+      "hanViet": "giá nhi",
+      "meaning": "ở đây, chỗ này",
+      "example": {
+        "text": "你的手机在这儿。",
+        "reading": "Nǐ de shǒujī zài zhèr.",
+        "meaning": "Điện thoại của bạn ở đây."
+      }
+    },
+    {
+      "id": "h08-v06",
+      "lesson": 8,
+      "word": "这里",
+      "reading": "zhèlǐ",
+      "hanViet": "giá lý",
+      "meaning": "ở đây, chỗ này (như 这儿)",
+      "example": {
+        "text": "这里是我们学校。",
+        "reading": "Zhèlǐ shì wǒmen xuéxiào.",
+        "meaning": "Đây là trường chúng tôi."
+      }
+    },
+    {
+      "id": "h08-v07",
+      "lesson": 8,
+      "word": "那儿",
+      "reading": "nàr",
+      "hanViet": "na nhi",
+      "meaning": "ở kia, chỗ kia, chỗ đó",
+      "example": {
+        "text": "王老师在那儿。",
+        "reading": "Wáng lǎoshī zài nàr.",
+        "meaning": "Thầy Vương ở đằng kia."
+      }
+    },
+    {
+      "id": "h08-v08",
+      "lesson": 8,
+      "word": "那里",
+      "reading": "nàlǐ",
+      "hanViet": "na lý",
+      "meaning": "ở kia, chỗ đó (như 那儿)",
+      "example": {
+        "text": "那里有很多人。",
+        "reading": "Nàlǐ yǒu hěn duō rén.",
+        "meaning": "Ở kia có rất nhiều người."
+      }
+    },
+    {
+      "id": "h08-v09",
+      "lesson": 8,
+      "word": "上",
+      "reading": "shàng",
+      "hanViet": "thượng",
+      "meaning": "trên (đứng sau danh từ); vào học, theo học (上大学: học đại học)",
+      "example": {
+        "text": "书在桌子上。",
+        "reading": "Shū zài zhuōzi shang.",
+        "meaning": "Sách ở trên bàn."
+      }
+    },
+    {
+      "id": "h08-v10",
+      "lesson": 8,
+      "word": "下",
+      "reading": "xià",
+      "hanViet": "hạ",
+      "meaning": "dưới (đứng sau danh từ); sau, tới (下个月: tháng sau)",
+      "example": {
+        "text": "桌子下有什么？",
+        "reading": "Zhuōzi xià yǒu shénme?",
+        "meaning": "Dưới bàn có gì?"
+      }
+    },
+    {
+      "id": "h08-v11",
+      "lesson": 8,
+      "word": "里",
+      "reading": "lǐ",
+      "hanViet": "lý",
+      "meaning": "trong (đứng sau danh từ)",
+      "example": {
+        "text": "她在房间里。",
+        "reading": "Tā zài fángjiān li.",
+        "meaning": "Cô ấy ở trong phòng."
+      }
+    },
+    {
+      "id": "h08-v12",
+      "lesson": 8,
+      "word": "东西",
+      "reading": "dōngxi",
+      "hanViet": "đông tây",
+      "meaning": "đồ, đồ vật, thứ",
+      "example": {
+        "text": "那是什么东西？",
+        "reading": "Nà shì shénme dōngxi?",
+        "meaning": "Kia là cái gì thế?"
+      }
+    },
+    {
+      "id": "h08-v13",
+      "lesson": 8,
+      "word": "桌子",
+      "reading": "zhuōzi",
+      "hanViet": "trác tử",
+      "meaning": "cái bàn",
+      "example": {
+        "text": "那是老师的桌子。",
+        "reading": "Nà shì lǎoshī de zhuōzi.",
+        "meaning": "Kia là bàn của giáo viên."
+      }
+    },
+    {
+      "id": "h08-v14",
+      "lesson": 8,
+      "word": "椅子",
+      "reading": "yǐzi",
+      "hanViet": "ỷ tử",
+      "meaning": "cái ghế (có lưng tựa)",
+      "example": {
+        "text": "我的椅子很小。",
+        "reading": "Wǒ de yǐzi hěn xiǎo.",
+        "meaning": "Ghế của tôi rất nhỏ."
+      }
+    },
+    {
+      "id": "h08-v15",
+      "lesson": 8,
+      "word": "书",
+      "reading": "shū",
+      "hanViet": "thư",
+      "meaning": "sách",
+      "example": {
+        "text": "这是谁的书？",
+        "reading": "Zhè shì shéi de shū?",
+        "meaning": "Đây là sách của ai?"
+      }
+    },
+    {
+      "id": "h08-v16",
+      "lesson": 8,
+      "word": "本",
+      "reading": "běn",
+      "hanViet": "bản",
+      "meaning": "quyển, cuốn (lượng từ cho sách, vở)",
+      "example": {
+        "text": "我有三本汉语书。",
+        "reading": "Wǒ yǒu sān běn Hànyǔ shū.",
+        "meaning": "Tôi có ba quyển sách tiếng Trung."
+      }
+    },
+    {
+      "id": "h08-v17",
+      "lesson": 8,
+      "word": "电脑",
+      "reading": "diànnǎo",
+      "hanViet": "điện não",
+      "meaning": "máy tính",
+      "example": {
+        "text": "我的电脑在学校。",
+        "reading": "Wǒ de diànnǎo zài xuéxiào.",
+        "meaning": "Máy tính của tôi ở trường."
+      }
+    },
+    {
+      "id": "h08-v18",
+      "lesson": 8,
+      "word": "手机",
+      "reading": "shǒujī",
+      "hanViet": "thủ cơ",
+      "meaning": "điện thoại di động",
+      "example": {
+        "text": "这是你的手机吗？",
+        "reading": "Zhè shì nǐ de shǒujī ma?",
+        "meaning": "Đây là điện thoại của bạn à?"
+      }
+    },
+    {
+      "id": "h08-v19",
+      "lesson": 8,
+      "word": "看",
+      "reading": "kàn",
+      "hanViet": "khán",
+      "meaning": "xem, nhìn; đọc (sách)",
+      "example": {
+        "text": "晚上我看书。",
+        "reading": "Wǎnshang wǒ kàn shū.",
+        "meaning": "Buổi tối tôi đọc sách."
+      }
+    },
+    {
+      "id": "h08-v20",
+      "lesson": 8,
+      "word": "杯子",
+      "reading": "bēizi",
+      "hanViet": "bôi tử",
+      "meaning": "cái cốc, cái ly",
+      "example": {
+        "text": "我有两个杯子。",
+        "reading": "Wǒ yǒu liǎng gè bēizi.",
+        "meaning": "Tôi có hai cái cốc."
+      }
+    },
+    {
+      "id": "h08-v21",
+      "lesson": 8,
+      "word": "大",
+      "reading": "dà",
+      "hanViet": "đại",
+      "meaning": "to, lớn, rộng",
+      "example": {
+        "text": "你们学校很大。",
+        "reading": "Nǐmen xuéxiào hěn dà.",
+        "meaning": "Trường các bạn rất rộng."
+      }
+    },
+    {
+      "id": "h08-v22",
+      "lesson": 8,
+      "word": "小",
+      "reading": "xiǎo",
+      "hanViet": "tiểu",
+      "meaning": "nhỏ, bé, chật",
+      "example": {
+        "text": "他的手机很小。",
+        "reading": "Tā de shǒujī hěn xiǎo.",
+        "meaning": "Điện thoại của anh ấy rất nhỏ."
+      }
+    },
+    {
+      "id": "h09-v01",
+      "lesson": 9,
+      "word": "喝",
+      "reading": "hē",
+      "hanViet": "hát",
+      "meaning": "uống",
+      "example": {
+        "text": "你喝什么？",
+        "reading": "Nǐ hē shénme?",
+        "meaning": "Bạn uống gì?"
+      }
+    },
+    {
+      "id": "h09-v02",
+      "lesson": 9,
+      "word": "水",
+      "reading": "shuǐ",
+      "hanViet": "thuỷ",
+      "meaning": "nước",
+      "example": {
+        "text": "我喝水，谢谢！",
+        "reading": "Wǒ hē shuǐ, xièxie!",
+        "meaning": "Tôi uống nước, cảm ơn!"
+      }
+    },
+    {
+      "id": "h09-v03",
+      "lesson": 9,
+      "word": "茶",
+      "reading": "chá",
+      "hanViet": "trà",
+      "meaning": "trà, chè",
+      "example": {
+        "text": "我爸爸喜欢喝茶。",
+        "reading": "Wǒ bàba xǐhuan hē chá.",
+        "meaning": "Bố tôi thích uống trà."
+      }
+    },
+    {
+      "id": "h09-v04",
+      "lesson": 9,
+      "word": "牛奶",
+      "reading": "niúnǎi",
+      "hanViet": "ngưu nãi",
+      "meaning": "sữa bò, sữa",
+      "example": {
+        "text": "孩子们早上喝牛奶。",
+        "reading": "Háizimen zǎoshang hē niúnǎi.",
+        "meaning": "Buổi sáng bọn trẻ uống sữa."
+      }
+    },
+    {
+      "id": "h09-v05",
+      "lesson": 9,
+      "word": "米饭",
+      "reading": "mǐfàn",
+      "hanViet": "mễ phạn",
+      "meaning": "cơm trắng",
+      "example": {
+        "text": "中午我吃米饭。",
+        "reading": "Zhōngwǔ wǒ chī mǐfàn.",
+        "meaning": "Buổi trưa tôi ăn cơm."
+      }
+    },
+    {
+      "id": "h09-v06",
+      "lesson": 9,
+      "word": "面条儿",
+      "reading": "miàntiáor",
+      "hanViet": "miến điều nhi",
+      "meaning": "mì sợi",
+      "example": {
+        "text": "妈妈的面条儿很好吃。",
+        "reading": "Māma de miàntiáor hěn hǎochī.",
+        "meaning": "Mì của mẹ rất ngon."
+      }
+    },
+    {
+      "id": "h09-v07",
+      "lesson": 9,
+      "word": "面包",
+      "reading": "miànbāo",
+      "hanViet": "miến bao",
+      "meaning": "bánh mì",
+      "example": {
+        "text": "我早饭吃面包。",
+        "reading": "Wǒ zǎofàn chī miànbāo.",
+        "meaning": "Bữa sáng tôi ăn bánh mì."
+      }
+    },
+    {
+      "id": "h09-v08",
+      "lesson": 9,
+      "word": "鸡蛋",
+      "reading": "jīdàn",
+      "hanViet": "kê đản",
+      "meaning": "trứng gà",
+      "example": {
+        "text": "桌子上有三个鸡蛋。",
+        "reading": "Zhuōzi shang yǒu sān gè jīdàn.",
+        "meaning": "Trên bàn có ba quả trứng gà."
+      }
+    },
+    {
+      "id": "h09-v09",
+      "lesson": 9,
+      "word": "包子",
+      "reading": "bāozi",
+      "hanViet": "bao tử",
+      "meaning": "bánh bao (có nhân)",
+      "example": {
+        "text": "我要两个包子。",
+        "reading": "Wǒ yào liǎng gè bāozi.",
+        "meaning": "Tôi lấy hai cái bánh bao."
+      }
+    },
+    {
+      "id": "h09-v10",
+      "lesson": 9,
+      "word": "饺子",
+      "reading": "jiǎozi",
+      "hanViet": "giảo tử",
+      "meaning": "sủi cảo",
+      "example": {
+        "text": "今天晚上我们吃饺子。",
+        "reading": "Jīntiān wǎnshang wǒmen chī jiǎozi.",
+        "meaning": "Tối nay chúng tôi ăn sủi cảo."
+      }
+    },
+    {
+      "id": "h09-v11",
+      "lesson": 9,
+      "word": "水果",
+      "reading": "shuǐguǒ",
+      "hanViet": "thuỷ quả",
+      "meaning": "hoa quả, trái cây",
+      "example": {
+        "text": "你喜欢吃什么水果？",
+        "reading": "Nǐ xǐhuan chī shénme shuǐguǒ?",
+        "meaning": "Bạn thích ăn hoa quả gì?"
+      }
+    },
+    {
+      "id": "h09-v12",
+      "lesson": 9,
+      "word": "苹果",
+      "reading": "píngguǒ",
+      "hanViet": "bình quả",
+      "meaning": "quả táo",
+      "example": {
+        "text": "请给我一个苹果。",
+        "reading": "Qǐng gěi wǒ yí gè píngguǒ.",
+        "meaning": "Cho tôi một quả táo."
+      }
+    },
+    {
+      "id": "h09-v13",
+      "lesson": 9,
+      "word": "菜",
+      "reading": "cài",
+      "hanViet": "thái",
+      "meaning": "món ăn; rau",
+      "example": {
+        "text": "我很喜欢吃中国菜。",
+        "reading": "Wǒ hěn xǐhuan chī Zhōngguó cài.",
+        "meaning": "Tôi rất thích ăn món Trung Quốc."
+      }
+    },
+    {
+      "id": "h09-v14",
+      "lesson": 9,
+      "word": "好吃",
+      "reading": "hǎochī",
+      "hanViet": "hảo ngật",
+      "meaning": "ngon (đồ ăn)",
+      "example": {
+        "text": "你家的菜很好吃！",
+        "reading": "Nǐ jiā de cài hěn hǎochī!",
+        "meaning": "Món ăn nhà bạn rất ngon!"
+      }
+    },
+    {
+      "id": "h09-v15",
+      "lesson": 9,
+      "word": "喜欢",
+      "reading": "xǐhuan",
+      "hanViet": "hỷ hoan",
+      "meaning": "thích",
+      "example": {
+        "text": "我喜欢北京。",
+        "reading": "Wǒ xǐhuan Běijīng.",
+        "meaning": "Tôi thích Bắc Kinh."
+      }
+    },
+    {
+      "id": "h09-v16",
+      "lesson": 9,
+      "word": "想",
+      "reading": "xiǎng",
+      "hanViet": "tưởng",
+      "meaning": "muốn (làm gì); nhớ (ai); nghĩ",
+      "example": {
+        "text": "我想学汉语。",
+        "reading": "Wǒ xiǎng xué Hànyǔ.",
+        "meaning": "Tôi muốn học tiếng Trung."
+      }
+    },
+    {
+      "id": "h09-v17",
+      "lesson": 9,
+      "word": "要",
+      "reading": "yào",
+      "hanViet": "yếu",
+      "meaning": "cần, muốn có, lấy (khi gọi món, mua đồ)",
+      "example": {
+        "text": "你要什么？",
+        "reading": "Nǐ yào shénme?",
+        "meaning": "Bạn lấy gì?"
+      }
+    },
+    {
+      "id": "h09-v18",
+      "lesson": 9,
+      "word": "一些",
+      "reading": "yìxiē",
+      "hanViet": "nhất ta",
+      "meaning": "một ít, một số",
+      "example": {
+        "text": "桌子上有一些水果。",
+        "reading": "Zhuōzi shang yǒu yìxiē shuǐguǒ.",
+        "meaning": "Trên bàn có một ít hoa quả."
+      }
+    },
+    {
+      "id": "h09-v19",
+      "lesson": 9,
+      "word": "请",
+      "reading": "qǐng",
+      "hanViet": "thỉnh",
+      "meaning": "xin mời (làm gì); mời, đãi (ai ăn uống)",
+      "example": {
+        "text": "请喝茶！",
+        "reading": "Qǐng hē chá!",
+        "meaning": "Mời bạn uống trà!"
+      }
+    },
+    {
+      "id": "h09-v20",
+      "lesson": 9,
+      "word": "给",
+      "reading": "gěi",
+      "hanViet": "cấp",
+      "meaning": "cho, đưa cho",
+      "example": {
+        "text": "妈妈给我一个面包。",
+        "reading": "Māma gěi wǒ yí gè miànbāo.",
+        "meaning": "Mẹ cho tôi một cái bánh mì."
+      }
+    },
+    {
+      "id": "h10-v01",
+      "lesson": 10,
+      "word": "买",
+      "reading": "mǎi",
+      "hanViet": "mãi",
+      "meaning": "mua",
+      "example": {
+        "text": "我想买一个手机。",
+        "reading": "Wǒ xiǎng mǎi yí gè shǒujī.",
+        "meaning": "Tôi muốn mua một chiếc điện thoại."
+      }
+    },
+    {
+      "id": "h10-v02",
+      "lesson": 10,
+      "word": "卖",
+      "reading": "mài",
+      "hanViet": "mại",
+      "meaning": "bán",
+      "example": {
+        "text": "请问，这儿卖水果吗？",
+        "reading": "Qǐngwèn, zhèr mài shuǐguǒ ma?",
+        "meaning": "Xin hỏi, ở đây có bán hoa quả không?"
+      }
+    },
+    {
+      "id": "h10-v03",
+      "lesson": 10,
+      "word": "钱",
+      "reading": "qián",
+      "hanViet": "tiền",
+      "meaning": "tiền",
+      "example": {
+        "text": "我今天没有钱。",
+        "reading": "Wǒ jīntiān méiyǒu qián.",
+        "meaning": "Hôm nay tôi không có tiền."
+      }
+    },
+    {
+      "id": "h10-v04",
+      "lesson": 10,
+      "word": "多少",
+      "reading": "duōshao",
+      "hanViet": "đa thiểu",
+      "meaning": "bao nhiêu (hỏi số lượng, số tiền)",
+      "example": {
+        "text": "苹果多少钱？",
+        "reading": "Píngguǒ duōshao qián?",
+        "meaning": "Táo bao nhiêu tiền?"
+      }
+    },
+    {
+      "id": "h10-v05",
+      "lesson": 10,
+      "word": "块",
+      "reading": "kuài",
+      "hanViet": "khối",
+      "meaning": "đồng, tệ (dùng khi nói); lượng từ: miếng, cục",
+      "example": {
+        "text": "一个面包八块钱。",
+        "reading": "Yí gè miànbāo bā kuài qián.",
+        "meaning": "Một cái bánh mì tám tệ."
+      }
+    },
+    {
+      "id": "h10-v06",
+      "lesson": 10,
+      "word": "元",
+      "reading": "yuán",
+      "hanViet": "nguyên",
+      "meaning": "đồng, tệ (hay viết trên bảng giá, hoá đơn)",
+      "example": {
+        "text": "这本书三十元。",
+        "reading": "Zhè běn shū sānshí yuán.",
+        "meaning": "Quyển sách này 30 tệ."
+      }
+    },
+    {
+      "id": "h10-v07",
+      "lesson": 10,
+      "word": "百",
+      "reading": "bǎi",
+      "hanViet": "bách",
+      "meaning": "trăm",
+      "example": {
+        "text": "这个杯子一百块钱。",
+        "reading": "Zhège bēizi yìbǎi kuài qián.",
+        "meaning": "Cái cốc này một trăm tệ."
+      }
+    },
+    {
+      "id": "h10-v08",
+      "lesson": 10,
+      "word": "千",
+      "reading": "qiān",
+      "hanViet": "thiên",
+      "meaning": "nghìn",
+      "example": {
+        "text": "我的手机两千元。",
+        "reading": "Wǒ de shǒujī liǎngqiān yuán.",
+        "meaning": "Điện thoại của tôi giá hai nghìn tệ."
+      }
+    },
+    {
+      "id": "h10-v09",
+      "lesson": 10,
+      "word": "贵",
+      "reading": "guì",
+      "hanViet": "quý",
+      "meaning": "đắt",
+      "example": {
+        "text": "这个电脑很贵。",
+        "reading": "Zhège diànnǎo hěn guì.",
+        "meaning": "Chiếc máy tính này rất đắt."
+      }
+    },
+    {
+      "id": "h10-v10",
+      "lesson": 10,
+      "word": "便宜",
+      "reading": "piányi",
+      "hanViet": "tiện nghi",
+      "meaning": "rẻ",
+      "example": {
+        "text": "那儿的水果很便宜。",
+        "reading": "Nàr de shuǐguǒ hěn piányi.",
+        "meaning": "Hoa quả ở đó rất rẻ."
+      }
+    },
+    {
+      "id": "h10-v11",
+      "lesson": 10,
+      "word": "太",
+      "reading": "tài",
+      "hanViet": "thái",
+      "meaning": "quá, lắm (đứng trước tính từ)",
+      "example": {
+        "text": "这件衣服太大了。",
+        "reading": "Zhè jiàn yīfu tài dà le.",
+        "meaning": "Chiếc áo này to quá."
+      }
+    },
+    {
+      "id": "h10-v12",
+      "lesson": 10,
+      "word": "了",
+      "reading": "le",
+      "hanViet": "liễu",
+      "meaning": "trợ từ: đứng sau động từ, cho biết việc đã xong; cũng đi với 太",
+      "example": {
+        "text": "我买了一本书。",
+        "reading": "Wǒ mǎi le yì běn shū.",
+        "meaning": "Tôi đã mua một quyển sách."
+      }
+    },
+    {
+      "id": "h10-v13",
+      "lesson": 10,
+      "word": "商店",
+      "reading": "shāngdiàn",
+      "hanViet": "thương điếm",
+      "meaning": "cửa hàng",
+      "example": {
+        "text": "那个商店很大。",
+        "reading": "Nàge shāngdiàn hěn dà.",
+        "meaning": "Cửa hàng đó rất lớn."
+      }
+    },
+    {
+      "id": "h10-v14",
+      "lesson": 10,
+      "word": "店",
+      "reading": "diàn",
+      "hanViet": "điếm",
+      "meaning": "tiệm, quán, cửa hàng (cách nói ngắn)",
+      "example": {
+        "text": "这个店卖包子。",
+        "reading": "Zhège diàn mài bāozi.",
+        "meaning": "Tiệm này bán bánh bao."
+      }
+    },
+    {
+      "id": "h10-v15",
+      "lesson": 10,
+      "word": "超市",
+      "reading": "chāoshì",
+      "hanViet": "siêu thị",
+      "meaning": "siêu thị",
+      "example": {
+        "text": "妈妈去超市买菜。",
+        "reading": "Māma qù chāoshì mǎi cài.",
+        "meaning": "Mẹ đi siêu thị mua thức ăn."
+      }
+    },
+    {
+      "id": "h10-v16",
+      "lesson": 10,
+      "word": "一点儿",
+      "reading": "yìdiǎnr",
+      "hanViet": "nhất điểm nhi",
+      "meaning": "một chút, một ít",
+      "example": {
+        "text": "我想喝一点儿水。",
+        "reading": "Wǒ xiǎng hē yìdiǎnr shuǐ.",
+        "meaning": "Tôi muốn uống một chút nước."
+      }
+    },
+    {
+      "id": "h10-v17",
+      "lesson": 10,
+      "word": "衣服",
+      "reading": "yīfu",
+      "hanViet": "y phục",
+      "meaning": "quần áo",
+      "example": {
+        "text": "我喜欢你的衣服。",
+        "reading": "Wǒ xǐhuan nǐ de yīfu.",
+        "meaning": "Tôi thích bộ đồ của bạn."
+      }
+    },
+    {
+      "id": "h10-v18",
+      "lesson": 10,
+      "word": "件",
+      "reading": "jiàn",
+      "hanViet": "kiện",
+      "meaning": "lượng từ cho áo, đồ mặc và cho sự việc",
+      "example": {
+        "text": "我买了两件衣服。",
+        "reading": "Wǒ mǎi le liǎng jiàn yīfu.",
+        "meaning": "Tôi đã mua hai chiếc áo."
+      }
+    },
+    {
+      "id": "h10-v19",
+      "lesson": 10,
+      "word": "穿",
+      "reading": "chuān",
+      "hanViet": "xuyên",
+      "meaning": "mặc (quần áo), đi (giày)",
+      "example": {
+        "text": "你今天穿什么？",
+        "reading": "Nǐ jīntiān chuān shénme?",
+        "meaning": "Hôm nay bạn mặc gì?"
+      }
+    },
+    {
+      "id": "h10-v20",
+      "lesson": 10,
+      "word": "新",
+      "reading": "xīn",
+      "hanViet": "tân",
+      "meaning": "mới",
+      "example": {
+        "text": "这是我的新手机。",
+        "reading": "Zhè shì wǒ de xīn shǒujī.",
+        "meaning": "Đây là điện thoại mới của tôi."
+      }
+    },
+    {
+      "id": "h10-v21",
+      "lesson": 10,
+      "word": "这个",
+      "reading": "zhège",
+      "hanViet": "giá cá",
+      "meaning": "cái này; … này",
+      "example": {
+        "text": "我要这个。",
+        "reading": "Wǒ yào zhège.",
+        "meaning": "Tôi lấy cái này."
+      }
+    },
+    {
+      "id": "h10-v22",
+      "lesson": 10,
+      "word": "那个",
+      "reading": "nàge",
+      "hanViet": "na cá",
+      "meaning": "cái kia, cái đó; … kia, … đó",
+      "example": {
+        "text": "那个太贵了。",
+        "reading": "Nàge tài guì le.",
+        "meaning": "Cái kia đắt quá."
+      }
+    },
+    {
+      "id": "h11-v01",
+      "lesson": 11,
+      "word": "车",
+      "reading": "chē",
+      "hanViet": "xa",
+      "meaning": "xe",
+      "example": {
+        "text": "我家没有车。",
+        "reading": "Wǒ jiā méiyǒu chē.",
+        "meaning": "Nhà tôi không có xe."
+      }
+    },
+    {
+      "id": "h11-v02",
+      "lesson": 11,
+      "word": "出租车",
+      "reading": "chūzūchē",
+      "hanViet": "xuất tô xa",
+      "meaning": "xe taxi",
+      "example": {
+        "text": "我坐出租车去学校。",
+        "reading": "Wǒ zuò chūzūchē qù xuéxiào.",
+        "meaning": "Tôi đi taxi đến trường."
+      }
+    },
+    {
+      "id": "h11-v03",
+      "lesson": 11,
+      "word": "火车",
+      "reading": "huǒchē",
+      "hanViet": "hoả xa",
+      "meaning": "tàu hoả",
+      "example": {
+        "text": "火车几点到？",
+        "reading": "Huǒchē jǐ diǎn dào?",
+        "meaning": "Mấy giờ tàu đến?"
+      }
+    },
+    {
+      "id": "h11-v04",
+      "lesson": 11,
+      "word": "飞机",
+      "reading": "fēijī",
+      "hanViet": "phi cơ",
+      "meaning": "máy bay",
+      "example": {
+        "text": "飞机上有很多人。",
+        "reading": "Fēijī shang yǒu hěn duō rén.",
+        "meaning": "Trên máy bay có rất nhiều người."
+      }
+    },
+    {
+      "id": "h11-v05",
+      "lesson": 11,
+      "word": "坐",
+      "reading": "zuò",
+      "hanViet": "toạ",
+      "meaning": "ngồi; đi (xe, tàu, máy bay)",
+      "example": {
+        "text": "请坐！",
+        "reading": "Qǐng zuò!",
+        "meaning": "Mời ngồi!"
+      }
+    },
+    {
+      "id": "h11-v06",
+      "lesson": 11,
+      "word": "怎么",
+      "reading": "zěnme",
+      "hanViet": "chẩm ma",
+      "meaning": "thế nào, bằng cách nào",
+      "example": {
+        "text": "你怎么去学校？",
+        "reading": "Nǐ zěnme qù xuéxiào?",
+        "meaning": "Bạn đi đến trường bằng gì?"
+      }
+    },
+    {
+      "id": "h11-v07",
+      "lesson": 11,
+      "word": "开",
+      "reading": "kāi",
+      "hanViet": "khai",
+      "meaning": "lái (xe); mở; (tàu, xe) chạy",
+      "example": {
+        "text": "姐姐开我的车去超市。",
+        "reading": "Jiějie kāi wǒ de chē qù chāoshì.",
+        "meaning": "Chị gái lái xe của tôi đi siêu thị."
+      }
+    },
+    {
+      "id": "h11-v08",
+      "lesson": 11,
+      "word": "开车",
+      "reading": "kāichē",
+      "hanViet": "khai xa",
+      "meaning": "lái xe",
+      "example": {
+        "text": "你会开车吗？",
+        "reading": "Nǐ huì kāichē ma?",
+        "meaning": "Bạn có biết lái xe không?"
+      }
+    },
+    {
+      "id": "h11-v09",
+      "lesson": 11,
+      "word": "到",
+      "reading": "dào",
+      "hanViet": "đáo",
+      "meaning": "đến, tới nơi",
+      "example": {
+        "text": "我们八点到学校。",
+        "reading": "Wǒmen bā diǎn dào xuéxiào.",
+        "meaning": "Tám giờ chúng tôi đến trường."
+      }
+    },
+    {
+      "id": "h11-v10",
+      "lesson": 11,
+      "word": "回",
+      "reading": "huí",
+      "hanViet": "hồi",
+      "meaning": "về, trở về",
+      "example": {
+        "text": "你今天几点回家？",
+        "reading": "Nǐ jīntiān jǐ diǎn huí jiā?",
+        "meaning": "Hôm nay mấy giờ bạn về nhà?"
+      }
+    },
+    {
+      "id": "h11-v11",
+      "lesson": 11,
+      "word": "前",
+      "reading": "qián",
+      "hanViet": "tiền",
+      "meaning": "trước, phía trước",
+      "example": {
+        "text": "学校前边有很多车。",
+        "reading": "Xuéxiào qiánbian yǒu hěn duō chē.",
+        "meaning": "Phía trước trường có rất nhiều xe."
+      }
+    },
+    {
+      "id": "h11-v12",
+      "lesson": 11,
+      "word": "后",
+      "reading": "hòu",
+      "hanViet": "hậu",
+      "meaning": "sau, phía sau",
+      "example": {
+        "text": "医院后边有一个商店。",
+        "reading": "Yīyuàn hòubian yǒu yí gè shāngdiàn.",
+        "meaning": "Phía sau bệnh viện có một cửa hàng."
+      }
+    },
+    {
+      "id": "h11-v13",
+      "lesson": 11,
+      "word": "外",
+      "reading": "wài",
+      "hanViet": "ngoại",
+      "meaning": "ngoài; (nước) ngoài",
+      "example": {
+        "text": "我们学校有外国学生。",
+        "reading": "Wǒmen xuéxiào yǒu wàiguó xuéshēng.",
+        "meaning": "Trường chúng tôi có học sinh nước ngoài."
+      }
+    },
+    {
+      "id": "h11-v14",
+      "lesson": 11,
+      "word": "外边",
+      "reading": "wàibian",
+      "hanViet": "ngoại biên",
+      "meaning": "bên ngoài",
+      "example": {
+        "text": "孩子们都在外边。",
+        "reading": "Háizimen dōu zài wàibian.",
+        "meaning": "Bọn trẻ đều ở bên ngoài."
+      }
+    },
+    {
+      "id": "h11-v15",
+      "lesson": 11,
+      "word": "这边",
+      "reading": "zhèbiān",
+      "hanViet": "giá biên",
+      "meaning": "bên này, phía này",
+      "example": {
+        "text": "请坐这边。",
+        "reading": "Qǐng zuò zhèbiān.",
+        "meaning": "Mời ngồi bên này."
+      }
+    },
+    {
+      "id": "h11-v16",
+      "lesson": 11,
+      "word": "那边",
+      "reading": "nàbiān",
+      "hanViet": "na biên",
+      "meaning": "bên kia, phía đó",
+      "example": {
+        "text": "出租车在那边。",
+        "reading": "Chūzūchē zài nàbiān.",
+        "meaning": "Taxi ở bên kia."
+      }
+    },
+    {
+      "id": "h11-v17",
+      "lesson": 11,
+      "word": "边",
+      "reading": "biān",
+      "hanViet": "biên",
+      "meaning": "bên, phía (ghép sau từ chỉ vị trí)",
+      "example": {
+        "text": "妹妹在我后边。",
+        "reading": "Mèimei zài wǒ hòubian.",
+        "meaning": "Em gái ở phía sau tôi."
+      }
+    },
+    {
+      "id": "h11-v18",
+      "lesson": 11,
+      "word": "书店",
+      "reading": "shūdiàn",
+      "hanViet": "thư điếm",
+      "meaning": "hiệu sách",
+      "example": {
+        "text": "我去书店买书。",
+        "reading": "Wǒ qù shūdiàn mǎi shū.",
+        "meaning": "Tôi đi hiệu sách mua sách."
+      }
+    },
+    {
+      "id": "h11-v19",
+      "lesson": 11,
+      "word": "饭店",
+      "reading": "fàndiàn",
+      "hanViet": "phạn điếm",
+      "meaning": "nhà hàng; khách sạn",
+      "example": {
+        "text": "那个饭店的菜很好吃。",
+        "reading": "Nàge fàndiàn de cài hěn hǎochī.",
+        "meaning": "Món ăn của nhà hàng đó rất ngon."
+      }
+    },
+    {
+      "id": "h11-v20",
+      "lesson": 11,
+      "word": "医院",
+      "reading": "yīyuàn",
+      "hanViet": "y viện",
+      "meaning": "bệnh viện",
+      "example": {
+        "text": "请问，医院在哪儿？",
+        "reading": "Qǐngwèn, yīyuàn zài nǎr?",
+        "meaning": "Xin hỏi, bệnh viện ở đâu?"
+      }
+    },
+    {
+      "id": "h11-v21",
+      "lesson": 11,
+      "word": "电影院",
+      "reading": "diànyǐngyuàn",
+      "hanViet": "điện ảnh viện",
+      "meaning": "rạp chiếu phim",
+      "example": {
+        "text": "电影院里有很多人。",
+        "reading": "Diànyǐngyuàn li yǒu hěn duō rén.",
+        "meaning": "Trong rạp chiếu phim có rất nhiều người."
+      }
+    },
+    {
+      "id": "h12-v01",
+      "lesson": 12,
+      "word": "工作",
+      "reading": "gōngzuò",
+      "hanViet": "công tác",
+      "meaning": "làm việc; công việc",
+      "example": {
+        "text": "我姐姐在医院工作。",
+        "reading": "Wǒ jiějie zài yīyuàn gōngzuò.",
+        "meaning": "Chị gái tôi làm việc ở bệnh viện."
+      }
+    },
+    {
+      "id": "h12-v02",
+      "lesson": 12,
+      "word": "公司",
+      "reading": "gōngsī",
+      "hanViet": "công ty",
+      "meaning": "công ty",
+      "example": {
+        "text": "他们公司有三百个人。",
+        "reading": "Tāmen gōngsī yǒu sānbǎi gè rén.",
+        "meaning": "Công ty họ có ba trăm người."
+      }
+    },
+    {
+      "id": "h12-v03",
+      "lesson": 12,
+      "word": "上班",
+      "reading": "shàngbān",
+      "hanViet": "thượng ban",
+      "meaning": "đi làm, vào ca làm",
+      "example": {
+        "text": "我早上八点上班。",
+        "reading": "Wǒ zǎoshang bā diǎn shàngbān.",
+        "meaning": "Tám giờ sáng tôi đi làm."
+      }
+    },
+    {
+      "id": "h12-v04",
+      "lesson": 12,
+      "word": "下班",
+      "reading": "xiàbān",
+      "hanViet": "hạ ban",
+      "meaning": "tan làm",
+      "example": {
+        "text": "你今天几点下班？",
+        "reading": "Nǐ jīntiān jǐ diǎn xiàbān?",
+        "meaning": "Hôm nay mấy giờ bạn tan làm?"
+      }
+    },
+    {
+      "id": "h12-v05",
+      "lesson": 12,
+      "word": "医生",
+      "reading": "yīshēng",
+      "hanViet": "y sinh",
+      "meaning": "bác sĩ",
+      "example": {
+        "text": "我妈妈是医生。",
+        "reading": "Wǒ māma shì yīshēng.",
+        "meaning": "Mẹ tôi là bác sĩ."
+      }
+    },
+    {
+      "id": "h12-v06",
+      "lesson": 12,
+      "word": "住",
+      "reading": "zhù",
+      "hanViet": "trú",
+      "meaning": "ở, sống ở (đâu)",
+      "example": {
+        "text": "我住在河内。",
+        "reading": "Wǒ zhù zài Hénèi.",
+        "meaning": "Tôi sống ở Hà Nội."
+      }
+    },
+    {
+      "id": "h12-v07",
+      "lesson": 12,
+      "word": "电话",
+      "reading": "diànhuà",
+      "hanViet": "điện thoại",
+      "meaning": "điện thoại; số điện thoại; cuộc gọi",
+      "example": {
+        "text": "你的电话是多少？",
+        "reading": "Nǐ de diànhuà shì duōshao?",
+        "meaning": "Số điện thoại của bạn là bao nhiêu?"
+      }
+    },
+    {
+      "id": "h12-v08",
+      "lesson": 12,
+      "word": "打电话",
+      "reading": "dǎ diànhuà",
+      "hanViet": "đả điện thoại",
+      "meaning": "gọi điện; gọi cho ai: 给 + người + 打电话",
+      "example": {
+        "text": "我晚上给妈妈打电话。",
+        "reading": "Wǒ wǎnshang gěi māma dǎ diànhuà.",
+        "meaning": "Buổi tối tôi gọi điện cho mẹ."
+      }
+    },
+    {
+      "id": "h12-v09",
+      "lesson": 12,
+      "word": "喂",
+      "reading": "wèi",
+      "hanViet": "uy",
+      "meaning": "a lô (khi nghe, gọi điện thoại)",
+      "example": {
+        "text": "喂，你好！我是阮兰。",
+        "reading": "Wèi, nǐ hǎo! Wǒ shì Ruǎn Lán.",
+        "meaning": "A lô, chào bạn! Mình là Nguyễn Lan."
+      }
+    },
+    {
+      "id": "h12-v10",
+      "lesson": 12,
+      "word": "找",
+      "reading": "zhǎo",
+      "hanViet": "trảo",
+      "meaning": "tìm; tìm gặp (ai)",
+      "example": {
+        "text": "请问，您找谁？",
+        "reading": "Qǐngwèn, nín zhǎo shéi?",
+        "meaning": "Xin hỏi, ông tìm ai ạ?"
+      }
+    },
+    {
+      "id": "h12-v11",
+      "lesson": 12,
+      "word": "知道",
+      "reading": "zhīdào",
+      "hanViet": "tri đạo",
+      "meaning": "biết (một thông tin)",
+      "example": {
+        "text": "我不知道他的名字。",
+        "reading": "Wǒ bù zhīdào tā de míngzi.",
+        "meaning": "Tôi không biết tên anh ấy."
+      }
+    },
+    {
+      "id": "h12-v12",
+      "lesson": 12,
+      "word": "可以",
+      "reading": "kěyǐ",
+      "hanViet": "khả dĩ",
+      "meaning": "có thể, được phép",
+      "example": {
+        "text": "我可以坐这儿吗？",
+        "reading": "Wǒ kěyǐ zuò zhèr ma?",
+        "meaning": "Tôi ngồi đây được không?"
+      }
+    },
+    {
+      "id": "h12-v13",
+      "lesson": 12,
+      "word": "一下",
+      "reading": "yíxià",
+      "hanViet": "nhất hạ",
+      "meaning": "một chút, một lát (đứng sau động từ)",
+      "example": {
+        "text": "请来一下。",
+        "reading": "Qǐng lái yíxià.",
+        "meaning": "Mời bạn đến đây một chút."
+      }
+    },
+    {
+      "id": "h12-v14",
+      "lesson": 12,
+      "word": "正在",
+      "reading": "zhèngzài",
+      "hanViet": "chính tại",
+      "meaning": "đang (làm gì)",
+      "example": {
+        "text": "他们正在上课。",
+        "reading": "Tāmen zhèngzài shàngkè.",
+        "meaning": "Họ đang trong giờ học."
+      }
+    },
+    {
+      "id": "h12-v15",
+      "lesson": 12,
+      "word": "时间",
+      "reading": "shíjiān",
+      "hanViet": "thời gian",
+      "meaning": "thời gian",
+      "example": {
+        "text": "你明天有时间吗？",
+        "reading": "Nǐ míngtiān yǒu shíjiān ma?",
+        "meaning": "Ngày mai bạn có thời gian không?"
+      }
+    },
+    {
+      "id": "h12-v16",
+      "lesson": 12,
+      "word": "小时",
+      "reading": "xiǎoshí",
+      "hanViet": "tiểu thời",
+      "meaning": "tiếng, giờ đồng hồ (khoảng thời gian)",
+      "example": {
+        "text": "我昨天睡了七个小时。",
+        "reading": "Wǒ zuótiān shuì le qī gè xiǎoshí.",
+        "meaning": "Hôm qua tôi ngủ bảy tiếng."
+      }
+    },
+    {
+      "id": "h12-v17",
+      "lesson": 12,
+      "word": "分钟",
+      "reading": "fēnzhōng",
+      "hanViet": "phân chung",
+      "meaning": "phút (khoảng thời gian)",
+      "example": {
+        "text": "我们休息十分钟。",
+        "reading": "Wǒmen xiūxi shí fēnzhōng.",
+        "meaning": "Chúng ta nghỉ mười phút."
+      }
+    },
+    {
+      "id": "h12-v18",
+      "lesson": 12,
+      "word": "休息",
+      "reading": "xiūxi",
+      "hanViet": "hưu tức",
+      "meaning": "nghỉ, nghỉ ngơi",
+      "example": {
+        "text": "星期天我在家休息。",
+        "reading": "Xīngqītiān wǒ zài jiā xiūxi.",
+        "meaning": "Chủ nhật tôi nghỉ ở nhà."
+      }
+    },
+    {
+      "id": "h12-v19",
+      "lesson": 12,
+      "word": "做",
+      "reading": "zuò",
+      "hanViet": "tố",
+      "meaning": "làm",
+      "example": {
+        "text": "你下午做什么？",
+        "reading": "Nǐ xiàwǔ zuò shénme?",
+        "meaning": "Buổi chiều bạn làm gì?"
+      }
+    },
+    {
+      "id": "h12-v20",
+      "lesson": 12,
+      "word": "做饭",
+      "reading": "zuò fàn",
+      "hanViet": "tố phạn",
+      "meaning": "nấu cơm, nấu ăn",
+      "example": {
+        "text": "我爸爸会做饭。",
+        "reading": "Wǒ bàba huì zuò fàn.",
+        "meaning": "Bố tôi biết nấu ăn."
+      }
+    },
+    {
+      "id": "h13-v01",
+      "lesson": 13,
+      "word": "天气",
+      "reading": "tiānqì",
+      "hanViet": "thiên khí",
+      "meaning": "thời tiết",
+      "example": {
+        "text": "今天天气很好。",
+        "reading": "Jīntiān tiānqì hěn hǎo.",
+        "meaning": "Hôm nay thời tiết đẹp."
+      }
+    },
+    {
+      "id": "h13-v02",
+      "lesson": 13,
+      "word": "怎么样",
+      "reading": "zěnmeyàng",
+      "hanViet": "chẩm ma dạng",
+      "meaning": "thế nào, ra sao; (cuối lời rủ) được không",
+      "example": {
+        "text": "那个饭店怎么样？",
+        "reading": "Nàge fàndiàn zěnmeyàng?",
+        "meaning": "Quán ăn đó thế nào?"
+      }
+    },
+    {
+      "id": "h13-v03",
+      "lesson": 13,
+      "word": "冷",
+      "reading": "lěng",
+      "hanViet": "lãnh",
+      "meaning": "lạnh",
+      "example": {
+        "text": "你冷吗？",
+        "reading": "Nǐ lěng ma?",
+        "meaning": "Bạn có lạnh không?"
+      }
+    },
+    {
+      "id": "h13-v04",
+      "lesson": 13,
+      "word": "热",
+      "reading": "rè",
+      "hanViet": "nhiệt",
+      "meaning": "nóng",
+      "example": {
+        "text": "请给我一点儿热水。",
+        "reading": "Qǐng gěi wǒ yìdiǎnr rè shuǐ.",
+        "meaning": "Cho tôi xin một ít nước nóng."
+      }
+    },
+    {
+      "id": "h13-v05",
+      "lesson": 13,
+      "word": "雨",
+      "reading": "yǔ",
+      "hanViet": "vũ",
+      "meaning": "mưa (danh từ)",
+      "example": {
+        "text": "外边的雨很大。",
+        "reading": "Wàibian de yǔ hěn dà.",
+        "meaning": "Mưa ngoài kia rất to."
+      }
+    },
+    {
+      "id": "h13-v06",
+      "lesson": 13,
+      "word": "下雨",
+      "reading": "xià yǔ",
+      "hanViet": "hạ vũ",
+      "meaning": "trời mưa, đổ mưa",
+      "example": {
+        "text": "昨天下雨了。",
+        "reading": "Zuótiān xià yǔ le.",
+        "meaning": "Hôm qua trời mưa."
+      }
+    },
+    {
+      "id": "h13-v07",
+      "lesson": 13,
+      "word": "雪",
+      "reading": "xuě",
+      "hanViet": "tuyết",
+      "meaning": "tuyết; 下雪: tuyết rơi",
+      "example": {
+        "text": "河内不下雪。",
+        "reading": "Hénèi bú xià xuě.",
+        "meaning": "Hà Nội không có tuyết rơi."
+      }
+    },
+    {
+      "id": "h13-v08",
+      "lesson": 13,
+      "word": "还",
+      "reading": "hái",
+      "hanViet": "hoàn",
+      "meaning": "vẫn, vẫn còn; còn (thêm nữa)",
+      "example": {
+        "text": "他还在睡觉。",
+        "reading": "Tā hái zài shuìjiào.",
+        "meaning": "Anh ấy vẫn đang ngủ."
+      }
+    },
+    {
+      "id": "h13-v09",
+      "lesson": 13,
+      "word": "有点儿",
+      "reading": "yǒudiǎnr",
+      "hanViet": "hữu điểm nhi",
+      "meaning": "hơi, có phần (thường là điều không vừa ý)",
+      "example": {
+        "text": "这件衣服有点儿贵。",
+        "reading": "Zhè jiàn yīfu yǒudiǎnr guì.",
+        "meaning": "Chiếc áo này hơi đắt."
+      }
+    },
+    {
+      "id": "h13-v10",
+      "lesson": 13,
+      "word": "非常",
+      "reading": "fēicháng",
+      "hanViet": "phi thường",
+      "meaning": "rất, vô cùng (mạnh hơn 很)",
+      "example": {
+        "text": "这里的菜非常好吃。",
+        "reading": "Zhèlǐ de cài fēicháng hǎochī.",
+        "meaning": "Món ăn ở đây ngon vô cùng."
+      }
+    },
+    {
+      "id": "h13-v11",
+      "lesson": 13,
+      "word": "真",
+      "reading": "zhēn",
+      "hanViet": "chân",
+      "meaning": "thật, thật là",
+      "example": {
+        "text": "今天真热！",
+        "reading": "Jīntiān zhēn rè!",
+        "meaning": "Hôm nay nóng thật!"
+      }
+    },
+    {
+      "id": "h13-v12",
+      "lesson": 13,
+      "word": "觉得",
+      "reading": "juéde",
+      "hanViet": "giác đắc",
+      "meaning": "cảm thấy; thấy rằng, cho rằng",
+      "example": {
+        "text": "我觉得很冷。",
+        "reading": "Wǒ juéde hěn lěng.",
+        "meaning": "Tôi thấy rất lạnh."
+      }
+    },
+    {
+      "id": "h13-v13",
+      "lesson": 13,
+      "word": "病",
+      "reading": "bìng",
+      "hanViet": "bệnh",
+      "meaning": "bệnh; bị ốm",
+      "example": {
+        "text": "他病了，没来上班。",
+        "reading": "Tā bìng le, méi lái shàngbān.",
+        "meaning": "Anh ấy ốm rồi, không đi làm."
+      }
+    },
+    {
+      "id": "h13-v14",
+      "lesson": 13,
+      "word": "生病",
+      "reading": "shēngbìng",
+      "hanViet": "sinh bệnh",
+      "meaning": "bị ốm, đổ bệnh",
+      "example": {
+        "text": "我女儿生病了。",
+        "reading": "Wǒ nǚ'ér shēngbìng le.",
+        "meaning": "Con gái tôi bị ốm rồi."
+      }
+    },
+    {
+      "id": "h13-v15",
+      "lesson": 13,
+      "word": "看病",
+      "reading": "kànbìng",
+      "hanViet": "khán bệnh",
+      "meaning": "đi khám bệnh; khám bệnh",
+      "example": {
+        "text": "妈妈去医院看病。",
+        "reading": "Māma qù yīyuàn kànbìng.",
+        "meaning": "Mẹ đi bệnh viện khám bệnh."
+      }
+    },
+    {
+      "id": "h13-v16",
+      "lesson": 13,
+      "word": "能",
+      "reading": "néng",
+      "hanViet": "năng",
+      "meaning": "có thể (đủ sức, đủ điều kiện làm)",
+      "example": {
+        "text": "你明天能来吗？",
+        "reading": "Nǐ míngtiān néng lái ma?",
+        "meaning": "Ngày mai bạn đến được không?"
+      }
+    },
+    {
+      "id": "h13-v17",
+      "lesson": 13,
+      "word": "不要",
+      "reading": "búyào",
+      "hanViet": "bất yếu",
+      "meaning": "đừng, chớ",
+      "example": {
+        "text": "不要喝冷水。",
+        "reading": "Búyào hē lěng shuǐ.",
+        "meaning": "Đừng uống nước lạnh."
+      }
+    },
+    {
+      "id": "h13-v18",
+      "lesson": 13,
+      "word": "吧",
+      "reading": "ba",
+      "hanViet": "ba",
+      "meaning": "trợ từ cuối câu để rủ, khuyên: nhé, đi, thôi",
+      "example": {
+        "text": "我们回家吧。",
+        "reading": "Wǒmen huí jiā ba.",
+        "meaning": "Mình về nhà thôi."
+      }
+    },
+    {
+      "id": "h14-v01",
+      "lesson": 14,
+      "word": "电影",
+      "reading": "diànyǐng",
+      "hanViet": "điện ảnh",
+      "meaning": "phim (điện ảnh)",
+      "example": {
+        "text": "我们晚上看电影吧。",
+        "reading": "Wǒmen wǎnshang kàn diànyǐng ba.",
+        "meaning": "Tối nay mình xem phim nhé."
+      }
+    },
+    {
+      "id": "h14-v02",
+      "lesson": 14,
+      "word": "电视",
+      "reading": "diànshì",
+      "hanViet": "điện thị",
+      "meaning": "ti vi, truyền hình",
+      "example": {
+        "text": "爸爸在家看电视。",
+        "reading": "Bàba zài jiā kàn diànshì.",
+        "meaning": "Bố xem ti vi ở nhà."
+      }
+    },
+    {
+      "id": "h14-v03",
+      "lesson": 14,
+      "word": "听",
+      "reading": "tīng",
+      "hanViet": "thính",
+      "meaning": "nghe",
+      "example": {
+        "text": "你听，外边下雨了。",
+        "reading": "Nǐ tīng, wàibian xià yǔ le.",
+        "meaning": "Bạn nghe kìa, ngoài trời mưa rồi."
+      }
+    },
+    {
+      "id": "h14-v04",
+      "lesson": 14,
+      "word": "听见",
+      "reading": "tīngjiàn",
+      "hanViet": "thính kiến",
+      "meaning": "nghe thấy",
+      "example": {
+        "text": "对不起，我没听见。",
+        "reading": "Duìbuqǐ, wǒ méi tīngjiàn.",
+        "meaning": "Xin lỗi, tôi không nghe thấy."
+      }
+    },
+    {
+      "id": "h14-v05",
+      "lesson": 14,
+      "word": "见",
+      "reading": "jiàn",
+      "hanViet": "kiến",
+      "meaning": "gặp; thấy",
+      "example": {
+        "text": "明天见！",
+        "reading": "Míngtiān jiàn!",
+        "meaning": "Mai gặp nhé!"
+      }
+    },
+    {
+      "id": "h14-v06",
+      "lesson": 14,
+      "word": "看见",
+      "reading": "kànjiàn",
+      "hanViet": "khán kiến",
+      "meaning": "nhìn thấy",
+      "example": {
+        "text": "我看见王老师了。",
+        "reading": "Wǒ kànjiàn Wáng lǎoshī le.",
+        "meaning": "Tôi nhìn thấy thầy Vương rồi."
+      }
+    },
+    {
+      "id": "h14-v07",
+      "lesson": 14,
+      "word": "唱",
+      "reading": "chàng",
+      "hanViet": "xướng",
+      "meaning": "hát",
+      "example": {
+        "text": "你会唱中文歌吗？",
+        "reading": "Nǐ huì chàng Zhōngwén gē ma?",
+        "meaning": "Bạn biết hát bài hát tiếng Trung không?"
+      }
+    },
+    {
+      "id": "h14-v08",
+      "lesson": 14,
+      "word": "歌",
+      "reading": "gē",
+      "hanViet": "ca",
+      "meaning": "bài hát; 唱歌: ca hát",
+      "example": {
+        "text": "她很喜欢唱歌。",
+        "reading": "Tā hěn xǐhuan chàng gē.",
+        "meaning": "Cô ấy rất thích ca hát."
+      }
+    },
+    {
+      "id": "h14-v09",
+      "lesson": 14,
+      "word": "好听",
+      "reading": "hǎotīng",
+      "hanViet": "hảo thính",
+      "meaning": "hay, nghe êm tai",
+      "example": {
+        "text": "你的名字真好听。",
+        "reading": "Nǐ de míngzi zhēn hǎotīng.",
+        "meaning": "Tên của bạn nghe hay thật."
+      }
+    },
+    {
+      "id": "h14-v10",
+      "lesson": 14,
+      "word": "好看",
+      "reading": "hǎokàn",
+      "hanViet": "hảo khán",
+      "meaning": "đẹp, ưa nhìn; hay (phim, sách)",
+      "example": {
+        "text": "这件衣服很好看。",
+        "reading": "Zhè jiàn yīfu hěn hǎokàn.",
+        "meaning": "Chiếc áo này rất đẹp."
+      }
+    },
+    {
+      "id": "h14-v11",
+      "lesson": 14,
+      "word": "玩",
+      "reading": "wán",
+      "hanViet": "ngoạn",
+      "meaning": "chơi, đi chơi",
+      "example": {
+        "text": "星期天来我家玩吧。",
+        "reading": "Xīngqītiān lái wǒ jiā wán ba.",
+        "meaning": "Chủ nhật đến nhà mình chơi nhé."
+      }
+    },
+    {
+      "id": "h14-v12",
+      "lesson": 14,
+      "word": "好玩儿",
+      "reading": "hǎowánr",
+      "hanViet": "hảo ngoạn nhi",
+      "meaning": "vui, thú vị (chơi thích)",
+      "example": {
+        "text": "北京很好玩儿。",
+        "reading": "Běijīng hěn hǎowánr.",
+        "meaning": "Bắc Kinh chơi rất thích."
+      }
+    },
+    {
+      "id": "h14-v13",
+      "lesson": 14,
+      "word": "猫",
+      "reading": "māo",
+      "hanViet": "miêu",
+      "meaning": "con mèo",
+      "example": {
+        "text": "猫在椅子上睡觉。",
+        "reading": "Māo zài yǐzi shang shuìjiào.",
+        "meaning": "Con mèo ngủ trên ghế."
+      }
+    },
+    {
+      "id": "h14-v14",
+      "lesson": 14,
+      "word": "狗",
+      "reading": "gǒu",
+      "hanViet": "cẩu",
+      "meaning": "con chó",
+      "example": {
+        "text": "我女儿想要一只狗。",
+        "reading": "Wǒ nǚ'ér xiǎng yào yì zhī gǒu.",
+        "meaning": "Con gái tôi muốn có một con chó."
+      }
+    },
+    {
+      "id": "h14-v15",
+      "lesson": 14,
+      "word": "只",
+      "reading": "zhī",
+      "hanViet": "chích",
+      "meaning": "con (lượng từ cho chó, mèo và nhiều con vật khác)",
+      "example": {
+        "text": "他家有两只小猫。",
+        "reading": "Tā jiā yǒu liǎng zhī xiǎo māo.",
+        "meaning": "Nhà anh ấy có hai con mèo nhỏ."
+      }
+    },
+    {
+      "id": "h14-v16",
+      "lesson": 14,
+      "word": "它",
+      "reading": "tā",
+      "hanViet": "tha",
+      "meaning": "nó (con vật, đồ vật)",
+      "example": {
+        "text": "它叫什么名字？",
+        "reading": "Tā jiào shénme míngzi?",
+        "meaning": "Nó tên là gì?"
+      }
+    },
+    {
+      "id": "h14-v17",
+      "lesson": 14,
+      "word": "它们",
+      "reading": "tāmen",
+      "hanViet": "tha môn",
+      "meaning": "chúng, chúng nó (con vật, đồ vật)",
+      "example": {
+        "text": "它们都是我家的狗。",
+        "reading": "Tāmen dōu shì wǒ jiā de gǒu.",
+        "meaning": "Chúng đều là chó nhà tôi."
+      }
+    },
+    {
+      "id": "h14-v18",
+      "lesson": 14,
+      "word": "漂亮",
+      "reading": "piàoliang",
+      "hanViet": "phiêu lượng",
+      "meaning": "đẹp, xinh",
+      "example": {
+        "text": "你的新车真漂亮！",
+        "reading": "Nǐ de xīn chē zhēn piàoliang!",
+        "meaning": "Xe mới của bạn đẹp thật!"
+      }
+    },
+    {
+      "id": "h14-v19",
+      "lesson": 14,
+      "word": "爱",
+      "reading": "ài",
+      "hanViet": "ái",
+      "meaning": "yêu; thích, hay (làm gì)",
+      "example": {
+        "text": "我爱我的家人。",
+        "reading": "Wǒ ài wǒ de jiārén.",
+        "meaning": "Tôi yêu gia đình tôi."
+      }
+    },
+    {
+      "id": "h14-v20",
+      "lesson": 14,
+      "word": "再",
+      "reading": "zài",
+      "hanViet": "tái",
+      "meaning": "lại, lần nữa (việc sắp làm)",
+      "example": {
+        "text": "请再说一下。",
+        "reading": "Qǐng zài shuō yíxià.",
+        "meaning": "Xin nói lại một chút."
+      }
+    },
+    {
+      "id": "h15-v01",
+      "lesson": 15,
+      "word": "些",
+      "reading": "xiē",
+      "hanViet": "ta",
+      "meaning": "lượng từ chỉ một số lượng không nói rõ: một ít, vài",
+      "example": {
+        "text": "我想买些水果。",
+        "reading": "Wǒ xiǎng mǎi xiē shuǐguǒ.",
+        "meaning": "Tôi muốn mua ít hoa quả."
+      }
+    },
+    {
+      "id": "h15-v02",
+      "lesson": 15,
+      "word": "这些",
+      "reading": "zhèxiē",
+      "hanViet": "giá ta",
+      "meaning": "những … này",
+      "example": {
+        "text": "这些字我都会写。",
+        "reading": "Zhèxiē zì wǒ dōu huì xiě.",
+        "meaning": "Những chữ này tôi đều biết viết."
+      }
+    },
+    {
+      "id": "h15-v03",
+      "lesson": 15,
+      "word": "那些",
+      "reading": "nàxiē",
+      "hanViet": "na ta",
+      "meaning": "những … kia, những … đó",
+      "example": {
+        "text": "那些衣服真漂亮。",
+        "reading": "Nàxiē yīfu zhēn piàoliang.",
+        "meaning": "Những chiếc áo kia đẹp thật."
+      }
+    },
+    {
+      "id": "h15-v04",
+      "lesson": 15,
+      "word": "哪些",
+      "reading": "nǎxiē",
+      "hanViet": "nả ta",
+      "meaning": "những … nào",
+      "example": {
+        "text": "你想买哪些东西？",
+        "reading": "Nǐ xiǎng mǎi nǎxiē dōngxi?",
+        "meaning": "Bạn muốn mua những thứ nào?"
+      }
+    },
+    {
+      "id": "h15-v05",
+      "lesson": 15,
+      "word": "哪个",
+      "reading": "nǎge",
+      "hanViet": "nả cá",
+      "meaning": "cái nào, … nào (chọn một)",
+      "example": {
+        "text": "哪个杯子是你的？",
+        "reading": "Nǎge bēizi shì nǐ de?",
+        "meaning": "Cái cốc nào là của bạn?"
+      }
+    },
+    {
+      "id": "h15-v06",
+      "lesson": 15,
+      "word": "小朋友",
+      "reading": "xiǎopéngyǒu",
+      "hanViet": "tiểu bằng hữu",
+      "meaning": "em nhỏ, cháu bé (cách gọi trẻ em)",
+      "example": {
+        "text": "小朋友，你几岁了？",
+        "reading": "Xiǎopéngyǒu, nǐ jǐ suì le?",
+        "meaning": "Cháu ơi, cháu mấy tuổi rồi?"
+      }
+    },
+    {
+      "id": "h15-v07",
+      "lesson": 15,
+      "word": "有的",
+      "reading": "yǒude",
+      "hanViet": "hữu đích",
+      "meaning": "có người, có cái (một phần trong số đó)",
+      "example": {
+        "text": "有的人喝茶，有的人喝水。",
+        "reading": "Yǒude rén hē chá, yǒude rén hē shuǐ.",
+        "meaning": "Có người uống trà, có người uống nước."
+      }
+    },
+    {
+      "id": "h15-v08",
+      "lesson": 15,
+      "word": "有些",
+      "reading": "yǒuxiē",
+      "hanViet": "hữu ta",
+      "meaning": "một số, có những",
+      "example": {
+        "text": "有些汉字我不会写。",
+        "reading": "Yǒuxiē Hànzì wǒ bú huì xiě.",
+        "meaning": "Có những chữ Hán tôi không biết viết."
+      }
+    },
+    {
+      "id": "h15-v09",
+      "lesson": 15,
+      "word": "少",
+      "reading": "shǎo",
+      "hanViet": "thiểu",
+      "meaning": "ít (trái nghĩa với 多)",
+      "example": {
+        "text": "今天店里人很少。",
+        "reading": "Jīntiān diàn li rén hěn shǎo.",
+        "meaning": "Hôm nay trong tiệm ít người."
+      }
+    },
+    {
+      "id": "h15-v10",
+      "lesson": 15,
+      "word": "一半",
+      "reading": "yíbàn",
+      "hanViet": "nhất bán",
+      "meaning": "một nửa",
+      "example": {
+        "text": "这本书我看了一半。",
+        "reading": "Zhè běn shū wǒ kàn le yíbàn.",
+        "meaning": "Quyển sách này tôi đọc được một nửa rồi."
+      }
+    },
+    {
+      "id": "h15-v11",
+      "lesson": 15,
+      "word": "读",
+      "reading": "dú",
+      "hanViet": "độc",
+      "meaning": "đọc (thường là đọc thành tiếng)",
+      "example": {
+        "text": "请大家读一下。",
+        "reading": "Qǐng dàjiā dú yíxià.",
+        "meaning": "Mời cả lớp đọc."
+      }
+    },
+    {
+      "id": "h15-v12",
+      "lesson": 15,
+      "word": "读书",
+      "reading": "dúshū",
+      "hanViet": "độc thư",
+      "meaning": "đọc sách; đi học, học hành",
+      "example": {
+        "text": "我爸爸爱读书。",
+        "reading": "Wǒ bàba ài dúshū.",
+        "meaning": "Bố tôi thích đọc sách."
+      }
+    },
+    {
+      "id": "h15-v13",
+      "lesson": 15,
+      "word": "问",
+      "reading": "wèn",
+      "hanViet": "vấn",
+      "meaning": "hỏi",
+      "example": {
+        "text": "你问一下老师吧。",
+        "reading": "Nǐ wèn yíxià lǎoshī ba.",
+        "meaning": "Bạn hỏi thầy cô thử xem."
+      }
+    },
+    {
+      "id": "h15-v14",
+      "lesson": 15,
+      "word": "问题",
+      "reading": "wèntí",
+      "hanViet": "vấn đề",
+      "meaning": "câu hỏi; vấn đề",
+      "example": {
+        "text": "老师，我有一个问题。",
+        "reading": "Lǎoshī, wǒ yǒu yí gè wèntí.",
+        "meaning": "Thưa thầy, em có một câu hỏi."
+      }
+    },
+    {
+      "id": "h15-v15",
+      "lesson": 15,
+      "word": "说话",
+      "reading": "shuōhuà",
+      "hanViet": "thuyết thoại",
+      "meaning": "nói chuyện, nói",
+      "example": {
+        "text": "上课的时候不要说话。",
+        "reading": "Shàngkè de shíhou búyào shuōhuà.",
+        "meaning": "Trong giờ học đừng nói chuyện."
+      }
+    }
+  ]
+}

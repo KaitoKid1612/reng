@@ -1,3 +1,4 @@
+import { HSK1_VOCAB_PAGES } from "@/lib/hsk-vocab-data";
 import { KANJI_LEVELS } from "@/lib/jlpt-kanji";
 import { kanjiGroupPages, kanjiRadicalPages, vocabTopicPages } from "@/lib/jlpt-list-pages";
 import { VOCAB_LEVELS } from "@/lib/jlpt-vocab";
@@ -11,13 +12,14 @@ import type { MetadataRoute } from "next";
 export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  // The JLPT lists' later groups; the first group of each list is the list's own page above.
+  // The JLPT and HSK lists' later groups; the first group of each list is the list's own page above.
   const listGroups = [
     ...KANJI_LEVELS.flatMap((level) => [
       ...kanjiGroupPages(level).slice(1),
       ...kanjiRadicalPages(level).slice(1),
     ]),
     ...VOCAB_LEVELS.flatMap((level) => vocabTopicPages(level).slice(1)),
+    ...HSK1_VOCAB_PAGES.slice(1),
   ];
   const pages: MetadataRoute.Sitemap = [
     ...PUBLIC_PAGES.map((page) => ({

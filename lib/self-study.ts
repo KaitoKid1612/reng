@@ -59,7 +59,7 @@ export const SELF_STUDY_SUBJECTS: readonly SelfStudySubject[] = [
   {
     id: "chinese",
     name: "Tiếng Trung",
-    summary: "Làm quen pinyin, thanh điệu và cách gõ pinyin có dấu.",
+    summary: "Từ pinyin, thanh điệu đầu tiên tới 300 từ HSK 1.",
     tools: [
       {
         href: "/pinyin",
@@ -72,6 +72,12 @@ export const SELF_STUDY_SUBJECTS: readonly SelfStudySubject[] = [
         label: "Luyện gõ pinyin",
         description: "Nhìn chữ Hán và nghĩa, gõ pinyin có dấu (gõ được số thanh: ni3 → nǐ).",
         glyph: { text: "你", lang: "zh-Hans" },
+      },
+      {
+        href: "/hsk-vocab/1",
+        label: "Từ vựng HSK 1",
+        description: "Đủ 300 từ kèm pinyin, âm Hán Việt, câu ví dụ; luyện nghĩa và thanh điệu.",
+        glyph: { text: "词", lang: "zh-Hans" },
       },
     ],
   },
@@ -108,4 +114,8 @@ export const SELF_STUDY_PATHS: readonly string[] = [
 
 // Areas whose every page is self-study, such as the JLPT lists' group pages
 // (/jlpt-kanji/n4/groups/…), which are too many to name one by one.
-export const SELF_STUDY_SECTIONS: readonly string[] = ["/jlpt-kanji/", "/jlpt-vocab/"];
+export const SELF_STUDY_SECTIONS: readonly string[] = [
+  "/jlpt-kanji/",
+  "/jlpt-vocab/",
+  "/hsk-vocab/",
+];

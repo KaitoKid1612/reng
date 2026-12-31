@@ -49,6 +49,8 @@ export const PUBLIC_PAGES = [
   { path: "/jlpt-kanji/n3/practice", priority: 0.5, changeFrequency: "monthly" },
   { path: "/pinyin", priority: 0.6, changeFrequency: "yearly" },
   { path: "/pinyin/practice", priority: 0.5, changeFrequency: "yearly" },
+  { path: "/hsk-vocab/1", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/hsk-vocab/1/practice", priority: 0.5, changeFrequency: "monthly" },
   { path: "/grammar", priority: 0.6, changeFrequency: "weekly" },
   { path: "/sign-up/teacher", priority: 0.5, changeFrequency: "yearly" },
   { path: "/guide", priority: 0.5, changeFrequency: "monthly" },
