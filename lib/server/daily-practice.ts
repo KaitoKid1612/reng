@@ -148,14 +148,20 @@ export async function findDailyPracticeSource(
     )
     .map((lesson) => lesson.lessonId);
   const isPinnedOpen = open.some((lesson) => lesson.lessonId === pinnedLessonId);
+  const inProgress = followClassProgress(newestFirst, open, reached);
   const candidates = orderDailySourceLessons(
-    followClassProgress(newestFirst, open, reached).slice(0, MAX_SOURCE_LESSONS),
+    inProgress.slice(0, MAX_SOURCE_LESSONS),
     isPinnedOpen ? pinnedLessonId : null,
   );
   if (!candidates.length) {
     return { status: open.length ? "only_exams" : "no_lesson" };
   }
-  const openUnits = openN3UnitTags(lessons, now);
+  // A bank tagged by unit keeps to the same progress: with all units open at once, learners still on
+  // the first one must not get questions of the later ones.
+  const openUnits = openN3UnitTags(
+    open.filter((lesson) => inProgress.includes(lesson.lessonId)),
+    now,
+  );
   for (const lessonId of candidates) {
     const questions = (await listAssignablePracticeQuestions(classId, lessonId)).filter(
       (question) => isDailyQuestionType(question.type),

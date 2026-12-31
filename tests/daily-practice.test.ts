@@ -53,6 +53,30 @@ test("a shared N3 bank accumulates only the units open in each class", () => {
   assert.deepEqual(questionsForOpenN3Units(bank, openN3UnitTags([], now)), []);
 });
 
+test("a shared N3 bank keeps to the units the class has reached when all are open", () => {
+  const now = new Date("2027-01-04T00:00:00Z");
+  const units = [1, 2, 3].map((unit) => ({
+    lessonId: `unit-${unit}`,
+    courseId: "n3-unit",
+    lessonOrder: unit,
+    orderNo: unit,
+    isCourseLesson: true,
+    availableAt: "2026-12-16T00:00:00Z",
+  }));
+  const bank = ["01", "02", "03"].map((unit) => ({ id: unit, tags: [`n3-unit-${unit}`] }));
+  const eligible = (reached: string[]) => {
+    const inProgress = followClassProgress(
+      units.map((unit) => unit.lessonId),
+      units,
+      new Set(reached),
+    );
+    const open = units.filter((unit) => inProgress.includes(unit.lessonId));
+    return questionsForOpenN3Units(bank, openN3UnitTags(open, now)).map((question) => question.id);
+  };
+  assert.deepEqual(eligible([]), ["01"]);
+  assert.deepEqual(eligible(["unit-2"]), ["01", "02"]);
+});
+
 test("practice days follow Vietnam time and end at 23:59:59 there", () => {
   assert.equal(toVietnamDate(new Date("2026-10-29T16:59:59Z")), "2026-10-29");
   assert.equal(toVietnamDate(new Date("2026-10-29T17:00:00Z")), "2026-10-30");
