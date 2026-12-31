@@ -703,6 +703,16 @@ Cùng cuốn sách với Đề 1 ở trên: file "BỘ ĐỀ 2" (đề 40 trang:
 - Đưa vào lớp: `npm run audio:upload` trước khi đẩy code, rồi `npm run bank:sql -- --file content/review-banks/n3-jlpt-mock-standard.json --language ja-JP --class <mã lớp> --out n3-std.sql` (đọc lại, thêm `--commit`). Từ 30/12/2026 lệnh này mới nhận file: ngân hàng trước đó chưa có slide nào. `tests/review-bank.test.ts` chạy cùng các bước kiểm tra của lệnh trên các ngân hàng trong repo, để lỗi kiểu này lộ ra trước khi nạp.
 - Kiểm tra: `tests/n3-jlpt-mock-bank.test.ts`, `tests/jlpt-exam-sets.test.ts`. `npm run audit:jlpt-bank` viết cho N4: với N3 nó báo nhầm chữ kanji N3 không furigana, lời dẫn 問題 và 7 câu nghe dùng chung lời hỏi chuẩn.
 
+## Ngân hàng bài hằng ngày N3, bài 1–5 — 31/12/2026
+
+`content/review-banks/n3-daily-units-1-5.json` (mã bài `n3-daily-units-1-5`, 549 câu) là nguồn bài hằng ngày của lớp N3 trong năm tuần đầu: 249 câu của bài tuần 1–5, chép nguyên (22 câu nghe), và 300 câu mới, mỗi bài 60 câu.
+- **Câu mới** có mã `n3-d-uNN-<dạng>-MM`. Mỗi bài: 漢字読み 10, 表記 8, 文脈規定 10, 言い換え 5, 用法 5, 文法形式 10 (đủ tám mẫu của bài), ★ 5, 文章の文法 3, đọc ngắn 2, đọc vừa 2. Chưa có câu nghe mới.
+- **Cách chọn câu:** Reng chỉ lấy câu của bài tuần đã mở trong lớp, ưu tiên câu chưa gặp. Với 20 câu mỗi ngày, mỗi tuần có 60–110 câu mới; phần còn lại là câu cũ quay lại.
+- **Sửa một câu của bài tuần 1–5** thì sửa cả bản chép trong ngân hàng; `tests/n3-daily-bank.test.ts` báo lỗi khi hai bản khác nhau.
+- **Giới hạn:** một bài chứa tối đa 600 câu, nên bài 6 trở đi cần ngân hàng mới. Bài 6 mở ngày 15/02/2027: tới lúc đó phải có ngân hàng mới, hoặc chuyển ô Lấy câu từ về Tự động, nếu không bài hằng ngày vẫn chỉ có câu bài 1–5.
+- **Đưa vào lớp:** `npm run bank:sql -- --file content/review-banks/n3-daily-units-1-5.json --language ja-JP --class <mã lớp> --daily-source --out n3-daily.sql` cho từng lớp (đọc lại, thêm `--commit`).
+- **Soạn và soát:** mỗi bài một agent soạn, một agent khác giải bản không có đáp án rồi mới soát ([kết quả](testing/n3-daily-bank-2026-12-31.md)).
+
 ## Đề thi thử Reng cố định và bản in (23/11/2026)
 
 Mỗi cấp có 3 đề in được ([BD](basic-design/exam-center.md#bộ-đề-có-bản-in--23112026)): hai đề chính thức ở trên và một đề thi thử Reng cố định, khai báo trong `content/jlpt/reng-exam-sets.json`.

@@ -4,6 +4,7 @@ Những thay đổi chính theo ngày, mới nhất ở trên. Báo cáo kiểm 
 
 ### 31/12/2026
 
+- **Bài hằng ngày N3 bớt lặp:** ngân hàng riêng cho bài tuần 1–5 có thêm 300 câu mới, tổng 549 câu. Trước đây lớp chỉ luyện 49–55 câu của một bài tuần nên câu lặp lại từ ngày thứ ba ([kết quả](testing/n3-daily-bank-2026-12-31.md)). Cần nạp ngân hàng vào lớp trên production.
 - **Đăng nhập khi mất kết nối** báo chưa kết nối được, không còn báo sai mật khẩu.
 - Cập nhật các gói phát triển `js-yaml`, `minimatch` và `@isaacs/nonrecursive-glob-match` để hết cảnh báo bảo mật; bản chạy trên web không dùng các gói này.
 

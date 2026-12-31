@@ -179,6 +179,7 @@ Mới nhất ở trên. Mỗi báo cáo ghi trạng thái lúc viết; phần "c
 - Lộ trình khóa học và bảng xếp hạng tuần 20/11/2026: [thiết kế](basic-design/learner-motivation.md), [kiểm chứng](testing/learner-motivation-2026-11-20.md).
 - Mã bài dễ đọc và thứ tự danh sách bài 20/11/2026: [rà soát mã trên giao diện, migration, test](testing/lesson-ids-order-2026-11-20.md).
 - 4 đề Reng N4 chuẩn và nâng cao 19/11/2026: [dữ liệu, chống trùng, soát độc lập](testing/n4-reng-exams-2026-11-19.md).
+- Ngân hàng bài hằng ngày N3, bài 1–5, 31/12/2026: [cách soạn, soát và mô phỏng](testing/n3-daily-bank-2026-12-31.md).
 - 2 đề Reng N3 chuẩn 09/12/2026: [dữ liệu, bản in, soát độc lập](testing/n3-reng-exams-2026-12-09.md).
 - Từ vựng N3 bổ sung 09/12/2026: [soát độc lập, dữ liệu, giao diện](testing/n3-vocab-2026-12-09.md).
 - Soát lần hai bài N3 12–16, đề Reng N3 và từ vựng N3 09/12/2026: [kết quả](testing/n3-second-review-2026-12-09.md).
