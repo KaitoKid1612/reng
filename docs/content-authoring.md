@@ -713,6 +713,18 @@ Cùng cuốn sách với Đề 1 ở trên: file "BỘ ĐỀ 2" (đề 40 trang:
 - **Đưa vào lớp:** `npm run bank:sql -- --file content/review-banks/n3-daily-units-1-5.json --language ja-JP --class <mã lớp> --daily-source --out n3-daily.sql` cho từng lớp (đọc lại, thêm `--commit`).
 - **Soạn và soát:** mỗi bài một agent soạn, một agent khác giải bản không có đáp án rồi mới soát ([kết quả](testing/n3-daily-bank-2026-12-31.md)).
 
+## Khoá tiếng Trung HSK 1 — 31/12/2026
+
+`content/starters/hsk1-01.json` … `hsk1-15.json` (schema v2, [BD](basic-design/hsk1-course.md)) và `content/vocab/hsk1.json` (300 từ của trang `/hsk-vocab/1`, thêm âm Hán Việt). Quy tắc khi sửa:
+- **Từ vựng:** mỗi từ của danh sách HSK 1 được dạy đúng một bài. Sửa từ, pinyin, nghĩa hay ví dụ thì sửa ở cả bài và `hsk1.json`.
+- **Câu chỉ dùng từ đã học** tới bài đó, cộng 越南, 河内, 北京, 王明, 李月, 阮兰, 阮南.
+- **Pinyin** ghi theo cách đọc trong câu: 不 và 一 đổi thanh (bú shì, yí gè), 上 và 里 đứng sau danh từ đọc nhẹ (zhuōzi shang, fángjiān li); 下 giữ thanh 4. Danh sách từ vẫn ghi thanh gốc.
+- **Tên người:** 王老师 là thầy Vương, 李老师 là cô Lý.
+- **Câu luyện:** 40 câu mỗi bài, tag `hsk1-NN` và `hsk:<dạng>`. Câu gõ pinyin phải liệt kê mọi cách gõ chấp nhận (có và không dấu cách), vì `zh-exact-v1` so từng ký tự.
+- **Phương án nhiễu** phải sai cả trong khẩu ngữ, không chỉ sai so với nghĩa tiếng Việt cho sẵn.
+- **Kiểm tra:** `tests/hsk1-course.test.ts`. Mỗi bài cần một người soạn và một người khác giải bản không có đáp án ([kết quả](testing/hsk1-course-2026-12-31.md)).
+- **Bài đã tạo trong lớp không tự đổi** theo bài mẫu; muốn lấy bản mới thì tạo lại bài.
+
 ## Đề thi thử Reng cố định và bản in (23/11/2026)
 
 Mỗi cấp có 3 đề in được ([BD](basic-design/exam-center.md#bộ-đề-có-bản-in--23112026)): hai đề chính thức ở trên và một đề thi thử Reng cố định, khai báo trong `content/jlpt/reng-exam-sets.json`.

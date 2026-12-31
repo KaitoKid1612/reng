@@ -768,3 +768,13 @@ Kết quả ở [báo cáo](../testing/exam-and-daily-fixes-2026-12-30.md).
 - Câu của bài mới chọn theo quy tắc cũ: chưa ai mở bài đã xóa và cài đặt không đổi thì gồm đúng các câu đó; đã có học viên mở thì tránh các câu đó.
 - Web và migration lên theo thứ tự nào cũng được. Web cũ không gọi hàm khi ngày đã có dòng; web mới gặp database chưa có migration thì nhận lại đúng bài trong Thùng rác và vẫn báo "đã có bài" như trước.
 - Test: `tests/daily-practice-migration.test.ts`, `e2e-supabase/minna-teaching.spec.ts` (xóa, job sáng không giao lại, bấm nút thì có bài mới), `e2e-supabase/exam-center.spec.ts` (nguồn tự động khi lớp có đề).
+
+## Khoá tiếng Trung HSK 1 — 31/12/2026
+
+- **Dữ liệu**: `content/starters/hsk1-NN.json` theo schema v2 (`teachingDraftSchema`), `content/vocab/hsk1.json` cho trang từ vựng. `lib/chinese-starters.ts` đọc và điền `authoring.generatedSlides` bằng `generateTeachingSlides`, nên dựng lại slide trong trình soạn chỉ thêm slide của từ mới.
+- **Khoá theo ngôn ngữ**: `starterCoursesFor(languageTag)` (`lib/starter-course-list.ts`) trả các khoá đúng ngôn ngữ của lớp; `addStarterCourseToClass` từ chối khoá khác ngôn ngữ bằng `not_found`.
+- **Tạo và xuất bản**: `createTeachingLessonFromStarter` gọi `insert_lesson_copy` với nội dung v2, rồi `confirmStarterAnswers` ghi xác nhận đáp án bằng `save_teaching_draft`. Hàm này chỉ xác nhận khi bản nháp còn giống bài mẫu, và chạy lại được nếu lần trước dừng giữa chừng. Bản nháp giáo viên đã sửa thì không tự xuất bản.
+- `publishTeachingLesson` giữ `course_id` của bài (`hsk1`) thay vì luôn ghi `chinese`. Tag câu là `hsk1-NN`, trùng `stageTag` nên lộ trình tính được sao.
+- `versionsWithGrammar` bỏ bài v2: trang tra ngữ pháp chỉ đọc bài tiếng Nhật.
+- Không có migration.
+- Chưa có **Cập nhật từ mẫu** cho bài v2; muốn lấy bản mẫu mới thì tạo lại bài.

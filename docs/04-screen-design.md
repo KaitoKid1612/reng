@@ -33,6 +33,7 @@ Mức basic design: liệt kê màn hình, nội dung chính, và luồng đi l�
 | S19 | Luyện tập hằng ngày (điểm từng ngày) | `/classes/[id]/daily-practice` | 3 |
 | S20 | Tự học miễn phí theo môn | `/self-study` | 03/11/2026 |
 | S21 | Bảng pinyin tiếng Trung | `/pinyin` | 03/11/2026 |
+| S21b | Từ vựng HSK 1 theo bài và trang luyện | `/hsk-vocab/1`, `/hsk-vocab/1/lessons/[lesson]`, `/hsk-vocab/1/practice?lesson=` | 31/12/2026 |
 | S22 | Luyện gõ pinyin | `/pinyin/practice` | 03/11/2026 |
 | S23 | Kanji N5/N4 theo nhóm: âm Hán Việt, âm On/Kun, từ ví dụ, mẹo nhớ, thẻ "Đã ra đề" | `/jlpt-kanji/[level]` (`n5`, `n4`) | 18/11/2026 |
 | S24 | Luyện kanji N5/N4 theo nhóm (chọn cách đọc có bẫy âm biến, nhận mặt chữ có chữ dễ nhầm, đọc chữ, hiểu nghĩa) | `/jlpt-kanji/[level]/practice?group=` | 18/11/2026 |

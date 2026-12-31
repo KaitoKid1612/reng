@@ -4,6 +4,10 @@ Những thay đổi chính theo ngày, mới nhất ở trên. Báo cáo kiểm 
 
 ### 31/12/2026
 
+- **Khoá tiếng Trung HSK 1:** 15 bài mẫu dạy đủ 300 từ HSK 1, kèm hội thoại, slide và 600 câu luyện. Lớp tiếng Trung giản thể thêm cả khoá bằng một nút như lớp tiếng Nhật ([thiết kế](basic-design/hsk1-course.md)).
+- **Trang Từ vựng HSK 1** (`/hsk-vocab/1`): 300 từ kèm pinyin, âm Hán Việt, câu ví dụ và bài luyện, không cần tài khoản.
+- **Trang đọc bài tiếng Trung gọn hơn:** câu ví dụ nằm ngay dưới từ, danh sách từ chia trang và có ô tìm; ví dụ mẫu câu xếp hai cột trên máy tính.
+- Lớp tiếng Trung không còn link **Tra ngữ pháp** dẫn tới trang trống.
 - **Bài hằng ngày N3 bớt lặp:** ngân hàng riêng cho bài tuần 1–5 có thêm 300 câu mới, tổng 549 câu. Trước đây lớp chỉ luyện 49–55 câu của một bài tuần nên câu lặp lại từ ngày thứ ba ([kết quả](testing/n3-daily-bank-2026-12-31.md)). Đã nạp vào hai lớp N3 trên production.
 - **Bài hằng ngày N3 theo tiến độ lớp:** lớp mở sẵn cả khoá chỉ nhận câu tới bài đã học, không trộn câu của các bài sau.
 - **Đăng nhập khi mất kết nối** báo chưa kết nối được, không còn báo sai mật khẩu.
