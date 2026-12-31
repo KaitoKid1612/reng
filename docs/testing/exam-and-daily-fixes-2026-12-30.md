@@ -27,13 +27,13 @@ Bấm **Giao bài hôm nay ngay** sau khi xóa chỉ nhận "Hôm nay lớp đã
 - `npm run check` 742/742, `npm run build` đạt, E2E khách 54/54.
 - E2E Supabase, 59 bài chạy bốn phần song song: 57 đạt, hai bài đỏ không do các sửa đổi này.
   - `exam-center` › in đề Reng: một lượt đăng nhập không tới được Auth local (cổng Supabase không ghi nhận yêu cầu) nên bài chờ hết 120 giây. Chạy lại sáu lần đều đạt.
-  - `account-deletion`: chạy lại bốn lần thì hai lần đỏ. `getByRole("alert")` khớp cả thẻ báo chuyển trang ẩn của Next.js, nên đạt hay đỏ tùy lúc máy chủ trả lời. Chưa sửa.
+  - `account-deletion`: chạy lại bốn lần thì hai lần đỏ. `getByRole("alert")` khớp cả thẻ báo chuyển trang ẩn của Next.js, nên đạt hay đỏ tùy lúc máy chủ trả lời. Đã sửa 31/12/2026: test chờ đúng dòng "Email hoặc mật khẩu chưa đúng", chạy lại năm lần đều đạt.
 
 Database local thiếu dòng ghi của sáu migration cũ (schema thì đủ, so khớp với bản chạy lại từ đầu), nên `npx supabase migration up` từ chối. Migration mới được áp bằng `psql`, rồi ghi sổ bằng `npx supabase migration repair --local`.
 
 ## Còn lại
 
-- Production chưa có migration này. Áp migration rồi mới push code ([các bước](../operations.md#migration)).
+- Migration đã có trên production (xem bằng `migration list --linked` ngày 31/12/2026).
 - Ngân hàng đề N3 chưa nạp vào lớp N3 trên production ([lệnh nạp](../content-authoring.md#đề-reng-n3-chuẩn--09122026)).
-- Khi không nối được tới Auth, form đăng nhập vẫn báo "Email hoặc mật khẩu chưa đúng" (thấy ở lượt đăng nhập hỏng nói trên). Chưa sửa.
+- Khi không nối được tới Auth, form đăng nhập vẫn báo "Email hoặc mật khẩu chưa đúng" (thấy ở lượt đăng nhập hỏng nói trên). Đã sửa 31/12/2026: báo chưa kết nối được và nhắc thử lại.
 - Đề thêm vào lớp mở ngay cho học viên, nên họ đọc được câu hỏi và đáp án ở trang bài học trước khi thi ([ghi nhận 11/12/2026](review-fixes-2026-12-11.md)). Chưa đổi vì là quyết định sản phẩm.

@@ -2,6 +2,11 @@
 
 Những thay đổi chính theo ngày, mới nhất ở trên. Báo cáo kiểm thử và rà soát đầy đủ ở [mục lục tài liệu](README.md#báo-cáo-kiểm-thử-và-rà-soát).
 
+### 31/12/2026
+
+- **Đăng nhập khi mất kết nối** báo chưa kết nối được, không còn báo sai mật khẩu.
+- Cập nhật các gói phát triển `js-yaml`, `minimatch` và `@isaacs/nonrecursive-glob-match` để hết cảnh báo bảo mật; bản chạy trên web không dùng các gói này.
+
 ### 30/12/2026
 
 - **Hai đề Reng N3 mở được trong lớp:** nạp được ngân hàng đề N3, thư viện đề có đủ đề số 1 và số 2, mỗi đề 102 câu, 140 phút ([kết quả](testing/exam-and-daily-fixes-2026-12-30.md)).

@@ -134,6 +134,7 @@ Migration: `20261207090000_jlpt_n3`, `20261207090100_kanji_review_cards` (đã �
 
 | Việc | Chờ gì |
 |---|---|
+| Ngân hàng bài hằng ngày N3, mỗi câu gắn thẻ bài tuần | Soạn và soát câu. Chưa có ngân hàng này thì Tự động chỉ lấy câu của một bài tuần (49–55 câu): với 20 câu mỗi ngày, câu lặp lại từ ngày thứ 3 (mô phỏng 31/12/2026) |
 | Đề mẫu N3 chính thức, đối chiếu số câu | Người dùng cung cấp đề, hoặc jlpt.jp hết bảo trì |
 | Audio câu nghe N3 | Chọn giữ Unreal Speech (gói miễn phí, hội thoại N3 dài hơn) hay chuyển Azure (cần khóa) |
 | Lời dẫn từng もんだい nghe N3 trên đề và quãng nghỉ trả lời của 概要理解 | Bản ghi hoặc đề N3 thật để chép lời dẫn và đo quãng nghỉ; hiện câu nghe N3 giữ lời hỏi Reng viết và nghỉ mặc định 10 giây |
