@@ -707,7 +707,7 @@ Cùng cuốn sách với Đề 1 ở trên: file "BỘ ĐỀ 2" (đề 40 trang:
 
 `content/review-banks/n3-daily-units-1-5.json` (mã bài `n3-daily-units-1-5`, 549 câu) là nguồn bài hằng ngày của lớp N3 trong năm tuần đầu: 249 câu của bài tuần 1–5, chép nguyên (22 câu nghe), và 300 câu mới, mỗi bài 60 câu.
 - **Câu mới** có mã `n3-d-uNN-<dạng>-MM`. Mỗi bài: 漢字読み 10, 表記 8, 文脈規定 10, 言い換え 5, 用法 5, 文法形式 10 (đủ tám mẫu của bài), ★ 5, 文章の文法 3, đọc ngắn 2, đọc vừa 2. Chưa có câu nghe mới.
-- **Cách chọn câu:** Reng chỉ lấy câu của bài tuần đã mở trong lớp, ưu tiên câu chưa gặp. Với 20 câu mỗi ngày, mỗi tuần có 60–110 câu mới; phần còn lại là câu cũ quay lại.
+- **Cách chọn câu:** Reng chỉ lấy câu của bài tuần đã mở và lớp đã học tới, ưu tiên câu chưa gặp. Với 20 câu mỗi ngày, mỗi tuần có 60–110 câu mới; phần còn lại là câu cũ quay lại.
 - **Sửa một câu của bài tuần 1–5** thì sửa cả bản chép trong ngân hàng; `tests/n3-daily-bank.test.ts` báo lỗi khi hai bản khác nhau.
 - **Giới hạn:** một bài chứa tối đa 600 câu, nên bài 6 trở đi cần ngân hàng mới. Bài 6 mở ngày 15/02/2027: tới lúc đó phải có ngân hàng mới, hoặc chuyển ô Lấy câu từ về Tự động, nếu không bài hằng ngày vẫn chỉ có câu bài 1–5.
 - **Đưa vào lớp:** `npm run bank:sql -- --file content/review-banks/n3-daily-units-1-5.json --language ja-JP --class <mã lớp> --daily-source --out n3-daily.sql` cho từng lớp (đọc lại, thêm `--commit`).

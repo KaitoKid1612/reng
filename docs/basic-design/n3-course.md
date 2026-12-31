@@ -77,7 +77,7 @@ content/jlpt/official/n3-*.json       Đề mẫu chính thức N3 khi người 
 
 Bài tuần dùng mã khóa `n3-unit` và số thứ tự 1–16. Câu hỏi mang thẻ hai chữ số `n3-unit-01`…`n3-unit-16` để Lộ trình khóa học tính sao độ thuộc bài, và thẻ dạng (`kanji-reading`, `long-reading`…) để bài hằng ngày và đề thi thử xếp theo もんだい.
 
-Ghim ngân hàng N3 làm nguồn bài hằng ngày ở cả hai lớp. Khi nguồn có thẻ bài tuần N3, bài hằng ngày chỉ lấy câu có đủ các bài gắn thẻ đã mở trong chính lớp đó, kể cả khi đang dùng chế độ Theo tỉ lệ. Câu không có thẻ bài tuần không vào bài hằng ngày từ nguồn này. Nếu ngân hàng đang ghim chưa có câu nào đủ điều kiện, hệ thống chờ đến khi có bài mở.
+Ghim ngân hàng N3 làm nguồn bài hằng ngày ở cả hai lớp. Khi nguồn có thẻ bài tuần N3, bài hằng ngày chỉ lấy câu có đủ các bài gắn thẻ đã mở trong chính lớp đó, kể cả khi đang dùng chế độ Theo tỉ lệ. Từ 31/12/2026, bài đã mở nhưng lớp chưa học tới cũng không tính: chỉ lấy tới bài xa nhất mà một học viên đã mở slide hoặc giáo viên đã dạy, như chế độ Tự động; chưa ai mở bài nào thì lấy câu bài 1. Câu không có thẻ bài tuần không vào bài hằng ngày từ nguồn này. Nếu ngân hàng đang ghim chưa có câu nào đủ điều kiện, hệ thống chờ đến khi có bài mở.
 
 ## Khung 16 bài — 08/12/2026
 

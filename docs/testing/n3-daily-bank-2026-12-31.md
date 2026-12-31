@@ -37,8 +37,13 @@ Các câu viết lại ở bài 1, 2, 3 và 5 được đọc lại thêm một 
 - `tests/n3-daily-bank.test.ts`: câu bài tuần trong ngân hàng giống bản gốc, mỗi bài có 60 câu mới, đáp án trải đều, không trùng đề Reng N3, không bị nhận nhầm là đề thi, mỗi tuần có ít nhất 60 câu mới.
 - Nạp thử vào hai lớp cùng tên với production trên Supabase local (kết thúc bằng ROLLBACK): cả hai lớp lấy bài hằng ngày từ ngân hàng này, vẫn 20 câu mỗi ngày. Khi có hai lớp trùng tên, lệnh dừng và không ghi gì.
 
+## Sau khi nạp lên production
+
+Đọc lại production ngày 31/12/2026: cả hai lớp dùng đúng ngân hàng (549 câu, 22 audio đã đăng ký, 20 câu mỗi ngày). Lớp **JLPT N3 – 07/2027** đã mở cả 16 bài từ 16/12, còn học viên chưa mở bài nào, nên nguồn mới sẽ trộn câu bài 1–5. Chế độ Tự động vốn theo tiến độ lớp, ngân hàng được chọn thì chỉ theo ngày mở bài.
+
+Đã sửa trong `lib/server/daily-practice.ts`: ngân hàng có thẻ bài tuần cũng theo tiến độ lớp. Thử trên Supabase local với hai lớp mở đủ 16 bài mà chưa ai học: chỉ lấy 109 câu của bài 1.
+
 ## Còn lại
 
-- Chưa nạp lên production.
 - Chưa có câu nghe mới: bài hằng ngày vẫn dùng 22 câu nghe của bài tuần.
 - Bài 6 mở ngày 15/02/2027 và cần ngân hàng tiếp theo.
