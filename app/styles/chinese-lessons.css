@@ -11,9 +11,42 @@
   font-size: 28px;
   line-height: 1.6;
 }
+/* A pattern mixes Vietnamese with characters ("Danh từ + 里"): the Vietnamese keeps the site font. */
+[lang="zh-Hans"].mixed-text {
+  font-family: "Be Vietnam Pro", var(--font-zh-hans);
+}
+[lang="zh-Hant"].mixed-text {
+  font-family: "Be Vietnam Pro", var(--font-zh-hant);
+}
 .pinyin-text {
   font-size: 18px;
   color: var(--muted);
+}
+/* A word's example sentence sits under its meaning, across the full row. */
+.lesson-reader .vocabulary-list > li > .word-example {
+  display: block;
+  grid-column: 1 / -1;
+  padding-left: 12px;
+  border-left: 2px solid var(--primary-soft);
+}
+.lesson-reader .vocabulary-list > li > .word-example + .word-example {
+  margin-top: 8px;
+}
+.word-example > p {
+  margin: 0;
+}
+.lesson-reader .word-example .chinese-text {
+  font-size: 20px;
+}
+.lesson-reader .word-example .pinyin-text {
+  font-size: 16px;
+}
+@media (min-width: 1024px) {
+  .grammar-examples {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 20px;
+  }
 }
 .lesson-objectives {
   padding-left: 24px;

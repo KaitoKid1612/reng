@@ -109,7 +109,7 @@ function GrammarSlide({ slide, lesson }: TeachingSlideContentProps) {
   return (
     <div>
       <h2>Mẫu câu</h2>
-      <p lang={lesson.content.context.languageTag} className="slide-chinese-sentence">
+      <p lang={lesson.content.context.languageTag} className="slide-chinese-sentence mixed-text">
         {grammar.pattern}
       </p>
       <p className="slide-translation">{grammar.meaning}</p>

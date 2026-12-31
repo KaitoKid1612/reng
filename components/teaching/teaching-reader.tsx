@@ -6,10 +6,14 @@ import { LessonProgressButton } from "@/components/lessons/lesson-progress-butto
 import { PronunciationButton } from "@/components/lessons/pronunciation-button";
 import { buttonVariants } from "@/components/ui/button";
 import { PageTabPanel, PageTabs } from "@/components/ui/page-tabs";
+import { PagedList } from "@/components/ui/paged-list";
 import { extractHanziWords } from "@/lib/kanji-practice";
 import { LANGUAGE_LABELS } from "@/lib/teaching-content";
 
 import type { PublicTeachingLesson } from "@/lib/teaching-content";
+
+// Each word carries its example sentence, so a page holds half as many as the Japanese list.
+const WORDS_PER_PAGE = 10;
 
 interface TeachingReaderProps {
   lesson: PublicTeachingLesson;
@@ -64,41 +68,43 @@ export function TeachingReader({
                 <h2 id="vocabulary-title" className="visually-hidden">
                   Từ vựng
                 </h2>
-                <ul className="vocabulary-list">
-                  {vocab.map((item) => (
-                    <li key={item.id}>
-                      <div>
-                        <span lang={context.languageTag} className="chinese-text">
-                          {item.text}
-                        </span>
-                        {item.reading && <span className="pinyin-text">{item.reading}</span>}
-                      </div>
-                      <span>{item.meaning}</span>
-                      <PronunciationButton
-                        id={`${lesson.lessonId}:${item.id}`}
-                        text={item.text}
-                        label={item.reading || item.text}
-                        audio={item.audio}
-                        locale={context.locale}
-                      />
-                    </li>
-                  ))}
-                </ul>
-                {vocab
-                  .filter((item) => item.examples.length)
-                  .map((item) => (
-                    <div key={item.id}>
-                      {item.examples.map((example, index) => (
-                        <div key={index} className="example-block">
-                          <p lang={context.languageTag} className="chinese-text">
-                            {example.text}
-                          </p>
-                          {example.reading && <p className="pinyin-text">{example.reading}</p>}
-                          <p>{example.meaning}</p>
+                <PagedList
+                  className="vocabulary-list"
+                  pageSize={WORDS_PER_PAGE}
+                  unit="từ"
+                  searchLabel="Tìm từ hoặc nghĩa"
+                  items={vocab.map((item) => ({
+                    key: item.id,
+                    text: `${item.text} ${item.reading} ${item.meaning}`,
+                    content: (
+                      <>
+                        <div>
+                          <span lang={context.languageTag} className="chinese-text">
+                            {item.text}
+                          </span>
+                          {item.reading && <span className="pinyin-text">{item.reading}</span>}
                         </div>
-                      ))}
-                    </div>
-                  ))}
+                        <span>{item.meaning}</span>
+                        <PronunciationButton
+                          id={`${lesson.lessonId}:${item.id}`}
+                          text={item.text}
+                          label={item.reading || item.text}
+                          audio={item.audio}
+                          locale={context.locale}
+                        />
+                        {item.examples.map((example, index) => (
+                          <div key={index} className="word-example">
+                            <p lang={context.languageTag} className="chinese-text">
+                              {example.text}
+                            </p>
+                            {example.reading && <p className="pinyin-text">{example.reading}</p>}
+                            <p>{example.meaning}</p>
+                          </div>
+                        ))}
+                      </>
+                    ),
+                  }))}
+                />
               </section>
             )}
           </PageTabPanel>
@@ -110,22 +116,24 @@ export function TeachingReader({
                 </h2>
                 {grammar.map((item) => (
                   <article className="grammar-block" id={item.id} key={item.id}>
-                    <h3 lang={context.languageTag} className="chinese-text">
+                    <h3 lang={context.languageTag} className="chinese-text mixed-text">
                       {item.pattern}
                     </h3>
                     <p>
                       <strong>{item.meaning}</strong>
                     </p>
                     {item.explain && <p>{item.explain}</p>}
-                    {item.examples.map((example, index) => (
-                      <div key={index} className="example-block">
-                        <p lang={context.languageTag} className="chinese-text">
-                          {example.text}
-                        </p>
-                        {example.reading && <p className="pinyin-text">{example.reading}</p>}
-                        <p>{example.meaning}</p>
-                      </div>
-                    ))}
+                    <div className="grammar-examples">
+                      {item.examples.map((example, index) => (
+                        <div key={index} className="example-block">
+                          <p lang={context.languageTag} className="chinese-text">
+                            {example.text}
+                          </p>
+                          {example.reading && <p className="pinyin-text">{example.reading}</p>}
+                          <p>{example.meaning}</p>
+                        </div>
+                      ))}
+                    </div>
                   </article>
                 ))}
               </section>
